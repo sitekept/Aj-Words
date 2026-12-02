@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   RETIRED_BUILTIN_IDS,
-  importedListId,
   isRetiredBuiltinList,
   restoredListId
 } from "./retired-lists.ts";
@@ -130,16 +129,6 @@ test("a restored id escapes the tombstone filter", () => {
       `${restored} must survive the load-time migration`
     );
   }
-});
-
-test("importedListId maps a retired id to its restored one, and leaves others alone", () => {
-  // The store and the UI both call this. When they disagreed, re-importing a
-  // pre-removal export overwrote the restored list with no confirmation.
-  const retired = "quizlet-166616674";
-  assert.equal(importedListId(retired), restoredListId(retired));
-  assert.equal(importedListId("ma-liste"), "ma-liste");
-  // Idempotent: a restored id imported again maps to itself, so it replaces.
-  assert.equal(importedListId(restoredListId(retired)), restoredListId(retired));
 });
 
 test("spares the progress overlay of a list that still ships", () => {

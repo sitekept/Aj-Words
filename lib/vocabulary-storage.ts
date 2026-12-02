@@ -48,10 +48,9 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 // with no imports, which app/error.tsx can safely depend on.
 export { EXPORT_APP_ID, EXPORT_VERSION };
 
-// Import ceilings. For scale: an export of everything AJ Words ships — 19
+// Import ceilings (backup restore, cloud pull). For scale: an export of everything AJ Words ships — 19
 // lists, 1080 items, full progress — is about 0.7 MB. These bound the work
 // done on a hostile file without getting in a real user's way.
-export const MAX_IMPORT_BYTES = 10 * 1024 * 1024;
 export const MAX_IMPORT_LISTS = 500;
 export const MAX_IMPORT_ITEMS_PER_LIST = 50000;
 
@@ -381,8 +380,7 @@ export const parseExportPayload = (payload: unknown): ImportedListsResult => {
   }
 
   if (!payload.lists.length) {
-    // Rejected here rather than at the call site, so the share-link path gets
-    // the same guard as the file-import path.
+    // Rejected here rather than at each call site, so every caller gets the guard.
     throw new Error("Cet export ne contient aucune liste.");
   }
 

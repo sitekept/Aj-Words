@@ -4,8 +4,7 @@
  * trapped inside it, the background is inert, Escape closes, and focus returns
  * to whatever opened it.
  *
- * Each modal has different content (text fields, a number field, an upload
- * button), so each is checked rather than trusting the primitive alone.
+ * Each modal has different content (text fields, a number field), so each is checked rather than trusting the primitive alone.
  */
 import { expect, test, type Page } from "@playwright/test";
 import { createListWithTerms, gotoHome, type WordPair } from "./helpers";
@@ -92,7 +91,7 @@ test("word form modal is keyboard-isolated and restores focus", async ({
   await page.getByRole("button", { name: "Ajouter un mot" }).first().click();
   await expectIsolated(page);
   expect(await page.evaluate(() => document.activeElement?.id)).toBe("word");
-  // This modal holds a file-upload control, which must not break the cycle.
+  // This modal must keep a closed focus cycle.
   await expectTabTrapped(page);
   await expectEscapeRestores(page, "Ajouter un mot");
 });

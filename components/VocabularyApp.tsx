@@ -471,16 +471,14 @@ export function VocabularyApp() {
             </Button>
           ) : null}
           {canEditLibrary ? (
-            <>
-              <Button
-                className="topbar-new-list"
-                size="sm"
-                icon={<Plus size={17} />}
-                onClick={() => setListFormState({ mode: "create" })}
-              >
-                <span className="topbar-new-label">Nouvelle liste</span>
-              </Button>
-            </>
+            <Button
+              className="topbar-new-list"
+              size="sm"
+              icon={<Plus size={17} />}
+              onClick={() => setListFormState({ mode: "create" })}
+            >
+              <span className="topbar-new-label">Nouvelle liste</span>
+            </Button>
           ) : null}
         </div>
       </header>

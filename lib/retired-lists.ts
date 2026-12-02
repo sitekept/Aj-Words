@@ -118,19 +118,3 @@ export const isRetiredBuiltinList = (
  */
 export const restoredListId = (retiredId: string): string =>
   `${retiredId}-restored`;
-
-/**
- * The id an imported list will actually be stored under.
- *
- * One source of truth for two callers that must agree: the store, which does
- * the re-id, and the UI, which decides whether an import would overwrite
- * something and needs confirming. When they disagreed, re-importing a
- * pre-removal export silently overwrote the already-restored list — no
- * "Replace existing lists?" prompt, because the incoming retired id matched
- * nothing in the library.
- *
- * Public (builtin) ids are NOT handled here: those fork to a fresh random id
- * through `createLocalCopy`, and never replace anything.
- */
-export const importedListId = (id: string): string =>
-  RETIRED_BUILTIN_IDS.has(id) ? restoredListId(id) : id;

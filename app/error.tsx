@@ -14,7 +14,7 @@ import { wrapExportPayload } from "@/lib/export-format";
 //
 // Two things matter here beyond apologising. First, the tester's data is still
 // in localStorage, and saying so plainly stops them assuming it is gone.
-// Second, the export has to work WITHOUT the store, since the store is the
+// Second, the diagnostic download has to work WITHOUT the store, since the store is the
 // most likely thing to have just crashed — so it reads localStorage directly.
 const STORAGE_KEY = "worddeck.v1.lists";
 
