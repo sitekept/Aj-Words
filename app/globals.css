@@ -429,6 +429,21 @@ blockquote {
   gap: 12px;
 }
 
+/* Library sections: one per exam, then « Mes listes ». Each keeps the existing
+   .list-grid inside; only the gap between sections and the heading are new. */
+.library-sections {
+  display: grid;
+  gap: 22px;
+}
+
+.library-section-title {
+  margin-bottom: 10px;
+  color: var(--primary-strong);
+  font-size: 0.78rem;
+  font-weight: 880;
+  text-transform: uppercase;
+}
+
 .list-card,
 .word-row,
 .question-card,
@@ -1066,6 +1081,69 @@ blockquote {
   min-width: 0;
 }
 
+/* Timed exam mode: countdown next to the question counter. */
+.study-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.exam-timer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 8px 18px rgba(24, 45, 54, 0.07);
+}
+
+.exam-timer-urgent {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+  animation: exam-timer-pulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes exam-timer-pulse {
+  from {
+    box-shadow: 0 0 0 0 rgba(198, 66, 61, 0.28);
+  }
+  to {
+    box-shadow: 0 0 0 6px rgba(198, 66, 61, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exam-timer-urgent {
+    animation: none;
+  }
+}
+
+.exam-timeout-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--warning-soft);
+  color: var(--warning);
+  font-weight: 750;
+}
+
+.score-unanswered {
+  color: var(--warning);
+  font-weight: 750;
+}
+
 .study-count {
   display: inline-flex;
   align-items: center;
@@ -1328,6 +1406,25 @@ blockquote {
 /* Cloze prompts are full sentences with a blank: smaller, readable type instead
    of the huge single-word prompt. Text direction comes from dir="auto" on the
    element itself, so RTL sentences lay out correctly without CSS overrides. */
+/* The meaning shown under a gap-fill card's answer. */
+.flashcard-side .flashcard-note {
+  max-width: 40ch;
+  color: var(--muted);
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+
+/* A gap-fill sentence on a flashcard front: a sentence, not a headword. */
+.flashcard-side strong.flashcard-cloze {
+  max-width: 34ch;
+  font-size: 1.35rem;
+  font-weight: 680;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
 .question-card h2.cloze-prompt {
   max-width: 640px;
   font-size: 1.3rem;
@@ -2231,16 +2328,6 @@ blockquote {
   margin: 0 0 14px;
   color: var(--muted);
   font-size: 0.9rem;
-}
-
-.import-replace-list {
-  margin: 0 0 14px;
-  padding-left: 20px;
-  display: grid;
-  gap: 6px;
-  font-size: 0.9rem;
-  max-height: 220px;
-  overflow-y: auto;
 }
 
 .field-checkbox {

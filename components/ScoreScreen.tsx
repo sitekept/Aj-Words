@@ -1,7 +1,14 @@
 "use client";
 
-import { useMemo } from "react";
-import { ArrowLeft, CheckCircle2, ListChecks, RotateCcw, XCircle } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import {
+  ArrowLeft,
+  CheckCircle2,
+  Clock,
+  ListChecks,
+  RotateCcw,
+  XCircle
+} from "lucide-react";
 import { Button } from "@/components/ui";
 import type { QuizAttempt, QuizMode, VocabularyItem, WordList } from "@/types/vocabulary";
 
@@ -11,6 +18,10 @@ interface ScoreScreenProps {
   mode: QuizMode;
   onBack: () => void;
   onRepeat: () => void;
+  /** Timed exam mode: questions the clock cut off (no attempt exists). */
+  unanswered?: number;
+  /** True right after the exam clock ran out (not when reviewing history). */
+  timedOut?: boolean;
 }
 
 // Labels only: the keys are persisted QuizMode / QuizQuestionType values.
@@ -19,7 +30,8 @@ const modeLabels: Record<QuizMode, string> = {
   choice: "Choix multiple",
   mixed: "Test mixte",
   test: "Me tester",
-  "full-review": "Révision complète"
+  "full-review": "Révision complète",
+  exam: "Chrono examen"
 };
 
 const questionTypeLabels = {
@@ -32,13 +44,41 @@ export function ScoreScreen({
   list,
   mode,
   onBack,
-  onRepeat
+  onRepeat,
+  unanswered = 0,
+  timedOut = false
 }: ScoreScreenProps) {
   const correct = attempts.filter((attempt) => attempt.isCorrect);
   const mistakes = attempts.filter((attempt) => !attempt.isCorrect);
-  const percent = attempts.length
-    ? Math.round((correct.length / attempts.length) * 100)
+  // In an exam series an unanswered question is a lost point, as on the day.
+  const questionTotal = attempts.length + unanswered;
+  const percent = questionTotal
+    ? Math.round((correct.length / questionTotal) * 100)
     : 0;
+  const unansweredLabel = `${unanswered} ${
+    unanswered <= 1 ? "question non répondue" : "questions non répondues"
+  }`;
+
+  // The quiz view (and its live region) is gone by the time the clock runs
+  // out, so time-up is announced from here. Filled after mount, not in the
+  // first commit: a live region created together with its text is not
+  // reliably read.
+  const [timeUpAnnouncement, setTimeUpAnnouncement] = useState("");
+  useEffect(() => {
+    if (!timedOut) {
+      return;
+    }
+    const timeout = window.setTimeout(
+      () =>
+        setTimeUpAnnouncement(
+          `Temps écoulé. ${correct.length} sur ${questionTotal}, ${unansweredLabel}.`
+        ),
+      150
+    );
+    return () => window.clearTimeout(timeout);
+    // Announced once, for the run that just ended.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [timedOut]);
 
   const reviewWords = useMemo(() => {
     const seen = new Set<string>();
@@ -90,6 +130,17 @@ export function ScoreScreen({
         <span className="study-count">{percent}%</span>
       </header>
 
+      <p className="sr-only" aria-live="polite">
+        {timeUpAnnouncement}
+      </p>
+
+      {timedOut ? (
+        <p className="exam-timeout-notice">
+          <Clock size={18} aria-hidden="true" /> Temps écoulé : la série
+          s&rsquo;est arrêtée à la fin du chrono.
+        </p>
+      ) : null}
+
       <div className="score-hero">
         <div className="score-ring" aria-label={`${percent} pour cent de bonnes réponses`}>
           <span>{percent}</span>
@@ -98,13 +149,20 @@ export function ScoreScreen({
         <div>
           <h2>
             {correct.length} bonne{correct.length > 1 ? "s" : ""} réponse
-            {correct.length > 1 ? "s" : ""} sur {attempts.length}
+            {correct.length > 1 ? "s" : ""} sur {questionTotal}
           </h2>
           <p>
             {mistakes.length
               ? `${mistakes.length} ${mistakes.length <= 1 ? "mot à revoir" : "mots à revoir"}`
-              : "Tout est juste"}
+              : unanswered
+                ? attempts.length
+                  ? "Aucune erreur"
+                  : "Aucune réponse donnée"
+                : "Tout est juste"}
           </p>
+          {unanswered ? (
+            <p className="score-unanswered">{unansweredLabel}</p>
+          ) : null}
         </div>
       </div>
 

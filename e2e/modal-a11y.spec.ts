@@ -4,8 +4,7 @@
  * trapped inside it, the background is inert, Escape closes, and focus returns
  * to whatever opened it.
  *
- * Each modal has different content (text fields, a number field, an upload
- * button), so each is checked rather than trusting the primitive alone.
+ * Each modal has different content (text fields, a number field), so each is checked rather than trusting the primitive alone.
  */
 import { expect, test, type Page } from "@playwright/test";
 import { createListWithTerms, gotoHome, type WordPair } from "./helpers";
@@ -92,7 +91,7 @@ test("word form modal is keyboard-isolated and restores focus", async ({
   await page.getByRole("button", { name: "Ajouter un mot" }).first().click();
   await expectIsolated(page);
   expect(await page.evaluate(() => document.activeElement?.id)).toBe("word");
-  // This modal holds a file-upload control, which must not break the cycle.
+  // This modal must keep a closed focus cycle.
   await expectTabTrapped(page);
   await expectEscapeRestores(page, "Ajouter un mot");
 });
@@ -109,47 +108,4 @@ test("daily goal modal is keyboard-isolated and restores focus", async ({
   await expectIsolated(page);
   await expectTabTrapped(page);
   await expectEscapeRestores(page, triggerName);
-});
-
-test("shared-list import modal is keyboard-isolated", async ({ page }) => {
-  await page.addInitScript(() => {
-    const store: string[] = [];
-    (window as unknown as { __copied: string[] }).__copied = store;
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText = async (text: string) => {
-        store.push(text);
-      };
-    }
-  });
-
-  await gotoHome(page);
-  await createListWithTerms(page, "Shared deck", WORDS);
-  await page.getByRole("button", { name: "Partager la liste" }).click();
-  await expect(page.getByText(/Lien de partage copié/)).toBeVisible();
-
-  const url = await page.evaluate(
-    () => (window as unknown as { __copied: string[] }).__copied.at(-1) ?? ""
-  );
-  await page.goto("about:blank");
-  await page.goto(url);
-
-  await expect(
-    page
-      .getByRole("dialog")
-      .getByRole("heading", { name: "Importer une liste partagée" })
-  ).toBeVisible();
-
-  // This one is opened by a URL fragment rather than a button, so there is no
-  // trigger to restore focus to — only isolation and the trap apply.
-  await expectIsolated(page);
-  await expectTabTrapped(page);
-
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog")).toBeHidden();
-  expect(
-    await page.evaluate(() => ({
-      inertCleared: document.querySelector<HTMLElement>(".app-shell")?.inert === false,
-      scrollRestored: document.body.style.overflow === ""
-    }))
-  ).toEqual({ inertCleared: true, scrollRestored: true });
 });

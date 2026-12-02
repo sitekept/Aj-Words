@@ -138,3 +138,31 @@ test("diffAnswer renders raw characters but aligns on folded text", () => {
   );
   assert.equal(segments[1].char, "é");
 });
+
+test("foldAnswer folds Hebrew final letters to their regular forms", () => {
+  assert.equal(foldAnswer("שלום"), foldAnswer("שלומ"));
+  assert.equal(foldAnswer("ךםןףץ"), "כמנפצ");
+});
+
+test("checkAnswer ignores final vs regular Hebrew letter forms", () => {
+  assert.equal(checkAnswer("שלומ", "שלום").verdict, "correct");
+  assert.equal(checkAnswer("שלום", "שלומ").verdict, "correct");
+  // The final letter must not hide a real difference.
+  assert.equal(checkAnswer("שלוב", "שלום").verdict, "correct-typo");
+  assert.equal(checkAnswer("שבת", "שלום").verdict, "incorrect");
+  assert.equal(checkAnswer("מלכ", "מלך").verdict, "correct");
+});
+
+test("diffAnswer does not flag a final letter typed in its regular form", () => {
+  const segments = diffAnswer("שלומ", "שלום");
+  assert.ok(segments.every((segment) => segment.kind === "match"));
+  // Raw characters are kept for display.
+  assert.equal(segments[3].char, "מ");
+});
+
+test("Hebrew final-letter folding leaves Latin matching unchanged", () => {
+  assert.equal(foldAnswer("Café, ÉTÉ"), "cafe, ete");
+  assert.equal(checkAnswer("maison", "maison").verdict, "correct");
+  assert.equal(checkAnswer("maisom", "maison").verdict, "correct-typo");
+  assert.equal(checkAnswer("chat", "chien").verdict, "incorrect");
+});

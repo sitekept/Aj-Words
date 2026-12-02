@@ -1,29 +1,4899 @@
 [
   {
-    "id": "starter-en-fr-v1",
-    "title": "Anglais › français — les bases",
+    "id": "amirnet-vocab-01-v1",
+    "title": "Amirnet — Vocabulaire 1",
     "language": "Anglais / Français",
+    "exam": "amirnet",
     "terms": [
-      { "word": "the word", "translation": "le mot" },
-      { "word": "to learn", "translation": "apprendre" },
-      { "word": "to remember", "translation": "se souvenir" },
-      { "word": "to forget", "translation": "oublier" },
-      { "word": "the mistake", "translation": "l'erreur" },
-      { "word": "the answer", "translation": "la réponse" },
-      { "word": "the question", "translation": "la question" },
-      { "word": "easy", "translation": "facile" },
-      { "word": "difficult", "translation": "difficile" },
-      { "word": "quickly", "translation": "rapidement" },
-      { "word": "slowly", "translation": "lentement" },
-      { "word": "yesterday", "translation": "hier" },
-      { "word": "today", "translation": "aujourd'hui" },
-      { "word": "tomorrow", "translation": "demain" },
-      { "word": "together", "translation": "ensemble" },
-      { "word": "again", "translation": "encore" },
-      { "word": "to try again", "translation": "réessayer" },
-      { "word": "to understand", "translation": "comprendre" },
-      { "word": "enough", "translation": "assez" },
-      { "word": "well done", "translation": "bravo" }
+      {
+        "word": "abundant",
+        "translation": "abondant",
+        "note": "héb. : שופע, רב",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "reluctant",
+        "translation": "réticent, peu enclin",
+        "note": "héb. : מהסס, נרתע",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "scarce",
+        "translation": "rare, peu abondant",
+        "note": "héb. : נדיר, מועט",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "inevitable",
+        "translation": "inévitable",
+        "note": "héb. : בלתי נמנע",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "plausible",
+        "translation": "plausible, vraisemblable",
+        "note": "héb. : סביר",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "tedious",
+        "translation": "fastidieux, ennuyeux",
+        "note": "héb. : מייגע, משעמם",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "prevalent",
+        "translation": "répandu, courant",
+        "note": "héb. : נפוץ, רווח",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "accurate",
+        "translation": "exact, précis",
+        "note": "héb. : מדויק",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "adequate",
+        "translation": "suffisant, adéquat",
+        "note": "héb. : מספיק, הולם",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "ambiguous",
+        "translation": "ambigu, équivoque",
+        "note": "héb. : דו-משמעי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "brief",
+        "translation": "bref, court",
+        "note": "héb. : קצר, תמציתי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "contemporary",
+        "translation": "contemporain, actuel",
+        "note": "héb. : עכשווי, בן זמננו",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "crucial",
+        "translation": "crucial, décisif",
+        "note": "héb. : מכריע, חיוני",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "eager",
+        "translation": "désireux, impatient, avide",
+        "note": "héb. : להוט, נלהב",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "efficient",
+        "translation": "efficace, efficient, performant",
+        "note": "héb. : יעיל",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "hostile",
+        "translation": "hostile",
+        "note": "héb. : עוין",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "rigid",
+        "translation": "rigide",
+        "note": "héb. : נוקשה",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "vague",
+        "translation": "vague, flou",
+        "note": "héb. : מעורפל",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "reliable",
+        "translation": "fiable",
+        "note": "héb. : אמין",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "diverse",
+        "translation": "divers, varié",
+        "note": "héb. : מגוון",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "diminish",
+        "translation": "diminuer, réduire",
+        "note": "héb. : לקטון, להפחית",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "undermine",
+        "translation": "saper, affaiblir",
+        "note": "héb. : לערער",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "resemble",
+        "translation": "ressembler (à)",
+        "note": "héb. : להידמות, להיות דומה",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "acquire",
+        "translation": "acquérir",
+        "note": "héb. : לרכוש",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "assess",
+        "translation": "évaluer",
+        "note": "héb. : להעריך",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "claim",
+        "translation": "affirmer, prétendre",
+        "note": "héb. : לטעון",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "decline",
+        "translation": "décliner, baisser, refuser",
+        "note": "héb. : לרדת, לדעוך, לסרב",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "emerge",
+        "translation": "émerger, apparaître",
+        "note": "héb. : להופיע, לצוץ",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "enhance",
+        "translation": "améliorer, renforcer",
+        "note": "héb. : לשפר, להגביר",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "ensure",
+        "translation": "garantir, assurer",
+        "note": "héb. : להבטיח",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "exceed",
+        "translation": "dépasser, excéder",
+        "note": "héb. : לעלות על, לחרוג",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "imply",
+        "translation": "sous-entendre, laisser entendre",
+        "note": "héb. : לרמוז",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "neglect",
+        "translation": "négliger",
+        "note": "héb. : להזניח",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "reveal",
+        "translation": "révéler",
+        "note": "héb. : לחשוף, לגלות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "seek",
+        "translation": "chercher, rechercher",
+        "note": "héb. : לחפש, לבקש",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "approach",
+        "translation": "approche, démarche",
+        "note": "héb. : גישה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "evidence",
+        "translation": "preuves, indices",
+        "note": "héb. : ראיות, הוכחה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "outcome",
+        "translation": "résultat, aboutissement",
+        "note": "héb. : תוצאה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "feature",
+        "translation": "caractéristique, trait",
+        "note": "héb. : תכונה, מאפיין",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "issue",
+        "translation": "question, problème, enjeu",
+        "note": "héb. : סוגיה, בעיה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "threat",
+        "translation": "menace",
+        "note": "héb. : איום",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "benefit",
+        "translation": "avantage, bienfait",
+        "note": "héb. : תועלת, יתרון",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "decade",
+        "translation": "décennie",
+        "note": "héb. : עשור",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "survey",
+        "translation": "enquête, sondage",
+        "note": "héb. : סקר",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "obstacle",
+        "translation": "obstacle",
+        "note": "héb. : מכשול",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "attitude",
+        "translation": "attitude",
+        "note": "héb. : יחס, עמדה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "trend",
+        "translation": "tendance",
+        "note": "héb. : מגמה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "eventually",
+        "translation": "finalement, à terme",
+        "note": "héb. : לבסוף",
+        "tags": [
+          "adverbe"
+        ]
+      },
+      {
+        "word": "merely",
+        "translation": "simplement, seulement",
+        "note": "héb. : רק, גרידא",
+        "tags": [
+          "adverbe"
+        ]
+      },
+      {
+        "word": "approximately",
+        "translation": "environ, approximativement",
+        "note": "héb. : בערך, בקירוב",
+        "tags": [
+          "adverbe"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amirnet-vocab-02-v1",
+    "title": "Amirnet — Vocabulaire 2",
+    "language": "Anglais / Français",
+    "exam": "amirnet",
+    "terms": [
+      {
+        "word": "fragile",
+        "translation": "fragile",
+        "note": "héb. : שביר",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "considerable",
+        "translation": "considérable, important",
+        "note": "héb. : ניכר, משמעותי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "evident",
+        "translation": "évident, manifeste",
+        "note": "héb. : ברור, גלוי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "frequent",
+        "translation": "fréquent",
+        "note": "héb. : תכוף, תדיר",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "familiar",
+        "translation": "familier, connu",
+        "note": "héb. : מוכר",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "vulnerable",
+        "translation": "vulnérable",
+        "note": "héb. : פגיע",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "rational",
+        "translation": "rationnel",
+        "note": "héb. : רציונלי, הגיוני",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "obscure",
+        "translation": "obscur, peu connu",
+        "note": "héb. : עלום, סתום",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "hazardous",
+        "translation": "dangereux, risqué",
+        "note": "héb. : מסוכן",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "rural",
+        "translation": "rural",
+        "note": "héb. : כפרי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "consistent",
+        "translation": "cohérent, constant, conforme (à)",
+        "note": "héb. : עקבי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "ample",
+        "translation": "abondant, largement suffisant, ample",
+        "note": "héb. : נרחב, די והותר",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "profound",
+        "translation": "profond",
+        "note": "héb. : עמוק",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "hasty",
+        "translation": "hâtif, précipité",
+        "note": "héb. : נמהר, פזיז",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "modest",
+        "translation": "modeste",
+        "note": "héb. : צנוע",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "obsolete",
+        "translation": "obsolète, dépassé",
+        "note": "héb. : מיושן",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "sincere",
+        "translation": "sincère",
+        "note": "héb. : כן, אמיתי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "vivid",
+        "translation": "vif, frappant",
+        "note": "héb. : חי, ציורי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "sophisticated",
+        "translation": "sophistiqué, perfectionné",
+        "note": "héb. : מתוחכם",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "temporary",
+        "translation": "temporaire, provisoire",
+        "note": "héb. : זמני",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "consume",
+        "translation": "consommer",
+        "note": "héb. : לצרוך",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "estimate",
+        "translation": "estimer",
+        "note": "héb. : לאמוד, להעריך",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "expand",
+        "translation": "étendre, élargir",
+        "note": "héb. : להרחיב, להתרחב",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "obtain",
+        "translation": "obtenir",
+        "note": "héb. : להשיג",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "pursue",
+        "translation": "poursuivre",
+        "note": "héb. : לחתור ל, לרדוף אחר, לעסוק ב",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "sustain",
+        "translation": "maintenir, soutenir",
+        "note": "héb. : לקיים, לשמר",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "abandon",
+        "translation": "abandonner",
+        "note": "héb. : לנטוש",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "adapt",
+        "translation": "(s')adapter",
+        "note": "héb. : להסתגל, להתאים",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "attribute",
+        "translation": "attribuer",
+        "note": "héb. : לייחס",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "contradict",
+        "translation": "contredire",
+        "note": "héb. : לסתור",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "deny",
+        "translation": "nier",
+        "note": "héb. : להכחיש",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "detect",
+        "translation": "détecter, déceler",
+        "note": "héb. : לגלות, לזהות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "eliminate",
+        "translation": "éliminer, supprimer",
+        "note": "héb. : לסלק, לחסל",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "enable",
+        "translation": "permettre",
+        "note": "héb. : לאפשר",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "interpret",
+        "translation": "interpréter",
+        "note": "héb. : לפרש",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "consequence",
+        "translation": "conséquence",
+        "note": "héb. : השלכה, תוצאה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "hypothesis",
+        "translation": "hypothèse",
+        "note": "héb. : השערה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "conflict",
+        "translation": "conflit",
+        "note": "héb. : סכסוך, עימות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "shortage",
+        "translation": "pénurie, manque",
+        "note": "héb. : מחסור",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "phenomenon",
+        "translation": "phénomène",
+        "note": "héb. : תופעה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "strategy",
+        "translation": "stratégie",
+        "note": "héb. : אסטרטגיה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "welfare",
+        "translation": "bien-être, aide sociale",
+        "note": "héb. : רווחה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "resource",
+        "translation": "ressource",
+        "note": "héb. : משאב",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "perspective",
+        "translation": "point de vue, perspective",
+        "note": "héb. : נקודת מבט",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "crisis",
+        "translation": "crise",
+        "note": "héb. : משבר",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "procedure",
+        "translation": "procédure",
+        "note": "héb. : נוהל, הליך",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "venture",
+        "translation": "entreprise, projet risqué",
+        "note": "héb. : מיזם",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "nevertheless",
+        "translation": "néanmoins, pourtant",
+        "note": "héb. : למרות זאת, בכל זאת",
+        "tags": [
+          "adverbe"
+        ]
+      },
+      {
+        "word": "hence",
+        "translation": "d'où, par conséquent",
+        "note": "héb. : לכן, מכאן",
+        "tags": [
+          "adverbe"
+        ]
+      },
+      {
+        "word": "seldom",
+        "translation": "rarement",
+        "note": "héb. : לעיתים רחוקות",
+        "tags": [
+          "adverbe"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amirnet-vocab-03-v1",
+    "title": "Amirnet — Vocabulaire 3",
+    "language": "Anglais / Français",
+    "exam": "amirnet",
+    "terms": [
+      {
+        "word": "apparent",
+        "translation": "apparent, manifeste",
+        "note": "héb. : ניכר, לכאורי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "ultimate",
+        "translation": "ultime, final",
+        "note": "héb. : סופי, עליון",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "sole",
+        "translation": "seul, unique",
+        "note": "héb. : יחיד, בלעדי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "harsh",
+        "translation": "dur, sévère",
+        "note": "héb. : קשה, קשוח",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "mature",
+        "translation": "mûr, mature",
+        "note": "héb. : בוגר",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "notable",
+        "translation": "notable, remarquable",
+        "note": "héb. : ראוי לציון",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "arbitrary",
+        "translation": "arbitraire",
+        "note": "héb. : שרירותי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "comprehensive",
+        "translation": "complet, exhaustif",
+        "note": "héb. : מקיף",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "controversial",
+        "translation": "controversé",
+        "note": "héb. : שנוי במחלוקת",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "deliberate",
+        "translation": "délibéré, intentionnel",
+        "note": "héb. : מכוון, מתוכנן",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "feasible",
+        "translation": "réalisable, faisable",
+        "note": "héb. : בר ביצוע, אפשרי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "inherent",
+        "translation": "inhérent, intrinsèque",
+        "note": "héb. : מובנה, טבוע",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "meager",
+        "translation": "maigre, dérisoire",
+        "note": "héb. : דל, זעום",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "negligible",
+        "translation": "négligeable, infime",
+        "note": "héb. : זניח",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "persistent",
+        "translation": "persistant, tenace",
+        "note": "héb. : מתמיד, עיקש",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "prominent",
+        "translation": "éminent, en vue, de premier plan",
+        "note": "héb. : בולט, מוביל",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "redundant",
+        "translation": "superflu, redondant",
+        "note": "héb. : מיותר",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "subtle",
+        "translation": "subtil",
+        "note": "héb. : עדין, דק",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "trivial",
+        "translation": "banal, anodin, futile",
+        "note": "héb. : שולי, טריוויאלי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "explicit",
+        "translation": "explicite",
+        "note": "héb. : מפורש",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "modify",
+        "translation": "modifier",
+        "note": "héb. : לשנות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "advocate",
+        "translation": "préconiser, prôner",
+        "note": "héb. : לדגול ב, לצדד ב",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "alleviate",
+        "translation": "soulager, atténuer",
+        "note": "héb. : להקל",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "anticipate",
+        "translation": "anticiper, prévoir",
+        "note": "héb. : לצפות, לחזות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "comply",
+        "translation": "se conformer, obéir",
+        "note": "héb. : לציית",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "compensate",
+        "translation": "compenser, dédommager",
+        "note": "héb. : לפצות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "deteriorate",
+        "translation": "(se) détériorer",
+        "note": "héb. : להידרדר",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "discard",
+        "translation": "jeter, écarter",
+        "note": "héb. : להשליך, לזנוח",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "endorse",
+        "translation": "approuver, appuyer",
+        "note": "héb. : לתת גיבוי, לאשר",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "exaggerate",
+        "translation": "exagérer",
+        "note": "héb. : להגזים",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "hinder",
+        "translation": "entraver, gêner",
+        "note": "héb. : לעכב, להפריע",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "illustrate",
+        "translation": "illustrer",
+        "note": "héb. : להמחיש",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "retain",
+        "translation": "retenir, conserver",
+        "note": "héb. : לשמור, לשמר",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "yield",
+        "translation": "produire, céder",
+        "note": "héb. : להניב, להיכנע",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "verify",
+        "translation": "vérifier",
+        "note": "héb. : לאמת",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "assumption",
+        "translation": "supposition, présupposé",
+        "note": "héb. : הנחה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "bias",
+        "translation": "parti pris, biais",
+        "note": "héb. : הטיה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "burden",
+        "translation": "fardeau, charge",
+        "note": "héb. : נטל",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "constraint",
+        "translation": "contrainte",
+        "note": "héb. : אילוץ",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "criterion",
+        "translation": "critère",
+        "note": "héb. : קריטריון, אמת מידה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "dilemma",
+        "translation": "dilemme",
+        "note": "héb. : דילמה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "drawback",
+        "translation": "inconvénient",
+        "note": "héb. : חיסרון",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "incentive",
+        "translation": "incitation, motivation",
+        "note": "héb. : תמריץ",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "precaution",
+        "translation": "précaution",
+        "note": "héb. : אמצעי זהירות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "scope",
+        "translation": "portée, étendue",
+        "note": "héb. : היקף",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "surplus",
+        "translation": "excédent, surplus",
+        "note": "héb. : עודף",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "virtue",
+        "translation": "vertu",
+        "note": "héb. : מעלה, סגולה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "thereby",
+        "translation": "ainsi, de ce fait",
+        "note": "héb. : בכך",
+        "tags": [
+          "adverbe"
+        ]
+      },
+      {
+        "word": "subsequently",
+        "translation": "par la suite, ensuite",
+        "note": "héb. : לאחר מכן",
+        "tags": [
+          "adverbe"
+        ]
+      },
+      {
+        "word": "predominantly",
+        "translation": "principalement, majoritairement",
+        "note": "héb. : בעיקר, ברובו",
+        "tags": [
+          "adverbe"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amirnet-vocab-04-v1",
+    "title": "Amirnet — Vocabulaire 4",
+    "language": "Anglais / Français",
+    "exam": "amirnet",
+    "terms": [
+      {
+        "word": "vast",
+        "translation": "vaste, immense",
+        "note": "héb. : עצום, נרחב",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "implicit",
+        "translation": "implicite",
+        "note": "héb. : משתמע, מרומז",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "coherent",
+        "translation": "cohérent",
+        "note": "héb. : קוהרנטי, מגובש",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "adverse",
+        "translation": "défavorable, néfaste",
+        "note": "héb. : שלילי, מזיק",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "candid",
+        "translation": "franc, direct",
+        "note": "héb. : גלוי לב, כן",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "cautious",
+        "translation": "prudent",
+        "note": "héb. : זהיר",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "conventional",
+        "translation": "conventionnel, classique",
+        "note": "héb. : מקובל, שגרתי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "diligent",
+        "translation": "assidu, appliqué",
+        "note": "héb. : חרוץ, שקדן",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "dubious",
+        "translation": "douteux",
+        "note": "héb. : מפוקפק",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "elaborate",
+        "translation": "élaboré, détaillé",
+        "note": "héb. : מפורט, משוכלל",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "fertile",
+        "translation": "fertile",
+        "note": "héb. : פורה",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "genuine",
+        "translation": "authentique, véritable",
+        "note": "héb. : אמיתי, אותנטי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "intricate",
+        "translation": "complexe, compliqué",
+        "note": "héb. : מסובך, מורכב",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "lucrative",
+        "translation": "lucratif, rentable",
+        "note": "héb. : רווחי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "mandatory",
+        "translation": "obligatoire",
+        "note": "héb. : חובה, מחייב",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "marginal",
+        "translation": "marginal",
+        "note": "héb. : שולי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "novel",
+        "translation": "novateur, inédit",
+        "note": "héb. : חדשני",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "rigorous",
+        "translation": "rigoureux",
+        "note": "héb. : קפדני",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "tentative",
+        "translation": "provisoire, hésitant",
+        "note": "héb. : ראשוני, לא סופי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "unprecedented",
+        "translation": "sans précédent",
+        "note": "héb. : חסר תקדים",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "inhibit",
+        "translation": "inhiber, freiner",
+        "note": "héb. : לעכב, לבלום",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "accumulate",
+        "translation": "accumuler",
+        "note": "héb. : לצבור",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "allocate",
+        "translation": "allouer, attribuer",
+        "note": "héb. : להקצות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "ascertain",
+        "translation": "établir, s'assurer de",
+        "note": "héb. : לברר, לוודא",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "cease",
+        "translation": "cesser",
+        "note": "héb. : לחדול, להפסיק",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "collapse",
+        "translation": "s'effondrer",
+        "note": "héb. : לקרוס",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "deprive",
+        "translation": "priver",
+        "note": "héb. : לשלול, למנוע",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "diverge",
+        "translation": "diverger",
+        "note": "héb. : לסטות, להתפצל",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "evoke",
+        "translation": "évoquer, susciter",
+        "note": "héb. : לעורר",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "exploit",
+        "translation": "exploiter",
+        "note": "héb. : לנצל",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "fluctuate",
+        "translation": "fluctuer, varier",
+        "note": "héb. : להתנודד, להשתנות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "foster",
+        "translation": "favoriser, encourager",
+        "note": "héb. : לטפח, לעודד",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "impose",
+        "translation": "imposer",
+        "note": "héb. : לכפות, להטיל",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "mitigate",
+        "translation": "atténuer, modérer",
+        "note": "héb. : למתן, להקל",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "refute",
+        "translation": "réfuter",
+        "note": "héb. : להפריך",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "allegation",
+        "translation": "allégation, accusation",
+        "note": "héb. : טענה, האשמה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "adversary",
+        "translation": "adversaire",
+        "note": "héb. : יריב",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "anomaly",
+        "translation": "anomalie",
+        "note": "héb. : חריגה, אנומליה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "consensus",
+        "translation": "consensus",
+        "note": "héb. : הסכמה, קונצנזוס",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "discrepancy",
+        "translation": "écart, divergence",
+        "note": "héb. : פער, אי-התאמה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "famine",
+        "translation": "famine",
+        "note": "héb. : רעב",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "hierarchy",
+        "translation": "hiérarchie",
+        "note": "héb. : היררכיה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "integrity",
+        "translation": "intégrité, probité",
+        "note": "héb. : יושרה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "paradox",
+        "translation": "paradoxe",
+        "note": "héb. : פרדוקס",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "prerequisite",
+        "translation": "condition préalable, prérequis",
+        "note": "héb. : תנאי מוקדם",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "rationale",
+        "translation": "justification, raison d'être",
+        "note": "héb. : רציונל, הצדקה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "setback",
+        "translation": "revers, contretemps",
+        "note": "héb. : נסיגה, עיכוב",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "hitherto",
+        "translation": "jusqu'ici, jusqu'à présent",
+        "note": "héb. : עד כה",
+        "tags": [
+          "adverbe"
+        ]
+      },
+      {
+        "word": "virtually",
+        "translation": "pratiquement, quasiment",
+        "note": "héb. : כמעט, למעשה",
+        "tags": [
+          "adverbe"
+        ]
+      },
+      {
+        "word": "allegedly",
+        "translation": "prétendument",
+        "note": "héb. : לכאורה",
+        "tags": [
+          "adverbe"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amirnet-vocab-05-v1",
+    "title": "Amirnet — Vocabulaire 5",
+    "language": "Anglais / Français",
+    "exam": "amirnet",
+    "terms": [
+      {
+        "word": "optimal",
+        "translation": "optimal",
+        "note": "héb. : מיטבי, אופטימלי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "spontaneous",
+        "translation": "spontané",
+        "note": "héb. : ספונטני",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "volatile",
+        "translation": "instable, volatil",
+        "note": "héb. : הפכפך, תנודתי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "benevolent",
+        "translation": "bienveillant",
+        "note": "héb. : טוב לב, מיטיב",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "complacent",
+        "translation": "content de soi, trop sûr de soi",
+        "note": "héb. : שאנן",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "cumbersome",
+        "translation": "encombrant, lourd",
+        "note": "héb. : מסורבל",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "detrimental",
+        "translation": "nuisible, préjudiciable",
+        "note": "héb. : מזיק",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "elusive",
+        "translation": "insaisissable, difficile à cerner",
+        "note": "héb. : חמקמק",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "exemplary",
+        "translation": "exemplaire",
+        "note": "héb. : מופתי, למופת",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "frugal",
+        "translation": "frugal, économe",
+        "note": "héb. : חסכני",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "impartial",
+        "translation": "impartial",
+        "note": "héb. : חסר פניות, ניטרלי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "indispensable",
+        "translation": "indispensable",
+        "note": "héb. : הכרחי, חיוני",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "lenient",
+        "translation": "indulgent, clément",
+        "note": "héb. : מקל, סלחני",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "meticulous",
+        "translation": "méticuleux, minutieux",
+        "note": "héb. : דקדקני, קפדני",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "obstinate",
+        "translation": "obstiné, têtu",
+        "note": "héb. : עקשן",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "pragmatic",
+        "translation": "pragmatique",
+        "note": "héb. : מעשי, פרגמטי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "resilient",
+        "translation": "résilient, résistant",
+        "note": "héb. : עמיד, חסין",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "superficial",
+        "translation": "superficiel",
+        "note": "héb. : שטחי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "susceptible",
+        "translation": "sensible (à), exposé (à)",
+        "note": "héb. : רגיש, חשוף",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "tangible",
+        "translation": "tangible, concret",
+        "note": "héb. : מוחשי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "abolish",
+        "translation": "abolir",
+        "note": "héb. : לבטל",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "aggravate",
+        "translation": "aggraver",
+        "note": "héb. : להחמיר",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "circumvent",
+        "translation": "contourner",
+        "note": "héb. : לעקוף",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "condone",
+        "translation": "fermer les yeux sur, tolérer",
+        "note": "héb. : להעלים עין מ, להשלים עם",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "curtail",
+        "translation": "réduire, restreindre",
+        "note": "héb. : לקצץ, לצמצם",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "deplete",
+        "translation": "épuiser",
+        "note": "héb. : לדלדל, לרוקן",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "discern",
+        "translation": "discerner, distinguer",
+        "note": "héb. : להבחין",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "embrace",
+        "translation": "adopter, accepter",
+        "note": "héb. : לאמץ",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "endure",
+        "translation": "endurer, supporter",
+        "note": "héb. : לסבול, לשאת",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "augment",
+        "translation": "augmenter, accroître",
+        "note": "héb. : להגדיל, להגביר",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "facilitate",
+        "translation": "faciliter",
+        "note": "héb. : להקל, לסייע",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "infer",
+        "translation": "déduire, conclure",
+        "note": "héb. : להסיק",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "oppress",
+        "translation": "opprimer",
+        "note": "héb. : לדכא",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "undergo",
+        "translation": "subir",
+        "note": "héb. : לעבור, לחוות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "vindicate",
+        "translation": "justifier, disculper",
+        "note": "héb. : להצדיק, לזכות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "affluence",
+        "translation": "richesse, opulence",
+        "note": "héb. : שפע, עושר",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "autonomy",
+        "translation": "autonomie",
+        "note": "héb. : עצמאות, אוטונומיה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "contempt",
+        "translation": "mépris",
+        "note": "héb. : בוז",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "deficiency",
+        "translation": "carence, insuffisance",
+        "note": "héb. : ליקוי, חוסר",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "deterrent",
+        "translation": "élément dissuasif, dissuasion",
+        "note": "héb. : גורם מרתיע, הרתעה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "fallacy",
+        "translation": "sophisme, idée fausse",
+        "note": "héb. : כשל, טעות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "impetus",
+        "translation": "élan, impulsion",
+        "note": "héb. : תנופה, דחף",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "inception",
+        "translation": "début, commencement, création",
+        "note": "héb. : ראשית, הקמה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "legacy",
+        "translation": "héritage, legs",
+        "note": "héb. : מורשת",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "precedent",
+        "translation": "précédent",
+        "note": "héb. : תקדים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "proponent",
+        "translation": "partisan, défenseur",
+        "note": "héb. : תומך, מצדד",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "skepticism",
+        "translation": "scepticisme",
+        "note": "héb. : ספקנות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "inadvertently",
+        "translation": "par inadvertance, involontairement",
+        "note": "héb. : בשוגג, בטעות",
+        "tags": [
+          "adverbe"
+        ]
+      },
+      {
+        "word": "arguably",
+        "translation": "on peut dire que, on peut soutenir que",
+        "note": "héb. : אפשר לטעון",
+        "tags": [
+          "adverbe"
+        ]
+      },
+      {
+        "word": "ostensibly",
+        "translation": "en apparence, soi-disant",
+        "note": "héb. : כביכול, לכאורה",
+        "tags": [
+          "adverbe"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amirnet-vocab-06-v1",
+    "title": "Amirnet — Vocabulaire 6",
+    "language": "Anglais / Français",
+    "exam": "amirnet",
+    "terms": [
+      {
+        "word": "versatile",
+        "translation": "polyvalent",
+        "note": "héb. : רב-גוני, רב-תכליתי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "prudent",
+        "translation": "prudent, avisé, judicieux",
+        "note": "héb. : נבון, שקול",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "scrupulous",
+        "translation": "scrupuleux, consciencieux",
+        "note": "héb. : מצפוני, קפדני",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "austere",
+        "translation": "austère, sévère",
+        "note": "héb. : סגפני, מחמיר",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "cogent",
+        "translation": "convaincant, pertinent",
+        "note": "héb. : משכנע",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "conspicuous",
+        "translation": "voyant, manifeste",
+        "note": "héb. : בולט, ניכר",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "credulous",
+        "translation": "crédule, naïf",
+        "note": "héb. : פתי, תמים",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "ephemeral",
+        "translation": "éphémère",
+        "note": "héb. : חולף, בן חלוף",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "erratic",
+        "translation": "irrégulier, imprévisible",
+        "note": "héb. : הפכפך, בלתי צפוי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "frivolous",
+        "translation": "frivole, futile",
+        "note": "héb. : קל דעת, שטחי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "gregarious",
+        "translation": "sociable, grégaire",
+        "note": "héb. : חברותי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "indigenous",
+        "translation": "indigène, autochtone",
+        "note": "héb. : ילידי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "innate",
+        "translation": "inné",
+        "note": "héb. : מולד",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "lucid",
+        "translation": "lucide, clair",
+        "note": "héb. : צלול, בהיר",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "mundane",
+        "translation": "banal, ordinaire",
+        "note": "héb. : יומיומי, שגרתי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "ubiquitous",
+        "translation": "omniprésent",
+        "note": "héb. : נמצא בכל מקום, נפוץ ביותר",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "tenacious",
+        "translation": "tenace, opiniâtre",
+        "note": "héb. : עיקש",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "voracious",
+        "translation": "vorace, insatiable",
+        "note": "héb. : רעבתני",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "zealous",
+        "translation": "zélé, fervent",
+        "note": "héb. : נלהב, מסור, קנאי",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "benign",
+        "translation": "bénin, inoffensif",
+        "note": "héb. : שפיר, לא מזיק",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "alienate",
+        "translation": "s'aliéner, éloigner",
+        "note": "héb. : להרחיק, לנכר",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "appease",
+        "translation": "apaiser",
+        "note": "héb. : לפייס, להרגיע",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "exacerbate",
+        "translation": "exacerber, envenimer",
+        "note": "héb. : להחריף",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "bolster",
+        "translation": "renforcer, consolider",
+        "note": "héb. : לחזק",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "corroborate",
+        "translation": "corroborer, confirmer",
+        "note": "héb. : לאשש",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "disparage",
+        "translation": "dénigrer, déprécier",
+        "note": "héb. : לזלזל, להשמיץ",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "elicit",
+        "translation": "susciter, obtenir",
+        "note": "héb. : לעורר, לחלץ",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "emulate",
+        "translation": "imiter, prendre modèle sur",
+        "note": "héb. : לחקות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "encroach",
+        "translation": "empiéter",
+        "note": "héb. : לפלוש, לחדור",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "impede",
+        "translation": "entraver, faire obstacle à",
+        "note": "héb. : לעכב, לבלום",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "proliferate",
+        "translation": "proliférer, se multiplier",
+        "note": "héb. : להתרבות, להתפשט",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "rectify",
+        "translation": "rectifier, corriger",
+        "note": "héb. : לתקן",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "relinquish",
+        "translation": "renoncer à, abandonner",
+        "note": "héb. : לוותר",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "scrutinize",
+        "translation": "examiner minutieusement, scruter",
+        "note": "héb. : לבחון בקפידה",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "supersede",
+        "translation": "remplacer, supplanter",
+        "note": "héb. : להחליף",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "adversity",
+        "translation": "adversité",
+        "note": "héb. : מצוקה, תלאות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "apathy",
+        "translation": "apathie, indifférence",
+        "note": "héb. : אדישות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "aversion",
+        "translation": "aversion, répugnance",
+        "note": "héb. : סלידה, רתיעה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "connotation",
+        "translation": "connotation",
+        "note": "héb. : קונוטציה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "dichotomy",
+        "translation": "dichotomie, opposition",
+        "note": "héb. : דיכוטומיה, ניגוד",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "dissent",
+        "translation": "désaccord, dissidence",
+        "note": "héb. : התנגדות, מחלוקת",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "euphemism",
+        "translation": "euphémisme",
+        "note": "héb. : לשון נקייה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "idiosyncrasy",
+        "translation": "particularité, idiosyncrasie",
+        "note": "héb. : ייחודיות, מוזרות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "paucity",
+        "translation": "rareté, insuffisance",
+        "note": "héb. : מיעוט, דלות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "premise",
+        "translation": "prémisse",
+        "note": "héb. : הנחת יסוד",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "ramification",
+        "translation": "ramification, répercussion",
+        "note": "héb. : השלכה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "stigma",
+        "translation": "stigmatisation, stigmate, opprobre",
+        "note": "héb. : סטיגמה, אות קלון",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "invariably",
+        "translation": "invariablement, toujours",
+        "note": "héb. : תמיד, בקביעות",
+        "tags": [
+          "adverbe"
+        ]
+      },
+      {
+        "word": "tacitly",
+        "translation": "tacitement",
+        "note": "héb. : במשתמע, בשתיקה",
+        "tags": [
+          "adverbe"
+        ]
+      },
+      {
+        "word": "vehemently",
+        "translation": "avec véhémence, vivement",
+        "note": "héb. : בתוקף, בלהט",
+        "tags": [
+          "adverbe"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amirnet-connecteurs-v1",
+    "title": "Amirnet — Connecteurs logiques",
+    "language": "Anglais / Français",
+    "exam": "amirnet",
+    "terms": [
+      {
+        "word": "however",
+        "translation": "cependant, toutefois",
+        "tags": [
+          "opposition"
+        ],
+        "example": "The drug reduced symptoms in mice; however, human trials showed no significant benefit.",
+        "note": "héb. : אולם · en tête de phrase suivi d'une virgule, ou entre deux virgules"
+      },
+      {
+        "word": "nevertheless",
+        "translation": "néanmoins",
+        "tags": [
+          "concession"
+        ],
+        "example": "The evidence was limited. Nevertheless, the committee approved the new policy.",
+        "note": "héb. : אף על פי כן · relie deux phrases, pas deux propositions sans ponctuation"
+      },
+      {
+        "word": "nonetheless",
+        "translation": "malgré tout, quand même",
+        "tags": [
+          "concession"
+        ],
+        "example": "The expedition faced severe storms; it nonetheless reached the summit on schedule.",
+        "note": "héb. : בכל זאת · synonyme de nevertheless"
+      },
+      {
+        "word": "whereas",
+        "translation": "tandis que, alors que",
+        "tags": [
+          "opposition"
+        ],
+        "example": "Urban populations are growing rapidly, whereas many rural areas are steadily losing residents.",
+        "note": "héb. : בעוד ש · oppose deux faits ; suivi d'une proposition"
+      },
+      {
+        "word": "on the other hand",
+        "translation": "d'un autre côté, par contre",
+        "tags": [
+          "opposition"
+        ],
+        "example": "Solar power is clean; on the other hand, it depends heavily on weather conditions.",
+        "note": "héb. : מצד שני · souvent annoncé par « on the one hand »"
+      },
+      {
+        "word": "by contrast",
+        "translation": "en revanche, par contraste",
+        "tags": [
+          "opposition"
+        ],
+        "example": "Northern regions receive heavy rainfall. By contrast, the southern plains remain dry most of the year.",
+        "note": "héb. : לעומת זאת"
+      },
+      {
+        "word": "yet",
+        "translation": "pourtant",
+        "tags": [
+          "concession"
+        ],
+        "example": "The theory is elegant, yet it fails to explain several key observations.",
+        "note": "héb. : אך · conjonction = « pourtant » ; ne pas confondre avec « not yet » (pas encore)"
+      },
+      {
+        "word": "conversely",
+        "translation": "inversement, à l'inverse",
+        "tags": [
+          "opposition"
+        ],
+        "example": "Higher interest rates tend to reduce borrowing; conversely, lower rates usually encourage it.",
+        "note": "héb. : ולהפך · inverse la relation qui vient d'être énoncée"
+      },
+      {
+        "word": "instead",
+        "translation": "au lieu de cela, à la place",
+        "tags": [
+          "opposition"
+        ],
+        "example": "The council did not build a new road; instead, it expanded public transport.",
+        "note": "héb. : במקום זאת · « instead of » + nom ou gérondif"
+      },
+      {
+        "word": "unlike",
+        "translation": "contrairement à, à la différence de",
+        "tags": [
+          "opposition"
+        ],
+        "example": "Unlike most mammals, bats are capable of sustained flight.",
+        "note": "héb. : בניגוד ל · suivi d'un nom, pas d'une proposition"
+      },
+      {
+        "word": "although",
+        "translation": "bien que",
+        "tags": [
+          "concession"
+        ],
+        "example": "Although the sample was small, the results were remarkably consistent.",
+        "note": "héb. : למרות ש · suivi d'une proposition ; pas de subjonctif, contrairement à « bien que »"
+      },
+      {
+        "word": "even though",
+        "translation": "alors même que",
+        "tags": [
+          "concession"
+        ],
+        "example": "Even though the bridge was inspected last year, engineers discovered serious cracks.",
+        "note": "héb. : אף על פי ש · fait réel ; ≠ even if (hypothèse)"
+      },
+      {
+        "word": "albeit",
+        "translation": "quoique, encore que",
+        "tags": [
+          "concession"
+        ],
+        "example": "The economy grew last quarter, albeit at a slower rate than expected.",
+        "note": "héb. : אם כי · suivi d'un adjectif, d'un adverbe ou d'un groupe nominal, pas d'une proposition complète"
+      },
+      {
+        "word": "despite",
+        "translation": "malgré",
+        "tags": [
+          "concession"
+        ],
+        "example": "Despite decades of research, the cause of the disease remains unknown.",
+        "note": "héb. : למרות · suivi d'un nom ou d'un gérondif ; jamais « despite of »"
+      },
+      {
+        "word": "in spite of",
+        "translation": "en dépit de",
+        "tags": [
+          "concession"
+        ],
+        "example": "In spite of strong opposition, the reform was passed by a narrow majority.",
+        "note": "héb. : על אף · toujours avec « of » ; suivi d'un nom ou d'un gérondif"
+      },
+      {
+        "word": "notwithstanding",
+        "translation": "nonobstant",
+        "tags": [
+          "concession"
+        ],
+        "example": "Notwithstanding its high cost, the vaccine program proved highly effective.",
+        "note": "héb. : חרף · registre très formel ; peut aussi suivre le nom"
+      },
+      {
+        "word": "regardless of",
+        "translation": "indépendamment de, quel que soit",
+        "tags": [
+          "concession"
+        ],
+        "example": "The law applies to all citizens, regardless of their income or background.",
+        "note": "héb. : ללא קשר ל · suivi d'un nom"
+      },
+      {
+        "word": "admittedly",
+        "translation": "certes, il faut reconnaître que",
+        "tags": [
+          "concession"
+        ],
+        "example": "Admittedly, the method is slow, but it produces far more accurate measurements.",
+        "note": "héb. : אמנם · concède un point avant de le nuancer (souvent suivi de « but »)"
+      },
+      {
+        "word": "because of",
+        "translation": "à cause de",
+        "tags": [
+          "cause"
+        ],
+        "example": "The flight was delayed because of heavy fog over the airport.",
+        "note": "héb. : בגלל · suivi d'un nom ; « because » seul est suivi d'une proposition"
+      },
+      {
+        "word": "due to",
+        "translation": "en raison de, dû à",
+        "tags": [
+          "cause"
+        ],
+        "example": "Crop yields fell sharply due to the prolonged drought.",
+        "note": "héb. : עקב · suivi d'un nom, pas d'une proposition"
+      },
+      {
+        "word": "owing to",
+        "translation": "du fait de",
+        "tags": [
+          "cause"
+        ],
+        "example": "Owing to a lack of funding, the excavation was suspended indefinitely.",
+        "note": "héb. : בשל · suivi d'un nom ; registre formel"
+      },
+      {
+        "word": "since",
+        "translation": "puisque, dès lors que",
+        "tags": [
+          "cause"
+        ],
+        "example": "Since the data were incomplete, the researchers postponed publication.",
+        "note": "héb. : מכיוון ש · attention : signifie aussi « depuis » (sens temporel)"
+      },
+      {
+        "word": "as",
+        "translation": "comme, vu que",
+        "tags": [
+          "cause"
+        ],
+        "example": "As the samples had been contaminated, the experiment had to be repeated.",
+        "note": "héb. : מאחר ש · polysémique : aussi « en tant que », « pendant que »"
+      },
+      {
+        "word": "given that",
+        "translation": "étant donné que",
+        "tags": [
+          "cause"
+        ],
+        "example": "Given that resources are limited, priorities must be set carefully.",
+        "note": "héb. : בהינתן ש · suivi d'une proposition"
+      },
+      {
+        "word": "in light of",
+        "translation": "à la lumière de, compte tenu de",
+        "tags": [
+          "cause"
+        ],
+        "example": "In light of the new findings, the guidelines were revised.",
+        "note": "héb. : לאור · suivi d'un nom"
+      },
+      {
+        "word": "therefore",
+        "translation": "donc, c'est pourquoi",
+        "tags": [
+          "conséquence"
+        ],
+        "example": "The metal expands when heated; therefore, gaps are left between railway tracks.",
+        "note": "héb. : לכן"
+      },
+      {
+        "word": "thus",
+        "translation": "ainsi",
+        "tags": [
+          "conséquence"
+        ],
+        "example": "The region lacks fresh water; thus, its agriculture depends entirely on irrigation.",
+        "note": "héb. : לפיכך · peut aussi être suivi d'un gérondif : « thus reducing… »"
+      },
+      {
+        "word": "hence",
+        "translation": "d'où, de là",
+        "tags": [
+          "conséquence"
+        ],
+        "example": "The manuscript was damaged by water, hence the missing pages.",
+        "note": "héb. : מכאן ש · souvent suivi directement d'un nom : « hence the delay »"
+      },
+      {
+        "word": "consequently",
+        "translation": "par conséquent",
+        "tags": [
+          "conséquence"
+        ],
+        "example": "The factory closed in 2019; consequently, unemployment in the town rose sharply.",
+        "note": "héb. : כתוצאה מכך · ≠ subsequently (par la suite)"
+      },
+      {
+        "word": "as a result",
+        "translation": "de ce fait, il en résulte que",
+        "tags": [
+          "conséquence"
+        ],
+        "example": "Forests were cleared for farmland. As a result, many species lost their habitat.",
+        "note": "héb. : בעקבות זאת · « as a result of » + nom = cause"
+      },
+      {
+        "word": "accordingly",
+        "translation": "en conséquence, de manière appropriée",
+        "tags": [
+          "conséquence"
+        ],
+        "example": "The climate is changing rapidly, and farmers must adapt their methods accordingly.",
+        "note": "héb. : בהתאם לכך · aussi « de manière appropriée » en fin de phrase"
+      },
+      {
+        "word": "thereby",
+        "translation": "ce faisant, par là même",
+        "tags": [
+          "conséquence"
+        ],
+        "example": "The city planted thousands of trees, thereby lowering summer temperatures.",
+        "note": "héb. : ובכך · suivi d'un gérondif : « thereby reducing… »"
+      },
+      {
+        "word": "moreover",
+        "translation": "de plus, qui plus est",
+        "tags": [
+          "ajout"
+        ],
+        "example": "The plan is too expensive; moreover, it ignores the needs of local residents.",
+        "note": "héb. : יתרה מזאת · ajoute un argument dans le même sens"
+      },
+      {
+        "word": "furthermore",
+        "translation": "en outre, par ailleurs",
+        "tags": [
+          "ajout"
+        ],
+        "example": "Exercise improves heart health. Furthermore, it has been linked to better memory.",
+        "note": "héb. : נוסף על כך"
+      },
+      {
+        "word": "in addition",
+        "translation": "en plus, de surcroît",
+        "tags": [
+          "ajout"
+        ],
+        "example": "The plant is used in medicine. In addition, it is valued as a source of fibre.",
+        "note": "héb. : בנוסף · « in addition to » + nom ou gérondif"
+      },
+      {
+        "word": "besides",
+        "translation": "d'ailleurs, outre",
+        "tags": [
+          "ajout"
+        ],
+        "example": "Besides being cheaper, digital archives are much easier to search.",
+        "note": "héb. : מלבד, חוץ מזה · ≠ beside (à côté de)"
+      },
+      {
+        "word": "not only... but also",
+        "translation": "non seulement... mais aussi",
+        "tags": [
+          "ajout"
+        ],
+        "example": "The discovery not only changed biology but also influenced philosophy.",
+        "note": "héb. : לא רק... אלא גם · inversion si « not only » ouvre la phrase : « Not only did… »"
+      },
+      {
+        "word": "unless",
+        "translation": "à moins que, sauf si",
+        "tags": [
+          "condition"
+        ],
+        "example": "The species will disappear unless its habitat is protected.",
+        "note": "héb. : אלא אם כן · = if… not ; ne pas ajouter de négation après"
+      },
+      {
+        "word": "provided that",
+        "translation": "à condition que, pourvu que",
+        "tags": [
+          "condition"
+        ],
+        "example": "Participants may withdraw at any time, provided that they inform the researchers.",
+        "note": "héb. : בתנאי ש · = only if"
+      },
+      {
+        "word": "as long as",
+        "translation": "tant que",
+        "tags": [
+          "condition"
+        ],
+        "example": "The structure will remain stable as long as the foundations stay dry.",
+        "note": "héb. : כל עוד · condition qui dure dans le temps"
+      },
+      {
+        "word": "otherwise",
+        "translation": "sinon, faute de quoi",
+        "tags": [
+          "condition"
+        ],
+        "example": "Samples must be kept frozen; otherwise, the proteins will degrade.",
+        "note": "héb. : אחרת · introduit ce qui arrive si la condition n'est pas remplie"
+      },
+      {
+        "word": "even if",
+        "translation": "même si",
+        "tags": [
+          "condition"
+        ],
+        "example": "Even if emissions stopped today, temperatures would continue to rise for decades.",
+        "note": "héb. : גם אם · hypothèse ; ≠ even though (fait réel)"
+      },
+      {
+        "word": "in case",
+        "translation": "au cas où",
+        "tags": [
+          "condition"
+        ],
+        "example": "The team stored extra supplies in case the road became impassable.",
+        "note": "héb. : למקרה ש · précaution (au cas où) ; ≠ if"
+      },
+      {
+        "word": "for instance",
+        "translation": "par exemple",
+        "tags": [
+          "illustration"
+        ],
+        "example": "Some metals, for instance copper, conduct electricity extremely well.",
+        "note": "héb. : לדוגמה · = for example"
+      },
+      {
+        "word": "such as",
+        "translation": "tel que, telle que",
+        "tags": [
+          "illustration"
+        ],
+        "example": "Renewable sources such as wind and solar are becoming cheaper every year.",
+        "note": "héb. : כגון · introduit des exemples ; suivi d'un nom"
+      },
+      {
+        "word": "namely",
+        "translation": "à savoir",
+        "tags": [
+          "illustration"
+        ],
+        "example": "The study focused on two factors, namely diet and sleep.",
+        "note": "héb. : דהיינו · nomme précisément ce qui vient d'être annoncé"
+      },
+      {
+        "word": "that is",
+        "translation": "c'est-à-dire",
+        "tags": [
+          "reformulation"
+        ],
+        "example": "The patients were asymptomatic, that is, they showed no visible signs of illness.",
+        "note": "héb. : כלומר · abrégé « i.e. » à l'écrit"
+      },
+      {
+        "word": "in other words",
+        "translation": "autrement dit, en d'autres termes",
+        "tags": [
+          "reformulation"
+        ],
+        "example": "The results were not statistically significant; in other words, they may be due to chance.",
+        "note": "héb. : במילים אחרות · reformule : signal typique des questions de restatement"
+      },
+      {
+        "word": "likewise",
+        "translation": "de même",
+        "tags": [
+          "comparaison"
+        ],
+        "example": "Children learn languages by imitation; likewise, young birds learn songs by copying adults.",
+        "note": "héb. : כך גם, באותו אופן · aussi en fin de phrase : « did likewise »"
+      },
+      {
+        "word": "similarly",
+        "translation": "de façon similaire, pareillement",
+        "tags": [
+          "comparaison"
+        ],
+        "example": "Bees communicate through movement. Similarly, some ants use touch to share information.",
+        "note": "héb. : באופן דומה"
+      },
+      {
+        "word": "just as",
+        "translation": "tout comme",
+        "tags": [
+          "comparaison"
+        ],
+        "example": "Just as muscles weaken without use, cognitive skills decline without practice.",
+        "note": "héb. : בדיוק כפי ש · suivi d'une proposition"
+      },
+      {
+        "word": "subsequently",
+        "translation": "par la suite, ultérieurement",
+        "tags": [
+          "temps"
+        ],
+        "example": "The paper was criticized at first but was subsequently confirmed by other laboratories.",
+        "note": "héb. : לאחר מכן · sens temporel ; ≠ consequently (par conséquent)"
+      },
+      {
+        "word": "meanwhile",
+        "translation": "pendant ce temps, entre-temps",
+        "tags": [
+          "temps"
+        ],
+        "example": "Prices rose steadily; meanwhile, wages remained almost unchanged.",
+        "note": "héb. : בינתיים · souligne souvent un contraste entre deux faits simultanés"
+      }
+    ]
+  },
+  {
+    "id": "amirnet-phrases-01-v1",
+    "title": "Amirnet — Phrases à compléter 1",
+    "language": "Anglais / Français",
+    "exam": "amirnet",
+    "terms": [
+      {
+        "word": "abundant",
+        "translation": "Although fresh water is ____ in the northern provinces, the southern regions suffer from chronic droughts that threaten local agriculture.",
+        "note": "fr. : abondant · héb. : שופע"
+      },
+      {
+        "word": "reluctant",
+        "translation": "Many patients remain ____ to undergo the new surgery, since its long-term risks have not yet been fully documented.",
+        "note": "fr. : réticent, peu disposé · héb. : אינם ששים"
+      },
+      {
+        "word": "inevitable",
+        "translation": "Because the coastal town was built on eroding cliffs, geologists warned that its collapse into the sea was ____, no matter what protective measures were taken.",
+        "note": "fr. : inévitable · héb. : בלתי נמנע"
+      },
+      {
+        "word": "plausible",
+        "translation": "Most historians now regard the theory as ____, since it is consistent with both the archaeological evidence and the written accounts of the period.",
+        "note": "fr. : plausible, vraisemblable · héb. : סביר"
+      },
+      {
+        "word": "tedious",
+        "translation": "Before computers existed, calculating planetary orbits by hand was so ____ that many young assistants quit the observatory out of sheer boredom.",
+        "note": "fr. : fastidieux, ennuyeux · héb. : מייגע"
+      },
+      {
+        "word": "ambiguous",
+        "translation": "The wording of the treaty was so ____ that each nation interpreted the very same clause in a completely different way.",
+        "note": "fr. : ambigu · héb. : דו משמעי"
+      },
+      {
+        "word": "meticulous",
+        "translation": "Unlike his predecessors, who recorded their data carelessly, the chemist was ____ in his work, checking every single measurement several times.",
+        "note": "fr. : méticuleux · héb. : קפדני"
+      },
+      {
+        "word": "fragile",
+        "translation": "Coral reefs are extremely ____ ecosystems: even a slight rise in water temperature can cause widespread damage within a few weeks.",
+        "note": "fr. : fragile · héb. : שביר"
+      },
+      {
+        "word": "undermined",
+        "translation": "Serious flaws in the sampling method ____ the study's conclusions, and the journal eventually decided to retract the article.",
+        "note": "fr. : a sapé, a fragilisé · héb. : ערערו"
+      },
+      {
+        "word": "mitigate",
+        "translation": "Engineers designed the sea wall to ____ the effects of storm surges, although they admitted that it could not eliminate the risk of flooding entirely.",
+        "note": "fr. : atténuer · héb. : למתן"
+      },
+      {
+        "word": "deteriorated",
+        "translation": "Despite intensive treatment, the patient's condition ____ steadily throughout the night, and the doctors were forced to operate before morning.",
+        "note": "fr. : s'est détérioré · héb. : הידרדר"
+      },
+      {
+        "word": "diminished",
+        "translation": "As the wolf population ____ from several hundred animals to fewer than twenty, the number of deer in the park grew dramatically.",
+        "note": "fr. : a diminué · héb. : פחתה"
+      },
+      {
+        "word": "enhance",
+        "translation": "Metalworkers added a small amount of carbon to the iron in order to ____ its strength, producing a material far harder than the original metal.",
+        "note": "fr. : améliorer, renforcer · héb. : לשפר"
+      },
+      {
+        "word": "abandoned",
+        "translation": "Facing repeated crop failures and severe winters, the settlers eventually ____ the colony and returned to their homeland by ship.",
+        "note": "fr. : ont abandonné · héb. : נטשו"
+      },
+      {
+        "word": "verify",
+        "translation": "Before publishing their results, the scientists repeated the experiment in a different laboratory to ____ that the original measurements were accurate.",
+        "note": "fr. : vérifier · héb. : לאמת"
+      },
+      {
+        "word": "thrive",
+        "translation": "Although cacti can survive long periods without water, they ____ only in well-drained soil that receives plenty of direct sunlight.",
+        "note": "fr. : prospérer, s'épanouir · héb. : לשגשג"
+      },
+      {
+        "word": "consensus",
+        "translation": "After decades of debate, there is now a broad ____ among climate scientists that human activity is the main cause of global warming.",
+        "note": "fr. : consensus · héb. : הסכמה רחבה"
+      },
+      {
+        "word": "drawback",
+        "translation": "The main advantage of the new battery is its low cost; its main ____ is that it takes nearly twelve hours to recharge completely.",
+        "note": "fr. : inconvénient · héb. : חיסרון"
+      },
+      {
+        "word": "incentive",
+        "translation": "To encourage households to install solar panels, the government offered a generous financial ____ in the form of reduced income taxes.",
+        "note": "fr. : incitation, mesure incitative · héb. : תמריץ"
+      },
+      {
+        "word": "hypothesis",
+        "translation": "The researchers proposed the ____ that sleep helps consolidate memories, and then designed a series of experiments to test whether it was correct.",
+        "note": "fr. : hypothèse · héb. : השערה"
+      },
+      {
+        "word": "shortage",
+        "translation": "A severe ____ of qualified nurses has forced many rural hospitals to close entire wards and send their patients to distant cities.",
+        "note": "fr. : pénurie · héb. : מחסור"
+      },
+      {
+        "word": "obstacle",
+        "translation": "For many rare diseases, a lack of research funding remains the main ____ standing in the way of an effective cure.",
+        "note": "fr. : obstacle · héb. : מכשול"
+      },
+      {
+        "word": "deliberately",
+        "translation": "The fire was not an accident; investigators concluded that someone had ____ set it in order to collect the insurance money.",
+        "note": "fr. : délibérément, exprès · héb. : במכוון"
+      },
+      {
+        "word": "gradually",
+        "translation": "Rather than appearing suddenly, the symptoms of the disease develop ____ over several years, which makes early diagnosis particularly difficult.",
+        "note": "fr. : progressivement · héb. : בהדרגה"
+      },
+      {
+        "word": "rarely",
+        "translation": "Because the comet passes near the Sun only about once a century, astronomers have ____ had the opportunity to study it directly.",
+        "note": "fr. : rarement · héb. : לעיתים רחוקות"
+      }
+    ]
+  },
+  {
+    "id": "amirnet-phrases-02-v1",
+    "title": "Amirnet — Phrases à compléter 2",
+    "language": "Anglais / Français",
+    "exam": "amirnet",
+    "terms": [
+      {
+        "word": "scarce",
+        "translation": "During the war, basic goods such as sugar and fuel became so ____ that the government introduced strict rationing for every household.",
+        "note": "fr. : rare, insuffisant · héb. : מועט, נדיר"
+      },
+      {
+        "word": "prevalent",
+        "translation": "Vitamin D deficiency is far more ____ in northern countries, where people receive very little sunlight during the long winter months.",
+        "note": "fr. : répandu, courant · héb. : נפוץ"
+      },
+      {
+        "word": "obsolete",
+        "translation": "Within a few years of the smartphone's arrival, pagers were widely considered ____, since they could perform only a fraction of the functions users now expected.",
+        "note": "fr. : obsolète, dépassé · héb. : מיושן"
+      },
+      {
+        "word": "vulnerable",
+        "translation": "Because their immune systems are not fully developed, newborn infants are especially ____ to infections that healthy adults resist easily.",
+        "note": "fr. : vulnérable · héb. : פגיע"
+      },
+      {
+        "word": "reliable",
+        "translation": "Since the old thermometer often gave readings that differed by several degrees, the researchers replaced it with a more ____ instrument.",
+        "note": "fr. : fiable · héb. : אמין"
+      },
+      {
+        "word": "controversial",
+        "translation": "The proposal to build a dam across the valley proved highly ____, provoking fierce public debate between environmental groups and farmers who needed water.",
+        "note": "fr. : controversé · héb. : שנוי במחלוקת"
+      },
+      {
+        "word": "feasible",
+        "translation": "After a detailed survey, engineers concluded that a tunnel beneath the mountain was technically ____ but far too expensive for the available budget.",
+        "note": "fr. : réalisable, faisable · héb. : בר ביצוע"
+      },
+      {
+        "word": "hostile",
+        "translation": "Few plants can survive in the desert's ____ environment, where daytime temperatures can exceed forty-five degrees and rain may not fall for years.",
+        "note": "fr. : hostile · héb. : עוין"
+      },
+      {
+        "word": "accelerate",
+        "translation": "In industry, adding a catalyst can greatly ____ a chemical reaction, allowing products to form in minutes rather than in several hours.",
+        "note": "fr. : accélérer · héb. : להאיץ"
+      },
+      {
+        "word": "exacerbated",
+        "translation": "Instead of relieving the crisis, the sudden increase in interest rates only ____ the problem, pushing thousands more families into debt.",
+        "note": "fr. : a aggravé · héb. : החמירה"
+      },
+      {
+        "word": "advocated",
+        "translation": "For years, the economist ____ higher taxes on fuel, arguing that such a policy would reduce pollution and help fund public transport.",
+        "note": "fr. : a préconisé, a défendu · héb. : צידד ב"
+      },
+      {
+        "word": "emerged",
+        "translation": "Complex life on land ____ only after photosynthetic microorganisms had produced enough oxygen to form a protective ozone layer in the atmosphere.",
+        "note": "fr. : est apparue · héb. : הופיעו"
+      },
+      {
+        "word": "relies",
+        "translation": "Unlike most fish, the electric eel ____ on weak electrical signals, rather than on its eyesight, to navigate through muddy rivers.",
+        "note": "fr. : dépend de, s'appuie sur · héb. : מסתמך על"
+      },
+      {
+        "word": "reinforce",
+        "translation": "Teachers often use repetition to ____ new vocabulary, since students remember words much better when they encounter them several times.",
+        "note": "fr. : renforcer, consolider · héb. : לחזק"
+      },
+      {
+        "word": "dismissed",
+        "translation": "At first, most physicians ____ the idea that stomach ulcers could be caused by bacteria, but later research proved the theory correct.",
+        "note": "fr. : ont rejeté, ont écarté · héb. : דחו"
+      },
+      {
+        "word": "conceal",
+        "translation": "Some insects have evolved colours and shapes that help them ____ themselves among leaves, making them almost invisible to hungry predators.",
+        "note": "fr. : dissimuler, cacher · héb. : להסתיר, להסוות"
+      },
+      {
+        "word": "breakthrough",
+        "translation": "After years of failed experiments, the team finally achieved a major ____ when they found a compound that could kill drug-resistant bacteria.",
+        "note": "fr. : percée, avancée décisive · héb. : פריצת דרך"
+      },
+      {
+        "word": "bias",
+        "translation": "To avoid ____, the researchers did not know which participants had received the real drug and which had received a placebo.",
+        "note": "fr. : biais, parti pris · héb. : הטיה"
+      },
+      {
+        "word": "decline",
+        "translation": "The steady ____ in birth rates across Europe means that a shrinking workforce will have to support a growing number of retirees.",
+        "note": "fr. : déclin, baisse · héb. : ירידה"
+      },
+      {
+        "word": "burden",
+        "translation": "Caring for elderly relatives places a heavy financial and emotional ____ on many families, especially those with limited incomes.",
+        "note": "fr. : fardeau, charge · héb. : נטל"
+      },
+      {
+        "word": "insight",
+        "translation": "Studying identical twins raised apart has given psychologists valuable ____ into how much personality is shaped by genes rather than environment.",
+        "note": "fr. : éclairage, compréhension · héb. : תובנה"
+      },
+      {
+        "word": "threat",
+        "translation": "Invasive species pose a serious ____ to native wildlife, since they often compete for food and have no natural predators in their new habitat.",
+        "note": "fr. : menace · héb. : איום"
+      },
+      {
+        "word": "inadvertently",
+        "translation": "While trying to develop a strong new adhesive, the chemist ____ created a weak glue that could be removed and reused many times.",
+        "note": "fr. : par inadvertance, sans le vouloir · héb. : בשוגג"
+      },
+      {
+        "word": "temporarily",
+        "translation": "The museum was ____ closed for renovations but reopened to the public six months later with an entirely new wing.",
+        "note": "fr. : temporairement · héb. : זמנית"
+      },
+      {
+        "word": "predominantly",
+        "translation": "Although the city's population is still ____ young, a growing number of retirees have moved there in recent years.",
+        "note": "fr. : majoritairement, principalement · héb. : בעיקר"
+      }
+    ]
+  },
+  {
+    "id": "yael-connecteurs-v1",
+    "title": "YAEL — Connecteurs logiques",
+    "language": "Hébreu / Français",
+    "exam": "yael",
+    "terms": [
+      {
+        "word": "אולם",
+        "translation": "cependant",
+        "tags": [
+          "opposition"
+        ],
+        "example": "הניסוי הראשון הצליח; אולם ניסויים מאוחרים יותר לא הצליחו לשחזר את תוצאותיו.",
+        "note": "registre soutenu de אבל, souvent en tête de proposition"
+      },
+      {
+        "word": "ברם",
+        "translation": "toutefois",
+        "tags": [
+          "opposition"
+        ],
+        "example": "הרעיון מבטיח, ברם יישומו כרוך בקשיים טכניים רבים.",
+        "note": "registre très soutenu, synonyme de אולם"
+      },
+      {
+        "word": "לעומת זאת",
+        "translation": "en revanche, par contre",
+        "tags": [
+          "opposition"
+        ],
+        "example": "בערים הגדולות ירד שיעור הילודה; בפריפריה, לעומת זאת, הוא נותר יציב.",
+        "note": "oppose deux faits, souvent entre virgules"
+      },
+      {
+        "word": "בניגוד ל",
+        "translation": "contrairement à",
+        "tags": [
+          "opposition"
+        ],
+        "example": "בניגוד לסברה הרווחת, רוב החרקים אינם מזיקים לאדם.",
+        "note": "suivi d'un nom : בניגוד לציפיות"
+      },
+      {
+        "word": "אלא",
+        "translation": "mais plutôt, mais bien",
+        "tags": [
+          "opposition"
+        ],
+        "example": "הבעיה איננה טכנית, אלא חברתית ביסודה.",
+        "note": "après une négation : לא X אלא Y (pas X, mais Y)"
+      },
+      {
+        "word": "בעוד ש",
+        "translation": "alors que",
+        "tags": [
+          "opposition"
+        ],
+        "example": "בעוד שהצפון נהנה מגשמים רבים, הדרום סובל מבצורת ממושכת.",
+        "note": "oppose deux faits simultanés ; ש se colle au mot suivant"
+      },
+      {
+        "word": "ואילו",
+        "translation": "tandis que",
+        "tags": [
+          "opposition"
+        ],
+        "example": "הגברים העדיפו את השיטה הראשונה, ואילו הנשים העדיפו את השנייה.",
+        "note": "oppose deux sujets, en milieu de phrase"
+      },
+      {
+        "word": "אף על פי ש",
+        "translation": "bien que",
+        "tags": [
+          "concession"
+        ],
+        "example": "אף על פי שהניסוי נכשל, החוקרים הפיקו ממנו לקחים חשובים.",
+        "note": "suivi d'une proposition (verbe conjugué)"
+      },
+      {
+        "word": "אם כי",
+        "translation": "quoique, encore que",
+        "tags": [
+          "concession"
+        ],
+        "example": "התוכנית הצליחה, אם כי לא השיגה את כל יעדיה.",
+        "note": "nuance l'affirmation qui précède"
+      },
+      {
+        "word": "למרות",
+        "translation": "malgré",
+        "tags": [
+          "concession"
+        ],
+        "example": "למרות הקשיים הכלכליים, העירייה הרחיבה את שירותי הרווחה.",
+        "note": "suivi d'un nom ; למרות ש + proposition"
+      },
+      {
+        "word": "חרף",
+        "translation": "en dépit de",
+        "tags": [
+          "concession"
+        ],
+        "example": "חרף התנגדות התושבים, הוחלט להקים את המפעל בשולי העיר.",
+        "note": "registre soutenu de למרות, suivi d'un nom"
+      },
+      {
+        "word": "עם זאת",
+        "translation": "néanmoins, malgré cela",
+        "tags": [
+          "concession",
+          "opposition"
+        ],
+        "example": "השיטה יקרה; עם זאת, היא חוסכת זמן רב.",
+        "note": "concède un point puis le nuance"
+      },
+      {
+        "word": "משום ש",
+        "translation": "parce que",
+        "tags": [
+          "cause"
+        ],
+        "example": "הפרויקט נדחה משום שלא נמצא לו מימון מתאים.",
+        "note": "ש se colle au mot suivant : משום שלא"
+      },
+      {
+        "word": "מאחר ש",
+        "translation": "puisque, étant donné que",
+        "tags": [
+          "cause"
+        ],
+        "example": "מאחר שהנתונים חלקיים, אין להסיק מהם מסקנות נחרצות.",
+        "note": "souvent en tête de phrase"
+      },
+      {
+        "word": "הואיל ו",
+        "translation": "attendu que, vu que",
+        "tags": [
+          "cause"
+        ],
+        "example": "הואיל והחוק אינו מתייחס למקרה זה, ההכרעה נתונה לשופט.",
+        "note": "registre juridique très soutenu ; ו se colle au mot suivant"
+      },
+      {
+        "word": "שכן",
+        "translation": "car",
+        "tags": [
+          "cause"
+        ],
+        "example": "הניסוי הופסק, שכן התברר שהציוד אינו תקין.",
+        "note": "introduit la justification après la principale ; homographe de « voisin »"
+      },
+      {
+        "word": "עקב",
+        "translation": "en raison de",
+        "tags": [
+          "cause"
+        ],
+        "example": "הטיסה בוטלה עקב תנאי מזג אוויר קשים.",
+        "note": "suivi d'un nom"
+      },
+      {
+        "word": "בזכות",
+        "translation": "grâce à",
+        "tags": [
+          "cause"
+        ],
+        "example": "בזכות התרומה הנדיבה הוקם בכפר מרכז קהילתי חדש.",
+        "note": "cause positive ; pour une cause négative : בגלל, עקב"
+      },
+      {
+        "word": "בעקבות",
+        "translation": "à la suite de",
+        "tags": [
+          "cause",
+          "temps"
+        ],
+        "example": "בעקבות פרסום הדוח, נפתחה חקירה רשמית.",
+        "note": "suivi d'un nom"
+      },
+      {
+        "word": "לאור",
+        "translation": "à la lumière de, compte tenu de",
+        "tags": [
+          "cause"
+        ],
+        "example": "לאור הממצאים החדשים, הוועדה תבחן מחדש את המלצותיה.",
+        "note": "suivi d'un nom"
+      },
+      {
+        "word": "לפיכך",
+        "translation": "par conséquent",
+        "tags": [
+          "conséquence"
+        ],
+        "example": "הביקוש לדירות עלה; לפיכך עלו גם מחיריהן.",
+        "note": "registre soutenu de לכן"
+      },
+      {
+        "word": "על כן",
+        "translation": "c'est pourquoi",
+        "tags": [
+          "conséquence"
+        ],
+        "example": "המים במאגר מזוהמים, ועל כן נאסר השימוש בהם לשתייה.",
+        "note": "synonyme soutenu de לכן"
+      },
+      {
+        "word": "אי לכך",
+        "translation": "en conséquence",
+        "tags": [
+          "conséquence"
+        ],
+        "example": "הבקשה הוגשה באיחור; אי לכך, היא נדחתה.",
+        "note": "registre administratif très soutenu"
+      },
+      {
+        "word": "כתוצאה מכך",
+        "translation": "de ce fait",
+        "tags": [
+          "conséquence"
+        ],
+        "example": "הגשמים פסקו מוקדם; כתוצאה מכך, היבול היה דל במיוחד.",
+        "note": "כתוצאה מ + nom = par suite de"
+      },
+      {
+        "word": "אפוא",
+        "translation": "donc",
+        "tags": [
+          "conséquence"
+        ],
+        "example": "הממצאים עקביים; אין אפוא סיבה לפקפק בהם.",
+        "note": "jamais en tête de phrase, placé après le verbe ou le sujet"
+      },
+      {
+        "word": "כך ש",
+        "translation": "si bien que, de sorte que (résultat)",
+        "tags": [
+          "conséquence"
+        ],
+        "example": "הכביש הורחב, כך שזמן הנסיעה התקצר במחצית.",
+        "note": "introduit le résultat d'une action"
+      },
+      {
+        "word": "יתר על כן",
+        "translation": "de plus, qui plus est",
+        "tags": [
+          "ajout"
+        ],
+        "example": "השיטה זולה; יתר על כן, היא ידידותית לסביבה.",
+        "note": "ajoute un argument plus fort, dans le même sens"
+      },
+      {
+        "word": "זאת ועוד",
+        "translation": "en outre",
+        "tags": [
+          "ajout"
+        ],
+        "example": "הדירה מרווחת; זאת ועוד, היא קרובה לתחבורה ציבורית.",
+        "note": "synonyme de יתר על כן"
+      },
+      {
+        "word": "בנוסף ל",
+        "translation": "en plus de",
+        "tags": [
+          "ajout"
+        ],
+        "example": "בנוסף למשכורת, העובדים זכאים למענק שנתי.",
+        "note": "suivi d'un nom ; בנוסף לכך = de plus"
+      },
+      {
+        "word": "כמו כן",
+        "translation": "de même, également",
+        "tags": [
+          "ajout"
+        ],
+        "example": "הוועדה המליצה להעלות את השכר; כמו כן, היא הציעה לקצר את שעות העבודה.",
+        "note": "ajoute un élément de même nature"
+      },
+      {
+        "word": "לא זו בלבד ש… אלא",
+        "translation": "non seulement (…) mais aussi",
+        "tags": [
+          "ajout"
+        ],
+        "example": "לא זו בלבד שהתרופה יעילה, אלא שהיא גם זולה מאוד.",
+        "note": "structure en deux temps : לא זו בלבד ש…, אלא ש… גם"
+      },
+      {
+        "word": "מלבד",
+        "translation": "à part, hormis",
+        "tags": [
+          "ajout"
+        ],
+        "example": "מלבד הרופאים, השתתפו בכנס גם אחיות ופיזיותרפיסטים.",
+        "note": "avec גם : en plus de ; sans גם : sauf"
+      },
+      {
+        "word": "לרבות",
+        "translation": "y compris",
+        "tags": [
+          "ajout"
+        ],
+        "example": "כל העובדים, לרבות עובדים זמניים, יקבלו את ההטבה.",
+        "note": "suivi d'un nom ; registre soutenu de כולל"
+      },
+      {
+        "word": "כלומר",
+        "translation": "c'est-à-dire",
+        "tags": [
+          "reformulation"
+        ],
+        "example": "שיעור האבטלה הגיע לעשרה אחוזים, כלומר אחד מכל עשרה עובדים מובטל.",
+        "note": "reformule ou précise ce qui précède"
+      },
+      {
+        "word": "דהיינו",
+        "translation": "à savoir",
+        "tags": [
+          "reformulation"
+        ],
+        "example": "המחקר התמקד בקבוצה אחת, דהיינו בני נוער בגיל ההתבגרות.",
+        "note": "registre soutenu de כלומר"
+      },
+      {
+        "word": "במילים אחרות",
+        "translation": "en d'autres termes",
+        "tags": [
+          "reformulation"
+        ],
+        "example": "ההכנסות ירדו וההוצאות עלו; במילים אחרות, החברה מפסידה כסף.",
+        "note": "reformule plus simplement"
+      },
+      {
+        "word": "כגון",
+        "translation": "tel que",
+        "tags": [
+          "illustration"
+        ],
+        "example": "מחלות כרוניות, כגון סוכרת ויתר לחץ דם, נפוצות בגיל המבוגר.",
+        "note": "introduit des exemples, suivi d'un nom"
+      },
+      {
+        "word": "למשל",
+        "translation": "par exemple",
+        "tags": [
+          "illustration"
+        ],
+        "example": "חלק מבעלי החיים, למשל העטלפים, מתמצאים בחושך באמצעות הד.",
+        "note": "peut se placer en milieu de phrase"
+      },
+      {
+        "word": "בהתאם ל",
+        "translation": "conformément à",
+        "tags": [
+          "comparaison"
+        ],
+        "example": "המענקים יחולקו בהתאם לקריטריונים שנקבעו מראש.",
+        "note": "suivi d'un nom : בהתאם להוראות"
+      },
+      {
+        "word": "בדומה ל",
+        "translation": "à l'instar de, comme",
+        "tags": [
+          "comparaison"
+        ],
+        "example": "בדומה לבני אדם, גם קופים משתמשים בכלים פשוטים.",
+        "note": "suivi d'un nom"
+      },
+      {
+        "word": "בהשוואה ל",
+        "translation": "par rapport à, en comparaison de",
+        "tags": [
+          "comparaison"
+        ],
+        "example": "בהשוואה לשנה שעברה, מספר המבקרים במוזיאון גדל בעשרים אחוזים.",
+        "note": "suivi d'un nom"
+      },
+      {
+        "word": "ככל ש",
+        "translation": "plus (…) plus",
+        "tags": [
+          "comparaison"
+        ],
+        "example": "ככל שהטמפרטורה עולה, כך גדלה צריכת החשמל.",
+        "note": "souvent en couple : ככל ש… כך…"
+      },
+      {
+        "word": "אילו",
+        "translation": "si (irréel)",
+        "tags": [
+          "condition"
+        ],
+        "example": "אילו נקטה הממשלה צעדים מוקדם יותר, ניתן היה למנוע את המשבר.",
+        "note": "condition irréelle : passé, puis היה dans la principale"
+      },
+      {
+        "word": "אלמלא",
+        "translation": "n'eût été, si ce n'était, sans",
+        "tags": [
+          "condition"
+        ],
+        "example": "אלמלא עזרת המתנדבים, הפרויקט לא היה מסתיים במועד.",
+        "note": "condition irréelle négative (sans X…), suivi d'un nom ou d'un verbe"
+      },
+      {
+        "word": "בתנאי ש",
+        "translation": "à condition que",
+        "tags": [
+          "condition"
+        ],
+        "example": "ההלוואה תאושר בתנאי שהמבקש יציג ערבויות מתאימות.",
+        "note": "suivi du futur"
+      },
+      {
+        "word": "אלא אם כן",
+        "translation": "à moins que",
+        "tags": [
+          "condition"
+        ],
+        "example": "הישיבה תתקיים כמתוכנן, אלא אם כן תוכרז שביתה.",
+        "note": "suivi du futur ; ne pas confondre avec אלא seul"
+      },
+      {
+        "word": "כאשר",
+        "translation": "lorsque, quand",
+        "tags": [
+          "temps"
+        ],
+        "example": "כאשר המים מגיעים למאה מעלות, הם מתחילים לרתוח.",
+        "note": "registre soutenu de כש (collé au verbe)"
+      },
+      {
+        "word": "בטרם",
+        "translation": "avant que",
+        "tags": [
+          "temps"
+        ],
+        "example": "יש לקרוא את ההוראות בעיון בטרם ניגשים לניסוי.",
+        "note": "registre soutenu de לפני ש"
+      },
+      {
+        "word": "לאחר ש",
+        "translation": "après que",
+        "tags": [
+          "temps"
+        ],
+        "example": "לאחר שהתקבלו התוצאות, פורסם דוח מסכם.",
+        "note": "registre soutenu de אחרי ש"
+      },
+      {
+        "word": "בד בבד",
+        "translation": "parallèlement, en même temps",
+        "tags": [
+          "temps"
+        ],
+        "example": "בד בבד עם הרחבת הכביש, נבנה מסלול לאופניים.",
+        "note": "souvent suivi de עם + nom"
+      },
+      {
+        "word": "על מנת ש",
+        "translation": "afin que",
+        "tags": [
+          "but"
+        ],
+        "example": "המורה חזר על ההסבר, על מנת שכל התלמידים יבינו אותו.",
+        "note": "suivi du futur ; על מנת + infinitif = afin de"
+      },
+      {
+        "word": "כדי",
+        "translation": "pour, afin de",
+        "tags": [
+          "but"
+        ],
+        "example": "כדי לצמצם את זיהום האוויר, הוגבלה התנועה במרכז העיר.",
+        "note": "suivi d'un infinitif ; כדי ש + futur"
+      },
+      {
+        "word": "במטרה",
+        "translation": "dans le but de",
+        "tags": [
+          "but"
+        ],
+        "example": "העירייה פתחה מרכז הדרכה במטרה לעודד יזמות מקומית.",
+        "note": "suivi d'un infinitif : במטרה לשפר"
+      },
+      {
+        "word": "לשם",
+        "translation": "en vue de",
+        "tags": [
+          "but"
+        ],
+        "example": "לשם השוואה, נבדקה גם קבוצת ביקורת.",
+        "note": "suivi d'un nom : לשם השוואה, לשם כך"
+      }
+    ]
+  },
+  {
+    "id": "yael-verbes-prepositions-v1",
+    "title": "YAEL — Verbes et prépositions",
+    "language": "Hébreu / Français",
+    "exam": "yael",
+    "terms": [
+      {
+        "word": "להתמודד עם",
+        "translation": "faire face à, affronter",
+        "tags": [
+          "hitpa'el"
+        ],
+        "note": "racine : מ־ד־ד",
+        "example": "מערכת הבריאות נאלצת להתמודד עם מחסור חמור ברופאים."
+      },
+      {
+        "word": "לנבוע מ",
+        "translation": "découler de, provenir de",
+        "tags": [
+          "pa'al"
+        ],
+        "note": "racine : נ־ב־ע",
+        "example": "רבות מהמחלות האלה נובעות מתזונה לקויה."
+      },
+      {
+        "word": "להצביע על",
+        "translation": "indiquer, montrer",
+        "tags": [
+          "hif'il"
+        ],
+        "note": "racine : צ־ב־ע",
+        "example": "הנתונים מצביעים על ירידה בשיעור העישון."
+      },
+      {
+        "word": "להתייחס ל",
+        "translation": "se rapporter à, se référer à",
+        "tags": [
+          "hitpa'el"
+        ],
+        "note": "racine : י־ח־ס",
+        "example": "המאמר מתייחס לשינויים שחלו בשוק העבודה."
+      },
+      {
+        "word": "להשפיע על",
+        "translation": "influer sur, influencer",
+        "tags": [
+          "hif'il"
+        ],
+        "note": "racine : ש־פ־ע",
+        "example": "מזג האוויר משפיע על מצב הרוח של בני אדם."
+      },
+      {
+        "word": "לתרום ל",
+        "translation": "contribuer à",
+        "tags": [
+          "pa'al"
+        ],
+        "note": "racine : ת־ר־ם",
+        "example": "שינה מספקת תורמת לבריאות הנפשית."
+      },
+      {
+        "word": "להסתמך על",
+        "translation": "se fier à, s'appuyer sur",
+        "tags": [
+          "hitpa'el"
+        ],
+        "note": "racine : ס־מ־ך",
+        "example": "הדוח מסתמך על נתונים שנאספו בעשור האחרון."
+      },
+      {
+        "word": "לחשוף ל",
+        "translation": "exposer à",
+        "tags": [
+          "pa'al"
+        ],
+        "note": "racine : ח־ש־ף",
+        "example": "אין לחשוף תינוקות לשמש ישירה."
+      },
+      {
+        "word": "להימנע מ",
+        "translation": "s'abstenir de, éviter (de)",
+        "tags": [
+          "nif'al"
+        ],
+        "note": "racine : מ־נ־ע",
+        "example": "מומלץ להימנע מצריכת סוכר מופרזת."
+      },
+      {
+        "word": "להיחשף ל",
+        "translation": "être exposé à",
+        "tags": [
+          "nif'al"
+        ],
+        "note": "racine : ח־ש־ף",
+        "example": "ילדים רבים נחשפים לתכנים אלימים ברשת."
+      },
+      {
+        "word": "להסתפק ב",
+        "translation": "se contenter de",
+        "tags": [
+          "hitpa'el"
+        ],
+        "note": "racine : ס־פ־ק",
+        "example": "החוקרים לא הסתפקו בתוצאות הראשוניות."
+      },
+      {
+        "word": "להתבסס על",
+        "translation": "reposer sur, être fondé sur",
+        "tags": [
+          "hitpa'el"
+        ],
+        "note": "racine : ב־ס־ס",
+        "example": "התיאוריה מתבססת על תצפיות שנמשכו שנים רבות."
+      },
+      {
+        "word": "להשתייך ל",
+        "translation": "appartenir à",
+        "tags": [
+          "hitpa'el"
+        ],
+        "note": "racine : ש־י־ך",
+        "example": "רוב המשתתפים משתייכים למעמד הביניים."
+      },
+      {
+        "word": "לעסוק ב",
+        "translation": "porter sur, traiter de (un sujet)",
+        "tags": [
+          "pa'al"
+        ],
+        "note": "racine : ע־ס־ק",
+        "example": "הספר עוסק בתולדות ההגירה לארץ."
+      },
+      {
+        "word": "להיאבק ב",
+        "translation": "lutter contre, combattre",
+        "tags": [
+          "nif'al"
+        ],
+        "note": "racine : א־ב־ק",
+        "example": "הארגון נאבק בעוני ובאפליה."
+      },
+      {
+        "word": "להתנגד ל",
+        "translation": "s'opposer à",
+        "tags": [
+          "hitpa'el"
+        ],
+        "note": "racine : נ־ג־ד",
+        "example": "רבים מהתושבים מתנגדים לתוכנית הבנייה."
+      },
+      {
+        "word": "לתמוך ב",
+        "translation": "soutenir, appuyer",
+        "tags": [
+          "pa'al"
+        ],
+        "note": "racine : ת־מ־ך",
+        "example": "הממצאים תומכים בהשערת החוקרים."
+      },
+      {
+        "word": "להוביל ל",
+        "translation": "mener à, conduire à",
+        "tags": [
+          "hif'il"
+        ],
+        "note": "racine : י־ב־ל",
+        "example": "הרפורמה הובילה לצמצום הפערים בחינוך."
+      },
+      {
+        "word": "לגרום ל",
+        "translation": "causer, provoquer",
+        "tags": [
+          "pa'al"
+        ],
+        "note": "racine : ג־ר־ם",
+        "example": "הסערה גרמה לנזק כבד לחקלאות."
+      },
+      {
+        "word": "להסתגל ל",
+        "translation": "s'adapter à",
+        "tags": [
+          "hitpa'el"
+        ],
+        "note": "racine : ס־ג־ל",
+        "example": "עולים חדשים נדרשים להסתגל לתרבות חדשה."
+      },
+      {
+        "word": "להשתתף ב",
+        "translation": "participer à, prendre part à",
+        "tags": [
+          "hitpa'el"
+        ],
+        "note": "racine : ש־ת־ף",
+        "example": "כאלף איש השתתפו בכנס השנתי."
+      },
+      {
+        "word": "להתמקד ב",
+        "translation": "se concentrer sur",
+        "tags": [
+          "hitpa'el"
+        ],
+        "note": "racine : מ־ק־ד",
+        "example": "המחקר מתמקד בהשפעות ארוכות הטווח של הלחץ."
+      },
+      {
+        "word": "לשלוט ב",
+        "translation": "maîtriser, contrôler",
+        "tags": [
+          "pa'al"
+        ],
+        "note": "racine : ש־ל־ט",
+        "example": "המועמדת שולטת בשלוש שפות."
+      },
+      {
+        "word": "להשוות ל",
+        "translation": "comparer à",
+        "tags": [
+          "hif'il"
+        ],
+        "note": "racine : ש־ו־ה",
+        "example": "אין להשוות את המצב הנוכחי למשבר הקודם."
+      },
+      {
+        "word": "להבחין בין",
+        "translation": "distinguer (entre)",
+        "tags": [
+          "hif'il"
+        ],
+        "note": "racine : ב־ח־ן",
+        "example": "חשוב להבחין בין עובדות לבין דעות."
+      },
+      {
+        "word": "להבחין ב",
+        "translation": "remarquer, percevoir",
+        "tags": [
+          "hif'il"
+        ],
+        "note": "racine : ב־ח־ן",
+        "example": "החוקרים הבחינו בשינוי חריג בהתנהגות הציפורים."
+      },
+      {
+        "word": "לזכות ב",
+        "translation": "obtenir, remporter",
+        "tags": [
+          "pa'al"
+        ],
+        "note": "racine : ז־כ־ה",
+        "example": "הסופרת זכתה בפרס ספרותי יוקרתי."
+      },
+      {
+        "word": "להיתקל ב",
+        "translation": "se heurter à, rencontrer",
+        "tags": [
+          "nif'al"
+        ],
+        "note": "racine : ת־ק־ל",
+        "example": "היזמים נתקלו בקשיים בירוקרטיים רבים."
+      },
+      {
+        "word": "להיעזר ב",
+        "translation": "recourir à, s'aider de",
+        "tags": [
+          "nif'al"
+        ],
+        "note": "racine : ע־ז־ר",
+        "example": "התלמידים רשאים להיעזר במילון במהלך הבחינה."
+      },
+      {
+        "word": "להתאים ל",
+        "translation": "convenir à, correspondre à",
+        "tags": [
+          "hif'il"
+        ],
+        "note": "racine : ת־א־ם",
+        "example": "התוכנית אינה מתאימה לצורכי האוכלוסייה המבוגרת."
+      },
+      {
+        "word": "לחתור ל",
+        "translation": "viser à, œuvrer pour",
+        "tags": [
+          "pa'al"
+        ],
+        "note": "racine : ח־ת־ר",
+        "example": "הארגון חותר לשוויון הזדמנויות בחינוך."
+      },
+      {
+        "word": "להתרחק מ",
+        "translation": "s'éloigner de",
+        "tags": [
+          "hitpa'el"
+        ],
+        "note": "racine : ר־ח־ק",
+        "example": "המפלגה התרחקה מעקרונותיה המקוריים."
+      },
+      {
+        "word": "להיפטר מ",
+        "translation": "se débarrasser de",
+        "tags": [
+          "nif'al"
+        ],
+        "note": "racine : פ־ט־ר",
+        "example": "קשה להיפטר מהרגלים ישנים."
+      },
+      {
+        "word": "לחשוד ב",
+        "translation": "soupçonner",
+        "tags": [
+          "pa'al"
+        ],
+        "note": "racine : ח־ש־ד",
+        "example": "המשטרה חושדת בעובד לשעבר."
+      },
+      {
+        "word": "להאשים ב",
+        "translation": "accuser (de)",
+        "tags": [
+          "hif'il"
+        ],
+        "note": "racine : א־ש־ם",
+        "example": "האופוזיציה האשימה את הממשלה בהזנחת הפריפריה."
+      },
+      {
+        "word": "להודות ב",
+        "translation": "avouer, admettre",
+        "tags": [
+          "hif'il"
+        ],
+        "note": "racine : י־ד־ה · ≠ להודות ל (remercier)",
+        "example": "השר הודה בטעות ומיהר לתקן אותה."
+      },
+      {
+        "word": "לפגוע ב",
+        "translation": "nuire à, porter atteinte à",
+        "tags": [
+          "pa'al"
+        ],
+        "note": "racine : פ־ג־ע",
+        "example": "זיהום האוויר פוגע בבריאות התושבים."
+      },
+      {
+        "word": "להגיב על",
+        "translation": "réagir à",
+        "tags": [
+          "hif'il"
+        ],
+        "note": "racine : ג־ו־ב",
+        "example": "הדובר סירב להגיב על הדיווחים."
+      },
+      {
+        "word": "לדון ב",
+        "translation": "débattre de, délibérer sur",
+        "tags": [
+          "pa'al"
+        ],
+        "note": "racine : ד־י־ן",
+        "example": "הכנסת תדון בהצעת החוק בשבוע הבא."
+      },
+      {
+        "word": "לוותר על",
+        "translation": "renoncer à",
+        "tags": [
+          "pi'el"
+        ],
+        "note": "racine : ו־ת־ר",
+        "example": "הצדדים לא היו מוכנים לוותר על דרישותיהם."
+      },
+      {
+        "word": "לטפל ב",
+        "translation": "s'occuper de, soigner",
+        "tags": [
+          "pi'el"
+        ],
+        "note": "racine : ט־פ־ל",
+        "example": "המחלקה מטפלת בפניות הציבור."
+      },
+      {
+        "word": "לפקפק ב",
+        "translation": "douter de",
+        "tags": [
+          "pi'el"
+        ],
+        "note": "racine : פ־ק־פ־ק",
+        "example": "מומחים רבים מפקפקים באמינות הסקר."
+      },
+      {
+        "word": "לצפות ל",
+        "translation": "s'attendre à",
+        "tags": [
+          "pi'el"
+        ],
+        "note": "racine : צ־פ־ה · ≠ לצפות ב (regarder)",
+        "example": "הכלכלנים מצפים לצמיחה מתונה בשנה הבאה."
+      },
+      {
+        "word": "להתחשב ב",
+        "translation": "tenir compte de",
+        "tags": [
+          "hitpa'el"
+        ],
+        "note": "racine : ח־ש־ב",
+        "example": "על המתכננים להתחשב בצורכי האוכלוסייה המקומית."
+      },
+      {
+        "word": "להסתייג מ",
+        "translation": "émettre des réserves sur, désapprouver",
+        "tags": [
+          "hitpa'el"
+        ],
+        "note": "racine : ס־י־ג",
+        "example": "ראש הממשלה הסתייג מדבריו של השר."
+      },
+      {
+        "word": "להיענות ל",
+        "translation": "répondre (favorablement) à, accéder à",
+        "tags": [
+          "nif'al"
+        ],
+        "note": "racine : ע־נ־ה",
+        "example": "העירייה נענתה לבקשת התושבים."
+      },
+      {
+        "word": "להיחשב ל",
+        "translation": "être considéré comme",
+        "tags": [
+          "nif'al"
+        ],
+        "note": "racine : ח־ש־ב",
+        "example": "הוא נחשב לאחד המדענים החשובים בדורו."
+      },
+      {
+        "word": "להתגבר על",
+        "translation": "surmonter",
+        "tags": [
+          "hitpa'el"
+        ],
+        "note": "racine : ג־ב־ר",
+        "example": "המטופלים למדו להתגבר על הפחד."
+      },
+      {
+        "word": "להעיד על",
+        "translation": "témoigner de, attester",
+        "tags": [
+          "hif'il"
+        ],
+        "note": "racine : ע־ו־ד",
+        "example": "הממצאים הארכאולוגיים מעידים על יישוב קדום במקום."
+      },
+      {
+        "word": "להכיר ב",
+        "translation": "reconnaître (officiellement)",
+        "tags": [
+          "hif'il"
+        ],
+        "note": "racine : נ־כ־ר",
+        "example": "המדינה הכירה בזכויותיהם של העובדים."
+      },
+      {
+        "word": "לעמוד על",
+        "translation": "insister sur",
+        "tags": [
+          "pa'al"
+        ],
+        "note": "racine : ע־מ־ד",
+        "example": "המנהלת עמדה על כך שהכללים יישמרו."
+      },
+      {
+        "word": "להקפיד על",
+        "translation": "veiller à",
+        "tags": [
+          "hif'il"
+        ],
+        "note": "racine : ק־פ־ד",
+        "example": "יש להקפיד על שתייה מרובה בימים חמים."
+      },
+      {
+        "word": "להתאפיין ב",
+        "translation": "se caractériser par",
+        "tags": [
+          "hitpa'el"
+        ],
+        "note": "racine : א־פ־ן",
+        "example": "האקלים באזור מתאפיין בקיץ חם ויבש."
+      },
+      {
+        "word": "לחול על",
+        "translation": "s'appliquer à",
+        "tags": [
+          "pa'al"
+        ],
+        "note": "racine : ח־ו־ל",
+        "example": "החוק החדש יחול על כל העסקים הקטנים."
+      },
+      {
+        "word": "להצטרף ל",
+        "translation": "se joindre à, rejoindre",
+        "tags": [
+          "hitpa'el"
+        ],
+        "note": "racine : צ־ר־ף",
+        "example": "מדינות נוספות הצטרפו לאמנה."
+      },
+      {
+        "word": "להתנסות ב",
+        "translation": "faire l'expérience de",
+        "tags": [
+          "hitpa'el"
+        ],
+        "note": "racine : נ־ס־ה",
+        "example": "הסטודנטים מתנסים בעבודה מעשית בבתי חולים."
+      }
+    ]
+  },
+  {
+    "id": "yael-noms-adjectifs-v1",
+    "title": "YAEL — Noms et adjectifs académiques",
+    "language": "Hébreu / Français",
+    "exam": "yael",
+    "terms": [
+      {
+        "word": "תופעה",
+        "translation": "phénomène",
+        "tags": [
+          "nom"
+        ],
+        "note": "f. · pl. תופעות"
+      },
+      {
+        "word": "ממצא",
+        "translation": "résultat (de recherche), constat",
+        "tags": [
+          "nom"
+        ],
+        "note": "m. · pl. ממצאים"
+      },
+      {
+        "word": "השערה",
+        "translation": "hypothèse",
+        "tags": [
+          "nom"
+        ],
+        "note": "f. · pl. השערות"
+      },
+      {
+        "word": "סוגיה",
+        "translation": "question, problématique",
+        "tags": [
+          "nom"
+        ],
+        "note": "f. · pl. סוגיות"
+      },
+      {
+        "word": "מגמה",
+        "translation": "tendance",
+        "tags": [
+          "nom"
+        ],
+        "note": "f. · pl. מגמות"
+      },
+      {
+        "word": "היבט",
+        "translation": "aspect",
+        "tags": [
+          "nom"
+        ],
+        "note": "m. · pl. היבטים"
+      },
+      {
+        "word": "גישה",
+        "translation": "approche",
+        "tags": [
+          "nom"
+        ],
+        "note": "f. · pl. גישות"
+      },
+      {
+        "word": "השלכה",
+        "translation": "répercussion, implication",
+        "tags": [
+          "nom"
+        ],
+        "note": "f. · pl. השלכות"
+      },
+      {
+        "word": "גורם",
+        "translation": "facteur",
+        "tags": [
+          "nom"
+        ],
+        "note": "m. · pl. גורמים"
+      },
+      {
+        "word": "תהליך",
+        "translation": "processus",
+        "tags": [
+          "nom"
+        ],
+        "note": "m. · pl. תהליכים"
+      },
+      {
+        "word": "מנגנון",
+        "translation": "mécanisme",
+        "tags": [
+          "nom"
+        ],
+        "note": "m. · pl. מנגנונים"
+      },
+      {
+        "word": "עיקרון",
+        "translation": "principe",
+        "tags": [
+          "nom"
+        ],
+        "note": "m. · pl. עקרונות"
+      },
+      {
+        "word": "ניסוי",
+        "translation": "expérience (scientifique)",
+        "tags": [
+          "nom"
+        ],
+        "note": "m. · pl. ניסויים"
+      },
+      {
+        "word": "נתון",
+        "translation": "donnée",
+        "tags": [
+          "nom"
+        ],
+        "note": "m. · pl. נתונים"
+      },
+      {
+        "word": "מדד",
+        "translation": "indice, indicateur",
+        "tags": [
+          "nom"
+        ],
+        "note": "m. · pl. מדדים"
+      },
+      {
+        "word": "שיעור",
+        "translation": "taux, proportion",
+        "tags": [
+          "nom"
+        ],
+        "note": "m. · pl. שיעורים"
+      },
+      {
+        "word": "היקף",
+        "translation": "ampleur, étendue",
+        "tags": [
+          "nom"
+        ],
+        "note": "m. · pl. היקפים"
+      },
+      {
+        "word": "מאפיין",
+        "translation": "caractéristique",
+        "tags": [
+          "nom"
+        ],
+        "note": "m. · pl. מאפיינים"
+      },
+      {
+        "word": "תכונה",
+        "translation": "propriété, qualité",
+        "tags": [
+          "nom"
+        ],
+        "note": "f. · pl. תכונות"
+      },
+      {
+        "word": "זיקה",
+        "translation": "affinité, lien",
+        "tags": [
+          "nom"
+        ],
+        "note": "f. · pl. זיקות"
+      },
+      {
+        "word": "מחלוקת",
+        "translation": "controverse, désaccord",
+        "tags": [
+          "nom"
+        ],
+        "note": "f. · pl. מחלוקות"
+      },
+      {
+        "word": "טענה",
+        "translation": "affirmation, argument",
+        "tags": [
+          "nom"
+        ],
+        "note": "f. · pl. טענות"
+      },
+      {
+        "word": "ראיה",
+        "translation": "preuve",
+        "tags": [
+          "nom"
+        ],
+        "note": "f. · pl. ראיות"
+      },
+      {
+        "word": "עמדה",
+        "translation": "position, point de vue",
+        "tags": [
+          "nom"
+        ],
+        "note": "f. · pl. עמדות"
+      },
+      {
+        "word": "תפיסה",
+        "translation": "conception, perception",
+        "tags": [
+          "nom"
+        ],
+        "note": "f. · pl. תפיסות"
+      },
+      {
+        "word": "מקור",
+        "translation": "source, origine",
+        "tags": [
+          "nom"
+        ],
+        "note": "m. · pl. מקורות"
+      },
+      {
+        "word": "הישג",
+        "translation": "réussite, accomplissement",
+        "tags": [
+          "nom"
+        ],
+        "note": "m. · pl. הישגים"
+      },
+      {
+        "word": "תמורה",
+        "translation": "mutation, bouleversement",
+        "tags": [
+          "nom"
+        ],
+        "note": "f. · pl. תמורות · בתמורה ל = en échange de"
+      },
+      {
+        "word": "מסקנה",
+        "translation": "conclusion",
+        "tags": [
+          "nom"
+        ],
+        "note": "f. · pl. מסקנות"
+      },
+      {
+        "word": "מגבלה",
+        "translation": "limite, contrainte",
+        "tags": [
+          "nom"
+        ],
+        "note": "f. · pl. מגבלות"
+      },
+      {
+        "word": "יתרון",
+        "translation": "avantage",
+        "tags": [
+          "nom"
+        ],
+        "note": "m. · pl. יתרונות"
+      },
+      {
+        "word": "חיסרון",
+        "translation": "inconvénient",
+        "tags": [
+          "nom"
+        ],
+        "note": "m. · pl. חסרונות"
+      },
+      {
+        "word": "ניכר",
+        "translation": "considérable, sensible",
+        "tags": [
+          "adjectif"
+        ],
+        "note": "f. ניכרת"
+      },
+      {
+        "word": "משמעותי",
+        "translation": "significatif",
+        "tags": [
+          "adjectif"
+        ],
+        "note": "f. משמעותית"
+      },
+      {
+        "word": "מובהק",
+        "translation": "manifeste, net",
+        "tags": [
+          "adjectif"
+        ],
+        "note": "f. מובהקת · מובהק סטטיסטית = statistiquement significatif"
+      },
+      {
+        "word": "עקבי",
+        "translation": "cohérent, constant",
+        "tags": [
+          "adjectif"
+        ],
+        "note": "f. עקבית"
+      },
+      {
+        "word": "נרחב",
+        "translation": "étendu, vaste",
+        "tags": [
+          "adjectif"
+        ],
+        "note": "f. נרחבת"
+      },
+      {
+        "word": "שכיח",
+        "translation": "fréquent, courant",
+        "tags": [
+          "adjectif"
+        ],
+        "note": "f. שכיחה"
+      },
+      {
+        "word": "נדיר",
+        "translation": "rare",
+        "tags": [
+          "adjectif"
+        ],
+        "note": "f. נדירה"
+      },
+      {
+        "word": "מכריע",
+        "translation": "décisif",
+        "tags": [
+          "adjectif"
+        ],
+        "note": "f. מכריעה"
+      },
+      {
+        "word": "מהותי",
+        "translation": "essentiel, fondamental",
+        "tags": [
+          "adjectif"
+        ],
+        "note": "f. מהותית"
+      },
+      {
+        "word": "יסודי",
+        "translation": "approfondi, minutieux",
+        "tags": [
+          "adjectif"
+        ],
+        "note": "f. יסודית"
+      },
+      {
+        "word": "ממושך",
+        "translation": "prolongé, de longue durée",
+        "tags": [
+          "adjectif"
+        ],
+        "note": "f. ממושכת"
+      },
+      {
+        "word": "מקיף",
+        "translation": "exhaustif, global",
+        "tags": [
+          "adjectif"
+        ],
+        "note": "f. מקיפה"
+      },
+      {
+        "word": "סביר",
+        "translation": "plausible, raisonnable",
+        "tags": [
+          "adjectif"
+        ],
+        "note": "f. סבירה"
+      },
+      {
+        "word": "מורכב",
+        "translation": "complexe",
+        "tags": [
+          "adjectif"
+        ],
+        "note": "f. מורכבת"
+      },
+      {
+        "word": "תקף",
+        "translation": "valide, valable",
+        "tags": [
+          "adjectif"
+        ],
+        "note": "f. תקפה"
+      },
+      {
+        "word": "מפורש",
+        "translation": "explicite",
+        "tags": [
+          "adjectif"
+        ],
+        "note": "f. מפורשת"
+      },
+      {
+        "word": "סמוי",
+        "translation": "implicite, caché",
+        "tags": [
+          "adjectif"
+        ],
+        "note": "f. סמויה"
+      },
+      {
+        "word": "חיוני",
+        "translation": "vital, indispensable",
+        "tags": [
+          "adjectif"
+        ],
+        "note": "f. חיונית"
+      },
+      {
+        "word": "בולט",
+        "translation": "marquant, saillant",
+        "tags": [
+          "adjectif"
+        ],
+        "note": "f. בולטת"
+      },
+      {
+        "word": "עקיף",
+        "translation": "indirect",
+        "tags": [
+          "adjectif"
+        ],
+        "note": "f. עקיפה"
+      },
+      {
+        "word": "שולי",
+        "translation": "marginal",
+        "tags": [
+          "adjectif"
+        ],
+        "note": "f. שולית"
+      },
+      {
+        "word": "גובר",
+        "translation": "croissant, grandissant",
+        "tags": [
+          "adjectif"
+        ],
+        "note": "f. גוברת"
+      },
+      {
+        "word": "בהדרגה",
+        "translation": "progressivement",
+        "tags": [
+          "adverbe"
+        ]
+      },
+      {
+        "word": "לכאורה",
+        "translation": "apparemment, en apparence",
+        "tags": [
+          "adverbe"
+        ]
+      },
+      {
+        "word": "בהכרח",
+        "translation": "nécessairement",
+        "tags": [
+          "adverbe"
+        ]
+      },
+      {
+        "word": "בפועל",
+        "translation": "en pratique",
+        "tags": [
+          "adverbe"
+        ]
+      },
+      {
+        "word": "במידה רבה",
+        "translation": "dans une large mesure",
+        "tags": [
+          "adverbe"
+        ]
+      },
+      {
+        "word": "למעשה",
+        "translation": "en fait, en réalité",
+        "tags": [
+          "adverbe"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yael-phrases-01-v1",
+    "title": "YAEL — Phrases à compléter",
+    "language": "Hébreu / Français",
+    "exam": "yael",
+    "terms": [
+      {
+        "word": "אולם",
+        "translation": "השיטה החדשה זולה ויעילה יותר מקודמותיה; ____ מחקר שפורסם לאחרונה מצא שהיא מזהמת את מי התהום.",
+        "note": "fr. : cependant"
+      },
+      {
+        "word": "יתר על כן",
+        "translation": "התוכנית המוצעת יקרה מאוד; ____, היא מתעלמת לחלוטין מצורכי האוכלוסייה המבוגרת.",
+        "note": "fr. : de plus, qui plus est"
+      },
+      {
+        "word": "לפיכך",
+        "translation": "מחירי הדלק עלו בחדות בשנה האחרונה; ____ אין זה מפתיע שמספר הנוסעים בתחבורה הציבורית גדל.",
+        "note": "fr. : par conséquent"
+      },
+      {
+        "word": "שכן",
+        "translation": "תחזיות מזג אוויר לטווח ארוך אינן מדויקות, ____ די בשינוי זעיר באחד הנתונים כדי לשנות את התמונה כולה.",
+        "note": "fr. : car"
+      },
+      {
+        "word": "אלא",
+        "translation": "ההחלטה לסגור את המפעל לא נבעה משיקולים כלכליים, ____ מלחץ פוליטי כבד שהופעל על ההנהלה.",
+        "note": "fr. : mais (plutôt)"
+      },
+      {
+        "word": "למרות",
+        "translation": "____ ההשקעה הכבדה בתשתיות התחבורה, זמני הנסיעה בעיר לא התקצרו כלל.",
+        "note": "fr. : malgré"
+      },
+      {
+        "word": "בעקבות",
+        "translation": "____ פרסום הממצאים, הורה משרד הבריאות לבדוק מחדש את כל מכשירי הניטור בבתי החולים.",
+        "note": "fr. : à la suite de"
+      },
+      {
+        "word": "לרבות",
+        "translation": "הוועדה בחנה את כל פרטי התוכנית, ____ השפעתה האפשרית על איכות הסביבה באזור.",
+        "note": "fr. : y compris"
+      },
+      {
+        "word": "אלמלא",
+        "translation": "____ הגילוי המקרי של הפניצילין, מיליוני חולים לא היו שורדים זיהומים הנחשבים כיום פשוטים.",
+        "note": "fr. : n'eût été, sans"
+      },
+      {
+        "word": "בניגוד",
+        "translation": "____ לציפיות החוקרים, התרופה החדשה לא הפחיתה את עוצמת הכאב אצל רוב המטופלים.",
+        "note": "fr. : contrairement (à)"
+      },
+      {
+        "word": "נובעת",
+        "translation": "לדעת הדמוגרפים, הירידה בשיעור הילודה ____ בעיקר מעלייתו של גיל הנישואין.",
+        "note": "fr. : découle (de), provient (de)"
+      },
+      {
+        "word": "מצביעים",
+        "translation": "נתוני הלשכה המרכזית לסטטיסטיקה ____ על עלייה מתמדת בתוחלת החיים בישראל.",
+        "note": "fr. : indiquent, montrent"
+      },
+      {
+        "word": "תורם",
+        "translation": "לפי מחקרים רבים, תרגול גופני סדיר ____ באופן משמעותי לשיפור הזיכרון ולהפחתת מתח נפשי.",
+        "note": "fr. : contribue (à)"
+      },
+      {
+        "word": "התמודדה",
+        "translation": "בשנות השמונים ____ המדינה עם משבר כלכלי חמור ועם אינפלציה דוהרת.",
+        "note": "fr. : a fait face (à), a affronté"
+      },
+      {
+        "word": "נמנעו",
+        "translation": "רוב המשתתפים בסקר ____ מלהביע את עמדתם בנושא הפוליטי הרגיש.",
+        "note": "fr. : se sont abstenus (de)"
+      },
+      {
+        "word": "יושפעו",
+        "translation": "על פי התחזיות, חקלאי האזור ____ מהבצורת יותר מכל קבוצה אחרת באוכלוסייה.",
+        "note": "fr. : seront affectés (par)"
+      },
+      {
+        "word": "הסתמך",
+        "translation": "המחבר ____ על מקורות משניים בלבד, ולכן מסקנותיו שנויות במחלוקת.",
+        "note": "fr. : s'est fondé (sur)"
+      },
+      {
+        "word": "מתייחסת",
+        "translation": "ההנחיה החדשה ____ רק לעובדים שהתקבלו לעבודה לאחר חודש ינואר 2020.",
+        "note": "fr. : concerne, se rapporte (à)"
+      },
+      {
+        "word": "נחשב",
+        "translation": "מאז פרסומו, הרומן ____ לאחת היצירות החשובות ביותר בספרות העברית החדשה.",
+        "note": "fr. : est considéré (comme)"
+      },
+      {
+        "word": "להתגבר",
+        "translation": "כדי ____ על המכשולים הבירוקרטיים, הקימה העירייה מוקד מידע ייעודי לתושבים.",
+        "note": "fr. : surmonter"
+      },
+      {
+        "word": "השתתפו",
+        "translation": "בניסוי, שנמשך שישה חודשים, ____ כמאתיים סטודנטים מאוניברסיטאות שונות ברחבי הארץ.",
+        "note": "fr. : ont participé (à)"
+      },
+      {
+        "word": "עוסק",
+        "translation": "הפרק השלישי של הספר ____ בהשפעת הרשתות החברתיות על הדימוי העצמי של בני נוער.",
+        "note": "fr. : traite (de)"
+      },
+      {
+        "word": "ויתרה",
+        "translation": "לאחר משא ומתן ממושך ____ ההנהלה על חלק מדרישותיה, וכך נחתם ההסכם.",
+        "note": "fr. : a renoncé (à)"
+      },
+      {
+        "word": "הובילה",
+        "translation": "בתוך שנתיים בלבד ____ הרפורמה לירידה חדה במספר תאונות הדרכים.",
+        "note": "fr. : a mené (à), a conduit (à)"
+      },
+      {
+        "word": "הוכרה",
+        "translation": "רק בסוף המאה העשרים ____ התסמונת כמחלה נפרדת בעלת מאפיינים ייחודיים.",
+        "note": "fr. : a été reconnue"
+      },
+      {
+        "word": "השערה",
+        "translation": "החוקרים העלו ____ שלפיה ציפורים נודדות מנווטות בעזרת השדה המגנטי, ובכוונתם לבחון אותה בניסוי.",
+        "note": "fr. : hypothèse"
+      },
+      {
+        "word": "תופעת",
+        "translation": "____ ההתחממות הגלובלית מורגשת כיום כמעט בכל אזורי העולם, מן הקטבים ועד המדבריות.",
+        "note": "fr. : le phénomène (de)"
+      },
+      {
+        "word": "מגמה",
+        "translation": "בעשור האחרון נרשמה ____ ברורה של הגירה מן הכפר אל הערים הגדולות.",
+        "note": "fr. : tendance"
+      },
+      {
+        "word": "ממצאי",
+        "translation": "____ המחקר מלמדים כי שינה מספקת משפרת את יכולת הלמידה של ילדים.",
+        "note": "fr. : les résultats (de)"
+      },
+      {
+        "word": "ההיבטים",
+        "translation": "הדוח בוחן את ____ הכלכליים, החברתיים והסביבתיים של הפרויקט המוצע.",
+        "note": "fr. : les aspects"
+      },
+      {
+        "word": "השלכות",
+        "translation": "לסגירת המפעל עלולות להיות ____ קשות על התעסוקה באזור כולו.",
+        "note": "fr. : répercussions"
+      },
+      {
+        "word": "בסוגיה",
+        "translation": "בישיבתה הבאה תדון הוועדה ____ הרגישה של מימון מערכת הבריאות.",
+        "note": "fr. : (sur) la question"
+      },
+      {
+        "word": "הגישה",
+        "translation": "לפי ____ הקונסטרוקטיביסטית, הלומד אינו קולט ידע באופן סביל אלא בונה אותו בעצמו.",
+        "note": "fr. : l'approche"
+      },
+      {
+        "word": "המנגנון",
+        "translation": "המדענים טרם פענחו את ____ הביולוגי שבאמצעותו תאים פגועים מתקנים את עצמם.",
+        "note": "fr. : le mécanisme"
+      },
+      {
+        "word": "ניכרת",
+        "translation": "לאחר הפעלת התוכנית נרשמה ירידה ____ של כשלושים אחוזים במספר התלמידים הנושרים.",
+        "note": "fr. : notable, sensible"
+      },
+      {
+        "word": "מובהק",
+        "translation": "בניתוח הנתונים נמצא קשר ____ סטטיסטית בין צריכת סוכר מוגברת לבין הופעת סוכרת.",
+        "note": "fr. : significatif (statistiquement)"
+      },
+      {
+        "word": "שכיחים",
+        "translation": "כאבי גב ____ במיוחד בקרב עובדים היושבים שעות ארוכות מול מסך.",
+        "note": "fr. : fréquents"
+      },
+      {
+        "word": "נרחבות",
+        "translation": "החוק החדש מעניק לרשויות המקומיות סמכויות ____ בתחום התכנון והבנייה.",
+        "note": "fr. : étendues, larges"
+      },
+      {
+        "word": "בהדרגה",
+        "translation": "המעבר לאנרגיה מתחדשת ייעשה ____, על פני תקופה של שני עשורים לפחות.",
+        "note": "fr. : progressivement"
+      },
+      {
+        "word": "לכאורה",
+        "translation": "הממצאים החדשים סותרים ____ את התיאוריה המקובלת, אך עיון מעמיק מגלה שאין ביניהם סתירה.",
+        "note": "fr. : apparemment, en apparence"
+      }
     ]
   }
 ]

@@ -16,11 +16,27 @@
 // Comparisons run on the folded form from lib/answer-matching (accents, niqqud
 // and quotes ignored), so two options can never differ by something the answer
 // checker itself would treat as identical.
+//
+// Two kinds of card share a list and are kept apart here:
+//
+// - Ordinary cards are graded on the side the direction picks, and draw their
+//   distractors from other ordinary cards only: a gap-fill sentence offered as
+//   a "translation" would be the obvious odd one out.
+// - Gap-fill ("cloze") cards always grade `word` (the missing word), whatever
+//   the direction, and draw their distractors from other cards' `word` —
+//   other cloze answers first, then the rest of the list. `word` is the same
+//   side, and so the same language, on every card of a list.
+//
+// Candidates sharing a logical-relation tag with the target
+// (lib/relation-tags.ts) are drawn last: same-relation connectors are
+// near-synonyms, so they would show two correct answers.
 
 // Relative + explicit extension: this module is pulled in by `node --test`,
 // whose ESM resolver handles neither the "@/" alias nor extensionless paths.
 // Type-only imports are erased before Node sees them, so they may still use "@/".
 import { foldAnswer, levenshtein } from "./answer-matching.ts";
+import { isClozeText } from "./cloze.ts";
+import { sharesRelationTag } from "./relation-tags.ts";
 import type { QuizDirection, VocabularyItem } from "@/types/vocabulary";
 
 export const CHOICE_OPTION_COUNT = 4;
@@ -103,14 +119,14 @@ export const similarityScore = (target: string, candidate: string): number => {
   );
 };
 
-/** Distinct answers available on the graded side, compared folded. */
-export const countDistinctAnswers = (
-  items: VocabularyItem[],
-  direction: QuizDirection
-): number => {
+/** Gap-fill card: its `translation` holds a sentence with a blank. */
+export const isClozeItem = (item: Pick<VocabularyItem, "translation">): boolean =>
+  isClozeText(item.translation);
+
+const countDistinct = (values: string[]): number => {
   const seen = new Set<string>();
-  for (const item of items) {
-    const key = foldAnswer(answerFor(item, direction));
+  for (const value of values) {
+    const key = foldAnswer(value);
     if (key) {
       seen.add(key);
     }
@@ -118,20 +134,104 @@ export const countDistinctAnswers = (
   return seen.size;
 };
 
+/** Distinct answers available on the graded side, compared folded. */
+export const countDistinctAnswers = (
+  items: VocabularyItem[],
+  direction: QuizDirection
+): number => countDistinct(items.map((item) => answerFor(item, direction)));
+
 /**
- * Whether choice questions are possible for this list *in this direction*.
- * Counting items would over-promise: four cards sharing three translations
- * cannot fill four distinct options.
+ * Whether choice questions are possible for this list's ordinary (non-cloze)
+ * cards *in this direction*. Counting items would over-promise: four cards
+ * sharing three translations cannot fill four distinct options. Cloze cards
+ * are left out on purpose — they are never distractors for ordinary cards, so
+ * counting them would promise options buildOptions cannot draw.
  */
 export const canUseChoice = (
   items: VocabularyItem[],
   direction: QuizDirection
-): boolean => countDistinctAnswers(items, direction) >= CHOICE_OPTION_COUNT;
+): boolean =>
+  countDistinctAnswers(
+    items.filter((item) => !isClozeItem(item)),
+    direction
+  ) >= CHOICE_OPTION_COUNT;
+
+/**
+ * Whether gap-fill cards can be asked as multiple choice: four distinct `word`
+ * answers across the whole list. All cards count, not only the cloze ones —
+ * `word` is the same side on every card, so any card's word is a fair
+ * distractor, and a list with a handful of sentences among its vocabulary
+ * still gets the exam's multiple-choice format.
+ */
+export const canUseClozeChoice = (items: VocabularyItem[]): boolean =>
+  countDistinct(items.map((item) => item.word)) >= CHOICE_OPTION_COUNT;
+
+/** Whether this card can be asked as a choice question within this list. */
+export const supportsChoice = (
+  item: VocabularyItem,
+  items: VocabularyItem[],
+  direction: QuizDirection
+): boolean =>
+  isClozeItem(item) ? canUseClozeChoice(items) : canUseChoice(items, direction);
+
+/** Whether at least one card of the list can be asked as a choice question. */
+export const listSupportsChoice = (
+  items: VocabularyItem[],
+  direction: QuizDirection
+): boolean =>
+  canUseChoice(items, direction) ||
+  (items.some(isClozeItem) && canUseClozeChoice(items));
+
+/** What the card is graded against: the missing word for cloze cards. */
+export const gradedAnswerFor = (
+  item: VocabularyItem,
+  direction: QuizDirection
+): string => (isClozeItem(item) ? item.word : answerFor(item, direction));
+
+/**
+ * Up to `count` distractors for `correct`, drawn tier by tier: a later tier is
+ * only reached when the earlier ones run out. Within a tier, candidates are
+ * ranked by similarity and drawn from the top CANDIDATE_POOL_SIZE.
+ */
+const drawDistractors = (
+  correct: string,
+  tiers: string[][],
+  count: number,
+  shuffleFn: <T>(values: T[]) => T[]
+): string[] => {
+  const distractors: string[] = [];
+
+  for (const tier of tiers) {
+    if (distractors.length >= count) {
+      break;
+    }
+
+    const pool = tier
+      .map((value) => ({ value, score: similarityScore(correct, value) }))
+      // localeCompare breaks score ties deterministically, so the pool itself
+      // never depends on the incoming item order.
+      .sort((first, second) =>
+        second.score !== first.score
+          ? second.score - first.score
+          : first.value.localeCompare(second.value)
+      )
+      .slice(0, CANDIDATE_POOL_SIZE)
+      .map((entry) => entry.value);
+
+    distractors.push(...shuffleFn(pool).slice(0, count - distractors.length));
+  }
+
+  return distractors;
+};
 
 /**
  * The options for one choice question, already shuffled. Always contains the
- * correct answer, and holds CHOICE_OPTION_COUNT distinct entries whenever the
- * list offers that many distinct answers (fewer only when it genuinely can't).
+ * correct answer, and holds CHOICE_OPTION_COUNT distinct entries whenever
+ * `supportsChoice` is true for the card (fewer only when it genuinely can't).
+ *
+ * Every eligible candidate lands in exactly one tier, so demoting one (a
+ * shared relation tag, a non-cloze word for a cloze card) never removes it:
+ * the four-option guarantee of canUseChoice / canUseClozeChoice holds.
  *
  * `shuffleFn` is injectable so tests can pin the ordering.
  */
@@ -141,42 +241,48 @@ export const buildOptions = (
   direction: QuizDirection,
   shuffleFn: <T>(values: T[]) => T[] = shuffle
 ): string[] => {
-  const correct = answerFor(item, direction);
+  const cloze = isClozeItem(item);
+  const correct = gradedAnswerFor(item, direction);
   const correctKey = foldAnswer(correct);
 
   // Seeded with the correct answer so an equal-but-different-card candidate is
-  // rejected here, not silently absorbed by a dedupe after the draw.
-  const seen = new Set<string>([correctKey]);
-  const candidates: string[] = [];
+  // rejected here, not silently absorbed by a dedupe after the draw. A value
+  // reachable from several cards keeps its best (lowest) tier.
+  const best = new Map<string, { value: string; tier: number }>();
 
   for (const candidate of items) {
     if (candidate.id === item.id) {
       continue;
     }
 
-    const value = answerFor(candidate, direction);
-    const key = foldAnswer(value);
-    if (!key || seen.has(key)) {
+    const candidateIsCloze = isClozeItem(candidate);
+    if (!cloze && candidateIsCloze) {
       continue;
     }
 
-    seen.add(key);
-    candidates.push(value);
+    const value = cloze ? candidate.word : answerFor(candidate, direction);
+    const key = foldAnswer(value);
+    if (!key || key === correctKey) {
+      continue;
+    }
+
+    // 0: preferred. +1: a plain word offered for a gap-fill sentence.
+    // +2: same logical relation, i.e. probably also correct.
+    const tier =
+      (sharesRelationTag(item, candidate) ? 2 : 0) +
+      (cloze && !candidateIsCloze ? 1 : 0);
+    const previous = best.get(key);
+    if (!previous || tier < previous.tier) {
+      best.set(key, { value: previous?.value ?? value, tier });
+    }
   }
 
-  const pool = candidates
-    .map((value) => ({ value, score: similarityScore(correct, value) }))
-    // localeCompare breaks score ties deterministically, so the pool itself
-    // never depends on the incoming item order.
-    .sort((first, second) =>
-      second.score !== first.score
-        ? second.score - first.score
-        : first.value.localeCompare(second.value)
-    )
-    .slice(0, CANDIDATE_POOL_SIZE)
-    .map((entry) => entry.value);
+  const tiers: string[][] = [[], [], [], []];
+  for (const { value, tier } of best.values()) {
+    tiers[tier].push(value);
+  }
 
-  const distractors = shuffleFn(pool).slice(0, DISTRACTOR_COUNT);
+  const distractors = drawDistractors(correct, tiers, DISTRACTOR_COUNT, shuffleFn);
 
   return shuffleFn([correct, ...distractors]);
 };

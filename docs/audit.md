@@ -32,6 +32,9 @@ La stratégie recommandée : **d'abord rendre excellent ce qui existe** (correct
 
 Zones examinées : `components/VocabularyApp.tsx`, `ListDetail.tsx`, `QuizRunner.tsx`, `ScoreScreen.tsx`, `FlashcardMode.tsx`, `TestHistory.tsx`, `ui.tsx` ; `lib/vocabulary-storage.ts`, `vocabulary-persistence.ts`, `useVocabularyStore.ts`, `srs.ts`, `quiz-modes.ts`, `quiz-session-storage.ts`, `vocabulary-import.ts` ; `types/vocabulary.ts`, `lib/builtin-vocabulary-data.json`, `scripts/import-phone-export.mjs` ; `app/globals.css`, `app/manifest.ts`, `public/sw.js`, `next.config.ts`.
 
+
+> **Note (since removed) :** l'import, l'export et le partage par lien, ainsi que `scripts/import-phone-export.mjs` (`npm run import:phone`), ont été retirés du code ; les références ci-dessous à ces fonctions décrivent l'état au moment de l'audit. Il reste les sauvegardes locales tournantes (`createExportPayload`/`parseExportPayload`) et `importLists` (synchronisation cloud uniquement). La bibliothèque intégrée s'édite désormais à la main (`lib/builtin-vocabulary-data.json`).
+
 Validations au 20 juillet 2026 :
 
 - `npm test` : 18 tests passés ;

@@ -24,6 +24,7 @@ import { normalizeContentFields } from "./item-content";
 import { canEditLibrary } from "@/lib/app-mode";
 import { isRetiredBuiltinList } from "@/lib/retired-lists";
 import { isQuizMode } from "@/lib/quiz-modes";
+import { normalizeExamId } from "@/lib/exams";
 import { readLatestBackup, writeRotatingBackup } from "@/lib/local-backup";
 import { createPersistedLists } from "@/lib/vocabulary-persistence";
 import {
@@ -48,10 +49,9 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 // with no imports, which app/error.tsx can safely depend on.
 export { EXPORT_APP_ID, EXPORT_VERSION };
 
-// Import ceilings. For scale: an export of everything AJ Words ships — 19
+// Import ceilings (backup restore, cloud pull). For scale: an export of everything AJ Words ships — 19
 // lists, 1080 items, full progress — is about 0.7 MB. These bound the work
 // done on a hostile file without getting in a real user's way.
-export const MAX_IMPORT_BYTES = 10 * 1024 * 1024;
 export const MAX_IMPORT_LISTS = 500;
 export const MAX_IMPORT_ITEMS_PER_LIST = 50000;
 
@@ -265,6 +265,13 @@ const normalizeAttempt = (attempt: Partial<QuizAttempt>): QuizAttempt => ({
     : undefined
 });
 
+// Timed exam series only: questions the clock cut off. They have no attempt,
+// so they count in `total` (and lower `score`) without touching any card.
+const normalizeUnanswered = (value: unknown): number =>
+  typeof value === "number" && Number.isFinite(value) && value > 0
+    ? Math.floor(value)
+    : 0;
+
 const normalizeTestHistoryEntry = (
   entry: Partial<TestHistoryEntry>
 ): TestHistoryEntry => {
@@ -272,7 +279,8 @@ const normalizeTestHistoryEntry = (
     ? entry.attempts.map(normalizeAttempt)
     : [];
   const correctCount = attempts.filter((attempt) => attempt.isCorrect).length;
-  const total = attempts.length;
+  const unanswered = normalizeUnanswered(entry.unanswered);
+  const total = attempts.length + unanswered;
 
   return {
     id: typeof entry.id === "string" ? entry.id : createId(),
@@ -281,21 +289,29 @@ const normalizeTestHistoryEntry = (
     correctCount,
     total,
     score: total ? Math.round((correctCount / total) * 100) : 0,
-    createdAt: typeof entry.createdAt === "string" ? entry.createdAt : now()
+    createdAt: typeof entry.createdAt === "string" ? entry.createdAt : now(),
+    ...(unanswered ? { unanswered } : {})
   };
 };
 
-export const normalizeList = (list: Partial<WordList>): WordList => ({
-  id: typeof list.id === "string" ? list.id : createId(),
-  title: typeof list.title === "string" ? list.title : "Liste sans titre",
-  language: typeof list.language === "string" ? list.language : "",
-  items: Array.isArray(list.items) ? list.items.map(normalizeItem) : [],
-  testHistory: Array.isArray(list.testHistory)
-    ? list.testHistory.map(normalizeTestHistoryEntry)
-    : [],
-  createdAt: typeof list.createdAt === "string" ? list.createdAt : now(),
-  updatedAt: typeof list.updatedAt === "string" ? list.updatedAt : now()
-});
+export const normalizeList = (list: Partial<WordList>): WordList => {
+  const exam = normalizeExamId(list.exam);
+
+  return {
+    id: typeof list.id === "string" ? list.id : createId(),
+    title: typeof list.title === "string" ? list.title : "Liste sans titre",
+    language: typeof list.language === "string" ? list.language : "",
+    // Omitted rather than `exam: undefined`, so a list without an exam keeps
+    // exactly the shape it had before the field existed.
+    ...(exam ? { exam } : {}),
+    items: Array.isArray(list.items) ? list.items.map(normalizeItem) : [],
+    testHistory: Array.isArray(list.testHistory)
+      ? list.testHistory.map(normalizeTestHistoryEntry)
+      : [],
+    createdAt: typeof list.createdAt === "string" ? list.createdAt : now(),
+    updatedAt: typeof list.updatedAt === "string" ? list.updatedAt : now()
+  };
+};
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
@@ -381,8 +397,7 @@ export const parseExportPayload = (payload: unknown): ImportedListsResult => {
   }
 
   if (!payload.lists.length) {
-    // Rejected here rather than at the call site, so the share-link path gets
-    // the same guard as the file-import path.
+    // Rejected here rather than at each call site, so every caller gets the guard.
     throw new Error("Cet export ne contient aucune liste.");
   }
 
@@ -539,14 +554,13 @@ export const saveLists = (lists: WordList[]): SaveResult => {
   } catch (error) {
     return {
       ok: false,
-      // Telling someone to export in a curated-library build would be pointing
-      // at a button that is not there, and at a file they could not import back.
+      // No message may point at an export button: the app has no user export.
       message: looksLikeQuotaError(error)
         ? canEditLibrary
-          ? "Le stockage de votre navigateur est plein : les dernières modifications n'ont pas pu être enregistrées. Exportez vos listes pour les mettre à l'abri, puis libérez de l'espace."
+          ? "Le stockage de votre navigateur est plein : les dernières modifications n'ont pas pu être enregistrées. Libérez de l'espace sur cet appareil, puis rechargez la page."
           : "Le stockage de votre navigateur est plein : les dernières modifications n'ont pas pu être enregistrées. Libérez de l'espace, puis rechargez la page."
         : canEditLibrary
-          ? "Les dernières modifications n'ont pas pu être enregistrées dans le navigateur. Exportez vos listes pour les mettre à l'abri."
+          ? "Les dernières modifications n'ont pas pu être enregistrées dans le navigateur. Rechargez la page et réessayez."
           : "Les dernières modifications n'ont pas pu être enregistrées dans le navigateur."
     };
   }
@@ -621,10 +635,12 @@ export const createList = (input: {
 export const createTestHistoryEntry = (input: {
   attempts: QuizAttempt[];
   mode: QuizMode;
+  unanswered?: number;
 }): TestHistoryEntry => {
   const attempts = input.attempts.map(normalizeAttempt);
   const correctCount = attempts.filter((attempt) => attempt.isCorrect).length;
-  const total = attempts.length;
+  const unanswered = normalizeUnanswered(input.unanswered);
+  const total = attempts.length + unanswered;
 
   return {
     id: createId(),
@@ -633,7 +649,8 @@ export const createTestHistoryEntry = (input: {
     correctCount,
     total,
     score: total ? Math.round((correctCount / total) * 100) : 0,
-    createdAt: now()
+    createdAt: now(),
+    ...(unanswered ? { unanswered } : {})
   };
 };
 

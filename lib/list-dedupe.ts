@@ -9,7 +9,7 @@
 // (the user's rule); the rest are dropped.
 //
 // Pure and dependency-free (the WordList import is type-only, erased at runtime)
-// so it runs under `node --test` like lib/share-link.ts.
+// so it runs under `node --test`.
 
 import type { WordList } from "@/types/vocabulary";
 

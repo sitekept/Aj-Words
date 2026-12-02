@@ -11,6 +11,7 @@ import {
   Volume2
 } from "lucide-react";
 import { StatusBadge } from "@/components/StatusBadge";
+import { getClozePrompt, isClozeText } from "@/lib/cloze";
 import { canSpeak, resolveSpeechLangs, speak } from "@/lib/speech";
 import { useSpeechVoices } from "@/lib/useSpeechVoices";
 import { Button, IconButton, cx } from "@/components/ui";
@@ -128,8 +129,19 @@ export function FlashcardMode({
   // The speak button reads the currently visible face. It lives in the
   // actions row, never inside the card — the card itself is a <button> and
   // nested buttons are invalid HTML.
-  const faceLang = flipped ? speechLangs.translation : speechLangs.word;
-  const faceText = current ? (flipped ? current.translation : current.word) : "";
+  //
+  // A gap-fill card turns the other way round, like its quiz question: the
+  // sentence with its blank on the front, the missing word (and its meaning,
+  // in `note`) on the back. Both faces are then in the word's language.
+  const isCloze = current ? isClozeText(current.translation) : false;
+  const frontText = current
+    ? isCloze
+      ? getClozePrompt(current.translation)
+      : current.word
+    : "";
+  const backText = current ? (isCloze ? current.word : current.translation) : "";
+  const faceLang = flipped && !isCloze ? speechLangs.translation : speechLangs.word;
+  const faceText = flipped ? backText : frontText;
 
   useEffect(() => {
     setIndex(getSafeInitialIndex(initialIndex, cards.length));
@@ -452,7 +464,15 @@ export function FlashcardMode({
           <button
             type="button"
             className={`flashcard ${flipped ? "is-flipped" : ""}`}
-            aria-label={flipped ? "Afficher le mot" : "Afficher la traduction"}
+            aria-label={
+              isCloze
+                ? flipped
+                  ? "Afficher la phrase"
+                  : "Afficher la réponse"
+                : flipped
+                  ? "Afficher le mot"
+                  : "Afficher la traduction"
+            }
             aria-pressed={flipped}
             onClick={(event) => {
               if (suppressClickRef.current) {
@@ -465,13 +485,20 @@ export function FlashcardMode({
             }}
           >
             <span className="flashcard-side flashcard-front">
-              <small>Mot</small>
-              <strong>{current.word}</strong>
+              <small>{isCloze ? "Complétez la phrase" : "Mot"}</small>
+              <strong className={cx(isCloze && "flashcard-cloze")} dir="auto">
+                {frontText}
+              </strong>
               <StatusBadge status={current.status} />
             </span>
             <span className="flashcard-side flashcard-back">
-              <small>Traduction</small>
-              <strong>{current.translation}</strong>
+              <small>{isCloze ? "Réponse" : "Traduction"}</small>
+              <strong dir="auto">{backText}</strong>
+              {isCloze && current.note ? (
+                <span className="flashcard-note" dir="auto">
+                  {current.note}
+                </span>
+              ) : null}
             </span>
           </button>
         </div>

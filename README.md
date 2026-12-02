@@ -6,15 +6,16 @@ A premium, offline-first vocabulary learning PWA. Build word lists, drill them w
 
 ## Features
 
-- **Local word lists** — create, edit, and organize vocabulary lists in the browser.
+- **Exam library** — a bundled library of 613 cards in 13 lists for two exams, shown in sections: **Amirnet** (English → French, with the Hebrew in the note) and **YAEL** (Hebrew → French). Vocabulary, logical connectors, verbs with prepositions, and gap-fill sentences.
+- **Local word lists** — create, edit, and organize your own vocabulary lists in the browser (full build), or paste tab-separated terms from Quizlet.
 - **Swipe flashcards** — tactile pointer-driven deck; swipe right to mark *mastered*, left for *learning*. Resumes where you left off, per list.
-- **Adaptive quizzes** — five modes (written, multiple choice, mixed, test, full review). Weak, due, and recently-missed words surface first; every mode, full review included, feeds the spaced-repetition schedule.
+- **Adaptive quizzes** — six modes (written, multiple choice, mixed, test, full review, and the timed **Chrono examen**). Weak, due, and recently-missed words surface first; every mode, full review included, feeds the spaced-repetition schedule. Gap-fill sentences can be answered by multiple choice, and connectors of the same logical relation are never offered as distractors for each other.
+- **Chrono examen** — on exam lists only: a series of questions at the real exam's pace with a countdown. It survives a reload with the time actually left; at time-up the unanswered questions count against the score but are not recorded to your review schedule.
 - **FSRS scheduling** — a modern spaced-repetition algorithm (FSRS-5) decides when each card is due, on top of the Leitner mastery scale.
 - **Activity heatmap & gentle daily goal** — an Anki-style calendar of your review activity, with an opt-in daily goal that has *no* streak debt: a missed day never breaks anything.
 - **Progress & mastery tracking** — per-word attempts, streaks, and a derived `new → learning → mastered` status, plus per-list test history.
-- **Import / export & share by link** — move your data between devices as JSON, paste tab-separated terms from Quizlet, or share a whole list through a single compressed link (100 % client-side, no server).
 - **Installable PWA** — works offline once installed.
-- **Curated library mode** — an optional build (`NEXT_PUBLIC_CURATED_LIBRARY=1`) where the bundled lists are the only lists: every path that adds, edits, shares or imports content is hidden. Used for the beta, so testers study a library the maintainer controls.
+- **Curated library mode** — an optional build (`NEXT_PUBLIC_CURATED_LIBRARY=1`) where the bundled lists are the only lists: every path that adds or edits content is hidden. Used for the beta, so testers study a library the maintainer controls.
 
 ## Tech stack
 
@@ -43,7 +44,6 @@ The dev script intentionally pins the dev server to Webpack with `--webpack` (Ne
 | `npm test` | Run pure logic tests with Node's built-in test runner. |
 | `npm run e2e` | Playwright suite — two sequential passes (authoring build, then curated). Builds and serves production itself on port 3000, so nothing may be listening there. |
 | `npm run build:curated` | Production build with the curated library locked (`NEXT_PUBLIC_CURATED_LIBRARY=1`). |
-| `npm run import:phone -- <export.json>` | Regenerate the bundled lists from an in-app JSON export. |
 
 Pure logic tests use Node's built-in runner. Validate changes with `npm test`, `npm run lint`, `npm run build`, and manual testing in the browser.
 
@@ -51,52 +51,60 @@ Pure logic tests use Node's built-in runner. Validate changes with `npm test`, `
 
 ## Data & privacy
 
-Everything you create stays on your device in `localStorage`. There are no accounts, servers, or telemetry. Use **Export** to download a JSON snapshot and **Import** to restore it on another device or browser.
+Everything you create stays on your device in `localStorage`. There are no accounts, servers, or telemetry. There is no import, export or share-by-link: the app keeps rotating local backups internally, and the bundled library is maintained by editing the repository. If the app crashes, the error page offers « Enregistrer un diagnostic », a file to attach to a bug report (not a restorable backup).
 
 The interface is in French.
 
-The app ships a bundled starter list (`lib/builtin-vocabulary-data.json`), which every
-install receives. Bundled lists are **content only** — no study progress travels with
-them; your own progress on them lives on your device and survives app updates. When the
-bundle is empty, a fresh install seeds a single deletable demo list instead
+The app ships a bundled library (`lib/builtin-vocabulary-data.json`: 13 lists, 613 cards, grouped by exam — see `lib/exams.ts`), which every install receives. Bundled lists are **content only** — no study progress travels with
+them; your own progress on them lives on your device and survives app updates. Your own lists appear in a « Mes listes » section. When the bundle is empty, a fresh install seeds a single deletable demo list instead
 (`lib/demo-list.ts`).
 
 ### Curating the bundled lists
 
-The bundle is the whole library in a `NEXT_PUBLIC_CURATED_LIBRARY=1` build, so this is
-how lists get added or changed:
+The bundle is the whole library in a `NEXT_PUBLIC_CURATED_LIBRARY=1` build. It is
+authored **only by editing `lib/builtin-vocabulary-data.json` by hand** — there is no
+import or generation script. Per list: an `id`, a `title`, a `language`, an `exam`
+(`amirnet` or `yael`) and its `terms`. Card conventions:
 
-1. Run the app normally (`npm run dev`) — that is the full editing UI.
-2. Build the lists there: **Nouvelle liste**, or paste tab-separated terms from Quizlet.
-3. **Exporter** to a JSON file.
-4. `npm run import:phone -- <export.json>` rewrites `lib/builtin-vocabulary-data.json`.
-   It emits the `terms` shape, so progress and test history are dropped on the way in —
-   `lib/builtin-vocabulary.ts` compiles `terms` into permanently fresh cards, while the
-   `items` shape would preserve whatever the export carried. The script says so when it
-   drops something.
-5. `npm test`, then commit. Testers get the new lists on their next load, with their
-   existing progress intact.
+- Connectors carry a logical-relation tag (opposition, concession, cause, …); other
+  cards a part-of-speech tag.
+- A **gap-fill** card has `____` in `translation`, the answer in `word`, and its meaning
+  in `note`.
+- AMIRNET lists are English → French with the Hebrew in the note; YAEL lists are
+  Hebrew → French.
 
-Two standing rules, both guarded by tests:
+Standing rules, all guarded by `lib/builtin-vocabulary.test.ts` (run `npm test`):
 
+- Use the `terms` shape only. `lib/builtin-vocabulary.ts` compiles it into permanently
+  fresh cards; the legacy `items` shape would carry someone's study progress.
+- Every list needs a valid `exam`, or the library would silently mis-group it.
 - A **new** list needs a **new** id. Retired ids are tombstoned on load
   (`lib/retired-lists.ts`) and the list would vanish everywhere, silently.
 - Before **removing** a list from the bundle, append its id to `RETIRED_BUILTIN_IDS`, or
   its stored progress overlays resurface as lists of blank cards.
 
+One rule the tests cannot guard: **a shipped list is append-only.** Card ids are
+positional (`<listId>-term-001`…) and stored progress is re-attached by id, so inserting,
+reordering or deleting a card moves every later card's progress onto another word.
+Fixing a typo in place is fine; to restructure a list, ship it under a new id and retire
+the old one.
+
+Testers get new lists, and cards appended to existing ones, on their next load, with
+their existing progress intact.
+
 Whatever is in the bundle is in this public repository, and readable by anyone.
 
 ## Cloud sync (optional)
 
-Instead of exporting/importing a file, you can sync your lists through a Supabase database so they appear on your phone automatically. It is **opt-in and off by default**: when the two env vars below are absent, none of this code runs, the **Sync** button never appears, and the app behaves exactly as the local-only version above.
+You can sync your lists through a Supabase database so they appear on your phone automatically. It is **opt-in and off by default**: when the two env vars below are absent, none of this code runs, the **Sync** button never appears, and the app behaves exactly as the local-only version above.
 
 What it does (kept deliberately simple):
 
 - **Syncs list *content* only** — words, translations, notes, examples, alt-answers, and tags. Learning **progress** (SRS boxes, due dates, streaks, test history) is **not** synced; it stays per-device. A list pulled onto a new device starts fresh.
-- **Only your own lists** upload. The bundled starter lists already ship on every device, so they are never sent.
+- **Only your own lists** upload. The bundled library already ships on every device, so they are never sent.
 - **Duplicate lists are collapsed** on the way up: if two lists share (almost) all their word/translation pairs, only the one with the most words is kept.
 - **No login, no code to type.** The first device signs in anonymously; to bring in your phone, open **Sync → scan the QR** with the phone's camera. The QR carries a short, single-use pairing code that expires in a few minutes.
-  - Trade-off: an anonymous identity has **no recovery** — clearing browser data on every device, or losing your only device before pairing a second, orphans the cloud copy. Your local cache and the JSON **Export** remain the safety nets.
+  - Trade-off: an anonymous identity has **no recovery** — clearing browser data on every device, or losing your only device before pairing a second, orphans the cloud copy. Your local cache and the app's rotating local backups remain the safety nets.
 
 ### Setup
 
@@ -130,8 +138,7 @@ Beta notes:
   meant to be handed to testers, not indexed — **remove that line** when the app
   goes public.
 - Set **`NEXT_PUBLIC_CURATED_LIBRARY=1`** for the tester-facing deployment. The lists
-  then come from the bundle only: no create, edit, delete, add-word, import, export or
-  share, and the `#share=` fragment is ignored. Drop the variable to unlock the app at
+  then come from the bundle only: no create, edit, delete or add-word. Drop the variable to unlock the app at
   public launch. It closes the path, not the door — the app is client-side with no
   server and no accounts, so it is housekeeping rather than a permission.
   It also disables cloud sync outright, whatever the env vars say: a pull adds
@@ -157,9 +164,8 @@ The app is installable and caches its shell for offline use. The service worker 
 ```
 app/          Next.js App Router — layout, page, manifest route, global styles
 components/   React UI — VocabularyApp orchestrator, study modes, modals, ui.tsx primitives
-lib/          Data layer — storage, store hook, builtin lists, import parsing (+ bundled JSON)
+lib/          Data layer — storage, store hook, exam registry and timer, builtin lists, Quizlet-paste parsing (+ bundled JSON)
 types/        Shared TypeScript types (the data model)
-scripts/      Node CLI to regenerate the bundled starter lists
 public/        PWA assets — service worker, icons, manifest target
 ```
 

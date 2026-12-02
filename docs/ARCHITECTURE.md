@@ -17,7 +17,7 @@ and the PWA layer. For a quick start and feature overview see the
 7. [Progress and mastery](#7-progress-and-mastery)
 8. [Quiz engine](#8-quiz-engine)
 9. [Flashcards](#9-flashcards)
-10. [Import and export](#10-import-and-export)
+10. [Import and export (removed)](#10-import-and-export-removed)
 11. [PWA and service worker](#11-pwa-and-service-worker)
 12. [Component map](#12-component-map)
 13. [Configuration notes](#13-configuration-notes)
@@ -75,13 +75,13 @@ All types are defined in [`types/vocabulary.ts`](../types/vocabulary.ts).
 
 | Type | Key fields | Notes |
 | --- | --- | --- |
-| `WordList` | `id`, `title`, `language?`, `items[]`, `testHistory[]`, `createdAt`, `updatedAt` | Top-level container. |
+| `WordList` | `id`, `title`, `language?`, `exam?`, `items[]`, `testHistory[]`, `createdAt`, `updatedAt` | Top-level container. `exam` is an `ExamId` from [`lib/exams.ts`](../lib/exams.ts) (`amirnet` \| `yael`); omitted when absent, and a builtin takes it from the bundle. |
 | `VocabularyItem` | `id`, `word`, `translation`, `note?`, `example?`, `altAnswers?`, `tags?`, `status`, `attempts`, `correctCount`, `wrongCount`, `correctStreak`, `wrongStreak`, `lastTestedAt?`, `lastWrongAt?`, `box`, `dueAt`, `stability?`, `difficulty?`, `createdAt`, `updatedAt` | `status` is `new \| learning \| mastered`, always derived from `box`. `box` is the Leitner mastery scale; `dueAt` is scheduled by **FSRS** from `stability`/`difficulty` (see [§7](#7-progress-and-mastery)). |
-| `TestHistoryEntry` | `id`, `mode`, `attempts[]`, `correctCount`, `total`, `score`, `createdAt` | One completed quiz; `score` is a 0–100 percentage. |
+| `TestHistoryEntry` | `id`, `mode`, `attempts[]`, `correctCount`, `total`, `score`, `createdAt`, `unanswered?` | One completed quiz; `score` is a 0–100 percentage. `unanswered` (exam mode only) counts questions the clock cut off: they have no attempt but are part of `total`. |
 | `QuizAttempt` | `itemId`, `questionType`, `prompt`, `correctAnswer`, `userAnswer`, `isCorrect`, `options?` | `questionType` is `written \| choice`; `options` only for choice. |
 | `ListProgress` | `total`, `mastered`, `learning`, `fresh` | **Derived** (via `getProgress`), never stored. |
 
-`QuizMode` is `written | choice | mixed | test | full-review`.
+`QuizMode` is `written | choice | mixed | test | full-review | exam` (single source: [`lib/quiz-modes.ts`](../lib/quiz-modes.ts)).
 
 ### LocalStorage keys
 
@@ -90,7 +90,7 @@ All types are defined in [`types/vocabulary.ts`](../types/vocabulary.ts).
 | `worddeck.v1.lists` | `WordList[]` — local lists in full, plus compact progress overlays for touched builtin lists | `saveLists` (via the store) |
 | `ajwords.v1.ui` | `{ selectedListId }` — last opened list (also mirrored to the `?list=` URL param) | `VocabularyApp` |
 | `ajwords.v1.flashcards` | `{ [listId]: { nextIndex, updatedAt } }` — per-list flashcard resume position | `VocabularyApp` |
-| `ajwords.v1.quizSessions` | `{ [listId:mode]: QuizSessionState }` — in-progress quiz, resumed after reload | `lib/quiz-session-storage.ts` |
+| `ajwords.v1.quizSessions` | `{ [listId:mode]: QuizSessionState }` — in-progress quiz, resumed after reload; exam runs also store their absolute `deadline` | `lib/quiz-session-storage.ts` |
 | `ajwords.v1.quizPrefs` | `{ [listId]: { direction } }` — per-list quiz direction | `lib/quiz-preferences.ts` |
 | `ajwords.v1.activityLog` | `{ "YYYY-MM-DD": { reviews } }` — global daily review counts (heatmap + goal) | `lib/activity-log.ts` |
 | `ajwords.v1.dailyGoal` | `{ enabled, target }` — opt-in daily review goal | `lib/daily-goal.ts` |
@@ -117,16 +117,19 @@ through small helpers (`readPreferredListId`/`writePreferredListId`,
 
 ## 5. Builtin lists and copy-on-write
 
-> **Current state:** the bundled seed file ships **empty** (`[]`), so there are no
-> builtin lists today. Everything in this section is intact and tested but dormant —
-> `isPublicListId` is always false and `initialLists` is `[]`. A fresh install is
-> seeded instead with one ordinary, deletable local list
-> ([`lib/demo-list.ts`](../lib/demo-list.ts)); a builtin could not serve as the demo,
-> because builtins cannot be deleted. Removing the old lists required a migration,
-> described in [§5.1](#51-retired-builtin-lists).
+> **Current state:** the bundle ships **13 lists / 613 cards** for two exams (see
+> [§5.2](#52-exams-and-the-library-sections)), so builtin lists are live. The old
+> starter list was retired (its id is among the tombstones of
+> [§5.1](#51-retired-builtin-lists)). The bundle is authored **only** by editing
+> [`lib/builtin-vocabulary-data.json`](../lib/builtin-vocabulary-data.json) by hand — no
+> import or generation script feeds it. `terms` shape only, a new list needs a new id, a
+> list is added to `RETIRED_BUILTIN_IDS` before being removed, and every list needs a
+> valid `exam`; all guarded by `lib/builtin-vocabulary.test.ts`. The deletable demo
+> list ([`lib/demo-list.ts`](../lib/demo-list.ts)) is seeded only when the bundle is
+> empty.
 
-This is the central non-obvious concept. The app used to ship 19 pre-seeded lists
-(Darija + Hebrew Quizlet units) in
+This is the central non-obvious concept. The app once shipped 19 pre-seeded lists
+(Darija + Hebrew Quizlet units) with their owner's progress; the bundle now holds the exam library, in
 [`lib/builtin-vocabulary-data.json`](../lib/builtin-vocabulary-data.json), compiled into
 typed `WordList`s by [`lib/builtin-vocabulary.ts`](../lib/builtin-vocabulary.ts). Builtin
 lists are treated as **shared / read-only**:
@@ -149,21 +152,20 @@ flowchart TD
   R2 --> N["UI: show notice + select copy"]
 ```
 
-The same rule applies on **import**: an incoming list whose `id` matches a builtin id is
-turned into a local copy rather than overwriting the shared definition (see
-[§10](#10-import-and-export)).
+The same rule applies to `store.importLists` (now used only by cloud sync): an incoming
+list whose `id` matches a builtin id is turned into a local copy rather than overwriting
+the shared definition.
 
 ### 5.1 Retired builtin lists
 
-Emptying the seed file is **not** a safe operation on its own, and this is the trap it
-hides.
+Removing a list from the bundle (or emptying it) is **not** a safe operation on its own, and this is the trap it hides.
 
 A builtin list is never stored whole. `createPublicListOverlay`
 ([`lib/vocabulary-persistence.ts`](../lib/vocabulary-persistence.ts)) writes a compact
 **progress overlay**: only the items whose progress changed, and only their `id` plus
 progress fields — no `word`, no `translation`. Re-inflating that overlay depends on the
-canonical builtin definition still existing. Remove the builtins and `isPublicListId`
-becomes permanently false, so those overlays fall through the "local lists" filter in
+canonical builtin definition still existing. Remove a builtin and `isPublicListId`
+becomes permanently false for its id, so those overlays fall through the "local lists" filter in
 `mergeStoredLists` and surface as **real, editable lists of blank cards** — which
 `saveLists` then rewrites in full, making the damage permanent, and which `cloud-sync`
 would happily upload.
@@ -177,19 +179,41 @@ are a second, nastier resurrection route.
 
 | Check | Catches | Why the other one is not enough |
 | --- | --- | --- |
-| `RETIRED_BUILTIN_IDS` (22 ids) | Any stored state for a list that was once bundled, including a full-content copy restored from a backup | The shape check waves a full-content restore straight through |
+| `RETIRED_BUILTIN_IDS` (23 ids) | Any stored state for a list that was once bundled, including a full-content copy restored from a backup | The shape check waves a full-content restore straight through |
 | Shape: every card has neither word nor translation | Orphaned overlays whose ids were never enumerated | Enumeration missed 3 ids once already (`d207199` → `77298ec`) |
 
 The id set is a **permanent tombstone list**: never remove an entry, and append to it
 before removing any list from the bundle. The shape check requires `items.length > 0`,
 or it would also delete a list the user just created and has not filled in yet.
 
-One consequence worth remembering: a list imported from an export taken *before* the
-removal carries a retired id together with real content. `importLists`
+One consequence worth remembering: a list arriving through `importLists` (cloud sync) with
+a retired id carries real content. `importLists`
 ([`lib/useVocabularyStore.ts`](../lib/useVocabularyStore.ts)) therefore assigns those a
 fresh id on the way in — keeping the title, since unlike a copy-on-write fork there is no
 original left to distinguish it from. Without that, the tombstone filter would delete the
-re-imported list on the next reload.
+list on the next reload.
+
+### 5.2 Exams and the library sections
+
+[`lib/exams.ts`](../lib/exams.ts) is a pure registry: `EXAM_IDS` (`amirnet`, `yael`) and
+`EXAMS`, giving each exam a French `label`, `secondsPerQuestion` and `seriesLength`
+(pacing from NITE: Amirnet 60 s, series of 8; YAEL 55 s, series of 22). `normalizeExamId`
+is applied by both parse paths (`builtin-vocabulary.ts` for the bundle, `normalizeList`
+for stored lists), which omit the key when it is absent so a list without an exam
+round-trips unchanged.
+
+`groupListsByExam` splits lists into one group per exam (in `EXAM_IDS` order) followed by a
+« Mes listes » group; `ListLibrary` renders one section per group, and drops the headings
+when only « Mes listes » exists. The exam also gates the « Chrono examen » mode
+([§8](#8-quiz-engine)).
+
+**Bundle content.** AMIRNET: English → French with the Hebrew in `note` (six vocabulary
+units, logical connectors, two gap-fill lists). YAEL: Hebrew → French (connectors,
+verbs + prepositions, nouns/adjectives, gap-fill). Conventions: connectors carry a
+relation tag ([`lib/relation-tags.ts`](../lib/relation-tags.ts)), other cards a
+part-of-speech tag; a gap-fill card has `____` in `translation`, the answer in `word`
+and its meaning in `note`. Since Dec 2026 the Psychometric test has no English section,
+and AMIRNET is the English exam.
 
 ## 6. List load and progress merge
 
@@ -217,10 +241,9 @@ flowchart TD
 - The result is `[...publicLists, ...localLists]`.
 
 > **Maintenance note:** the runtime path (`vocabulary-storage.ts` `normalize*`) and the
-> two build-time paths ([`builtin-vocabulary.ts`](../lib/builtin-vocabulary.ts) and the
-> CLI [`scripts/import-phone-export.mjs`](../scripts/import-phone-export.mjs))
+> build-time path ([`builtin-vocabulary.ts`](../lib/builtin-vocabulary.ts))
 > independently parse and validate the same shapes. Change one and you almost certainly
-> need to change the others.
+> need to change the other.
 
 ## 7. Progress and mastery
 
@@ -306,7 +329,7 @@ until its first review, which initializes it. The bundled JSON carries no FSRS f
 ## 8. Quiz engine
 
 [`components/QuizRunner.tsx`](../components/QuizRunner.tsx) builds a session up front with
-`buildQuestions(list, mode)`:
+`buildQuestions(list, mode, direction)`:
 
 ```mermaid
 flowchart TD
@@ -316,7 +339,7 @@ flowchart TD
   DUE --> SO["sort most-overdue first, getAdaptivePriority tiebreak"]
   SH --> QT["per index: getQuestionType"]
   SO --> QT
-  QT --> CH{"choice and items ≥ 4?"}
+  QT --> CH{"choice and ≥ 4 distinct answers?"}
   CH -- yes --> OPT["buildOptions: 1 correct + 3 distractors"]
   CH -- no --> WR["written"]
 ```
@@ -326,13 +349,22 @@ flowchart TD
   mastered-but-due cards. It falls back to non-mastered, then to all, so a session is never
   empty, ordering the pool most-overdue-first with `getAdaptivePriority` as a tiebreak.
 - **Question type (`getQuestionType`)** — `written` is always written; `choice` is
-  multiple-choice when possible; `mixed`/`test` alternate by index. Multiple choice
-  requires at least 4 items in the list (`canUseChoice`), otherwise it falls back to
-  written.
-- **Options (`buildOptions`)** — the correct translation plus up to 3 unique distractors
-  drawn from other items, shuffled, capped at 4.
-- **Grading** — answers are compared after `normalizeAnswer` (trim, lowercase, collapse
-  internal whitespace).
+  multiple-choice when possible; `mixed`/`test` alternate by index; `exam` is choice
+  wherever the card allows it. Multiple choice requires at least 4 distinct answers in the
+  graded direction (`canUseChoice`; gap-fill cards use `canUseClozeChoice`), otherwise it
+  falls back to written.
+- **Options (`buildOptions`, [`lib/quiz-options.ts`](../lib/quiz-options.ts))** — the
+  correct answer plus 3 distractors, shuffled. Ordinary cards draw distractors from other
+  ordinary cards only. A **gap-fill** card always grades its `word`, whatever the
+  direction, and draws from other cards' `word` in tiers: other gap-fill answers first,
+  then plain words, and candidates sharing a logical-relation tag with the target
+  ([`lib/relation-tags.ts`](../lib/relation-tags.ts)) last, since same-relation connectors
+  are near-synonyms and would show two correct answers. Part-of-speech tags do not count
+  as relations.
+- **Grading** — answers are compared after `normalizeAnswer` /
+  `lib/answer-matching.ts`: trim, lowercase, diacritic and Hebrew-niqqud folding, Hebrew
+  final letters folded to regular forms (ך→כ, ם→מ, ן→נ, ף→פ, ץ→צ), comma/slash
+  alternatives, small-typo tolerance.
 
 Progress is recorded **per finalized attempt** (`onAttemptFinalized` →
 `recordQuizProgress`), and an in-progress session is persisted via
@@ -341,6 +373,24 @@ reload. On finish, `VocabularyApp` clears the saved session, calls `addTestHisto
 the attempt), then shows [`ScoreScreen`](../components/ScoreScreen.tsx) — score ring,
 "frequent errors / still learning / mastered now" insights, correct/mistake lists, a full
 per-question review, and a words-to-review list.
+
+### Chrono examen (`exam` mode)
+
+Offered by `ListDetail` only when the list has an `exam`. The series is built by
+`getExamSeries`: `EXAMS[exam].seriesLength` questions, the SRS-ordered pool first and the
+rest of the list by priority after it, so a list with two cards due still gets a full
+series. The time budget is the question count × `secondsPerQuestion`.
+
+The countdown ([`lib/exam-timer.ts`](../lib/exam-timer.ts), pure) is driven by an
+**absolute deadline** (epoch ms) saved in the quiz session (`QuizSessionState.deadline`).
+Every tick derives the time left from `Date.now()`, so nothing drifts and a reload resumes
+with exactly the time left; `resolveDeadline` keeps the saved deadline only when the saved
+questions really resume, otherwise a fresh run gets the full budget. An answer submitted
+after the deadline is refused even between two ticks. At time-up the run ends once:
+**unanswered questions are not recorded to the SRS** (they have no attempt) **but count in
+the score** (`total`, plus the optional `TestHistoryEntry.unanswered`, displayed by
+`ScoreScreen`). As in `test`, the « J'avais raison » override is hidden. The countdown
+turns urgent in the last minute; the polite live region announces only that and time-up.
 
 ## 9. Flashcards
 
@@ -352,31 +402,29 @@ swipe deck:
 - Each assessment calls back into `recordFlashcardProgress`.
 - The **resume index** is persisted per list under `ajwords.v1.flashcards` and restored
   when the mode is entered, so a long deck can be studied across sessions.
+- A **gap-fill** card is shown the other way round, like its quiz question: the sentence with its blank on the front, the word and its meaning (`note`) on the back.
 - Honors `prefers-reduced-motion` (skips the exit animation delay).
 
-## 10. Import and export
+## 10. Import and export (removed)
 
-There are **three distinct** data paths — don't conflate them:
+There is **no user-facing import, export or share-by-link** in either build. Removed:
+the topbar « Exporter » / « Importer » and the hidden file input, share-by-link (the
+`#share=` fragment, its confirm modal and `lib/share-link.ts`), the CLI
+`scripts/import-phone-export.mjs` / `npm run import:phone`, the backup offer on « Réinitialiser
+la progression », and the export button in the storage-full messages. The maintainer alone
+manages the lists, and a legacy `#share=` link is inert. A single path feeds the bundle:
+hand-editing the JSON (§5).
 
-1. **In-app JSON export/import** — `createExportPayload` writes a file tagged
-   `app: "aj-words", version: 1`; `parseExportPayload` validates that tag/version on
-   import and normalizes every list. Importing an id that matches a builtin list forces a
-   local copy. Driven from the Export/Import buttons in `VocabularyApp`.
-2. **Quizlet paste** — [`lib/vocabulary-import.ts`](../lib/vocabulary-import.ts) parses
-   tab-separated `word⇥translation` lines (used when creating/editing a list).
-3. **CLI seed regeneration** — `npm run import:phone -- <export.json>` runs
-   [`scripts/import-phone-export.mjs`](../scripts/import-phone-export.mjs), which takes an
-   in-app export and rewrites `lib/builtin-vocabulary-data.json`. This is how the bundled
-   starter lists are refreshed from a real device.
-4. **Share by link** — [`lib/share-link.ts`](../lib/share-link.ts) is a fourth path, still
-   100 % client-side (no backend). The Share button builds a single-list
-   `createExportPayload`, JSON-serializes it, compresses it with the native
-   `CompressionStream` (`deflate-raw`, with a raw base64url fallback), and puts it in the
-   URL **fragment** (`#share=…`) — never the query string, so it is never sent to a server.
-   On load, `VocabularyApp` detects a `#share=` fragment, decodes it, and opens a
-   **confirm-to-import** modal (never a silent import) before reusing
-   `parseExportPayload` → `store.importLists` (so builtin ids fork to a local copy). The
-   fragment is stripped from the URL afterward.
+Still present, on purpose:
+
+1. **Backup format** — `createExportPayload` / `parseExportPayload`
+   ([`lib/export-format.ts`](../lib/export-format.ts)), tagged `app: "aj-words", version: 1`,
+   is how the **rotating local backups** are written and restored (`loadListsFromBackup`).
+2. **`store.importLists`** — used by cloud sync pulls only.
+3. **Quizlet paste** — [`lib/vocabulary-import.ts`](../lib/vocabulary-import.ts) parses
+   tab-separated `word⇥translation` lines in the authoring-mode list form.
+4. **Diagnostic download** — the error page offers « Enregistrer un diagnostic » in both
+   modes: a file to attach to a report, not something the app can restore.
 
 ## 11. PWA and service worker
 
@@ -404,9 +452,9 @@ There are **three distinct** data paths — don't conflate them:
 
 | Component | Role |
 | --- | --- |
-| `VocabularyApp.tsx` | Top-level orchestrator: view state machine, list selection, import/export, SW registration, UI persistence. |
-| `ListLibrary.tsx` | Sidebar grid of list cards with inline progress and edit/delete actions. |
-| `ListDetail.tsx` | Single-list view: words, progress summary, study launchers, test history. |
+| `VocabularyApp.tsx` | Top-level orchestrator: view state machine, list selection, SW registration, UI persistence. |
+| `ListLibrary.tsx` | Sidebar of list cards with inline progress and edit/delete actions, sectioned by exam then « Mes listes ». |
+| `ListDetail.tsx` | Single-list view: words, progress summary, study launchers (« Chrono examen » on exam lists), test history. |
 | `FlashcardMode.tsx` | Swipe flashcard deck ([§9](#9-flashcards)). |
 | `QuizRunner.tsx` | Quiz engine UI and session logic ([§8](#8-quiz-engine)). |
 | `ScoreScreen.tsx` | Post-quiz results, insights, and review. |
@@ -487,18 +535,24 @@ Two independent layers:
   production** ([§11](#11-pwa-and-service-worker)). Two Chromium projects run
   every spec: `desktop` (1440x1000) and `mobile` (390x844 with touch/mobile
   emulation). Each test gets a fresh browser context, so it starts from a
-  clean localStorage holding only the seeded demo list. Specs build their own
-  fixtures rather than relying on bundled content.
+  clean localStorage. Specs build their own fixtures (through « Nouvelle liste ») rather
+  than relying on bundled content; the exception is `curated-library`, which runs
+  against the curated build in a second pass (`E2E_CURATED=1`) and asserts the exam
+  sections.
 
   Spec files: `creation` (list + word CRUD, reload persistence), `written-quiz`
   (verdicts, typo tolerance, diff, manual override, score), `choice` (option
   grid + highlighting, <4-word fallback), `direction-cloze` (reverse direction,
-  cloze forcing typed input), `flashcards` (assess/undo/shuffle/progress),
-  `import-export` (download round-trip, invalid-file errors), `session-reload`
-  (mid-quiz resume), `offline` (SW caches serve the shell with the network cut),
-  `heatmap` (a finished quiz fills the activity heatmap; the opt-in daily goal),
-  `share-link` (Share copies a `#share=` URL that round-trips into a confirmed
-  import).
+  cloze forcing typed input, gap-fill choice), `flashcards` (assess/undo/shuffle/
+  progress), `exam-mode` (« Chrono examen » offered only on exam lists, four-option
+  gap-fill, time-up records only answered questions, reload resumes with the time
+  left, late answers refused, urgent countdown, gap-fill flashcard faces),
+  `no-import-export` (no import/export/share path in the authoring build; a legacy
+  `#share=` link is inert), `session-reload` (mid-quiz resume), `offline` (SW caches
+  serve the shell with the network cut), `heatmap` (a finished quiz fills the
+  activity heatmap; the opt-in daily goal), `reset-progress`, `feedback`,
+  `modal-a11y`, and `curated-library` (curated build only: exam sections, bundled
+  lists, progress overlays, no editing paths).
 
   Because quiz question order is intentionally randomized, specs derive each
   expected answer from the displayed prompt via lookup maps in

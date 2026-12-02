@@ -30,6 +30,15 @@ const QUOTE_CHARS = new Set([
   "״"
 ]);
 
+// Hebrew final (sofit) letters -> regular forms: ך→כ, ם→מ, ן→נ, ף→פ, ץ→צ.
+const HEBREW_FINAL_FOLD: Record<string, string> = {
+  "ך": "כ",
+  "ם": "מ",
+  "ן": "נ",
+  "ף": "פ",
+  "ץ": "צ"
+};
+
 // Terminal punctuation is only stripped at the edges of the folded string.
 const TERMINAL_PUNCTUATION = new Set([".", "!", "?", "…", ",", ";", ":"]);
 
@@ -51,8 +60,13 @@ const foldChars = (value: string): FoldedChar[] => {
       continue;
     }
 
-    // NFD then drop combining marks: French accents and Hebrew niqqud.
-    const base = raw.normalize("NFD").replace(/\p{M}/gu, "");
+    // NFD then drop combining marks: French accents and Hebrew niqqud. Hebrew
+    // final letters are folded to their regular forms in the same step, so a
+    // typed answer matches whichever form the keyboard or the card used.
+    const base = raw
+      .normalize("NFD")
+      .replace(/\p{M}/gu, "")
+      .replace(/[ךםןףץ]/gu, (letter) => HEBREW_FINAL_FOLD[letter]);
     if (!base) {
       continue;
     }

@@ -5,19 +5,19 @@
  *
  * - **Authoring** (the default, flag absent): the full app. `npm run dev`,
  *   `npm test`, `npm run e2e` and the maintainer's own machine all run here.
- *   This is also how the bundled lists get made — author them in the app,
- *   export, then `npm run import:phone` regenerates
- *   lib/builtin-vocabulary-data.json from that export.
+ *   The bundled lists are authored by editing
+ *   lib/builtin-vocabulary-data.json directly.
  *
  * - **Curated library** (`NEXT_PUBLIC_CURATED_LIBRARY=1`): the beta build.
  *   Testers study the lists that ship in the bundle and nothing else — every
- *   path that would add, change or remove list content is hidden, including the
- *   `#share=` fragment, which is the only one that is not a button.
+ *   path that would add, change or remove list content is hidden. (There is no
+ *   user-facing import, export or share path in either build.)
  *
- * Why a flag rather than deleting the editing UI: the maintainer needs that UI
- * to produce the lists being shipped, and 12 of the 15 Playwright spec files
- * build their fixtures through "Nouvelle liste" — deleting it would take most
- * of the suite with it. Dropping the env var is also how this is reverted at
+ * Why a flag rather than deleting the editing UI: 9 of the 14 Playwright spec
+ * files build their fixtures through "Nouvelle liste" — deleting it would take
+ * most of the suite with it. (The bundled library itself is now edited by hand
+ * in lib/builtin-vocabulary-data.json.) A curated build also shows only the
+ * bundled lists: local lists left by an earlier build stay stored, out of sight. Dropping the env var is also how this is reverted at
  * public launch.
  *
  * `NEXT_PUBLIC_*` is inlined by Next at build time, so this is a constant in the

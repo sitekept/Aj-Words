@@ -2,6 +2,7 @@ import { BookOpen, Pencil, Plus, Trash2 } from "lucide-react";
 import { ProgressSummary } from "@/components/ProgressSummary";
 import { countDue } from "@/lib/srs";
 import { Button, IconButton, cx } from "@/components/ui";
+import { EXAMS, groupListsByExam } from "@/lib/exams";
 import { UI_LOCALE } from "@/lib/formatting";
 import type { WordList } from "@/types/vocabulary";
 
@@ -37,6 +38,70 @@ export function ListLibrary({
 }: ListLibraryProps) {
   const now = new Date().toISOString();
 
+  // One section per exam (EXAM_IDS order), then « Mes listes » for lists
+  // without one. A lone « Mes listes » group needs no heading: it keeps the
+  // flat look of a library with no exam list.
+  const groups = groupListsByExam(lists);
+  const showHeadings = !(groups.length === 1 && groups[0].exam === null);
+
+  const renderCard = (list: WordList) => (
+    <article
+      className={cx(
+        "list-card",
+        list.id === selectedListId && "list-card-active"
+      )}
+      key={list.id}
+    >
+      <button
+        type="button"
+        className="list-card-main"
+        onClick={() => onSelect(list.id)}
+      >
+        <span className="list-icon" aria-hidden="true">
+          <BookOpen size={19} />
+        </span>
+        <span>
+          <strong dir="auto">{list.title}</strong>
+          <small>
+            {list.items.length} {list.items.length <= 1 ? "mot" : "mots"}
+            {list.language ? ` · ${list.language}` : ""}
+          </small>
+        </span>
+      </button>
+      <ProgressSummary items={list.items} compact />
+      <div className="list-card-footer">
+        <span>
+          Modifiée le {formatDate(list.updatedAt)}
+          {countDue(list.items, now) > 0 ? (
+            <>
+              {" "}
+              <span className="due-badge">
+                {countDue(list.items, now)} à revoir
+              </span>
+            </>
+          ) : null}
+        </span>
+        {canEdit ? (
+          <div className="inline-actions">
+            <IconButton
+              label={`Modifier ${list.title}`}
+              onClick={() => onEdit(list)}
+            >
+              <Pencil size={16} />
+            </IconButton>
+            <IconButton
+              label={`Supprimer ${list.title}`}
+              variant="danger"
+              onClick={() => onDelete(list.id)}
+            >
+              <Trash2 size={16} />
+            </IconButton>
+          </div>
+        ) : null}
+      </div>
+    </article>
+  );
+
   return (
     <section className="library" aria-labelledby="library-title">
       <div className="section-heading">
@@ -51,65 +116,32 @@ export function ListLibrary({
         ) : null}
       </div>
 
-      {lists.length ? (
-        <div className="list-grid">
-          {lists.map((list) => (
-            <article
-              className={cx(
-                "list-card",
-                list.id === selectedListId && "list-card-active"
-              )}
-              key={list.id}
-            >
-              <button
-                type="button"
-                className="list-card-main"
-                onClick={() => onSelect(list.id)}
+      {groups.length ? (
+        <div className="library-sections">
+          {groups.map((group) => {
+            const key = group.exam ?? "local";
+            const grid = (
+              <div className="list-grid">{group.lists.map(renderCard)}</div>
+            );
+
+            if (!showHeadings) {
+              return <div key={key}>{grid}</div>;
+            }
+
+            const headingId = `library-section-${key}`;
+            return (
+              <section
+                className="library-section"
+                aria-labelledby={headingId}
+                key={key}
               >
-                <span className="list-icon" aria-hidden="true">
-                  <BookOpen size={19} />
-                </span>
-                <span>
-                  <strong>{list.title}</strong>
-                  <small>
-                    {list.items.length} {list.items.length <= 1 ? "mot" : "mots"}
-                    {list.language ? ` · ${list.language}` : ""}
-                  </small>
-                </span>
-              </button>
-              <ProgressSummary items={list.items} compact />
-              <div className="list-card-footer">
-                <span>
-                  Modifiée le {formatDate(list.updatedAt)}
-                  {countDue(list.items, now) > 0 ? (
-                    <>
-                      {" "}
-                      <span className="due-badge">
-                        {countDue(list.items, now)} à revoir
-                      </span>
-                    </>
-                  ) : null}
-                </span>
-                {canEdit ? (
-                  <div className="inline-actions">
-                    <IconButton
-                      label={`Modifier ${list.title}`}
-                      onClick={() => onEdit(list)}
-                    >
-                      <Pencil size={16} />
-                    </IconButton>
-                    <IconButton
-                      label={`Supprimer ${list.title}`}
-                      variant="danger"
-                      onClick={() => onDelete(list.id)}
-                    >
-                      <Trash2 size={16} />
-                    </IconButton>
-                  </div>
-                ) : null}
-              </div>
-            </article>
-          ))}
+                <h3 className="library-section-title" id={headingId}>
+                  {group.exam ? EXAMS[group.exam].label : "Mes listes"}
+                </h3>
+                {grid}
+              </section>
+            );
+          })}
         </div>
       ) : (
         <div className="empty-state">

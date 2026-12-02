@@ -63,3 +63,30 @@ test("writeQuizSession round-trips the direction", () => {
   writeQuizSession({ ...baseSession, direction: "reverse" });
   assert.equal(readQuizSession("list-1", "written")?.direction, "reverse");
 });
+
+test("sessions without a deadline (every pre-exam session) still load", () => {
+  seed({ ...baseSession });
+  const session = readQuizSession("list-1", "written");
+  assert.ok(session);
+  assert.equal("deadline" in session, false);
+});
+
+test("writeQuizSession round-trips an exam deadline", () => {
+  entries.clear();
+  const deadline = Date.UTC(2026, 11, 2, 10, 8, 0);
+  writeQuizSession({ ...baseSession, mode: "exam", deadline });
+  assert.equal(readQuizSession("list-1", "exam")?.deadline, deadline);
+});
+
+test("an invalid deadline is dropped rather than treated as expired", () => {
+  for (const deadline of ["soon", -5, 0, Number.NaN, null]) {
+    entries.clear();
+    entries.set(
+      STORAGE_KEY,
+      JSON.stringify({ "list-1:exam": { ...baseSession, mode: "exam", deadline } })
+    );
+    const session = readQuizSession("list-1", "exam");
+    assert.ok(session);
+    assert.equal(session.deadline, undefined);
+  }
+});

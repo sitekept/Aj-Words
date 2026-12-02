@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   RETIRED_BUILTIN_IDS,
-  importedListId,
   isRetiredBuiltinList,
   restoredListId
 } from "./retired-lists.ts";
@@ -28,7 +27,7 @@ const isRetired = (
 ) => isRetiredBuiltinList(list, isLiveBuiltin);
 
 test("drops every list id AJ Words ever bundled", () => {
-  assert.equal(RETIRED_BUILTIN_IDS.size, 22);
+  assert.equal(RETIRED_BUILTIN_IDS.size, 23);
 
   for (const id of RETIRED_BUILTIN_IDS) {
     assert.equal(
@@ -132,23 +131,13 @@ test("a restored id escapes the tombstone filter", () => {
   }
 });
 
-test("importedListId maps a retired id to its restored one, and leaves others alone", () => {
-  // The store and the UI both call this. When they disagreed, re-importing a
-  // pre-removal export overwrote the restored list with no confirmation.
-  const retired = "quizlet-166616674";
-  assert.equal(importedListId(retired), restoredListId(retired));
-  assert.equal(importedListId("ma-liste"), "ma-liste");
-  // Idempotent: a restored id imported again maps to itself, so it replaces.
-  assert.equal(importedListId(restoredListId(retired)), restoredListId(retired));
-});
-
 test("spares the progress overlay of a list that still ships", () => {
   // THE regression test. A bundled list is never stored whole: only the items
   // whose progress changed, and only their id + progress — no word, no
   // translation. That is byte for byte the shape of an orphaned overlay, so
   // before the predicate existed this filter deleted every tester's progress on
   // every bundled list, silently, on every single load.
-  const shipped = "starter-en-fr-v1";
+  const shipped = "amirnet-vocab-01-v1";
 
   assert.equal(
     isRetired(

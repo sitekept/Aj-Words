@@ -333,7 +333,10 @@ export const useVocabularyStore = () => {
   }, []);
 
   const addTestHistory = useCallback(
-    (listId: string, input: { attempts: QuizAttempt[]; mode: QuizMode }) => {
+    (
+      listId: string,
+      input: { attempts: QuizAttempt[]; mode: QuizMode; unanswered?: number }
+    ) => {
       const nextEntry = createTestHistoryEntry(input);
 
       setLists((current) =>

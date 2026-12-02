@@ -16,7 +16,8 @@ const modeLabels: Record<QuizMode, string> = {
   choice: "Choix multiple",
   mixed: "Mixte",
   test: "Me tester",
-  "full-review": "Révision complète"
+  "full-review": "Révision complète",
+  exam: "Chrono examen"
 };
 
 const formatDate = (value: string) =>

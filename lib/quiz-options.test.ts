@@ -5,19 +5,25 @@ import {
   answerFor,
   buildOptions,
   canUseChoice,
+  canUseClozeChoice,
   countDistinctAnswers,
-  similarityScore
+  listSupportsChoice,
+  similarityScore,
+  supportsChoice
 } from "./quiz-options.ts";
+import { RELATION_TAGS, sharesRelationTag } from "./relation-tags.ts";
 import type { QuizDirection, VocabularyItem } from "../types/vocabulary.ts";
 
 const makeItem = (
   id: string,
   word: string,
-  translation: string
+  translation: string,
+  tags?: string[]
 ): VocabularyItem => ({
   id,
   word,
   translation,
+  ...(tags ? { tags } : {}),
   status: "new",
   attempts: 0,
   correctCount: 0,
@@ -191,4 +197,190 @@ test("skips blank answers rather than offering an empty option", () => {
   const options = optionsFor(items, 0);
   assert.equal(options.length, CHOICE_OPTION_COUNT);
   assert.ok(options.every((option) => option.trim().length > 0));
+});
+
+// --- Gap-fill (cloze) cards as multiple choice -------------------------------
+
+const cloze = (id: string, word: string, sentence: string) =>
+  makeItem(id, word, sentence);
+
+test("a cloze card's options are other cards' words, never sentences", () => {
+  const items = [
+    cloze("1", "reluctant", "She was ____ to admit her mistake."),
+    cloze("2", "abundant", "Water is ____ in this region."),
+    cloze("3", "obscure", "The meaning of the poem remains ____."),
+    cloze("4", "candid", "He gave a ____ answer."),
+    makeItem("5", "rigid", "rigide")
+  ];
+
+  for (const direction of ["forward", "reverse"] as const) {
+    const options = optionsFor(items, 0, direction);
+    assert.equal(options.length, CHOICE_OPTION_COUNT);
+    assert.ok(options.includes("reluctant"));
+    assert.ok(options.every((option) => !option.includes("____")));
+    assert.ok(!options.includes("rigide"));
+  }
+});
+
+test("cloze distractors prefer other cloze answers over plain words", () => {
+  const items = [
+    cloze("1", "reluctant", "She was ____ to admit it."),
+    cloze("2", "abundant", "Water is ____ here."),
+    cloze("3", "obscure", "The poem remains ____."),
+    cloze("4", "candid", "He gave a ____ answer."),
+    // Closer in spelling, but plain vocabulary: only a fallback.
+    makeItem("5", "reluctance", "réticence"),
+    makeItem("6", "reluctantly", "à contrecœur")
+  ];
+
+  const options = optionsFor(items, 0);
+  assert.deepEqual(
+    [...options].sort(),
+    ["abundant", "candid", "obscure", "reluctant"]
+  );
+});
+
+test("cloze cards top up with plain words when cloze answers run out", () => {
+  const items = [
+    cloze("1", "reluctant", "She was ____ to admit it."),
+    cloze("2", "abundant", "Water is ____ here."),
+    makeItem("3", "rigid", "rigide"),
+    makeItem("4", "candid", "franc")
+  ];
+
+  assert.equal(canUseClozeChoice(items), true);
+  const options = optionsFor(items, 0);
+  assert.equal(options.length, CHOICE_OPTION_COUNT);
+  assert.ok(options.includes("abundant"));
+  assert.ok(options.includes("rigid"));
+});
+
+test("cloze choice needs four distinct words across the list", () => {
+  const items = [
+    cloze("1", "reluctant", "She was ____ to admit it."),
+    cloze("2", "abundant", "Water is ____ here."),
+    cloze("3", "Abundant", "Food was ____ that year."),
+    makeItem("4", "rigid", "rigide")
+  ];
+
+  assert.equal(canUseClozeChoice(items), false);
+  assert.equal(supportsChoice(items[0], items, "forward"), false);
+  assert.equal(canUseClozeChoice([...items, makeItem("5", "candid", "franc")]), true);
+});
+
+test("ordinary cards never get a cloze sentence as a distractor", () => {
+  const items = [
+    makeItem("1", "cat", "chat"),
+    makeItem("2", "dog", "chien"),
+    makeItem("3", "bird", "oiseau"),
+    cloze("4", "fish", "Le ____ nage."),
+    cloze("5", "horse", "Le ____ galope.")
+  ];
+
+  // Three ordinary translations only: not enough for an ordinary choice.
+  assert.equal(canUseChoice(items, "forward"), false);
+  // The cloze cards can still be asked as choice (five distinct words).
+  assert.equal(listSupportsChoice(items, "forward"), true);
+  assert.equal(supportsChoice(items[0], items, "forward"), false);
+  assert.equal(supportsChoice(items[3], items, "forward"), true);
+
+  const options = optionsFor(items, 0);
+  assert.ok(options.every((option) => !option.includes("____")));
+});
+
+test("listSupportsChoice is false when neither kind of card can fill four options", () => {
+  const items = [
+    makeItem("1", "cat", "chat"),
+    makeItem("2", "dog", "chien"),
+    cloze("3", "fish", "Le ____ nage.")
+  ];
+  assert.equal(listSupportsChoice(items, "forward"), false);
+});
+
+// --- Logical-relation tags ---------------------------------------------------
+
+test("a candidate sharing a relation tag is not offered while others remain", () => {
+  const items = [
+    makeItem("1", "nevertheless", "cependant", ["opposition"]),
+    makeItem("2", "yet", "pourtant", ["Opposition "]),
+    makeItem("3", "however", "toutefois", ["opposition"]),
+    makeItem("4", "moreover", "de plus", ["ajout"]),
+    makeItem("5", "therefore", "donc", ["conséquence"]),
+    makeItem("6", "because", "parce que", ["cause"])
+  ];
+
+  for (let run = 0; run < 20; run += 1) {
+    const options = buildOptions(items[0], items, "forward");
+    assert.equal(options.length, CHOICE_OPTION_COUNT);
+    assert.ok(!options.includes("pourtant"), "case/space-insensitive match");
+    assert.ok(!options.includes("toutefois"));
+  }
+});
+
+test("part-of-speech tags do not exclude a candidate", () => {
+  const items = [
+    makeItem("1", "w-a", "alpha", ["adjectif"]),
+    makeItem("2", "w-b", "alphas", ["adjectif"]),
+    makeItem("3", "w-c", "zeta", ["nom"]),
+    makeItem("4", "w-d", "omega", ["verbe"]),
+    makeItem("5", "w-e", "kappa", ["adverbe"])
+  ];
+
+  assert.equal(sharesRelationTag(items[0], items[1]), false);
+  // Most similar candidate, same POS: still ranked first, so drawn.
+  assert.ok(optionsFor(items, 0).includes("alphas"));
+});
+
+test("relation-tag exclusion falls back so four options are still shown", () => {
+  const items = [
+    makeItem("1", "nevertheless", "cependant", ["opposition"]),
+    makeItem("2", "yet", "pourtant", ["opposition"]),
+    makeItem("3", "however", "toutefois", ["opposition"]),
+    makeItem("4", "moreover", "de plus", ["ajout"])
+  ];
+
+  assert.equal(canUseChoice(items, "forward"), true);
+  const options = optionsFor(items, 0);
+  assert.equal(options.length, CHOICE_OPTION_COUNT);
+  assert.ok(options.includes("de plus"));
+  assert.ok(options.includes("pourtant"));
+  assert.ok(options.includes("toutefois"));
+});
+
+test("relation tags also apply to cloze distractors", () => {
+  const items = [
+    makeItem("1", "although", "Although ____ it rained, we went out.", ["concession"]),
+    makeItem("2", "even though", "____ he was tired, he kept working.", ["concession"]),
+    makeItem("3", "because", "We stayed in ____ it rained.", ["cause"]),
+    makeItem("4", "unless", "Don't call ____ it is urgent.", ["condition"]),
+    makeItem("5", "so that", "Speak up ____ everyone hears.", ["but"])
+  ];
+
+  const options = optionsFor(items, 0);
+  assert.equal(options.length, CHOICE_OPTION_COUNT);
+  assert.ok(!options.includes("even though"));
+});
+
+test("a card with two relation tags demotes a candidate sharing either one", () => {
+  const target = makeItem("1", "while", "alors que", ["opposition", "concession"]);
+  const candidate = makeItem("2", "although", "bien que", ["concession"]);
+  assert.equal(sharesRelationTag(target, candidate), true);
+  assert.equal(sharesRelationTag(candidate, target), true);
+
+  const items = [
+    target,
+    candidate,
+    makeItem("3", "moreover", "de plus", ["ajout"]),
+    makeItem("4", "therefore", "donc", ["conséquence"]),
+    makeItem("5", "because", "parce que", ["cause"])
+  ];
+  for (let run = 0; run < 20; run += 1) {
+    assert.ok(!buildOptions(items[0], items, "forward").includes("bien que"));
+  }
+});
+
+test("RELATION_TAGS holds relations only, no part-of-speech tags", () => {
+  for (const pos of ["adjectif", "verbe", "nom", "adverbe"]) {
+    assert.ok(!(RELATION_TAGS as readonly string[]).includes(pos));
+  }
 });

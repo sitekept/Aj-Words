@@ -10,6 +10,7 @@ import {
   deriveStatusFromBox,
   inferSrsFromLegacy
 } from "@/lib/srs";
+import { normalizeExamId } from "@/lib/exams";
 import { normalizeQuizMode } from "@/lib/quiz-modes";
 import { normalizeContentFields } from "./item-content";
 
@@ -19,6 +20,8 @@ interface BuiltinVocabularyEntry {
   id: string;
   title: string;
   language?: string;
+  /** Validated with `normalizeExamId`; an unknown value is dropped, like the file's other lenient fields. */
+  exam?: string;
   source?: string;
   terms?: Array<{
     word: string;
@@ -34,8 +37,8 @@ interface BuiltinVocabularyEntry {
   updatedAt?: string;
 }
 
-// The bundled seed file ships EMPTY (`[]`) — AJ Words no longer carries any
-// starter list. The guard is not pedantry: this module is evaluated at import
+// The bundled seed file is the curated library (the Amirnet and YAEL lists).
+// The guard is not pedantry: this module is evaluated at import
 // time by the only page, so a malformed data file (an object, say) used to
 // throw "builtinVocabulary.map is not a function" during `next build` and at
 // hydration, with no error boundary to catch it. Degrading to "no builtin
@@ -64,11 +67,15 @@ const makeItems = (
   items: NonNullable<BuiltinVocabularyEntry["terms"]>
 ): WordList["items"] =>
   items.map((item, index) => ({
+    // Positional on purpose, and therefore APPEND-ONLY: stored progress is
+    // re-attached by this id, so inserting, reordering or deleting a card in a
+    // list that has shipped moves every later card's progress onto another
+    // word. To restructure a list, ship it under a new id and tombstone the old
+    // one (lib/retired-lists.ts).
     id: `${listId}-term-${String(index + 1).padStart(3, "0")}`,
     word: item.word,
     translation: item.translation,
-    // Forward-compatible: today's bundled JSON has no content fields, but a
-    // future seed regeneration may carry them.
+    // Notes, examples and tags (relation / part-of-speech) ship in the bundle.
     ...normalizeContentFields(item),
     status: "new",
     attempts: 0,
@@ -161,6 +168,7 @@ export const builtinLists: WordList[] = builtinVocabulary.map((list) => ({
   id: list.id,
   title: list.title,
   language: list.language,
+  exam: normalizeExamId(list.exam),
   testHistory: list.testHistory ? makeSnapshotTestHistory(list.testHistory) : [],
   createdAt: normalizeDate(list.createdAt, BUILTIN_CREATED_AT) ?? BUILTIN_CREATED_AT,
   updatedAt: normalizeDate(list.updatedAt, BUILTIN_CREATED_AT) ?? BUILTIN_CREATED_AT,
