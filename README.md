@@ -83,7 +83,14 @@ Standing rules, all guarded by `lib/builtin-vocabulary.test.ts` (run `npm test`)
 - Before **removing** a list from the bundle, append its id to `RETIRED_BUILTIN_IDS`, or
   its stored progress overlays resurface as lists of blank cards.
 
-Testers get new lists on their next load, with their existing progress intact.
+One rule the tests cannot guard: **a shipped list is append-only.** Card ids are
+positional (`<listId>-term-001`…) and stored progress is re-attached by id, so inserting,
+reordering or deleting a card moves every later card's progress onto another word.
+Fixing a typo in place is fine; to restructure a list, ship it under a new id and retire
+the old one.
+
+Testers get new lists, and cards appended to existing ones, on their next load, with
+their existing progress intact.
 
 Whatever is in the bundle is in this public repository, and readable by anyone.
 

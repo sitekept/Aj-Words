@@ -241,7 +241,13 @@ export function VocabularyApp() {
 
     const preferredListId = readPreferredListId();
 
-    if (preferredListId && store.listMap.has(preferredListId)) {
+    // Same visibility rule as `selectedList`: restoring a list a curated build
+    // hides would leave the panel stuck on its loading state.
+    if (
+      preferredListId &&
+      store.listMap.has(preferredListId) &&
+      (canEditLibrary || isPublicListId(preferredListId))
+    ) {
       setSelectedListId(preferredListId);
       setView("list");
     } else if (preferredListId) {
@@ -660,11 +666,16 @@ export function VocabularyApp() {
               onBack={() => setView("list")}
               onFinish={(attempts, outcome) => {
                 clearQuizSession(selectedList.id, quizMode);
-                store.addTestHistory(selectedList.id, {
-                  attempts,
-                  mode: quizMode,
-                  unanswered: outcome.unanswered
-                });
+                // A timed run abandoned with « Retour » and reopened after its
+                // deadline has no answer at all: it is not a result, so it is
+                // not written to the history as a 0 %.
+                if (attempts.length > 0) {
+                  store.addTestHistory(selectedList.id, {
+                    attempts,
+                    mode: quizMode,
+                    unanswered: outcome.unanswered
+                  });
+                }
                 setQuizAttempts(attempts);
                 setQuizOutcome(outcome);
                 setQuizInitialSession(null);

@@ -242,6 +242,24 @@ test("local lists left by an earlier build stay stored but out of sight", async 
   await expect(
     page.getByRole("heading", { level: 1, name: "Liste restée d'un ancien essai" })
   ).toHaveCount(0);
+  // …and does not leave the panel stuck on its loading state: the library is back.
+  await expect(page.getByText("Chargement de la liste")).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: "Amirnet — anglais" })
+  ).toBeVisible();
+
+  // Same for a remembered selection (ajwords.v1.ui) naming the hidden list.
+  await page.evaluate(() =>
+    window.localStorage.setItem(
+      "ajwords.v1.ui",
+      JSON.stringify({ selectedListId: "leftover-local-list" })
+    )
+  );
+  await page.goto("/");
+  await expect(page.getByText("Chargement de la liste")).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: "Amirnet — anglais" })
+  ).toBeVisible();
 
   const stillStored = await page.evaluate(() =>
     (window.localStorage.getItem("worddeck.v1.lists") ?? "").includes(
