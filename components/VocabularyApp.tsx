@@ -216,9 +216,21 @@ export function VocabularyApp() {
     setActivityVersion((version) => version + 1);
   };
 
-  const selectedList = selectedListId
+  // A curated build shows the bundled library only. Local lists left in storage
+  // by an earlier build (the old demo list, a list made before the library was
+  // locked) stay stored but out of sight: a tester could neither edit nor delete
+  // them here, and they are not part of the library being tested.
+  const visibleLists = canEditLibrary
+    ? store.lists
+    : store.lists.filter((list) => isPublicListId(list.id));
+  const visibleSelectedList = selectedListId
     ? store.listMap.get(selectedListId) ?? null
     : null;
+  const selectedList =
+    visibleSelectedList &&
+    (canEditLibrary || isPublicListId(visibleSelectedList.id))
+      ? visibleSelectedList
+      : null;
   const hasSelectedList = Boolean(selectedListId);
   const hasWorkspaceSelection = hasSelectedList;
 
@@ -520,7 +532,7 @@ export function VocabularyApp() {
           <ActivityHeatmap refreshToken={activityVersion} />
           <ListLibrary
             canEdit={canEditLibrary}
-            lists={store.lists}
+            lists={visibleLists}
             selectedListId={selectedListId}
             onCreate={() => setListFormState({ mode: "create" })}
             onDelete={deleteList}
@@ -569,12 +581,12 @@ export function VocabularyApp() {
                     </Button>
                   ) : null}
                   <span className="welcome-metric">
-                    <strong>{store.lists.length}</strong>
+                    <strong>{visibleLists.length}</strong>
                     {canEditLibrary
-                      ? store.lists.length <= 1
+                      ? visibleLists.length <= 1
                         ? " liste enregistrée"
                         : " listes enregistrées"
-                      : store.lists.length <= 1
+                      : visibleLists.length <= 1
                         ? " liste disponible"
                         : " listes disponibles"}
                   </span>

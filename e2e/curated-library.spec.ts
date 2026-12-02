@@ -203,3 +203,50 @@ test("a share link imports nothing", async ({ page }) => {
   });
   expect(after).toBe(before);
 });
+
+test("local lists left by an earlier build stay stored but out of sight", async ({
+  page
+}) => {
+  // An earlier beta seeded a deletable demo list; a tester on a curated build
+  // could neither edit nor delete it, so the library hides it. It is not deleted.
+  await page.addInitScript(() => {
+    if (window.localStorage.getItem("worddeck.v1.lists")) {
+      return;
+    }
+    window.localStorage.setItem(
+      "worddeck.v1.lists",
+      JSON.stringify([
+        {
+          id: "leftover-local-list",
+          title: "Liste restée d'un ancien essai",
+          language: "Anglais / Français",
+          items: [
+            { id: "leftover-1", word: "dog", translation: "chien" },
+            { id: "leftover-2", word: "cat", translation: "chat" }
+          ],
+          testHistory: []
+        }
+      ])
+    );
+  });
+
+  await gotoHome(page);
+  await expect(
+    page.getByRole("heading", { name: "Amirnet — anglais" })
+  ).toBeVisible();
+  await expect(page.getByText("Liste restée d'un ancien essai")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Mes listes" })).toHaveCount(0);
+
+  // Opening it by URL shows nothing of it either.
+  await page.goto("/?list=leftover-local-list");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Liste restée d'un ancien essai" })
+  ).toHaveCount(0);
+
+  const stillStored = await page.evaluate(() =>
+    (window.localStorage.getItem("worddeck.v1.lists") ?? "").includes(
+      "leftover-local-list"
+    )
+  );
+  expect(stillStored).toBe(true);
+});
