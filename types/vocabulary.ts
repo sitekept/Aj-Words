@@ -1,3 +1,4 @@
+import type { ExamId } from "@/lib/exams";
 import type { QuizMode } from "@/lib/quiz-modes";
 
 export type LearningStatus = "new" | "learning" | "mastered";
@@ -50,6 +51,8 @@ export interface WordList {
   id: string;
   title: string;
   language?: string;
+  /** Exam this list prepares for; the library groups lists by it. */
+  exam?: ExamId;
   items: VocabularyItem[];
   testHistory: TestHistoryEntry[];
   createdAt: string;

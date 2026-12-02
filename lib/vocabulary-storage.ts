@@ -24,6 +24,7 @@ import { normalizeContentFields } from "./item-content";
 import { canEditLibrary } from "@/lib/app-mode";
 import { isRetiredBuiltinList } from "@/lib/retired-lists";
 import { isQuizMode } from "@/lib/quiz-modes";
+import { normalizeExamId } from "@/lib/exams";
 import { readLatestBackup, writeRotatingBackup } from "@/lib/local-backup";
 import { createPersistedLists } from "@/lib/vocabulary-persistence";
 import {
@@ -289,6 +290,7 @@ export const normalizeList = (list: Partial<WordList>): WordList => ({
   id: typeof list.id === "string" ? list.id : createId(),
   title: typeof list.title === "string" ? list.title : "Liste sans titre",
   language: typeof list.language === "string" ? list.language : "",
+  exam: normalizeExamId(list.exam),
   items: Array.isArray(list.items) ? list.items.map(normalizeItem) : [],
   testHistory: Array.isArray(list.testHistory)
     ? list.testHistory.map(normalizeTestHistoryEntry)

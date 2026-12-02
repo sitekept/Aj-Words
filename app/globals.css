@@ -429,6 +429,21 @@ blockquote {
   gap: 12px;
 }
 
+/* Library sections: one per exam, then « Mes listes ». Each keeps the existing
+   .list-grid inside; only the gap between sections and the heading are new. */
+.library-sections {
+  display: grid;
+  gap: 22px;
+}
+
+.library-section-title {
+  margin-bottom: 10px;
+  color: var(--primary-strong);
+  font-size: 0.78rem;
+  font-weight: 880;
+  text-transform: uppercase;
+}
+
 .list-card,
 .word-row,
 .question-card,
