@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import { isExamId } from "./exams.ts";
 import { RETIRED_BUILTIN_IDS } from "./retired-lists.ts";
 
 const require = createRequire(import.meta.url);
@@ -18,6 +19,7 @@ const seedData = require("./builtin-vocabulary-data.json") as unknown;
 type SeedEntry = {
   id?: unknown;
   title?: unknown;
+  exam?: unknown;
   terms?: unknown;
   items?: unknown;
   testHistory?: unknown;
@@ -112,6 +114,21 @@ test("the bundle ships content only — never anyone's progress", () => {
         );
       }
     }
+  }
+});
+
+test("a bundled list's exam, when present, is a valid exam id", () => {
+  // lib/builtin-vocabulary.ts drops an unknown exam silently (the library then
+  // files the list under « Mes listes »), so a typo in the data file would
+  // quietly mis-group a list instead of failing. Catch it here.
+  for (const entry of entries()) {
+    if (entry.exam === undefined) {
+      continue;
+    }
+    assert.ok(
+      isExamId(entry.exam),
+      `${String(entry.id)} has an unknown exam "${String(entry.exam)}"`
+    );
   }
 });
 
