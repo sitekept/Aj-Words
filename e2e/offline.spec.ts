@@ -46,12 +46,12 @@ test("production service worker serves the app shell offline", async ({
   await page.reload();
   await expect(page.getByRole("heading", { name: "Listes de mots" })).toBeVisible();
 
-  // The bundled curated list is the one list a fresh install always has (the
+  // A bundled curated list is always present on a fresh install (the
   // deletable demo only seeds when the bundle is empty — lib/vocabulary-storage.ts
   // `seedLists`). Anchored regex: the card button's accessible name starts with
   // the title, while the per-list "Modifier ..."/"Supprimer ..." icon buttons do
   // not.
-  const bundledTitle = "Anglais › français — les bases";
+  const bundledTitle = "Amirnet — Vocabulaire 1";
   await page.getByRole("button", { name: new RegExp(`^${bundledTitle}`) }).click();
   await expect(
     page.getByRole("heading", { level: 1, name: bundledTitle })

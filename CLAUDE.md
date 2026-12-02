@@ -117,7 +117,7 @@ A builtin list is never stored whole: `createPublicListOverlay` writes a compact
 
 `isRetiredBuiltinList` drops them on load, inside `mergeStoredLists` — the single funnel used by both `loadLists` and `loadListsFromBackup` (the rotating backups hold the lists in full, so they are a second resurrection path). It matches on two things:
 
-- `RETIRED_BUILTIN_IDS`, a **permanent tombstone list** of all 22 ids ever bundled (19 plus 3 duplicate Darija lists shipped in `d207199` and dropped in `77298ec`). **Never remove an entry**, and append to it before removing any list from the bundle.
+- `RETIRED_BUILTIN_IDS`, a **permanent tombstone list** of all 23 ids ever bundled (19 plus 3 duplicate Darija lists shipped in `d207199` and dropped in `77298ec`, plus the `starter-en-fr-v1` starter list). **Never remove an entry**, and append to it before removing any list from the bundle.
 - A shape check: a list whose every card has neither a word nor a translation. This catches overlays whose ids were never enumerated. `items.length > 0` is required, or a list the user just created and has not filled in would be eaten too.
 
 **`isRetiredBuiltinList` takes an `isLiveBuiltin` predicate, and it is not optional.** The overlay of a list that *still ships* has exactly the same textless shape as an orphaned one, so the shape check alone deleted every user's progress on every bundled list, on every load, silently — it only stopped mattering while the bundle was empty. `mergeStoredLists` passes `isPublicListId`; the tombstone still wins, because data stored under a reused id belongs to the old list. Covered by `lib/retired-lists.test.ts` and end to end by `e2e/curated-library.spec.ts`.
