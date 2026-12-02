@@ -7,11 +7,27 @@ import {
   useState,
   type KeyboardEvent as ReactKeyboardEvent
 } from "react";
-import { ArrowLeft, CheckCircle2, Circle, Volume2, XCircle } from "lucide-react";
+import {
+  ArrowLeft,
+  CheckCircle2,
+  Circle,
+  Clock,
+  Volume2,
+  XCircle
+} from "lucide-react";
 import { Button, IconButton, cx } from "@/components/ui";
 import { checkAnswer, diffAnswer } from "@/lib/answer-matching";
-import { buildOptions, canUseChoice, shuffle } from "@/lib/quiz-options";
+import { buildOptions, shuffle, supportsChoice } from "@/lib/quiz-options";
 import { getClozePrompt, isClozeText } from "@/lib/cloze";
+import { EXAMS, type ExamInfo } from "@/lib/exams";
+import {
+  examDurationMs,
+  formatCountdown,
+  isExpired,
+  isUrgent,
+  remainingMs,
+  timerAnnouncement
+} from "@/lib/exam-timer";
 import { canSpeak, resolveSpeechLangs, speak } from "@/lib/speech";
 import { useSpeechVoices } from "@/lib/useSpeechVoices";
 import { isDue } from "@/lib/srs";
@@ -36,6 +52,11 @@ interface BuiltQuestion {
   isCloze: boolean;
 }
 
+export interface QuizOutcome {
+  unanswered: number;
+  timedOut: boolean;
+}
+
 interface QuizRunnerProps {
   direction: QuizDirection;
   initialSession: QuizSessionState | null;
@@ -43,7 +64,11 @@ interface QuizRunnerProps {
   mode: QuizMode;
   onBack: () => void;
   onAttemptFinalized: (attempt: QuizAttempt) => void;
-  onFinish: (attempts: QuizAttempt[]) => void;
+  /**
+   * `unanswered` is non-zero only when the exam clock ran out: those questions
+   * have no attempt and must not be recorded anywhere.
+   */
+  onFinish: (attempts: QuizAttempt[], outcome: QuizOutcome) => void;
   onSessionChange: (session: QuizSessionState) => void;
 }
 
@@ -54,12 +79,18 @@ const modeTitles: Record<QuizMode, string> = {
   choice: "Choix multiple",
   mixed: "Test mixte",
   test: "Me tester",
-  "full-review": "Révision complète"
+  "full-review": "Révision complète",
+  exam: "Chrono examen"
 };
+
+/** The exam pacing a run uses, or null for every untimed mode. */
+const examInfoFor = (list: WordList, mode: QuizMode): ExamInfo | null =>
+  mode === "exam" && list.exam ? EXAMS[list.exam] : null;
 
 // Cloze items store a sentence with a blank in `translation` and the missing
 // word in `word`; the quiz always shows the sentence and asks for the word,
-// regardless of direction. Everything else follows the requested direction.
+// regardless of direction — typed, or picked among other cards' words when the
+// question is multiple choice. Everything else follows the requested direction.
 const describePromptAnswer = (
   item: VocabularyItem,
   direction: QuizDirection
@@ -105,11 +136,28 @@ const getAdaptivePriority = (item: VocabularyItem) => {
   return 1000 + item.wrongCount * 50;
 };
 
+// An exam series always has the real exam's length when the list allows it:
+// the SRS-ordered pool comes first, then the rest of the list by priority, so
+// a list with only two cards due still gets a full series.
+const getExamSeries = (
+  items: VocabularyItem[],
+  seriesLength: number,
+  now: string
+) => {
+  const prioritized = getSessionItems(items, "test", now);
+  const chosen = new Set(prioritized.map((item) => item.id));
+  const rest = shuffle(items.filter((item) => !chosen.has(item.id))).sort(
+    (first, second) => getAdaptivePriority(second) - getAdaptivePriority(first)
+  );
+
+  return [...prioritized, ...rest].slice(0, Math.max(0, seriesLength));
+};
+
 const getSessionItems = (
   items: VocabularyItem[],
   mode: QuizMode,
   now: string
-) => {
+): VocabularyItem[] => {
   if (mode === "full-review") {
     return shuffle(items);
   }
@@ -148,6 +196,11 @@ const getQuestionType = (
     return "written";
   }
 
+  // Like the real exam: multiple choice wherever the card allows it.
+  if (mode === "exam") {
+    return choiceAvailable ? "choice" : "written";
+  }
+
   return index % 2 === 0 && choiceAvailable ? "choice" : "written";
 };
 
@@ -157,18 +210,21 @@ const buildQuestions = (
   direction: QuizDirection
 ): BuiltQuestion[] => {
   const now = new Date().toISOString();
-  const items = getSessionItems(list.items, mode, now);
-  // Distinct answers on the graded side, not card count: four cards sharing
-  // three translations cannot fill four options.
-  const choiceAvailable = canUseChoice(list.items, direction);
+  const examInfo = examInfoFor(list, mode);
+  const items = examInfo
+    ? getExamSeries(list.items, examInfo.seriesLength, now)
+    : getSessionItems(list.items, mode, now);
 
   return items.map((item, index) => {
     const promptAnswer = describePromptAnswer(item, direction);
-    // Cloze sentences are typed-input by nature: they override the mode's
-    // choice/written alternation for that question only.
-    const type = promptAnswer.isCloze
-      ? "written"
-      : getQuestionType(mode, index, choiceAvailable);
+    // Per card: distinct answers on the graded side, not card count (four
+    // cards sharing three translations cannot fill four options), and cloze
+    // cards draw on the list's words rather than the direction's side.
+    const type = getQuestionType(
+      mode,
+      index,
+      supportsChoice(item, list.items, direction)
+    );
 
     return {
       item,
@@ -200,13 +256,19 @@ const hydrateQuestions = (
     }
 
     const promptAnswer = describePromptAnswer(item, direction);
+    // Stored options stay authoritative for choice questions, as long as they
+    // can still be answered: options that lack the expected answer (a cloze
+    // question saved as choice before cloze existed, or an edited card)
+    // degrade to typed input instead of an unwinnable question. Cloze
+    // questions saved as written stay written.
+    const optionsUsable =
+      question.type === "choice" &&
+      Boolean(question.options?.includes(promptAnswer.answer));
 
     return [{
       item,
-      // Stored options stay authoritative for choice questions; cloze always
-      // grades typed input, even in sessions saved before cloze existed.
-      type: promptAnswer.isCloze ? ("written" as const) : question.type,
-      options: promptAnswer.isCloze ? undefined : question.options,
+      type: optionsUsable ? ("choice" as const) : ("written" as const),
+      options: optionsUsable ? question.options : undefined,
       ...promptAnswer
     }];
   });
@@ -236,9 +298,17 @@ const createInitialState = (
     session && questions.length
       ? Math.min(Math.max(0, session.index), questions.length - 1)
       : 0;
+  // Exam mode: a resumed run keeps its absolute deadline (the clock kept
+  // running while away); a fresh one gets the whole series' budget from now.
+  const examInfo = examInfoFor(list, mode);
+  const deadline = examInfo
+    ? session?.deadline ??
+      Date.now() + examDurationMs(questions.length, examInfo.secondsPerQuestion)
+    : undefined;
 
   return {
     attempts,
+    deadline,
     direction: effectiveDirection,
     feedback,
     index: safeIndex,
@@ -270,6 +340,7 @@ export function QuizRunner({
   );
   const {
     attempts,
+    deadline,
     direction: sessionDirection,
     feedback,
     index,
@@ -304,6 +375,9 @@ export function QuizRunner({
   // The useState initializer already built this state; skipping the mount run
   // keeps the first question from being rebuilt (and reshuffled) after paint.
   const skipResetRef = useRef(true);
+  // A run ends only once: the exam clock can fire after a "Terminer" that
+  // already left. Reset whenever the run itself is rebuilt.
+  const finishedRef = useRef(false);
 
   useEffect(() => {
     if (skipResetRef.current) {
@@ -311,6 +385,7 @@ export function QuizRunner({
       return;
     }
 
+    finishedRef.current = false;
     setSessionState(createInitialState(list, mode, initialSession, direction));
     // Progress updates replace the list object; resetting here would restart the quiz.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -323,6 +398,7 @@ export function QuizRunner({
 
     onSessionChange({
       attempts,
+      ...(deadline ? { deadline } : {}),
       direction: sessionDirection,
       feedback,
       index,
@@ -335,6 +411,7 @@ export function QuizRunner({
     });
   }, [
     attempts,
+    deadline,
     feedback,
     index,
     list.id,
@@ -413,7 +490,8 @@ export function QuizRunner({
     }));
   };
 
-  const handleNext = () => {
+  // Both ways a run ends (the last "Next", or the exam clock) go through here.
+  const finalizePending = () => {
     const latestAttempts =
       feedback && !attempts.some((attempt) => attempt.itemId === feedback.itemId)
         ? [...attempts, feedback]
@@ -423,8 +501,72 @@ export function QuizRunner({
       onAttemptFinalized(feedback);
     }
 
+    return latestAttempts;
+  };
+
+  const finish = (latestAttempts: QuizAttempt[], timedOut: boolean) => {
+    if (finishedRef.current) {
+      return;
+    }
+    finishedRef.current = true;
+
+    const answeredIds = new Set(latestAttempts.map((attempt) => attempt.itemId));
+    onFinish(latestAttempts, {
+      // Only the clock leaves questions behind; they get no attempt, so no
+      // SRS update, no activity entry and no testHistory attempt.
+      unanswered: timedOut
+        ? questions.filter((question) => !answeredIds.has(question.item.id)).length
+        : 0,
+      timedOut
+    });
+  };
+
+  // Time-up. An answer already checked but not yet "Next"-ed counts as
+  // answered, so it is finalized exactly as "Next" would have done.
+  const handleTimeUp = () => {
+    if (finishedRef.current) {
+      return;
+    }
+    finish(finalizePending(), true);
+  };
+
+  // The interval below outlives renders; it always calls the latest handler.
+  const timeUpRef = useRef(handleTimeUp);
+  useEffect(() => {
+    timeUpRef.current = handleTimeUp;
+  });
+
+  const [clockNow, setClockNow] = useState(() => Date.now());
+
+  // One interval for the whole run, cleared on unmount. Each tick re-reads
+  // Date.now() against the absolute deadline, so nothing accumulates drift and
+  // a background tab catches up on its first tick back.
+  useEffect(() => {
+    if (!deadline) {
+      return;
+    }
+
+    const tick = () => {
+      const now = Date.now();
+      setClockNow(now);
+      if (isExpired(deadline, now)) {
+        window.clearInterval(intervalId);
+        timeUpRef.current();
+      }
+    };
+    const intervalId = window.setInterval(tick, 250);
+    // Immediately too: a series whose deadline passed while away (reload,
+    // "Retour") goes straight to the score.
+    tick();
+
+    return () => window.clearInterval(intervalId);
+  }, [deadline]);
+
+  const handleNext = () => {
+    const latestAttempts = finalizePending();
+
     if (index === questions.length - 1) {
-      onFinish(latestAttempts);
+      finish(latestAttempts, false);
       return;
     }
 
@@ -482,6 +624,14 @@ export function QuizRunner({
     );
   }
 
+  const timeLeft = deadline ? remainingMs(deadline, clockNow) : null;
+
+  // Time is up: the score view is on its way (see the interval above); never
+  // show, even for a frame, a question that can no longer be answered.
+  if (timeLeft === 0) {
+    return null;
+  }
+
   const answered = Boolean(feedback);
   const canMarkRight =
     Boolean(feedback) &&
@@ -529,10 +679,32 @@ export function QuizRunner({
           <p className="eyebrow">{list.title}</p>
           <h1 id="quiz-title">{modeTitles[mode]}</h1>
         </div>
-        <span className="study-count">
-          {index + 1} / {questions.length}
-        </span>
+        <div className="study-meta">
+          {timeLeft !== null ? (
+            // role="timer" is implicitly aria-live="off": the per-second text
+            // is not read out. The polite region below speaks twice instead.
+            <span
+              className={cx("exam-timer", isUrgent(timeLeft) && "exam-timer-urgent")}
+              role="timer"
+              aria-label={`Temps restant : ${formatCountdown(timeLeft)}`}
+            >
+              <Clock size={16} aria-hidden="true" />
+              {formatCountdown(timeLeft)}
+            </span>
+          ) : null}
+          <span className="study-count">
+            {index + 1} / {questions.length}
+          </span>
+        </div>
       </header>
+
+      {timeLeft !== null ? (
+        // Mounted with the timer, empty until the last minute: its text then
+        // changes once, so it is announced once.
+        <p className="sr-only" aria-live="polite">
+          {timerAnnouncement(timeLeft)}
+        </p>
+      ) : null}
 
       {/* Mounted for the whole quiz, empty until there is something to say.
           A live region created in the same commit as its content is not

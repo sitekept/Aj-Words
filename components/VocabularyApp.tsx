@@ -195,6 +195,11 @@ export function VocabularyApp() {
   const [quizMode, setQuizMode] = useState<QuizMode>("written");
   const [quizDirection, setQuizDirection] = useState<QuizDirection>("forward");
   const [quizAttempts, setQuizAttempts] = useState<QuizAttempt[]>([]);
+  // Timed exam mode: what the clock cut off, shown on the score view.
+  const [quizOutcome, setQuizOutcome] = useState({
+    unanswered: 0,
+    timedOut: false
+  });
   const [quizInitialSession, setQuizInitialSession] =
     useState<QuizSessionState | null>(null);
   const [flashcardInitialIndex, setFlashcardInitialIndex] = useState(0);
@@ -407,6 +412,7 @@ export function VocabularyApp() {
     setQuizInitialSession(readQuizSession(selectedList.id, mode));
     setQuizMode(mode);
     setQuizAttempts([]);
+    setQuizOutcome({ unanswered: 0, timedOut: false });
     setView("quiz");
   };
 
@@ -419,6 +425,7 @@ export function VocabularyApp() {
     setQuizInitialSession(null);
     setQuizMode(entry.mode);
     setQuizAttempts(entry.attempts);
+    setQuizOutcome({ unanswered: entry.unanswered ?? 0, timedOut: false });
     setView("score");
   };
 
@@ -639,13 +646,15 @@ export function VocabularyApp() {
                 logActivity(1);
               }}
               onBack={() => setView("list")}
-              onFinish={(attempts) => {
+              onFinish={(attempts, outcome) => {
                 clearQuizSession(selectedList.id, quizMode);
                 store.addTestHistory(selectedList.id, {
                   attempts,
-                  mode: quizMode
+                  mode: quizMode,
+                  unanswered: outcome.unanswered
                 });
                 setQuizAttempts(attempts);
+                setQuizOutcome(outcome);
                 setQuizInitialSession(null);
                 setView("score");
               }}
@@ -658,10 +667,13 @@ export function VocabularyApp() {
               list={selectedList}
               mode={quizMode}
               attempts={quizAttempts}
+              unanswered={quizOutcome.unanswered}
+              timedOut={quizOutcome.timedOut}
               onBack={() => setView("list")}
               onRepeat={() => {
                 clearQuizSession(selectedList.id, quizMode);
                 setQuizAttempts([]);
+                setQuizOutcome({ unanswered: 0, timedOut: false });
                 setQuizInitialSession(null);
                 setView("quiz");
               }}

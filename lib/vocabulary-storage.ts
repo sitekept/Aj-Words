@@ -265,6 +265,13 @@ const normalizeAttempt = (attempt: Partial<QuizAttempt>): QuizAttempt => ({
     : undefined
 });
 
+// Timed exam series only: questions the clock cut off. They have no attempt,
+// so they count in `total` (and lower `score`) without touching any card.
+const normalizeUnanswered = (value: unknown): number =>
+  typeof value === "number" && Number.isFinite(value) && value > 0
+    ? Math.floor(value)
+    : 0;
+
 const normalizeTestHistoryEntry = (
   entry: Partial<TestHistoryEntry>
 ): TestHistoryEntry => {
@@ -272,7 +279,8 @@ const normalizeTestHistoryEntry = (
     ? entry.attempts.map(normalizeAttempt)
     : [];
   const correctCount = attempts.filter((attempt) => attempt.isCorrect).length;
-  const total = attempts.length;
+  const unanswered = normalizeUnanswered(entry.unanswered);
+  const total = attempts.length + unanswered;
 
   return {
     id: typeof entry.id === "string" ? entry.id : createId(),
@@ -281,7 +289,8 @@ const normalizeTestHistoryEntry = (
     correctCount,
     total,
     score: total ? Math.round((correctCount / total) * 100) : 0,
-    createdAt: typeof entry.createdAt === "string" ? entry.createdAt : now()
+    createdAt: typeof entry.createdAt === "string" ? entry.createdAt : now(),
+    ...(unanswered ? { unanswered } : {})
   };
 };
 
@@ -626,10 +635,12 @@ export const createList = (input: {
 export const createTestHistoryEntry = (input: {
   attempts: QuizAttempt[];
   mode: QuizMode;
+  unanswered?: number;
 }): TestHistoryEntry => {
   const attempts = input.attempts.map(normalizeAttempt);
   const correctCount = attempts.filter((attempt) => attempt.isCorrect).length;
-  const total = attempts.length;
+  const unanswered = normalizeUnanswered(input.unanswered);
+  const total = attempts.length + unanswered;
 
   return {
     id: createId(),
@@ -638,7 +649,8 @@ export const createTestHistoryEntry = (input: {
     correctCount,
     total,
     score: total ? Math.round((correctCount / total) * 100) : 0,
-    createdAt: now()
+    createdAt: now(),
+    ...(unanswered ? { unanswered } : {})
   };
 };
 

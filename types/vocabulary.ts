@@ -94,6 +94,12 @@ export interface QuizSessionState {
   selectedAnswer: string;
   typedAnswer: string;
   updatedAt: string;
+  /**
+   * Timed "exam" mode only: the absolute deadline, in epoch milliseconds. Kept
+   * absolute so a reload resumes with the time actually left. Absent on every
+   * other mode and on sessions saved before the mode existed.
+   */
+  deadline?: number;
 }
 
 export interface TestHistoryEntry {
@@ -104,4 +110,9 @@ export interface TestHistoryEntry {
   total: number;
   score: number;
   createdAt: string;
+  /**
+   * Timed "exam" mode only: questions left unanswered when time ran out. They
+   * have no attempt (nothing was recorded for them) but count in `total`.
+   */
+  unanswered?: number;
 }

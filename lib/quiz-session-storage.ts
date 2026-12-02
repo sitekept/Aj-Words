@@ -58,6 +58,13 @@ const normalizeQuestion = (value: unknown): QuizSessionQuestion | null => {
   };
 };
 
+// A deadline is an epoch-ms timestamp; anything else is dropped, which turns
+// the session back into an untimed one rather than an instantly expired one.
+const normalizeDeadline = (value: unknown): number | undefined =>
+  typeof value === "number" && Number.isFinite(value) && value > 0
+    ? value
+    : undefined;
+
 const normalizeSession = (
   value: unknown,
   listId: string,
@@ -86,6 +93,7 @@ const normalizeSession = (
     : [];
   const feedback = normalizeAttempt(value.feedback);
   const rawIndex = typeof value.index === "number" ? value.index : 0;
+  const deadline = normalizeDeadline(value.deadline);
 
   return {
     attempts,
@@ -101,7 +109,9 @@ const normalizeSession = (
     selectedAnswer:
       typeof value.selectedAnswer === "string" ? value.selectedAnswer : "",
     typedAnswer: typeof value.typedAnswer === "string" ? value.typedAnswer : "",
-    updatedAt: typeof value.updatedAt === "string" ? value.updatedAt : ""
+    updatedAt: typeof value.updatedAt === "string" ? value.updatedAt : "",
+    // Omitted when absent, so untimed sessions keep their exact shape.
+    ...(deadline ? { deadline } : {})
   };
 };
 

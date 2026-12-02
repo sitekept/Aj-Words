@@ -3,7 +3,9 @@ export const QUIZ_MODES = [
   "choice",
   "mixed",
   "test",
-  "full-review"
+  "full-review",
+  // Timed series at the real exam's pace; offered only for lists with `exam`.
+  "exam"
 ] as const;
 
 export type QuizMode = (typeof QUIZ_MODES)[number];

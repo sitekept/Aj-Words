@@ -14,6 +14,7 @@ import {
   RotateCcw,
   Search,
   Shuffle,
+  Timer,
   Trash2,
   Volume2
 } from "lucide-react";
@@ -21,7 +22,8 @@ import { ProgressSummary } from "@/components/ProgressSummary";
 import { StatusBadge } from "@/components/StatusBadge";
 import { TestHistory } from "@/components/TestHistory";
 import { countDue } from "@/lib/srs";
-import { canUseChoice } from "@/lib/quiz-options";
+import { EXAMS } from "@/lib/exams";
+import { listSupportsChoice } from "@/lib/quiz-options";
 import { canSpeak, resolveSpeechLangs, speak } from "@/lib/speech";
 import { useSpeechVoices } from "@/lib/useSpeechVoices";
 import { Button, IconButton } from "@/components/ui";
@@ -111,7 +113,10 @@ export function ListDetail({
   const hasWords = list.items.length > 0;
   // Must agree with QuizRunner: offering "Multiple choice" for a list that
   // cannot fill four distinct options would silently fall back to written.
-  const hasChoiceSet = canUseChoice(list.items, direction);
+  // Gap-fill cards count too: they are asked as choice among the list's words.
+  const hasChoiceSet = listSupportsChoice(list.items, direction);
+  // The timed mode simulates a real exam, so only exam lists offer it.
+  const examInfo = list.exam ? EXAMS[list.exam] : null;
   const dueCount = countDue(list.items, new Date().toISOString());
 
   const normalizedQuery = query.trim().toLowerCase();
@@ -266,6 +271,16 @@ export function ListDetail({
         >
           Révision complète
         </Button>
+        {examInfo ? (
+          <Button
+            variant="secondary"
+            icon={<Timer size={18} />}
+            onClick={() => onStartQuiz("exam")}
+            disabled={!hasWords}
+          >
+            Chrono examen
+          </Button>
+        ) : null}
       </div>
 
       {/* A disabled button with no explanation is just inert, and a tooltip
@@ -311,6 +326,18 @@ export function ListDetail({
             Passe toute la liste dans un ordre aléatoire, sans tenir compte des
             échéances.
           </dd>
+          {examInfo ? (
+            <>
+              <dt>Chrono examen</dt>
+              <dd>
+                Une série de {examInfo.seriesLength} questions au rythme de
+                l&rsquo;examen ({examInfo.secondsPerQuestion} s par question),
+                en choix multiple dès que possible. À la fin du temps, la série
+                s&rsquo;arrête et les questions sans réponse ne comptent pas
+                dans votre progression.
+              </dd>
+            </>
+          ) : null}
         </dl>
         <p className="muted">
           Le sens des questions ci-dessus (mot → traduction, ou l&rsquo;inverse)
