@@ -16,6 +16,8 @@ const eslintConfig = [
     // Playwright's output directories, which `npm run e2e` leaves behind.
     ignores: [
       ".next*/**",
+      // Agent worktrees (gitignored) carry their own builds and node_modules.
+      ".claude/**",
       "node_modules/**",
       "test-results/**",
       "playwright-report/**",

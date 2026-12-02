@@ -285,18 +285,24 @@ const normalizeTestHistoryEntry = (
   };
 };
 
-export const normalizeList = (list: Partial<WordList>): WordList => ({
-  id: typeof list.id === "string" ? list.id : createId(),
-  title: typeof list.title === "string" ? list.title : "Liste sans titre",
-  language: typeof list.language === "string" ? list.language : "",
-  exam: normalizeExamId(list.exam),
-  items: Array.isArray(list.items) ? list.items.map(normalizeItem) : [],
-  testHistory: Array.isArray(list.testHistory)
-    ? list.testHistory.map(normalizeTestHistoryEntry)
-    : [],
-  createdAt: typeof list.createdAt === "string" ? list.createdAt : now(),
-  updatedAt: typeof list.updatedAt === "string" ? list.updatedAt : now()
-});
+export const normalizeList = (list: Partial<WordList>): WordList => {
+  const exam = normalizeExamId(list.exam);
+
+  return {
+    id: typeof list.id === "string" ? list.id : createId(),
+    title: typeof list.title === "string" ? list.title : "Liste sans titre",
+    language: typeof list.language === "string" ? list.language : "",
+    // Omitted rather than `exam: undefined`, so a list without an exam keeps
+    // exactly the shape it had before the field existed.
+    ...(exam ? { exam } : {}),
+    items: Array.isArray(list.items) ? list.items.map(normalizeItem) : [],
+    testHistory: Array.isArray(list.testHistory)
+      ? list.testHistory.map(normalizeTestHistoryEntry)
+      : [],
+    createdAt: typeof list.createdAt === "string" ? list.createdAt : now(),
+    updatedAt: typeof list.updatedAt === "string" ? list.updatedAt : now()
+  };
+};
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
