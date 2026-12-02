@@ -47,11 +47,9 @@ test("resetting a list clears progress and history but keeps the words", async (
   await expect(
     dialog.getByRole("heading", { name: "Réinitialiser la progression ?" })
   ).toBeVisible();
-  // The modal states the stakes and offers the backup the audit asked for.
+  // The modal states the stakes; there is no export to offer as a backup.
   await expect(dialog.getByText(/Les 4 mots/)).toBeVisible();
-  await expect(
-    dialog.getByRole("button", { name: "Exporter une sauvegarde" })
-  ).toBeVisible();
+  await expect(dialog.getByRole("button", { name: /Export|sauvegarde/ })).toHaveCount(0);
 
   // Cancelling is a no-op.
   await dialog.getByRole("button", { name: "Annuler" }).click();

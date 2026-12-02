@@ -539,14 +539,13 @@ export const saveLists = (lists: WordList[]): SaveResult => {
   } catch (error) {
     return {
       ok: false,
-      // Telling someone to export in a curated-library build would be pointing
-      // at a button that is not there, and at a file they could not import back.
+      // No message may point at an export button: the app has no user export.
       message: looksLikeQuotaError(error)
         ? canEditLibrary
-          ? "Le stockage de votre navigateur est plein : les dernières modifications n'ont pas pu être enregistrées. Exportez vos listes pour les mettre à l'abri, puis libérez de l'espace."
+          ? "Le stockage de votre navigateur est plein : les dernières modifications n'ont pas pu être enregistrées. Libérez de l'espace sur cet appareil, puis rechargez la page."
           : "Le stockage de votre navigateur est plein : les dernières modifications n'ont pas pu être enregistrées. Libérez de l'espace, puis rechargez la page."
         : canEditLibrary
-          ? "Les dernières modifications n'ont pas pu être enregistrées dans le navigateur. Exportez vos listes pour les mettre à l'abri."
+          ? "Les dernières modifications n'ont pas pu être enregistrées dans le navigateur. Rechargez la page et réessayez."
           : "Les dernières modifications n'ont pas pu être enregistrées dans le navigateur."
     };
   }

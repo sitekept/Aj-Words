@@ -13,7 +13,6 @@ import {
   Plus,
   RotateCcw,
   Search,
-  Share2,
   Shuffle,
   Trash2,
   Volume2
@@ -54,7 +53,6 @@ interface ListDetailProps {
   onEditWord: (item: VocabularyItem) => void;
   onResetProgress: () => void;
   onReviewTest: (entry: TestHistoryEntry) => void;
-  onShareList: () => void;
   onStartFlashcards: () => void;
   onStartQuiz: (mode: QuizMode) => void;
 }
@@ -82,7 +80,6 @@ export function ListDetail({
   onEditWord,
   onResetProgress,
   onReviewTest,
-  onShareList,
   onStartFlashcards,
   onStartQuiz
 }: ListDetailProps) {
@@ -163,11 +160,6 @@ export function ListDetail({
           <h1 id="detail-title">{list.title}</h1>
         </div>
         <div className="header-actions">
-          {canEdit ? (
-            <IconButton label="Partager la liste" onClick={onShareList}>
-              <Share2 size={18} />
-            </IconButton>
-          ) : null}
           {hasWords ? (
             <IconButton label="Réinitialiser la progression" onClick={onResetProgress}>
               <RotateCcw size={18} />
@@ -381,11 +373,11 @@ export function ListDetail({
                       <div className="word-copy">
                         <div className="word-pair">
                           <div className="word-side">
-                            <strong>{item.word}</strong>
+                            <strong dir="auto">{item.word}</strong>
                             {speakButton(item.word, speechLangs.word)}
                           </div>
                           <div className="word-side">
-                            <span>{item.translation}</span>
+                            <span dir="auto">{item.translation}</span>
                             {speakButton(item.translation, speechLangs.translation)}
                           </div>
                         </div>

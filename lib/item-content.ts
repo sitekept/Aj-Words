@@ -1,7 +1,6 @@
 // Optional per-item content fields (note, example, altAnswers, tags):
 // normalization shared by every path that parses a VocabularyItem-shaped
-// object (runtime storage, builtin compilation, and — mirrored in plain JS —
-// scripts/import-phone-export.mjs).
+// object (runtime storage, builtin compilation).
 //
 // Pure and dependency-free on purpose: no "@/..." imports, so it stays
 // importable under `node --test` (the alias only resolves through Next).

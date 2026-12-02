@@ -40,17 +40,9 @@ export default function AppError({
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
 
-      // The file has to go back in through the normal Import action, which
-      // rejects anything that is not the tagged `{app, version, lists}`
-      // envelope — a bare array was silently unimportable, which defeats the
-      // point of offering the download at all. Re-parsed rather than
-      // string-spliced so corrupt storage yields an empty-but-valid export
-      // instead of a broken JSON file.
-      //
-      // In a curated-library build there is no Import action to restore it with,
-      // so the same file is offered as a diagnostic to attach to a report —
-      // same payload, honest label. Promising a restore the build cannot perform
-      // is the hollow offer this whole function was written to fix.
+      // A diagnostic to attach to a bug report, not a restorable backup: the
+      // app has no Import action. Re-parsed rather than string-spliced so
+      // corrupt storage yields an empty-but-valid file instead of broken JSON.
       let lists: unknown[] = [];
       try {
         const parsed: unknown = raw ? JSON.parse(raw) : [];
@@ -66,9 +58,7 @@ export default function AppError({
       const link = document.createElement("a");
       link.href = url;
       const stamp = new Date().toISOString().slice(0, 10);
-      link.download = canEditLibrary
-        ? `aj-words-secours-${stamp}.json`
-        : `aj-words-diagnostic-${stamp}.json`;
+      link.download = `aj-words-diagnostic-${stamp}.json`;
       document.body.append(link);
       link.click();
       link.remove();
@@ -111,16 +101,13 @@ export default function AppError({
             icon={<Download size={18} />}
             onClick={exportRawLists}
           >
-            {canEditLibrary ? "Exporter mes listes" : "Enregistrer un diagnostic"}
+            Enregistrer un diagnostic
           </Button>
         </div>
         <p className="field-hint">
           Si cela se reproduit, signalez-le en précisant ce que vous faisiez
-          juste avant
-          {canEditLibrary
-            ? ""
-            : ", et joignez le diagnostic ci-dessus si vous l'avez enregistré"}
-          . Version {APP_BUILD_LABEL}
+          juste avant, et joignez le diagnostic ci-dessus si vous l&rsquo;avez
+          enregistré. Version {APP_BUILD_LABEL}
           {error.digest ? ` · ${error.digest}` : ""}.
         </p>
         {feedbackUrl ? (

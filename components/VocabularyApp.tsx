@@ -1,13 +1,11 @@
 "use client";
 
-import { ChangeEvent, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
-  Download,
   Home,
   MessageSquare,
   Plus,
-  Smartphone,
-  Upload
+  Smartphone
 } from "lucide-react";
 import { ActivityHeatmap } from "@/components/ActivityHeatmap";
 import { AJWordsScene } from "@/components/AJWordsScene";
@@ -24,27 +22,15 @@ import { Button, Modal } from "@/components/ui";
 import { canEditLibrary } from "@/lib/app-mode";
 import { useCloudSync, type CloudSyncStatus } from "@/lib/useCloudSync";
 import { APP_BUILD_LABEL, buildFeedbackUrl } from "@/lib/app-version";
-import { importedListId } from "@/lib/retired-lists";
 import { recordActivity } from "@/lib/activity-log";
 import { readQuizDirection, writeQuizDirection } from "@/lib/quiz-preferences";
-import {
-  SHARE_HASH_KEY,
-  decodeShare,
-  encodeShare,
-  extractShareToken
-} from "@/lib/share-link";
 import {
   clearQuizSession,
   readQuizSession,
   writeQuizSession
 } from "@/lib/quiz-session-storage";
 import { useVocabularyStore, type WordInput } from "@/lib/useVocabularyStore";
-import {
-  createExportPayload,
-  isPublicListId,
-  MAX_IMPORT_BYTES,
-  parseExportPayload
-} from "@/lib/vocabulary-storage";
+import { isPublicListId } from "@/lib/vocabulary-storage";
 import type {
   QuizAttempt,
   QuizDirection,
@@ -93,11 +79,6 @@ type FlashcardPositionStore = Record<
     updatedAt: string;
   }
 >;
-
-const formatFileSize = (bytes: number) => {
-  const mb = bytes / (1024 * 1024);
-  return mb >= 10 ? `${Math.round(mb)} MB` : `${mb.toFixed(1)} MB`;
-};
 
 const readFlashcardPositions = (): FlashcardPositionStore => {
   if (typeof window === "undefined") {
@@ -198,7 +179,6 @@ const writePreferredListId = (listId: string | null) => {
 export function VocabularyApp() {
   const store = useVocabularyStore();
   const cloudSync = useCloudSync(store);
-  const importInputRef = useRef<HTMLInputElement>(null);
   const [syncModalOpen, setSyncModalOpen] = useState(false);
   const [selectedListId, setSelectedListId] = useState<string | null>(null);
   // Resolved after mount: buildFeedbackUrl reads navigator.userAgent, so each
@@ -219,12 +199,6 @@ export function VocabularyApp() {
     useState<QuizSessionState | null>(null);
   const [flashcardInitialIndex, setFlashcardInitialIndex] = useState(0);
   const [activityVersion, setActivityVersion] = useState(0);
-  const [shareImport, setShareImport] = useState<WordList[] | null>(null);
-  // A file import that would overwrite existing lists, held until confirmed.
-  const [pendingImport, setPendingImport] = useState<{
-    lists: WordList[];
-    replaced: WordList[];
-  } | null>(null);
   // The list whose progress is about to be wiped, held until confirmed.
   const [resetProgressList, setResetProgressList] = useState<WordList | null>(
     null
@@ -259,60 +233,6 @@ export function VocabularyApp() {
 
     setUiHydrated(true);
   }, [store.hydrated, store.listMap, uiHydrated]);
-
-  // A "#share=..." fragment offers an incoming list. Decode it once hydrated,
-  // then open a confirmation modal (never a silent import) and clean the URL.
-  //
-  // Gated on `canEditLibrary`: this is the ONE import path that is not a button,
-  // so hiding buttons alone would leave it wide open — any share link would keep
-  // adding lists to a build that is supposed to ship a fixed library.
-  useEffect(() => {
-    if (!canEditLibrary || !store.hydrated) {
-      return;
-    }
-
-    const token = extractShareToken(window.location.hash);
-    if (!token) {
-      return;
-    }
-
-    let cancelled = false;
-    decodeShare(token).then((payload) => {
-      if (cancelled) {
-        return;
-      }
-      // Strip the fragment (rebuild the URL, no in-place mutation).
-      window.history.replaceState(
-        null,
-        "",
-        `${window.location.pathname}${window.location.search}`
-      );
-
-      if (!payload) {
-        setTransferNotice({
-          tone: "error",
-          message: "Ce lien de partage n'a pas pu être lu."
-        });
-        return;
-      }
-
-      try {
-        const parsed = parseExportPayload(payload);
-        if (parsed.lists.length) {
-          setShareImport(parsed.lists);
-        }
-      } catch {
-        setTransferNotice({
-          tone: "error",
-          message: "Ce lien de partage ne contient pas une liste AJ Words valide."
-        });
-      }
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [store.hydrated]);
 
   useEffect(() => {
     setFeedbackUrl(buildFeedbackUrl());
@@ -495,191 +415,12 @@ export function VocabularyApp() {
     setView("flashcards");
   };
 
-  const exportLists = () => {
-    if (!store.lists.length) {
-      setTransferNotice({
-        tone: "error",
-        message: "Créez une liste avant d'exporter."
-      });
-      return;
-    }
-
-    const payload = createExportPayload(store.lists);
-    const blob = new Blob([JSON.stringify(payload, null, 2)], {
-      type: "application/json"
-    });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    const stamp = new Date()
-      .toISOString()
-      .slice(0, 19)
-      .replace(/[:T]/g, "-");
-
-    link.href = url;
-    link.download = `aj-words-${stamp}.json`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
-
-    setTransferNotice({
-      tone: "success",
-      message: `${store.lists.length} ${
-        store.lists.length <= 1 ? "liste exportée" : "listes exportées"
-      }.`
-    });
-  };
-
-  const shareSelectedList = async (list: WordList) => {
-    try {
-      const payload = createExportPayload([list]);
-      const encoded = await encodeShare(payload);
-
-      if (encoded.tooLarge) {
-        setTransferNotice({
-          tone: "error",
-          message: "Cette liste est trop volumineuse pour un lien de partage — utilisez plutôt l'export."
-        });
-        return;
-      }
-
-      const base = `${window.location.origin}${window.location.pathname}`;
-      const url = `${base}#${SHARE_HASH_KEY}=${encoded.token}`;
-
-      try {
-        await navigator.clipboard.writeText(url);
-        setTransferNotice({
-          tone: "success",
-          message: encoded.warn
-            ? "Lien de partage copié — il est long, certaines applications risquent de le tronquer."
-            : "Lien de partage copié dans le presse-papiers."
-        });
-      } catch {
-        setTransferNotice({
-          tone: "error",
-          message: "Impossible de copier le lien. Vérifiez les autorisations du presse-papiers."
-        });
-      }
-    } catch {
-      setTransferNotice({
-        tone: "error",
-        message: "Impossible de créer un lien de partage pour cette liste."
-      });
-    }
-  };
-
-  const applyImport = (lists: WordList[]) => {
-    const summary = store.importLists(lists);
-    if (summary.listIds.length) {
-      showList(summary.listIds[0]);
-    }
-    setTransferNotice({
-      tone: "success",
-      message: `${summary.total} ${
-        summary.total <= 1 ? "liste importée" : "listes importées"
-      } : ${summary.added} ajoutée(s), ${summary.replaced} remplacée(s).`
-    });
-  };
-
-  const importListsFromFile = async (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-
-    if (!file) {
-      return;
-    }
-
-    try {
-      // Checked before reading: file.text() + JSON.parse on a multi-gigabyte
-      // file would freeze the tab before any validation could run.
-      if (file.size > MAX_IMPORT_BYTES) {
-        throw new Error(
-          `Ce fichier pèse ${formatFileSize(file.size)}, au-delà de la limite d'import de ${formatFileSize(
-            MAX_IMPORT_BYTES
-          )}.`
-        );
-      }
-
-      const text = await file.text();
-      let payload: unknown;
-
-      try {
-        payload = JSON.parse(text);
-      } catch {
-        throw new Error("Ce fichier n'est pas du JSON valide.");
-      }
-
-      const parsed = parseExportPayload(payload);
-
-      // The *stored* lists, not the incoming ones: the modal must show what is
-      // about to be lost, not what is arriving to replace it.
-      //
-      // Matched on `importedListId`, not on the raw incoming id: a list from a
-      // pre-removal export arrives under a retired id but is stored under its
-      // restored one, so comparing the raw id found nothing and the overwrite
-      // went through with no confirmation at all.
-      const replaced = parsed.lists
-        .filter(
-          (list) =>
-            !isPublicListId(list.id) &&
-            store.listMap.has(importedListId(list.id))
-        )
-        .map((list) => store.listMap.get(importedListId(list.id)))
-        .filter((list): list is WordList => Boolean(list));
-
-      // Overwriting a list destroys its words and its progress. Name what is
-      // at stake instead of asking to confirm a bare count.
-      if (replaced.length) {
-        setPendingImport({ lists: parsed.lists, replaced });
-        return;
-      }
-
-      applyImport(parsed.lists);
-    } catch (error) {
-      setTransferNotice({
-        tone: "error",
-        message:
-          error instanceof Error
-            ? error.message
-            : "Ce fichier n'a pas pu être importé."
-      });
-    } finally {
-      event.target.value = "";
-    }
-  };
-
   const reviewTest = (entry: TestHistoryEntry) => {
     setQuizInitialSession(null);
     setQuizMode(entry.mode);
     setQuizAttempts(entry.attempts);
     setView("score");
   };
-
-  const acceptShareImport = () => {
-    if (!shareImport) {
-      return;
-    }
-
-    const summary = store.importLists(shareImport);
-    setShareImport(null);
-    if (summary.listIds.length) {
-      showList(summary.listIds[0]);
-    }
-    setTransferNotice({
-      tone: "success",
-      message: `${summary.total} ${
-        summary.total <= 1 ? "liste importée" : "listes importées"
-      } depuis un lien de partage.`
-    });
-  };
-
-  const shareImportWordCount = shareImport
-    ? shareImport.reduce((sum, list) => sum + list.items.length, 0)
-    : 0;
-  const shareImportReplaceCount = shareImport
-    ? shareImport.filter(
-        (list) => !isPublicListId(list.id) && store.listMap.has(list.id)
-      ).length
-    : 0;
 
   const deleteWord = (listId: string, itemId: string) => {
     const result = store.deleteWord(listId, itemId);
@@ -717,29 +458,6 @@ export function VocabularyApp() {
           <Button variant="ghost" size="sm" icon={<Home size={17} />} onClick={goHome}>
             Accueil
           </Button>
-          {canEditLibrary ? (
-            <>
-              <Button
-                className="topbar-transfer"
-                variant="secondary"
-                size="sm"
-                icon={<Download size={17} />}
-                onClick={exportLists}
-                disabled={!store.lists.length}
-              >
-                <span className="topbar-action-label">Exporter</span>
-              </Button>
-              <Button
-                className="topbar-transfer"
-                variant="secondary"
-                size="sm"
-                icon={<Upload size={17} />}
-                onClick={() => importInputRef.current?.click()}
-              >
-                <span className="topbar-action-label">Importer</span>
-              </Button>
-            </>
-          ) : null}
           {cloudSync.cloudEnabled ? (
             <Button
               className="topbar-transfer"
@@ -762,14 +480,6 @@ export function VocabularyApp() {
               >
                 <span className="topbar-new-label">Nouvelle liste</span>
               </Button>
-              <input
-                ref={importInputRef}
-                className="sr-only"
-                type="file"
-                accept="application/json,.json"
-                onChange={importListsFromFile}
-                aria-label="Importer un fichier JSON AJ Words"
-              />
             </>
           ) : null}
         </div>
@@ -777,18 +487,7 @@ export function VocabularyApp() {
 
       {store.storageError ? (
         <div className="transfer-notice transfer-notice-error" role="alert">
-          {store.storageError}{" "}
-          {canEditLibrary ? (
-            <Button
-              variant="secondary"
-              size="sm"
-              icon={<Download size={17} />}
-              onClick={exportLists}
-              disabled={!store.lists.length}
-            >
-              Exporter mes listes
-            </Button>
-          ) : null}
+          {store.storageError}
         </div>
       ) : null}
 
@@ -907,7 +606,6 @@ export function VocabularyApp() {
               }}
               onResetProgress={() => setResetProgressList(selectedList)}
               onReviewTest={reviewTest}
-              onShareList={() => shareSelectedList(selectedList)}
               onStartFlashcards={() => startFlashcards(selectedList)}
               onStartQuiz={startQuiz}
             />
@@ -1035,118 +733,7 @@ export function VocabularyApp() {
                 : `Les ${resetProgressList.items.length} mots eux-mêmes sont conservés`}
               .
             </p>
-            <p className="field-hint">
-              C&rsquo;est irréversible. Exportez une sauvegarde d&rsquo;abord si
-              vous pensez vouloir retrouver cette progression.
-            </p>
-            <Button
-              variant="secondary"
-              size="sm"
-              icon={<Download size={16} />}
-              onClick={exportLists}
-            >
-              Exporter une sauvegarde
-            </Button>
-          </>
-        ) : null}
-      </Modal>
-
-      <Modal
-        open={Boolean(pendingImport)}
-        title="Remplacer des listes existantes ?"
-        onClose={() => {
-          setPendingImport(null);
-          setTransferNotice({ tone: "error", message: "Import annulé." });
-        }}
-        footer={
-          <>
-            <Button
-              variant="ghost"
-              onClick={() => {
-                setPendingImport(null);
-                setTransferNotice({
-                  tone: "error",
-                  message: "Import annulé."
-                });
-              }}
-            >
-              Annuler
-            </Button>
-            <Button
-              variant="danger"
-              onClick={() => {
-                if (pendingImport) {
-                  applyImport(pendingImport.lists);
-                }
-                setPendingImport(null);
-              }}
-            >
-              Remplacer
-            </Button>
-          </>
-        }
-      >
-        {pendingImport ? (
-          <>
-            <p className="modal-lead">
-              Cet import écrase {pendingImport.replaced.length}{" "}
-              {pendingImport.replaced.length <= 1
-                ? "liste que vous avez déjà"
-                : "listes que vous avez déjà"}
-              . Leurs mots et leur progression actuels seront perdus.
-            </p>
-            <ul className="import-replace-list">
-              {pendingImport.replaced.map((list) => (
-                <li key={list.id}>
-                  <strong dir="auto">{list.title}</strong>{" "}
-                  <span className="muted">
-                    ({list.items.length}{" "}
-                    {list.items.length <= 1 ? "mot" : "mots"} actuellement)
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <p className="field-hint">
-              Exportez une sauvegarde d&rsquo;abord si vous avez un doute.
-            </p>
-          </>
-        ) : null}
-      </Modal>
-
-      <Modal
-        open={Boolean(shareImport)}
-        title="Importer une liste partagée"
-        onClose={() => setShareImport(null)}
-        footer={
-          <>
-            <Button variant="ghost" onClick={() => setShareImport(null)}>
-              Annuler
-            </Button>
-            <Button onClick={acceptShareImport}>Importer</Button>
-          </>
-        }
-      >
-        {shareImport ? (
-          <>
-            <p className="modal-lead">
-              Quelqu&rsquo;un a partagé{" "}
-              {shareImport.length === 1 ? (
-                <strong>{shareImport[0].title}</strong>
-              ) : (
-                <strong>{shareImport.length} listes</strong>
-              )}{" "}
-              avec vous ({shareImportWordCount}{" "}
-              {shareImportWordCount <= 1 ? "mot" : "mots"}).
-            </p>
-            {shareImportReplaceCount > 0 ? (
-              <p className="field-hint">
-                Cela remplacera {shareImportReplaceCount}{" "}
-                {shareImportReplaceCount <= 1
-                  ? "liste existante"
-                  : "listes existantes"}
-                .
-              </p>
-            ) : null}
+            <p className="field-hint">C&rsquo;est irréversible.</p>
           </>
         ) : null}
       </Modal>

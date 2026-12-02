@@ -14,8 +14,7 @@
     "start": "next start",
     "lint": "eslint .",
     "test": "node --test lib/*.test.ts",
-    "e2e": "playwright test && E2E_CURATED=1 playwright test",
-    "import:phone": "node scripts/import-phone-export.mjs"
+    "e2e": "playwright test && E2E_CURATED=1 playwright test"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.110.8",
