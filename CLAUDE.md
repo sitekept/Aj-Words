@@ -159,7 +159,7 @@ What stays, deliberately:
 
 ## App mode (`lib/app-mode.ts`)
 
-`CURATED_LIBRARY` / `canEditLibrary`, from `NEXT_PUBLIC_CURATED_LIBRARY` (inlined by Next at build time). Absent ⇒ **authoring**: the full app, and what `npm run dev`, `npm test` and 13 of the 14 spec files use. `=1` ⇒ **curated library**: the bundled lists are the only lists.
+`CURATED_LIBRARY` / `canEditLibrary`, from `NEXT_PUBLIC_CURATED_LIBRARY` (inlined by Next at build time). Absent ⇒ **authoring**: the full app, and what `npm run dev`, `npm test` and 13 of the 14 spec files use. `=1` ⇒ **curated library**: the bundled lists are the only lists — `VocabularyApp` filters the library (and `selectedList`) to `isPublicListId`, so local lists left in storage by an earlier build (the old demo list) stay stored but out of sight, since a tester could neither edit nor delete them.
 
 `VocabularyApp` reads the constant once and threads a `canEdit` prop into `ListLibrary` and `ListDetail`, so those components stay pure. What it hides: the topbar's « Nouvelle liste », per-list edit/delete, per-word edit/delete, « Ajouter un mot », « Modifier/Supprimer la liste », and the welcome panel's « Créer une liste ». Both empty states lose their call to action, and so does the welcome copy (plus `APP_DESCRIPTION` in `app/layout.tsx`, which is the page description and the share card's subtitle). Import, export and share are gone from **both** builds, so they are no longer part of what the flag hides.
 
