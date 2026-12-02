@@ -1406,6 +1406,16 @@ blockquote {
 /* Cloze prompts are full sentences with a blank: smaller, readable type instead
    of the huge single-word prompt. Text direction comes from dir="auto" on the
    element itself, so RTL sentences lay out correctly without CSS overrides. */
+/* The meaning shown under a gap-fill card's answer. */
+.flashcard-side .flashcard-note {
+  max-width: 40ch;
+  color: var(--muted);
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+
 /* A gap-fill sentence on a flashcard front: a sentence, not a headword. */
 .flashcard-side strong.flashcard-cloze {
   max-width: 34ch;

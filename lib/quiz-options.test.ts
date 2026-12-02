@@ -361,6 +361,24 @@ test("relation tags also apply to cloze distractors", () => {
   assert.ok(!options.includes("even though"));
 });
 
+test("a card with two relation tags demotes a candidate sharing either one", () => {
+  const target = makeItem("1", "while", "alors que", ["opposition", "concession"]);
+  const candidate = makeItem("2", "although", "bien que", ["concession"]);
+  assert.equal(sharesRelationTag(target, candidate), true);
+  assert.equal(sharesRelationTag(candidate, target), true);
+
+  const items = [
+    target,
+    candidate,
+    makeItem("3", "moreover", "de plus", ["ajout"]),
+    makeItem("4", "therefore", "donc", ["conséquence"]),
+    makeItem("5", "because", "parce que", ["cause"])
+  ];
+  for (let run = 0; run < 20; run += 1) {
+    assert.ok(!buildOptions(items[0], items, "forward").includes("bien que"));
+  }
+});
+
 test("RELATION_TAGS holds relations only, no part-of-speech tags", () => {
   for (const pos of ["adjectif", "verbe", "nom", "adverbe"]) {
     assert.ok(!(RELATION_TAGS as readonly string[]).includes(pos));

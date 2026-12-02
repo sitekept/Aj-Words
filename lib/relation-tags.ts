@@ -1,8 +1,9 @@
-// Logical-relation tags of the connector lists. Each connector card carries
-// exactly one of these, and connectors sharing a relation are near-synonyms
+// Logical-relation tags of the connector lists. A connector card carries one
+// of these, sometimes two (a connector that marks both opposition and
+// concession), and connectors sharing a relation are near-synonyms
 // ("nevertheless" / "yet" both mean « cependant »): offering one as a
 // distractor for the other shows two correct answers. lib/quiz-options.ts
-// therefore demotes candidates that share a relation tag with the target.
+// therefore demotes candidates sharing ANY relation tag with the target.
 //
 // Only these tags count. Part-of-speech tags ("adjectif", "verbe", "nom",
 // "adverbe") deliberately do not: a same-POS distractor is a good one.

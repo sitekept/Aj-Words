@@ -21,11 +21,12 @@ import { buildOptions, shuffle, supportsChoice } from "@/lib/quiz-options";
 import { getClozePrompt, isClozeText } from "@/lib/cloze";
 import { EXAMS, type ExamInfo } from "@/lib/exams";
 import {
-  examDurationMs,
   formatCountdown,
   isExpired,
   isUrgent,
+  msUntilNextSecond,
   remainingMs,
+  resolveDeadline,
   timerAnnouncement
 } from "@/lib/exam-timer";
 import { canSpeak, resolveSpeechLangs, speak } from "@/lib/speech";
@@ -298,12 +299,18 @@ const createInitialState = (
     session && questions.length
       ? Math.min(Math.max(0, session.index), questions.length - 1)
       : 0;
-  // Exam mode: a resumed run keeps its absolute deadline (the clock kept
-  // running while away); a fresh one gets the whole series' budget from now.
+  // Exam mode: a run resuming its saved questions keeps its absolute deadline
+  // (the clock kept running while away); a fresh or rebuilt series gets the
+  // whole budget from now.
   const examInfo = examInfoFor(list, mode);
   const deadline = examInfo
-    ? session?.deadline ??
-      Date.now() + examDurationMs(questions.length, examInfo.secondsPerQuestion)
+    ? resolveDeadline({
+        savedDeadline: session?.deadline,
+        resumesSavedQuestions: savedQuestions.length > 0,
+        questionCount: questions.length,
+        secondsPerQuestion: examInfo.secondsPerQuestion,
+        now: Date.now()
+      })
     : undefined;
 
   return {
@@ -372,19 +379,29 @@ export function QuizRunner({
       ? question.item.altAnswers
       : undefined;
 
-  // The useState initializer already built this state; skipping the mount run
-  // keeps the first question from being rebuilt (and reshuffled) after paint.
-  const skipResetRef = useRef(true);
+  // The run these props describe. The useState initializer already built it,
+  // so the effect below rebuilds only when one of them really changes — not
+  // on mount, and not on React's development-mode effect replay either, which
+  // would otherwise reshuffle the questions and re-arm `finishedRef` after an
+  // expired exam already finished (two history entries, a pending answer
+  // recorded twice).
+  const runKeyRef = useRef({ direction, initialSession, listId: list.id, mode });
   // A run ends only once: the exam clock can fire after a "Terminer" that
-  // already left. Reset whenever the run itself is rebuilt.
+  // already left. Re-armed only when the run itself is rebuilt.
   const finishedRef = useRef(false);
 
   useEffect(() => {
-    if (skipResetRef.current) {
-      skipResetRef.current = false;
+    const previous = runKeyRef.current;
+    if (
+      previous.direction === direction &&
+      previous.initialSession === initialSession &&
+      previous.listId === list.id &&
+      previous.mode === mode
+    ) {
       return;
     }
 
+    runKeyRef.current = { direction, initialSession, listId: list.id, mode };
     finishedRef.current = false;
     setSessionState(createInitialState(list, mode, initialSession, direction));
     // Progress updates replace the list object; resetting here would restart the quiz.
@@ -456,8 +473,17 @@ export function QuizRunner({
     buttons?.[nextIndex]?.focus();
   };
 
+  // The clock ticks once a second at most, so between the deadline and the
+  // next tick an answer could still slip in: check the deadline itself.
+  const deadlinePassed = () => Boolean(deadline && isExpired(deadline, Date.now()));
+
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
+
+    if (deadlinePassed()) {
+      timeUpRef.current();
+      return;
+    }
 
     if (!current || feedback) {
       return;
@@ -538,31 +564,66 @@ export function QuizRunner({
 
   const [clockNow, setClockNow] = useState(() => Date.now());
 
-  // One interval for the whole run, cleared on unmount. Each tick re-reads
-  // Date.now() against the absolute deadline, so nothing accumulates drift and
-  // a background tab catches up on its first tick back.
+  // A single pending timeout at a time, cleared on unmount. Each tick re-reads
+  // Date.now() against the absolute deadline (no drift accumulates) and
+  // schedules the next one for when the displayed second changes. A tab coming
+  // back to the foreground ticks at once, since background timers are
+  // throttled.
   useEffect(() => {
     if (!deadline) {
       return;
     }
 
+    let timeoutId: number | undefined;
+
     const tick = () => {
+      window.clearTimeout(timeoutId);
       const now = Date.now();
       setClockNow(now);
       if (isExpired(deadline, now)) {
-        window.clearInterval(intervalId);
         timeUpRef.current();
+        return;
+      }
+      timeoutId = window.setTimeout(
+        tick,
+        msUntilNextSecond(remainingMs(deadline, now))
+      );
+    };
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        tick();
       }
     };
-    const intervalId = window.setInterval(tick, 250);
+
     // Immediately too: a series whose deadline passed while away (reload,
     // "Retour") goes straight to the score.
     tick();
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
-    return () => window.clearInterval(intervalId);
+    return () => {
+      window.clearTimeout(timeoutId);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
   }, [deadline]);
 
+  // The polite live region speaks twice at most (last minute, time-up). Its
+  // text is set a moment after it changes rather than in the same commit, so
+  // that resuming a run with under a minute left — region and text appearing
+  // together — is still announced.
+  const timerMessage = deadline ? timerAnnouncement(remainingMs(deadline, clockNow)) : "";
+  const [timerLiveText, setTimerLiveText] = useState("");
+  useEffect(() => {
+    const timeout = window.setTimeout(() => setTimerLiveText(timerMessage), 150);
+    return () => window.clearTimeout(timeout);
+  }, [timerMessage]);
+
   const handleNext = () => {
+    if (deadlinePassed()) {
+      timeUpRef.current();
+      return;
+    }
+
     const latestAttempts = finalizePending();
 
     if (index === questions.length - 1) {
@@ -584,7 +645,8 @@ export function QuizRunner({
       !feedback ||
       feedback.isCorrect ||
       feedback.questionType !== "written" ||
-      mode === "test"
+      mode === "test" ||
+      mode === "exam"
     ) {
       return;
     }
@@ -637,7 +699,9 @@ export function QuizRunner({
     Boolean(feedback) &&
     !feedback?.isCorrect &&
     feedback?.questionType === "written" &&
-    mode !== "test";
+    // Graded like the real thing: no self-correction in "test" or "exam".
+    mode !== "test" &&
+    mode !== "exam";
   const canSubmit =
     current.type === "choice" ? Boolean(selectedAnswer) : Boolean(typedAnswer.trim());
 
@@ -702,7 +766,7 @@ export function QuizRunner({
         // Mounted with the timer, empty until the last minute: its text then
         // changes once, so it is announced once.
         <p className="sr-only" aria-live="polite">
-          {timerAnnouncement(timeLeft)}
+          {timerLiveText}
         </p>
       ) : null}
 
@@ -761,6 +825,7 @@ export function QuizRunner({
                   type="button"
                   role="radio"
                   aria-checked={selected}
+                  dir="auto"
                   tabIndex={isTabStop ? 0 : -1}
                   className={cx(
                     "choice-option",

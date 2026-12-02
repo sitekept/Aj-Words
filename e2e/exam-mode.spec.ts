@@ -260,6 +260,35 @@ test("a reload resumes the series with the time actually left", async ({ page })
   ).toBeVisible();
 });
 
+test("an answer submitted after the deadline is not accepted", async ({ page }) => {
+  await page.clock.install();
+  await openList(page, EXAM_LIST);
+  await startMode(page, "Chrono examen");
+
+  const prompt = await readPrompt(page);
+  await page
+    .locator(".choice-grid")
+    .getByRole("radio", { name: ANSWERS.get(prompt), exact: true })
+    .click();
+
+  // Freeze the timers, then move Date.now() past the deadline without firing
+  // any: no tick has run, so the question is still on screen when "Valider"
+  // is pressed — the window the deadline check in handleSubmit closes.
+  // (A tick fired on the way to the pause point is harmless: still in time.)
+  const now = (await page.evaluate(() => Date.now())) + 1000;
+  await page.clock.pauseAt(now);
+  await page.clock.setSystemTime(now + (SERIES_SECONDS + 1) * 1000);
+  await expect(page.getByRole("button", { name: "Valider" })).toBeEnabled();
+  await page.getByRole("button", { name: "Valider" }).click();
+
+  await expect(page.getByRole("heading", { name: "Résultat" })).toBeVisible();
+  await expect(
+    page.getByText(`${SERIES_LENGTH} questions non répondues`, { exact: true })
+  ).toBeVisible();
+  const stored = await storedExamList(page);
+  expect(stored!.items.filter((card) => card.attempts > 0)).toHaveLength(0);
+});
+
 test("the last minute turns the countdown urgent", async ({ page }) => {
   await page.clock.install();
   await openList(page, EXAM_LIST);

@@ -58,8 +58,9 @@ const normalizeQuestion = (value: unknown): QuizSessionQuestion | null => {
   };
 };
 
-// A deadline is an epoch-ms timestamp; anything else is dropped, which turns
-// the session back into an untimed one rather than an instantly expired one.
+// A deadline is an epoch-ms timestamp; anything else is dropped. The resumed
+// exam run then gets a fresh full budget (lib/exam-timer.ts resolveDeadline)
+// rather than expiring instantly on a corrupt value.
 const normalizeDeadline = (value: unknown): number | undefined =>
   typeof value === "number" && Number.isFinite(value) && value > 0
     ? value

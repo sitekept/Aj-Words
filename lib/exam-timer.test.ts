@@ -6,7 +6,9 @@ import {
   formatCountdown,
   isExpired,
   isUrgent,
+  msUntilNextSecond,
   remainingMs,
+  resolveDeadline,
   timerAnnouncement
 } from "./exam-timer.ts";
 import { EXAMS } from "./exams.ts";
@@ -56,4 +58,34 @@ test("the live announcement changes only at one minute and at time-up", () => {
   assert.equal(timerAnnouncement(30_000), lastMinute);
   assert.equal(timerAnnouncement(1), lastMinute);
   assert.equal(timerAnnouncement(0), "Temps écoulé.");
+});
+
+test("only a run resuming its saved questions keeps the saved deadline", () => {
+  const base = { questionCount: 8, secondsPerQuestion: 60, now: 1_000_000 };
+  assert.equal(
+    resolveDeadline({ ...base, savedDeadline: 1_200_000, resumesSavedQuestions: true }),
+    1_200_000
+  );
+  // Every saved question's card is gone: the rebuilt series is a new run.
+  assert.equal(
+    resolveDeadline({ ...base, savedDeadline: 1_200_000, resumesSavedQuestions: false }),
+    1_000_000 + 8 * 60_000
+  );
+  // A dropped (invalid) deadline: a fresh full budget, not an untimed run.
+  assert.equal(
+    resolveDeadline({ ...base, savedDeadline: undefined, resumesSavedQuestions: true }),
+    1_000_000 + 8 * 60_000
+  );
+});
+
+test("the next tick lands just past the next displayed-second change", () => {
+  // 8:00.000 left → the display changes to 07:59 once a full second elapses.
+  const atWhole = msUntilNextSecond(8_000);
+  assert.ok(atWhole > 1_000 && atWhole < 1_020);
+  // 7.25 s left ("00:08") → changes to "00:07" in 250 ms.
+  const mid = msUntilNextSecond(7_250);
+  assert.ok(mid > 250 && mid < 270);
+  assert.equal(formatCountdown(7_250 - mid), "00:07");
+  assert.equal(formatCountdown(8_000 - atWhole), "00:07");
+  assert.equal(msUntilNextSecond(0), 0);
 });

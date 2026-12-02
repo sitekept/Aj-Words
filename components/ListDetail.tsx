@@ -331,7 +331,7 @@ export function ListDetail({
               <dt>Chrono examen</dt>
               <dd>
                 Une série de {examInfo.seriesLength} questions au rythme de
-                l&rsquo;examen ({examInfo.secondsPerQuestion} s par question),
+                l&rsquo;examen ({examInfo.secondsPerQuestion}&nbsp;s par question),
                 en choix multiple dès que possible. À la fin du temps, la série
                 s&rsquo;arrête et les questions sans réponse ne comptent pas
                 dans votre progression.
