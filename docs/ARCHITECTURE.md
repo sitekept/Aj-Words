@@ -177,7 +177,7 @@ are a second, nastier resurrection route.
 
 | Check | Catches | Why the other one is not enough |
 | --- | --- | --- |
-| `RETIRED_BUILTIN_IDS` (22 ids) | Any stored state for a list that was once bundled, including a full-content copy restored from a backup | The shape check waves a full-content restore straight through |
+| `RETIRED_BUILTIN_IDS` (23 ids) | Any stored state for a list that was once bundled, including a full-content copy restored from a backup | The shape check waves a full-content restore straight through |
 | Shape: every card has neither word nor translation | Orphaned overlays whose ids were never enumerated | Enumeration missed 3 ids once already (`d207199` → `77298ec`) |
 
 The id set is a **permanent tombstone list**: never remove an entry, and append to it

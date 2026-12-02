@@ -62,7 +62,9 @@ export const RETIRED_BUILTIN_IDS: ReadonlySet<string> = new Set([
   // Dropped in 77298ec, after shipping in d207199.
   "af2a952c-c1c8-4964-b6f7-d7eec30665d8",
   "ec744517-a77a-4527-8750-57c92d1107ce",
-  "2d823501-1dbf-477d-bc7f-cca6c63bb525"
+  "2d823501-1dbf-477d-bc7f-cca6c63bb525",
+  // The English/French starter list, replaced by the Amirnet and YAEL library.
+  "starter-en-fr-v1"
 ]);
 
 /**
@@ -81,7 +83,7 @@ const isOrphanedProgressOverlay = (list: RetirableList): boolean =>
 /**
  * Should this stored list be dropped on load?
  *
- * The id set covers the 19 we shipped; the shape check is the safety net for
+ * The id set covers every list we shipped; the shape check is the safety net for
  * any other orphaned overlay — a different builtin set, or an intermediate
  * build whose ids we never enumerated.
  *

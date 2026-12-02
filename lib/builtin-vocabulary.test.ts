@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import { CLOZE_RE } from "./cloze.ts";
 import { isExamId } from "./exams.ts";
+import { resolveSpeechLangs } from "./speech.ts";
 import { RETIRED_BUILTIN_IDS } from "./retired-lists.ts";
 
 const require = createRequire(import.meta.url);
@@ -117,19 +119,94 @@ test("the bundle ships content only — never anyone's progress", () => {
   }
 });
 
-test("a bundled list's exam, when present, is a valid exam id", () => {
+test("every bundled list has a valid exam id", () => {
   // lib/builtin-vocabulary.ts drops an unknown exam silently (the library then
   // files the list under « Mes listes »), so a typo in the data file would
-  // quietly mis-group a list instead of failing. Catch it here.
+  // quietly mis-group a list instead of failing. The bundle is exam content
+  // only, so the field is required.
   for (const entry of entries()) {
-    if (entry.exam === undefined) {
-      continue;
-    }
     assert.ok(
       isExamId(entry.exam),
-      `${String(entry.id)} has an unknown exam "${String(entry.exam)}"`
+      `${String(entry.id)} has a missing or unknown exam "${String(entry.exam)}"`
     );
   }
+});
+
+type Term = { word: string; translation: string };
+const termsOf = (entry: SeedEntry) => entry.terms as Term[];
+const isClozeList = (entry: SeedEntry) =>
+  String(entry.title).includes("Phrases à compléter");
+
+test("every bundled list has at least 4 terms", () => {
+  for (const entry of entries()) {
+    assert.ok(termsOf(entry).length >= 4, `${String(entry.id)} has too few terms`);
+  }
+});
+
+test("within a list, no word and no translation appears twice", () => {
+  for (const entry of entries()) {
+    const words = new Set<string>();
+    const translations = new Set<string>();
+    for (const term of termsOf(entry)) {
+      assert.equal(
+        words.has(term.word),
+        false,
+        `${String(entry.id)}: duplicate word "${term.word}"`
+      );
+      assert.equal(
+        translations.has(term.translation),
+        false,
+        `${String(entry.id)}: duplicate translation "${term.translation}"`
+      );
+      words.add(term.word);
+      translations.add(term.translation);
+    }
+  }
+});
+
+test("cloze lists have exactly one blank per card, and only they do", () => {
+  for (const entry of entries()) {
+    for (const term of termsOf(entry)) {
+      const runs = term.translation.match(/_{2,}/g) ?? [];
+      if (isClozeList(entry)) {
+        assert.ok(
+          CLOZE_RE.test(term.translation),
+          `${String(entry.id)}: "${term.word}" has no blank`
+        );
+        assert.equal(
+          runs.length,
+          1,
+          `${String(entry.id)}: "${term.word}" must have exactly one blank run`
+        );
+      } else {
+        assert.equal(
+          runs.length,
+          0,
+          `${String(entry.id)}: "${term.word}" has a blank but the list is not a cloze list`
+        );
+      }
+    }
+  }
+});
+
+test("the bundle contains no Hebrew niqqud", () => {
+  // U+0591–U+05C7 are the cantillation and vowel points; U+05BE (maqaf, the
+  // Hebrew hyphen) is ordinary punctuation and is allowed.
+  const niqqud = /[\u0591-\u05BD\u05BF-\u05C7]/;
+  for (const entry of entries()) {
+    assert.equal(niqqud.test(JSON.stringify(entry)), false, `${String(entry.id)} has niqqud`);
+  }
+});
+
+test("bundled language names resolve to speech languages", () => {
+  assert.deepEqual(resolveSpeechLangs("Anglais / Français"), {
+    word: "en",
+    translation: "fr"
+  });
+  assert.deepEqual(resolveSpeechLangs("Hébreu / Français"), {
+    word: "he",
+    translation: "fr"
+  });
 });
 
 test("a bundled list has enough distinct answers for multiple choice", () => {

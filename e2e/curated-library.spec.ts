@@ -8,8 +8,10 @@ import { gotoHome, quizPrompt, startMode } from "./helpers";
 //
 // The other 15 spec files cover the authoring build, where that UI is present.
 
-const BUNDLED_TITLE = "Anglais › français — les bases";
-const BUNDLED_ID = "starter-en-fr-v1";
+// One specific bundled list stands in for the whole library in the study-flow
+// assertions; the first test checks the library as a whole.
+const BUNDLED_TITLE = "Amirnet — Vocabulaire 1";
+const BUNDLED_ID = "amirnet-vocab-01-v1";
 
 /** The bundled list's card in the library, by its anchored accessible name. */
 const bundledCard = (page: import("@playwright/test").Page) =>
@@ -50,8 +52,26 @@ test("the library ships its lists and nothing can change them", async ({
 }) => {
   await gotoHome(page);
 
-  // The bundled list is there to study.
+  // The bundled lists are there to study, grouped by exam (lib/exams.ts labels).
+  await expect(
+    page.getByRole("heading", { name: "Amirnet — anglais" })
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "YAEL — hébreu" })
+  ).toBeVisible();
   await expect(bundledCard(page)).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: /^Amirnet — Phrases à compléter 1/ })
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: /^YAEL — Connecteurs logiques/ })
+  ).toBeVisible();
+  // The retired starter list and the demo are gone, and « Mes listes » is
+  // absent: a curated install has no local lists.
+  await expect(
+    page.getByRole("button", { name: /^Anglais › français/ })
+  ).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Mes listes" })).toHaveCount(0);
 
   // Nothing in the top bar adds or moves content. "Exporter" and "Importer" are
   // gone together: an export nobody can import back is a dead end, and import
@@ -102,7 +122,7 @@ test("the library ships its lists and nothing can change them", async ({
   ]) {
     await expect(page.getByRole("button", { name, exact: true })).toHaveCount(0);
   }
-  // No per-word edit or delete on any of the 20 cards.
+  // No per-word edit or delete on any card.
   await expect(page.getByRole("button", { name: /^Modifier / })).toHaveCount(0);
   await expect(page.getByRole("button", { name: /^Supprimer / })).toHaveCount(0);
 
