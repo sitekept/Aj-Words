@@ -1121,6 +1121,60 @@ blockquote {
   font-weight: 750;
 }
 
+/* Restatement options */
+/* A restatement question shows a sentence and offers four sentences: no
+   headword sizing, and one full-width option per row at every width (the
+   choice grid otherwise goes two-up on wide screens). Specificity, not source
+   order, beats `.question-card h2` and `.choice-grid` in the media query. */
+.question-card h2.restatement-prompt {
+  max-width: 680px;
+  font-size: 1.25rem;
+  font-weight: 680;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+.choice-grid.choice-grid-sentences {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.choice-grid-sentences .choice-option {
+  align-items: flex-start;
+  width: 100%;
+  min-width: 0;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+/* The radio glyph sits on the first line of a wrapped sentence. */
+.choice-grid-sentences .choice-option svg {
+  flex: none;
+  margin-top: 0.15em;
+}
+
+/* Both faces of a restatement flashcard are sentences, not headwords. */
+.flashcard-side strong.flashcard-sentence {
+  max-width: 34ch;
+  font-size: 1.25rem;
+  font-weight: 680;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+/* A sentence card (gap-fill or restatement) grows with its text: both faces
+   share the card's single grid cell instead of being absolutely positioned
+   in a fixed 360px box, so the card is as tall as its longer face and a long
+   sentence plus its note never spills out. The top padding clears the
+   gradient bar (::before). */
+.flashcard.flashcard-sentences > .flashcard-side {
+  position: relative;
+  inset: auto;
+  grid-area: 1 / 1;
+  min-width: 0;
+  padding-top: 40px;
+}
+
 .exam-timer-urgent {
   border-color: var(--danger);
   background: var(--danger-soft);

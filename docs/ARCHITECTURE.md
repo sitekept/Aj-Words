@@ -339,7 +339,10 @@ flowchart TD
   DUE --> SO["sort most-overdue first, getAdaptivePriority tiebreak"]
   SH --> QT["per index: getQuestionType"]
   SO --> QT
-  QT --> CH{"choice and ≥ 4 distinct answers?"}
+  QT --> AU{"≥ 3 authored distractors?"}
+  AU -- "yes, restatement" --> AOPT["always choice: word + 3 authored"]
+  AU -- "yes, gap-fill" --> CH
+  AU -- no --> CH{"choice and ≥ 4 distinct answers?"}
   CH -- yes --> OPT["buildOptions: 1 correct + 3 distractors"]
   CH -- no --> WR["written"]
 ```
@@ -361,6 +364,30 @@ flowchart TD
   ([`lib/relation-tags.ts`](../lib/relation-tags.ts)) last, since same-relation connectors
   are near-synonyms and would show two correct answers. Part-of-speech tags do not count
   as relations.
+- **Authored options and restatement** — a card carrying at least three usable
+  hand-written `distractors` (`authoredDistractors`: trimmed, distinct, never the answer,
+  compared folded) has **authored options**: its choice question is `word` plus three of
+  them, shuffled, with nothing drawn from other cards, so `supportsChoice` holds whatever
+  the list size; it is always asked `translation` → `word`, like a gap-fill. A gap-fill
+  card with authored options keeps its blank display. A **non-cloze** card with authored
+  options is a **restatement** card (`isRestatementItem`): `translation` is the original
+  sentence, `word` the one that keeps its meaning. It is **choice-only in every mode** —
+  typing a sentence is not the exercise — including `written`, its retries and a resumed
+  session. On resume, `hydrateQuestions` keeps saved options only if they contain the
+  answer and, for a card with authored options, all come from its current `word` +
+  authored distractors (`savedOptionsMatchCard`, so a distractor edited in the bundle
+  does not linger); otherwise it rebuilds them, never degrading a restatement card to
+  written. Its eyebrow is « Choisissez la phrase de même sens » and its options are laid
+  out one full-width sentence per row. The rule is the **card shape, not
+  `list.section`**: one predicate drives the choice-only rule, the eyebrow and the
+  flashcard faces, and it holds for lists without a section. Restatement answers are
+  never distractors for other cards. `ListDetail` hides « Quiz écrit » and the direction
+  toggle on a choice-only list, decided from the cards (every card restatement-shaped)
+  with the same predicate as `QuizRunner`, never from `section`; every other mode stays
+  available. `lib/builtin-vocabulary.test.ts` ties the two together for the bundle: a
+  non-cloze card with distractors only in a `restatement` list, every card of a
+  `restatement` list restatement-shaped, and every distractor usable by
+  `authoredDistractors`.
 - **Grading** — answers are compared after `normalizeAnswer` /
   `lib/answer-matching.ts`: trim, lowercase, diacritic and Hebrew-niqqud folding, Hebrew
   final letters folded to regular forms (ך→כ, ם→מ, ן→נ, ף→פ, ץ→צ), comma/slash
@@ -389,10 +416,16 @@ per-question review, and a words-to-review list.
 
 ### Chrono examen (`exam` mode)
 
-Offered by `ListDetail` only when the list has an `exam`. The series is built by
-`getExamSeries`: `EXAMS[exam].seriesLength` questions, the SRS-ordered pool first and the
-rest of the list by priority after it, so a list with two cards due still gets a full
-series. The time budget is the question count × `secondsPerQuestion`.
+Offered by `ListDetail` only when the list has an `exam`. The pace comes from
+`examPaceFor(exam, section)` ([`lib/exams.ts`](../lib/exams.ts), pure): the official pace
+of the list's section when it differs from the exam's (`SECTION_PACES`: an Amirnet
+restatement section is 3 questions in 6 minutes, so a series of 3 at 120 s each), the exam
+default in `EXAMS` otherwise (Amirnet 8 × 60 s — sentence completion is 4 questions in
+4 minutes — and YAEL 22 × 55 s, every section alike since YAEL mixes its question types in
+one timed series). The series is built by `getExamSeries`: `seriesLength` questions, the
+SRS-ordered pool first and the rest of the list by priority after it, so a list with two
+cards due still gets a full series. The time budget is the question count ×
+`secondsPerQuestion`.
 
 The countdown ([`lib/exam-timer.ts`](../lib/exam-timer.ts), pure) is driven by an
 **absolute deadline** (epoch ms) saved in the quiz session (`QuizSessionState.deadline`).
@@ -411,11 +444,16 @@ turns urgent in the last minute; the polite live region announces only that and 
 swipe deck:
 
 - **Swipe right → `mastered`, swipe left → `learning`** (threshold `SWIPE_THRESHOLD`),
-  with the same outcomes available as buttons. Tapping flips the card.
+  with the same outcomes available as buttons. Tapping (or clicking) the card flips it.
+  The stage takes pointer capture only once a gesture has moved past 8 px: capturing on
+  pointerdown retargeted the pointerup, so the click landed on the stage and the card
+  button never flipped. A drag suppresses the click that follows its release.
 - Each assessment calls back into `recordFlashcardProgress`.
 - The **resume index** is persisted per list under `ajwords.v1.flashcards` and restored
   when the mode is entered, so a long deck can be studied across sessions.
 - A **gap-fill** card is shown the other way round, like its quiz question: the sentence with its blank on the front, the word and its meaning (`note`) on the back.
+- A **restatement** card turns the same way: the original sentence (`translation`) on the front, the restatement (`word`) and its `note` on the back. Its distractors are not shown.
+- Sentence cards (gap-fill, restatement) grow with their text: with `.flashcard-sentences` both faces share the card's single grid cell instead of being absolutely positioned in a fixed 360px box.
 - Honors `prefers-reduced-motion` (skips the exit animation delay).
 
 ## 10. Import and export (removed)

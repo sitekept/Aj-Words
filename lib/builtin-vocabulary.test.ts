@@ -4,6 +4,7 @@ import { createRequire } from "node:module";
 import { CLOZE_RE } from "./cloze.ts";
 import { isExamId } from "./exams.ts";
 import { isListSection } from "./list-sections.ts";
+import { authoredDistractors, isRestatementItem } from "./quiz-options.ts";
 import { resolveSpeechLangs } from "./speech.ts";
 import { RETIRED_BUILTIN_IDS } from "./retired-lists.ts";
 
@@ -132,7 +133,20 @@ test("every bundled list has a valid section", () => {
   }
 });
 
+/** A bundled term as the runtime helpers of lib/quiz-options.ts see it. */
+const asCard = (term: Record<string, unknown>) => ({
+  word: String(term.word ?? ""),
+  translation: String(term.translation ?? ""),
+  ...(Array.isArray(term.distractors)
+    ? { distractors: (term.distractors as unknown[]).map((value) => String(value)) }
+    : {})
+});
+
 test("hand-written distractors are three or more, distinct, and never the answer", () => {
+  // Checked through the runtime's own filter (authoredDistractors: trimmed,
+  // folded like the answer checker, the answer excluded), so a distractor the
+  // quiz would silently drop — a folded duplicate, the answer with another
+  // accent — fails here instead of quietly costing the card its options.
   for (const entry of entries()) {
     for (const term of (entry.terms ?? []) as Array<Record<string, unknown>>) {
       if (term.distractors === undefined) {
@@ -140,10 +154,50 @@ test("hand-written distractors are three or more, distinct, and never the answer
       }
       const where = `${String(entry.id)} « ${String(term.word)} »`;
       assert.ok(Array.isArray(term.distractors), `${where}: distractors must be an array`);
-      const values = (term.distractors as unknown[]).map((value) => String(value).trim());
-      assert.ok(values.length >= 3, `${where}: needs at least 3 distractors`);
-      assert.equal(new Set(values).size, values.length, `${where}: duplicate distractor`);
-      assert.ok(!values.includes(String(term.word).trim()), `${where}: a distractor equals the answer`);
+      const raw = term.distractors as unknown[];
+      const usable = authoredDistractors(asCard(term));
+      assert.ok(usable.length >= 3, `${where}: needs at least 3 usable distractors`);
+      assert.equal(
+        usable.length,
+        raw.length,
+        `${where}: a distractor is blank, a (folded) duplicate, or equals the answer`
+      );
+    }
+  }
+});
+
+test("a non-cloze card with distractors only appears in a restatement list", () => {
+  // The runtime decides restatement by the card's shape (isRestatementItem):
+  // such a card is choice-only and shown as « Choisissez la phrase de même
+  // sens ». Outside a restatement list that would be a surprise.
+  for (const entry of entries()) {
+    for (const term of (entry.terms ?? []) as Array<Record<string, unknown>>) {
+      const card = asCard(term);
+      const nonClozeWithDistractors =
+        term.distractors !== undefined && !CLOZE_RE.test(card.translation);
+      if (nonClozeWithDistractors || isRestatementItem(card)) {
+        assert.equal(
+          entry.section,
+          "restatement",
+          `${String(entry.id)} « ${card.word} » is restatement-shaped but the list's section is "${String(entry.section)}"`
+        );
+      }
+    }
+  }
+});
+
+test("every card of a restatement list is restatement-shaped", () => {
+  // ListDetail hides « Quiz écrit » only when every card is one (the same
+  // predicate QuizRunner uses), so a stray card would bring the mode back.
+  for (const entry of entries()) {
+    if (entry.section !== "restatement") {
+      continue;
+    }
+    for (const term of (entry.terms ?? []) as Array<Record<string, unknown>>) {
+      assert.ok(
+        isRestatementItem(asCard(term)),
+        `${String(entry.id)} « ${String(term.word)} » is not a restatement card (non-cloze, 3+ usable distractors)`
+      );
     }
   }
 });
