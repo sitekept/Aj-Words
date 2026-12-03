@@ -23,17 +23,21 @@ export const readExamChoice = (): ExamId | null => {
   }
 };
 
-/** Remembers `exam`; `null` forgets it, so the welcome screen asks again. */
+/**
+ * Remembers `exam`. Only an explicit `null` forgets the choice (the welcome
+ * screen then asks again); any other invalid value is ignored, keeping the
+ * stored choice.
+ */
 export const writeExamChoice = (exam: ExamId | null): void => {
   if (typeof window === "undefined") {
     return;
   }
 
   try {
-    if (isExamId(exam)) {
-      window.localStorage.setItem(EXAM_CHOICE_STORAGE_KEY, exam);
-    } else {
+    if (exam === null) {
       window.localStorage.removeItem(EXAM_CHOICE_STORAGE_KEY);
+    } else if (isExamId(exam)) {
+      window.localStorage.setItem(EXAM_CHOICE_STORAGE_KEY, exam);
     }
   } catch {
     // Non-critical: losing the choice only means being asked again.

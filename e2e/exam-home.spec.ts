@@ -54,6 +54,8 @@ test("a first visit welcomes and asks for the exam", async ({ page }) => {
   await examCard(page, "AMIRNET").focus();
   await page.keyboard.press("Enter");
   await expect(libraryHeading(page)).toBeVisible();
+  // Focus is not dropped on <body> when the card unmounts.
+  await expect(libraryHeading(page)).toBeFocused();
   expect(await storedExam(page)).toBe("amirnet");
 });
 
@@ -102,12 +104,24 @@ test("« Changer d'examen » switches to the other exam", async ({ page }) => {
   // The current choice is marked, and cancelling changes nothing.
   await expect(examCard(page, "AMIRNET")).toHaveAttribute("aria-current", "true");
   await expect(examCard(page, "AMIRNET")).toContainText("Choix actuel");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Changer d’examen" })
+  ).toBeFocused();
+  // The card's accessible name carries what it holds and the current mark.
+  await expect(examCard(page, "AMIRNET")).toHaveAccessibleName(
+    /^AMIRNET Anglais \d+ listes · Mots · Connecteurs · Phrases à compléter.*Choix actuel$/
+  );
+  await expect(examCard(page, "AMIRNET")).toHaveAccessibleDescription(
+    /Le test d’anglais du NITE/
+  );
   await page.getByRole("button", { name: "Annuler" }).click();
   await expect(listCard(page, "Amirnet — Vocabulaire 1")).toBeVisible();
+  await expect(libraryHeading(page)).toBeFocused();
   expect(await storedExam(page)).toBe("amirnet");
 
   await page.getByRole("button", { name: "Changer d’examen" }).click();
   await examCard(page, "YAEL").click();
+  await expect(libraryHeading(page)).toBeFocused();
 
   await expect(page.locator(".exam-current")).toContainText("YAEL — hébreu");
   await expect(page.locator(".library-section-title")).toHaveText([
@@ -148,7 +162,10 @@ test("the sources footer cites the chosen exam's official documents", async ({
   await expect(practice).toHaveAttribute("target", "_blank");
   await expect(practice).toHaveAttribute("rel", "noopener noreferrer");
 
-  await sources.getByText(/Documents officiels utilisés/).click();
+  // Listed in full, not behind a toggle: citing them is the footer's point.
+  await expect(
+    sources.getByRole("heading", { name: "Documents officiels utilisés" })
+  ).toBeVisible();
   const documents = sources.locator(".sources-list").getByRole("link");
   await expect(documents.first()).toBeVisible();
   // AMIRNET's five documents (lib/sources.ts), none of YAEL's.

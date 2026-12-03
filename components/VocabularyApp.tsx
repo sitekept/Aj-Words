@@ -10,11 +10,11 @@ import {
 import { ActivityHeatmap } from "@/components/ActivityHeatmap";
 import { AJWordsScene } from "@/components/AJWordsScene";
 import { BrandLogo } from "@/components/BrandLogo";
-import { ExamPicker } from "@/components/ExamPicker";
+import { EXAM_PICKER_HEADING_ID, ExamPicker } from "@/components/ExamPicker";
 import { FlashcardMode } from "@/components/FlashcardMode";
 import { ListDetail } from "@/components/ListDetail";
 import { ListFormModal } from "@/components/ListFormModal";
-import { ListLibrary } from "@/components/ListLibrary";
+import { LIBRARY_HEADING_ID, ListLibrary } from "@/components/ListLibrary";
 import { QuizRunner } from "@/components/QuizRunner";
 import { ScoreScreen } from "@/components/ScoreScreen";
 import { SourcesFooter } from "@/components/SourcesFooter";
@@ -189,6 +189,9 @@ export function VocabularyApp() {
   // student is on the picker to change it. Read with the UI state, after mount.
   const [exam, setExam] = useState<ExamId | null>(null);
   const [pickingExam, setPickingExam] = useState(false);
+  // Choosing, changing or cancelling the exam unmounts the focused button, so
+  // focus is handed to the heading of what replaces it once it has rendered.
+  const [pendingFocusId, setPendingFocusId] = useState<string | null>(null);
   // Resolved after mount: buildFeedbackUrl reads navigator.userAgent, so each
   // report arrives already labelled with the build and the browser.
   const [feedbackUrl, setFeedbackUrl] = useState<string | null>(null);
@@ -296,6 +299,16 @@ export function VocabularyApp() {
     setFeedbackUrl(buildFeedbackUrl());
   }, []);
 
+  useEffect(() => {
+    if (!pendingFocusId) {
+      return;
+    }
+    document
+      .getElementById(pendingFocusId)
+      ?.focus({ preventScroll: pendingFocusId === EXAM_PICKER_HEADING_ID });
+    setPendingFocusId(null);
+  }, [pendingFocusId]);
+
   // Each list remembers its own quiz direction; refresh it on selection change.
   useEffect(() => {
     setQuizDirection(selectedListId ? readQuizDirection(selectedListId) : "forward");
@@ -374,6 +387,7 @@ export function VocabularyApp() {
     writeExamChoice(nextExam);
     goHome();
     window.scrollTo({ top: 0 });
+    setPendingFocusId(LIBRARY_HEADING_ID);
   };
 
   // « Changer d'examen » sits below the heatmap: on a phone the picker would
@@ -382,6 +396,12 @@ export function VocabularyApp() {
     goHome();
     setPickingExam(true);
     window.scrollTo({ top: 0 });
+    setPendingFocusId(EXAM_PICKER_HEADING_ID);
+  };
+
+  const cancelExamChange = () => {
+    goHome();
+    setPendingFocusId(LIBRARY_HEADING_ID);
   };
 
   const openList = (listId: string) => {
@@ -604,10 +624,10 @@ export function VocabularyApp() {
             currentExam={exam}
             lists={visibleLists}
             onChoose={chooseExam}
-            onCancel={exam && pickingExam ? goHome : undefined}
+            onCancel={exam && pickingExam ? cancelExamChange : undefined}
           />
           <div className="exam-home-foot">
-            <SourcesFooter exam={null} />
+            <SourcesFooter exam={exam} />
             {appFooter}
           </div>
         </main>

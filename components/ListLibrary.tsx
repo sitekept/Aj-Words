@@ -29,6 +29,9 @@ interface ListLibraryProps {
   onChangeExam: () => void;
 }
 
+/** Focus target after an exam is chosen (VocabularyApp). */
+export const LIBRARY_HEADING_ID = "library-title";
+
 interface LibraryGroup {
   key: string;
   title: string;
@@ -160,11 +163,13 @@ export function ListLibrary({
   );
 
   return (
-    <section className="library" aria-labelledby="library-title">
+    <section className="library" aria-labelledby={LIBRARY_HEADING_ID}>
       <div className="section-heading">
         <div>
           <p className="eyebrow">Bibliothèque</p>
-          <h2 id="library-title">Listes de mots</h2>
+          <h2 id={LIBRARY_HEADING_ID} tabIndex={-1}>
+            Listes de mots
+          </h2>
         </div>
         {canEdit ? (
           <Button size="sm" icon={<Plus size={17} />} onClick={onCreate}>

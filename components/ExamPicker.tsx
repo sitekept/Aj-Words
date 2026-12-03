@@ -23,6 +23,9 @@ const EXAM_CHOICES: Record<
   }
 };
 
+/** Focus target when « Changer d'examen » opens the picker (VocabularyApp). */
+export const EXAM_PICKER_HEADING_ID = "exam-picker-title";
+
 interface ExamPickerProps {
   /** The remembered exam when the student came to change it, else null. */
   currentExam: ExamId | null;
@@ -47,10 +50,10 @@ export function ExamPicker({
   const changing = Boolean(onCancel);
 
   return (
-    <section className="exam-picker" aria-labelledby="exam-picker-title">
+    <section className="exam-picker" aria-labelledby={EXAM_PICKER_HEADING_ID}>
       <div className="exam-picker-intro">
         <p className="eyebrow">AJ Words</p>
-        <h1 id="exam-picker-title">
+        <h1 id={EXAM_PICKER_HEADING_ID} tabIndex={-1}>
           {changing ? "Changer d’examen" : "Bienvenue"}
         </h1>
         <p>
@@ -77,6 +80,7 @@ export function ExamPicker({
             .join(" · ");
           const isCurrent = exam === currentExam;
           const nameId = `exam-choice-${exam}-name`;
+          const metaId = `exam-choice-${exam}-meta`;
           const descriptionId = `exam-choice-${exam}-description`;
 
           return (
@@ -88,7 +92,9 @@ export function ExamPicker({
                   `exam-choice-${exam}`,
                   isCurrent && "exam-choice-current"
                 )}
-                aria-labelledby={nameId}
+                // Name: exam, language, what it holds and « Choix actuel »;
+                // the one-line description is announced as the description.
+                aria-labelledby={`${nameId} ${metaId}`}
                 aria-describedby={descriptionId}
                 aria-current={isCurrent ? "true" : undefined}
                 onClick={() => onChoose(exam)}
@@ -109,7 +115,7 @@ export function ExamPicker({
                 <span className="exam-choice-description" id={descriptionId}>
                   {choice.description}
                 </span>
-                <span className="exam-choice-meta">
+                <span className="exam-choice-meta" id={metaId}>
                   <span>
                     {count} {count <= 1 ? "liste" : "listes"}
                     {sections ? ` · ${sections}` : ""}

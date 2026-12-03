@@ -72,21 +72,21 @@ export function SourcesFooter({ exam }: { exam: ExamId | null }) {
           ))}
         </ul>
       ) : null}
-      <details className="sources-details">
-        <summary>
-          Documents officiels utilisés ({sources.length})
-        </summary>
-        <ul className="sources-list">
-          {sources.map((source) => (
-            <li key={source.id}>
-              <ExternalAnchor href={source.url}>
-                {source.publisher} — {source.title}
-              </ExternalAnchor>
-              <small>{source.use}</small>
-            </li>
-          ))}
-        </ul>
-      </details>
+      {/* Expanded, not behind a <details>: citing the exact documents is the
+          point of this footer. */}
+      <h3 className="sources-subtitle" id="sources-documents-title">
+        Documents officiels utilisés
+      </h3>
+      <ul className="sources-list" aria-labelledby="sources-documents-title">
+        {sources.map((source) => (
+          <li key={source.id}>
+            <ExternalAnchor href={source.url}>
+              {source.publisher} — {source.title}
+            </ExternalAnchor>
+            <small>{source.use}</small>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

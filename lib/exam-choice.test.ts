@@ -69,9 +69,18 @@ test("an unknown stored value reads as no choice", () => {
   }
 });
 
-test("an invalid exam is never written", () => {
+test("an invalid exam is ignored and keeps the stored choice", () => {
   reset();
   writeExamChoice("amirnet");
+  for (const bad of ["psychometric", "", undefined, 42]) {
+    writeExamChoice(bad as never);
+    assert.equal(entries.get(EXAM_CHOICE_STORAGE_KEY), "amirnet", String(bad));
+    assert.equal(readExamChoice(), "amirnet");
+  }
+});
+
+test("an invalid exam writes nothing when none is stored", () => {
+  reset();
   writeExamChoice("psychometric" as never);
   assert.equal(entries.has(EXAM_CHOICE_STORAGE_KEY), false);
 });
