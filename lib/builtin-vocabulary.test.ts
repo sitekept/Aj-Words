@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { CLOZE_RE } from "./cloze.ts";
 import { isExamId } from "./exams.ts";
+import { isListSection } from "./list-sections.ts";
 import { resolveSpeechLangs } from "./speech.ts";
 import { RETIRED_BUILTIN_IDS } from "./retired-lists.ts";
 
@@ -22,6 +23,7 @@ type SeedEntry = {
   id?: unknown;
   title?: unknown;
   exam?: unknown;
+  section?: unknown;
   terms?: unknown;
   items?: unknown;
   testHistory?: unknown;
@@ -115,6 +117,33 @@ test("the bundle ships content only — never anyone's progress", () => {
           `${String(entry.id)}: a bundled term must not carry "${progressField}"`
         );
       }
+    }
+  }
+});
+
+test("every bundled list has a valid section", () => {
+  // Same silent drop as `exam` (normalizeListSection): a typo would hide the
+  // list from its exam's home screen instead of failing.
+  for (const entry of entries()) {
+    assert.ok(
+      isListSection(entry.section),
+      `${String(entry.id)} has a missing or unknown section "${String(entry.section)}"`
+    );
+  }
+});
+
+test("hand-written distractors are three or more, distinct, and never the answer", () => {
+  for (const entry of entries()) {
+    for (const term of (entry.terms ?? []) as Array<Record<string, unknown>>) {
+      if (term.distractors === undefined) {
+        continue;
+      }
+      const where = `${String(entry.id)} « ${String(term.word)} »`;
+      assert.ok(Array.isArray(term.distractors), `${where}: distractors must be an array`);
+      const values = (term.distractors as unknown[]).map((value) => String(value).trim());
+      assert.ok(values.length >= 3, `${where}: needs at least 3 distractors`);
+      assert.equal(new Set(values).size, values.length, `${where}: duplicate distractor`);
+      assert.ok(!values.includes(String(term.word).trim()), `${where}: a distractor equals the answer`);
     }
   }
 });

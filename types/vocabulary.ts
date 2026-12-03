@@ -1,4 +1,5 @@
 import type { ExamId } from "@/lib/exams";
+import type { ListSection } from "@/lib/list-sections";
 import type { QuizMode } from "@/lib/quiz-modes";
 
 export type LearningStatus = "new" | "learning" | "mastered";
@@ -27,6 +28,14 @@ export interface VocabularyItem {
   altAnswers?: string[];
   /** Free-form organizational tags. */
   tags?: string[];
+  /**
+   * Hand-written wrong options, like the real exam's. When present (three or
+   * more), a multiple-choice question offers `word` plus these instead of
+   * drawing distractors from other cards, and the card is always asked
+   * `translation` -> `word`, like a gap-fill. Bundle-authored only: the word
+   * form does not edit them and `updateWord` keeps them as they are.
+   */
+  distractors?: string[];
   status: LearningStatus;
   attempts: number;
   correctCount: number;
@@ -53,6 +62,8 @@ export interface WordList {
   language?: string;
   /** Exam this list prepares for; the library groups lists by it. */
   exam?: ExamId;
+  /** Kind of exercise inside its exam (lib/list-sections.ts). */
+  section?: ListSection;
   items: VocabularyItem[];
   testHistory: TestHistoryEntry[];
   createdAt: string;

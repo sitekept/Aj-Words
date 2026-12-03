@@ -4,6 +4,7 @@
     "title": "Amirnet — Vocabulaire 1",
     "language": "Anglais / Français",
     "exam": "amirnet",
+    "section": "vocabulary",
     "terms": [
       {
         "word": "abundant",
@@ -412,6 +413,7 @@
     "title": "Amirnet — Vocabulaire 2",
     "language": "Anglais / Français",
     "exam": "amirnet",
+    "section": "vocabulary",
     "terms": [
       {
         "word": "fragile",
@@ -820,6 +822,7 @@
     "title": "Amirnet — Vocabulaire 3",
     "language": "Anglais / Français",
     "exam": "amirnet",
+    "section": "vocabulary",
     "terms": [
       {
         "word": "apparent",
@@ -1228,6 +1231,7 @@
     "title": "Amirnet — Vocabulaire 4",
     "language": "Anglais / Français",
     "exam": "amirnet",
+    "section": "vocabulary",
     "terms": [
       {
         "word": "vast",
@@ -1636,6 +1640,7 @@
     "title": "Amirnet — Vocabulaire 5",
     "language": "Anglais / Français",
     "exam": "amirnet",
+    "section": "vocabulary",
     "terms": [
       {
         "word": "optimal",
@@ -2044,6 +2049,7 @@
     "title": "Amirnet — Vocabulaire 6",
     "language": "Anglais / Français",
     "exam": "amirnet",
+    "section": "vocabulary",
     "terms": [
       {
         "word": "versatile",
@@ -2452,6 +2458,7 @@
     "title": "Amirnet — Connecteurs logiques",
     "language": "Anglais / Français",
     "exam": "amirnet",
+    "section": "connectors",
     "terms": [
       {
         "word": "however",
@@ -2937,6 +2944,7 @@
     "title": "Amirnet — Phrases à compléter 1",
     "language": "Anglais / Français",
     "exam": "amirnet",
+    "section": "completion",
     "terms": [
       {
         "word": "abundant",
@@ -3070,6 +3078,7 @@
     "title": "Amirnet — Phrases à compléter 2",
     "language": "Anglais / Français",
     "exam": "amirnet",
+    "section": "completion",
     "terms": [
       {
         "word": "scarce",
@@ -3203,6 +3212,7 @@
     "title": "YAEL — Connecteurs logiques",
     "language": "Hébreu / Français",
     "exam": "yael",
+    "section": "connectors",
     "terms": [
       {
         "word": "אולם",
@@ -3699,6 +3709,7 @@
     "title": "YAEL — Verbes et prépositions",
     "language": "Hébreu / Français",
     "exam": "yael",
+    "section": "vocabulary",
     "terms": [
       {
         "word": "להתמודד עם",
@@ -4211,6 +4222,7 @@
     "title": "YAEL — Noms et adjectifs académiques",
     "language": "Hébreu / Français",
     "exam": "yael",
+    "section": "vocabulary",
     "terms": [
       {
         "word": "תופעה",
@@ -4693,6 +4705,7 @@
     "title": "YAEL — Phrases à compléter",
     "language": "Hébreu / Français",
     "exam": "yael",
+    "section": "completion",
     "terms": [
       {
         "word": "אולם",

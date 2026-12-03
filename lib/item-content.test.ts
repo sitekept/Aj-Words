@@ -87,3 +87,12 @@ test("spreading the result over an existing object drops nothing else", () => {
 
   assert.deepEqual(merged, { ...base, note: "n" });
 });
+
+test("distractors are cleaned like the other lists and omitted when empty", () => {
+  assert.deepEqual(
+    normalizeContentFields({ distractors: [" so ", "so", "", 4, "thus"] }),
+    { distractors: ["so", "thus"] }
+  );
+  assert.deepEqual(normalizeContentFields({ distractors: [] }), {});
+  assert.equal("distractors" in normalizeContentFields({}), false);
+});
