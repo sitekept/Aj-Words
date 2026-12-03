@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { StatusBadge } from "@/components/StatusBadge";
 import { getClozePrompt, isClozeText } from "@/lib/cloze";
+import { isRestatementItem } from "@/lib/quiz-options";
 import { canSpeak, resolveSpeechLangs, speak } from "@/lib/speech";
 import { useSpeechVoices } from "@/lib/useSpeechVoices";
 import { Button, IconButton, cx } from "@/components/ui";
@@ -132,15 +133,32 @@ export function FlashcardMode({
   //
   // A gap-fill card turns the other way round, like its quiz question: the
   // sentence with its blank on the front, the missing word (and its meaning,
-  // in `note`) on the back. Both faces are then in the word's language.
+  // in `note`) on the back. Both faces are then in the word's language. A
+  // restatement card (authored distractors, lib/quiz-options.ts) turns the same
+  // way: the original sentence on the front, the restatement that keeps its
+  // meaning and its `note` on the back. Its distractors are not shown.
   const isCloze = current ? isClozeText(current.translation) : false;
+  const isRestatement = current ? isRestatementItem(current) : false;
+  const sentenceFirst = isCloze || isRestatement;
   const frontText = current
     ? isCloze
       ? getClozePrompt(current.translation)
-      : current.word
+      : isRestatement
+        ? current.translation
+        : current.word
     : "";
-  const backText = current ? (isCloze ? current.word : current.translation) : "";
-  const faceLang = flipped && !isCloze ? speechLangs.translation : speechLangs.word;
+  const backText = current
+    ? sentenceFirst
+      ? current.word
+      : current.translation
+    : "";
+  const frontLabel = isCloze
+    ? "Complétez la phrase"
+    : isRestatement
+      ? "Phrase"
+      : "Mot";
+  const backLabel = isCloze ? "Réponse" : isRestatement ? "Même sens" : "Traduction";
+  const faceLang = flipped && !sentenceFirst ? speechLangs.translation : speechLangs.word;
   const faceText = flipped ? backText : frontText;
 
   useEffect(() => {
@@ -413,7 +431,7 @@ export function FlashcardMode({
           whole session so each update registers as a change. */}
       <p className="sr-only" role="status" aria-live="polite">
         {`Carte ${index + 1} sur ${cards.length}. ${
-          flipped ? `Traduction : ${current.translation}` : `Mot : ${current.word}`
+          flipped ? `${backLabel} : ${backText}` : `${frontLabel} : ${frontText}`
         }`}
       </p>
 
@@ -465,7 +483,7 @@ export function FlashcardMode({
             type="button"
             className={`flashcard ${flipped ? "is-flipped" : ""}`}
             aria-label={
-              isCloze
+              sentenceFirst
                 ? flipped
                   ? "Afficher la phrase"
                   : "Afficher la réponse"
@@ -485,16 +503,27 @@ export function FlashcardMode({
             }}
           >
             <span className="flashcard-side flashcard-front">
-              <small>{isCloze ? "Complétez la phrase" : "Mot"}</small>
-              <strong className={cx(isCloze && "flashcard-cloze")} dir="auto">
+              <small>{frontLabel}</small>
+              <strong
+                className={cx(
+                  isCloze && "flashcard-cloze",
+                  isRestatement && "flashcard-sentence"
+                )}
+                dir="auto"
+              >
                 {frontText}
               </strong>
               <StatusBadge status={current.status} />
             </span>
             <span className="flashcard-side flashcard-back">
-              <small>{isCloze ? "Réponse" : "Traduction"}</small>
-              <strong dir="auto">{backText}</strong>
-              {isCloze && current.note ? (
+              <small>{backLabel}</small>
+              <strong
+                className={cx(isRestatement && "flashcard-sentence")}
+                dir="auto"
+              >
+                {backText}
+              </strong>
+              {sentenceFirst && current.note ? (
                 <span className="flashcard-note" dir="auto">
                   {current.note}
                 </span>

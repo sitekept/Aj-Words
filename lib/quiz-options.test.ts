@@ -3,10 +3,14 @@ import { test } from "node:test";
 import {
   CHOICE_OPTION_COUNT,
   answerFor,
+  authoredDistractors,
   buildOptions,
   canUseChoice,
   canUseClozeChoice,
   countDistinctAnswers,
+  gradedAnswerFor,
+  hasAuthoredOptions,
+  isRestatementItem,
   listSupportsChoice,
   similarityScore,
   supportsChoice
@@ -18,12 +22,14 @@ const makeItem = (
   id: string,
   word: string,
   translation: string,
-  tags?: string[]
+  tags?: string[],
+  distractors?: string[]
 ): VocabularyItem => ({
   id,
   word,
   translation,
   ...(tags ? { tags } : {}),
+  ...(distractors ? { distractors } : {}),
   status: "new",
   attempts: 0,
   correctCount: 0,
@@ -383,4 +389,155 @@ test("RELATION_TAGS holds relations only, no part-of-speech tags", () => {
   for (const pos of ["adjectif", "verbe", "nom", "adverbe"]) {
     assert.ok(!(RELATION_TAGS as readonly string[]).includes(pos));
   }
+});
+
+// ── Authored options (hand-written distractors) ─────────────────────────
+
+const ORIGINAL = "Despite the rain, the match went ahead.";
+const RESTATED = "The match took place even though it was raining.";
+const WRONG = [
+  "The match was cancelled because of the rain.",
+  "It rained after the match.",
+  "The rain started because of the match."
+];
+
+const restatementCard = (id = "r1", distractors: string[] = WRONG) =>
+  makeItem(id, RESTATED, ORIGINAL, undefined, distractors);
+
+test("a card with three authored distractors offers exactly the answer plus them", () => {
+  const card = restatementCard();
+  const options = buildOptions(card, [card], "forward", identity);
+  assert.deepEqual(options, [RESTATED, ...WRONG]);
+});
+
+test("authored options ignore every other card of the list", () => {
+  const card = restatementCard();
+  const items = [
+    card,
+    makeItem("1", "cat", "chat"),
+    makeItem("2", "dog", "chien"),
+    makeItem("3", "bird", "oiseau"),
+    makeItem("4", "fish", "poisson")
+  ];
+  for (const direction of ["forward", "reverse"] as const) {
+    const options = buildOptions(card, items, direction, identity);
+    assert.deepEqual([...options].sort(), [RESTATED, ...WRONG].sort());
+  }
+});
+
+test("authored options go through the injectable shuffle", () => {
+  const card = restatementCard();
+  const reversed = <T,>(values: T[]): T[] => [...values].reverse();
+  const options = buildOptions(card, [card], "forward", reversed);
+  // The distractors are shuffled (reversed), then the four options are.
+  assert.deepEqual(options, [WRONG[0], WRONG[1], WRONG[2], RESTATED]);
+});
+
+test("a card with more than three distractors shows three of them, never repeated", () => {
+  const card = restatementCard("r1", [...WRONG, "Nobody watched the match."]);
+  for (let run = 0; run < 20; run += 1) {
+    const options = buildOptions(card, [card], "forward");
+    assert.equal(options.length, CHOICE_OPTION_COUNT);
+    assert.equal(new Set(options).size, CHOICE_OPTION_COUNT);
+    assert.ok(options.includes(RESTATED));
+  }
+});
+
+test("authoredDistractors drops blanks, duplicates and the answer itself, compared folded", () => {
+  const card = makeItem("r1", "Café", "x", undefined, [
+    "  thé ",
+    "",
+    "THE",
+    "cafe",
+    "lait",
+    "eau"
+  ]);
+  assert.deepEqual(authoredDistractors(card), ["thé", "lait", "eau"]);
+  assert.equal(hasAuthoredOptions(card), true);
+});
+
+test("fewer than three usable distractors are not authored options: the card behaves as before", () => {
+  const items = [
+    makeItem("1", "cat", "chat", undefined, ["chien", "chat"]),
+    makeItem("2", "dog", "chien"),
+    makeItem("3", "bird", "oiseau"),
+    makeItem("4", "fish", "poisson")
+  ];
+  assert.equal(hasAuthoredOptions(items[0]), false);
+  assert.equal(isRestatementItem(items[0]), false);
+  assert.equal(gradedAnswerFor(items[0], "forward"), "chat");
+  const options = optionsFor(items, 0);
+  assert.deepEqual([...options].sort(), ["chat", "chien", "oiseau", "poisson"]);
+});
+
+test("supportsChoice is true for a card with authored options, whatever the list size", () => {
+  const card = restatementCard();
+  assert.equal(supportsChoice(card, [card], "forward"), true);
+  assert.equal(supportsChoice(card, [card], "reverse"), true);
+  assert.equal(listSupportsChoice([card], "forward"), true);
+  assert.equal(canUseChoice([card], "forward"), false);
+});
+
+test("a card with authored options is graded on word, whatever the direction", () => {
+  const card = restatementCard();
+  assert.equal(gradedAnswerFor(card, "forward"), RESTATED);
+  assert.equal(gradedAnswerFor(card, "reverse"), RESTATED);
+});
+
+test("isRestatementItem: authored options on a non-cloze card only", () => {
+  assert.equal(isRestatementItem(restatementCard()), true);
+  const cloze = makeItem("c1", "although", "____ it rained, we went out.", undefined, [
+    "because",
+    "so",
+    "unless"
+  ]);
+  assert.equal(hasAuthoredOptions(cloze), true);
+  assert.equal(isRestatementItem(cloze), false);
+  assert.equal(isRestatementItem(makeItem("1", "cat", "chat")), false);
+});
+
+test("a completion card with authored options offers exactly its own options", () => {
+  const cloze = makeItem("c1", "although", "____ it rained, we went out.", undefined, [
+    "because",
+    "so",
+    "unless"
+  ]);
+  const items = [
+    cloze,
+    makeItem("c2", "however", "It was late; ____, we stayed."),
+    makeItem("1", "therefore", "donc"),
+    makeItem("2", "despite", "malgré")
+  ];
+  const options = buildOptions(cloze, items, "forward", identity);
+  assert.deepEqual(options, ["although", "because", "so", "unless"]);
+});
+
+test("restatement answers are never drawn as distractors for other cards", () => {
+  const items = [
+    makeItem("1", "cat", "chat"),
+    makeItem("2", "dog", "chien"),
+    makeItem("3", "bird", "oiseau"),
+    makeItem("4", "fish", "poisson"),
+    makeItem("c1", "horse", "The ____ runs."),
+    restatementCard()
+  ];
+  for (const direction of ["forward", "reverse"] as const) {
+    for (let index = 0; index < 5; index += 1) {
+      const options = buildOptions(items[index], items, direction, identity);
+      assert.ok(!options.includes(RESTATED), `card ${index} ${direction}`);
+      assert.ok(!options.includes(ORIGINAL), `card ${index} ${direction}`);
+    }
+  }
+});
+
+test("restatement cards do not count towards a list's ordinary or cloze choice support", () => {
+  const items = [
+    makeItem("1", "cat", "chat"),
+    makeItem("2", "dog", "chien"),
+    makeItem("3", "bird", "oiseau"),
+    restatementCard()
+  ];
+  assert.equal(canUseChoice(items, "forward"), false);
+  assert.equal(canUseClozeChoice(items), false);
+  assert.equal(supportsChoice(items[0], items, "forward"), false);
 });
