@@ -6,7 +6,7 @@ import { gotoHome, quizPrompt, startMode } from "./helpers";
 // change or remove list content is gone. These specs run against their own
 // production server — see the second `webServer` in playwright.config.ts.
 //
-// The other 15 spec files cover the authoring build, where that UI is present.
+// The other spec files cover the authoring build, where that UI is present.
 
 // One specific bundled list stands in for the whole library in the study-flow
 // assertions; the first test checks the library as a whole.
@@ -47,25 +47,57 @@ const bundledProgress = (page: import("@playwright/test").Page) =>
     };
   }, BUNDLED_ID);
 
+test("a first visit asks for the exam, and offers nothing to create", async ({
+  page
+}) => {
+  await page.goto("/");
+
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Bienvenue" })
+  ).toBeVisible();
+  await expect(page.getByRole("button", { name: /^AMIRNET\b/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^YAEL\b/ })).toBeVisible();
+  // The welcome screen is a new path to the library: it must not become a new
+  // path to creating content (see the « Créer une liste » leak below).
+  for (const name of ["Nouvelle liste", "Créer une liste", "Nouvelle"]) {
+    await expect(page.getByRole("button", { name, exact: true })).toHaveCount(0);
+  }
+
+  await page.getByRole("button", { name: /^YAEL\b/ }).click();
+  await expect(
+    page.getByRole("button", { name: /^YAEL — Connecteurs logiques/ })
+  ).toBeVisible();
+  await expect(bundledCard(page)).toHaveCount(0);
+});
+
 test("the library ships its lists and nothing can change them", async ({
   page
 }) => {
   await gotoHome(page);
 
-  // The bundled lists are there to study, grouped by exam (lib/exams.ts labels).
-  await expect(
-    page.getByRole("heading", { name: "Amirnet — anglais" })
-  ).toBeVisible();
-  await expect(
-    page.getByRole("heading", { name: "YAEL — hébreu" })
-  ).toBeVisible();
+  // The bundled lists are there to study: the chosen exam's (gotoHome picks
+  // AMIRNET), by kind of exercise (lib/list-sections.ts labels).
+  await expect(page.locator(".library-section-title")).toHaveText([
+    "Mots",
+    "Connecteurs",
+    "Phrases à compléter"
+  ]);
   await expect(bundledCard(page)).toBeVisible();
   await expect(
     page.getByRole("button", { name: /^Amirnet — Phrases à compléter 1/ })
   ).toBeVisible();
   await expect(
     page.getByRole("button", { name: /^YAEL — Connecteurs logiques/ })
+  ).toHaveCount(0);
+  // The other exam is one choice away.
+  await page.getByRole("button", { name: "Changer d’examen" }).click();
+  await page.getByRole("button", { name: /^YAEL\b/ }).click();
+  await expect(
+    page.getByRole("button", { name: /^YAEL — Connecteurs logiques/ })
   ).toBeVisible();
+  await page.getByRole("button", { name: "Changer d’examen" }).click();
+  await page.getByRole("button", { name: /^AMIRNET\b/ }).click();
+  await expect(bundledCard(page)).toBeVisible();
   // The retired starter list and the demo are gone, and « Mes listes » is
   // absent: a curated install has no local lists.
   await expect(
@@ -231,9 +263,7 @@ test("local lists left by an earlier build stay stored but out of sight", async 
   });
 
   await gotoHome(page);
-  await expect(
-    page.getByRole("heading", { name: "Amirnet — anglais" })
-  ).toBeVisible();
+  await expect(bundledCard(page)).toBeVisible();
   await expect(page.getByText("Liste restée d'un ancien essai")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Mes listes" })).toHaveCount(0);
 
@@ -244,9 +274,7 @@ test("local lists left by an earlier build stay stored but out of sight", async 
   ).toHaveCount(0);
   // …and does not leave the panel stuck on its loading state: the library is back.
   await expect(page.getByText("Chargement de la liste")).toHaveCount(0);
-  await expect(
-    page.getByRole("heading", { name: "Amirnet — anglais" })
-  ).toBeVisible();
+  await expect(bundledCard(page)).toBeVisible();
 
   // Same for a remembered selection (ajwords.v1.ui) naming the hidden list.
   await page.evaluate(() =>
@@ -257,9 +285,7 @@ test("local lists left by an earlier build stay stored but out of sight", async 
   );
   await page.goto("/");
   await expect(page.getByText("Chargement de la liste")).toHaveCount(0);
-  await expect(
-    page.getByRole("heading", { name: "Amirnet — anglais" })
-  ).toBeVisible();
+  await expect(bundledCard(page)).toBeVisible();
 
   const stillStored = await page.evaluate(() =>
     (window.localStorage.getItem("worddeck.v1.lists") ?? "").includes(

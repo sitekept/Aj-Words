@@ -1,8 +1,9 @@
-import { BookOpen, Pencil, Plus, Trash2 } from "lucide-react";
+import { ArrowLeftRight, BookOpen, Pencil, Plus, Trash2 } from "lucide-react";
 import { ProgressSummary } from "@/components/ProgressSummary";
 import { countDue } from "@/lib/srs";
 import { Button, IconButton, cx } from "@/components/ui";
-import { EXAMS, groupListsByExam } from "@/lib/exams";
+import { EXAMS, groupListsByExam, isExamId, type ExamId } from "@/lib/exams";
+import { LIST_SECTION_INFO, groupListsBySection } from "@/lib/list-sections";
 import { UI_LOCALE } from "@/lib/formatting";
 import type { WordList } from "@/types/vocabulary";
 
@@ -13,13 +14,68 @@ interface ListLibraryProps {
    * is hidden. See lib/app-mode.ts.
    */
   canEdit: boolean;
+  /**
+   * The exam chosen on the welcome screen (lib/exam-choice.ts). Its lists are
+   * shown by section; lists without an exam (« Mes listes ») always show, so
+   * the maintainer can still author. `null` falls back to one group per exam.
+   */
+  exam: ExamId | null;
   lists: WordList[];
   selectedListId: string | null;
   onCreate: () => void;
   onDelete: (listId: string) => void;
   onEdit: (list: WordList) => void;
   onSelect: (listId: string) => void;
+  onChangeExam: () => void;
 }
+
+interface LibraryGroup {
+  key: string;
+  title: string;
+  description?: string;
+  lists: WordList[];
+}
+
+/**
+ * With an exam: its lists by section (LIST_SECTIONS order, empty sections
+ * omitted), then « Mes listes ». Lists of the other exam are out of sight.
+ * Without one: one group per exam, then « Mes listes ».
+ */
+const buildGroups = (
+  lists: WordList[],
+  exam: ExamId | null
+): LibraryGroup[] => {
+  const localLists = lists.filter((list) => !isExamId(list.exam));
+  const local: LibraryGroup[] = localLists.length
+    ? [{ key: "local", title: "Mes listes", lists: localLists }]
+    : [];
+
+  if (!exam) {
+    return [
+      ...groupListsByExam(lists).flatMap((group) =>
+        group.exam
+          ? [{ key: group.exam, title: EXAMS[group.exam].label, lists: group.lists }]
+          : []
+      ),
+      ...local
+    ];
+  }
+
+  const sectionGroups = groupListsBySection(
+    lists.filter((list) => list.exam === exam)
+  ).map((group) =>
+    group.section
+      ? {
+          key: group.section,
+          title: LIST_SECTION_INFO[group.section].label,
+          description: LIST_SECTION_INFO[group.section].description,
+          lists: group.lists
+        }
+      : { key: "other", title: "Autres listes", lists: group.lists }
+  );
+
+  return [...sectionGroups, ...local];
+};
 
 const formatDate = (value: string) =>
   new Intl.DateTimeFormat(UI_LOCALE, {
@@ -29,20 +85,21 @@ const formatDate = (value: string) =>
 
 export function ListLibrary({
   canEdit,
+  exam,
   lists,
   selectedListId,
   onCreate,
   onDelete,
   onEdit,
-  onSelect
+  onSelect,
+  onChangeExam
 }: ListLibraryProps) {
   const now = new Date().toISOString();
 
-  // One section per exam (EXAM_IDS order), then « Mes listes » for lists
-  // without one. A lone « Mes listes » group needs no heading: it keeps the
-  // flat look of a library with no exam list.
-  const groups = groupListsByExam(lists);
-  const showHeadings = !(groups.length === 1 && groups[0].exam === null);
+  // A lone « Mes listes » group needs no heading: it keeps the flat look of a
+  // library with no exam list.
+  const groups = buildGroups(lists, exam);
+  const showHeadings = !(groups.length === 1 && groups[0].key === "local");
 
   const renderCard = (list: WordList) => (
     <article
@@ -116,10 +173,25 @@ export function ListLibrary({
         ) : null}
       </div>
 
+      <div className="exam-current">
+        <p>
+          <span className="exam-current-label">Examen</span>{" "}
+          <strong>{exam ? EXAMS[exam].label : "Aucun examen choisi"}</strong>
+        </p>
+        <Button
+          variant="secondary"
+          size="sm"
+          icon={<ArrowLeftRight size={16} />}
+          onClick={onChangeExam}
+        >
+          {exam ? "Changer d’examen" : "Choisir un examen"}
+        </Button>
+      </div>
+
       {groups.length ? (
         <div className="library-sections">
           {groups.map((group) => {
-            const key = group.exam ?? "local";
+            const key = group.key;
             const grid = (
               <div className="list-grid">{group.lists.map(renderCard)}</div>
             );
@@ -136,8 +208,13 @@ export function ListLibrary({
                 key={key}
               >
                 <h3 className="library-section-title" id={headingId}>
-                  {group.exam ? EXAMS[group.exam].label : "Mes listes"}
+                  {group.title}
                 </h3>
+                {group.description ? (
+                  <p className="library-section-description">
+                    {group.description}
+                  </p>
+                ) : null}
                 {grid}
               </section>
             );

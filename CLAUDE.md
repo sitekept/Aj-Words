@@ -81,6 +81,7 @@ All persistence is **browser localStorage**, under these keys:
 - `ajwords.v1.ui` — last-selected list id (also mirrored to the `?list=` URL param)
 - `ajwords.v1.flashcards` — per-list flashcard resume index
 - `ajwords.v1.quizSessions` — in-progress quiz sessions (resume after reload)
+- `ajwords.v1.exam` — the exam chosen on the welcome screen (`amirnet` | `yael`; absent ⇒ the welcome screen asks), read/written only through `lib/exam-choice.ts`
 
 ### Data layer (the important part)
 
@@ -118,6 +119,12 @@ When you change the data model, update **both** the runtime path (`vocabulary-st
 ### Exams (`lib/exams.ts`)
 
 Pure registry (`EXAM_IDS`: `amirnet`, `yael`; `EXAMS` gives each a French `label`, `secondsPerQuestion`, `seriesLength`), same shape as `quiz-modes.ts`: adding an exam starts here, then `ListLibrary`. A list's optional `exam` field drives two things: `groupListsByExam` sections the library panel (one section per exam in `EXAM_IDS` order, then « Mes listes »; the headings are dropped when only « Mes listes » exists, keeping the flat look), and the « Chrono examen » mode is offered only on lists that have one.
+
+**Exam home.** The first screen asks which exam the student prepares: `components/ExamPicker.tsx` (« Bienvenue », one large card per exam — its display name, language and description live in the component's `EXAM_CHOICES`, typed by `ExamId`) replaces **both** panels while no exam is chosen, so it reaches phones too. The choice is stored under `ajwords.v1.exam` (`lib/exam-choice.ts`, never throws, validated with `isExamId`). Once chosen, `ListLibrary` gets `exam` and shows only that exam's lists, grouped by `groupListsBySection` (`lib/list-sections.ts`: section label + description as headings, `LIST_SECTIONS` order, empty sections not rendered), then « Mes listes » — lists with **no** exam are never hidden by the choice, so the maintainer can still author. « Changer d'examen » (in the library, above the sections) reopens the picker with the current exam marked and an « Annuler ». An open list always wins over the picker, and opening a list of the **other** exam (a `?list=` link, the remembered list, any `showList`) switches the stored exam to that list's exam rather than showing a library without it. With no exam (only reachable with a list open) the library falls back to one group per exam (`groupListsByExam`).
+
+**Sources footer.** `components/SourcesFooter.tsx` renders `lib/sources.ts` at the foot of the library panel (and of the welcome screen, unfiltered): the chosen exam's sources plus those without `exam`, the honest sentence that no official question is reproduced, and a direct link to the exam's official practice tests (`PRACTICE_SOURCE_IDS`: `nite-amirnet-practice`, `nite-yael-preparation`). Every link is `target="_blank" rel="noopener noreferrer"`. Adding an exam also means a practice source id there.
+
+**E2E.** `gotoHome` (`e2e/helpers.ts`) seeds `ajwords.v1.exam = amirnet` through `seedExamChoice` (an init script that only writes when the key is absent), so the other specs never see the welcome screen; `e2e/exam-home.spec.ts` covers it. A spec that navigates with a bare `page.goto("/")` on a fresh context lands on the welcome screen, not on « Listes de mots ».
 
 ### Retired builtin lists (`lib/retired-lists.ts`)
 
@@ -162,9 +169,9 @@ What stays, deliberately:
 
 ## App mode (`lib/app-mode.ts`)
 
-`CURATED_LIBRARY` / `canEditLibrary`, from `NEXT_PUBLIC_CURATED_LIBRARY` (inlined by Next at build time). Absent ⇒ **authoring**: the full app, and what `npm run dev`, `npm test` and 14 of the 15 spec files use. `=1` ⇒ **curated library**: the bundled lists are the only lists — `VocabularyApp` filters the library (and `selectedList`) to `isPublicListId`, so local lists left in storage by an earlier build (the old demo list) stay stored but out of sight, since a tester could neither edit nor delete them.
+`CURATED_LIBRARY` / `canEditLibrary`, from `NEXT_PUBLIC_CURATED_LIBRARY` (inlined by Next at build time). Absent ⇒ **authoring**: the full app, and what `npm run dev`, `npm test` and 15 of the 16 spec files use. `=1` ⇒ **curated library**: the bundled lists are the only lists — `VocabularyApp` filters the library (and `selectedList`) to `isPublicListId`, so local lists left in storage by an earlier build (the old demo list) stay stored but out of sight, since a tester could neither edit nor delete them.
 
-`VocabularyApp` reads the constant once and threads a `canEdit` prop into `ListLibrary` and `ListDetail`, so those components stay pure. What it hides: the topbar's « Nouvelle liste », per-list edit/delete, per-word edit/delete, « Ajouter un mot », « Modifier/Supprimer la liste », and the welcome panel's « Créer une liste ». Both empty states lose their call to action, and so does the welcome copy (plus `APP_DESCRIPTION` in `app/layout.tsx`, which is the page description and the share card's subtitle). Import, export and share are gone from **both** builds, so they are no longer part of what the flag hides.
+`VocabularyApp` reads the constant once and threads a `canEdit` prop into `ListLibrary` and `ListDetail`, so those components stay pure. What it hides: the topbar's « Nouvelle liste », per-list edit/delete, per-word edit/delete, « Ajouter un mot », « Modifier/Supprimer la liste », and the welcome panel's « Créer une liste ». Both empty states lose their call to action, and so does the welcome copy (plus `APP_DESCRIPTION` in `app/layout.tsx`, which is the page description and the share card's subtitle). Import, export and share are gone from **both** builds, so they are no longer part of what the flag hides. The exam welcome screen is the same in both builds and offers no creation path (asserted by `curated-library.spec.ts`).
 
 **Two labels, one action — and that is how the first leak shipped.** The welcome panel's creation button says « Créer une liste », not « Nouvelle liste ». Gating the topbar and asserting only on its label let the welcome CTA reach production live in `7dc8d70`; the panel is `display:none` below 760px, so the `curated-mobile` project could not see it either. When you add a path that touches list content, search for the **action**, not for a label you remember.
 
