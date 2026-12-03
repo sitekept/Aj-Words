@@ -5,11 +5,31 @@ export interface WordPair {
   translation: string;
 }
 
+export const EXAM_CHOICE_KEY = "ajwords.v1.exam";
+
 /**
- * Loads the app and waits for hydration. The library heading is visible on
- * both desktop and mobile whenever no list is selected.
+ * Remembers an exam before the app loads, as if the student had already chosen
+ * it on the welcome screen (lib/exam-choice.ts). Only when none is stored, so a
+ * choice the test makes later survives its reloads.
+ */
+export const seedExamChoice = async (page: Page, exam = "amirnet") => {
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (!window.localStorage.getItem(key)) {
+        window.localStorage.setItem(key, value);
+      }
+    },
+    { key: EXAM_CHOICE_KEY, value: exam }
+  );
+};
+
+/**
+ * Loads the app past the first-visit welcome screen and waits for hydration.
+ * The library heading is visible on both desktop and mobile whenever no list
+ * is selected. The welcome screen itself is covered by exam-home.spec.ts.
  */
 export const gotoHome = async (page: Page) => {
+  await seedExamChoice(page);
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Listes de mots" })).toBeVisible();
 };

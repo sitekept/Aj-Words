@@ -22,8 +22,8 @@ import { ProgressSummary } from "@/components/ProgressSummary";
 import { StatusBadge } from "@/components/StatusBadge";
 import { TestHistory } from "@/components/TestHistory";
 import { countDue } from "@/lib/srs";
-import { EXAMS } from "@/lib/exams";
-import { listSupportsChoice } from "@/lib/quiz-options";
+import { examPaceFor } from "@/lib/exams";
+import { isRestatementItem, listSupportsChoice } from "@/lib/quiz-options";
 import { canSpeak, resolveSpeechLangs, speak } from "@/lib/speech";
 import { useSpeechVoices } from "@/lib/useSpeechVoices";
 import { Button, IconButton } from "@/components/ui";
@@ -115,8 +115,19 @@ export function ListDetail({
   // cannot fill four distinct options would silently fall back to written.
   // Gap-fill cards count too: they are asked as choice among the list's words.
   const hasChoiceSet = listSupportsChoice(list.items, direction);
-  // The timed mode simulates a real exam, so only exam lists offer it.
-  const examInfo = list.exam ? EXAMS[list.exam] : null;
+  // A restatement list is multiple choice only: QuizRunner never types a
+  // restatement card, so « Quiz écrit » would be a choice quiz under a false
+  // name, and the direction toggle would change nothing. Decided from the
+  // cards, with the same predicate QuizRunner uses (every card
+  // restatement-shaped), never from `section`: the two cannot disagree. The
+  // bundle test guarantees every card of a "restatement" list is one.
+  const choiceOnly = hasWords && list.items.every(isRestatementItem);
+  // Some restatement cards among others: « Test mixte » still asks those as
+  // choice, so its description must say so.
+  const hasRestatements = !choiceOnly && list.items.some(isRestatementItem);
+  // The timed mode simulates a real exam, so only exam lists offer it, at the
+  // official pace of the list's section.
+  const examInfo = list.exam ? examPaceFor(list.exam, list.section) : null;
   const dueCount = countDue(list.items, new Date().toISOString());
 
   const normalizedQuery = query.trim().toLowerCase();
@@ -193,28 +204,30 @@ export function ListDetail({
         <p className="muted">Rien à revoir pour le moment — vous êtes à jour</p>
       ) : null}
 
-      <div
-        className="inline-actions quiz-direction-toggle"
-        role="group"
-        aria-label="Sens des questions"
-      >
-        <Button
-          size="sm"
-          variant={direction === "forward" ? "primary" : "ghost"}
-          aria-pressed={direction === "forward"}
-          onClick={() => onDirectionChange("forward")}
+      {choiceOnly ? null : (
+        <div
+          className="inline-actions quiz-direction-toggle"
+          role="group"
+          aria-label="Sens des questions"
         >
-          Mot → Traduction
-        </Button>
-        <Button
-          size="sm"
-          variant={direction === "reverse" ? "primary" : "ghost"}
-          aria-pressed={direction === "reverse"}
-          onClick={() => onDirectionChange("reverse")}
-        >
-          Traduction → Mot
-        </Button>
-      </div>
+          <Button
+            size="sm"
+            variant={direction === "forward" ? "primary" : "ghost"}
+            aria-pressed={direction === "forward"}
+            onClick={() => onDirectionChange("forward")}
+          >
+            Mot → Traduction
+          </Button>
+          <Button
+            size="sm"
+            variant={direction === "reverse" ? "primary" : "ghost"}
+            aria-pressed={direction === "reverse"}
+            onClick={() => onDirectionChange("reverse")}
+          >
+            Traduction → Mot
+          </Button>
+        </div>
+      )}
 
       {/* One entry point for the "test" mode, not two. "Review (n)" and
           "Test me" both dispatched onStartQuiz("test") and were shown side by
@@ -239,14 +252,16 @@ export function ListDetail({
         >
           Cartes mémo
         </Button>
-        <Button
-          variant="secondary"
-          icon={<Brain size={18} />}
-          onClick={() => onStartQuiz("written")}
-          disabled={!hasWords}
-        >
-          Quiz écrit
-        </Button>
+        {choiceOnly ? null : (
+          <Button
+            variant="secondary"
+            icon={<Brain size={18} />}
+            onClick={() => onStartQuiz("written")}
+            disabled={!hasWords}
+          >
+            Quiz écrit
+          </Button>
+        )}
         <Button
           variant="secondary"
           icon={<ListChecks size={18} />}
@@ -309,17 +324,27 @@ export function ListDetail({
             Des cartes à retourner : glissez vers la droite si c&rsquo;est
             acquis, vers la gauche si c&rsquo;est à revoir.
           </dd>
-          <dt>Quiz écrit</dt>
-          <dd>
-            Vous tapez la réponse. Les accents et les petites fautes de frappe
-            sont tolérés.
-          </dd>
+          {choiceOnly ? null : (
+            <>
+              <dt>Quiz écrit</dt>
+              <dd>
+                Vous tapez la réponse. Les accents et les petites fautes de
+                frappe sont tolérés.
+                {hasRestatements
+                  ? " Les reformulations restent à choix multiple : une phrase se choisit, elle ne se tape pas."
+                  : null}
+              </dd>
+            </>
+          )}
           <dt>Choix multiple</dt>
           <dd>Vous choisissez parmi quatre réponses proposées.</dd>
           <dt>Test mixte</dt>
           <dd>
-            Alterne choix multiple et réponse à taper d&rsquo;une question à
-            l&rsquo;autre.
+            {choiceOnly
+              ? "Sur cette liste, toutes les questions sont à choix multiple : une reformulation se choisit, elle ne se tape pas."
+              : hasRestatements
+                ? "Alterne choix multiple et réponse à taper d\u2019une question à l\u2019autre ; les reformulations restent toujours à choix multiple."
+                : "Alterne choix multiple et réponse à taper d\u2019une question à l\u2019autre."}
           </dd>
           <dt>Révision complète</dt>
           <dd>
@@ -339,10 +364,17 @@ export function ListDetail({
             </>
           ) : null}
         </dl>
-        <p className="muted">
-          Le sens des questions ci-dessus (mot → traduction, ou l&rsquo;inverse)
-          est mémorisé pour cette liste.
-        </p>
+        {choiceOnly ? (
+          <p className="muted">
+            Ici, chaque question montre une phrase et propose quatre
+            reformulations : une seule garde le sens de la phrase.
+          </p>
+        ) : (
+          <p className="muted">
+            Le sens des questions ci-dessus (mot → traduction, ou l&rsquo;inverse)
+            est mémorisé pour cette liste.
+          </p>
+        )}
       </details>
 
       <TestHistory entries={list.testHistory} items={list.items} onReview={onReviewTest} />

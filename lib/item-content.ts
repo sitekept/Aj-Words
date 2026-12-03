@@ -1,4 +1,5 @@
-// Optional per-item content fields (note, example, altAnswers, tags):
+// Optional per-item content fields (note, example, altAnswers, tags,
+// distractors):
 // normalization shared by every path that parses a VocabularyItem-shaped
 // object (runtime storage, builtin compilation).
 //
@@ -10,6 +11,7 @@ export interface ItemContentFields {
   example?: string;
   altAnswers?: string[];
   tags?: string[];
+  distractors?: string[];
 }
 
 const cleanText = (value: unknown): string | undefined => {
@@ -48,16 +50,19 @@ export const normalizeContentFields = (item: {
   example?: unknown;
   altAnswers?: unknown;
   tags?: unknown;
+  distractors?: unknown;
 }): ItemContentFields => {
   const note = cleanText(item.note);
   const example = cleanText(item.example);
   const altAnswers = cleanStringList(item.altAnswers);
   const tags = cleanStringList(item.tags);
+  const distractors = cleanStringList(item.distractors);
 
   return {
     ...(note ? { note } : {}),
     ...(example ? { example } : {}),
     ...(altAnswers ? { altAnswers } : {}),
-    ...(tags ? { tags } : {})
+    ...(tags ? { tags } : {}),
+    ...(distractors ? { distractors } : {})
   };
 };

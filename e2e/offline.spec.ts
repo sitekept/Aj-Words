@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { gotoHome } from "./helpers";
 
 // The service worker only registers on production builds (localhost counts as
 // a registrable host), which is why the suite runs against `npm run start`.
@@ -6,8 +7,7 @@ test("production service worker serves the app shell offline", async ({
   context,
   page
 }) => {
-  await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Listes de mots" })).toBeVisible();
+  await gotoHome(page);
 
   // Registration happens on window load; wait for the worker to activate.
   await page.evaluate(async () => {
@@ -51,7 +51,7 @@ test("production service worker serves the app shell offline", async ({
   // `seedLists`). Anchored regex: the card button's accessible name starts with
   // the title, while the per-list "Modifier ..."/"Supprimer ..." icon buttons do
   // not.
-  const bundledTitle = "Amirnet — Vocabulaire 1";
+  const bundledTitle = "Amirnet — Mots 1";
   await page.getByRole("button", { name: new RegExp(`^${bundledTitle}`) }).click();
   await expect(
     page.getByRole("heading", { level: 1, name: bundledTitle })

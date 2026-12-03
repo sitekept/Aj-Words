@@ -1121,6 +1121,60 @@ blockquote {
   font-weight: 750;
 }
 
+/* Restatement options */
+/* A restatement question shows a sentence and offers four sentences: no
+   headword sizing, and one full-width option per row at every width (the
+   choice grid otherwise goes two-up on wide screens). Specificity, not source
+   order, beats `.question-card h2` and `.choice-grid` in the media query. */
+.question-card h2.restatement-prompt {
+  max-width: 680px;
+  font-size: 1.25rem;
+  font-weight: 680;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+.choice-grid.choice-grid-sentences {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.choice-grid-sentences .choice-option {
+  align-items: flex-start;
+  width: 100%;
+  min-width: 0;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+/* The radio glyph sits on the first line of a wrapped sentence. */
+.choice-grid-sentences .choice-option svg {
+  flex: none;
+  margin-top: 0.15em;
+}
+
+/* Both faces of a restatement flashcard are sentences, not headwords. */
+.flashcard-side strong.flashcard-sentence {
+  max-width: 34ch;
+  font-size: 1.25rem;
+  font-weight: 680;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+/* A sentence card (gap-fill or restatement) grows with its text: both faces
+   share the card's single grid cell instead of being absolutely positioned
+   in a fixed 360px box, so the card is as tall as its longer face and a long
+   sentence plus its note never spills out. The top padding clears the
+   gradient bar (::before). */
+.flashcard.flashcard-sentences > .flashcard-side {
+  position: relative;
+  inset: auto;
+  grid-area: 1 / 1;
+  min-width: 0;
+  padding-top: 40px;
+}
+
 .exam-timer-urgent {
   border-color: var(--danger);
   background: var(--danger-soft);
@@ -2525,4 +2579,426 @@ blockquote {
   gap: 5px;
   color: var(--primary);
   font-weight: 600;
+}
+
+/* Exam home (welcome, exam choice, sources) */
+
+/* The welcome screen takes the place of both panels, so it is one centred
+   column on every width — phones included, where the desktop welcome panel is
+   display:none. */
+.workspace.exam-home {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 18px;
+}
+
+.exam-picker,
+.exam-home-foot {
+  width: 100%;
+  max-width: 920px;
+}
+
+.exam-picker {
+  display: grid;
+  gap: 18px;
+  border: 1px solid rgba(24, 45, 54, 0.08);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(238, 247, 245, 0.74)),
+    linear-gradient(180deg, rgba(255, 240, 233, 0.86), rgba(255, 253, 247, 0.92));
+  padding: 24px 18px;
+}
+
+.exam-picker-intro {
+  display: grid;
+  gap: 8px;
+}
+
+.exam-picker-intro h1,
+.exam-picker-intro p {
+  margin-bottom: 0;
+}
+
+.exam-picker-intro p:not(.eyebrow) {
+  max-width: 56ch;
+  color: var(--muted);
+}
+
+.exam-picker-question {
+  margin: 6px 0 0;
+  font-size: 1.12rem;
+}
+
+.exam-choices {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exam-choice {
+  --exam-tone: var(--primary);
+  --exam-tone-soft: var(--primary-soft);
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--exam-tone);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+  color: var(--text);
+  padding: 18px 18px 16px;
+  text-align: left;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.exam-choice-amirnet {
+  --exam-tone: var(--indigo);
+  --exam-tone-soft: var(--indigo-soft);
+}
+
+.exam-choice-yael {
+  --exam-tone: var(--accent-strong);
+  --exam-tone-soft: var(--accent-soft);
+}
+
+.exam-choice:hover {
+  border-color: var(--exam-tone);
+  box-shadow: 0 18px 40px rgba(24, 45, 54, 0.14);
+  transform: translateY(-1px);
+}
+
+.exam-choice:active {
+  transform: translateY(1px) scale(0.995);
+}
+
+.exam-choice-current {
+  background: linear-gradient(180deg, var(--surface), var(--exam-tone-soft));
+}
+
+.exam-choice-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.exam-choice-name {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.exam-choice-name strong {
+  font-size: 1.6rem;
+  font-weight: 880;
+  line-height: 1.1;
+}
+
+.exam-choice-language {
+  border-radius: 999px;
+  background: var(--exam-tone-soft);
+  color: var(--exam-tone);
+  padding: 2px 10px;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.exam-choice-arrow {
+  flex: 0 0 auto;
+  color: var(--exam-tone);
+}
+
+.exam-choice-description {
+  color: var(--text);
+  font-size: 0.98rem;
+}
+
+.exam-choice-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.exam-choice-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
+  background: var(--success-soft);
+  color: var(--success);
+  padding: 2px 10px;
+  font-weight: 800;
+}
+
+.exam-picker-note {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.exam-picker-actions {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.exam-home-foot {
+  display: grid;
+  gap: 12px;
+}
+
+/* The chosen exam, above the library sections, with the way back to the
+   welcome screen. */
+.exam-current {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.72);
+  padding: 8px 8px 8px 12px;
+}
+
+.exam-current p {
+  display: grid;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.exam-current-label {
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.exam-current .button-sm {
+  min-height: 44px;
+}
+
+.library-section-description {
+  margin: -6px 0 10px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+/* « Sources »: the official documents the content is built on. */
+.sources-footer {
+  display: grid;
+  gap: 8px;
+  margin-top: 22px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.sources-title {
+  margin: 0;
+  color: var(--primary-strong);
+  font-size: 0.78rem;
+  font-weight: 880;
+  text-transform: uppercase;
+}
+
+.sources-honesty {
+  margin: 0;
+}
+
+.sources-footer a {
+  color: var(--primary);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.sources-practice,
+.sources-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sources-practice a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+}
+
+.sources-subtitle {
+  margin: 4px 0 0;
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.sources-list {
+  gap: 6px;
+}
+
+.sources-list li {
+  display: grid;
+  gap: 1px;
+  line-height: 1.35;
+}
+
+.sources-list small {
+  font-size: 0.74rem;
+}
+
+.exam-home-foot .sources-footer {
+  margin-top: 0;
+}
+
+@media (min-width: 760px) {
+  .exam-picker {
+    gap: 22px;
+    padding: 40px;
+  }
+
+  .exam-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .exam-choice {
+    align-content: start;
+    gap: 12px;
+    padding: 24px 24px 20px;
+  }
+
+  .exam-choice-name strong {
+    font-size: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exam-choice {
+    transition: none;
+  }
+
+  .exam-choice:hover,
+  .exam-choice:active {
+    transform: none;
+  }
+}
+
+/* « Ajouter l'app sur votre téléphone » (components/InstallAppGuide.tsx), in
+   the hero: the exam picker's intro and the desktop welcome panel. */
+.install-guide {
+  max-width: 56ch;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.install-guide summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 14px;
+  color: var(--primary-strong);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.install-guide summary::-webkit-details-marker {
+  display: none;
+}
+
+.install-guide summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  flex-shrink: 0;
+  transform: rotate(45deg);
+  transition: transform 160ms ease;
+}
+
+.install-guide[open] summary::after {
+  transform: rotate(-135deg);
+}
+
+.install-guide-body {
+  display: grid;
+  gap: 12px;
+  border-top: 1px solid var(--border);
+  padding: 12px 14px 14px;
+}
+
+.install-guide-body p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.install-guide-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.install-guide-tab {
+  min-height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  display: grid;
+  justify-items: center;
+  padding: 6px 8px;
+  line-height: 1.2;
+}
+
+.install-guide-tab span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.install-guide-tab-active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+}
+
+.install-guide-steps {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 1.3em;
+}
+
+.install-guide-icon {
+  display: inline-block;
+  vertical-align: -3px;
+  color: var(--primary);
+}
+
+/* Already installed: the advice is pointless. */
+@media (display-mode: standalone) {
+  .install-guide {
+    display: none;
+  }
 }

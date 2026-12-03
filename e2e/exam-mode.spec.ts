@@ -301,7 +301,8 @@ test("the last minute turns the countdown urgent", async ({ page }) => {
 });
 
 test("a gap-fill flashcard shows the sentence first, then the word and its meaning", async ({
-  page
+  page,
+  isMobile
 }) => {
   await openList(page, FLASH_LIST);
   await startMode(page, "Cartes mémo");
@@ -312,7 +313,18 @@ test("a gap-fill flashcard shows the sentence first, then the word and its meani
   await expect(front).toContainText("She was ______ to admit her mistake.");
   await expect(front).not.toContainText("reluctant");
 
-  await page.getByRole("button", { name: "Afficher la réponse" }).click();
+  // Both faces are always in the DOM, so the text checks below only mean
+  // something once the card has really turned.
+  const card = page.getByRole("button", { name: "Afficher la réponse" });
+  await expect(card).toHaveAttribute("aria-pressed", "false");
+  if (isMobile) {
+    await card.tap();
+  } else {
+    await card.click();
+  }
+  const flipped = page.getByRole("button", { name: "Afficher la phrase" });
+  await expect(flipped).toHaveAttribute("aria-pressed", "true");
+  await expect(flipped).toHaveClass(/is-flipped/);
   await expect(back).toContainText("reluctant");
   await expect(back).toContainText("réticent");
   await expect(back).not.toContainText("She was");
