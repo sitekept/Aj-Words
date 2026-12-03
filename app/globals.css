@@ -1162,6 +1162,19 @@ blockquote {
   overflow-wrap: break-word;
 }
 
+/* A sentence card (gap-fill or restatement) grows with its text: both faces
+   share the card's single grid cell instead of being absolutely positioned
+   in a fixed 360px box, so the card is as tall as its longer face and a long
+   sentence plus its note never spills out. The top padding clears the
+   gradient bar (::before). */
+.flashcard.flashcard-sentences > .flashcard-side {
+  position: relative;
+  inset: auto;
+  grid-area: 1 / 1;
+  min-width: 0;
+  padding-top: 40px;
+}
+
 .exam-timer-urgent {
   border-color: var(--danger);
   background: var(--danger-soft);

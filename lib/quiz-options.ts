@@ -174,6 +174,25 @@ export const isRestatementItem = (
   item: Pick<VocabularyItem, "word" | "translation" | "distractors">
 ): boolean => !isClozeItem(item) && hasAuthoredOptions(item);
 
+/**
+ * Whether options saved with a session may still be shown for this card. For
+ * a card with authored options they must all come from its own set (`word`
+ * plus its usable distractors): a distractor edited or removed in the bundle
+ * since the session was saved must not linger. Other cards accept any saved
+ * options (their distractors are drawn from the list, which may change).
+ * Whether the answer is among them is the caller's other check.
+ */
+export const savedOptionsMatchCard = (
+  item: Pick<VocabularyItem, "word" | "distractors">,
+  options: readonly string[]
+): boolean => {
+  if (!hasAuthoredOptions(item)) {
+    return true;
+  }
+  const allowed = new Set([item.word, ...authoredDistractors(item)]);
+  return options.every((option) => allowed.has(option));
+};
+
 /** Ordinary card: neither gap-fill nor restatement; follows the direction. */
 const isOrdinaryItem = (item: VocabularyItem): boolean =>
   !isClozeItem(item) && !isRestatementItem(item);

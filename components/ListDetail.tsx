@@ -117,11 +117,14 @@ export function ListDetail({
   const hasChoiceSet = listSupportsChoice(list.items, direction);
   // A restatement list is multiple choice only: QuizRunner never types a
   // restatement card, so « Quiz écrit » would be a choice quiz under a false
-  // name, and the direction toggle would change nothing. Recognized by its
-  // section, or by its cards when it has none (every card restatement-shaped).
-  const choiceOnly =
-    list.section === "restatement" ||
-    (hasWords && list.items.every(isRestatementItem));
+  // name, and the direction toggle would change nothing. Decided from the
+  // cards, with the same predicate QuizRunner uses (every card
+  // restatement-shaped), never from `section`: the two cannot disagree. The
+  // bundle test guarantees every card of a "restatement" list is one.
+  const choiceOnly = hasWords && list.items.every(isRestatementItem);
+  // Some restatement cards among others: « Test mixte » still asks those as
+  // choice, so its description must say so.
+  const hasRestatements = !choiceOnly && list.items.some(isRestatementItem);
   // The timed mode simulates a real exam, so only exam lists offer it, at the
   // official pace of the list's section.
   const examInfo = list.exam ? examPaceFor(list.exam, list.section) : null;
@@ -327,6 +330,9 @@ export function ListDetail({
               <dd>
                 Vous tapez la réponse. Les accents et les petites fautes de
                 frappe sont tolérés.
+                {hasRestatements
+                  ? " Les reformulations restent à choix multiple : une phrase se choisit, elle ne se tape pas."
+                  : null}
               </dd>
             </>
           )}
@@ -335,8 +341,10 @@ export function ListDetail({
           <dt>Test mixte</dt>
           <dd>
             {choiceOnly
-              ? "Sur cette liste, comme le choix multiple : une reformulation se choisit, elle ne se tape pas."
-              : "Alterne choix multiple et réponse à taper d\u2019une question à l\u2019autre."}
+              ? "Sur cette liste, toutes les questions sont à choix multiple : une reformulation se choisit, elle ne se tape pas."
+              : hasRestatements
+                ? "Alterne choix multiple et réponse à taper d\u2019une question à l\u2019autre ; les reformulations restent toujours à choix multiple."
+                : "Alterne choix multiple et réponse à taper d\u2019une question à l\u2019autre."}
           </dd>
           <dt>Révision complète</dt>
           <dd>

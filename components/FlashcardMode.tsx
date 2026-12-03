@@ -272,7 +272,12 @@ export function FlashcardMode({
       return;
     }
 
-    event.currentTarget.setPointerCapture(event.pointerId);
+    // No pointer capture yet: capturing here would retarget the pointerup to
+    // the stage, so the click a tap produces would land on the stage instead
+    // of the card button, and tapping the card would never flip it. The
+    // capture is taken in handlePointerMove, once the gesture is a drag.
+    // A new gesture also clears the previous one's click suppression.
+    suppressClickRef.current = false;
     setDrag({
       active: true,
       offsetX: 0,
@@ -291,7 +296,18 @@ export function FlashcardMode({
     const rawOffsetY = event.clientY - drag.startY;
 
     if (Math.abs(offsetX) > 8 || Math.abs(rawOffsetY) > 8) {
+      // A drag, not a tap: no flip on release, and keep receiving the moves
+      // even if the pointer leaves the stage.
       suppressClickRef.current = true;
+      const stage = event.currentTarget;
+      if (!stage.hasPointerCapture(event.pointerId)) {
+        try {
+          stage.setPointerCapture(event.pointerId);
+        } catch {
+          // The pointer is already gone (released between events): nothing
+          // left to capture.
+        }
+      }
     }
 
     if (Math.abs(offsetX) > Math.abs(rawOffsetY)) {
@@ -315,7 +331,14 @@ export function FlashcardMode({
       return;
     }
 
-    resetDrag();
+    // Snap back, but keep the click suppression until the click that follows
+    // this release (dispatched before any timer runs) has been swallowed: a
+    // short drag must not flip the card, and a later keyboard flip must not be
+    // swallowed in its place.
+    setDrag(initialDrag);
+    window.setTimeout(() => {
+      suppressClickRef.current = false;
+    }, 0);
   };
 
   if (!current) {
@@ -481,7 +504,13 @@ export function FlashcardMode({
           </span>
           <button
             type="button"
-            className={`flashcard ${flipped ? "is-flipped" : ""}`}
+            // Sentence cards (gap-fill, restatement) grow with their text
+            // instead of overflowing a fixed-height face.
+            className={cx(
+              "flashcard",
+              flipped && "is-flipped",
+              sentenceFirst && "flashcard-sentences"
+            )}
             aria-label={
               sentenceFirst
                 ? flipped

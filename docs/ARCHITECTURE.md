@@ -373,14 +373,21 @@ flowchart TD
   options is a **restatement** card (`isRestatementItem`): `translation` is the original
   sentence, `word` the one that keeps its meaning. It is **choice-only in every mode** —
   typing a sentence is not the exercise — including `written`, its retries and a resumed
-  session (`hydrateQuestions` rebuilds unusable saved options instead of degrading it to
-  written). Its eyebrow is « Choisissez la phrase de même sens » and its options are laid
+  session. On resume, `hydrateQuestions` keeps saved options only if they contain the
+  answer and, for a card with authored options, all come from its current `word` +
+  authored distractors (`savedOptionsMatchCard`, so a distractor edited in the bundle
+  does not linger); otherwise it rebuilds them, never degrading a restatement card to
+  written. Its eyebrow is « Choisissez la phrase de même sens » and its options are laid
   out one full-width sentence per row. The rule is the **card shape, not
   `list.section`**: one predicate drives the choice-only rule, the eyebrow and the
   flashcard faces, and it holds for lists without a section. Restatement answers are
   never distractors for other cards. `ListDetail` hides « Quiz écrit » and the direction
-  toggle on a choice-only list (`section === "restatement"`, or every card
-  restatement-shaped); every other mode stays available.
+  toggle on a choice-only list, decided from the cards (every card restatement-shaped)
+  with the same predicate as `QuizRunner`, never from `section`; every other mode stays
+  available. `lib/builtin-vocabulary.test.ts` ties the two together for the bundle: a
+  non-cloze card with distractors only in a `restatement` list, every card of a
+  `restatement` list restatement-shaped, and every distractor usable by
+  `authoredDistractors`.
 - **Grading** — answers are compared after `normalizeAnswer` /
   `lib/answer-matching.ts`: trim, lowercase, diacritic and Hebrew-niqqud folding, Hebrew
   final letters folded to regular forms (ך→כ, ם→מ, ן→נ, ף→פ, ץ→צ), comma/slash
@@ -437,12 +444,16 @@ turns urgent in the last minute; the polite live region announces only that and 
 swipe deck:
 
 - **Swipe right → `mastered`, swipe left → `learning`** (threshold `SWIPE_THRESHOLD`),
-  with the same outcomes available as buttons. Tapping flips the card.
+  with the same outcomes available as buttons. Tapping (or clicking) the card flips it.
+  The stage takes pointer capture only once a gesture has moved past 8 px: capturing on
+  pointerdown retargeted the pointerup, so the click landed on the stage and the card
+  button never flipped. A drag suppresses the click that follows its release.
 - Each assessment calls back into `recordFlashcardProgress`.
 - The **resume index** is persisted per list under `ajwords.v1.flashcards` and restored
   when the mode is entered, so a long deck can be studied across sessions.
 - A **gap-fill** card is shown the other way round, like its quiz question: the sentence with its blank on the front, the word and its meaning (`note`) on the back.
 - A **restatement** card turns the same way: the original sentence (`translation`) on the front, the restatement (`word`) and its `note` on the back. Its distractors are not shown.
+- Sentence cards (gap-fill, restatement) grow with their text: with `.flashcard-sentences` both faces share the card's single grid cell instead of being absolutely positioned in a fixed 360px box.
 - Honors `prefers-reduced-motion` (skips the exit animation delay).
 
 ## 10. Import and export (removed)

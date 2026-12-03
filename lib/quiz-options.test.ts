@@ -12,6 +12,7 @@ import {
   hasAuthoredOptions,
   isRestatementItem,
   listSupportsChoice,
+  savedOptionsMatchCard,
   similarityScore,
   supportsChoice
 } from "./quiz-options.ts";
@@ -540,4 +541,20 @@ test("restatement cards do not count towards a list's ordinary or cloze choice s
   assert.equal(canUseChoice(items, "forward"), false);
   assert.equal(canUseClozeChoice(items), false);
   assert.equal(supportsChoice(items[0], items, "forward"), false);
+});
+
+test("savedOptionsMatchCard accepts only the card's own authored set", () => {
+  const card = restatementCard();
+  assert.equal(savedOptionsMatchCard(card, [RESTATED, ...WRONG]), true);
+  assert.equal(savedOptionsMatchCard(card, [WRONG[2], RESTATED, WRONG[0]]), true);
+  // A distractor edited out of the card since the session was saved.
+  assert.equal(
+    savedOptionsMatchCard(card, [RESTATED, WRONG[0], WRONG[1], "An old distractor."]),
+    false
+  );
+  // Cards without authored options keep their drawn options.
+  assert.equal(
+    savedOptionsMatchCard(makeItem("1", "cat", "chat"), ["chat", "x", "y", "z"]),
+    true
+  );
 });

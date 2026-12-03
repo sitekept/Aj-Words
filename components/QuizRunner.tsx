@@ -20,7 +20,9 @@ import { Button, IconButton, cx } from "@/components/ui";
 import { checkAnswer, diffAnswer } from "@/lib/answer-matching";
 import {
   buildOptions,
+  hasAuthoredOptions,
   isRestatementItem,
+  savedOptionsMatchCard,
   shuffle,
   supportsChoice
 } from "@/lib/quiz-options";
@@ -302,14 +304,20 @@ const hydrateQuestions = (
     // can still be answered: options that lack the expected answer (a cloze
     // question saved as choice before cloze existed, or an edited card)
     // degrade to typed input instead of an unwinnable question. Cloze
-    // questions saved as written stay written. A restatement card can never be
-    // typed, so unusable saved options are rebuilt from its own instead.
+    // questions saved as written stay written. A card with authored options
+    // must also show only its own current set (savedOptionsMatchCard): stale
+    // ones are rebuilt from it, and a restatement card, which can never be
+    // typed, gets fresh options whatever was saved.
     const optionsUsable =
       question.type === "choice" &&
-      Boolean(question.options?.includes(promptAnswer.answer));
+      Boolean(question.options?.includes(promptAnswer.answer)) &&
+      savedOptionsMatchCard(item, question.options ?? []);
+    const rebuildChoice =
+      promptAnswer.isRestatement ||
+      (question.type === "choice" && hasAuthoredOptions(item));
     const options = optionsUsable
       ? question.options
-      : promptAnswer.isRestatement
+      : rebuildChoice
         ? buildOptions(item, list.items, direction)
         : undefined;
 

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { readPrompt, startMode } from "./helpers";
 
 // Restatement questions and hand-written ("authored") options. Neither can be
@@ -75,7 +75,23 @@ const AUTHORED_CLOZE: SeedCard = {
 const BLANK = "______";
 const displayed = (card: SeedCard) => card.translation.replace(/_{2,}/g, BLANK);
 
+// About 200 characters each, plus a note: the longest a real item gets.
+const LONG_CARD: SeedCard = {
+  translation:
+    "Although the committee had repeatedly promised to publish its findings before the end of the year, the report was delayed several times and only appeared after most of the original members had resigned.",
+  word:
+    "The committee's report came out much later than it had promised, by which time most of the people who had originally sat on the committee when the work began were no longer members of it at all.",
+  note:
+    "« Although … had promised » : la promesse n'a pas été tenue ; « only appeared after » : le rapport est sorti en retard, après le départ de la plupart des membres.",
+  distractors: [
+    "The committee published its findings before the end of the year, as its members had repeatedly promised they would do.",
+    "Most of the original members resigned because the committee refused to publish its findings before the end of the year.",
+    "The report was delayed several times because the committee kept changing its members before the end of the year."
+  ]
+};
+
 const RESTATE_LIST = { id: "e2e-restatement", title: "E2E Reformulation" };
+const LONG_LIST = { id: "e2e-restatement-long", title: "E2E Reformulation longue" };
 const MIXED_LIST = { id: "e2e-authored-mixed", title: "E2E Options écrites" };
 const FLASH_LIST = { id: "e2e-restatement-flash", title: "E2E Reformulation cartes" };
 
@@ -98,6 +114,13 @@ const SEEDED_LISTS = [
       seedItem("c-0", AUTHORED_CLOZE),
       seedItem("r-0", RESTATEMENTS[0])
     ],
+    testHistory: []
+  },
+  {
+    ...LONG_LIST,
+    language: "Anglais / Français",
+    section: "restatement",
+    items: [seedItem("rl-0", LONG_CARD)],
     testHistory: []
   },
   {
@@ -308,8 +331,18 @@ test("an Amirnet restatement chrono runs at the official pace: 3 questions, 2 mi
   await expectAuthoredOptions(page, card!);
 });
 
+/** Taps on touch projects, clicks elsewhere: both must flip the card. */
+const press = async (locator: Locator, isMobile: boolean) => {
+  if (isMobile) {
+    await locator.tap();
+  } else {
+    await locator.click();
+  }
+};
+
 test("a restatement flashcard shows the sentence first, then its restatement and note", async ({
-  page
+  page,
+  isMobile
 }) => {
   await openList(page, FLASH_LIST);
   await startMode(page, "Cartes mémo");
@@ -321,19 +354,97 @@ test("a restatement flashcard shows the sentence first, then its restatement and
   await expect(front).toContainText(card.translation);
   await expect(front).not.toContainText(card.word);
 
-  // The card names its flip action after what the back holds, like a gap-fill.
-  const card3d = page.getByRole("button", { name: "Afficher la réponse" });
-  await expect(card3d).toHaveAttribute("aria-pressed", "false");
-  await page.getByRole("button", { name: "Retourner" }).click();
-  await expect(page.getByRole("button", { name: "Afficher la phrase" })).toHaveAttribute(
-    "aria-pressed",
-    "true"
-  );
+  // Tapping (or clicking) the card itself flips it, and flips it back. The
+  // card names its flip action after what the other face holds.
+  const flashcard = page.locator(".flashcard");
+  await expect(flashcard).toHaveAttribute("aria-pressed", "false");
+  await expect(flashcard).toHaveAccessibleName("Afficher la réponse");
+  await press(flashcard, isMobile);
+  await expect(flashcard).toHaveAttribute("aria-pressed", "true");
+  await expect(flashcard).toHaveClass(/is-flipped/);
+  await expect(flashcard).toHaveAccessibleName("Afficher la phrase");
+
   await expect(back).toContainText("Même sens");
   await expect(back).toContainText(card.word);
   await expect(back).toContainText(card.note!);
   await expect(back).not.toContainText(card.translation);
   for (const distractor of card.distractors!) {
-    await expect(page.locator(".flashcard")).not.toContainText(distractor);
+    await expect(flashcard).not.toContainText(distractor);
   }
+
+  await press(flashcard, isMobile);
+  await expect(flashcard).toHaveAttribute("aria-pressed", "false");
+  await expect(flashcard).not.toHaveClass(/is-flipped/);
+});
+
+test("a flashcard drag shorter than the threshold neither flips nor assesses; a long one assesses", async ({
+  page
+}) => {
+  await openList(page, FLASH_LIST);
+  await startMode(page, "Cartes mémo");
+
+  const flashcard = page.locator(".flashcard");
+  const box = await flashcard.boundingBox();
+  expect(box).not.toBeNull();
+  const x = box!.x + box!.width / 2;
+  const y = box!.y + box!.height / 2;
+
+  // Short drag: snaps back, and its release is not taken for a tap.
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 40, y, { steps: 6 });
+  await page.mouse.up();
+  await expect(flashcard).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator(".flashcard-summary")).toHaveCount(0);
+
+  // Past the threshold to the right: « Acquis », and the one-card deck ends.
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 220, y, { steps: 12 });
+  await page.mouse.up();
+  await expect(page.locator(".flashcard-summary-card.mastered strong")).toHaveText("1");
+});
+
+test("a long restatement card and its note stay inside the card on both faces", async ({
+  page,
+  isMobile
+}) => {
+  await openList(page, LONG_LIST);
+  await startMode(page, "Cartes mémo");
+
+  const flashcard = page.locator(".flashcard");
+  await expect(page.locator(".flashcard-front")).toContainText(LONG_CARD.translation);
+  await press(flashcard, isMobile);
+  await expect(flashcard).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".flashcard-back")).toContainText(LONG_CARD.note!);
+
+  // No face spills its content (above or below: a centred overflow goes both
+  // ways), and each face fits in the card. offset* ignore the 3D transforms.
+  const overflow = await page.evaluate(() => {
+    const card = document.querySelector<HTMLElement>(".flashcard")!;
+    return Array.from(document.querySelectorAll<HTMLElement>(".flashcard-side")).map(
+      (face) => {
+        const children = Array.from(face.children) as HTMLElement[];
+        const top = Math.min(...children.map((child) => child.offsetTop));
+        const bottom = Math.max(
+          ...children.map((child) => child.offsetTop + child.offsetHeight)
+        );
+        // Inside the padding box: content eating into the padding runs under
+        // the gradient bar at the top before it ever leaves the face.
+        const style = getComputedStyle(face);
+        const paddingTop = parseFloat(style.paddingTop);
+        const paddingBottom = parseFloat(style.paddingBottom);
+        return {
+          spills:
+            top < paddingTop - 1 ||
+            bottom > face.clientHeight - paddingBottom + 1,
+          taller: face.offsetHeight > card.offsetHeight + 1
+        };
+      }
+    );
+  });
+  expect(overflow).toEqual([
+    { spills: false, taller: false },
+    { spills: false, taller: false }
+  ]);
 });
