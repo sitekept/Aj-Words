@@ -33,7 +33,8 @@ node --test --test-name-pattern "promotes" lib/    # one test by name
 
 `e2e/*.spec.ts` + `playwright.config.ts` cover the real browser flows: list
 creation, written/choice quizzes (tolerant matching, typo verdict, diff,
-"J'avais raison" override), reverse direction, cloze, flashcards
+"J'avais raison" override), the in-session retry of missed cards
+(`quiz-retry.spec.ts`), reverse direction, cloze, flashcards
 (undo/shuffle/progress, gap-fill faces), the timed « Chrono examen » (offered
 only on exam lists, four-option gap-fill, time-up, reload resume, late answers
 rejected, urgent countdown — `exam-mode.spec.ts`), the **absence** of any
@@ -143,6 +144,8 @@ Modes: `written | choice | mixed | test | full-review | exam`. Question selectio
 
 **Chrono examen (`exam` mode).** Offered only for lists with an `exam` (`ListDetail`). `getExamSeries` builds a series of `EXAMS[exam].seriesLength` questions (SRS-ordered pool first, topped up from the rest of the list), choice wherever the card allows it, `secondsPerQuestion` each. The clock is an **absolute deadline** (epoch ms) stored in the quiz session (`QuizSessionState.deadline`) and recomputed from `Date.now()` on every tick (`lib/exam-timer.ts`), so a reload resumes with the time really left and nothing drifts; `resolveDeadline` keeps a saved deadline only when the saved questions really resume. An answer after the deadline is rejected even between ticks. At time-up the run finishes once: **unanswered questions are not recorded to the SRS** (no attempt exists) but **count in the score** (`total`, optional `TestHistoryEntry.unanswered`, shown on `ScoreScreen`). Like `test`, no « J'avais raison » override. The countdown turns urgent under one minute and the polite live region speaks only twice (last minute, time-up). Details in `docs/ARCHITECTURE.md` §8.
 
+**In-session retry (`lib/quiz-retry.ts`).** In the practice modes (`written`, `choice`, `mixed`, `full-review`) a missed card comes back `RETRY_GAP` (3) questions later — at the end if fewer remain — at most twice per session; `test` and `exam` never retry. It is queued on « Suivant » (so « J'avais raison » clears the miss first) and is **practice only**: kept out of `attempts`, never sent to `onAttemptFinalized`, absent from the score and `testHistory`. The same `itemId` can therefore appear more than once in `questions` — never key anything on it alone. Persisted as `QuizSessionQuestion.retry`; shown with an « À revoir » badge (`.quiz-retry-badge`). Details in `docs/ARCHITECTURE.md` §8.
+
 ### Flashcards (`components/FlashcardMode.tsx`)
 
 Pointer-event swipe deck: swipe right = "mastered", left = "learning" (thresholds at top of file). Resume index is persisted per-list and restored on entry. A gap-fill card is shown the other way round, like its quiz question: the sentence with its blank on the front, the word and its meaning (`note`) on the back.
@@ -159,7 +162,7 @@ What stays, deliberately:
 
 ## App mode (`lib/app-mode.ts`)
 
-`CURATED_LIBRARY` / `canEditLibrary`, from `NEXT_PUBLIC_CURATED_LIBRARY` (inlined by Next at build time). Absent ⇒ **authoring**: the full app, and what `npm run dev`, `npm test` and 13 of the 14 spec files use. `=1` ⇒ **curated library**: the bundled lists are the only lists — `VocabularyApp` filters the library (and `selectedList`) to `isPublicListId`, so local lists left in storage by an earlier build (the old demo list) stay stored but out of sight, since a tester could neither edit nor delete them.
+`CURATED_LIBRARY` / `canEditLibrary`, from `NEXT_PUBLIC_CURATED_LIBRARY` (inlined by Next at build time). Absent ⇒ **authoring**: the full app, and what `npm run dev`, `npm test` and 14 of the 15 spec files use. `=1` ⇒ **curated library**: the bundled lists are the only lists — `VocabularyApp` filters the library (and `selectedList`) to `isPublicListId`, so local lists left in storage by an earlier build (the old demo list) stay stored but out of sight, since a tester could neither edit nor delete them.
 
 `VocabularyApp` reads the constant once and threads a `canEdit` prop into `ListLibrary` and `ListDetail`, so those components stay pure. What it hides: the topbar's « Nouvelle liste », per-list edit/delete, per-word edit/delete, « Ajouter un mot », « Modifier/Supprimer la liste », and the welcome panel's « Créer une liste ». Both empty states lose their call to action, and so does the welcome copy (plus `APP_DESCRIPTION` in `app/layout.tsx`, which is the page description and the share card's subtitle). Import, export and share are gone from **both** builds, so they are no longer part of what the flag hides.
 
@@ -169,7 +172,7 @@ What stays, deliberately:
 
 Deliberately kept: « Réinitialiser la progression » (progress, not content) and every study mode, « Chrono examen » included. The error page's download is « Enregistrer un diagnostic » in both modes, and the storage-full messages carry no "exportez vos listes" advice — pointing at a button that is not there is the hollow offer that code was written to fix.
 
-Two reasons it is a flag and not a deletion: the maintainer needs the editing UI to author the bundled lists, and 9 of the 14 spec files build their fixtures through « Nouvelle liste » (`createListWithTerms`, which pastes Quizlet-style terms). It is also **not a permission** — client-side app, no server, no accounts: it closes the path, not the door.
+Two reasons it is a flag and not a deletion: the maintainer needs the editing UI to author the bundled lists, and 10 of the 15 spec files build their fixtures through « Nouvelle liste » (`createListWithTerms`, which pastes Quizlet-style terms). It is also **not a permission** — client-side app, no server, no accounts: it closes the path, not the door.
 
 ## PWA & the dev service-worker gotcha
 

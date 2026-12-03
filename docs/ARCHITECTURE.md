@@ -365,6 +365,19 @@ flowchart TD
   `lib/answer-matching.ts`: trim, lowercase, diacritic and Hebrew-niqqud folding, Hebrew
   final letters folded to regular forms (ך→כ, ם→מ, ן→נ, ף→פ, ץ→צ), comma/slash
   alternatives, small-typo tolerance.
+- **In-session retry ([`lib/quiz-retry.ts`](../lib/quiz-retry.ts), pure)** — in the
+  practice modes (`written`, `choice`, `mixed`, `full-review`), a missed card is asked
+  again `RETRY_GAP` (3) questions later, or at the end when fewer remain, at most
+  `MAX_RETRIES_PER_ITEM` (2) times per session. FSRS brings a miss back the next day at
+  the earliest; the retry rehearses the correction while it is fresh. It is queued on
+  « Suivant », not on « Valider », so « J'avais raison » can clear the miss first, and a
+  miss on the last question turns « Terminer » into « Suivant ». A retry is **practice
+  only**: it is not added to `attempts`, never reaches `onAttemptFinalized` (no SRS
+  update, no activity), and is absent from the score and `testHistory` — a correct retry
+  must not undo the miss it rehearses. It keeps the card's question type, with choice
+  options drawn afresh, shows an « À revoir » badge, and is saved in the session as
+  `QuizSessionQuestion.retry` so a reload resumes on it. `test` and `exam` never retry:
+  they are graded like the real thing, and the exam has a fixed length and time budget.
 
 Progress is recorded **per finalized attempt** (`onAttemptFinalized` →
 `recordQuizProgress`), and an in-progress session is persisted via
@@ -547,6 +560,8 @@ Two independent layers:
   progress), `exam-mode` (« Chrono examen » offered only on exam lists, four-option
   gap-fill, time-up records only answered questions, reload resumes with the time
   left, late answers refused, urgent countdown, gap-fill flashcard faces),
+  `quiz-retry` (a missed card comes back in the same session, survives a reload, and
+  is neither scored nor recorded twice; the override clears it; `test` never retries),
   `no-import-export` (no import/export/share path in the authoring build; a legacy
   `#share=` link is inert), `session-reload` (mid-quiz resume), `offline` (SW caches
   serve the shell with the network cut), `heatmap` (a finished quiz fills the

@@ -80,6 +80,11 @@ export interface QuizSessionQuestion {
   itemId: string;
   type: QuizQuestionType;
   options?: string[];
+  /**
+   * A missed card asked again later in the same session (lib/quiz-retry.ts).
+   * Practice only: its answer is never recorded. Omitted when false.
+   */
+  retry?: boolean;
 }
 
 export interface QuizSessionState {

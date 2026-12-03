@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   Circle,
   Clock,
+  RotateCcw,
   Volume2,
   XCircle
 } from "lucide-react";
@@ -29,6 +30,7 @@ import {
   resolveDeadline,
   timerAnnouncement
 } from "@/lib/exam-timer";
+import { insertRetry, shouldQueueRetry } from "@/lib/quiz-retry";
 import { canSpeak, resolveSpeechLangs, speak } from "@/lib/speech";
 import { useSpeechVoices } from "@/lib/useSpeechVoices";
 import { isDue } from "@/lib/srs";
@@ -51,6 +53,11 @@ interface BuiltQuestion {
   /** What their input is graded against. */
   answer: string;
   isCloze: boolean;
+  /**
+   * A missed card asked again later in the session (lib/quiz-retry.ts).
+   * Practice only: its answer reaches neither the SRS nor the score.
+   */
+  retry?: boolean;
 }
 
 export interface QuizOutcome {
@@ -270,7 +277,8 @@ const hydrateQuestions = (
       item,
       type: optionsUsable ? ("choice" as const) : ("written" as const),
       options: optionsUsable ? question.options : undefined,
-      ...promptAnswer
+      ...promptAnswer,
+      ...(question.retry ? { retry: true } : {})
     }];
   });
 };
@@ -329,7 +337,14 @@ const serializeQuestions = (questions: BuiltQuestion[]) =>
   questions.map((question) => ({
     itemId: question.item.id,
     type: question.type,
-    options: question.options
+    options: question.options,
+    ...(question.retry ? { retry: true } : {})
+  }));
+
+const retryKeys = (questions: BuiltQuestion[]) =>
+  questions.map((question) => ({
+    itemId: question.item.id,
+    retry: question.retry
   }));
 
 export function QuizRunner({
@@ -509,15 +524,21 @@ export function QuizRunner({
       options: current.options
     };
 
+    // A retry's answer is shown but never recorded: the first answer to this
+    // card already went to the SRS and the score.
     setSessionState((value) => ({
       ...value,
-      attempts: [...value.attempts, attempt],
+      attempts: current.retry ? value.attempts : [...value.attempts, attempt],
       feedback: attempt
     }));
   };
 
   // Both ways a run ends (the last "Next", or the exam clock) go through here.
   const finalizePending = () => {
+    if (current?.retry) {
+      return attempts;
+    }
+
     const latestAttempts =
       feedback && !attempts.some((attempt) => attempt.itemId === feedback.itemId)
         ? [...attempts, feedback]
@@ -625,8 +646,11 @@ export function QuizRunner({
     }
 
     const latestAttempts = finalizePending();
+    // Queued on "Next" rather than on "Valider", so that « J'avais raison »
+    // can still clear the miss first.
+    const nextQuestions = queuesRetry ? insertRetry(questions, index, buildRetry()) : questions;
 
-    if (index === questions.length - 1) {
+    if (index === nextQuestions.length - 1) {
       finish(latestAttempts, false);
       return;
     }
@@ -634,7 +658,9 @@ export function QuizRunner({
     setSessionState((value) => ({
       ...value,
       feedback: null,
-      index: value.index + 1,
+      // Same render snapshot as nextQuestions, which was built from it.
+      index: index + 1,
+      questions: nextQuestions,
       selectedAnswer: "",
       typedAnswer: ""
     }));
@@ -656,6 +682,13 @@ export function QuizRunner({
       isCorrect: true
     };
 
+    // A retry is not in `attempts`, and matching it by prompt and answer could
+    // rewrite the card's first, recorded attempt.
+    if (current?.retry) {
+      setSessionState((value) => ({ ...value, feedback: correctedAttempt }));
+      return;
+    }
+
     setSessionState((value) => ({
       ...value,
       attempts: value.attempts.map((attempt) =>
@@ -669,6 +702,24 @@ export function QuizRunner({
       feedback: correctedAttempt
     }));
   };
+
+  // The card comes back later in this session when this answer is a miss.
+  const queuesRetry = Boolean(
+    current &&
+      feedback &&
+      shouldQueueRetry(retryKeys(questions), current.item.id, feedback.isCorrect, mode)
+  );
+
+  // Same card, same question type; choice options are drawn afresh so the
+  // answer is not simply where it was last time.
+  const buildRetry = (): BuiltQuestion => ({
+    ...current,
+    options:
+      current.type === "choice"
+        ? buildOptions(current.item, list.items, sessionDirection)
+        : undefined,
+    retry: true
+  });
 
   if (!current) {
     return (
@@ -729,7 +780,7 @@ export function QuizRunner({
           (feedback.isCorrect
             ? "Correct."
             : `Incorrect. La réponse est ${feedback.correctAnswer}.`),
-        `Question ${index + 1} sur ${questions.length}.`
+        `Question ${index + 1} sur ${questions.length}${current.retry ? ", à revoir" : ""}.`
       ].join(" ")
     : "";
 
@@ -779,6 +830,12 @@ export function QuizRunner({
       </p>
 
       <form className="question-card" onSubmit={handleSubmit}>
+        {current.retry ? (
+          <p className="quiz-retry-badge">
+            <RotateCcw size={14} aria-hidden="true" />
+            À revoir — nouvel essai
+          </p>
+        ) : null}
         <p className="eyebrow">
           {current.isCloze
             ? "Complétez la phrase"
@@ -918,7 +975,7 @@ export function QuizRunner({
                 </Button>
               ) : null}
               <Button type="button" onClick={handleNext}>
-                {index === questions.length - 1 ? "Terminer" : "Suivant"}
+                {index === questions.length - 1 && !queuesRetry ? "Terminer" : "Suivant"}
               </Button>
             </>
           )}

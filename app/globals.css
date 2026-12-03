@@ -1105,6 +1105,22 @@ blockquote {
   box-shadow: 0 8px 18px rgba(24, 45, 54, 0.07);
 }
 
+/* A missed card asked again later in the session (lib/quiz-retry.ts). */
+.quiz-retry-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--warning-soft);
+  /* Darker than --warning: small text needs 4.5:1 on --warning-soft (5.47:1). */
+  color: #8f5411;
+  font-size: 0.82rem;
+  font-weight: 750;
+}
+
 .exam-timer-urgent {
   border-color: var(--danger);
   background: var(--danger-soft);
