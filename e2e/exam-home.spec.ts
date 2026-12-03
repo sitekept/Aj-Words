@@ -244,3 +244,41 @@ test("local lists stay in « Mes listes » whatever the exam", async ({
     "Mes listes"
   );
 });
+
+test("the welcome screen explains how to install the app on a phone", async ({
+  page
+}) => {
+  await page.goto("/");
+
+  const guide = page.locator(".exam-picker .install-guide");
+  await expect(guide).toBeVisible();
+  // Closed by default: one line until opened.
+  await expect(guide.getByRole("button", { name: /Safari/ })).toBeHidden();
+
+  await guide.getByText("Ajouter l’app sur votre téléphone").click();
+
+  await guide.getByRole("button", { name: /Safari/ }).click();
+  await expect(
+    guide.getByRole("list", { name: "Étapes sur Safari" })
+  ).toContainText("Sur l’écran d’accueil");
+
+  await guide.getByRole("button", { name: /Chrome/ }).click();
+  await expect(guide.getByRole("button", { name: /Chrome/ })).toHaveAttribute(
+    "aria-pressed",
+    "true"
+  );
+  await expect(
+    guide.getByRole("list", { name: "Étapes sur Chrome" })
+  ).toContainText("Ajouter à l’écran d’accueil");
+});
+
+test("the YAEL library holds « Mots ilan Berenstein »", async ({ page }) => {
+  await page.goto("/");
+  await examCard(page, "YAEL").click();
+
+  await listCard(page, "Mots ilan Berenstein").click();
+  await expect(
+    page.getByRole("heading", { name: "Mots ilan Berenstein" })
+  ).toBeVisible();
+  await expect(page.getByText("hypoténuse", { exact: true })).toBeVisible();
+});

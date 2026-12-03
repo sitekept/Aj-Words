@@ -117,7 +117,7 @@ through small helpers (`readPreferredListId`/`writePreferredListId`,
 
 ## 5. Builtin lists and copy-on-write
 
-> **Current state:** the bundle ships **16 lists / 557 cards** for two exams (see
+> **Current state:** the bundle ships **17 lists / 617 cards** for two exams (see
 > [§5.2](#52-exams-and-the-library-sections)), so builtin lists are live. The old
 > starter list was retired (its id is among the tombstones of
 > [§5.1](#51-retired-builtin-lists)). The bundle is authored **only** by editing

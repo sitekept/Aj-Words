@@ -5096,5 +5096,494 @@
         ]
       }
     ]
+  },
+  {
+    "id": "yael-mots-ilan-berenstein",
+    "title": "Mots ilan Berenstein",
+    "language": "Hébreu / Français",
+    "exam": "yael",
+    "section": "vocabulary",
+    "terms": [
+      {
+        "word": "משולש",
+        "translation": "triangle",
+        "note": "meshoulash · m. · pl. משולשים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "משולש ישר-זווית",
+        "translation": "triangle rectangle",
+        "note": "meshoulash yashar-zavit",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מרובע",
+        "translation": "quadrilatère",
+        "note": "merouba · m.",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "צלע",
+        "translation": "côté",
+        "note": "tséla · f. · pl. צלעות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "אורך הצלע",
+        "translation": "longueur du côté",
+        "note": "orekh ha-tséla",
+        "tags": [
+          "expression"
+        ]
+      },
+      {
+        "word": "קטע",
+        "translation": "segment",
+        "note": "kéta · m.",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "זווית",
+        "translation": "angle",
+        "note": "zavit · f. · pl. זוויות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "יתר",
+        "translation": "hypoténuse",
+        "note": "yéter · le côté opposé à l'angle droit",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "ניצב",
+        "translation": "côté de l'angle droit",
+        "note": "nitsav · pl. ניצבים · aussi « perpendiculaire »",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "ניצב מול",
+        "translation": "côté opposé",
+        "note": "nitsav moul · opposé à l'angle étudié",
+        "tags": [
+          "expression"
+        ]
+      },
+      {
+        "word": "ניצב ליד",
+        "translation": "côté adjacent",
+        "note": "nitsav léyad · adjacent à l'angle étudié",
+        "tags": [
+          "expression"
+        ]
+      },
+      {
+        "word": "גובה",
+        "translation": "hauteur",
+        "note": "gova · m.",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "גובה לצלע",
+        "translation": "hauteur relative à un côté",
+        "note": "gova la-tséla",
+        "tags": [
+          "expression"
+        ]
+      },
+      {
+        "word": "גובה ליתר",
+        "translation": "hauteur issue de l'hypoténuse",
+        "note": "gova la-yéter",
+        "tags": [
+          "expression"
+        ]
+      },
+      {
+        "word": "בסיס",
+        "translation": "base",
+        "note": "basis · m.",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "היקף",
+        "translation": "périmètre",
+        "note": "hékèf · m.",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "היקף המרובע",
+        "translation": "périmètre du quadrilatère",
+        "note": "hékèf ha-merouba",
+        "tags": [
+          "expression"
+        ]
+      },
+      {
+        "word": "שטח",
+        "translation": "aire / surface",
+        "note": "shétah · m.",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "שטח המשולש",
+        "translation": "aire du triangle",
+        "note": "shétah ha-meshoulash",
+        "tags": [
+          "expression"
+        ]
+      },
+      {
+        "word": "נוסחאות טריגו",
+        "translation": "formules de trigonométrie",
+        "note": "nousha'ot trigo · טריגו = טריגונומטריה",
+        "tags": [
+          "expression"
+        ]
+      },
+      {
+        "word": "לפי גובה ובסיס",
+        "translation": "à l'aide de la hauteur et de la base",
+        "note": "aire du triangle : (base × hauteur) ÷ 2",
+        "tags": [
+          "expression"
+        ]
+      },
+      {
+        "word": "לפי שתי צלעות והזווית ביניהן",
+        "translation": "à l'aide de deux côtés et de l'angle compris entre eux",
+        "note": "aire du triangle : ½ · a · b · sin γ",
+        "tags": [
+          "expression"
+        ]
+      },
+      {
+        "word": "נתון",
+        "translation": "donné",
+        "note": "natoun · « il est donné que… »",
+        "tags": [
+          "expression"
+        ]
+      },
+      {
+        "word": "בציור נתון",
+        "translation": "sur le dessin il est donné",
+        "note": "ba-tsiour natoun",
+        "tags": [
+          "expression"
+        ]
+      },
+      {
+        "word": "חשב",
+        "translation": "calcule",
+        "note": "hashev · impératif",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "מצא",
+        "translation": "trouve",
+        "note": "metsa · impératif",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "הבע באמצעות x",
+        "translation": "exprime en fonction de x",
+        "note": "haba be-emtsa'out x",
+        "tags": [
+          "expression"
+        ]
+      },
+      {
+        "word": "להשלים את זוויות וצלעות המשולש",
+        "translation": "compléter les angles et les côtés du triangle",
+        "note": "lehashlim et zaviyot ve-tsil'ot ha-meshoulash",
+        "tags": [
+          "expression"
+        ]
+      },
+      {
+        "word": "גדול ב-",
+        "translation": "plus grand de / supérieur de",
+        "note": "gadol be- · ex. : גדול ב-3 = plus grand de 3",
+        "tags": [
+          "expression"
+        ]
+      },
+      {
+        "word": "פי כמה גדול מ-",
+        "translation": "combien de fois plus grand que",
+        "note": "pi kama gadol mi-",
+        "tags": [
+          "expression"
+        ]
+      },
+      {
+        "word": "יש לפתור",
+        "translation": "il faut résoudre",
+        "note": "yesh liftor",
+        "tags": [
+          "expression"
+        ]
+      },
+      {
+        "word": "ס\"מ",
+        "translation": "cm (centimètre)",
+        "note": "סנטימטר",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "סמ\"ר",
+        "translation": "cm² (centimètre carré)",
+        "note": "סנטימטר רבוע",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "זווית ישרה",
+        "translation": "angle droit",
+        "note": "zavit yeshara · 90°",
+        "tags": [
+          "expression"
+        ]
+      },
+      {
+        "word": "זווית חדה",
+        "translation": "angle aigu",
+        "note": "zavit hada · moins de 90°",
+        "tags": [
+          "expression"
+        ]
+      },
+      {
+        "word": "זווית קהה",
+        "translation": "angle obtus",
+        "note": "zavit keha · plus de 90°",
+        "tags": [
+          "expression"
+        ]
+      },
+      {
+        "word": "זוויות משלימות ל-90°",
+        "translation": "angles complémentaires",
+        "note": "leur somme vaut 90°",
+        "tags": [
+          "expression"
+        ]
+      },
+      {
+        "word": "זוויות משלימות ל-180°",
+        "translation": "angles supplémentaires",
+        "note": "leur somme vaut 180°",
+        "tags": [
+          "expression"
+        ]
+      },
+      {
+        "word": "סכום זוויות במשולש",
+        "translation": "somme des angles d'un triangle",
+        "note": "= 180°",
+        "tags": [
+          "expression"
+        ]
+      },
+      {
+        "word": "משולש שווה-שוקיים",
+        "translation": "triangle isocèle",
+        "note": "meshoulash shvé-shokayim",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "שוק",
+        "translation": "côté égal (d'un triangle isocèle)",
+        "note": "shok · f. · pl. שוקיים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "זווית הראש",
+        "translation": "angle au sommet",
+        "note": "zavit ha-rosh · dans un triangle isocèle",
+        "tags": [
+          "expression"
+        ]
+      },
+      {
+        "word": "זווית הבסיס",
+        "translation": "angle à la base",
+        "note": "zavit ha-basis · dans un triangle isocèle",
+        "tags": [
+          "expression"
+        ]
+      },
+      {
+        "word": "משולש שווה-צלעות",
+        "translation": "triangle équilatéral",
+        "note": "meshoulash shvé-tsla'ot",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מלבן",
+        "translation": "rectangle",
+        "note": "malben · m.",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "ריבוע",
+        "translation": "carré",
+        "note": "ribou'a · m.",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מקבילית",
+        "translation": "parallélogramme",
+        "note": "makbilit · f.",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "טרפז",
+        "translation": "trapèze",
+        "note": "trapez · m.",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מעוין",
+        "translation": "losange",
+        "note": "me'ouyan · m.",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "אלכסון",
+        "translation": "diagonale",
+        "note": "alakhson · m. · pl. אלכסונים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "תיכון",
+        "translation": "médiane",
+        "note": "tikhon · m.",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "חוצה זווית",
+        "translation": "bissectrice",
+        "note": "hotsé zavit",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מקביל",
+        "translation": "parallèle",
+        "note": "makbil · f. מקבילה",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "מאונך / ניצב",
+        "translation": "perpendiculaire",
+        "note": "meounakh / nitsav",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "משפט פיתגורס",
+        "translation": "théorème de Pythagore",
+        "note": "mishpat Pitagoras · a² + b² = c²",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "משפט הסינוסים",
+        "translation": "loi des sinus",
+        "note": "mishpat ha-sinousim",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "משפט הקוסינוסים",
+        "translation": "loi des cosinus",
+        "note": "mishpat ha-kosinousim",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מעגל",
+        "translation": "cercle",
+        "note": "ma'agal · m.",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "רדיוס",
+        "translation": "rayon",
+        "note": "radious · m.",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "קוטר",
+        "translation": "diamètre",
+        "note": "koter · m.",
+        "tags": [
+          "nom"
+        ]
+      }
+    ]
   }
 ]

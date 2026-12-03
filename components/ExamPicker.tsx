@@ -1,4 +1,5 @@
 import { ArrowRight, Check } from "lucide-react";
+import { InstallAppGuide } from "@/components/InstallAppGuide";
 import { Button, cx } from "@/components/ui";
 import { EXAM_IDS, type ExamId } from "@/lib/exams";
 import { LIST_SECTION_INFO, groupListsBySection } from "@/lib/list-sections";
@@ -61,6 +62,7 @@ export function ExamPicker({
             ? "Choisissez l’examen que vous préparez maintenant. Votre progression est conservée pour les deux."
             : "Révisez le vocabulaire et les exercices des examens du NITE, à votre rythme. Tout reste sur votre appareil."}
         </p>
+        <InstallAppGuide />
       </div>
 
       <h2 className="exam-picker-question" id="exam-picker-question">

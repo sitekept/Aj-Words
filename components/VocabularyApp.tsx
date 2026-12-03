@@ -12,6 +12,7 @@ import { AJWordsScene } from "@/components/AJWordsScene";
 import { BrandLogo } from "@/components/BrandLogo";
 import { EXAM_PICKER_HEADING_ID, ExamPicker } from "@/components/ExamPicker";
 import { FlashcardMode } from "@/components/FlashcardMode";
+import { InstallAppGuide } from "@/components/InstallAppGuide";
 import { ListDetail } from "@/components/ListDetail";
 import { ListFormModal } from "@/components/ListFormModal";
 import { LIBRARY_HEADING_ID, ListLibrary } from "@/components/ListLibrary";
@@ -696,6 +697,7 @@ export function VocabularyApp() {
                           : " listes disponibles"}
                     </span>
                   </div>
+                  <InstallAppGuide />
                 </div>
                 <AJWordsScene />
               </section>

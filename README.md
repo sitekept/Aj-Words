@@ -6,7 +6,7 @@ A premium, offline-first vocabulary learning PWA. Build word lists, drill them w
 
 ## Features
 
-- **Exam library** — a bundled library of 557 cards in 16 lists for two exams, shown in sections: **Amirnet** (English → French, with the Hebrew in the note) and **YAEL** (Hebrew → French). Vocabulary, logical connectors, verbs with prepositions, gap-fill sentences and restatement questions, all in the official exam formats, with the sources cited in the footer.
+- **Exam library** — a bundled library of 617 cards in 17 lists for two exams, shown in sections: **Amirnet** (English → French, with the Hebrew in the note) and **YAEL** (Hebrew → French). Vocabulary, logical connectors, verbs with prepositions, gap-fill sentences and restatement questions, all in the official exam formats, with the sources cited in the footer.
 - **Exam home** — a first-visit « Bienvenue » screen asks which exam you prepare (AMIRNET or YAEL); the choice is remembered on the device and can be changed at any time (« Changer d'examen »). The library then shows that exam's lists by kind of exercise: words, connectors, sentence completion (and restatement, once lists exist).
 - **Sources** — the library's footer cites the official NITE and Ministry of Education documents the content is built on (`lib/sources.ts`), links to the exam's official practice tests, and states that no official exam question is reproduced.
 - **Local word lists** — create, edit, and organize your own vocabulary lists in the browser (full build), or paste tab-separated terms from Quizlet.
@@ -57,7 +57,7 @@ Everything you create stays on your device in `localStorage`. There are no accou
 
 The interface is in French.
 
-The app ships a bundled library (`lib/builtin-vocabulary-data.json`: 16 lists, 557 cards, grouped by exam — see `lib/exams.ts`), which every install receives. Bundled lists are **content only** — no study progress travels with
+The app ships a bundled library (`lib/builtin-vocabulary-data.json`: 17 lists, 617 cards, grouped by exam — see `lib/exams.ts`), which every install receives. Bundled lists are **content only** — no study progress travels with
 them; your own progress on them lives on your device and survives app updates. Your own lists appear in a « Mes listes » section. When the bundle is empty, a fresh install seeds a single deletable demo list instead
 (`lib/demo-list.ts`).
 

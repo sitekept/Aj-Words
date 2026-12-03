@@ -2899,3 +2899,106 @@ blockquote {
     transform: none;
   }
 }
+
+/* « Ajouter l'app sur votre téléphone » (components/InstallAppGuide.tsx), in
+   the hero: the exam picker's intro and the desktop welcome panel. */
+.install-guide {
+  max-width: 56ch;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.install-guide summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 14px;
+  color: var(--primary-strong);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.install-guide summary::-webkit-details-marker {
+  display: none;
+}
+
+.install-guide summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  flex-shrink: 0;
+  transform: rotate(45deg);
+  transition: transform 160ms ease;
+}
+
+.install-guide[open] summary::after {
+  transform: rotate(-135deg);
+}
+
+.install-guide-body {
+  display: grid;
+  gap: 12px;
+  border-top: 1px solid var(--border);
+  padding: 12px 14px 14px;
+}
+
+.install-guide-body p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.install-guide-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.install-guide-tab {
+  min-height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  display: grid;
+  justify-items: center;
+  padding: 6px 8px;
+  line-height: 1.2;
+}
+
+.install-guide-tab span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.install-guide-tab-active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+}
+
+.install-guide-steps {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 1.3em;
+}
+
+.install-guide-icon {
+  display: inline-block;
+  vertical-align: -3px;
+  color: var(--primary);
+}
+
+/* Already installed: the advice is pointless. */
+@media (display-mode: standalone) {
+  .install-guide {
+    display: none;
+  }
+}
