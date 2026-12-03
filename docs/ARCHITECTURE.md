@@ -117,7 +117,7 @@ through small helpers (`readPreferredListId`/`writePreferredListId`,
 
 ## 5. Builtin lists and copy-on-write
 
-> **Current state:** the bundle ships **13 lists / 613 cards** for two exams (see
+> **Current state:** the bundle ships **16 lists / 557 cards** for two exams (see
 > [§5.2](#52-exams-and-the-library-sections)), so builtin lists are live. The old
 > starter list was retired (its id is among the tombstones of
 > [§5.1](#51-retired-builtin-lists)). The bundle is authored **only** by editing
@@ -179,7 +179,7 @@ are a second, nastier resurrection route.
 
 | Check | Catches | Why the other one is not enough |
 | --- | --- | --- |
-| `RETIRED_BUILTIN_IDS` (23 ids) | Any stored state for a list that was once bundled, including a full-content copy restored from a backup | The shape check waves a full-content restore straight through |
+| `RETIRED_BUILTIN_IDS` (36 ids) | Any stored state for a list that was once bundled, including a full-content copy restored from a backup | The shape check waves a full-content restore straight through |
 | Shape: every card has neither word nor translation | Orphaned overlays whose ids were never enumerated | Enumeration missed 3 ids once already (`d207199` → `77298ec`) |
 
 The id set is a **permanent tombstone list**: never remove an entry, and append to it

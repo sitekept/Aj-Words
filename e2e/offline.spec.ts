@@ -51,7 +51,7 @@ test("production service worker serves the app shell offline", async ({
   // `seedLists`). Anchored regex: the card button's accessible name starts with
   // the title, while the per-list "Modifier ..."/"Supprimer ..." icon buttons do
   // not.
-  const bundledTitle = "Amirnet — Vocabulaire 1";
+  const bundledTitle = "Amirnet — Mots 1";
   await page.getByRole("button", { name: new RegExp(`^${bundledTitle}`) }).click();
   await expect(
     page.getByRole("heading", { level: 1, name: bundledTitle })

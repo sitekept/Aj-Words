@@ -10,8 +10,8 @@ import { gotoHome, quizPrompt, startMode } from "./helpers";
 
 // One specific bundled list stands in for the whole library in the study-flow
 // assertions; the first test checks the library as a whole.
-const BUNDLED_TITLE = "Amirnet — Vocabulaire 1";
-const BUNDLED_ID = "amirnet-vocab-01-v1";
+const BUNDLED_TITLE = "Amirnet — Mots 1";
+const BUNDLED_ID = "amirnet-mots-01-v2";
 
 /** The bundled list's card in the library, by its anchored accessible name. */
 const bundledCard = (page: import("@playwright/test").Page) =>
@@ -65,7 +65,7 @@ test("a first visit asks for the exam, and offers nothing to create", async ({
 
   await page.getByRole("button", { name: /^YAEL\b/ }).click();
   await expect(
-    page.getByRole("button", { name: /^YAEL — Connecteurs logiques/ })
+    page.getByRole("button", { name: /^YAEL — Connecteurs \(מילות קישור\)/ })
   ).toBeVisible();
   await expect(bundledCard(page)).toHaveCount(0);
 });
@@ -80,20 +80,21 @@ test("the library ships its lists and nothing can change them", async ({
   await expect(page.locator(".library-section-title")).toHaveText([
     "Mots",
     "Connecteurs",
-    "Phrases à compléter"
+    "Phrases à compléter",
+    "Reformulation"
   ]);
   await expect(bundledCard(page)).toBeVisible();
   await expect(
     page.getByRole("button", { name: /^Amirnet — Phrases à compléter 1/ })
   ).toBeVisible();
   await expect(
-    page.getByRole("button", { name: /^YAEL — Connecteurs logiques/ })
+    page.getByRole("button", { name: /^YAEL — Connecteurs \(מילות קישור\)/ })
   ).toHaveCount(0);
   // The other exam is one choice away.
   await page.getByRole("button", { name: "Changer d’examen" }).click();
   await page.getByRole("button", { name: /^YAEL\b/ }).click();
   await expect(
-    page.getByRole("button", { name: /^YAEL — Connecteurs logiques/ })
+    page.getByRole("button", { name: /^YAEL — Connecteurs \(מילות קישור\)/ })
   ).toBeVisible();
   await page.getByRole("button", { name: "Changer d’examen" }).click();
   await page.getByRole("button", { name: /^AMIRNET\b/ }).click();

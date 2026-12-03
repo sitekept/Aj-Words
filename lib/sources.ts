@@ -98,5 +98,13 @@ export const OFFICIAL_SOURCES: OfficialSource[] = [
     url: "https://meyda.education.gov.il/files/Pop/0files/ivrit_habaah_lashon/chativat_elyona/olim-hadashim/targilim-milot-kishur.pdf",
     exam: "yael",
     use: "Choix des connecteurs hébreux."
+  },
+  {
+    id: "moe-kishuriyut",
+    title: "Connecteurs et relations logiques (קישוריות וקשרים לוגיים)",
+    publisher: MINISTRY,
+    url: "https://meyda.education.gov.il/files/Pop/0files/ivrit_habaah_lashon/chativat_elyona/olim-hadashim/Conversion-decomposition.pdf",
+    exam: "yael",
+    use: "Relations logiques des connecteurs hébreux (opposition, cause, concession…)."
   }
 ];

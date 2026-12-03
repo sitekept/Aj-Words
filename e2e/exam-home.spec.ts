@@ -16,7 +16,10 @@ const examCard = (page: Page, name: "AMIRNET" | "YAEL") =>
 
 /** A library card, by the start of its accessible name (the list title). */
 const listCard = (page: Page, title: string) =>
-  page.getByRole("button", { name: new RegExp(`^${title}`) });
+  page.getByRole("button", {
+    // Titles can hold regex characters, e.g. « Connecteurs (מילות קישור) ».
+    name: new RegExp(`^${title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`)
+  });
 
 const sectionHeading = (page: Page, name: string) =>
   page.getByRole("heading", { level: 3, name, exact: true });
@@ -68,29 +71,30 @@ test("choosing an exam shows its lists by section, and survives a reload", async
   await expect(libraryHeading(page)).toBeVisible();
   await expect(page.locator(".exam-current")).toContainText("Amirnet — anglais");
 
-  // Sections in LIST_SECTIONS order, each with its description; restatement has
-  // no list yet, so it is not shown at all.
+  // Sections in LIST_SECTIONS order, each with its description. (An empty
+  // section is not rendered: lib/list-sections.test.ts covers that.)
   const headings = page.locator(".library-section-title");
   await expect(headings).toHaveText([
     "Mots",
     "Connecteurs",
-    "Phrases à compléter"
+    "Phrases à compléter",
+    "Reformulation"
   ]);
-  await expect(sectionHeading(page, "Reformulation")).toHaveCount(0);
   await expect(
     page.getByText("Les mots de liaison : opposition, cause, condition…")
   ).toBeVisible();
 
-  await expect(listCard(page, "Amirnet — Vocabulaire 1")).toBeVisible();
+  await expect(listCard(page, "Amirnet — Mots 1")).toBeVisible();
   await expect(listCard(page, "Amirnet — Connecteurs logiques")).toBeVisible();
   await expect(listCard(page, "Amirnet — Phrases à compléter 1")).toBeVisible();
+  await expect(listCard(page, "Amirnet — Reformulation 1")).toBeVisible();
   // The other exam's lists are out of sight.
-  await expect(listCard(page, "YAEL — Connecteurs logiques")).toHaveCount(0);
+  await expect(listCard(page, "YAEL — Connecteurs (מילות קישור)")).toHaveCount(0);
 
   await page.reload();
   await expect(libraryHeading(page)).toBeVisible();
   await expect(page.getByRole("heading", { name: "Bienvenue" })).toHaveCount(0);
-  await expect(listCard(page, "Amirnet — Vocabulaire 1")).toBeVisible();
+  await expect(listCard(page, "Amirnet — Mots 1")).toBeVisible();
   expect(await storedExam(page)).toBe("amirnet");
 });
 
@@ -115,7 +119,7 @@ test("« Changer d'examen » switches to the other exam", async ({ page }) => {
     /Le test d’anglais du NITE/
   );
   await page.getByRole("button", { name: "Annuler" }).click();
-  await expect(listCard(page, "Amirnet — Vocabulaire 1")).toBeVisible();
+  await expect(listCard(page, "Amirnet — Mots 1")).toBeVisible();
   await expect(libraryHeading(page)).toBeFocused();
   expect(await storedExam(page)).toBe("amirnet");
 
@@ -127,15 +131,16 @@ test("« Changer d'examen » switches to the other exam", async ({ page }) => {
   await expect(page.locator(".library-section-title")).toHaveText([
     "Mots",
     "Connecteurs",
-    "Phrases à compléter"
+    "Phrases à compléter",
+    "Reformulation"
   ]);
-  await expect(listCard(page, "YAEL — Connecteurs logiques")).toBeVisible();
+  await expect(listCard(page, "YAEL — Connecteurs (מילות קישור)")).toBeVisible();
   await expect(listCard(page, "YAEL — Verbes et prépositions")).toBeVisible();
-  await expect(listCard(page, "Amirnet — Vocabulaire 1")).toHaveCount(0);
+  await expect(listCard(page, "Amirnet — Mots 1")).toHaveCount(0);
   expect(await storedExam(page)).toBe("yael");
 
   await page.reload();
-  await expect(listCard(page, "YAEL — Connecteurs logiques")).toBeVisible();
+  await expect(listCard(page, "YAEL — Connecteurs (מילות קישור)")).toBeVisible();
 });
 
 test("the sources footer cites the chosen exam's official documents", async ({
@@ -192,22 +197,22 @@ test("a link to a list of the other exam switches to that exam", async ({
   page
 }) => {
   await seedExamChoice(page, "amirnet");
-  await page.goto("/?list=yael-connecteurs-v1");
+  await page.goto("/?list=yael-milot-kishur-v2");
 
   await expect(
-    page.getByRole("heading", { level: 1, name: "YAEL — Connecteurs logiques" })
+    page.getByRole("heading", { level: 1, name: "YAEL — Connecteurs (מילות קישור)" })
   ).toBeVisible();
   expect(await storedExam(page)).toBe("yael");
 
   await goHome(page);
-  await expect(listCard(page, "YAEL — Connecteurs logiques")).toBeVisible();
-  await expect(listCard(page, "Amirnet — Vocabulaire 1")).toHaveCount(0);
+  await expect(listCard(page, "YAEL — Connecteurs (מילות קישור)")).toBeVisible();
+  await expect(listCard(page, "Amirnet — Mots 1")).toHaveCount(0);
 });
 
 test("a link to a list skips the welcome screen on a first visit", async ({
   page
 }) => {
-  await page.goto("/?list=amirnet-phrases-01-v1");
+  await page.goto("/?list=amirnet-completion-01-v2");
   await expect(
     page.getByRole("heading", {
       level: 1,
