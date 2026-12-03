@@ -1,24 +1,32 @@
 // The exams the bundled library prepares for. A list may carry an optional
-// `exam` id; the library groups lists by it. Pure module, no imports — same
-// shape as lib/quiz-modes.ts. Adding an exam starts here, then ListLibrary.
+// `exam` id; the library groups lists by it. Pure module (type-only imports
+// only) — same shape as lib/quiz-modes.ts. Adding an exam starts here, then
+// ListLibrary.
+
+import type { ListSection } from "@/lib/list-sections";
 
 export const EXAM_IDS = ["amirnet", "yael"] as const;
 
 export type ExamId = (typeof EXAM_IDS)[number];
 
-export interface ExamInfo {
-  /** Section heading in the library (UI language: French). */
-  label: string;
+/** The pace of one timed "exam" run (« Chrono examen »). */
+export interface ExamPace {
   /** Pace of the real exam, used by the timed "exam" quiz mode. */
   secondsPerQuestion: number;
   /** Questions in one real series, used by the timed "exam" quiz mode. */
   seriesLength: number;
 }
 
+export interface ExamInfo extends ExamPace {
+  /** Section heading in the library (UI language: French). */
+  label: string;
+}
+
 // Pacing source: NITE (Israel's National Institute for Testing and
 // Evaluation). Amirnet sentence-completion sections are 4 questions in
 // 4 minutes (60 s each); a YAEL series is 22 questions in 20 minutes
-// (~55 s each).
+// (~55 s each). These are the exam defaults; a section with its own official
+// pace overrides them in SECTION_PACES below.
 export const EXAMS: Record<ExamId, ExamInfo> = {
   amirnet: {
     label: "Amirnet — anglais",
@@ -30,6 +38,31 @@ export const EXAMS: Record<ExamId, ExamInfo> = {
     secondsPerQuestion: 55,
     seriesLength: 22
   }
+};
+
+// Sections whose official pace differs from their exam's default. Amirnet
+// restatement is 3 questions in 6 minutes (120 s each) — one real section.
+// Amirnet vocabulary, connectors and completion lists train for sentence
+// completion and keep the default; YAEL mixes its question types in one
+// timed series, so every YAEL section keeps the default too.
+const SECTION_PACES: Partial<Record<ExamId, Partial<Record<ListSection, ExamPace>>>> = {
+  amirnet: {
+    restatement: { secondsPerQuestion: 120, seriesLength: 3 }
+  }
+};
+
+/**
+ * The official pace of a timed run on a list of `exam`, in `section`: the
+ * section's own pace when it has one, the exam default otherwise (no section,
+ * an unknown one, or a section paced like the rest of the exam).
+ */
+export const examPaceFor = (
+  exam: ExamId,
+  section?: ListSection | null
+): ExamPace => {
+  const override = section ? SECTION_PACES[exam]?.[section] : undefined;
+  const { secondsPerQuestion, seriesLength } = override ?? EXAMS[exam];
+  return { secondsPerQuestion, seriesLength };
 };
 
 const examIdSet = new Set<string>(EXAM_IDS);

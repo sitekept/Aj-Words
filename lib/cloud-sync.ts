@@ -28,6 +28,7 @@ interface CloudItem {
   example?: string;
   altAnswers?: string[];
   tags?: string[];
+  distractors?: string[];
 }
 
 interface CloudListRow {
@@ -63,7 +64,9 @@ const itemToCloud = (item: VocabularyItem): CloudItem => ({
   ...(item.note ? { note: item.note } : {}),
   ...(item.example ? { example: item.example } : {}),
   ...(item.altAnswers?.length ? { altAnswers: item.altAnswers } : {}),
-  ...(item.tags?.length ? { tags: item.tags } : {})
+  ...(item.tags?.length ? { tags: item.tags } : {}),
+  // A local copy of a bundled exercise list keeps its hand-written options.
+  ...(item.distractors?.length ? { distractors: item.distractors } : {})
 });
 
 const listToRow = (

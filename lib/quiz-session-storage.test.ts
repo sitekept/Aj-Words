@@ -90,3 +90,20 @@ test("an invalid deadline is dropped rather than treated as expired", () => {
     assert.equal(session.deadline, undefined);
   }
 });
+
+test("a retry question keeps its flag across a reload; others stay unflagged", () => {
+  seed({
+    ...baseSession,
+    questions: [
+      { itemId: "item-1", type: "written" },
+      { itemId: "item-1", type: "written", retry: true },
+      { itemId: "item-2", type: "written", retry: "yes" }
+    ]
+  });
+  const questions = readQuizSession("list-1", "written")?.questions ?? [];
+  assert.equal(questions.length, 3);
+  assert.equal(questions[1].retry, true);
+  // Absent, not false, so sessions without retries keep their exact shape.
+  assert.equal("retry" in questions[0], false);
+  assert.equal("retry" in questions[2], false);
+});

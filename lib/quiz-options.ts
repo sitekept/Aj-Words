@@ -30,6 +30,18 @@
 // Candidates sharing a logical-relation tag with the target
 // (lib/relation-tags.ts) are drawn last: same-relation connectors are
 // near-synonyms, so they would show two correct answers.
+//
+// Authored options. A card carrying at least three distinct hand-written
+// `distractors` (other than its answer) is asked like the real exam asks it:
+// `word` plus three of its own distractors, nothing drawn from other cards,
+// always graded on `word`. A cloze card with authored options keeps its gap-fill
+// display. A non-cloze card with authored options is a **restatement** card —
+// `translation` is the original sentence, `word` the sentence that keeps its
+// meaning — and is choice-only: typing a sentence is not the exercise. The card
+// shape, not the list's `section`, is what makes a card a restatement card
+// (isRestatementItem), so the rule holds for retries, resumed sessions and
+// lists without a section alike. Restatement cards are never drawn as
+// distractors for other cards: their answers are whole sentences.
 
 // Relative + explicit extension: this module is pulled in by `node --test`,
 // whose ESM resolver handles neither the "@/" alias nor extensionless paths.
@@ -123,6 +135,68 @@ export const similarityScore = (target: string, candidate: string): number => {
 export const isClozeItem = (item: Pick<VocabularyItem, "translation">): boolean =>
   isClozeText(item.translation);
 
+/**
+ * The card's usable hand-written distractors: trimmed, non-empty, distinct and
+ * never equal to the answer (`word`), all compared folded like the answer
+ * checker compares. First spelling wins.
+ */
+export const authoredDistractors = (
+  item: Pick<VocabularyItem, "word" | "distractors">
+): string[] => {
+  if (!item.distractors?.length) {
+    return [];
+  }
+
+  const seen = new Set<string>([foldAnswer(item.word)]);
+  const kept: string[] = [];
+  for (const raw of item.distractors) {
+    const value = typeof raw === "string" ? raw.trim() : "";
+    const key = foldAnswer(value);
+    if (!key || seen.has(key)) {
+      continue;
+    }
+    seen.add(key);
+    kept.push(value);
+  }
+  return kept;
+};
+
+/** Whether the card carries enough hand-written distractors to fill a question. */
+export const hasAuthoredOptions = (
+  item: Pick<VocabularyItem, "word" | "distractors">
+): boolean => authoredDistractors(item).length >= DISTRACTOR_COUNT;
+
+/**
+ * Restatement card: a non-cloze card with authored options. Always asked
+ * `translation` -> `word`, and always as multiple choice.
+ */
+export const isRestatementItem = (
+  item: Pick<VocabularyItem, "word" | "translation" | "distractors">
+): boolean => !isClozeItem(item) && hasAuthoredOptions(item);
+
+/**
+ * Whether options saved with a session may still be shown for this card. For
+ * a card with authored options they must all come from its own set (`word`
+ * plus its usable distractors): a distractor edited or removed in the bundle
+ * since the session was saved must not linger. Other cards accept any saved
+ * options (their distractors are drawn from the list, which may change).
+ * Whether the answer is among them is the caller's other check.
+ */
+export const savedOptionsMatchCard = (
+  item: Pick<VocabularyItem, "word" | "distractors">,
+  options: readonly string[]
+): boolean => {
+  if (!hasAuthoredOptions(item)) {
+    return true;
+  }
+  const allowed = new Set([item.word, ...authoredDistractors(item)]);
+  return options.every((option) => allowed.has(option));
+};
+
+/** Ordinary card: neither gap-fill nor restatement; follows the direction. */
+const isOrdinaryItem = (item: VocabularyItem): boolean =>
+  !isClozeItem(item) && !isRestatementItem(item);
+
 const countDistinct = (values: string[]): number => {
   const seen = new Set<string>();
   for (const value of values) {
@@ -151,10 +225,8 @@ export const canUseChoice = (
   items: VocabularyItem[],
   direction: QuizDirection
 ): boolean =>
-  countDistinctAnswers(
-    items.filter((item) => !isClozeItem(item)),
-    direction
-  ) >= CHOICE_OPTION_COUNT;
+  countDistinctAnswers(items.filter(isOrdinaryItem), direction) >=
+  CHOICE_OPTION_COUNT;
 
 /**
  * Whether gap-fill cards can be asked as multiple choice: four distinct `word`
@@ -164,15 +236,21 @@ export const canUseChoice = (
  * still gets the exam's multiple-choice format.
  */
 export const canUseClozeChoice = (items: VocabularyItem[]): boolean =>
-  countDistinct(items.map((item) => item.word)) >= CHOICE_OPTION_COUNT;
+  countDistinct(
+    items.filter((item) => !isRestatementItem(item)).map((item) => item.word)
+  ) >= CHOICE_OPTION_COUNT;
 
-/** Whether this card can be asked as a choice question within this list. */
+/**
+ * Whether this card can be asked as a choice question within this list. A card
+ * with authored options always can, whatever the size of its list.
+ */
 export const supportsChoice = (
   item: VocabularyItem,
   items: VocabularyItem[],
   direction: QuizDirection
 ): boolean =>
-  isClozeItem(item) ? canUseClozeChoice(items) : canUseChoice(items, direction);
+  hasAuthoredOptions(item) ||
+  (isClozeItem(item) ? canUseClozeChoice(items) : canUseChoice(items, direction));
 
 /** Whether at least one card of the list can be asked as a choice question. */
 export const listSupportsChoice = (
@@ -180,13 +258,20 @@ export const listSupportsChoice = (
   direction: QuizDirection
 ): boolean =>
   canUseChoice(items, direction) ||
-  (items.some(isClozeItem) && canUseClozeChoice(items));
+  (items.some(isClozeItem) && canUseClozeChoice(items)) ||
+  items.some(hasAuthoredOptions);
 
-/** What the card is graded against: the missing word for cloze cards. */
+/**
+ * What the card is graded against: `word` for gap-fill cards and cards with
+ * authored options, the direction's side otherwise.
+ */
 export const gradedAnswerFor = (
   item: VocabularyItem,
   direction: QuizDirection
-): string => (isClozeItem(item) ? item.word : answerFor(item, direction));
+): string =>
+  isClozeItem(item) || hasAuthoredOptions(item)
+    ? item.word
+    : answerFor(item, direction);
 
 /**
  * Up to `count` distractors for `correct`, drawn tier by tier: a later tier is
@@ -241,6 +326,13 @@ export const buildOptions = (
   direction: QuizDirection,
   shuffleFn: <T>(values: T[]) => T[] = shuffle
 ): string[] => {
+  // Hand-written options replace drawn ones: the answer plus three of the
+  // card's own distractors (a fresh three each time when it has more).
+  const authored = authoredDistractors(item);
+  if (authored.length >= DISTRACTOR_COUNT) {
+    return shuffleFn([item.word, ...shuffleFn(authored).slice(0, DISTRACTOR_COUNT)]);
+  }
+
   const cloze = isClozeItem(item);
   const correct = gradedAnswerFor(item, direction);
   const correctKey = foldAnswer(correct);
@@ -251,7 +343,8 @@ export const buildOptions = (
   const best = new Map<string, { value: string; tier: number }>();
 
   for (const candidate of items) {
-    if (candidate.id === item.id) {
+    // A restatement answer is a whole sentence: never a fair distractor.
+    if (candidate.id === item.id || isRestatementItem(candidate)) {
       continue;
     }
 

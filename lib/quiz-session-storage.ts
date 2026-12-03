@@ -54,7 +54,9 @@ const normalizeQuestion = (value: unknown): QuizSessionQuestion | null => {
   return {
     itemId: value.itemId,
     type: isQuestionType(value.type) ? value.type : "written",
-    options: normalizeOptions(value.options)
+    options: normalizeOptions(value.options),
+    // Omitted when false, so sessions without retries keep their exact shape.
+    ...(value.retry === true ? { retry: true } : {})
   };
 };
 

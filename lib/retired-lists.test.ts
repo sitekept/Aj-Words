@@ -27,7 +27,8 @@ const isRetired = (
 ) => isRetiredBuiltinList(list, isLiveBuiltin);
 
 test("drops every list id AJ Words ever bundled", () => {
-  assert.equal(RETIRED_BUILTIN_IDS.size, 23);
+  // 23 historical ids + the 13 lists of the first AMIRNET/YAEL library.
+  assert.equal(RETIRED_BUILTIN_IDS.size, 36);
 
   for (const id of RETIRED_BUILTIN_IDS) {
     assert.equal(
@@ -137,7 +138,7 @@ test("spares the progress overlay of a list that still ships", () => {
   // translation. That is byte for byte the shape of an orphaned overlay, so
   // before the predicate existed this filter deleted every tester's progress on
   // every bundled list, silently, on every single load.
-  const shipped = "amirnet-vocab-01-v1";
+  const shipped = "amirnet-mots-01-v2";
 
   assert.equal(
     isRetired(

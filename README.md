@@ -6,10 +6,12 @@ A premium, offline-first vocabulary learning PWA. Build word lists, drill them w
 
 ## Features
 
-- **Exam library** — a bundled library of 613 cards in 13 lists for two exams, shown in sections: **Amirnet** (English → French, with the Hebrew in the note) and **YAEL** (Hebrew → French). Vocabulary, logical connectors, verbs with prepositions, and gap-fill sentences.
+- **Exam library** — a bundled library of 617 cards in 17 lists for two exams, shown in sections: **Amirnet** (English → French, with the Hebrew in the note) and **YAEL** (Hebrew → French). Vocabulary, logical connectors, verbs with prepositions, gap-fill sentences and restatement questions, all in the official exam formats, with the sources cited in the footer.
+- **Exam home** — a first-visit « Bienvenue » screen asks which exam you prepare (AMIRNET or YAEL); the choice is remembered on the device and can be changed at any time (« Changer d'examen »). The library then shows that exam's lists by kind of exercise: words, connectors, sentence completion (and restatement, once lists exist).
+- **Sources** — the library's footer cites the official NITE and Ministry of Education documents the content is built on (`lib/sources.ts`), links to the exam's official practice tests, and states that no official exam question is reproduced.
 - **Local word lists** — create, edit, and organize your own vocabulary lists in the browser (full build), or paste tab-separated terms from Quizlet.
 - **Swipe flashcards** — tactile pointer-driven deck; swipe right to mark *mastered*, left for *learning*. Resumes where you left off, per list.
-- **Adaptive quizzes** — six modes (written, multiple choice, mixed, test, full review, and the timed **Chrono examen**). Weak, due, and recently-missed words surface first; every mode, full review included, feeds the spaced-repetition schedule. Gap-fill sentences can be answered by multiple choice, and connectors of the same logical relation are never offered as distractors for each other.
+- **Adaptive quizzes** — six modes (written, multiple choice, mixed, test, full review, and the timed **Chrono examen**). Weak, due, and recently-missed words surface first; every mode, full review included, feeds the spaced-repetition schedule. In the practice modes a missed word comes back a few questions later in the same session (practice only — it is neither scored nor recorded twice). Gap-fill sentences can be answered by multiple choice, and connectors of the same logical relation are never offered as distractors for each other.
 - **Chrono examen** — on exam lists only: a series of questions at the real exam's pace with a countdown. It survives a reload with the time actually left; at time-up the unanswered questions count against the score but are not recorded to your review schedule.
 - **FSRS scheduling** — a modern spaced-repetition algorithm (FSRS-5) decides when each card is due, on top of the Leitner mastery scale.
 - **Activity heatmap & gentle daily goal** — an Anki-style calendar of your review activity, with an opt-in daily goal that has *no* streak debt: a missed day never breaks anything.
@@ -55,7 +57,7 @@ Everything you create stays on your device in `localStorage`. There are no accou
 
 The interface is in French.
 
-The app ships a bundled library (`lib/builtin-vocabulary-data.json`: 13 lists, 613 cards, grouped by exam — see `lib/exams.ts`), which every install receives. Bundled lists are **content only** — no study progress travels with
+The app ships a bundled library (`lib/builtin-vocabulary-data.json`: 17 lists, 617 cards, grouped by exam — see `lib/exams.ts`), which every install receives. Bundled lists are **content only** — no study progress travels with
 them; your own progress on them lives on your device and survives app updates. Your own lists appear in a « Mes listes » section. When the bundle is empty, a fresh install seeds a single deletable demo list instead
 (`lib/demo-list.ts`).
 

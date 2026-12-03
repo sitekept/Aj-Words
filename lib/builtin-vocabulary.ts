@@ -11,6 +11,7 @@ import {
   inferSrsFromLegacy
 } from "@/lib/srs";
 import { normalizeExamId } from "@/lib/exams";
+import { normalizeListSection } from "@/lib/list-sections";
 import { normalizeQuizMode } from "@/lib/quiz-modes";
 import { normalizeContentFields } from "./item-content";
 
@@ -22,6 +23,8 @@ interface BuiltinVocabularyEntry {
   language?: string;
   /** Validated with `normalizeExamId`; an unknown value is dropped, like the file's other lenient fields. */
   exam?: string;
+  /** Validated with `normalizeListSection`, like `exam`. */
+  section?: string;
   source?: string;
   terms?: Array<{
     word: string;
@@ -30,6 +33,7 @@ interface BuiltinVocabularyEntry {
     example?: string;
     altAnswers?: string[];
     tags?: string[];
+    distractors?: string[];
   }>;
   items?: Array<Partial<VocabularyItem>>;
   testHistory?: Array<Partial<TestHistoryEntry>>;
@@ -169,6 +173,7 @@ export const builtinLists: WordList[] = builtinVocabulary.map((list) => ({
   title: list.title,
   language: list.language,
   exam: normalizeExamId(list.exam),
+  section: normalizeListSection(list.section),
   testHistory: list.testHistory ? makeSnapshotTestHistory(list.testHistory) : [],
   createdAt: normalizeDate(list.createdAt, BUILTIN_CREATED_AT) ?? BUILTIN_CREATED_AT,
   updatedAt: normalizeDate(list.updatedAt, BUILTIN_CREATED_AT) ?? BUILTIN_CREATED_AT,

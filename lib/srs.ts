@@ -40,7 +40,10 @@ export const scheduleNext = (
     return { box, dueAt: addDays(now, LEITNER_INTERVALS[box]) };
   }
 
-  // Missed → demote one box (gentle penalty), due again right away.
+  // Missed → demote one box (gentle penalty). The dueAt here is Leitner's;
+  // the app's real due date comes from FSRS (advanceSchedule in
+  // vocabulary-storage.ts), which brings a miss back the next day at the
+  // earliest. Within a session, lib/quiz-retry.ts asks it again sooner.
   return { box: clampBox(currentBox - 1), dueAt: now };
 };
 

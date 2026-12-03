@@ -12,14 +12,22 @@ import {
   CheckCircle2,
   Circle,
   Clock,
+  RotateCcw,
   Volume2,
   XCircle
 } from "lucide-react";
 import { Button, IconButton, cx } from "@/components/ui";
 import { checkAnswer, diffAnswer } from "@/lib/answer-matching";
-import { buildOptions, shuffle, supportsChoice } from "@/lib/quiz-options";
+import {
+  buildOptions,
+  hasAuthoredOptions,
+  isRestatementItem,
+  savedOptionsMatchCard,
+  shuffle,
+  supportsChoice
+} from "@/lib/quiz-options";
 import { getClozePrompt, isClozeText } from "@/lib/cloze";
-import { EXAMS, type ExamInfo } from "@/lib/exams";
+import { examPaceFor, type ExamPace } from "@/lib/exams";
 import {
   formatCountdown,
   isExpired,
@@ -29,6 +37,7 @@ import {
   resolveDeadline,
   timerAnnouncement
 } from "@/lib/exam-timer";
+import { insertRetry, shouldQueueRetry } from "@/lib/quiz-retry";
 import { canSpeak, resolveSpeechLangs, speak } from "@/lib/speech";
 import { useSpeechVoices } from "@/lib/useSpeechVoices";
 import { isDue } from "@/lib/srs";
@@ -51,6 +60,16 @@ interface BuiltQuestion {
   /** What their input is graded against. */
   answer: string;
   isCloze: boolean;
+  /**
+   * Restatement card (lib/quiz-options.ts `isRestatementItem`): a sentence to
+   * restate, chosen among four authored sentences. Always multiple choice.
+   */
+  isRestatement: boolean;
+  /**
+   * A missed card asked again later in the session (lib/quiz-retry.ts).
+   * Practice only: its answer reaches neither the SRS nor the score.
+   */
+  retry?: boolean;
 }
 
 export interface QuizOutcome {
@@ -84,29 +103,45 @@ const modeTitles: Record<QuizMode, string> = {
   exam: "Chrono examen"
 };
 
-/** The exam pacing a run uses, or null for every untimed mode. */
-const examInfoFor = (list: WordList, mode: QuizMode): ExamInfo | null =>
-  mode === "exam" && list.exam ? EXAMS[list.exam] : null;
+/**
+ * The exam pacing a run uses, or null for every untimed mode: the official
+ * pace of the list's section when it has its own (lib/exams.ts `examPaceFor`).
+ */
+const examPaceForRun = (list: WordList, mode: QuizMode): ExamPace | null =>
+  mode === "exam" && list.exam ? examPaceFor(list.exam, list.section) : null;
 
 // Cloze items store a sentence with a blank in `translation` and the missing
 // word in `word`; the quiz always shows the sentence and asks for the word,
 // regardless of direction — typed, or picked among other cards' words when the
-// question is multiple choice. Everything else follows the requested direction.
+// question is multiple choice. A card with authored distractors is likewise
+// always asked `translation` -> `word`: a restatement card shows its original
+// sentence and offers four sentences. Everything else follows the requested
+// direction.
 const describePromptAnswer = (
   item: VocabularyItem,
   direction: QuizDirection
-): Pick<BuiltQuestion, "prompt" | "answer" | "isCloze"> => {
+): Pick<BuiltQuestion, "prompt" | "answer" | "isCloze" | "isRestatement"> => {
   if (isClozeText(item.translation)) {
     return {
       prompt: getClozePrompt(item.translation),
       answer: item.word,
-      isCloze: true
+      isCloze: true,
+      isRestatement: false
+    };
+  }
+
+  if (isRestatementItem(item)) {
+    return {
+      prompt: item.translation,
+      answer: item.word,
+      isCloze: false,
+      isRestatement: true
     };
   }
 
   return direction === "reverse"
-    ? { prompt: item.translation, answer: item.word, isCloze: false }
-    : { prompt: item.word, answer: item.translation, isCloze: false };
+    ? { prompt: item.translation, answer: item.word, isCloze: false, isRestatement: false }
+    : { prompt: item.word, answer: item.translation, isCloze: false, isRestatement: false };
 };
 
 const getAdaptivePriority = (item: VocabularyItem) => {
@@ -187,8 +222,14 @@ const getSessionItems = (
 const getQuestionType = (
   mode: QuizMode,
   index: number,
-  choiceAvailable: boolean
+  choiceAvailable: boolean,
+  choiceOnly: boolean
 ): QuizQuestionType => {
+  // A restatement card is never typed: choosing the sentence is the exercise.
+  if (choiceOnly) {
+    return "choice";
+  }
+
   if (mode === "choice") {
     return choiceAvailable ? "choice" : "written";
   }
@@ -211,20 +252,22 @@ const buildQuestions = (
   direction: QuizDirection
 ): BuiltQuestion[] => {
   const now = new Date().toISOString();
-  const examInfo = examInfoFor(list, mode);
-  const items = examInfo
-    ? getExamSeries(list.items, examInfo.seriesLength, now)
+  const examPace = examPaceForRun(list, mode);
+  const items = examPace
+    ? getExamSeries(list.items, examPace.seriesLength, now)
     : getSessionItems(list.items, mode, now);
 
   return items.map((item, index) => {
     const promptAnswer = describePromptAnswer(item, direction);
     // Per card: distinct answers on the graded side, not card count (four
     // cards sharing three translations cannot fill four options), and cloze
-    // cards draw on the list's words rather than the direction's side.
+    // cards draw on the list's words rather than the direction's side. Cards
+    // with authored options always support choice; restatement ones require it.
     const type = getQuestionType(
       mode,
       index,
-      supportsChoice(item, list.items, direction)
+      supportsChoice(item, list.items, direction),
+      promptAnswer.isRestatement
     );
 
     return {
@@ -261,16 +304,29 @@ const hydrateQuestions = (
     // can still be answered: options that lack the expected answer (a cloze
     // question saved as choice before cloze existed, or an edited card)
     // degrade to typed input instead of an unwinnable question. Cloze
-    // questions saved as written stay written.
+    // questions saved as written stay written. A card with authored options
+    // must also show only its own current set (savedOptionsMatchCard): stale
+    // ones are rebuilt from it, and a restatement card, which can never be
+    // typed, gets fresh options whatever was saved.
     const optionsUsable =
       question.type === "choice" &&
-      Boolean(question.options?.includes(promptAnswer.answer));
+      Boolean(question.options?.includes(promptAnswer.answer)) &&
+      savedOptionsMatchCard(item, question.options ?? []);
+    const rebuildChoice =
+      promptAnswer.isRestatement ||
+      (question.type === "choice" && hasAuthoredOptions(item));
+    const options = optionsUsable
+      ? question.options
+      : rebuildChoice
+        ? buildOptions(item, list.items, direction)
+        : undefined;
 
     return [{
       item,
-      type: optionsUsable ? ("choice" as const) : ("written" as const),
-      options: optionsUsable ? question.options : undefined,
-      ...promptAnswer
+      type: options ? ("choice" as const) : ("written" as const),
+      options,
+      ...promptAnswer,
+      ...(question.retry ? { retry: true } : {})
     }];
   });
 };
@@ -302,13 +358,13 @@ const createInitialState = (
   // Exam mode: a run resuming its saved questions keeps its absolute deadline
   // (the clock kept running while away); a fresh or rebuilt series gets the
   // whole budget from now.
-  const examInfo = examInfoFor(list, mode);
-  const deadline = examInfo
+  const examPace = examPaceForRun(list, mode);
+  const deadline = examPace
     ? resolveDeadline({
         savedDeadline: session?.deadline,
         resumesSavedQuestions: savedQuestions.length > 0,
         questionCount: questions.length,
-        secondsPerQuestion: examInfo.secondsPerQuestion,
+        secondsPerQuestion: examPace.secondsPerQuestion,
         now: Date.now()
       })
     : undefined;
@@ -329,7 +385,14 @@ const serializeQuestions = (questions: BuiltQuestion[]) =>
   questions.map((question) => ({
     itemId: question.item.id,
     type: question.type,
-    options: question.options
+    options: question.options,
+    ...(question.retry ? { retry: true } : {})
+  }));
+
+const retryKeys = (questions: BuiltQuestion[]) =>
+  questions.map((question) => ({
+    itemId: question.item.id,
+    retry: question.retry
   }));
 
 export function QuizRunner({
@@ -363,19 +426,20 @@ export function QuizRunner({
   // Direction-aware prompt language: forward prompts are words, reverse
   // prompts are translations. Cloze prompts are sentences that the item's
   // word completes, so they share the word side's language (the bundled
-  // cloze sentences are English in the "English / Hebrew" lists).
+  // cloze sentences are English in the "English / Hebrew" lists). So do
+  // restatement prompts: the sentence and its restatements are one language.
   const promptLang = current
-    ? current.isCloze || sessionDirection !== "reverse"
+    ? current.isCloze || current.isRestatement || sessionDirection !== "reverse"
       ? speechLangs.word
       : speechLangs.translation
     : undefined;
 
   // altAnswers are alternatives for the translation side, so they apply only
   // when the graded answer IS the translation: forward, non-cloze questions.
-  // Reverse and cloze questions grade against item.word, where translation
-  // alternatives must not count.
+  // Reverse, cloze and restatement questions grade against item.word, where
+  // translation alternatives must not count.
   const altAnswersFor = (question: BuiltQuestion) =>
-    sessionDirection === "forward" && !question.isCloze
+    sessionDirection === "forward" && !question.isCloze && !question.isRestatement
       ? question.item.altAnswers
       : undefined;
 
@@ -509,15 +573,21 @@ export function QuizRunner({
       options: current.options
     };
 
+    // A retry's answer is shown but never recorded: the first answer to this
+    // card already went to the SRS and the score.
     setSessionState((value) => ({
       ...value,
-      attempts: [...value.attempts, attempt],
+      attempts: current.retry ? value.attempts : [...value.attempts, attempt],
       feedback: attempt
     }));
   };
 
   // Both ways a run ends (the last "Next", or the exam clock) go through here.
   const finalizePending = () => {
+    if (current?.retry) {
+      return attempts;
+    }
+
     const latestAttempts =
       feedback && !attempts.some((attempt) => attempt.itemId === feedback.itemId)
         ? [...attempts, feedback]
@@ -625,8 +695,11 @@ export function QuizRunner({
     }
 
     const latestAttempts = finalizePending();
+    // Queued on "Next" rather than on "Valider", so that « J'avais raison »
+    // can still clear the miss first.
+    const nextQuestions = queuesRetry ? insertRetry(questions, index, buildRetry()) : questions;
 
-    if (index === questions.length - 1) {
+    if (index === nextQuestions.length - 1) {
       finish(latestAttempts, false);
       return;
     }
@@ -634,7 +707,9 @@ export function QuizRunner({
     setSessionState((value) => ({
       ...value,
       feedback: null,
-      index: value.index + 1,
+      // Same render snapshot as nextQuestions, which was built from it.
+      index: index + 1,
+      questions: nextQuestions,
       selectedAnswer: "",
       typedAnswer: ""
     }));
@@ -656,6 +731,13 @@ export function QuizRunner({
       isCorrect: true
     };
 
+    // A retry is not in `attempts`, and matching it by prompt and answer could
+    // rewrite the card's first, recorded attempt.
+    if (current?.retry) {
+      setSessionState((value) => ({ ...value, feedback: correctedAttempt }));
+      return;
+    }
+
     setSessionState((value) => ({
       ...value,
       attempts: value.attempts.map((attempt) =>
@@ -669,6 +751,24 @@ export function QuizRunner({
       feedback: correctedAttempt
     }));
   };
+
+  // The card comes back later in this session when this answer is a miss.
+  const queuesRetry = Boolean(
+    current &&
+      feedback &&
+      shouldQueueRetry(retryKeys(questions), current.item.id, feedback.isCorrect, mode)
+  );
+
+  // Same card, same question type; choice options are drawn afresh so the
+  // answer is not simply where it was last time.
+  const buildRetry = (): BuiltQuestion => ({
+    ...current,
+    options:
+      current.type === "choice"
+        ? buildOptions(current.item, list.items, sessionDirection)
+        : undefined,
+    retry: true
+  });
 
   if (!current) {
     return (
@@ -729,7 +829,7 @@ export function QuizRunner({
           (feedback.isCorrect
             ? "Correct."
             : `Incorrect. La réponse est ${feedback.correctAnswer}.`),
-        `Question ${index + 1} sur ${questions.length}.`
+        `Question ${index + 1} sur ${questions.length}${current.retry ? ", à revoir" : ""}.`
       ].join(" ")
     : "";
 
@@ -779,19 +879,33 @@ export function QuizRunner({
       </p>
 
       <form className="question-card" onSubmit={handleSubmit}>
+        {current.retry ? (
+          <p className="quiz-retry-badge">
+            <RotateCcw size={14} aria-hidden="true" />
+            À revoir — nouvel essai
+          </p>
+        ) : null}
         <p className="eyebrow">
           {current.isCloze
             ? "Complétez la phrase"
-            : current.type === "choice"
-              ? sessionDirection === "reverse"
-                ? "Choisissez le mot"
-                : "Choisissez la traduction"
-              : sessionDirection === "reverse"
-                ? "Tapez le mot"
-                : "Tapez la traduction"}
+            : current.isRestatement
+              ? "Choisissez la phrase de même sens"
+              : current.type === "choice"
+                ? sessionDirection === "reverse"
+                  ? "Choisissez le mot"
+                  : "Choisissez la traduction"
+                : sessionDirection === "reverse"
+                  ? "Tapez le mot"
+                  : "Tapez la traduction"}
         </p>
         <div className="quiz-prompt">
-          <h2 className={cx(current.isCloze && "cloze-prompt")} dir="auto">
+          <h2
+            className={cx(
+              current.isCloze && "cloze-prompt",
+              current.isRestatement && "restatement-prompt"
+            )}
+            dir="auto"
+          >
             {current.prompt}
           </h2>
           {speechVersion > 0 && promptLang && canSpeak(promptLang) ? (
@@ -809,7 +923,10 @@ export function QuizRunner({
           // chosen. That also makes the whole set one Tab stop, with arrow
           // keys moving between options, instead of four separate stops.
           <div
-            className="choice-grid"
+            className={cx(
+              "choice-grid",
+              current.isRestatement && "choice-grid-sentences"
+            )}
             role="radiogroup"
             aria-label="Réponses proposées"
           >
@@ -918,7 +1035,7 @@ export function QuizRunner({
                 </Button>
               ) : null}
               <Button type="button" onClick={handleNext}>
-                {index === questions.length - 1 ? "Terminer" : "Suivant"}
+                {index === questions.length - 1 && !queuesRetry ? "Terminer" : "Suivant"}
               </Button>
             </>
           )}

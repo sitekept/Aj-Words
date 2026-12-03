@@ -10,12 +10,15 @@ import {
 import { ActivityHeatmap } from "@/components/ActivityHeatmap";
 import { AJWordsScene } from "@/components/AJWordsScene";
 import { BrandLogo } from "@/components/BrandLogo";
+import { EXAM_PICKER_HEADING_ID, ExamPicker } from "@/components/ExamPicker";
 import { FlashcardMode } from "@/components/FlashcardMode";
+import { InstallAppGuide } from "@/components/InstallAppGuide";
 import { ListDetail } from "@/components/ListDetail";
 import { ListFormModal } from "@/components/ListFormModal";
-import { ListLibrary } from "@/components/ListLibrary";
+import { LIBRARY_HEADING_ID, ListLibrary } from "@/components/ListLibrary";
 import { QuizRunner } from "@/components/QuizRunner";
 import { ScoreScreen } from "@/components/ScoreScreen";
+import { SourcesFooter } from "@/components/SourcesFooter";
 import { SyncDeviceModal } from "@/components/SyncDeviceModal";
 import { WordFormModal } from "@/components/WordFormModal";
 import { Button, Modal } from "@/components/ui";
@@ -23,6 +26,8 @@ import { canEditLibrary } from "@/lib/app-mode";
 import { useCloudSync, type CloudSyncStatus } from "@/lib/useCloudSync";
 import { APP_BUILD_LABEL, buildFeedbackUrl } from "@/lib/app-version";
 import { recordActivity } from "@/lib/activity-log";
+import { readExamChoice, writeExamChoice } from "@/lib/exam-choice";
+import { isExamId, type ExamId } from "@/lib/exams";
 import { readQuizDirection, writeQuizDirection } from "@/lib/quiz-preferences";
 import {
   clearQuizSession,
@@ -181,6 +186,13 @@ export function VocabularyApp() {
   const cloudSync = useCloudSync(store);
   const [syncModalOpen, setSyncModalOpen] = useState(false);
   const [selectedListId, setSelectedListId] = useState<string | null>(null);
+  // The exam chosen on the welcome screen (null until chosen), and whether the
+  // student is on the picker to change it. Read with the UI state, after mount.
+  const [exam, setExam] = useState<ExamId | null>(null);
+  const [pickingExam, setPickingExam] = useState(false);
+  // Choosing, changing or cancelling the exam unmounts the focused button, so
+  // focus is handed to the heading of what replaces it once it has rendered.
+  const [pendingFocusId, setPendingFocusId] = useState<string | null>(null);
   // Resolved after mount: buildFeedbackUrl reads navigator.userAgent, so each
   // report arrives already labelled with the build and the browser.
   const [feedbackUrl, setFeedbackUrl] = useState<string | null>(null);
@@ -233,6 +245,16 @@ export function VocabularyApp() {
       : null;
   const hasSelectedList = Boolean(selectedListId);
   const hasWorkspaceSelection = hasSelectedList;
+  // The welcome screen replaces both panels until an exam is chosen, and again
+  // while changing it. An open list wins: `?list=` must land on the list.
+  const showExamPicker = !hasWorkspaceSelection && (!exam || pickingExam);
+  // What the library shows for the chosen exam: its lists, plus the lists that
+  // belong to no exam (« Mes listes »), which the choice never hides.
+  const libraryLists = exam
+    ? visibleLists.filter(
+        (list) => list.exam === exam || !isExamId(list.exam)
+      )
+    : visibleLists;
 
   useEffect(() => {
     if (!store.hydrated || uiHydrated) {
@@ -240,6 +262,23 @@ export function VocabularyApp() {
     }
 
     const preferredListId = readPreferredListId();
+    let chosenExam = readExamChoice();
+    const preferredList = preferredListId
+      ? store.listMap.get(preferredListId)
+      : undefined;
+
+    // Opening a list of the other exam (a `?list=` link, the remembered list)
+    // switches to that exam rather than showing a library without it.
+    if (
+      preferredList &&
+      (canEditLibrary || isPublicListId(preferredList.id)) &&
+      isExamId(preferredList.exam) &&
+      preferredList.exam !== chosenExam
+    ) {
+      chosenExam = preferredList.exam;
+      writeExamChoice(chosenExam);
+    }
+    setExam(chosenExam);
 
     // Same visibility rule as `selectedList`: restoring a list a curated build
     // hides would leave the panel stuck on its loading state.
@@ -260,6 +299,16 @@ export function VocabularyApp() {
   useEffect(() => {
     setFeedbackUrl(buildFeedbackUrl());
   }, []);
+
+  useEffect(() => {
+    if (!pendingFocusId) {
+      return;
+    }
+    document
+      .getElementById(pendingFocusId)
+      ?.focus({ preventScroll: pendingFocusId === EXAM_PICKER_HEADING_ID });
+    setPendingFocusId(null);
+  }, [pendingFocusId]);
 
   // Each list remembers its own quiz direction; refresh it on selection change.
   useEffect(() => {
@@ -315,15 +364,45 @@ export function VocabularyApp() {
   }, []);
 
   const showList = (listId: string) => {
+    // Same rule as on load: a list of the other exam brings its exam along.
+    const list = store.listMap.get(listId);
+    if (list && isExamId(list.exam) && list.exam !== exam) {
+      setExam(list.exam);
+      writeExamChoice(list.exam);
+    }
+    setPickingExam(false);
     setSelectedListId(listId);
     setView("list");
     writePreferredListId(listId);
   };
 
   const goHome = () => {
+    setPickingExam(false);
     setSelectedListId(null);
     setView("home");
     writePreferredListId(null);
+  };
+
+  const chooseExam = (nextExam: ExamId) => {
+    setExam(nextExam);
+    writeExamChoice(nextExam);
+    goHome();
+    window.scrollTo({ top: 0 });
+    setPendingFocusId(LIBRARY_HEADING_ID);
+  };
+
+  // « Changer d'examen » sits below the heatmap: on a phone the picker would
+  // otherwise open already scrolled past its heading.
+  const changeExam = () => {
+    goHome();
+    setPickingExam(true);
+    window.scrollTo({ top: 0 });
+    setPendingFocusId(EXAM_PICKER_HEADING_ID);
+  };
+
+  const cancelExamChange = () => {
+    goHome();
+    setPendingFocusId(LIBRARY_HEADING_ID);
   };
 
   const openList = (listId: string) => {
@@ -469,6 +548,17 @@ export function VocabularyApp() {
     );
   }
 
+  const appFooter = (
+    <footer className="app-footer">
+      <span>Version {APP_BUILD_LABEL}</span>
+      {feedbackUrl ? (
+        <a href={feedbackUrl}>
+          <MessageSquare size={14} aria-hidden="true" /> Donner mon avis
+        </a>
+      ) : null}
+    </footer>
+  );
+
   return (
     <div className="app-shell">
       <a className="skip-link" href="#workspace">
@@ -529,181 +619,193 @@ export function VocabularyApp() {
         makePairingLink={cloudSync.makePairingLink}
       />
 
-      <main
-        id="workspace"
-        tabIndex={-1}
-        className={`workspace ${hasWorkspaceSelection ? "has-selection" : ""}`}
-      >
-        <aside className="library-panel">
-          <ActivityHeatmap refreshToken={activityVersion} />
-          <ListLibrary
-            canEdit={canEditLibrary}
+      {showExamPicker ? (
+        <main id="workspace" tabIndex={-1} className="workspace exam-home">
+          <ExamPicker
+            currentExam={exam}
             lists={visibleLists}
-            selectedListId={selectedListId}
-            onCreate={() => setListFormState({ mode: "create" })}
-            onDelete={deleteList}
-            onEdit={(list) => setListFormState({ mode: "edit", list })}
-            onSelect={openList}
+            onChoose={chooseExam}
+            onCancel={exam && pickingExam ? cancelExamChange : undefined}
           />
-          {/* Deliberately in the library panel rather than the welcome panel:
-              below 760px the welcome panel is display:none, so anything put
-              there would never reach a phone. */}
-          <footer className="app-footer">
-            <span>Version {APP_BUILD_LABEL}</span>
-            {feedbackUrl ? (
-              <a href={feedbackUrl}>
-                <MessageSquare size={14} aria-hidden="true" /> Donner mon avis
-              </a>
-            ) : null}
-          </footer>
-        </aside>
-
-        <section className="workspace-panel">
-          {!hasWorkspaceSelection ? (
-            <section className="welcome-panel" aria-labelledby="welcome-title">
-              <div className="welcome-copy">
-                <p className="eyebrow">AJ Words</p>
-                <h1 id="welcome-title">
-                  Apprenez vos mots avec rythme et concentration
-                </h1>
-                {/* The welcome panel is the one place a creation path survived
-                    the curated-library lockdown: the topbar button was gated,
-                    this one was not, and it shipped live to production. It is
-                    display:none below 760px, so it hid from the mobile specs
-                    too. Gate the copy with it — promising "créez vos listes"
-                    to a tester who cannot is the same hollow offer. */}
-                <p>
-                  {canEditLibrary
-                    ? "Créez vos listes de vocabulaire, révisez-les en cartes mémo et testez votre mémoire. Tout reste sur votre appareil."
-                    : "Choisissez une liste, révisez-la en cartes mémo et testez votre mémoire. Tout reste sur votre appareil."}
-                </p>
-                <div className="welcome-actions">
-                  {canEditLibrary ? (
-                    <Button
-                      icon={<Plus size={18} />}
-                      onClick={() => setListFormState({ mode: "create" })}
-                    >
-                      Créer une liste
-                    </Button>
-                  ) : null}
-                  <span className="welcome-metric">
-                    <strong>{visibleLists.length}</strong>
-                    {canEditLibrary
-                      ? visibleLists.length <= 1
-                        ? " liste enregistrée"
-                        : " listes enregistrées"
-                      : visibleLists.length <= 1
-                        ? " liste disponible"
-                        : " listes disponibles"}
-                  </span>
-                </div>
-              </div>
-              <AJWordsScene />
-            </section>
-          ) : null}
-
-          {hasSelectedList && !selectedList ? (
-            <section className="detail" aria-labelledby="list-loading-title">
-              <div className="empty-state">
-                <h2 id="list-loading-title">Chargement de la liste</h2>
-              </div>
-            </section>
-          ) : null}
-
-          {selectedList && view === "list" ? (
-            <ListDetail
+          <div className="exam-home-foot">
+            <SourcesFooter exam={exam} />
+            {appFooter}
+          </div>
+        </main>
+      ) : (
+        <main
+          id="workspace"
+          tabIndex={-1}
+          className={`workspace ${hasWorkspaceSelection ? "has-selection" : ""}`}
+        >
+          <aside className="library-panel">
+            <ActivityHeatmap refreshToken={activityVersion} />
+            <ListLibrary
               canEdit={canEditLibrary}
-              direction={quizDirection}
-              list={selectedList}
-              onAddWord={() => openAddWord(selectedList.id)}
-              onBack={goHome}
-              onDeleteList={() => deleteList(selectedList.id)}
-              onDeleteWord={(itemId) => deleteWord(selectedList.id, itemId)}
-              onDirectionChange={changeQuizDirection}
-              onEditList={() => setListFormState({ mode: "edit", list: selectedList })}
-              onEditWord={(item) => {
-                setWordFormListId(selectedList.id);
-                setEditingWord(item);
-                setWordFormSession((session) => session + 1);
-                setWordFormOpen(true);
-              }}
-              onResetProgress={() => setResetProgressList(selectedList)}
-              onReviewTest={reviewTest}
-              onStartFlashcards={() => startFlashcards(selectedList)}
-              onStartQuiz={startQuiz}
+              exam={exam}
+              lists={libraryLists}
+              selectedListId={selectedListId}
+              onChangeExam={changeExam}
+              onCreate={() => setListFormState({ mode: "create" })}
+              onDelete={deleteList}
+              onEdit={(list) => setListFormState({ mode: "edit", list })}
+              onSelect={openList}
             />
-          ) : null}
+            {/* Deliberately in the library panel rather than the welcome panel:
+                below 760px the welcome panel is display:none, so anything put
+                there would never reach a phone. */}
+            <SourcesFooter exam={exam} />
+            {appFooter}
+          </aside>
 
-          {selectedList && view === "flashcards" ? (
-            <FlashcardMode
-              initialIndex={flashcardInitialIndex}
-              list={selectedList}
-              onAssess={(itemId, outcome) => {
-                store.recordFlashcardProgress(selectedList.id, itemId, outcome);
-                logActivity(1);
-              }}
-              onBack={() => setView("list")}
-              onPositionChange={(nextIndex) =>
-                writeFlashcardPosition(selectedList.id, nextIndex)
-              }
-              onUndo={(snapshot) => {
-                store.undoFlashcardAssessment(selectedList.id, snapshot);
-                logActivity(-1);
-              }}
-            />
-          ) : null}
+          <section className="workspace-panel">
+            {!hasWorkspaceSelection ? (
+              <section className="welcome-panel" aria-labelledby="welcome-title">
+                <div className="welcome-copy">
+                  <p className="eyebrow">AJ Words</p>
+                  <h1 id="welcome-title">
+                    Apprenez vos mots avec rythme et concentration
+                  </h1>
+                  {/* The welcome panel is the one place a creation path survived
+                      the curated-library lockdown: the topbar button was gated,
+                      this one was not, and it shipped live to production. It is
+                      display:none below 760px, so it hid from the mobile specs
+                      too. Gate the copy with it — promising "créez vos listes"
+                      to a tester who cannot is the same hollow offer. */}
+                  <p>
+                    {canEditLibrary
+                      ? "Créez vos listes de vocabulaire, révisez-les en cartes mémo et testez votre mémoire. Tout reste sur votre appareil."
+                      : "Choisissez une liste, révisez-la en cartes mémo et testez votre mémoire. Tout reste sur votre appareil."}
+                  </p>
+                  <div className="welcome-actions">
+                    {canEditLibrary ? (
+                      <Button
+                        icon={<Plus size={18} />}
+                        onClick={() => setListFormState({ mode: "create" })}
+                      >
+                        Créer une liste
+                      </Button>
+                    ) : null}
+                    <span className="welcome-metric">
+                      <strong>{libraryLists.length}</strong>
+                      {canEditLibrary
+                        ? libraryLists.length <= 1
+                          ? " liste enregistrée"
+                          : " listes enregistrées"
+                        : libraryLists.length <= 1
+                          ? " liste disponible"
+                          : " listes disponibles"}
+                    </span>
+                  </div>
+                  <InstallAppGuide />
+                </div>
+                <AJWordsScene />
+              </section>
+            ) : null}
 
-          {selectedList && view === "quiz" ? (
-            <QuizRunner
-              direction={quizDirection}
-              initialSession={quizInitialSession}
-              list={selectedList}
-              mode={quizMode}
-              onAttemptFinalized={(attempt) => {
-                store.recordQuizProgress(selectedList.id, [attempt]);
-                logActivity(1);
-              }}
-              onBack={() => setView("list")}
-              onFinish={(attempts, outcome) => {
-                clearQuizSession(selectedList.id, quizMode);
-                // A timed run abandoned with « Retour » and reopened after its
-                // deadline has no answer at all: it is not a result, so it is
-                // not written to the history as a 0 %.
-                if (attempts.length > 0) {
-                  store.addTestHistory(selectedList.id, {
-                    attempts,
-                    mode: quizMode,
-                    unanswered: outcome.unanswered
-                  });
+            {hasSelectedList && !selectedList ? (
+              <section className="detail" aria-labelledby="list-loading-title">
+                <div className="empty-state">
+                  <h2 id="list-loading-title">Chargement de la liste</h2>
+                </div>
+              </section>
+            ) : null}
+
+            {selectedList && view === "list" ? (
+              <ListDetail
+                canEdit={canEditLibrary}
+                direction={quizDirection}
+                list={selectedList}
+                onAddWord={() => openAddWord(selectedList.id)}
+                onBack={goHome}
+                onDeleteList={() => deleteList(selectedList.id)}
+                onDeleteWord={(itemId) => deleteWord(selectedList.id, itemId)}
+                onDirectionChange={changeQuizDirection}
+                onEditList={() => setListFormState({ mode: "edit", list: selectedList })}
+                onEditWord={(item) => {
+                  setWordFormListId(selectedList.id);
+                  setEditingWord(item);
+                  setWordFormSession((session) => session + 1);
+                  setWordFormOpen(true);
+                }}
+                onResetProgress={() => setResetProgressList(selectedList)}
+                onReviewTest={reviewTest}
+                onStartFlashcards={() => startFlashcards(selectedList)}
+                onStartQuiz={startQuiz}
+              />
+            ) : null}
+
+            {selectedList && view === "flashcards" ? (
+              <FlashcardMode
+                initialIndex={flashcardInitialIndex}
+                list={selectedList}
+                onAssess={(itemId, outcome) => {
+                  store.recordFlashcardProgress(selectedList.id, itemId, outcome);
+                  logActivity(1);
+                }}
+                onBack={() => setView("list")}
+                onPositionChange={(nextIndex) =>
+                  writeFlashcardPosition(selectedList.id, nextIndex)
                 }
-                setQuizAttempts(attempts);
-                setQuizOutcome(outcome);
-                setQuizInitialSession(null);
-                setView("score");
-              }}
-              onSessionChange={writeQuizSession}
-            />
-          ) : null}
+                onUndo={(snapshot) => {
+                  store.undoFlashcardAssessment(selectedList.id, snapshot);
+                  logActivity(-1);
+                }}
+              />
+            ) : null}
 
-          {selectedList && view === "score" ? (
-            <ScoreScreen
-              list={selectedList}
-              mode={quizMode}
-              attempts={quizAttempts}
-              unanswered={quizOutcome.unanswered}
-              timedOut={quizOutcome.timedOut}
-              onBack={() => setView("list")}
-              onRepeat={() => {
-                clearQuizSession(selectedList.id, quizMode);
-                setQuizAttempts([]);
-                setQuizOutcome({ unanswered: 0, timedOut: false });
-                setQuizInitialSession(null);
-                setView("quiz");
-              }}
-            />
-          ) : null}
-        </section>
-      </main>
+            {selectedList && view === "quiz" ? (
+              <QuizRunner
+                direction={quizDirection}
+                initialSession={quizInitialSession}
+                list={selectedList}
+                mode={quizMode}
+                onAttemptFinalized={(attempt) => {
+                  store.recordQuizProgress(selectedList.id, [attempt]);
+                  logActivity(1);
+                }}
+                onBack={() => setView("list")}
+                onFinish={(attempts, outcome) => {
+                  clearQuizSession(selectedList.id, quizMode);
+                  // A timed run abandoned with « Retour » and reopened after its
+                  // deadline has no answer at all: it is not a result, so it is
+                  // not written to the history as a 0 %.
+                  if (attempts.length > 0) {
+                    store.addTestHistory(selectedList.id, {
+                      attempts,
+                      mode: quizMode,
+                      unanswered: outcome.unanswered
+                    });
+                  }
+                  setQuizAttempts(attempts);
+                  setQuizOutcome(outcome);
+                  setQuizInitialSession(null);
+                  setView("score");
+                }}
+                onSessionChange={writeQuizSession}
+              />
+            ) : null}
+
+            {selectedList && view === "score" ? (
+              <ScoreScreen
+                list={selectedList}
+                mode={quizMode}
+                attempts={quizAttempts}
+                unanswered={quizOutcome.unanswered}
+                timedOut={quizOutcome.timedOut}
+                onBack={() => setView("list")}
+                onRepeat={() => {
+                  clearQuizSession(selectedList.id, quizMode);
+                  setQuizAttempts([]);
+                  setQuizOutcome({ unanswered: 0, timedOut: false });
+                  setQuizInitialSession(null);
+                  setView("quiz");
+                }}
+              />
+            ) : null}
+          </section>
+        </main>
+      )}
 
       <ListFormModal
         open={Boolean(listFormState)}

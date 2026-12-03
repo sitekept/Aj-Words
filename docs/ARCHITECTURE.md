@@ -117,7 +117,7 @@ through small helpers (`readPreferredListId`/`writePreferredListId`,
 
 ## 5. Builtin lists and copy-on-write
 
-> **Current state:** the bundle ships **13 lists / 613 cards** for two exams (see
+> **Current state:** the bundle ships **17 lists / 617 cards** for two exams (see
 > [§5.2](#52-exams-and-the-library-sections)), so builtin lists are live. The old
 > starter list was retired (its id is among the tombstones of
 > [§5.1](#51-retired-builtin-lists)). The bundle is authored **only** by editing
@@ -179,7 +179,7 @@ are a second, nastier resurrection route.
 
 | Check | Catches | Why the other one is not enough |
 | --- | --- | --- |
-| `RETIRED_BUILTIN_IDS` (23 ids) | Any stored state for a list that was once bundled, including a full-content copy restored from a backup | The shape check waves a full-content restore straight through |
+| `RETIRED_BUILTIN_IDS` (36 ids) | Any stored state for a list that was once bundled, including a full-content copy restored from a backup | The shape check waves a full-content restore straight through |
 | Shape: every card has neither word nor translation | Orphaned overlays whose ids were never enumerated | Enumeration missed 3 ids once already (`d207199` → `77298ec`) |
 
 The id set is a **permanent tombstone list**: never remove an entry, and append to it
@@ -339,7 +339,10 @@ flowchart TD
   DUE --> SO["sort most-overdue first, getAdaptivePriority tiebreak"]
   SH --> QT["per index: getQuestionType"]
   SO --> QT
-  QT --> CH{"choice and ≥ 4 distinct answers?"}
+  QT --> AU{"≥ 3 authored distractors?"}
+  AU -- "yes, restatement" --> AOPT["always choice: word + 3 authored"]
+  AU -- "yes, gap-fill" --> CH
+  AU -- no --> CH{"choice and ≥ 4 distinct answers?"}
   CH -- yes --> OPT["buildOptions: 1 correct + 3 distractors"]
   CH -- no --> WR["written"]
 ```
@@ -361,10 +364,47 @@ flowchart TD
   ([`lib/relation-tags.ts`](../lib/relation-tags.ts)) last, since same-relation connectors
   are near-synonyms and would show two correct answers. Part-of-speech tags do not count
   as relations.
+- **Authored options and restatement** — a card carrying at least three usable
+  hand-written `distractors` (`authoredDistractors`: trimmed, distinct, never the answer,
+  compared folded) has **authored options**: its choice question is `word` plus three of
+  them, shuffled, with nothing drawn from other cards, so `supportsChoice` holds whatever
+  the list size; it is always asked `translation` → `word`, like a gap-fill. A gap-fill
+  card with authored options keeps its blank display. A **non-cloze** card with authored
+  options is a **restatement** card (`isRestatementItem`): `translation` is the original
+  sentence, `word` the one that keeps its meaning. It is **choice-only in every mode** —
+  typing a sentence is not the exercise — including `written`, its retries and a resumed
+  session. On resume, `hydrateQuestions` keeps saved options only if they contain the
+  answer and, for a card with authored options, all come from its current `word` +
+  authored distractors (`savedOptionsMatchCard`, so a distractor edited in the bundle
+  does not linger); otherwise it rebuilds them, never degrading a restatement card to
+  written. Its eyebrow is « Choisissez la phrase de même sens » and its options are laid
+  out one full-width sentence per row. The rule is the **card shape, not
+  `list.section`**: one predicate drives the choice-only rule, the eyebrow and the
+  flashcard faces, and it holds for lists without a section. Restatement answers are
+  never distractors for other cards. `ListDetail` hides « Quiz écrit » and the direction
+  toggle on a choice-only list, decided from the cards (every card restatement-shaped)
+  with the same predicate as `QuizRunner`, never from `section`; every other mode stays
+  available. `lib/builtin-vocabulary.test.ts` ties the two together for the bundle: a
+  non-cloze card with distractors only in a `restatement` list, every card of a
+  `restatement` list restatement-shaped, and every distractor usable by
+  `authoredDistractors`.
 - **Grading** — answers are compared after `normalizeAnswer` /
   `lib/answer-matching.ts`: trim, lowercase, diacritic and Hebrew-niqqud folding, Hebrew
   final letters folded to regular forms (ך→כ, ם→מ, ן→נ, ף→פ, ץ→צ), comma/slash
   alternatives, small-typo tolerance.
+- **In-session retry ([`lib/quiz-retry.ts`](../lib/quiz-retry.ts), pure)** — in the
+  practice modes (`written`, `choice`, `mixed`, `full-review`), a missed card is asked
+  again `RETRY_GAP` (3) questions later, or at the end when fewer remain, at most
+  `MAX_RETRIES_PER_ITEM` (2) times per session. FSRS brings a miss back the next day at
+  the earliest; the retry rehearses the correction while it is fresh. It is queued on
+  « Suivant », not on « Valider », so « J'avais raison » can clear the miss first, and a
+  miss on the last question turns « Terminer » into « Suivant ». A retry is **practice
+  only**: it is not added to `attempts`, never reaches `onAttemptFinalized` (no SRS
+  update, no activity), and is absent from the score and `testHistory` — a correct retry
+  must not undo the miss it rehearses. It keeps the card's question type, with choice
+  options drawn afresh, shows an « À revoir » badge, and is saved in the session as
+  `QuizSessionQuestion.retry` so a reload resumes on it. `test` and `exam` never retry:
+  they are graded like the real thing, and the exam has a fixed length and time budget.
 
 Progress is recorded **per finalized attempt** (`onAttemptFinalized` →
 `recordQuizProgress`), and an in-progress session is persisted via
@@ -376,10 +416,16 @@ per-question review, and a words-to-review list.
 
 ### Chrono examen (`exam` mode)
 
-Offered by `ListDetail` only when the list has an `exam`. The series is built by
-`getExamSeries`: `EXAMS[exam].seriesLength` questions, the SRS-ordered pool first and the
-rest of the list by priority after it, so a list with two cards due still gets a full
-series. The time budget is the question count × `secondsPerQuestion`.
+Offered by `ListDetail` only when the list has an `exam`. The pace comes from
+`examPaceFor(exam, section)` ([`lib/exams.ts`](../lib/exams.ts), pure): the official pace
+of the list's section when it differs from the exam's (`SECTION_PACES`: an Amirnet
+restatement section is 3 questions in 6 minutes, so a series of 3 at 120 s each), the exam
+default in `EXAMS` otherwise (Amirnet 8 × 60 s — sentence completion is 4 questions in
+4 minutes — and YAEL 22 × 55 s, every section alike since YAEL mixes its question types in
+one timed series). The series is built by `getExamSeries`: `seriesLength` questions, the
+SRS-ordered pool first and the rest of the list by priority after it, so a list with two
+cards due still gets a full series. The time budget is the question count ×
+`secondsPerQuestion`.
 
 The countdown ([`lib/exam-timer.ts`](../lib/exam-timer.ts), pure) is driven by an
 **absolute deadline** (epoch ms) saved in the quiz session (`QuizSessionState.deadline`).
@@ -398,11 +444,16 @@ turns urgent in the last minute; the polite live region announces only that and 
 swipe deck:
 
 - **Swipe right → `mastered`, swipe left → `learning`** (threshold `SWIPE_THRESHOLD`),
-  with the same outcomes available as buttons. Tapping flips the card.
+  with the same outcomes available as buttons. Tapping (or clicking) the card flips it.
+  The stage takes pointer capture only once a gesture has moved past 8 px: capturing on
+  pointerdown retargeted the pointerup, so the click landed on the stage and the card
+  button never flipped. A drag suppresses the click that follows its release.
 - Each assessment calls back into `recordFlashcardProgress`.
 - The **resume index** is persisted per list under `ajwords.v1.flashcards` and restored
   when the mode is entered, so a long deck can be studied across sessions.
 - A **gap-fill** card is shown the other way round, like its quiz question: the sentence with its blank on the front, the word and its meaning (`note`) on the back.
+- A **restatement** card turns the same way: the original sentence (`translation`) on the front, the restatement (`word`) and its `note` on the back. Its distractors are not shown.
+- Sentence cards (gap-fill, restatement) grow with their text: with `.flashcard-sentences` both faces share the card's single grid cell instead of being absolutely positioned in a fixed 360px box.
 - Honors `prefers-reduced-motion` (skips the exit animation delay).
 
 ## 10. Import and export (removed)
@@ -547,6 +598,8 @@ Two independent layers:
   progress), `exam-mode` (« Chrono examen » offered only on exam lists, four-option
   gap-fill, time-up records only answered questions, reload resumes with the time
   left, late answers refused, urgent countdown, gap-fill flashcard faces),
+  `quiz-retry` (a missed card comes back in the same session, survives a reload, and
+  is neither scored nor recorded twice; the override clears it; `test` never retries),
   `no-import-export` (no import/export/share path in the authoring build; a legacy
   `#share=` link is inert), `session-reload` (mid-quiz resume), `offline` (SW caches
   serve the shell with the network cut), `heatmap` (a finished quiz fills the

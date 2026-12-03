@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   EXAMS,
   EXAM_IDS,
+  examPaceFor,
   groupListsByExam,
   isExamId,
   normalizeExamId
@@ -60,4 +61,45 @@ test("groupListsByExam omits empty groups and handles no lists", () => {
     groupListsByExam([{ id: "y", exam: "yael" as const }]).map((group) => group.exam),
     ["yael"]
   );
+});
+
+test("examPaceFor gives Amirnet restatement its official pace: 3 questions, 120 s each", () => {
+  assert.deepEqual(examPaceFor("amirnet", "restatement"), {
+    secondsPerQuestion: 120,
+    seriesLength: 3
+  });
+});
+
+test("examPaceFor keeps the exam default for every other section", () => {
+  for (const section of ["vocabulary", "connectors", "completion"] as const) {
+    assert.deepEqual(examPaceFor("amirnet", section), {
+      secondsPerQuestion: EXAMS.amirnet.secondsPerQuestion,
+      seriesLength: EXAMS.amirnet.seriesLength
+    });
+  }
+  assert.equal(examPaceFor("amirnet", "completion").secondsPerQuestion, 60);
+  for (const section of ["vocabulary", "connectors", "completion", "restatement"] as const) {
+    assert.deepEqual(examPaceFor("yael", section), {
+      secondsPerQuestion: EXAMS.yael.secondsPerQuestion,
+      seriesLength: EXAMS.yael.seriesLength
+    });
+  }
+});
+
+test("examPaceFor falls back to the exam default without a section", () => {
+  for (const id of EXAM_IDS) {
+    for (const section of [undefined, null]) {
+      assert.deepEqual(examPaceFor(id, section), {
+        secondsPerQuestion: EXAMS[id].secondsPerQuestion,
+        seriesLength: EXAMS[id].seriesLength
+      });
+    }
+  }
+});
+
+test("examPaceFor returns a copy, never the shared registry entry", () => {
+  const pace = examPaceFor("yael");
+  pace.seriesLength = 1;
+  assert.equal(EXAMS.yael.seriesLength, 22);
+  assert.equal(examPaceFor("yael").seriesLength, 22);
 });
