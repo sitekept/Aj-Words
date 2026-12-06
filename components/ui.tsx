@@ -180,7 +180,7 @@ export function Modal({ open, title, children, footer, onClose }: ModalProps) {
   );
 
   // Portal to the body so the modal escapes any local stacking context (e.g.
-  // the daily-goal modal opened from the heatmap inside the library panel).
+  // a modal opened from deep inside the library panel).
   return typeof document !== "undefined"
     ? createPortal(overlay, document.body)
     : overlay;

@@ -4,7 +4,7 @@
  * trapped inside it, the background is inert, Escape closes, and focus returns
  * to whatever opened it.
  *
- * Each modal has different content (text fields, a number field), so each is checked rather than trusting the primitive alone.
+ * Each modal has different content, so each is checked rather than trusting the primitive alone.
  */
 import { expect, test, type Page } from "@playwright/test";
 import { createListWithTerms, gotoHome, type WordPair } from "./helpers";
@@ -94,18 +94,4 @@ test("word form modal is keyboard-isolated and restores focus", async ({
   // This modal must keep a closed focus cycle.
   await expectTabTrapped(page);
   await expectEscapeRestores(page, "Ajouter un mot");
-});
-
-test("daily goal modal is keyboard-isolated and restores focus", async ({
-  page
-}) => {
-  await gotoHome(page);
-
-  const trigger = page.getByRole("button", { name: /objectif quotidien/ });
-  const triggerName = (await trigger.getAttribute("aria-label")) ?? "";
-  await trigger.click();
-
-  await expectIsolated(page);
-  await expectTabTrapped(page);
-  await expectEscapeRestores(page, triggerName);
 });

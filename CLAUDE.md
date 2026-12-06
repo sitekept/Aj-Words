@@ -197,7 +197,7 @@ Two reasons it is a flag and not a deletion: the maintainer needs the editing UI
 ## Horizon 3 modules (differentiators)
 
 - `lib/fsrs.ts` — FSRS-5 scheduler (pure). Drives `dueAt` only; `box` stays the mastery scale. See the ADR in `docs/ARCHITECTURE.md` §7.
-- `lib/activity-log.ts` + `lib/daily-goal.ts` — global daily-review journal (`ajwords.v1.activityLog`) and opt-in goal (`ajwords.v1.dailyGoal`), same pattern as `lib/quiz-preferences.ts`. Fed from `VocabularyApp` callbacks (quiz attempt + flashcard swipe log +1; undo logs −1). **No streak is stored** — it is recomputed with forgiveness in `lib/stats.ts` (`activityStreak`/`activityHeatmap`). `components/ActivityHeatmap.tsx` renders it, in the **library panel** so it shows on the desktop sidebar and the mobile home.
+- The activity heatmap and daily goal (`ActivityHeatmap`, `lib/activity-log.ts`, `lib/daily-goal.ts`) were **removed in Dec 2026** at the maintainer's request: the library panel shows only the lists. Devices that used them keep the inert keys `ajwords.v1.activityLog` / `ajwords.v1.dailyGoal`; nothing reads them. Don't reintroduce a review journal without asking.
 - `lib/exams.ts` + `lib/exam-timer.ts` + `lib/relation-tags.ts` — the exam library; see **Exams** and **Quiz engine**.
 
 ## Cloud sync (optional, opt-in)
@@ -213,7 +213,7 @@ Off by default. `lib/supabase-client.ts` `isCloudEnabled()` gates the whole feat
 
 - `components/InstallAppGuide.tsx` is « Ajouter l’app sur votre téléphone » in the hero (the `ExamPicker` intro and the desktop welcome panel): a closed `<details>` with Safari (iPhone) and Chrome (Android) steps, the tab preselected from the user agent, hidden by CSS under `display-mode: standalone`. Its step labels mirror the browsers' own menu wording — re-check them when iOS/Chrome rename those entries.
 - `components/AJWordsScene.tsx` is the welcome-screen CSS visual. Keep it dependency-light and honor `prefers-reduced-motion`.
-- `components/ui.tsx` holds the shared design-system primitives (`Button`, `IconButton`, `Modal`, `TextField`, and the `cx` class-name helper) — reuse these rather than hand-rolling buttons/inputs. `Modal` **portals to `document.body`**, so it renders above any local stacking context (e.g. opened from the heatmap deep in the library panel).
+- `components/ui.tsx` holds the shared design-system primitives (`Button`, `IconButton`, `Modal`, `TextField`, and the `cx` class-name helper) — reuse these rather than hand-rolling buttons/inputs. `Modal` **portals to `document.body`**, so it renders above any local stacking context (e.g. opened from deep inside the library panel).
 - `next.config.ts` defines `allowedDevOrigins` (private-network ranges for phone testing), security headers, and explicit no-cache headers for `/sw.js`. Its `script-src` adds `'unsafe-eval'` **in development only** (`NODE_ENV === "development"`): React Refresh evaluates code as a string, so without it `npm run dev` dies on an `EvalError` and never hydrates — the page just sits on the loading screen. Never let that keyword reach the production CSP; check with `curl -sI http://localhost:3000/ | grep -i content-security` after `npm run build && npm run start`.
 - `package.json` has a PostCSS override because Next pins a vulnerable transitive version; verify `npm audit` when touching framework dependencies.
 - `eslint.config.mjs` disables `react-hooks/set-state-in-effect` — the store's hydration pattern depends on setting state inside effects.
