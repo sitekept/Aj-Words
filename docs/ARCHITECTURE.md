@@ -92,8 +92,6 @@ All types are defined in [`types/vocabulary.ts`](../types/vocabulary.ts).
 | `ajwords.v1.flashcards` | `{ [listId]: { nextIndex, updatedAt } }` — per-list flashcard resume position | `VocabularyApp` |
 | `ajwords.v1.quizSessions` | `{ [listId:mode]: QuizSessionState }` — in-progress quiz, resumed after reload; exam runs also store their absolute `deadline` | `lib/quiz-session-storage.ts` |
 | `ajwords.v1.quizPrefs` | `{ [listId]: { direction } }` — per-list quiz direction | `lib/quiz-preferences.ts` |
-| `ajwords.v1.activityLog` | `{ "YYYY-MM-DD": { reviews } }` — global daily review counts (heatmap + goal) | `lib/activity-log.ts` |
-| `ajwords.v1.dailyGoal` | `{ enabled, target }` — opt-in daily review goal | `lib/daily-goal.ts` |
 
 ## 4. State and persistence
 
@@ -513,7 +511,6 @@ Still present, on purpose:
 | `ProgressSummary.tsx` | Mastered/learning/new breakdown for a list. |
 | `StatusBadge.tsx` | Small badge rendering a word's status. |
 | `TestHistory.tsx` | Past test entries with a "review" action. |
-| `ActivityHeatmap.tsx` | Home/library activity heatmap fed by `lib/activity-log.ts`, plus the opt-in daily goal. |
 | `BrandLogo.tsx` | The AJ Words mark. |
 | `ui.tsx` | Design-system primitives: `Button`, `IconButton`, `Modal` (portaled to `document.body`), `TextField`, and the `cx` class-name helper. |
 | `AJWordsScene.tsx` | Dependency-light CSS welcome visual (a floating card stack). Honors reduced-motion without WebGL. |
@@ -602,8 +599,7 @@ Two independent layers:
   is neither scored nor recorded twice; the override clears it; `test` never retries),
   `no-import-export` (no import/export/share path in the authoring build; a legacy
   `#share=` link is inert), `session-reload` (mid-quiz resume), `offline` (SW caches
-  serve the shell with the network cut), `heatmap` (a finished quiz fills the
-  activity heatmap; the opt-in daily goal), `reset-progress`, `feedback`,
+  serve the shell with the network cut), `reset-progress`, `feedback`,
   `modal-a11y`, and `curated-library` (curated build only: exam sections, bundled
   lists, progress overlays, no editing paths).
 

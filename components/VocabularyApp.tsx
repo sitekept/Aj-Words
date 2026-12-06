@@ -7,7 +7,6 @@ import {
   Plus,
   Smartphone
 } from "lucide-react";
-import { ActivityHeatmap } from "@/components/ActivityHeatmap";
 import { AJWordsScene } from "@/components/AJWordsScene";
 import { BrandLogo } from "@/components/BrandLogo";
 import { EXAM_PICKER_HEADING_ID, ExamPicker } from "@/components/ExamPicker";
@@ -25,7 +24,6 @@ import { Button, Modal } from "@/components/ui";
 import { canEditLibrary } from "@/lib/app-mode";
 import { useCloudSync, type CloudSyncStatus } from "@/lib/useCloudSync";
 import { APP_BUILD_LABEL, buildFeedbackUrl } from "@/lib/app-version";
-import { recordActivity } from "@/lib/activity-log";
 import { readExamChoice, writeExamChoice } from "@/lib/exam-choice";
 import { isExamId, type ExamId } from "@/lib/exams";
 import { readQuizDirection, writeQuizDirection } from "@/lib/quiz-preferences";
@@ -215,18 +213,10 @@ export function VocabularyApp() {
   const [quizInitialSession, setQuizInitialSession] =
     useState<QuizSessionState | null>(null);
   const [flashcardInitialIndex, setFlashcardInitialIndex] = useState(0);
-  const [activityVersion, setActivityVersion] = useState(0);
   // The list whose progress is about to be wiped, held until confirmed.
   const [resetProgressList, setResetProgressList] = useState<WordList | null>(
     null
   );
-
-  // Log a review (or an undo, delta -1) to the activity journal and refresh the
-  // heatmap. The timestamp is captured here, at the call site.
-  const logActivity = (delta: number) => {
-    recordActivity(delta, new Date().toISOString());
-    setActivityVersion((version) => version + 1);
-  };
 
   // A curated build shows the bundled library only. Local lists left in storage
   // by an earlier build (the old demo list, a list made before the library was
@@ -391,8 +381,8 @@ export function VocabularyApp() {
     setPendingFocusId(LIBRARY_HEADING_ID);
   };
 
-  // « Changer d'examen » sits below the heatmap: on a phone the picker would
-  // otherwise open already scrolled past its heading.
+  // « Changer d'examen » can sit far down the library on a phone: the picker
+  // would otherwise open already scrolled past its heading.
   const changeExam = () => {
     goHome();
     setPickingExam(true);
@@ -639,7 +629,6 @@ export function VocabularyApp() {
           className={`workspace ${hasWorkspaceSelection ? "has-selection" : ""}`}
         >
           <aside className="library-panel">
-            <ActivityHeatmap refreshToken={activityVersion} />
             <ListLibrary
               canEdit={canEditLibrary}
               exam={exam}
@@ -741,7 +730,6 @@ export function VocabularyApp() {
                 list={selectedList}
                 onAssess={(itemId, outcome) => {
                   store.recordFlashcardProgress(selectedList.id, itemId, outcome);
-                  logActivity(1);
                 }}
                 onBack={() => setView("list")}
                 onPositionChange={(nextIndex) =>
@@ -749,7 +737,6 @@ export function VocabularyApp() {
                 }
                 onUndo={(snapshot) => {
                   store.undoFlashcardAssessment(selectedList.id, snapshot);
-                  logActivity(-1);
                 }}
               />
             ) : null}
@@ -762,7 +749,6 @@ export function VocabularyApp() {
                 mode={quizMode}
                 onAttemptFinalized={(attempt) => {
                   store.recordQuizProgress(selectedList.id, [attempt]);
-                  logActivity(1);
                 }}
                 onBack={() => setView("list")}
                 onFinish={(attempts, outcome) => {
