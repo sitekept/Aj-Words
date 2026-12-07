@@ -302,36 +302,31 @@ export function VocabularyApp() {
         (list) => list.exam === exam || !isExamId(list.exam)
       )
     : visibleLists;
+  // The mock exams are cut from the bundled lists only, in both builds: they
+  // are the same exams for everyone, and a local copy of a bundled list keeps
+  // its card ids (it would otherwise ask its cards twice).
+  const bundledLists = useMemo(
+    () => store.lists.filter((list) => isPublicListId(list.id)),
+    [store.lists]
+  );
   // Built from the lists as they are now, so a run always sees the latest
   // progress; each answer is written back to the card's own list.
   const activeMock = useMemo(
     () =>
       mockRun
-        ? buildMockExam(
-            mockRun.exam,
-            canEditLibrary
-              ? store.lists
-              : store.lists.filter((list) => isPublicListId(list.id)),
-            mockRun.run
-          )
+        ? buildMockExam(mockRun.exam, bundledLists, mockRun.run)
         : null,
-    [mockRun, store.lists]
+    [mockRun, bundledLists]
   );
   const examMocks = useMemo(
     () =>
       exam
         ? MOCK_EXAM_RUNS.flatMap((run) => {
-            const mock = buildMockExam(
-              exam,
-              canEditLibrary
-                ? store.lists
-                : store.lists.filter((list) => isPublicListId(list.id)),
-              run
-            );
+            const mock = buildMockExam(exam, bundledLists, run);
             return mock ? [mock] : [];
           })
         : [],
-    [exam, store.lists]
+    [exam, bundledLists]
   );
   const mockCards: MockExamCard[] = examMocks.map((mock) => {
     const session = readQuizSession(mock.id, "exam");

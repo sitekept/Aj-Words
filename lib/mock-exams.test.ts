@@ -168,3 +168,18 @@ test("a YAEL mock is one timed part; the full exam one part per kind of list", (
     full.list.items.length
   );
 });
+
+test("a list copied from another adds no question: card ids are asked once", () => {
+  const copies = lists
+    .filter((list) => list.exam === "amirnet")
+    .map((list) => ({ ...list, id: `${list.id}-copy`, title: `${list.title} (copie locale)` }));
+  for (const run of MOCK_EXAM_RUNS) {
+    const alone = buildMockExam("amirnet", lists, run)!;
+    const doubled = buildMockExam("amirnet", [...lists, ...copies], run)!;
+    assert.deepEqual(
+      doubled.list.items.map((item) => item.id),
+      alone.list.items.map((item) => item.id)
+    );
+    assert.equal(doubled.totalSeconds, alone.totalSeconds);
+  }
+});

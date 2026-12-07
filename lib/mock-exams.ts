@@ -105,12 +105,25 @@ const examPool = (
   exam: ExamId,
   lists: readonly WordList[],
   sections: readonly ListSection[]
-): SourcedItem[] =>
-  LIST_SECTIONS.filter((section) => sections.includes(section)).flatMap((section) =>
+): SourcedItem[] => {
+  // A card id is asked once: a list copied from another keeps its card ids,
+  // and counting both would repeat a question across mocks and skew the
+  // clock. The first list holding the id wins.
+  const seen = new Set<string>();
+  return LIST_SECTIONS.filter((section) => sections.includes(section)).flatMap((section) =>
     lists
       .filter((list) => list.exam === exam && list.section === section)
-      .flatMap((list) => list.items.map((item) => ({ item, list })))
+      .flatMap((list) =>
+        list.items.flatMap((item) => {
+          if (seen.has(item.id)) {
+            return [];
+          }
+          seen.add(item.id);
+          return [{ item, list }];
+        })
+      )
   );
+};
 
 const runIndex = (run: MockExamRun) => Number(run.slice(-1)) - 1;
 
