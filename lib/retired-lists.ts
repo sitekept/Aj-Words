@@ -66,7 +66,7 @@ export const RETIRED_BUILTIN_IDS: ReadonlySet<string> = new Set([
   // The English/French starter list, replaced by the Amirnet and YAEL library.
   "starter-en-fr-v1",
   // The first AMIRNET/YAEL library (Dec 2026), replaced by the -v2 lists
-  // whose words come from official sources (lib/sources.ts).
+  // whose words come from official sources (docs/SOURCES.md).
   "amirnet-vocab-01-v1",
   "amirnet-vocab-02-v1",
   "amirnet-vocab-03-v1",

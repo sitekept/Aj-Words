@@ -3,7 +3,7 @@
 // as lib/quiz-modes.ts and lib/exams.ts: adding a section starts here.
 //
 // The section mirrors the question types of the real exams (NITE, see
-// lib/sources.ts): vocabulary and connectors are what sentence completion
+// docs/SOURCES.md): vocabulary and connectors are what sentence completion
 // tests, and sentence completion and restatement are question types of both
 // AMIRNET and YAEL.
 

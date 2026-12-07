@@ -15,6 +15,7 @@ import { getClozePrompt, isClozeText } from "@/lib/cloze";
 import { isRestatementItem } from "@/lib/quiz-options";
 import { canSpeak, resolveSpeechLangs, speak } from "@/lib/speech";
 import { useSpeechVoices } from "@/lib/useSpeechVoices";
+import { Mascot } from "@/components/Mascot";
 import { Button, IconButton, cx } from "@/components/ui";
 import type {
   FlashcardAssessment,
@@ -78,16 +79,17 @@ const shuffleIds = (items: VocabularyItem[]) => {
 };
 
 const progressTrackStyle = {
-  height: "6px",
+  height: "12px",
   borderRadius: "999px",
-  background: "var(--border)",
+  background: "var(--line-soft)",
   overflow: "hidden"
 } as const;
 
 const progressFillStyle = {
   height: "100%",
   borderRadius: "inherit",
-  background: "var(--primary)"
+  background: "var(--mint)",
+  transition: "width 240ms ease"
 } as const;
 
 export function FlashcardMode({
@@ -376,6 +378,7 @@ export function FlashcardMode({
         </header>
 
         <section className="flashcard-summary" aria-labelledby="flashcard-summary-title">
+          <Mascot size={56} mood={summary.mastered >= summary.learning ? "happy" : "neutral"} />
           <p className="eyebrow">Session terminée</p>
           <h2 id="flashcard-summary-title">
             {total} {total <= 1 ? "carte revue" : "cartes revues"}

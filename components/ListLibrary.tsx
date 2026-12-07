@@ -1,4 +1,4 @@
-import { ArrowLeftRight, ArrowRight, BookOpen, Pencil, Plus, Trash2 } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, BookOpen, Pencil, Plus, Timer, Trash2 } from "lucide-react";
 import { Mascot } from "@/components/Mascot";
 import { ProgressSummary } from "@/components/ProgressSummary";
 import { countDue } from "@/lib/srs";
@@ -7,6 +7,8 @@ import { EXAMS, groupListsByExam, isExamId, type ExamId } from "@/lib/exams";
 import { LIST_SECTION_INFO, groupListsBySection } from "@/lib/list-sections";
 import { UI_LOCALE } from "@/lib/formatting";
 import { getProgress } from "@/lib/vocabulary-storage";
+import type { MockExamRun } from "@/lib/mock-exams";
+import type { MockExamResult } from "@/lib/mock-exam-results";
 import type { WordList } from "@/types/vocabulary";
 
 interface ListLibraryProps {
@@ -29,6 +31,21 @@ interface ListLibraryProps {
   onEdit: (list: WordList) => void;
   onSelect: (listId: string) => void;
   onChangeExam: () => void;
+  /** The chosen exam's mock exams (lib/mock-exams.ts), shown first. */
+  mockExams?: MockExamCard[];
+  onStartMock?: (run: MockExamRun) => void;
+}
+
+/** What a mock exam's card shows (built by VocabularyApp). */
+export interface MockExamCard {
+  id: string;
+  run: MockExamRun;
+  title: string;
+  questionCount: number;
+  duration: string;
+  /** A run whose clock is still going. */
+  inProgress: boolean;
+  lastResult: MockExamResult | null;
 }
 
 /** Focus target after an exam is chosen (VocabularyApp). */
@@ -97,7 +114,9 @@ export function ListLibrary({
   onDelete,
   onEdit,
   onSelect,
-  onChangeExam
+  onChangeExam,
+  mockExams = [],
+  onStartMock
 }: ListLibraryProps) {
   const now = new Date().toISOString();
 
@@ -234,6 +253,43 @@ export function ListLibrary({
           {exam ? "Changer d’examen" : "Choisir un examen"}
         </Button>
       </div>
+
+      {mockExams.length && onStartMock ? (
+        <section className="mock-exams" aria-labelledby="library-section-mocks">
+          <h3 className="mock-exams-title" id="library-section-mocks">
+            Examens blancs
+          </h3>
+          <p className="library-section-description">
+            Au format officiel, chronométrés, corrigés à la fin.
+          </p>
+          <div className="mock-grid">
+            {mockExams.map((mock) => (
+              <button
+                type="button"
+                key={mock.id}
+                className={cx("mock-card", mock.run === "complet" && "mock-card-full")}
+                onClick={() => onStartMock(mock.run)}
+              >
+                <span className="mock-card-icon" aria-hidden="true">
+                  <Timer size={18} />
+                </span>
+                <span className="mock-card-title">{mock.title}</span>
+                <span className="mock-card-meta">
+                  {mock.questionCount}{" "}
+                  {mock.questionCount <= 1 ? "question" : "questions"} · {mock.duration}
+                </span>
+                {mock.inProgress ? (
+                  <span className="mock-card-status mock-card-status-live">En cours</span>
+                ) : mock.lastResult ? (
+                  <span className="mock-card-status">
+                    Dernier&nbsp;: {mock.lastResult.correct}/{mock.lastResult.total}
+                  </span>
+                ) : null}
+              </button>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       {groups.length ? (
         <div className="library-sections">

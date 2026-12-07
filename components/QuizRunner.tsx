@@ -89,6 +89,20 @@ interface QuizRunnerProps {
    */
   onFinish: (attempts: QuizAttempt[], outcome: QuizOutcome) => void;
   onSessionChange: (session: QuizSessionState) => void;
+  /**
+   * A mock exam (lib/mock-exams.ts): `list` is then a virtual list already in
+   * question order, and the run is timed as a whole at `totalSeconds` rather
+   * than at one pace per question. Only with mode "exam".
+   */
+  examPlan?: ExamPlan;
+}
+
+export interface ExamPlan {
+  /** « Examen blanc 1 »…, shown as the run's heading. */
+  title: string;
+  totalSeconds: number;
+  /** Keep the list's order (a numbered mock) or shuffle it (the full exam). */
+  ordered: boolean;
 }
 
 // Labels only — the keys are persisted (testHistory[].mode, and the
@@ -248,13 +262,18 @@ const getQuestionType = (
 const buildQuestions = (
   list: WordList,
   mode: QuizMode,
-  direction: QuizDirection
+  direction: QuizDirection,
+  examPlan?: ExamPlan
 ): BuiltQuestion[] => {
   const now = new Date().toISOString();
   const examPace = examPaceForRun(list, mode);
-  const items = examPace
-    ? getExamSeries(list.items, examPace.seriesLength, now)
-    : getSessionItems(list.items, mode, now);
+  const items = examPlan
+    ? examPlan.ordered
+      ? list.items
+      : shuffle(list.items)
+    : examPace
+      ? getExamSeries(list.items, examPace.seriesLength, now)
+      : getSessionItems(list.items, mode, now);
 
   return items.map((item, index) => {
     const promptAnswer = describePromptAnswer(item, direction);
@@ -334,7 +353,8 @@ const createInitialState = (
   list: WordList,
   mode: QuizMode,
   session: QuizSessionState | null,
-  direction: QuizDirection
+  direction: QuizDirection,
+  examPlan?: ExamPlan
 ) => {
   // A resumed run keeps the direction it was started with; the toggle only
   // affects fresh runs. Sessions without the field predate directions.
@@ -342,7 +362,7 @@ const createInitialState = (
   const savedQuestions = hydrateQuestions(list, session);
   const questions = savedQuestions.length
     ? savedQuestions
-    : buildQuestions(list, mode, effectiveDirection);
+    : buildQuestions(list, mode, effectiveDirection, examPlan);
   const validQuestionIds = new Set(questions.map((question) => question.item.id));
   const attempts =
     session?.attempts.filter((attempt) => validQuestionIds.has(attempt.itemId)) ?? [];
@@ -357,16 +377,27 @@ const createInitialState = (
   // Exam mode: a run resuming its saved questions keeps its absolute deadline
   // (the clock kept running while away); a fresh or rebuilt series gets the
   // whole budget from now.
+  // A mock exam is timed as a whole (its sections have different paces), so
+  // its budget is one "question" of `totalSeconds`.
   const examPace = examPaceForRun(list, mode);
-  const deadline = examPace
-    ? resolveDeadline({
-        savedDeadline: session?.deadline,
-        resumesSavedQuestions: savedQuestions.length > 0,
-        questionCount: questions.length,
-        secondsPerQuestion: examPace.secondsPerQuestion,
-        now: Date.now()
-      })
-    : undefined;
+  const deadline =
+    examPlan && mode === "exam"
+      ? resolveDeadline({
+          savedDeadline: session?.deadline,
+          resumesSavedQuestions: savedQuestions.length > 0,
+          questionCount: 1,
+          secondsPerQuestion: examPlan.totalSeconds,
+          now: Date.now()
+        })
+      : examPace
+        ? resolveDeadline({
+            savedDeadline: session?.deadline,
+            resumesSavedQuestions: savedQuestions.length > 0,
+            questionCount: questions.length,
+            secondsPerQuestion: examPace.secondsPerQuestion,
+            now: Date.now()
+          })
+        : undefined;
 
   return {
     attempts,
@@ -402,10 +433,11 @@ export function QuizRunner({
   onBack,
   onAttemptFinalized,
   onFinish,
-  onSessionChange
+  onSessionChange,
+  examPlan
 }: QuizRunnerProps) {
   const [sessionState, setSessionState] = useState(() =>
-    createInitialState(list, mode, initialSession, direction)
+    createInitialState(list, mode, initialSession, direction, examPlan)
   );
   const {
     attempts,
@@ -466,7 +498,7 @@ export function QuizRunner({
 
     runKeyRef.current = { direction, initialSession, listId: list.id, mode };
     finishedRef.current = false;
-    setSessionState(createInitialState(list, mode, initialSession, direction));
+    setSessionState(createInitialState(list, mode, initialSession, direction, examPlan));
     // Progress updates replace the list object; resetting here would restart the quiz.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [direction, initialSession, list.id, mode]);
@@ -769,6 +801,20 @@ export function QuizRunner({
     retry: true
   });
 
+  // A mock exam is answered blind, like the real one: no verdict after each
+  // question — the answer is recorded and the next question comes at once.
+  // Everything is corrected on the score screen.
+  const blind = Boolean(examPlan);
+  const handleNextRef = useRef(handleNext);
+  useEffect(() => {
+    handleNextRef.current = handleNext;
+  });
+  useEffect(() => {
+    if (blind && feedback) {
+      handleNextRef.current();
+    }
+  }, [blind, feedback]);
+
   if (!current) {
     return (
       <section className="study-view">
@@ -840,7 +886,7 @@ export function QuizRunner({
         </Button>
         <div>
           <p className="eyebrow">{list.title}</p>
-          <h1 id="quiz-title">{modeTitles[mode]}</h1>
+          <h1 id="quiz-title">{examPlan?.title ?? modeTitles[mode]}</h1>
         </div>
         <div className="study-meta">
           {timeLeft !== null ? (
@@ -946,8 +992,9 @@ export function QuizRunner({
                   className={cx(
                     "choice-option",
                     selected && "choice-option-selected",
-                    answered && option === current.answer && "choice-option-correct",
-                    answered &&
+                    !blind && answered && option === current.answer && "choice-option-correct",
+                    !blind &&
+                      answered &&
                       selected &&
                       option !== current.answer &&
                       "choice-option-wrong"
@@ -985,7 +1032,7 @@ export function QuizRunner({
           </label>
         )}
 
-        {feedback ? (
+        {feedback && !blind ? (
           <div
             className={cx(
               "answer-feedback",
@@ -1006,7 +1053,7 @@ export function QuizRunner({
           </div>
         ) : null}
 
-        {diffSegments ? (
+        {diffSegments && !blind ? (
           <p className="answer-diff" dir="auto">
             {diffSegments.map((segment, segmentIndex) => (
               <span key={segmentIndex} className={`diff-${segment.kind}`}>

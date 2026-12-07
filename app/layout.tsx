@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { canEditLibrary } from "@/lib/app-mode";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "@fontsource-variable/nunito";
 import "./globals.css";
 
@@ -137,8 +138,9 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  // The theme script (lib/theme.ts) rewrites theme-color for the dark theme.
   themeColor: "#fffaf3",
-  colorScheme: "light"
+  colorScheme: "light dark"
 };
 
 export default function RootLayout({
@@ -147,8 +149,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr">
+    // data-theme is set by the inline script before React hydrates, so the
+    // attribute legitimately differs from the server HTML.
+    <html lang="fr" suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         {shouldResetLocalServiceWorker ? (
           <script
             dangerouslySetInnerHTML={{ __html: localServiceWorkerResetScript }}

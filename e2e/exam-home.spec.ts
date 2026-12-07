@@ -8,7 +8,7 @@ import {
 
 // The welcome screen: « Bienvenue », the choice of the exam (AMIRNET or YAEL),
 // remembered under ajwords.v1.exam; then the library of that exam, grouped by
-// kind of exercise (lib/list-sections.ts), and the « Sources » footer.
+// kind of exercise (lib/list-sections.ts).
 // Every other spec skips the welcome screen through gotoHome's seeded choice.
 
 const examCard = (page: Page, name: "AMIRNET" | "YAEL") =>
@@ -141,56 +141,6 @@ test("« Changer d'examen » switches to the other exam", async ({ page }) => {
 
   await page.reload();
   await expect(listCard(page, "YAEL — Connecteurs (מילות קישור)")).toBeVisible();
-});
-
-test("the sources footer cites the chosen exam's official documents", async ({
-  page
-}) => {
-  await gotoHome(page);
-
-  const sources = page.locator(".library-panel .sources-footer");
-  await expect(
-    sources.getByRole("heading", { name: "Sources", exact: true })
-  ).toBeVisible();
-  await expect(sources).toContainText(
-    "aucune question d’examen officielle n’est reproduite"
-  );
-
-  const practice = sources.getByRole("link", {
-    name: /Tests d’entraînement officiels AMIRNET/
-  });
-  await expect(practice).toBeVisible();
-  await expect(practice).toHaveAttribute(
-    "href",
-    "https://www.nite.org.il/other-tests/amirnet/practice-test/?lang=en"
-  );
-  await expect(practice).toHaveAttribute("target", "_blank");
-  await expect(practice).toHaveAttribute("rel", "noopener noreferrer");
-
-  // Listed in full, not behind a toggle: citing them is the footer's point.
-  await expect(
-    sources.getByRole("heading", { name: "Documents officiels utilisés" })
-  ).toBeVisible();
-  const documents = sources.locator(".sources-list").getByRole("link");
-  await expect(documents.first()).toBeVisible();
-  // AMIRNET's five documents (lib/sources.ts), none of YAEL's.
-  await expect(documents).toHaveCount(5);
-  await expect(
-    sources.getByRole("link", { name: /Guide officiel AMIR/ })
-  ).toBeVisible();
-  await expect(sources.getByRole("link", { name: /YAEL/ })).toHaveCount(0);
-  for (const link of await documents.all()) {
-    await expect(link).toHaveAttribute("target", "_blank");
-    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
-    await expect(link).toHaveAttribute("href", /^https:\/\//);
-  }
-
-  // Switching exam switches the sources.
-  await page.getByRole("button", { name: "Changer d’examen" }).click();
-  await examCard(page, "YAEL").click();
-  await expect(
-    sources.getByRole("link", { name: /Tests d’entraînement officiels YAEL/ })
-  ).toHaveAttribute("href", "https://www.nite.org.il/other-tests/yael/preparation/");
 });
 
 test("a link to a list of the other exam switches to that exam", async ({

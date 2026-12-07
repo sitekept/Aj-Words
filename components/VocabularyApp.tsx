@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Home,
   MessageSquare,
+  Moon,
   Plus,
-  Smartphone
+  Smartphone,
+  Sun,
+  SunMoon
 } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { Mascot } from "@/components/Mascot";
@@ -14,18 +17,28 @@ import { FlashcardMode } from "@/components/FlashcardMode";
 import { InstallAppGuide } from "@/components/InstallAppGuide";
 import { ListDetail } from "@/components/ListDetail";
 import { ListFormModal } from "@/components/ListFormModal";
-import { LIBRARY_HEADING_ID, ListLibrary } from "@/components/ListLibrary";
+import { LIBRARY_HEADING_ID, ListLibrary, type MockExamCard } from "@/components/ListLibrary";
 import { QuizRunner } from "@/components/QuizRunner";
 import { ScoreScreen } from "@/components/ScoreScreen";
-import { SourcesFooter } from "@/components/SourcesFooter";
 import { SyncDeviceModal } from "@/components/SyncDeviceModal";
 import { WordFormModal } from "@/components/WordFormModal";
-import { Button, Modal } from "@/components/ui";
+import { Button, IconButton, Modal } from "@/components/ui";
 import { canEditLibrary } from "@/lib/app-mode";
 import { useCloudSync, type CloudSyncStatus } from "@/lib/useCloudSync";
 import { APP_BUILD_LABEL, buildFeedbackUrl } from "@/lib/app-version";
 import { readExamChoice, writeExamChoice } from "@/lib/exam-choice";
-import { isExamId, type ExamId } from "@/lib/exams";
+import { EXAMS, isExamId, type ExamId } from "@/lib/exams";
+import {
+  MOCK_EXAM_RUNS,
+  buildMockExam,
+  formatExamDuration,
+  type MockExamRun
+} from "@/lib/mock-exams";
+import {
+  readMockResults,
+  writeMockResult,
+  type MockExamResult
+} from "@/lib/mock-exam-results";
 import { readQuizDirection, writeQuizDirection } from "@/lib/quiz-preferences";
 import {
   clearQuizSession,
@@ -34,6 +47,14 @@ import {
 } from "@/lib/quiz-session-storage";
 import { useVocabularyStore, type WordInput } from "@/lib/useVocabularyStore";
 import { isPublicListId } from "@/lib/vocabulary-storage";
+import {
+  applyTheme,
+  nextThemePreference,
+  readThemePreference,
+  watchSystemTheme,
+  writeThemePreference,
+  type ThemePreference
+} from "@/lib/theme";
 import type {
   QuizAttempt,
   QuizDirection,
@@ -43,6 +64,12 @@ import type {
   VocabularyItem,
   WordList
 } from "@/types/vocabulary";
+
+const THEME_LABELS: Record<ThemePreference, string> = {
+  system: "système",
+  light: "clair",
+  dark: "sombre"
+};
 
 type AppView =
   | "home"
@@ -217,6 +244,15 @@ export function VocabularyApp() {
   const [resetProgressList, setResetProgressList] = useState<WordList | null>(
     null
   );
+  // A mock exam (« Examen blanc », « Examen complet ») being taken, and the one
+  // whose rules are shown before it starts.
+  const [mockRun, setMockRun] = useState<{ exam: ExamId; run: MockExamRun } | null>(
+    null
+  );
+  const [mockToConfirm, setMockToConfirm] = useState<MockExamRun | null>(null);
+  const [mockResults, setMockResults] = useState<Record<string, MockExamResult>>({});
+  // « Système » until the student forces light or dark (topbar button).
+  const [themePreference, setThemePreference] = useState<ThemePreference>("system");
 
   // A curated build shows the bundled library only. Local lists left in storage
   // by an earlier build (the old demo list, a list made before the library was
@@ -234,7 +270,7 @@ export function VocabularyApp() {
       ? visibleSelectedList
       : null;
   const hasSelectedList = Boolean(selectedListId);
-  const hasWorkspaceSelection = hasSelectedList;
+  const hasWorkspaceSelection = hasSelectedList || Boolean(mockRun);
   // The welcome screen replaces both panels until an exam is chosen, and again
   // while changing it. An open list wins: `?list=` must land on the list.
   const showExamPicker = !hasWorkspaceSelection && (!exam || pickingExam);
@@ -245,6 +281,56 @@ export function VocabularyApp() {
         (list) => list.exam === exam || !isExamId(list.exam)
       )
     : visibleLists;
+
+  // Built from the lists as they are now, so a run always sees the latest
+  // progress; each answer is written back to the card's own list.
+  const activeMock = useMemo(
+    () =>
+      mockRun
+        ? buildMockExam(
+            mockRun.exam,
+            canEditLibrary
+              ? store.lists
+              : store.lists.filter((list) => isPublicListId(list.id)),
+            mockRun.run
+          )
+        : null,
+    [mockRun, store.lists]
+  );
+  const examMocks = useMemo(
+    () =>
+      exam
+        ? MOCK_EXAM_RUNS.flatMap((run) => {
+            const mock = buildMockExam(
+              exam,
+              canEditLibrary
+                ? store.lists
+                : store.lists.filter((list) => isPublicListId(list.id)),
+              run
+            );
+            return mock ? [mock] : [];
+          })
+        : [],
+    [exam, store.lists]
+  );
+  const mockCards: MockExamCard[] = examMocks.map((mock) => {
+    const session = readQuizSession(mock.id, "exam");
+    return {
+      id: mock.id,
+      run: mock.run,
+      title: mock.title,
+      questionCount: mock.list.items.length,
+      duration: formatExamDuration(mock.totalSeconds),
+      // Started and not finished. A run whose clock ran out while away still
+      // reads « En cours » until opened, which shows its score at once.
+      inProgress: Boolean(session?.deadline),
+      lastResult: mockResults[mock.id] ?? null
+    };
+  });
+  const confirmingMock =
+    mockToConfirm && examMocks.find((mock) => mock.run === mockToConfirm);
+  const confirmingCard =
+    confirmingMock && mockCards.find((card) => card.id === confirmingMock.id);
 
   useEffect(() => {
     if (!store.hydrated || uiHydrated) {
@@ -288,7 +374,26 @@ export function VocabularyApp() {
 
   useEffect(() => {
     setFeedbackUrl(buildFeedbackUrl());
+    setMockResults(readMockResults());
+    setThemePreference(readThemePreference());
   }, []);
+
+  // The inline script already applied the stored theme before the first
+  // paint; this keeps it in step with the button and, on « Système », with
+  // the device switching between light and dark.
+  useEffect(() => {
+    applyTheme(themePreference);
+    if (themePreference !== "system") {
+      return;
+    }
+    return watchSystemTheme(() => applyTheme("system"));
+  }, [themePreference]);
+
+  const cycleTheme = () => {
+    const next = nextThemePreference(themePreference);
+    writeThemePreference(next);
+    setThemePreference(next);
+  };
 
   useEffect(() => {
     if (!pendingFocusId) {
@@ -361,6 +466,7 @@ export function VocabularyApp() {
       writeExamChoice(list.exam);
     }
     setPickingExam(false);
+    setMockRun(null);
     setSelectedListId(listId);
     setView("list");
     writePreferredListId(listId);
@@ -368,6 +474,7 @@ export function VocabularyApp() {
 
   const goHome = () => {
     setPickingExam(false);
+    setMockRun(null);
     setSelectedListId(null);
     setView("home");
     writePreferredListId(null);
@@ -503,6 +610,23 @@ export function VocabularyApp() {
     setView("quiz");
   };
 
+  const startMock = (run: MockExamRun) => {
+    const mock = examMocks.find((candidate) => candidate.run === run);
+    if (!exam || !mock) {
+      return;
+    }
+    setMockToConfirm(null);
+    setSelectedListId(null);
+    writePreferredListId(null);
+    setMockRun({ exam, run });
+    setQuizInitialSession(readQuizSession(mock.id, "exam"));
+    setQuizMode("exam");
+    setQuizAttempts([]);
+    setQuizOutcome({ unanswered: 0, timedOut: false });
+    setView("quiz");
+    window.scrollTo({ top: 0 });
+  };
+
   const startFlashcards = (list: WordList) => {
     setFlashcardInitialIndex(readFlashcardPosition(list.id, list.items.length));
     setView("flashcards");
@@ -560,6 +684,19 @@ export function VocabularyApp() {
           <strong>Mila</strong>
         </button>
         <div className="topbar-actions">
+          <IconButton
+            className="theme-toggle"
+            label={`Thème : ${THEME_LABELS[themePreference]} (changer)`}
+            onClick={cycleTheme}
+          >
+            {themePreference === "dark" ? (
+              <Moon size={19} />
+            ) : themePreference === "light" ? (
+              <Sun size={19} />
+            ) : (
+              <SunMoon size={19} />
+            )}
+          </IconButton>
           <Button variant="ghost" size="sm" icon={<Home size={17} />} onClick={goHome}>
             Accueil
           </Button>
@@ -617,10 +754,7 @@ export function VocabularyApp() {
             onChoose={chooseExam}
             onCancel={exam && pickingExam ? cancelExamChange : undefined}
           />
-          <div className="exam-home-foot">
-            <SourcesFooter exam={exam} />
-            {appFooter}
-          </div>
+          <div className="exam-home-foot">{appFooter}</div>
         </main>
       ) : (
         <main
@@ -639,11 +773,9 @@ export function VocabularyApp() {
               onDelete={deleteList}
               onEdit={(list) => setListFormState({ mode: "edit", list })}
               onSelect={openList}
+              mockExams={mockCards}
+              onStartMock={setMockToConfirm}
             />
-            {/* Deliberately in the library panel rather than the welcome panel:
-                below 760px the welcome panel is display:none, so anything put
-                there would never reach a phone. */}
-            <SourcesFooter exam={exam} />
             {appFooter}
           </aside>
 
@@ -777,6 +909,63 @@ export function VocabularyApp() {
               />
             ) : null}
 
+            {activeMock && view === "quiz" ? (
+              <QuizRunner
+                direction="forward"
+                examPlan={{
+                  title: activeMock.title,
+                  totalSeconds: activeMock.totalSeconds,
+                  ordered: activeMock.ordered
+                }}
+                initialSession={quizInitialSession}
+                list={activeMock.list}
+                mode="exam"
+                onAttemptFinalized={(attempt) => {
+                  const sourceListId = activeMock.sourceListIds.get(attempt.itemId);
+                  if (sourceListId) {
+                    store.recordQuizProgress(sourceListId, [attempt]);
+                  }
+                }}
+                onBack={goHome}
+                onFinish={(attempts, outcome) => {
+                  clearQuizSession(activeMock.id, "exam");
+                  if (attempts.length > 0) {
+                    const result = {
+                      correct: attempts.filter((attempt) => attempt.isCorrect).length,
+                      total: attempts.length + outcome.unanswered,
+                      finishedAt: new Date().toISOString()
+                    };
+                    writeMockResult(activeMock.id, result);
+                    setMockResults((results) => ({ ...results, [activeMock.id]: result }));
+                  }
+                  setQuizAttempts(attempts);
+                  setQuizOutcome(outcome);
+                  setQuizInitialSession(null);
+                  setView("score");
+                }}
+                onSessionChange={writeQuizSession}
+              />
+            ) : null}
+
+            {activeMock && view === "score" ? (
+              <ScoreScreen
+                eyebrow={`${EXAMS[activeMock.exam].label} · ${activeMock.title}`}
+                list={activeMock.list}
+                mode="exam"
+                attempts={quizAttempts}
+                unanswered={quizOutcome.unanswered}
+                timedOut={quizOutcome.timedOut}
+                onBack={goHome}
+                onRepeat={() => {
+                  clearQuizSession(activeMock.id, "exam");
+                  setQuizAttempts([]);
+                  setQuizOutcome({ unanswered: 0, timedOut: false });
+                  setQuizInitialSession(null);
+                  setView("quiz");
+                }}
+              />
+            ) : null}
+
             {selectedList && view === "score" ? (
               <ScoreScreen
                 list={selectedList}
@@ -819,6 +1008,56 @@ export function VocabularyApp() {
         }}
         onSubmit={submitWordForm}
       />
+
+      <Modal
+        open={Boolean(confirmingMock)}
+        title={confirmingMock ? `${confirmingMock.title} — ${EXAMS[confirmingMock.exam].label}` : ""}
+        onClose={() => setMockToConfirm(null)}
+        footer={
+          <>
+            <Button variant="ghost" onClick={() => setMockToConfirm(null)}>
+              Annuler
+            </Button>
+            <Button onClick={() => mockToConfirm && startMock(mockToConfirm)}>
+              {confirmingCard?.inProgress ? "Reprendre l’examen" : "Commencer l’examen"}
+            </Button>
+          </>
+        }
+      >
+        {confirmingMock && confirmingCard ? (
+          <div className="mock-rules">
+            <p className="mock-rules-summary">
+              <strong>
+                {confirmingCard.questionCount}{" "}
+                {confirmingCard.questionCount <= 1 ? "question" : "questions"}
+              </strong>{" "}
+              · <strong>{confirmingCard.duration}</strong>
+            </p>
+            <ul>
+              <li>
+                Comme le jour de l’examen&nbsp;: une seule réponse par question,
+                pas de retour en arrière, et la correction à la fin.
+              </li>
+              <li>
+                Le chrono démarre tout de suite et continue de tourner si vous
+                quittez l’app. Une question sans réponse à la fin du temps compte
+                comme fausse.
+              </li>
+              {confirmingMock.run === "complet" ? (
+                <li>
+                  Toutes les cartes de l’examen, au rythme officiel de chaque
+                  partie. Vos réponses comptent dans la progression de chaque liste.
+                </li>
+              ) : (
+                <li>
+                  Uniquement des questions au format officiel. Vos réponses
+                  comptent dans la progression de leurs listes.
+                </li>
+              )}
+            </ul>
+          </div>
+        ) : null}
+      </Modal>
 
       <Modal
         open={Boolean(resetProgressList)}

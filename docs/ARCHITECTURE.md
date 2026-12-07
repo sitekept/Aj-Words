@@ -512,6 +512,7 @@ Still present, on purpose:
 | `StatusBadge.tsx` | Small badge rendering a word's status. |
 | `TestHistory.tsx` | Past test entries with a "review" action. |
 | `BrandLogo.tsx` | The Mila mark: the speech-bubble character, reduced to a logo. |
+| `ListLibrary.tsx` mock cards | « Examens blancs » section, fed by `lib/mock-exams.ts` (virtual lists run by `QuizRunner` with an `examPlan`, answered blind). |
 | `Mascot.tsx` | Mila the mascot (`neutral` / `happy` / `oops`), decorative (`aria-hidden`), shown only at key moments: library greeting, the « Réviser » button, the welcome visual, a quiz verdict. |
 | `ui.tsx` | Design-system primitives: `Button`, `IconButton`, `Modal` (portaled to `document.body`), `TextField`, and the `cx` class-name helper. |
 

@@ -9,6 +9,7 @@ import {
   RotateCcw,
   XCircle
 } from "lucide-react";
+import { Mascot } from "@/components/Mascot";
 import { Button } from "@/components/ui";
 import type { QuizAttempt, QuizMode, VocabularyItem, WordList } from "@/types/vocabulary";
 
@@ -22,6 +23,8 @@ interface ScoreScreenProps {
   unanswered?: number;
   /** True right after the exam clock ran out (not when reviewing history). */
   timedOut?: boolean;
+  /** Replaces the mode label above « Résultat » (a mock exam's title). */
+  eyebrow?: string;
 }
 
 // Labels only: the keys are persisted QuizMode / QuizQuestionType values.
@@ -46,7 +49,8 @@ export function ScoreScreen({
   onBack,
   onRepeat,
   unanswered = 0,
-  timedOut = false
+  timedOut = false,
+  eyebrow
 }: ScoreScreenProps) {
   const correct = attempts.filter((attempt) => attempt.isCorrect);
   const mistakes = attempts.filter((attempt) => !attempt.isCorrect);
@@ -124,7 +128,7 @@ export function ScoreScreen({
           Retour
         </Button>
         <div>
-          <p className="eyebrow">{modeLabels[mode]}</p>
+          <p className="eyebrow">{eyebrow ?? modeLabels[mode]}</p>
           <h1 id="score-title">Résultat</h1>
         </div>
         <span className="study-count">{percent}%</span>
@@ -142,11 +146,26 @@ export function ScoreScreen({
       ) : null}
 
       <div className="score-hero">
-        <div className="score-ring" aria-label={`${percent} pour cent de bonnes réponses`}>
+        <div
+          className="score-ring"
+          aria-label={`${percent} pour cent de bonnes réponses`}
+          style={{ ["--ring" as string]: `${percent * 3.6}deg` }}
+        >
           <span>{percent}</span>
           <small>%</small>
         </div>
-        <div>
+        <div className="score-hero-copy">
+          <p className="score-cheer">
+            <Mascot
+              size={36}
+              mood={percent >= 80 ? "happy" : percent >= 50 ? "neutral" : "oops"}
+            />
+            {percent >= 80
+              ? "Excellent travail !"
+              : percent >= 50
+                ? "Bien joué, on continue."
+                : "Ça viendra : vos erreurs reviendront bientôt."}
+          </p>
           <h2>
             {correct.length} bonne{correct.length > 1 ? "s" : ""} réponse
             {correct.length > 1 ? "s" : ""} sur {questionTotal}
