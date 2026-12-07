@@ -143,8 +143,8 @@ test("« Changer d'examen » switches to the other exam", async ({ page }) => {
   await expect(listCard(page, "YAEL — Connecteurs (מילות קישור)")).toBeVisible();
 });
 
-// The « Sources » footer is gone from the UI (lib/sources.ts stays as internal
-// documentation of where the bundle comes from): neither the welcome screen nor
+// The « Sources » footer is gone from the UI (the provenance lives in
+// docs/SOURCES.md, for the maintainer): neither the welcome screen nor
 // the library shows it.
 test("no sources footer, on the welcome screen or in the library", async ({
   page

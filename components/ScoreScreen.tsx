@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 import { Confetti } from "@/components/Confetti";
 import { Button, IconButton } from "@/components/ui";
-import { MOCK_SCORE_MAX, estimateMockScore } from "@/lib/mock-exam";
 import { encouragementFor } from "@/lib/motivation";
 import type { QuizAttempt, QuizMode, VocabularyItem, WordList } from "@/types/vocabulary";
 
@@ -26,6 +25,10 @@ interface ScoreScreenProps {
   unanswered?: number;
   /** True right after the exam clock ran out (not when reviewing history). */
   timedOut?: boolean;
+  /** A mock exam stopped with « Arrêter l’examen » (not when reviewing history). */
+  stopped?: boolean;
+  /** A mock exam's run (lib/mock-exams.ts): its exam and title, shown above « Résultat ». */
+  mockTitle?: string;
   /** A run that just ended (confetti), not a result reopened from history. */
   celebrate?: boolean;
   /**
@@ -43,8 +46,7 @@ const modeLabels: Record<QuizMode, string> = {
   mixed: "Test mixte",
   test: "Me tester",
   "full-review": "Révision complète",
-  exam: "Chrono examen",
-  "mock-exam": "Examen de test"
+  exam: "Chrono examen"
 };
 
 const questionTypeLabels = {
@@ -74,6 +76,8 @@ export function ScoreScreen({
   onRepeat,
   unanswered = 0,
   timedOut = false,
+  stopped = false,
+  mockTitle,
   celebrate = false,
   masteredAtStart = null
 }: ScoreScreenProps) {
@@ -103,11 +107,7 @@ export function ScoreScreen({
   const unansweredLabel = `${unanswered} ${
     unanswered <= 1 ? "question non répondue" : "questions non répondues"
   }`;
-  // « Examen de test »: an estimated grade on the 50–150 scale, unanswered
-  // questions counted as missed. It lives in this screen only — nothing was
-  // saved, so once the student leaves it is gone.
-  const isMockExam = mode === "mock-exam";
-  const mockScore = isMockExam ? estimateMockScore(correct.length, questionTotal) : null;
+  const isMockExam = Boolean(mockTitle);
   // Below LOW_SCORE_THRESHOLD: no confetti and no headline, a word of
   // encouragement and a concrete next step instead. The phrase is drawn once
   // per screen (the roll is kept in state), so a re-render never swaps it.
@@ -118,7 +118,9 @@ export function ScoreScreen({
       ? "Repasse les mots à revoir plus bas, puis retente un examen avec «\u00a0Recommencer\u00a0»."
       : "Repasse les mots à revoir plus bas, puis relance une série avec «\u00a0Recommencer\u00a0»."
     : unanswered
-      ? "Le temps a manqué : n’hésite pas à passer une question difficile avec «\u00a0Je ne sais pas\u00a0»."
+      ? isMockExam
+        ? "Des questions sont restées sans réponse : à l’examen, une réponse au hasard vaut mieux qu’une case vide."
+        : "Le temps a manqué : n’hésite pas à passer une question difficile avec «\u00a0Je ne sais pas\u00a0»."
       : null;
   const resultWords = encouragement ? (
     <div className="score-encouragement">
@@ -146,9 +148,7 @@ export function ScoreScreen({
     const timeout = window.setTimeout(
       () =>
         setTimeUpAnnouncement(
-          `Temps écoulé. ${correct.length} sur ${questionTotal}, ${unansweredLabel}.${
-            mockScore !== null ? ` Score estimé : ${mockScore} sur ${MOCK_SCORE_MAX}.` : ""
-          }`
+          `Temps écoulé. ${correct.length} sur ${questionTotal}, ${unansweredLabel}.`
         ),
       150
     );
@@ -200,10 +200,11 @@ export function ScoreScreen({
         <IconButton className="study-exit" label="Quitter l'exercice" onClick={onBack}>
           <X size={20} aria-hidden="true" />
         </IconButton>
-        {/* Kept for assistive technology (the h1 names the view); on screen the
-            score ring below says it. */}
-        <div className="sr-only">
-          <p>{modeLabels[mode]}</p>
+        {/* A mock exam says which one it was; otherwise the mode label is kept
+            for assistive technology (the h1 names the view) and the score ring
+            below says it on screen. */}
+        <div className={mockTitle ? undefined : "sr-only"}>
+          <p className={mockTitle ? "eyebrow" : undefined}>{mockTitle ?? modeLabels[mode]}</p>
           <h1 id="score-title">Résultat</h1>
         </div>
       </header>
@@ -221,63 +222,48 @@ export function ScoreScreen({
         </p>
       ) : null}
 
+      {stopped ? (
+        <p className="exam-timeout-notice">
+          <Clock size={18} aria-hidden="true" /> Examen arrêté : les questions
+          restantes comptent comme non répondues.
+        </p>
+      ) : null}
+
       {celebrate && attempts.length > 0 && !encouragement ? (
         <Confetti variant={percent >= 80 || listMastered ? "big" : "normal"} />
       ) : null}
 
-      {mockScore !== null ? (
-        <div className="score-hero score-hero-mock">
-          <div
-            className="score-ring score-ring-mock"
-            aria-label={`Score estimé : ${mockScore} sur ${MOCK_SCORE_MAX}`}
-          >
-            <span>{mockScore}</span>
-            <small>/{MOCK_SCORE_MAX}</small>
-          </div>
-          <div>
-            {resultWords}
-            <h2 className="score-estimate">
-              Score estimé : {mockScore} / {MOCK_SCORE_MAX}
-            </h2>
-            <p className="score-estimate-detail">{correctSummary}</p>
-            {unanswered ? (
-              <p className="score-unanswered">{unansweredLabel}</p>
-            ) : null}
-            <p className="score-estimate-note">
-              Estimation indicative : ce n&rsquo;est pas le barème officiel du
-              NITE. Cette note n&rsquo;est pas enregistrée.
-            </p>
-          </div>
+      <div className="score-hero">
+        <div
+          className="score-ring"
+          aria-label={`${percent} pour cent de bonnes réponses`}
+          style={{ ["--ring" as string]: `${percent * 3.6}deg` }}
+        >
+          <span>{percent}</span>
+          <small>%</small>
         </div>
-      ) : (
-        <div className="score-hero">
-          <div className="score-ring" aria-label={`${percent} pour cent de bonnes réponses`}>
-            <span>{percent}</span>
-            <small>%</small>
-          </div>
-          <div>
-            {resultWords}
-            <h2>{correctSummary}</h2>
-            <p>
-              {mistakes.length
-                ? `${mistakes.length} ${mistakes.length <= 1 ? "mot à revoir" : "mots à revoir"}`
-                : unanswered
-                  ? attempts.length
-                    ? "Aucune erreur"
-                    : "Aucune réponse donnée"
-                  : "Tout est juste"}
+        <div>
+          {resultWords}
+          <h2>{correctSummary}</h2>
+          <p>
+            {mistakes.length
+              ? `${mistakes.length} ${mistakes.length <= 1 ? "mot à revoir" : "mots à revoir"}`
+              : unanswered
+                ? attempts.length
+                  ? "Aucune erreur"
+                  : "Aucune réponse donnée"
+                : "Tout est juste"}
+          </p>
+          {unanswered ? (
+            <p className="score-unanswered">{unansweredLabel}</p>
+          ) : null}
+          {newlyMastered > 0 ? (
+            <p className="score-gained">
+              +{newlyMastered} {newlyMastered <= 1 ? "mot acquis" : "mots acquis"}
             </p>
-            {unanswered ? (
-              <p className="score-unanswered">{unansweredLabel}</p>
-            ) : null}
-            {newlyMastered > 0 ? (
-              <p className="score-gained">
-                +{newlyMastered} {newlyMastered <= 1 ? "mot acquis" : "mots acquis"}
-              </p>
-            ) : null}
-          </div>
+          ) : null}
         </div>
-      )}
+      </div>
 
       <div className="score-actions">
         <Button icon={<RotateCcw size={18} />} variant="secondary" onClick={onRepeat}>
@@ -290,10 +276,9 @@ export function ScoreScreen({
         </Button>
       </div>
 
-      {/* Progress is the SRS's word: a mock exam records none, so there is
-          none to report. */}
-      {isMockExam ? null : (
-        <section className="progress-insights" aria-labelledby="progress-insights-heading">
+      {/* A mock exam records each answer to its card's own list, so its
+          progress is reported like any run's. */}
+      <section className="progress-insights" aria-labelledby="progress-insights-heading">
           <h2 id="progress-insights-heading">Point de progression</h2>
           <div className="insight-grid">
             <article className="insight-card">
@@ -330,8 +315,7 @@ export function ScoreScreen({
               </p>
             </article>
           </div>
-        </section>
-      )}
+      </section>
 
       <div className="result-grid">
         <section className="result-panel" aria-labelledby="correct-heading">

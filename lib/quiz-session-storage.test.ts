@@ -139,15 +139,9 @@ test("dontKnow survives on attempts and feedback; false/garbage is dropped", () 
   assert.equal(readQuizSession("list-1", "written")?.feedback?.dontKnow, true);
 });
 
-test("a mock exam is never written, and other sessions are left untouched", () => {
-  seed({ ...baseSession });
-  const before = entries.get(STORAGE_KEY);
-  writeQuizSession({
-    ...baseSession,
-    listId: "mock-exam-amirnet-1",
-    mode: "mock-exam",
-    deadline: Date.now() + 60_000
-  });
-  assert.equal(entries.get(STORAGE_KEY), before);
-  assert.equal(readQuizSession("mock-exam-amirnet-1", "mock-exam"), null);
+test("a paused mock exam keeps the time left on its part", () => {
+  writeQuizSession({ ...baseSession, deadline: Date.now() + 60_000, pausedRemaining: 42_500 });
+  assert.equal(readQuizSession("list-1", "written")?.pausedRemaining, 42_500);
+  writeQuizSession({ ...baseSession, pausedRemaining: -3 } as never);
+  assert.equal(readQuizSession("list-1", "written")?.pausedRemaining, undefined);
 });

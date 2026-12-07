@@ -1,4 +1,6 @@
-# AJ Words
+# Mila
+
+(Formerly « AJ Words ». The repository, the package name and the `ajwords.*` / `worddeck.*` storage keys keep the old name on purpose — see CLAUDE.md.)
 
 A premium, offline-first vocabulary learning PWA. Build word lists, drill them with tactile swipe flashcards, and test recall with adaptive quizzes — all on-device, no account required.
 
@@ -6,16 +8,17 @@ A premium, offline-first vocabulary learning PWA. Build word lists, drill them w
 
 ## Features
 
-- **Exam library** — a bundled library of 617 cards in 17 lists for two exams, shown in sections: **Amirnet** (English → French, with the Hebrew in the note) and **YAEL** (Hebrew → French). Vocabulary, logical connectors, verbs with prepositions, gap-fill sentences and restatement questions, all in the official exam formats. The official documents the content is built on are recorded in `lib/sources.ts` (internal documentation, not shown in the app); no official exam question is reproduced.
+- **Exam library** — a bundled library of 617 cards in 17 lists for two exams, shown in sections: **Amirnet** (English → French, with the Hebrew in the note) and **YAEL** (Hebrew → French). Vocabulary, logical connectors, verbs with prepositions, gap-fill sentences and restatement questions, all in the official exam formats (provenance in `docs/SOURCES.md`).
+- **Mock exams** — « Examens blancs »: three timed mocks per exam in the official format (no shared question), answered blind and corrected at the end, each part on its own clock as on the day, with pause and stop, plus « Examen complet » with every card at the official pace. Answers count toward each list's progress.
+- **Light & dark** — follows the system by default; a topbar button forces light or dark.
 - **Exam home** — a first-visit « Bienvenue » screen asks which exam you prepare (AMIRNET or YAEL); the choice is remembered on the device and can be changed at any time (« Changer d'examen »). The library then shows that exam's lists by kind of exercise: words, connectors, sentence completion (and restatement, once lists exist).
 - **Local word lists** — create, edit, and organize your own vocabulary lists in the browser (full build), or paste tab-separated terms from Quizlet.
 - **Swipe flashcards** — tactile pointer-driven deck; swipe right to mark *mastered*, left for *learning*. Resumes where you left off, per list.
-- **Adaptive quizzes** — six modes (written, multiple choice, mixed, test, full review, and the timed **Chrono examen**), plus the **Examen de test**. Weak, due, and recently-missed words surface first; every mode, full review included, feeds the spaced-repetition schedule. In the practice modes a missed word comes back a few questions later in the same session (practice only — it is neither scored nor recorded twice). Gap-fill sentences can be answered by multiple choice, and connectors of the same logical relation are never offered as distractors for each other.
+- **Adaptive quizzes** — six modes (written, multiple choice, mixed, test, full review, and the timed **Chrono examen**), plus the mock exams. Weak, due, and recently-missed words surface first; every mode, full review included, feeds the spaced-repetition schedule. In the practice modes a missed word comes back a few questions later in the same session (practice only — it is neither scored nor recorded twice). Gap-fill sentences can be answered by multiple choice, and connectors of the same logical relation are never offered as distractors for each other.
 - **Strict spelling, word by word** — a written answer must be spelled exactly (a one-letter typo is a miss); accents, case, punctuation and Hebrew final letters are still forgiven, and synonyms and optional parentheses are accepted. A miss is corrected word by word (right, misspelled, wrong, missing or extra word); « J'avais raison » overrides it in the practice modes.
-- **« Je ne sais pas »** — in every quiz mode: shows the answer, counts as wrong, brings the word back later in practice, and restarts its schedule from zero (Leitner box 0, fresh FSRS state).
+- **« Je ne sais pas »** — in every quiz mode but the mock exams (answered blind): shows the answer, counts as wrong, brings the word back later in practice, and restarts its schedule from zero (Leitner box 0, fresh FSRS state).
 - **Distraction-free exercises** — quizzes, flashcards and the score take the whole screen: just the logo and the exercise, left through a ✕ « Quitter l'exercice ».
 - **Rewards** — confetti at the end of a quiz or a flashcards deck (none with reduced motion), a reward line on the score, and a word of encouragement every ten words in the practice modes and flashcards.
-- **Examen de test** — one per exam: 20 (AMIRNET) or 22 (YAEL) timed multiple-choice questions drawn from all the exam's lists, ending with an *estimated* score on the 50–150 scale (not NITE's official conversion). Nothing of it is saved: no progress, no history, no grade.
 - **Chrono examen** — on exam lists only: a series of questions at the real exam's pace with a countdown. It survives a reload with the time actually left; at time-up the unanswered questions count against the score but are not recorded to your review schedule.
 - **FSRS scheduling** — a modern spaced-repetition algorithm (FSRS-5) decides when each card is due, on top of the Leitner mastery scale.
 - **Progress & mastery tracking** — per-word attempts, streaks, and a derived `new → learning → mastered` status, plus per-list test history.

@@ -1,11 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
-import { gotoHome, readPrompt, startMode } from "./helpers";
+import { readPrompt, startMode } from "./helpers";
 
-// « Quitter l'examen »: the timed modes (« Chrono examen », « Examen de
-// test ») offer a labelled way out next to the ✕, behind a confirmation.
-// Confirmed, the run is abandoned: a Chrono examen series is dropped (the next
-// one starts afresh, no history entry), a mock exam leaves to the library and,
-// as always, saves nothing. « Continuer l'examen » (or Escape) changes nothing.
+// « Quitter l'examen »: the per-list « Chrono examen » offers a labelled way
+// out next to the ✕, behind a confirmation. Confirmed, the series is dropped
+// (the next one starts afresh, no history entry). « Continuer l'examen » (or
+// Escape) changes nothing. The mock exams have « Arrêter l’examen » instead
+// (mock-exams.spec.ts).
 
 const EXAM_LIST = { id: "e2e-quit-amirnet", title: "E2E Quitter chrono" };
 const SERIES_LENGTH = 8; // EXAMS.amirnet.seriesLength
@@ -81,31 +81,6 @@ const storedSessionKeys = (page: Page) =>
   page.evaluate(() =>
     Object.keys(JSON.parse(window.localStorage.getItem("ajwords.v1.quizSessions") ?? "{}"))
   );
-
-/** Every localStorage key and value: the « nothing saved » yardstick. */
-const storageSnapshot = (page: Page) =>
-  page.evaluate(() => {
-    const entries: Record<string, string | null> = {};
-    for (let index = 0; index < window.localStorage.length; index += 1) {
-      const key = window.localStorage.key(index)!;
-      entries[key] = window.localStorage.getItem(key);
-    }
-    return entries;
-  });
-
-/** The snapshot once the app has stopped writing (hydration autosaves). */
-const settledSnapshot = async (page: Page) => {
-  let previous = await storageSnapshot(page);
-  for (let attempt = 0; attempt < 10; attempt += 1) {
-    await page.waitForTimeout(150);
-    const next = await storageSnapshot(page);
-    if (JSON.stringify(next) === JSON.stringify(previous)) {
-      return next;
-    }
-    previous = next;
-  }
-  return previous;
-};
 
 test.describe("« Chrono examen »", () => {
   test.beforeEach(async ({ page }) => {
@@ -204,36 +179,4 @@ test.describe("« Chrono examen »", () => {
       page.getByRole("heading", { level: 1, name: EXAM_LIST.title })
     ).toBeVisible();
   });
-});
-
-test("« Examen de test »: quitting leaves to the library and saves nothing", async ({
-  page
-}) => {
-  await gotoHome(page);
-  const before = await settledSnapshot(page);
-
-  await page.getByRole("button", { name: "Examen de test — AMIRNET", exact: true }).click();
-  await expect(count(page)).toHaveText("1 / 20");
-  await page.getByRole("button", { name: "Je ne sais pas", exact: true }).click();
-  await page.getByRole("button", { name: "Suivant", exact: true }).click();
-  await expect(count(page)).toHaveText("2 / 20");
-
-  await quitExamButton(page).click();
-  const dialog = quitDialog(page);
-  await expect(dialog).toContainText(
-    "Ta progression dans cet examen sera perdue et aucune note ne sera calculée."
-  );
-  await dialog.getByRole("button", { name: "Continuer l'examen", exact: true }).click();
-  await expect(count(page)).toHaveText("2 / 20");
-
-  await quitExamButton(page).click();
-  await quitDialog(page).getByRole("button", { name: "Quitter", exact: true }).click();
-
-  await expect(page.getByRole("heading", { name: "Listes de mots" })).toBeVisible();
-  await expect(page.getByText(/Score estimé/)).toHaveCount(0);
-  expect(await storageSnapshot(page)).toEqual(before);
-
-  await page.reload();
-  await expect(page.getByRole("heading", { name: "Listes de mots" })).toBeVisible();
-  expect(await storageSnapshot(page)).toEqual(before);
 });

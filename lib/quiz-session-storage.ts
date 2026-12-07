@@ -99,6 +99,12 @@ const normalizeSession = (
   const feedback = normalizeAttempt(value.feedback);
   const rawIndex = typeof value.index === "number" ? value.index : 0;
   const deadline = normalizeDeadline(value.deadline);
+  const pausedRemaining =
+    typeof value.pausedRemaining === "number" &&
+    Number.isFinite(value.pausedRemaining) &&
+    value.pausedRemaining >= 0
+      ? Math.floor(value.pausedRemaining)
+      : undefined;
 
   return {
     attempts,
@@ -116,7 +122,8 @@ const normalizeSession = (
     typedAnswer: typeof value.typedAnswer === "string" ? value.typedAnswer : "",
     updatedAt: typeof value.updatedAt === "string" ? value.updatedAt : "",
     // Omitted when absent, so untimed sessions keep their exact shape.
-    ...(deadline ? { deadline } : {})
+    ...(deadline ? { deadline } : {}),
+    ...(pausedRemaining !== undefined ? { pausedRemaining } : {})
   };
 };
 
@@ -152,12 +159,6 @@ export const readQuizSession = (listId: string, mode: QuizMode) => {
 };
 
 export const writeQuizSession = (session: QuizSessionState) => {
-  // « Examen de test » saves nothing, a resumable session included: a reload
-  // loses it by design. QuizRunner already skips persistence for it; this is
-  // the backstop.
-  if (session.mode === "mock-exam") {
-    return;
-  }
   const sessions = readSessionMap();
   sessions[storageKeyFor(session.listId, session.mode)] = {
     ...session,
