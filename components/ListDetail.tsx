@@ -5,8 +5,6 @@ import {
   ArrowLeft,
   BookOpen,
   Brain,
-  ClipboardCheck,
-  Clock,
   Layers,
   ListChecks,
   Pencil,
@@ -18,10 +16,12 @@ import {
   Trash2,
   Volume2
 } from "lucide-react";
+import { Mascot } from "@/components/Mascot";
 import { ProgressSummary } from "@/components/ProgressSummary";
 import { StatusBadge } from "@/components/StatusBadge";
 import { TestHistory } from "@/components/TestHistory";
 import { countDue } from "@/lib/srs";
+import { getProgress } from "@/lib/vocabulary-storage";
 import { examPaceFor } from "@/lib/exams";
 import { isRestatementItem, listSupportsChoice } from "@/lib/quiz-options";
 import { canSpeak, resolveSpeechLangs, speak } from "@/lib/speech";
@@ -171,6 +171,7 @@ export function ListDetail({
       </div>
 
       <header className="detail-header">
+        <DetailRing items={list.items} />
         <div className="detail-title">
           <p className="eyebrow">{list.language || "Vocabulaire"}</p>
           <h1 id="detail-title">{list.title}</h1>
@@ -238,11 +239,17 @@ export function ListDetail({
           button would announce its whole description instead of its label. */}
       <div className="mode-grid" aria-label="Modes d'étude">
         <Button
-          icon={dueCount > 0 ? <Clock size={18} /> : <ClipboardCheck size={18} />}
+          className="mode-primary"
+          icon={<Mascot size={44} />}
           onClick={() => onStartQuiz("test")}
           disabled={!hasWords}
         >
           {dueCount > 0 ? `Réviser (${dueCount})` : "Me tester"}
+          <ModeHint>
+            {dueCount > 0
+              ? "Les mots à revoir aujourd’hui d’abord"
+              : "Un test rapide sur la liste"}
+          </ModeHint>
         </Button>
         <Button
           variant="secondary"
@@ -251,6 +258,7 @@ export function ListDetail({
           disabled={!hasWords}
         >
           Cartes mémo
+          <ModeHint>Retournez, glissez</ModeHint>
         </Button>
         {choiceOnly ? null : (
           <Button
@@ -260,6 +268,7 @@ export function ListDetail({
             disabled={!hasWords}
           >
             Quiz écrit
+            <ModeHint>Tapez la réponse</ModeHint>
           </Button>
         )}
         <Button
@@ -269,6 +278,7 @@ export function ListDetail({
           disabled={!hasChoiceSet}
         >
           Choix multiple
+          <ModeHint>Quatre propositions</ModeHint>
         </Button>
         <Button
           variant="secondary"
@@ -277,6 +287,7 @@ export function ListDetail({
           disabled={!hasChoiceSet}
         >
           Test mixte
+          <ModeHint>Écrit et choix</ModeHint>
         </Button>
         <Button
           variant="secondary"
@@ -285,6 +296,7 @@ export function ListDetail({
           disabled={!hasWords}
         >
           Révision complète
+          <ModeHint>Toute la liste</ModeHint>
         </Button>
         {examInfo ? (
           <Button
@@ -294,6 +306,7 @@ export function ListDetail({
             disabled={!hasWords}
           >
             Chrono examen
+            <ModeHint>Au rythme de l’examen</ModeHint>
           </Button>
         ) : null}
       </div>
@@ -529,5 +542,39 @@ export function ListDetail({
         )}
       </section>
     </section>
+  );
+}
+
+/**
+ * A one-line description under a mode label. `aria-hidden` on purpose: the
+ * button's accessible name stays exactly its label (« Cartes mémo »,
+ * « Réviser (3) »…), which screen readers announce and the e2e specs match
+ * exactly; the full descriptions are in « À quoi correspond chaque mode ? ».
+ */
+function ModeHint({ children }: { children: string }) {
+  return (
+    <span className="mode-hint" aria-hidden="true">
+      {children}
+    </span>
+  );
+}
+
+/** Mastered share as a ring beside the title. Visual only: the progress
+ * summary under the header gives the same counts in text. */
+function DetailRing({ items }: { items: VocabularyItem[] }) {
+  const progress = getProgress(items);
+  const share = progress.total ? progress.mastered / progress.total : 0;
+
+  return (
+    <div
+      className="detail-ring"
+      aria-hidden="true"
+      style={{ ["--ring" as string]: `${Math.round(share * 360)}deg` }}
+    >
+      <span>
+        <strong>{progress.mastered}</strong>
+        <small>sur {progress.total}</small>
+      </span>
+    </div>
   );
 }

@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "AJ Words",
-    short_name: "AJ Words",
+    name: "Mila",
+    short_name: "Mila",
     description:
       "Créez vos listes de vocabulaire, révisez-les en cartes mémo et testez votre mémoire. Tout reste sur votre appareil.",
     lang: "fr",
@@ -11,8 +11,8 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     scope: "/",
     display: "standalone",
-    background_color: "#fbf7ef",
-    theme_color: "#fffdf7",
+    background_color: "#fffaf3",
+    theme_color: "#fffaf3",
     orientation: "portrait-primary",
     categories: ["education", "productivity"],
     icons: [

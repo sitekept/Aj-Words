@@ -1,6 +1,6 @@
 # Architecture
 
-A deep dive into how AJ Words is structured: the data model, where state lives, the
+A deep dive into how Mila (formerly AJ Words) is structured: the data model, where state lives, the
 non-obvious flows (builtin lists, copy-on-write, progress merging), the quiz engine,
 and the PWA layer. For a quick start and feature overview see the
 [README](../README.md); for contributor/agent conventions see [CLAUDE.md](../CLAUDE.md).
@@ -27,7 +27,7 @@ and the PWA layer. For a quick start and feature overview see the
 
 ## 1. Overview and principles
 
-AJ Words is a **fully client-side** vocabulary-learning PWA built on Next.js 16 (App
+Mila is a **fully client-side** vocabulary-learning PWA built on Next.js 16 (App
 Router), React 19, and TypeScript (strict). There is **no backend, no database, and no
 API routes** — every byte of user data lives in the browser's `localStorage`.
 
@@ -511,9 +511,9 @@ Still present, on purpose:
 | `ProgressSummary.tsx` | Mastered/learning/new breakdown for a list. |
 | `StatusBadge.tsx` | Small badge rendering a word's status. |
 | `TestHistory.tsx` | Past test entries with a "review" action. |
-| `BrandLogo.tsx` | The AJ Words mark. |
+| `BrandLogo.tsx` | The Mila mark: the speech-bubble character, reduced to a logo. |
+| `Mascot.tsx` | Mila the mascot (`neutral` / `happy` / `oops`), decorative (`aria-hidden`), shown only at key moments: library greeting, the « Réviser » button, the welcome visual, a quiz verdict. |
 | `ui.tsx` | Design-system primitives: `Button`, `IconButton`, `Modal` (portaled to `document.body`), `TextField`, and the `cx` class-name helper. |
-| `AJWordsScene.tsx` | Dependency-light CSS welcome visual (a floating card stack). Honors reduced-motion without WebGL. |
 
 ## 13. Configuration notes
 

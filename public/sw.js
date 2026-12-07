@@ -1,4 +1,4 @@
-const CACHE_NAME = "aj-words-v5";
+const CACHE_NAME = "aj-words-v6";
 const APP_SHELL = [
   "/",
   "/manifest.webmanifest",

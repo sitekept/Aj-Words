@@ -1,10 +1,12 @@
-import { ArrowLeftRight, BookOpen, Pencil, Plus, Trash2 } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, BookOpen, Pencil, Plus, Trash2 } from "lucide-react";
+import { Mascot } from "@/components/Mascot";
 import { ProgressSummary } from "@/components/ProgressSummary";
 import { countDue } from "@/lib/srs";
 import { Button, IconButton, cx } from "@/components/ui";
 import { EXAMS, groupListsByExam, isExamId, type ExamId } from "@/lib/exams";
 import { LIST_SECTION_INFO, groupListsBySection } from "@/lib/list-sections";
 import { UI_LOCALE } from "@/lib/formatting";
+import { getProgress } from "@/lib/vocabulary-storage";
 import type { WordList } from "@/types/vocabulary";
 
 interface ListLibraryProps {
@@ -104,6 +106,18 @@ export function ListLibrary({
   const groups = buildGroups(lists, exam);
   const showHeadings = !(groups.length === 1 && groups[0].key === "local");
 
+  // The greeting counts what the cards' « à revoir » badges count (countDue),
+  // over the lists on screen, and points at the first of them, in display
+  // order, that has something due — so it starts with « Mots » rather than
+  // with whichever list happens to be biggest.
+  const shownLists = groups.flatMap((group) => group.lists);
+  const dueByList = shownLists.map((list) => ({
+    list,
+    due: countDue(list.items, now)
+  }));
+  const totalDue = dueByList.reduce((sum, entry) => sum + entry.due, 0);
+  const nextList = dueByList.find((entry) => entry.due > 0)?.list ?? null;
+
   const renderCard = (list: WordList) => (
     <article
       className={cx(
@@ -117,9 +131,7 @@ export function ListLibrary({
         className="list-card-main"
         onClick={() => onSelect(list.id)}
       >
-        <span className="list-icon" aria-hidden="true">
-          <BookOpen size={19} />
-        </span>
+        <ListRing items={list.items} />
         <span>
           <strong dir="auto">{list.title}</strong>
           <small>
@@ -177,6 +189,36 @@ export function ListLibrary({
           </Button>
         ) : null}
       </div>
+
+      {shownLists.length ? (
+        <div className="library-greeting">
+          <Mascot size={64} mood={totalDue ? "neutral" : "happy"} />
+          <div className="library-greeting-copy">
+            <p className="library-greeting-title">Bonjour&nbsp;!</p>
+            {nextList ? (
+              <>
+                <p>
+                  {totalDue <= 1
+                    ? "1 mot vous attend aujourd’hui."
+                    : `${totalDue} mots vous attendent aujourd’hui.`}
+                </p>
+                <p className="library-greeting-next">
+                  Pour commencer&nbsp;: <strong dir="auto">{nextList.title}</strong>
+                </p>
+                <Button
+                  className="library-greeting-button"
+                  icon={<ArrowRight size={18} />}
+                  onClick={() => onSelect(nextList.id)}
+                >
+                  Commencer
+                </Button>
+              </>
+            ) : (
+              <p>Tout est à jour pour aujourd’hui. Revenez demain&nbsp;!</p>
+            )}
+          </div>
+        </div>
+      ) : null}
 
       <div className="exam-current">
         <p>
@@ -255,5 +297,26 @@ export function ListLibrary({
         </div>
       )}
     </section>
+  );
+}
+
+/**
+ * Share of mastered words as a ring, in place of the old book icon. Purely
+ * visual: the card's progress summary already gives the counts in text.
+ */
+function ListRing({ items }: { items: WordList["items"] }) {
+  const progress = getProgress(items);
+  const percent = progress.total
+    ? Math.round((progress.mastered / progress.total) * 100)
+    : 0;
+
+  return (
+    <span
+      className="list-ring"
+      aria-hidden="true"
+      style={{ ["--ring" as string]: `${percent * 3.6}deg` }}
+    >
+      <span>{percent}%</span>
+    </span>
   );
 }

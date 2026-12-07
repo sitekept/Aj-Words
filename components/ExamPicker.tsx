@@ -53,7 +53,7 @@ export function ExamPicker({
   return (
     <section className="exam-picker" aria-labelledby={EXAM_PICKER_HEADING_ID}>
       <div className="exam-picker-intro">
-        <p className="eyebrow">AJ Words</p>
+        <p className="eyebrow">Mila</p>
         <h1 id={EXAM_PICKER_HEADING_ID} tabIndex={-1}>
           {changing ? "Changer d’examen" : "Bienvenue"}
         </h1>

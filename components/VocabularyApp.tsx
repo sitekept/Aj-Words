@@ -7,8 +7,8 @@ import {
   Plus,
   Smartphone
 } from "lucide-react";
-import { AJWordsScene } from "@/components/AJWordsScene";
 import { BrandLogo } from "@/components/BrandLogo";
+import { Mascot } from "@/components/Mascot";
 import { EXAM_PICKER_HEADING_ID, ExamPicker } from "@/components/ExamPicker";
 import { FlashcardMode } from "@/components/FlashcardMode";
 import { InstallAppGuide } from "@/components/InstallAppGuide";
@@ -532,7 +532,7 @@ export function VocabularyApp() {
       <main className="loading-screen">
         <div className="loading-card">
           <BrandLogo />
-          <span>Chargement d&rsquo;AJ Words</span>
+          <span>Chargement de Mila</span>
         </div>
       </main>
     );
@@ -557,7 +557,7 @@ export function VocabularyApp() {
       <header className="app-topbar">
         <button type="button" className="brand-button" onClick={goHome}>
           <BrandLogo />
-          <strong>AJ Words</strong>
+          <strong>Mila</strong>
         </button>
         <div className="topbar-actions">
           <Button variant="ghost" size="sm" icon={<Home size={17} />} onClick={goHome}>
@@ -651,7 +651,7 @@ export function VocabularyApp() {
             {!hasWorkspaceSelection ? (
               <section className="welcome-panel" aria-labelledby="welcome-title">
                 <div className="welcome-copy">
-                  <p className="eyebrow">AJ Words</p>
+                  <p className="eyebrow">Mila</p>
                   <h1 id="welcome-title">
                     Apprenez vos mots avec rythme et concentration
                   </h1>
@@ -688,7 +688,12 @@ export function VocabularyApp() {
                   </div>
                   <InstallAppGuide />
                 </div>
-                <AJWordsScene />
+                <div className="mila-scene" aria-hidden="true">
+                  <Mascot size={180} />
+                  <span className="mila-scene-bubble mila-scene-bubble-a">however</span>
+                  <span className="mila-scene-bubble mila-scene-bubble-b">לכן</span>
+                  <span className="mila-scene-bubble mila-scene-bubble-c">pénurie</span>
+                </div>
               </section>
             ) : null}
 

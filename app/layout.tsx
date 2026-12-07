@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { canEditLibrary } from "@/lib/app-mode";
+import "@fontsource-variable/nunito";
 import "./globals.css";
 
 const localServiceWorkerResetScript = `
@@ -96,9 +97,9 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "AJ Words",
+  title: "Mila",
   description: APP_DESCRIPTION,
-  applicationName: "AJ Words",
+  applicationName: "Mila",
   manifest: "/manifest.webmanifest",
   // This is a PRIVATE beta: the link is handed to testers, not published.
   // Remove this block when the app goes public.
@@ -106,19 +107,19 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "fr_FR",
-    siteName: "AJ Words",
-    title: "AJ Words — apprenez votre vocabulaire",
+    siteName: "Mila",
+    title: "Mila — apprenez votre vocabulaire",
     description: APP_DESCRIPTION,
     url: "/"
   },
   twitter: {
     card: "summary_large_image",
-    title: "AJ Words — apprenez votre vocabulaire",
+    title: "Mila — apprenez votre vocabulaire",
     description: APP_DESCRIPTION
   },
   appleWebApp: {
     capable: true,
-    title: "AJ Words",
+    title: "Mila",
     statusBarStyle: "default"
   },
   icons: {
@@ -136,7 +137,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#fffdf7",
+  themeColor: "#fffaf3",
   colorScheme: "light"
 };
 

@@ -5,7 +5,7 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
 
-// AJ Words serves a single route, so anything else is a mistyped or stale URL.
+// Mila serves a single route, so anything else is a mistyped or stale URL.
 // Without this, Next's own English 404 showed through in a French app.
 export default function NotFound() {
   return (
@@ -15,7 +15,7 @@ export default function NotFound() {
         <p className="eyebrow">Page introuvable</p>
         <h1>Cette page n&rsquo;existe pas</h1>
         <p>
-          AJ Words tient sur une seule page. Le lien que vous avez suivi est
+          Mila tient sur une seule page. Le lien que vous avez suivi est
           sans doute incomplet.
         </p>
         <div className="error-actions">

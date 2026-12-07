@@ -73,7 +73,7 @@ export function InstallAppGuide() {
         {browser === "safari" ? (
           <ol className="install-guide-steps" aria-label="Étapes sur Safari">
             <li>
-              Ouvrez AJ Words dans <strong>Safari</strong>.
+              Ouvrez Mila dans <strong>Safari</strong>.
             </li>
             <li>
               Touchez le bouton <strong>Partager</strong>{" "}
@@ -97,7 +97,7 @@ export function InstallAppGuide() {
         ) : (
           <ol className="install-guide-steps" aria-label="Étapes sur Chrome">
             <li>
-              Ouvrez AJ Words dans <strong>Chrome</strong>.
+              Ouvrez Mila dans <strong>Chrome</strong>.
             </li>
             <li>
               Touchez le menu{" "}

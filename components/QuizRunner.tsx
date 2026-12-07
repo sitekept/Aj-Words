@@ -9,13 +9,12 @@ import {
 } from "react";
 import {
   ArrowLeft,
-  CheckCircle2,
   Circle,
   Clock,
   RotateCcw,
-  Volume2,
-  XCircle
+  Volume2
 } from "lucide-react";
+import { Mascot } from "@/components/Mascot";
 import { Button, IconButton, cx } from "@/components/ui";
 import { checkAnswer, diffAnswer } from "@/lib/answer-matching";
 import {
@@ -994,11 +993,10 @@ export function QuizRunner({
               typoMessage && "quiz-feedback-typo"
             )}
           >
-            {feedback.isCorrect ? (
-              <CheckCircle2 size={18} aria-hidden="true" />
-            ) : (
-              <XCircle size={18} aria-hidden="true" />
-            )}
+            <Mascot
+              size={40}
+              mood={feedback.isCorrect ? (typoMessage ? "neutral" : "happy") : "oops"}
+            />
             <span>
               {typoMessage ??
                 (feedback.isCorrect

@@ -57,7 +57,7 @@ export function SourcesFooter({ exam }: { exam: ExamId | null }) {
         Sources
       </h2>
       <p className="sources-honesty">
-        Les exercices sont écrits pour AJ Words au format officiel des examens
+        Les exercices sont écrits pour Mila au format officiel des examens
         du NITE&nbsp;; aucune question d’examen officielle n’est reproduite.
       </p>
       {practice.length ? (

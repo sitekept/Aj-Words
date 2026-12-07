@@ -1,4 +1,6 @@
-# AJ Words
+# Mila
+
+(Formerly « AJ Words ». The repository, the package name and the `ajwords.*` / `worddeck.*` storage keys keep the old name on purpose — see CLAUDE.md.)
 
 A premium, offline-first vocabulary learning PWA. Build word lists, drill them with tactile swipe flashcards, and test recall with adaptive quizzes — all on-device, no account required.
 

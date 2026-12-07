@@ -28,7 +28,7 @@ export default function GlobalError({
       >
         <div style={{ maxWidth: "32rem", textAlign: "center" }}>
           <h1 style={{ fontSize: "1.4rem", marginBottom: "0.5rem" }}>
-            AJ Words n&rsquo;a pas pu démarrer
+            Mila n&rsquo;a pas pu démarrer
           </h1>
           <p style={{ color: "#657780", lineHeight: 1.5 }}>
             Vos listes restent enregistrées dans ce navigateur. Réessayez, ou
