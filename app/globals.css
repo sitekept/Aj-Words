@@ -3670,3 +3670,60 @@ textarea:focus {
 .exam-stop-link:hover {
   color: var(--danger);
 }
+
+/* Phones: the run's title gets the full width; « Retour » and the meta pills
+   (timer, counter, pause) share the row above it. */
+@media (max-width: 520px) {
+  .quiz-view .study-header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "back meta"
+      "title title";
+    align-items: center;
+    row-gap: 10px;
+  }
+
+  .quiz-view .study-header > :first-child {
+    grid-area: back;
+  }
+
+  .quiz-view .study-header > div:not(.study-meta) {
+    grid-area: title;
+  }
+
+  .quiz-view .study-meta {
+    grid-area: meta;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .quiz-view .exam-timer,
+  .quiz-view .study-count {
+    padding: 0 10px;
+  }
+
+  /* Icon only; the label stays the button's accessible name. */
+  .exam-pause-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .exam-pause-button {
+    padding-inline: 12px;
+  }
+}
+
+.exam-timer,
+.study-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.exam-pause-button svg {
+  flex-shrink: 0;
+}

@@ -1075,8 +1075,9 @@ export function QuizRunner({
               size="sm"
               icon={<Pause size={16} />}
               onClick={pauseExam}
+              className="exam-pause-button"
             >
-              Pause
+              <span className="exam-pause-label">Pause</span>
             </Button>
           ) : null}
         </div>
