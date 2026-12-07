@@ -25,3 +25,8 @@ test("the timed exam mode is a persisted, valid mode", () => {
   assert.equal(isQuizMode("exam"), true);
   assert.equal(normalizeQuizMode("exam", "written"), "exam");
 });
+
+test("the short-lived « mock-exam » mode is gone (it was never stored)", () => {
+  assert.equal(isQuizMode("mock-exam"), false);
+  assert.equal(normalizeQuizMode("mock-exam", "written"), "written");
+});

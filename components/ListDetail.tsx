@@ -202,7 +202,7 @@ export function ListDetail({
       <ProgressSummary items={list.items} />
 
       {hasWords && dueCount === 0 ? (
-        <p className="muted">Rien à revoir pour le moment — vous êtes à jour</p>
+        <p className="muted">Rien à revoir pour le moment — tu es à jour</p>
       ) : null}
 
       {choiceOnly ? null : (
@@ -258,7 +258,7 @@ export function ListDetail({
           disabled={!hasWords}
         >
           Cartes mémo
-          <ModeHint>Retournez, glissez</ModeHint>
+          <ModeHint>Retourne, glisse</ModeHint>
         </Button>
         {choiceOnly ? null : (
           <Button
@@ -268,7 +268,7 @@ export function ListDetail({
             disabled={!hasWords}
           >
             Quiz écrit
-            <ModeHint>Tapez la réponse</ModeHint>
+            <ModeHint>Tape la réponse</ModeHint>
           </Button>
         )}
         <Button
@@ -330,18 +330,18 @@ export function ListDetail({
           <dt>{dueCount > 0 ? "Réviser" : "Me tester"}</dt>
           <dd>
             Interroge en priorité les mots à revoir aujourd&rsquo;hui, puis ceux
-            que vous n&rsquo;avez pas encore acquis.
+            que tu n&rsquo;as pas encore acquis.
           </dd>
           <dt>Cartes mémo</dt>
           <dd>
-            Des cartes à retourner : glissez vers la droite si c&rsquo;est
+            Des cartes à retourner : glisse vers la droite si c&rsquo;est
             acquis, vers la gauche si c&rsquo;est à revoir.
           </dd>
           {choiceOnly ? null : (
             <>
               <dt>Quiz écrit</dt>
               <dd>
-                Vous tapez la réponse. Les accents et les petites fautes de
+                Tu tapes la réponse. Les accents et les petites fautes de
                 frappe sont tolérés.
                 {hasRestatements
                   ? " Les reformulations restent à choix multiple : une phrase se choisit, elle ne se tape pas."
@@ -350,7 +350,7 @@ export function ListDetail({
             </>
           )}
           <dt>Choix multiple</dt>
-          <dd>Vous choisissez parmi quatre réponses proposées.</dd>
+          <dd>Tu choisis parmi quatre réponses proposées.</dd>
           <dt>Test mixte</dt>
           <dd>
             {choiceOnly
@@ -372,7 +372,7 @@ export function ListDetail({
                 l&rsquo;examen ({examInfo.secondsPerQuestion}&nbsp;s par question),
                 en choix multiple dès que possible. À la fin du temps, la série
                 s&rsquo;arrête et les questions sans réponse ne comptent pas
-                dans votre progression.
+                dans ta progression.
               </dd>
             </>
           ) : null}
@@ -512,7 +512,7 @@ export function ListDetail({
               <div className="empty-state">
                 <Search size={28} />
                 <h3>Aucun mot ne correspond</h3>
-                <p className="muted">Essayez une autre recherche, ou effacez les filtres.</p>
+                <p className="muted">Essaie une autre recherche, ou efface les filtres.</p>
                 <Button variant="secondary" onClick={clearFilters}>
                   Effacer les filtres
                 </Button>
@@ -526,7 +526,7 @@ export function ListDetail({
             {canEdit ? (
               <>
                 <p className="muted">
-                  Ajoutez des mots ici pour commencer à l&rsquo;étudier.
+                  Ajoute des mots ici pour commencer à l&rsquo;étudier.
                 </p>
                 <Button icon={<Plus size={18} />} onClick={onAddWord}>
                   Ajouter un mot
@@ -535,7 +535,7 @@ export function ListDetail({
             ) : (
               <p className="muted">
                 Cette liste est arrivée vide avec l&rsquo;application.
-                Signalez-le avec &laquo;&nbsp;Donner mon avis&nbsp;&raquo;.
+                Signale-le avec &laquo;&nbsp;Donner mon avis&nbsp;&raquo;.
               </p>
             )}
           </div>

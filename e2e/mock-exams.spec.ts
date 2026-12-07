@@ -96,7 +96,7 @@ test("a mock is timed per part, answered blind, and scored at the end", async ({
   await expect(page.getByRole("heading", { name: "Résultat" })).toBeVisible();
   await expect(page.getByText(/bonnes? réponses? sur 18/)).toBeVisible();
 
-  await page.locator(".brand-button").click();
+  await page.getByRole("button", { name: "Retour aux listes", exact: true }).click();
   await expect(mockCard(page, "Examen blanc 1")).toContainText(/Dernier\s*:\s*\d+\/18/);
 });
 
@@ -116,7 +116,7 @@ test("a mock resumes after a reload, clock included", async ({ page }) => {
   await expect(page.locator(".exam-timer")).toContainText(/0[34]:\d\d/);
 });
 
-test("a paused mock hides its question and stops its clock, even across « Retour »", async ({
+test("a paused mock hides its question and stops its clock, even across the ✕", async ({
   page
 }) => {
   await page.clock.install();
@@ -124,7 +124,7 @@ test("a paused mock hides its question and stops its clock, even across « Retou
   await startMock(page, "Examen blanc 3");
   const prompt = await page.locator(".quiz-prompt h2").textContent();
 
-  await page.getByRole("button", { name: "Pause" }).click();
+  await page.getByRole("button", { name: "Pause", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Examen en pause" })).toBeVisible();
   await expect(page.locator(".choice-option")).toHaveCount(0);
   const frozen = await page.locator(".exam-timer").textContent();
@@ -134,8 +134,8 @@ test("a paused mock hides its question and stops its clock, even across « Retou
   await page.getByRole("button", { name: "Reprendre" }).click();
   await expect(page.locator(".quiz-prompt h2")).toHaveText(prompt ?? "");
 
-  // « Retour » pauses too, and the library says so.
-  await page.getByRole("button", { name: "Retour" }).click();
+  // The ✕ pauses too, and the library says so.
+  await page.getByRole("button", { name: "Quitter l'exercice", exact: true }).click();
   await expect(mockCard(page, "Examen blanc 3")).toContainText("En pause");
   await page.clock.fastForward("10:00");
   await mockCard(page, "Examen blanc 3").click();
@@ -179,7 +179,7 @@ test("the three mocks ask different questions", async ({ page }) => {
   for (const title of ["Examen blanc 1", "Examen blanc 2", "Examen blanc 3"]) {
     await startMock(page, title);
     firstPrompts.push((await page.locator(".quiz-prompt h2").textContent()) ?? "");
-    await page.locator(".brand-button").click();
+    await page.getByRole("button", { name: "Quitter l'exercice", exact: true }).click();
   }
   expect(new Set(firstPrompts).size).toBe(3);
 });

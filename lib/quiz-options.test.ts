@@ -558,3 +558,19 @@ test("savedOptionsMatchCard accepts only the card's own authored set", () => {
     true
   );
 });
+
+test("a candidate sharing a synonym with the answer is never a distractor", () => {
+  const items = [
+    makeItem("1", "characteristic", "caractéristique, trait"),
+    makeItem("2", "feature", "caractéristique"),
+    makeItem("3", "dog", "chien"),
+    makeItem("4", "bird", "oiseau"),
+    makeItem("5", "fish", "poisson")
+  ];
+  const options = optionsFor(items, 0);
+  assert.equal(options.length, 4);
+  assert.ok(!options.includes("caractéristique"), options.join(" | "));
+
+  // And the other way round: the shorter answer never gets the longer list.
+  assert.ok(!optionsFor(items, 1).includes("caractéristique, trait"));
+});

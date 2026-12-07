@@ -8,18 +8,20 @@ import {
   type KeyboardEvent as ReactKeyboardEvent
 } from "react";
 import {
-  ArrowLeft,
   Circle,
   Clock,
+  LogOut,
   Pause,
   Play,
   RotateCcw,
   Square,
-  Volume2
+  Volume2,
+  X
 } from "lucide-react";
 import { Mascot } from "@/components/Mascot";
 import { Button, IconButton, Modal, cx } from "@/components/ui";
-import { checkAnswer, diffAnswer } from "@/lib/answer-matching";
+import { MotivationToast, useMotivationToast } from "@/components/MotivationToast";
+import { checkAnswer, diffWords, type WordDiff } from "@/lib/answer-matching";
 import {
   buildOptions,
   hasAuthoredOptions,
@@ -94,6 +96,14 @@ interface QuizRunnerProps {
   list: WordList;
   mode: QuizMode;
   onBack: () => void;
+  /**
+   * The timed modes' « Quitter l'examen », once confirmed: the run is
+   * abandoned for good (the ✕ `onBack` merely steps out of it). Any answer
+   * already checked is finalized first, as « Suivant » would have; nothing
+   * else is recorded and `onFinish` is never called. Without it, the button
+   * is not offered.
+   */
+  onAbandon?: () => void;
   onAttemptFinalized: (attempt: QuizAttempt) => void;
   /**
    * `unanswered` is non-zero only when the exam clock ran out: those questions
@@ -104,7 +114,8 @@ interface QuizRunnerProps {
   /**
    * A mock exam (lib/mock-exams.ts): `list` is then a virtual list already in
    * question order, split into parts that each have their own clock, rather
-   * than one pace per question. It can be paused and stopped. Only with mode
+   * than one pace per question. It is answered blind, can be paused and
+   * stopped (with a score), and has no « Je ne sais pas ». Only with mode
    * "exam".
    */
   examPlan?: ExamPlan;
@@ -141,6 +152,22 @@ const modeTitles: Record<QuizMode, string> = {
   "full-review": "Révision complète",
   exam: "Chrono examen"
 };
+
+/**
+ * Graded like the real thing: « Me tester » and « Chrono examen » (mock exams
+ * included) offer no « J'avais raison » (and no retry, lib/quiz-retry.ts).
+ */
+const isAssessment = (mode: QuizMode): boolean => mode === "test" || mode === "exam";
+
+/** The timed mode, asked as multiple choice wherever a card allows it. */
+const isTimedExam = (mode: QuizMode): boolean => mode === "exam";
+
+/**
+ * Whether a run gets a word of encouragement every ten words. Practice modes
+ * only: the assessments are kept as close to the real exam as possible — no
+ * interruption, however friendly.
+ */
+const encouragesEveryTenWords = (mode: QuizMode): boolean => !isAssessment(mode);
 
 /**
  * The exam pacing a run uses, or null for every untimed mode: the official
@@ -278,7 +305,7 @@ const getQuestionType = (
   }
 
   // Like the real exam: multiple choice wherever the card allows it.
-  if (mode === "exam") {
+  if (isTimedExam(mode)) {
     return choiceAvailable ? "choice" : "written";
   }
 
@@ -293,6 +320,8 @@ const buildQuestions = (
 ): BuiltQuestion[] => {
   const now = new Date().toISOString();
   const examPace = examPaceForRun(list, mode);
+  // A mock exam's list is already the exam, in official order
+  // (lib/mock-exams.ts): asked as is, never reordered by the SRS.
   const items = examPlan
     ? examPlan.ordered
       ? list.items
@@ -402,8 +431,8 @@ const createInitialState = (
       : 0;
   // Exam mode: a run resuming its saved questions keeps its absolute deadline
   // (the clock kept running while away); a fresh or rebuilt series gets the
-  // whole budget from now.
-  // A mock exam is timed per part: the budget is the current part's.
+  // whole budget from now. A mock exam is timed per part: the budget is the
+  // current part's.
   const examPace = examPaceForRun(list, mode);
   const deadline =
     examPlan && mode === "exam"
@@ -425,7 +454,7 @@ const createInitialState = (
           })
         : undefined;
 
-  // A paused mock stays paused across a reload (or a « Retour »).
+  // A paused mock stays paused across a reload (or a ✕).
   const pausedRemaining =
     examPlan && savedQuestions.length > 0 ? session?.pausedRemaining : undefined;
 
@@ -462,6 +491,7 @@ export function QuizRunner({
   list,
   mode,
   onBack,
+  onAbandon,
   onAttemptFinalized,
   onFinish,
   onSessionChange,
@@ -486,6 +516,7 @@ export function QuizRunner({
   // 0 until mounted on a speech-capable browser; bumps once voices load.
   const speechVersion = useSpeechVoices();
   const speechLangs = resolveSpeechLangs(list.language);
+  const motivation = useMotivationToast();
   // Direction-aware prompt language: forward prompts are words, reverse
   // prompts are translations. Cloze prompts are sentences that the item's
   // word completes, so they share the word side's language (the bundled
@@ -642,8 +673,8 @@ export function QuizRunner({
       isCorrect:
         current.type === "choice"
           ? userAnswer === current.answer
-          : checkAnswer(userAnswer, current.answer, altAnswersFor(current)).verdict !==
-            "incorrect",
+          : checkAnswer(userAnswer, current.answer, altAnswersFor(current)).verdict ===
+            "correct",
       options: current.options
     };
 
@@ -653,6 +684,40 @@ export function QuizRunner({
       ...value,
       attempts: current.retry ? value.attempts : [...value.attempts, attempt],
       feedback: attempt
+    }));
+  };
+
+  // « Je ne sais pas »: an honest miss, recorded like any other wrong answer
+  // (same guards, same state update) plus `dontKnow`, which sends the card
+  // back to the start of its schedule. Whatever was typed or selected is
+  // dropped, so the feedback shows only the right answer.
+  const handleDontKnow = () => {
+    if (deadlinePassed()) {
+      timeUpRef.current();
+      return;
+    }
+
+    if (!current || feedback || paused) {
+      return;
+    }
+
+    const attempt: QuizAttempt = {
+      itemId: current.item.id,
+      questionType: current.type,
+      prompt: current.prompt,
+      correctAnswer: current.answer,
+      userAnswer: "",
+      isCorrect: false,
+      dontKnow: true,
+      options: current.options
+    };
+
+    setSessionState((value) => ({
+      ...value,
+      attempts: current.retry ? value.attempts : [...value.attempts, attempt],
+      feedback: attempt,
+      selectedAnswer: "",
+      typedAnswer: ""
     }));
   };
 
@@ -739,6 +804,32 @@ export function QuizRunner({
 
   const [clockNow, setClockNow] = useState(() => Date.now());
 
+  // « Quitter l'examen » asks first. The clock keeps running behind the
+  // dialog (it is an absolute deadline): if it runs out meanwhile, time-up
+  // ends the run as usual and the dialog goes with the quiz view.
+  const [confirmingQuit, setConfirmingQuit] = useState(false);
+  // A mock exam has its own way out with a score (« Arrêter l’examen »).
+  const canAbandon = isTimedExam(mode) && !examPlan && Boolean(onAbandon);
+
+  const abandonRun = () => {
+    setConfirmingQuit(false);
+    if (finishedRef.current) {
+      return;
+    }
+    // Time ran out between two ticks: the run already ended, so it ends as
+    // time-up does rather than vanishing.
+    if (deadlinePassed()) {
+      timeUpRef.current();
+      return;
+    }
+    // Never finished afterwards by the clock either.
+    finishedRef.current = true;
+    // An answer already checked counts, as on « Suivant » (« Les réponses
+    // déjà validées restent comptées »); a mock exam's hook records nothing.
+    finalizePending();
+    onAbandon?.();
+  };
+
   // A single pending timeout at a time, cleared on unmount. Each tick re-reads
   // Date.now() against the absolute deadline (no drift accumulates) and
   // schedules the next one for when the displayed second changes. A tab coming
@@ -810,6 +901,15 @@ export function QuizRunner({
       return;
     }
 
+    // Words done in this run = its recorded attempts: one per card answered,
+    // « Je ne sais pas » included, retries never (they are not recorded). The
+    // attempts are saved with the session, so the count survives a reload.
+    // A retry adds nothing, so it cannot fire the same milestone twice. The
+    // last question goes to the score screen instead, which has its own reward.
+    if (encouragesEveryTenWords(mode) && !current?.retry) {
+      motivation.celebrate(latestAttempts.length);
+    }
+
     // A mock moving on to its next part: the time left on this one is not
     // carried over, and the next one waits for « Commencer la partie ».
     const entersPart =
@@ -857,7 +957,7 @@ export function QuizRunner({
     }));
   };
 
-  // « Retour » in a mock pauses it: leaving is not meant to cost exam time.
+  // The ✕ in a mock pauses it: stepping out is not meant to cost exam time.
   // The paused session is saved now, since this view unmounts before its
   // effects could save it.
   const handleBack = () => {
@@ -883,17 +983,21 @@ export function QuizRunner({
     if (
       !feedback ||
       feedback.isCorrect ||
+      // Nothing was answered, so there is nothing to have been right about.
+      feedback.dontKnow ||
       feedback.questionType !== "written" ||
-      mode === "test" ||
-      mode === "exam"
+      isAssessment(mode)
     ) {
       return;
     }
 
-    const correctedAttempt = {
+    const correctedAttempt: QuizAttempt = {
       ...feedback,
       isCorrect: true
     };
+    // Defensive: a corrected answer is never also an admitted « je ne sais
+    // pas » (the guard above already keeps those out).
+    delete correctedAttempt.dontKnow;
 
     // A retry is not in `attempts`, and matching it by prompt and answer could
     // rewrite the card's first, recorded attempt.
@@ -951,13 +1055,15 @@ export function QuizRunner({
   if (!current) {
     return (
       <section className="study-view">
-        <Button variant="ghost" size="sm" icon={<ArrowLeft size={17} />} onClick={onBack}>
-          Retour
-        </Button>
+        <header className="study-header">
+          <IconButton className="study-exit" label="Quitter l'exercice" onClick={onBack}>
+            <X size={20} aria-hidden="true" />
+          </IconButton>
+        </header>
         <div className="empty-state">
           <h2>Aucune question</h2>
           <p className="muted">
-            Ajoutez des mots à cette liste pour pouvoir vous tester dessus.
+            Ajoute des mots à cette liste pour pouvoir te tester dessus.
           </p>
         </div>
       </section>
@@ -996,27 +1102,31 @@ export function QuizRunner({
   const canMarkRight =
     Boolean(feedback) &&
     !feedback?.isCorrect &&
+    !feedback?.dontKnow &&
     feedback?.questionType === "written" &&
-    // Graded like the real thing: no self-correction in "test" or "exam".
-    mode !== "test" &&
-    mode !== "exam";
+    // Graded like the real thing: no self-correction in the assessments.
+    !isAssessment(mode);
   const canSubmit =
     current.type === "choice" ? Boolean(selectedAnswer) : Boolean(typedAnswer.trim());
 
   // Recomputed at render (pure and deterministic), so the QuizAttempt schema
-  // and saved sessions stay unchanged.
+  // and saved sessions stay unchanged. A « je ne sais pas » has nothing to
+  // compare, so it gets no diff.
   const feedbackCheck =
-    feedback && feedback.questionType === "written"
+    feedback && feedback.questionType === "written" && !feedback.dontKnow
       ? checkAnswer(feedback.userAnswer, feedback.correctAnswer, altAnswersFor(current))
       : null;
-  const typoMessage =
-    feedback?.isCorrect && feedbackCheck?.verdict === "correct-typo"
-      ? `Correct — petite faute de frappe. Orthographe exacte : ${feedbackCheck.matchedAnswer}`
-      : null;
-  const diffSegments =
+  const wordDiff =
     feedback && !feedback.isCorrect && feedbackCheck
-      ? diffAnswer(feedback.userAnswer, feedbackCheck.matchedAnswer)
+      ? diffWords(feedback.userAnswer, feedbackCheck.matchedAnswer)
       : null;
+  const dontKnowNote = feedback?.dontKnow
+    ? // A retry is never recorded, so it does not reset anything; nor is
+      // anything of a mock exam.
+      current.retry
+      ? "Pas de souci — regarde bien la réponse."
+      : "Pas de souci — ce mot repart de zéro."
+    : null;
 
   // What a screen reader hears after each check: the verdict, the expected
   // answer when it was missed, and where we are in the deck. Empty between
@@ -1026,10 +1136,11 @@ export function QuizRunner({
     ? ""
     : feedback
     ? [
-        typoMessage ??
-          (feedback.isCorrect
-            ? "Correct."
-            : `Incorrect. La réponse est ${feedback.correctAnswer}.`),
+        feedback.isCorrect
+          ? "Correct."
+          : feedback.dontKnow
+            ? `La réponse est ${feedback.correctAnswer}. ${dontKnowNote}`
+            : `Incorrect. La réponse est ${feedback.correctAnswer}.`,
         `Question ${index + 1} sur ${questions.length}${current.retry ? ", à revoir" : ""}.`
       ].join(" ")
     : "";
@@ -1037,11 +1148,31 @@ export function QuizRunner({
   return (
     <section className="study-view quiz-view" aria-labelledby="quiz-title">
       <header className="study-header">
-        <Button variant="ghost" size="sm" icon={<ArrowLeft size={17} />} onClick={handleBack}>
-          Retour
-        </Button>
-        <div>
-          <p className="eyebrow">{list.title}</p>
+        {/* The ✕ steps out: « Chrono examen » resumes later where it was, and
+            a mock exam is paused first (handleBack). */}
+        <IconButton className="study-exit" label="Quitter l'exercice" onClick={handleBack}>
+          <X size={20} aria-hidden="true" />
+        </IconButton>
+        {canAbandon ? (
+          // In the header, away from the answers: a stray tap while answering
+          // cannot reach it, and it asks before anything happens anyway.
+          <Button
+            className="exam-quit"
+            variant="outline"
+            size="sm"
+            icon={<LogOut size={16} aria-hidden="true" />}
+            onClick={() => setConfirmingQuit(true)}
+          >
+            Quitter l&apos;examen
+          </Button>
+        ) : null}
+        {/* A mock exam shows which one it is and which part; otherwise the
+            names are kept for assistive technology (the h1 names the view) and
+            the exercise speaks for itself on screen. */}
+        <div className={examPlan ? "exam-heading" : "sr-only"}>
+          <p className={examPlan ? "eyebrow" : undefined} dir="auto">
+            {list.title}
+          </p>
           <h1 id="quiz-title">{examPlan?.title ?? modeTitles[mode]}</h1>
           {showsParts && part ? (
             <p className="exam-part">
@@ -1091,6 +1222,8 @@ export function QuizRunner({
         </p>
       ) : null}
 
+      <MotivationToast message={motivation.message} onDismiss={motivation.dismiss} />
+
       {/* Mounted for the whole quiz, empty until there is something to say.
           A live region created in the same commit as its content is not
           reliably announced — the region has to already exist for the
@@ -1111,7 +1244,7 @@ export function QuizRunner({
               <p className="muted">
                 {part.count} {part.count <= 1 ? "question" : "questions"} ·{" "}
                 {formatExamDuration(part.seconds)}. Le chrono de cette partie
-                démarre quand vous commencez.
+                démarre quand tu commences.
               </p>
             </>
           ) : (
@@ -1149,16 +1282,16 @@ export function QuizRunner({
           ) : null}
           <p className="eyebrow">
             {current.isCloze
-              ? "Complétez la phrase"
+              ? "Complète la phrase"
               : current.isRestatement
-                ? "Choisissez la phrase de même sens"
+                ? "Choisis la phrase de même sens"
                 : current.type === "choice"
                   ? sessionDirection === "reverse"
-                    ? "Choisissez le mot"
-                    : "Choisissez la traduction"
+                    ? "Choisis le mot"
+                    : "Choisis la traduction"
                   : sessionDirection === "reverse"
-                    ? "Tapez le mot"
-                    : "Tapez la traduction"}
+                    ? "Tape le mot"
+                    : "Tape la traduction"}
           </p>
           <div className="quiz-prompt">
             <h2
@@ -1254,37 +1387,41 @@ export function QuizRunner({
               className={cx(
                 "answer-feedback",
                 feedback.isCorrect ? "correct" : "wrong",
-                typoMessage && "quiz-feedback-typo"
+                feedback.dontKnow && "dont-know"
               )}
             >
               <Mascot
                 size={40}
-                mood={feedback.isCorrect ? (typoMessage ? "neutral" : "happy") : "oops"}
+                mood={feedback.isCorrect ? "happy" : feedback.dontKnow ? "neutral" : "oops"}
               />
-              <span>
-                {typoMessage ??
-                  (feedback.isCorrect
-                    ? "Correct"
-                    : `Réponse : ${feedback.correctAnswer}`)}
+              <span className="answer-feedback-text">
+                <span>
+                  {feedback.isCorrect ? "Correct" : `Réponse : ${feedback.correctAnswer}`}
+                </span>
+                {dontKnowNote ? (
+                  <span className="answer-feedback-note">{dontKnowNote}</span>
+                ) : null}
               </span>
             </div>
           ) : null}
 
-          {diffSegments && !blind ? (
-            <p className="answer-diff" dir="auto">
-              {diffSegments.map((segment, segmentIndex) => (
-                <span key={segmentIndex} className={`diff-${segment.kind}`}>
-                  {segment.char}
-                </span>
-              ))}
-            </p>
-          ) : null}
+          {wordDiff && !blind ? <AnswerWordDiff entries={wordDiff} /> : null}
 
           <div className="quiz-actions">
             {!answered ? (
-              <Button type="submit" disabled={!canSubmit}>
-                Valider
-              </Button>
+              <>
+                {/* Before « Valider » in the DOM so it is not the button Enter
+                    lands on; type="button" keeps Enter in the field submitting.
+                    Not in a mock exam: the real one has no such button. */}
+                {examPlan ? null : (
+                  <Button type="button" variant="outline" onClick={handleDontKnow}>
+                    Je ne sais pas
+                  </Button>
+                )}
+                <Button type="submit" disabled={!canSubmit}>
+                  Valider
+                </Button>
+              </>
             ) : (
               <>
                 {canMarkRight ? (
@@ -1314,32 +1451,145 @@ export function QuizRunner({
         </form>
       )}
 
-      <Modal
-        open={confirmingStop}
-        title="Arrêter l’examen ?"
-        onClose={() => setConfirmingStop(false)}
-        footer={
-          <>
-            <Button variant="ghost" onClick={() => setConfirmingStop(false)}>
-              Continuer l’examen
-            </Button>
-            <Button variant="danger" onClick={stopExam}>
-              Arrêter et voir le résultat
-            </Button>
-          </>
-        }
-      >
-        <p>
-          Vos réponses sont corrigées tout de suite.{" "}
-          {unansweredCount > 0
-            ? `${unansweredCount} ${
-                unansweredCount <= 1
-                  ? "question sans réponse comptera"
-                  : "questions sans réponse compteront"
-              } comme ${unansweredCount <= 1 ? "fausse" : "fausses"}.`
-            : ""}
-        </p>
-      </Modal>
+      {examPlan ? (
+        <Modal
+          open={confirmingStop}
+          title="Arrêter l’examen ?"
+          onClose={() => setConfirmingStop(false)}
+          footer={
+            <>
+              <Button variant="secondary" onClick={() => setConfirmingStop(false)}>
+                Continuer l’examen
+              </Button>
+              <Button variant="danger" onClick={stopExam}>
+                Arrêter et voir le résultat
+              </Button>
+            </>
+          }
+        >
+          <p>
+            Tes réponses sont corrigées tout de suite.{" "}
+            {unansweredCount > 0
+              ? `${unansweredCount} ${
+                  unansweredCount <= 1
+                    ? "question sans réponse comptera"
+                    : "questions sans réponse compteront"
+                } comme ${unansweredCount <= 1 ? "fausse" : "fausses"}.`
+              : ""}
+          </p>
+        </Modal>
+      ) : null}
+
+      {canAbandon ? (
+        <Modal
+          open={confirmingQuit}
+          title="Quitter l'examen ?"
+          onClose={() => setConfirmingQuit(false)}
+          footer={
+            <>
+              <Button variant="secondary" onClick={() => setConfirmingQuit(false)}>
+                Continuer l&apos;examen
+              </Button>
+              <Button variant="danger" onClick={abandonRun}>
+                Quitter
+              </Button>
+            </>
+          }
+        >
+          <p className="exam-quit-lead">
+            La série s’arrête ici et ne sera pas notée. Les réponses déjà
+            validées restent comptées dans tes révisions.
+          </p>
+          <p className="exam-quit-hint">Le chrono continue de tourner pendant ce temps.</p>
+        </Modal>
+      ) : null}
     </section>
+  );
+}
+
+// What each chip of the word diff means, in words: its tooltip, and the
+// sentence a screen reader gets instead of the chips themselves.
+const wordDiffLabel = (entry: WordDiff): string => {
+  switch (entry.kind) {
+    case "match":
+      return `mot juste : ${entry.expected}`;
+    case "misspelled":
+      return `faute d'orthographe : ${entry.user} au lieu de ${entry.expected}`;
+    case "wrong":
+      return `mauvais mot : ${entry.user} au lieu de ${entry.expected}`;
+    case "missing":
+      return `mot manquant : ${entry.expected}`;
+    case "extra":
+      return `mot en trop : ${entry.user}`;
+  }
+};
+
+// Word-by-word correction of a written miss, one chip per word, in reading
+// order. The chips are visual only (aria-hidden): read aloud they would be a
+// jumble of words, so a screen reader gets the same diff spelled out. The
+// sentence carries its own dir, which keeps it out of the paragraph's
+// dir="auto" resolution: the direction comes from the words themselves, so a
+// Hebrew answer reads right to left.
+function AnswerWordDiff({ entries }: { entries: WordDiff[] }) {
+  return (
+    <p className="answer-diff" dir="auto">
+      <span className="answer-diff-words" aria-hidden="true">
+        {entries.map((entry, entryIndex) => {
+          const label = wordDiffLabel(entry);
+
+          switch (entry.kind) {
+            case "match":
+              return (
+                <span key={entryIndex} className="diff-word diff-word-match" title={label}>
+                  {entry.user}
+                </span>
+              );
+            case "misspelled":
+              return (
+                <span
+                  key={entryIndex}
+                  className="diff-word diff-word-misspelled"
+                  title={label}
+                >
+                  {/* What was typed, letter by letter: wrong letters in red,
+                      extra ones struck, missing ones slotted in and
+                      underlined. Then the word as it should be written. */}
+                  <span className="diff-typed">
+                    {entry.chars.map((segment, segmentIndex) => (
+                      <span key={segmentIndex} className={`diff-${segment.kind}`}>
+                        {segment.char}
+                      </span>
+                    ))}
+                  </span>
+                  <span className="diff-arrow" />
+                  <span className="diff-word-expected">{entry.expected}</span>
+                </span>
+              );
+            case "wrong":
+              return (
+                <span key={entryIndex} className="diff-word diff-word-wrong" title={label}>
+                  <s>{entry.user}</s>
+                  <span className="diff-word-expected">{entry.expected}</span>
+                </span>
+              );
+            case "missing":
+              return (
+                <span key={entryIndex} className="diff-word diff-word-missing" title={label}>
+                  {entry.expected}
+                </span>
+              );
+            case "extra":
+              return (
+                <span key={entryIndex} className="diff-word diff-word-extra" title={label}>
+                  {entry.user}
+                </span>
+              );
+          }
+        })}
+      </span>
+      <span className="sr-only" dir="ltr">
+        {`Correction mot à mot : ${entries.map(wordDiffLabel).join(", ")}.`}
+      </span>
+    </p>
   );
 }

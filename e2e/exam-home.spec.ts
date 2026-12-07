@@ -8,7 +8,7 @@ import {
 
 // The welcome screen: « Bienvenue », the choice of the exam (AMIRNET or YAEL),
 // remembered under ajwords.v1.exam; then the library of that exam, grouped by
-// kind of exercise (lib/list-sections.ts).
+// kind of exercise (lib/list-sections.ts) — and no « Sources » footer any more.
 // Every other spec skips the welcome screen through gotoHome's seeded choice.
 
 const examCard = (page: Page, name: "AMIRNET" | "YAEL") =>
@@ -40,7 +40,7 @@ test("a first visit welcomes and asks for the exam", async ({ page }) => {
     page.getByRole("heading", { level: 1, name: "Bienvenue" })
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: "Quel examen préparez-vous ?" })
+    page.getByRole("heading", { name: "Quel examen prépares-tu ?" })
   ).toBeVisible();
   await expect(examCard(page, "AMIRNET")).toBeVisible();
   await expect(examCard(page, "YAEL")).toBeVisible();
@@ -143,6 +143,30 @@ test("« Changer d'examen » switches to the other exam", async ({ page }) => {
   await expect(listCard(page, "YAEL — Connecteurs (מילות קישור)")).toBeVisible();
 });
 
+// The « Sources » footer is gone from the UI (the provenance lives in
+// docs/SOURCES.md, for the maintainer): neither the welcome screen nor
+// the library shows it.
+test("no sources footer, on the welcome screen or in the library", async ({
+  page
+}) => {
+  await page.goto("/");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Bienvenue" })
+  ).toBeVisible();
+  await expect(page.locator(".sources-footer")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Sources", exact: true })).toHaveCount(0);
+  await expect(page.getByText(/Tests d’entraînement officiels/)).toHaveCount(0);
+
+  await examCard(page, "AMIRNET").click();
+  await expect(libraryHeading(page)).toBeVisible();
+  await expect(page.locator(".sources-footer")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Sources", exact: true })).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: "Documents officiels utilisés" })
+  ).toHaveCount(0);
+  await expect(page.getByText(/aucune question d’examen officielle/)).toHaveCount(0);
+});
+
 test("a link to a list of the other exam switches to that exam", async ({
   page
 }) => {
@@ -205,7 +229,7 @@ test("the welcome screen explains how to install the app on a phone", async ({
   // Closed by default: one line until opened.
   await expect(guide.getByRole("button", { name: /Safari/ })).toBeHidden();
 
-  await guide.getByText("Ajouter l’app sur votre téléphone").click();
+  await guide.getByText("Ajouter l’app sur ton téléphone").click();
 
   await guide.getByRole("button", { name: /Safari/ }).click();
   await expect(

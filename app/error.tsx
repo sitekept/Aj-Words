@@ -80,13 +80,13 @@ export default function AppError({
         <p>
           {canEditLibrary ? (
             <>
-              <strong>Vos listes sont intactes.</strong> Elles sont enregistrées
+              <strong>Tes listes sont intactes.</strong> Elles sont enregistrées
               dans ce navigateur, pas dans cette page — réessayer ne les efface
               pas.
             </>
           ) : (
             <>
-              <strong>Votre progression est intacte.</strong> Elle est
+              <strong>Ta progression est intacte.</strong> Elle est
               enregistrée dans ce navigateur, pas dans cette page — réessayer ne
               l&rsquo;efface pas.
             </>
@@ -105,8 +105,8 @@ export default function AppError({
           </Button>
         </div>
         <p className="field-hint">
-          Si cela se reproduit, signalez-le en précisant ce que vous faisiez
-          juste avant, et joignez le diagnostic ci-dessus si vous l&rsquo;avez
+          Si cela se reproduit, signale-le en précisant ce que tu faisais
+          juste avant, et joins le diagnostic ci-dessus si tu l&rsquo;as
           enregistré. Version {APP_BUILD_LABEL}
           {error.digest ? ` · ${error.digest}` : ""}.
         </p>

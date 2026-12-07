@@ -22,7 +22,7 @@ import { QuizRunner, type QuizOutcome } from "@/components/QuizRunner";
 import { ScoreScreen } from "@/components/ScoreScreen";
 import { SyncDeviceModal } from "@/components/SyncDeviceModal";
 import { WordFormModal } from "@/components/WordFormModal";
-import { Button, IconButton, Modal } from "@/components/ui";
+import { Button, IconButton, Modal, cx } from "@/components/ui";
 import { canEditLibrary } from "@/lib/app-mode";
 import { useCloudSync, type CloudSyncStatus } from "@/lib/useCloudSync";
 import { APP_BUILD_LABEL, buildFeedbackUrl } from "@/lib/app-version";
@@ -163,6 +163,11 @@ const writeFlashcardPosition = (listId: string, nextIndex: number) => {
   }
 };
 
+
+// The cards already « acquis », to tell afterwards which ones a run mastered.
+const masteredIds = (list: WordList): ReadonlySet<string> =>
+  new Set(list.items.filter((item) => item.status === "mastered").map((item) => item.id));
+
 const readPreferredListId = () => {
   if (typeof window === "undefined") {
     return null;
@@ -239,6 +244,15 @@ export function VocabularyApp() {
   });
   const [quizInitialSession, setQuizInitialSession] =
     useState<QuizSessionState | null>(null);
+  // The score celebrates a run that just ended, not a result reopened from the
+  // history. `masteredAtStart` is what was already « acquis » when a fresh run
+  // began, so the score can tell which words this run moved to mastered; it is
+  // null for a resumed run (what it mastered before the reload is unknown, and
+  // an undercount would be wrong) and for a history review.
+  const [scoreCelebration, setScoreCelebration] = useState<{
+    celebrate: boolean;
+    masteredAtStart: ReadonlySet<string> | null;
+  }>({ celebrate: false, masteredAtStart: null });
   const [flashcardInitialIndex, setFlashcardInitialIndex] = useState(0);
   // The list whose progress is about to be wiped, held until confirmed.
   const [resetProgressList, setResetProgressList] = useState<WordList | null>(
@@ -274,6 +288,13 @@ export function VocabularyApp() {
   // The welcome screen replaces both panels until an exam is chosen, and again
   // while changing it. An open list wins: `?list=` must land on the list.
   const showExamPicker = !hasWorkspaceSelection && (!exam || pickingExam);
+  // An exercise (quiz, flashcards, the score that ends a quiz) gets the screen
+  // to itself: no topbar actions, no library, no footer — only the logo and the
+  // exercise, left through its own ✕ (« Quitter l'exercice »). The logo is not
+  // a button there, so a stray tap cannot abandon a session.
+  const inExercise =
+    (Boolean(selectedList) || Boolean(mockRun)) &&
+    (view === "quiz" || view === "flashcards" || view === "score");
   // What the library shows for the chosen exam: its lists, plus the lists that
   // belong to no exam (« Mes listes »), which the choice never hides.
   const libraryLists = exam
@@ -281,7 +302,6 @@ export function VocabularyApp() {
         (list) => list.exam === exam || !isExamId(list.exam)
       )
     : visibleLists;
-
   // Built from the lists as they are now, so a run always sees the latest
   // progress; each answer is written back to the card's own list.
   const activeMock = useMemo(
@@ -517,7 +537,7 @@ export function VocabularyApp() {
       setTransferNotice({
         tone: "error",
         message:
-          "Les listes partagées restent disponibles pour tout le monde. Modifiez-la ou ajoutez un mot pour en créer votre copie locale."
+          "Les listes partagées restent disponibles pour tout le monde. Modifie-la ou ajoute un mot pour en créer ta copie locale."
       });
       return;
     }
@@ -540,7 +560,7 @@ export function VocabularyApp() {
         showList(result.listId);
         setTransferNotice({
           tone: "success",
-          message: "Une copie locale a été créée pour vos modifications."
+          message: "Une copie locale a été créée pour tes modifications."
         });
       }
       setListFormState(null);
@@ -583,7 +603,7 @@ export function VocabularyApp() {
       showList(result.listId);
       setTransferNotice({
         tone: "success",
-        message: "Une copie locale a été créée pour vos modifications."
+        message: "Une copie locale a été créée pour tes modifications."
       });
     }
 
@@ -604,7 +624,12 @@ export function VocabularyApp() {
       return;
     }
 
-    setQuizInitialSession(readQuizSession(selectedList.id, mode));
+    const session = readQuizSession(selectedList.id, mode);
+    setQuizInitialSession(session);
+    setScoreCelebration({
+      celebrate: false,
+      masteredAtStart: session ? null : masteredIds(selectedList)
+    });
     setQuizMode(mode);
     setQuizAttempts([]);
     setQuizOutcome({ unanswered: 0, timedOut: false });
@@ -620,7 +645,12 @@ export function VocabularyApp() {
     setSelectedListId(null);
     writePreferredListId(null);
     setMockRun({ exam, run });
-    setQuizInitialSession(readQuizSession(mock.id, "exam"));
+    const session = readQuizSession(mock.id, "exam");
+    setQuizInitialSession(session);
+    setScoreCelebration({
+      celebrate: false,
+      masteredAtStart: session ? null : masteredIds(mock.list)
+    });
     setQuizMode("exam");
     setQuizAttempts([]);
     setQuizOutcome({ unanswered: 0, timedOut: false });
@@ -635,6 +665,7 @@ export function VocabularyApp() {
 
   const reviewTest = (entry: TestHistoryEntry) => {
     setQuizInitialSession(null);
+    setScoreCelebration({ celebrate: false, masteredAtStart: null });
     setQuizMode(entry.mode);
     setQuizAttempts(entry.attempts);
     setQuizOutcome({ unanswered: entry.unanswered ?? 0, timedOut: false });
@@ -647,7 +678,7 @@ export function VocabularyApp() {
       showList(result.listId);
       setTransferNotice({
         tone: "success",
-        message: "Une copie locale a été créée pour vos modifications."
+        message: "Une copie locale a été créée pour tes modifications."
       });
     }
   };
@@ -675,56 +706,62 @@ export function VocabularyApp() {
   );
 
   return (
-    <div className="app-shell">
+    <div className={inExercise ? "app-shell app-shell-exercise" : "app-shell"}>
       <a className="skip-link" href="#workspace">
         Aller au contenu
       </a>
-      <header className="app-topbar">
-        <button type="button" className="brand-button" onClick={goHome}>
+      {inExercise ? (
+        <header className="exercise-topbar">
           <BrandLogo />
-          <strong>Mila</strong>
-        </button>
-        <div className="topbar-actions">
-          <IconButton
-            className="theme-toggle"
-            label={`Thème : ${THEME_LABELS[themePreference]} (changer)`}
-            onClick={cycleTheme}
-          >
-            {themePreference === "dark" ? (
-              <Moon size={19} />
-            ) : themePreference === "light" ? (
-              <Sun size={19} />
-            ) : (
-              <SunMoon size={19} />
-            )}
-          </IconButton>
-          <Button variant="ghost" size="sm" icon={<Home size={17} />} onClick={goHome}>
-            Accueil
-          </Button>
-          {cloudSync.cloudEnabled ? (
-            <Button
-              className="topbar-transfer"
-              variant="secondary"
-              size="sm"
-              icon={<Smartphone size={17} />}
-              onClick={() => setSyncModalOpen(true)}
-              title={`Synchronisation : ${SYNC_STATUS_LABELS[cloudSync.status]}`}
+        </header>
+      ) : (
+        <header className="app-topbar">
+          <button type="button" className="brand-button" onClick={goHome}>
+            <BrandLogo />
+            <strong>Mila</strong>
+          </button>
+          <div className="topbar-actions">
+            <IconButton
+              className="theme-toggle"
+              label={`Thème : ${THEME_LABELS[themePreference]} (changer)`}
+              onClick={cycleTheme}
             >
-              <span className="topbar-action-label">Synchroniser</span>
+              {themePreference === "dark" ? (
+                <Moon size={19} />
+              ) : themePreference === "light" ? (
+                <Sun size={19} />
+              ) : (
+                <SunMoon size={19} />
+              )}
+            </IconButton>
+            <Button variant="ghost" size="sm" icon={<Home size={17} />} onClick={goHome}>
+              Accueil
             </Button>
-          ) : null}
-          {canEditLibrary ? (
-            <Button
-              className="topbar-new-list"
-              size="sm"
-              icon={<Plus size={17} />}
-              onClick={() => setListFormState({ mode: "create" })}
-            >
-              <span className="topbar-new-label">Nouvelle liste</span>
-            </Button>
-          ) : null}
-        </div>
-      </header>
+            {cloudSync.cloudEnabled ? (
+              <Button
+                className="topbar-transfer"
+                variant="secondary"
+                size="sm"
+                icon={<Smartphone size={17} />}
+                onClick={() => setSyncModalOpen(true)}
+                title={`Synchronisation : ${SYNC_STATUS_LABELS[cloudSync.status]}`}
+              >
+                <span className="topbar-action-label">Synchroniser</span>
+              </Button>
+            ) : null}
+            {canEditLibrary ? (
+              <Button
+                className="topbar-new-list"
+                size="sm"
+                icon={<Plus size={17} />}
+                onClick={() => setListFormState({ mode: "create" })}
+              >
+                <span className="topbar-new-label">Nouvelle liste</span>
+              </Button>
+            ) : null}
+          </div>
+        </header>
+      )}
 
       {store.storageError ? (
         <div className="transfer-notice transfer-notice-error" role="alert">
@@ -761,7 +798,11 @@ export function VocabularyApp() {
         <main
           id="workspace"
           tabIndex={-1}
-          className={`workspace ${hasWorkspaceSelection ? "has-selection" : ""}`}
+          className={cx(
+            "workspace",
+            hasWorkspaceSelection && "has-selection",
+            inExercise && "exercise-mode"
+          )}
         >
           <aside className="library-panel">
             <ListLibrary
@@ -777,6 +818,10 @@ export function VocabularyApp() {
               mockExams={mockCards}
               onStartMock={setMockToConfirm}
             />
+            {/* Deliberately in the library panel rather than the welcome panel:
+                below 760px the welcome panel is display:none, so anything put
+                there would never reach a phone. Hidden with the panel during
+                an exercise. */}
             {appFooter}
           </aside>
 
@@ -786,18 +831,18 @@ export function VocabularyApp() {
                 <div className="welcome-copy">
                   <p className="eyebrow">Mila</p>
                   <h1 id="welcome-title">
-                    Apprenez vos mots avec rythme et concentration
+                    Apprends tes mots avec rythme et concentration
                   </h1>
                   {/* The welcome panel is the one place a creation path survived
                       the curated-library lockdown: the topbar button was gated,
                       this one was not, and it shipped live to production. It is
                       display:none below 760px, so it hid from the mobile specs
-                      too. Gate the copy with it — promising "créez vos listes"
+                      too. Gate the copy with it — promising "crée tes listes"
                       to a tester who cannot is the same hollow offer. */}
                   <p>
                     {canEditLibrary
-                      ? "Créez vos listes de vocabulaire, révisez-les en cartes mémo et testez votre mémoire. Tout reste sur votre appareil."
-                      : "Choisissez une liste, révisez-la en cartes mémo et testez votre mémoire. Tout reste sur votre appareil."}
+                      ? "Crée tes listes de vocabulaire, révise-les en cartes mémo et teste ta mémoire. Tout reste sur ton appareil."
+                      : "Choisis une liste, révise-la en cartes mémo et teste ta mémoire. Tout reste sur ton appareil."}
                   </p>
                   <div className="welcome-actions">
                     {canEditLibrary ? (
@@ -889,6 +934,15 @@ export function VocabularyApp() {
                   store.recordQuizProgress(selectedList.id, [attempt]);
                 }}
                 onBack={() => setView("list")}
+                // « Quitter l'examen » (Chrono examen): the series is dropped,
+                // so reopening the mode starts a fresh one instead of resuming.
+                // No history entry: it is not a result. Answers already
+                // finalized stay in the SRS, like any other.
+                onAbandon={() => {
+                  clearQuizSession(selectedList.id, quizMode);
+                  setQuizInitialSession(null);
+                  setView("list");
+                }}
                 onFinish={(attempts, outcome) => {
                   clearQuizSession(selectedList.id, quizMode);
                   // A timed run abandoned with « Retour » and reopened after its
@@ -904,6 +958,7 @@ export function VocabularyApp() {
                   setQuizAttempts(attempts);
                   setQuizOutcome(outcome);
                   setQuizInitialSession(null);
+                  setScoreCelebration((value) => ({ ...value, celebrate: true }));
                   setView("score");
                 }}
                 onSessionChange={writeQuizSession}
@@ -942,6 +997,7 @@ export function VocabularyApp() {
                   setQuizAttempts(attempts);
                   setQuizOutcome(outcome);
                   setQuizInitialSession(null);
+                  setScoreCelebration((value) => ({ ...value, celebrate: true }));
                   setView("score");
                 }}
                 onSessionChange={writeQuizSession}
@@ -950,19 +1006,25 @@ export function VocabularyApp() {
 
             {activeMock && view === "score" ? (
               <ScoreScreen
-                eyebrow={`${EXAMS[activeMock.exam].label} · ${activeMock.title}`}
+                mockTitle={`${EXAMS[activeMock.exam].label} · ${activeMock.title}`}
                 list={activeMock.list}
                 mode="exam"
                 attempts={quizAttempts}
                 unanswered={quizOutcome.unanswered}
                 timedOut={quizOutcome.timedOut}
                 stopped={quizOutcome.stopped}
+                celebrate={scoreCelebration.celebrate}
+                masteredAtStart={scoreCelebration.masteredAtStart}
                 onBack={goHome}
                 onRepeat={() => {
                   clearQuizSession(activeMock.id, "exam");
                   setQuizAttempts([]);
                   setQuizOutcome({ unanswered: 0, timedOut: false });
                   setQuizInitialSession(null);
+                  setScoreCelebration({
+                    celebrate: false,
+                    masteredAtStart: masteredIds(activeMock.list)
+                  });
                   setView("quiz");
                 }}
               />
@@ -975,12 +1037,18 @@ export function VocabularyApp() {
                 attempts={quizAttempts}
                 unanswered={quizOutcome.unanswered}
                 timedOut={quizOutcome.timedOut}
+                celebrate={scoreCelebration.celebrate}
+                masteredAtStart={scoreCelebration.masteredAtStart}
                 onBack={() => setView("list")}
                 onRepeat={() => {
                   clearQuizSession(selectedList.id, quizMode);
                   setQuizAttempts([]);
                   setQuizOutcome({ unanswered: 0, timedOut: false });
                   setQuizInitialSession(null);
+                  setScoreCelebration({
+                    celebrate: false,
+                    masteredAtStart: masteredIds(selectedList)
+                  });
                   setView("quiz");
                 }}
               />
@@ -1058,18 +1126,18 @@ export function VocabularyApp() {
                 fausse. Le chrono continue de tourner si l’app se ferme.
               </li>
               <li>
-                Vous pouvez mettre l’examen en pause (la question est alors
-                cachée) ou l’arrêter&nbsp;: vos réponses sont corrigées, le reste
+                Tu peux mettre l’examen en pause (la question est alors
+                cachée) ou l’arrêter&nbsp;: tes réponses sont corrigées, le reste
                 compte comme non répondu.
               </li>
               {confirmingMock.run === "complet" ? (
                 <li>
                   Toutes les cartes de l’examen, au rythme officiel de chaque
-                  partie. Vos réponses comptent dans la progression de chaque liste.
+                  partie. Tes réponses comptent dans la progression de chaque liste.
                 </li>
               ) : (
                 <li>
-                  Uniquement des questions au format officiel. Vos réponses
+                  Uniquement des questions au format officiel. Tes réponses
                   comptent dans la progression de leurs listes.
                 </li>
               )}

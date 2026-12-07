@@ -36,7 +36,7 @@ test("resetting a list clears progress and history but keeps the words", async (
   await startMode(page, "Quiz écrit");
   await completeQuiz(page);
 
-  await page.getByRole("button", { name: "Retour" }).first().click();
+  await page.getByRole("button", { name: "Quitter l'exercice", exact: true }).click();
 
   // Progress and a test history entry now exist.
   await expect(page.getByRole("heading", { name: "Reset deck" })).toBeVisible();
@@ -109,7 +109,7 @@ test("resetting clears flashcard-recorded progress, and it stays cleared", async
 
   await startMode(page, "Cartes mémo");
   await page.getByRole("button", { name: "Acquis" }).click();
-  await page.getByRole("button", { name: "Retour" }).first().click();
+  await page.getByRole("button", { name: "Quitter l'exercice", exact: true }).click();
 
   // The swipe was recorded.
   expect(

@@ -34,9 +34,11 @@ import {
   inferSrsFromLegacy,
   initialSrs,
   LEITNER_INTERVALS,
-  scheduleNext
+  scheduleOutcome,
+  type ReviewOutcome
 } from "@/lib/srs";
 import {
+  initialState as fsrsInitialState,
   intervalDays,
   MAX_STABILITY,
   nextState as fsrsNextState,
@@ -147,18 +149,23 @@ const readFsrsState = (
 // One review outcome → the next box (Leitner, unchanged), dueAt (FSRS) and the
 // FSRS card state. A correct answer maps to Good, a miss to Again; the finer
 // Hard/Easy grades are reserved (they aren't derivable from a boolean attempt).
+// "unknown" (« Je ne sais pas ») is harsher than a miss: box 0 and a fresh FSRS
+// state, as if the card had never been seen (history is forgotten).
 const advanceSchedule = (
   item: VocabularyItem,
-  correct: boolean,
+  outcome: ReviewOutcome,
   timestamp: string
 ): Pick<VocabularyItem, "box" | "dueAt" | "stability" | "difficulty"> => {
-  const box = scheduleNext(item.box, correct, timestamp).box;
-  const grade: FsrsGrade = correct ? 3 : 1;
-  const state = fsrsNextState(
-    readFsrsState(item),
-    grade,
-    elapsedDaysSince(item.lastTestedAt, timestamp)
-  );
+  const box = scheduleOutcome(item.box, outcome, timestamp).box;
+  const grade: FsrsGrade = outcome === "correct" ? 3 : 1;
+  const state =
+    outcome === "unknown"
+      ? fsrsInitialState(1)
+      : fsrsNextState(
+          readFsrsState(item),
+          grade,
+          elapsedDaysSince(item.lastTestedAt, timestamp)
+        );
   // Belt and braces: fsrs clamps stability, but this date is the one place a
   // bad number would surface as a thrown RangeError rather than a wrong value.
   const dueMs =
@@ -263,7 +270,9 @@ const normalizeAttempt = (attempt: Partial<QuizAttempt>): QuizAttempt => ({
   isCorrect: Boolean(attempt.isCorrect),
   options: Array.isArray(attempt.options)
     ? attempt.options.filter((option): option is string => typeof option === "string")
-    : undefined
+    : undefined,
+  // Omitted unless exactly true, so ordinary attempts keep their exact shape.
+  ...(attempt.dontKnow === true ? { dontKnow: true as const } : {})
 });
 
 // Timed exam series only: questions the clock cut off. They have no attempt,
@@ -560,10 +569,10 @@ export const saveLists = (lists: WordList[]): SaveResult => {
       // No message may point at an export button: the app has no user export.
       message: looksLikeQuotaError(error)
         ? canEditLibrary
-          ? "Le stockage de votre navigateur est plein : les dernières modifications n'ont pas pu être enregistrées. Libérez de l'espace sur cet appareil, puis rechargez la page."
-          : "Le stockage de votre navigateur est plein : les dernières modifications n'ont pas pu être enregistrées. Libérez de l'espace, puis rechargez la page."
+          ? "Le stockage de ton navigateur est plein : les dernières modifications n'ont pas pu être enregistrées. Libère de l'espace sur cet appareil, puis recharge la page."
+          : "Le stockage de ton navigateur est plein : les dernières modifications n'ont pas pu être enregistrées. Libère de l'espace, puis recharge la page."
         : canEditLibrary
-          ? "Les dernières modifications n'ont pas pu être enregistrées dans le navigateur. Rechargez la page et réessayez."
+          ? "Les dernières modifications n'ont pas pu être enregistrées dans le navigateur. Recharge la page et réessaie."
           : "Les dernières modifications n'ont pas pu être enregistrées dans le navigateur."
     };
   }
@@ -719,7 +728,11 @@ export const applyAttemptsToItems = (
             lastTestedAt: timestamp,
             lastWrongAt: timestamp
           };
-      const schedule = advanceSchedule(nextItem, attempt.isCorrect, timestamp);
+      const schedule = advanceSchedule(
+        nextItem,
+        attempt.dontKnow ? "unknown" : attempt.isCorrect ? "correct" : "wrong",
+        timestamp
+      );
       const merged = {
         ...nextItem,
         ...counters,
@@ -769,7 +782,11 @@ export const applyFlashcardAssessmentToItems = (
           lastTestedAt: timestamp,
           lastWrongAt: timestamp
         };
-    const schedule = advanceSchedule(item, correct, timestamp);
+    const schedule = advanceSchedule(
+      item,
+      correct ? "correct" : "wrong",
+      timestamp
+    );
     const merged = {
       ...item,
       ...counters,

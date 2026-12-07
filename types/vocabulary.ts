@@ -85,6 +85,12 @@ export interface QuizAttempt {
   userAnswer: string;
   isCorrect: boolean;
   options?: string[];
+  /**
+   * The learner pressed « Je ne sais pas »: the word is not known at all.
+   * Always also a miss (`isCorrect` false); it resets the card to Leitner box 0
+   * and a fresh FSRS state. Omitted when false.
+   */
+  dontKnow?: true;
 }
 
 export interface QuizSessionQuestion {

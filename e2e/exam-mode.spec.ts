@@ -162,7 +162,7 @@ test("an exam series asks gap-fill sentences as four-option questions", async ({
   for (let question = 0; question < SERIES_LENGTH && !checkedCloze; question += 1) {
     const prompt = await readPrompt(page);
     if (prompt.includes("______")) {
-      await expect(page.getByText("Complétez la phrase")).toBeVisible();
+      await expect(page.getByText("Complète la phrase")).toBeVisible();
       await expect(choiceOptions(page)).toHaveCount(4);
       const options = await choiceOptions(page).allInnerTexts();
       const answer = ANSWERS.get(prompt) ?? "";
@@ -251,7 +251,7 @@ test("a reload resumes the series with the time actually left", async ({ page })
   expect(Math.abs(after - before)).toBeLessThanOrEqual(2);
 
   // Leave, let the deadline pass, come back: straight to the score.
-  await page.getByRole("button", { name: "Retour" }).click();
+  await page.getByRole("button", { name: "Quitter l'exercice", exact: true }).click();
   await page.clock.fastForward((SERIES_SECONDS + 5) * 1000);
   await startMode(page, "Chrono examen");
   await expect(page.getByRole("heading", { name: "Résultat" })).toBeVisible();
@@ -309,7 +309,7 @@ test("a gap-fill flashcard shows the sentence first, then the word and its meani
 
   const front = page.locator(".flashcard-front");
   const back = page.locator(".flashcard-back");
-  await expect(front).toContainText("Complétez la phrase");
+  await expect(front).toContainText("Complète la phrase");
   await expect(front).toContainText("She was ______ to admit her mistake.");
   await expect(front).not.toContainText("reluctant");
 

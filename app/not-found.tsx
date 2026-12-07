@@ -15,7 +15,7 @@ export default function NotFound() {
         <p className="eyebrow">Page introuvable</p>
         <h1>Cette page n&rsquo;existe pas</h1>
         <p>
-          Mila tient sur une seule page. Le lien que vous avez suivi est
+          Mila tient sur une seule page. Le lien que tu as suivi est
           sans doute incomplet.
         </p>
         <div className="error-actions">

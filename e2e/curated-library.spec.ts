@@ -130,7 +130,7 @@ test("the library ships its lists and nothing can change them", async ({
     await expect(page.getByRole("button", { name, exact: true })).toHaveCount(0);
   }
   // And the copy beside it does not promise what the build cannot do.
-  await expect(page.getByText(/Créez vos listes de vocabulaire/)).toHaveCount(0);
+  await expect(page.getByText(/Crée tes listes de vocabulaire/)).toHaveCount(0);
   // The file input is not merely hidden behind a button — it is not rendered.
   await expect(page.getByLabel("Importer un fichier JSON AJ Words")).toHaveCount(
     0
@@ -175,12 +175,12 @@ test("a bundled list is studiable, and the progress survives a reload", async ({
   // A quiz actually runs on bundled content — the library is not a dead screen.
   await startMode(page, "Quiz écrit");
   await expect(quizPrompt(page)).not.toBeEmpty();
-  await page.getByRole("button", { name: "Retour" }).first().click();
+  await page.getByRole("button", { name: "Quitter l'exercice", exact: true }).click();
 
   // Record progress the cheapest way: one flashcard swipe writes a real SRS box.
   await startMode(page, "Cartes mémo");
   await page.getByRole("button", { name: "Acquis" }).click();
-  await page.getByRole("button", { name: "Retour" }).first().click();
+  await page.getByRole("button", { name: "Quitter l'exercice", exact: true }).click();
 
   await expect(
     page.getByRole("heading", { level: 1, name: BUNDLED_TITLE })
@@ -294,4 +294,17 @@ test("local lists left by an earlier build stay stored but out of sight", async 
     )
   );
   expect(stillStored).toBe(true);
+});
+
+// The mock exams ship in this build too: they add no content (they only
+// draw from the bundle). The full runs are covered by mock-exams.spec.ts in
+// the authoring pass; this checks they are offered and start.
+test("the mock exams are offered and start", async ({ page }) => {
+  await gotoHome(page);
+  await expect(page.locator(".mock-exams-title")).toContainText("Examens blancs");
+  await page.locator(".mock-card").filter({ hasText: "Examen blanc 1" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: /l’examen$/ }).click();
+  await expect(page.locator(".study-count")).toHaveText("1 / 18");
+  await page.getByRole("button", { name: "Quitter l'exercice", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Listes de mots" })).toBeVisible();
 });

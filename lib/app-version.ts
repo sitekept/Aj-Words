@@ -47,7 +47,7 @@ export const buildFeedbackUrl = (): string | null => {
     typeof navigator === "undefined" ? "inconnu" : navigator.userAgent;
 
   const body = [
-    "Décrivez ce qui s'est passé, et ce que vous faisiez juste avant :",
+    "Décris ce qui s'est passé, et ce que tu faisais juste avant :",
     "",
     "",
     "---",

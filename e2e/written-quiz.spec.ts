@@ -18,7 +18,7 @@ const WORDS: WordPair[] = [
   { word: "merci", translation: "thanks" }
 ];
 
-test("written quiz: verdicts, diff, manual override, and final score", async ({
+test("written quiz: strict verdicts, word diff, manual override, and final score", async ({
   page
 }) => {
   await gotoHome(page);
@@ -37,11 +37,20 @@ test("written quiz: verdicts, diff, manual override, and final score", async ({
       await submitWrittenAnswer(page, "deja");
       await expect(feedback(page)).toContainText("Correct");
     } else if (prompt === "bonjour") {
-      // One-character typo lands in the "small typo" verdict.
+      // Spelling is strict: a one-letter typo is a miss, shown as a misspelled
+      // word (typed letters, then the right spelling). « J'avais raison » is
+      // the escape hatch.
       await submitWrittenAnswer(page, "helo");
-      await expect(feedback(page)).toContainText("faute de frappe");
+      await expect(feedback(page)).toContainText("Réponse : hello");
+      const misspelled = page.locator(".answer-diff .diff-word-misspelled");
+      await expect(misspelled).toHaveCount(1);
+      await expect(misspelled.locator(".diff-word-expected")).toHaveText("hello");
+
+      await page.getByRole("button", { name: "J'avais raison" }).click();
+      await expect(feedback(page)).toContainText("Correct");
+      await expect(page.locator(".answer-diff")).toBeHidden();
     } else if (prompt === "chien") {
-      // Wrong answer: correction line + character diff, then manual override.
+      // Wrong answer: correction line + word diff, then manual override.
       await submitWrittenAnswer(page, "completely wrong");
       await expect(feedback(page)).toContainText("Réponse : dog");
       await expect(page.locator(".answer-diff")).toBeVisible();
@@ -61,8 +70,11 @@ test("written quiz: verdicts, diff, manual override, and final score", async ({
     await nextQuestion(page, index === WORDS.length - 1);
   }
 
-  // Score screen totals: the override flipped the miss, so 4 of 4.
-  await expect(page.getByRole("heading", { name: "Résultat" })).toBeVisible();
+  // Score screen totals: the overrides flipped both misses, so 4 of 4.
+  await expect(page.getByRole("heading", { name: "Résultat" })).toBeAttached();
   await expect(page.getByText("4 bonnes réponses sur 4")).toBeVisible();
-  await expect(page.locator(".study-count")).toHaveText("100%");
+  await expect(page.locator(".score-ring")).toHaveAttribute(
+    "aria-label",
+    "100 pour cent de bonnes réponses"
+  );
 });

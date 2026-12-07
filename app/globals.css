@@ -43,6 +43,7 @@
   --shadow-press: 0 2px 0 var(--line);
   --radius: 18px;
   --radius-sm: 12px;
+  --radius-lg: 22px;
   --primary-hover: #c9361a;
   --danger-fill: #b3301a;
   --danger-shadow: #7f1f0f;
@@ -146,7 +147,7 @@ textarea {
   width: 100%;
   min-height: 44px;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--text);
   padding: 11px 12px;
@@ -397,6 +398,7 @@ blockquote {
 
 .button-sm {
   min-height: 44px;
+  border-radius: var(--radius-sm);
   padding: 8px 12px;
   font-size: 0.92rem;
 }
@@ -427,6 +429,17 @@ blockquote {
 .button-ghost {
   background: transparent;
   color: var(--text);
+}
+
+.button-outline {
+  border-color: var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.button-outline:hover:not(:disabled) {
+  border-color: var(--text);
+  background: var(--surface-soft);
 }
 
 .button-danger {
@@ -520,6 +533,14 @@ blockquote {
   border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow-soft);
+}
+
+/* The big surfaces of an exercise or a result take the large radius. */
+.question-card,
+.result-panel,
+.review-panel,
+.test-review-panel {
+  border-radius: var(--radius-lg);
 }
 
 .list-card {
@@ -1027,7 +1048,8 @@ blockquote {
   width: 100%;
   max-width: 34px;
   height: 52px;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
   background: var(--surface-soft);
   box-shadow: 0 1px 1px rgba(29, 29, 31, 0.08) inset;
 }
@@ -1105,20 +1127,86 @@ blockquote {
   color: var(--success);
 }
 
+/* The exercise header (quiz, flashcards, score): the exit ✕ in one corner,
+   the counter — with the exam timer or the shuffle toggle — in the other.
+   The list and mode titles are .sr-only: present for assistive technology,
+   off screen so only what serves the learning is seen. */
 .study-header {
   align-items: center;
+  min-height: 44px;
 }
 
 .study-header > div {
   min-width: 0;
 }
 
+.study-exit {
+  flex: 0 0 auto;
+  border-color: var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 3px 0 var(--line);
+}
+
+.study-exit:hover {
+  border-color: var(--border-strong);
+}
+
+/* Timed exams: « Quitter l'examen », a labelled way out next to the ✕ —
+   in the header, far from the answer buttons. */
+.exam-quit {
+  flex: 0 0 auto;
+  border-radius: 999px;
+}
+
+.exam-quit-lead {
+  margin: 0 0 8px;
+  color: var(--text);
+}
+
+.exam-quit-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* On a phone the ✕, the button, the timer and the counter share one row:
+   icons go (the labels and the mm:ss say it) and the pills tighten, so the
+   timer and the counter are not pushed onto a second line. */
+@media (max-width: 420px) {
+  .study-header:has(.exam-quit),
+  .study-header:has(.exam-quit) .study-meta {
+    gap: 6px;
+  }
+
+  .exam-quit {
+    padding-inline: 10px;
+    font-size: 0.86rem;
+  }
+
+  .exam-quit svg,
+  .study-header:has(.exam-quit) .exam-timer svg {
+    display: none;
+  }
+
+  .study-header:has(.exam-quit) .exam-timer {
+    padding-inline: 10px;
+  }
+
+  .study-header:has(.exam-quit) .study-count {
+    min-width: 0;
+    padding-inline: 9px;
+  }
+}
+
 /* Timed exam mode: countdown next to the question counter. */
 .study-meta {
   display: inline-flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: flex-end;
   gap: 8px;
+  margin-left: auto;
 }
 
 .exam-timer {
@@ -1126,7 +1214,7 @@ blockquote {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 40px;
+  min-height: 36px;
   padding: 0 14px;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -1250,22 +1338,42 @@ blockquote {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 64px;
-  min-height: 40px;
+  min-width: 56px;
+  min-height: 36px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
+  padding: 0 12px;
   color: var(--muted);
+  font-size: 0.92rem;
   font-weight: 850;
+  font-variant-numeric: tabular-nums;
   box-shadow: 0 8px 18px rgba(29, 29, 31, 0.07);
 }
 
+/* The shell hides the card that slides out sideways (is-exiting-*), but it
+   must not cut the card's --shadow-3d into a hard band. So it clips the x
+   axis only (overflow-x: clip, unlike hidden, leaves overflow-y visible and
+   makes no scroll container) and the shadow falls freely below the card. The
+   side padding, cancelled by the negative margin, gives the shadow's blur
+   room to fade before the clip edge without changing the card's width;
+   16px, the workspace's own side padding, so on a phone the shell still ends
+   inside the page.
+   Browsers without overflow: clip keep the old overflow: hidden. */
 .flashcard-shell {
   display: grid;
   gap: 10px;
   overflow: hidden;
-  padding: 4px;
+  margin-inline: -16px;
+  padding: 4px 16px;
   perspective: 1600px;
+}
+
+@supports (overflow: clip) {
+  .flashcard-shell {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
 }
 
 .flashcard-swipe-rail {
@@ -1570,7 +1678,7 @@ blockquote {
 }
 
 .quiz-answer {
-  max-width: 640px;
+  max-width: 100%;
 }
 
 .answer-feedback {
@@ -1593,13 +1701,27 @@ blockquote {
   color: var(--danger);
 }
 
-/* "Almost right" verdict: correct after typo tolerance, shown distinctly. */
-.answer-feedback.quiz-feedback-typo {
+/* « Je ne sais pas »: a miss, but an admitted one — the amber of « À revoir »
+   rather than the red of a wrong answer. */
+.answer-feedback.dont-know {
   background: var(--warning-soft);
   color: var(--warning);
 }
 
-/* Character diff of the user's written answer vs the expected variant. */
+.answer-feedback-text {
+  display: grid;
+  gap: 2px;
+}
+
+.answer-feedback-note {
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+/* Word-by-word correction of a written miss: one chip per word, wrapping on
+   narrow screens. The paragraph's direction comes from the words (dir="auto"),
+   and the flex row follows it, so a Hebrew answer runs right to left. */
 .answer-diff {
   max-width: 640px;
   margin: 0;
@@ -1608,12 +1730,84 @@ blockquote {
   background: var(--bg-raised);
   padding: 10px 12px;
   font-size: 1.1rem;
-  line-height: 1.7;
-  letter-spacing: 0.03em;
-  white-space: pre-wrap;
-  word-break: break-word;
+  line-height: 1.5;
 }
 
+.answer-diff-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.diff-word {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 2px 8px;
+  overflow-wrap: anywhere;
+  unicode-bidi: isolate;
+}
+
+.diff-word-match {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+/* A near miss: the word as typed, its letters marked by the character diff,
+   then an arrow and the right spelling. */
+.diff-word-misspelled {
+  border-color: var(--border-strong);
+  background: var(--surface);
+}
+
+.diff-typed {
+  letter-spacing: 0.04em;
+}
+
+/* Generated, so it turns with the text: an RTL (Hebrew) answer points left. */
+.diff-arrow::before {
+  content: "\2192";
+  color: var(--muted);
+}
+
+.answer-diff:dir(rtl) .diff-arrow::before {
+  content: "\2190";
+}
+
+/* Another word entirely: what was typed, struck, then what was expected. */
+.diff-word-wrong {
+  background: var(--danger-soft);
+}
+
+.diff-word-wrong s {
+  color: var(--muted);
+}
+
+.diff-word-expected {
+  color: var(--danger);
+  font-weight: 830;
+}
+
+.diff-word-missing {
+  border-color: var(--danger);
+  border-style: dashed;
+  color: var(--danger);
+  font-weight: 830;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.diff-word-extra {
+  border-color: var(--border);
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+/* Letters inside a misspelled word. */
 .answer-diff .diff-match {
   color: var(--success);
 }
@@ -1624,20 +1818,28 @@ blockquote {
   font-weight: 830;
 }
 
+/* A letter left out, slotted in where it belongs: red, on a tint, with a
+   solid underline, so it reads as "this one was missing". */
 .answer-diff .diff-missing {
+  border-radius: 3px;
+  background: var(--danger-soft);
   color: var(--danger);
-  text-decoration: underline dotted;
+  font-weight: 830;
+  text-decoration: underline solid 2px;
   text-underline-offset: 3px;
 }
 
 .answer-diff .diff-extra {
-  color: var(--muted);
-  text-decoration: line-through;
+  color: var(--danger);
+  text-decoration: line-through 2px;
+  opacity: 0.7;
 }
 
 .quiz-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
+  gap: 10px;
 }
 
 .score-hero {
@@ -2341,7 +2543,7 @@ blockquote {
   font-size: 1.05rem;
   letter-spacing: 0.14em;
   padding: 6px 12px;
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   background: var(--surface-soft);
   color: var(--text);
 }
@@ -2366,7 +2568,7 @@ blockquote {
 .mode-help > summary:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
 }
 
 .mode-help dl {
@@ -2415,7 +2617,7 @@ blockquote {
   justify-items: start;
   max-width: 34rem;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   background: var(--surface);
   padding: 22px;
   box-shadow: var(--shadow-3d);
@@ -2535,7 +2737,7 @@ blockquote {
   min-height: 44px;
   border: 1px solid var(--border);
   border-left: 5px solid var(--exam-tone);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--shadow-soft);
   color: var(--text);
@@ -2680,6 +2882,117 @@ blockquote {
   min-height: 44px;
 }
 
+/* « Examen de test » (ListLibrary): the chosen exam's mock exam, between the
+   exam bar and the sections. One whole-card button, so the tap target is the
+   card. */
+.mock-exam-entry {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 20px;
+  border: 1px solid rgba(45, 111, 104, 0.28);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--primary-soft), var(--surface-warm));
+  color: var(--text);
+  padding: 14px 14px 14px 14px;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: var(--shadow-3d);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.mock-exam-entry:hover {
+  border-color: var(--primary);
+  box-shadow: 0 18px 40px rgba(24, 45, 54, 0.14);
+  transform: translateY(-1px);
+}
+
+.mock-exam-entry:active {
+  transform: translateY(1px) scale(0.995);
+}
+
+.mock-exam-entry-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: #fff;
+}
+
+.mock-exam-entry-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mock-exam-entry-text strong {
+  color: var(--primary-strong);
+  font-size: 1.05rem;
+  font-weight: 880;
+}
+
+.mock-exam-entry-text small {
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.mock-exam-entry-arrow {
+  color: var(--primary-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mock-exam-entry {
+    transition: none;
+  }
+
+  .mock-exam-entry:hover,
+  .mock-exam-entry:active {
+    transform: none;
+  }
+}
+
+/* The mock exam's score: an estimate on the 50–150 scale. Three digits and
+   the scale do not fit side by side in the 88px ring on a phone, so the scale
+   goes under the number. */
+.score-ring-mock {
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.score-ring-mock span {
+  font-size: 1.8rem;
+}
+
+.score-ring-mock small {
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+.score-hero .score-estimate {
+  margin-bottom: 2px;
+}
+
+.score-hero .score-estimate-detail {
+  color: var(--text);
+  font-weight: 750;
+}
+
+.score-hero .score-estimate-note {
+  margin-top: 8px;
+  font-size: 0.84rem;
+}
+
 .library-section-description {
   margin: -6px 0 10px;
   color: var(--muted);
@@ -2719,7 +3032,7 @@ blockquote {
   }
 }
 
-/* « Ajouter l'app sur votre téléphone » (components/InstallAppGuide.tsx), in
+/* « Ajouter l'app sur ton téléphone » (components/InstallAppGuide.tsx), in
    the hero: the exam picker's intro and the desktop welcome panel. */
 .install-guide {
   max-width: 56ch;
@@ -2819,6 +3132,216 @@ blockquote {
 @media (display-mode: standalone) {
   .install-guide {
     display: none;
+  }
+}
+
+/* Exercise view (« logo only »): while a quiz, the flashcards or a score is
+   open, the topbar, the library panel and the footer give way to a centred
+   logo and one centred exercise column. VocabularyApp sets
+   .app-shell-exercise / .exercise-mode from `inExercise`. */
+.exercise-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 100vw;
+  padding:
+    calc(14px + env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    0
+    max(16px, env(safe-area-inset-left));
+}
+
+/* Not sticky: nothing to offset but the safe area. */
+.app-shell-exercise .transfer-notice {
+  top: calc(12px + env(safe-area-inset-top));
+  width: min(calc(100% - 32px), 720px);
+}
+
+/* The bottom padding is room for the cards' shadows: .workspace clips its
+   overflow (overflow-x: hidden makes overflow-y clip too), and a short
+   exercise would otherwise show the shadow cut off in a hard line. */
+.workspace.exercise-mode {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding-top: 12px;
+  padding-bottom: calc(64px + env(safe-area-inset-bottom));
+}
+
+/* Beats `.workspace.has-selection .library-panel { display: block }` at
+   760px and up; the footer lives inside the panel and goes with it. */
+.workspace.has-selection.exercise-mode .library-panel {
+  display: none;
+}
+
+.workspace.exercise-mode .workspace-panel {
+  width: 100%;
+  max-width: 720px;
+}
+
+.workspace.exercise-mode .study-view {
+  gap: 16px;
+}
+
+.study-meta .icon-button {
+  border-radius: 999px;
+}
+
+@media (min-width: 760px) {
+  .workspace.exercise-mode {
+    padding-top: 14px;
+  }
+
+  .workspace.exercise-mode .question-card {
+    padding: 26px;
+  }
+}
+
+/* Rewards: the end-of-run confetti, the reward lines, and the word of
+   encouragement every ten words. */
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  pointer-events: none;
+}
+
+.score-hero .score-reward,
+.flashcard-summary-reward {
+  margin: 0 0 2px;
+  color: var(--primary-strong);
+  font-size: 1.05rem;
+  font-weight: 880;
+}
+
+.flashcard-summary-reward {
+  margin: 0;
+}
+
+/* A low score (lib/motivation.ts LOW_SCORE_THRESHOLD): words instead of the
+   confetti and the headline. Calm on purpose — a mint rule, a soft
+   panel, no tomato: it is a next step, not a verdict. */
+.score-encouragement,
+.flashcard-summary-encouragement {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 8px;
+  border-left: 4px solid var(--mint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--surface-soft);
+  padding: 8px 12px;
+}
+
+.flashcard-summary-encouragement {
+  margin: 0;
+}
+
+.score-hero .score-encouragement-phrase,
+.flashcard-summary-encouragement-phrase {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.02rem;
+  font-weight: 820;
+  line-height: 1.35;
+}
+
+.score-hero .score-encouragement-nudge,
+.flashcard-summary-encouragement-nudge {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.score-hero .score-gained {
+  display: inline-flex;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: var(--success-soft);
+  color: var(--success);
+  padding: 3px 10px;
+  font-size: 0.9rem;
+  font-weight: 830;
+}
+
+/* Fixed at the top of the screen, over the logo of the exercise topbar rather
+   than over the exercise: it never hides « Valider » / « Suivant » or the
+   flashcard buttons, and pointer-events: none lets any tap go through it. The
+   region stays mounted (a live region must exist before its text) and takes
+   no room while empty. */
+.motivation-toast-region {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top));
+  left: 50%;
+  z-index: 50;
+  width: min(calc(100% - 24px), 520px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.motivation-toast {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  /* Tall enough to cover the exercise logo (42px) whole, not half of it. */
+  min-height: 46px;
+  margin: 0;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 9px 14px;
+  box-shadow: var(--shadow-soft);
+  color: var(--primary-strong);
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+  animation: motivation-toast-in 260ms ease-out both;
+  transition: opacity 400ms ease, transform 400ms ease;
+}
+
+.motivation-toast svg {
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+
+.motivation-toast.is-leaving {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* On a phone most phrases then fit on one line, so the toast stays over the
+   logo and clear of the ✕ below it. */
+@media (max-width: 519px) {
+  .motivation-toast {
+    padding: 8px 12px;
+    font-size: 0.88rem;
+  }
+}
+
+@keyframes motivation-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motivation-toast {
+    animation: none;
+    transition: none;
+  }
+
+  .motivation-toast.is-leaving {
+    transform: none;
   }
 }
 

@@ -229,7 +229,7 @@ test("restatement questions are always choice among the four authored sentences,
     expect(card && isRestatement(card), `restatement card for "${prompt}"`).toBe(true);
 
     await expect(page.locator(".question-card .eyebrow")).toHaveText(
-      "Choisissez la phrase de même sens"
+      "Choisis la phrase de même sens"
     );
     await expectAuthoredOptions(page, card!);
 
@@ -300,7 +300,7 @@ test("a completion card with authored distractors offers exactly its own options
 
     if (card === AUTHORED_CLOZE) {
       sawCloze = true;
-      await expect(page.locator(".question-card .eyebrow")).toHaveText("Complétez la phrase");
+      await expect(page.locator(".question-card .eyebrow")).toHaveText("Complète la phrase");
       await expectAuthoredOptions(page, card);
     } else {
       await pickOption(page, answerFor(card!));

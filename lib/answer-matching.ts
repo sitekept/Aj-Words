@@ -1,8 +1,11 @@
-// Tolerant answer matching for written quiz questions: accent/niqqud folding,
-// synonym alternatives ("בטן, כרס"), quote-insensitive Hebrew abbreviations
-// (חו"ל), and a small typo allowance with a character diff for misses.
+// Strict answer matching for written quiz questions. Folding forgives only
+// what is not spelling: case, accents/niqqud, quotes (חו"ל), whitespace, edge
+// punctuation and Hebrew final letters. Synonym alternatives ("בטן, כרס"),
+// optional parentheticals and altAnswers are accepted variants. Anything else,
+// a one-letter typo included, is incorrect, and diffWords explains the miss
+// word by word.
 
-export type AnswerVerdict = "correct" | "correct-typo" | "incorrect";
+export type AnswerVerdict = "correct" | "incorrect";
 
 export interface AnswerCheckResult {
   verdict: AnswerVerdict;
@@ -14,6 +17,21 @@ export interface DiffSegment {
   char: string;
   kind: "match" | "wrong" | "missing" | "extra";
 }
+
+// One entry per word of the alignment, in reading order. `user` is the word as
+// typed, `expected` the word as written on the card (raw display forms).
+// - match: same word once folded.
+// - misspelled: paired with a close word (see isSimilarWord); `chars` is the
+//   character diff of the two, as diffAnswer renders it.
+// - wrong: paired with a word that is not close: another word entirely.
+// - missing: an expected word the user left out.
+// - extra: a typed word with no counterpart in the expected answer.
+export type WordDiff =
+  | { kind: "match"; user: string; expected: string }
+  | { kind: "misspelled"; user: string; expected: string; chars: DiffSegment[] }
+  | { kind: "wrong"; user: string; expected: string }
+  | { kind: "missing"; expected: string }
+  | { kind: "extra"; user: string };
 
 // Straight/curly quotes plus Hebrew geresh (U+05F3) and gershayim (U+05F4).
 // Stripped anywhere in the string: Hebrew abbreviations embed them mid-word.
@@ -48,14 +66,19 @@ const PARENTHETICAL = /\([^()]*\)/g;
 interface FoldedChar {
   folded: string;
   raw: string;
+  // Code-point index of `raw` in the source string, so a word can be sliced
+  // back out of it with its quotes and combining marks intact.
+  index: number;
 }
 
 // Per-code-point fold that remembers the original character, so diffAnswer can
 // align on folded text but render the raw (accented, quoted) characters.
 const foldChars = (value: string): FoldedChar[] => {
   const out: FoldedChar[] = [];
+  const points = Array.from(value);
 
-  for (const raw of value) {
+  for (let index = 0; index < points.length; index += 1) {
+    const raw = points[index];
     if (QUOTE_CHARS.has(raw)) {
       continue;
     }
@@ -74,13 +97,13 @@ const foldChars = (value: string): FoldedChar[] => {
     if (/^\s+$/u.test(base)) {
       // Collapse whitespace runs and drop leading whitespace.
       if (out.length && out[out.length - 1].folded !== " ") {
-        out.push({ folded: " ", raw: " " });
+        out.push({ folded: " ", raw: " ", index });
       }
       continue;
     }
 
     for (const folded of base.toLocaleLowerCase()) {
-      out.push({ folded, raw });
+      out.push({ folded, raw, index });
     }
   }
 
@@ -104,15 +127,20 @@ export const foldAnswer = (value: string): string =>
     .join("");
 
 // Accepted variants for a target translation: the full target, each synonym
-// segment (split on , ; /), the parenthetical-free forms, and any extra
-// alternatives (future altAnswers hook). Deduped by folded form, empties out.
+// segment (split on , ; /), the forms without the parenthetical, the forms
+// keeping its content without the brackets ("(se) rendre compte" accepts both
+// "rendre compte" and "se rendre compte"), and any extra alternatives
+// (altAnswers). Deduped by folded form, empties out.
 export const getAcceptedAnswers = (target: string, extra: string[] = []): string[] => {
   const withoutParens = target.replace(PARENTHETICAL, " ");
+  const unwrapped = target.replace(/[()]/g, "");
   const candidates = [
     target,
     ...target.split(SEGMENT_SEPARATORS),
     withoutParens,
     ...withoutParens.split(SEGMENT_SEPARATORS),
+    unwrapped,
+    ...unwrapped.split(SEGMENT_SEPARATORS),
     ...extra
   ];
 
@@ -159,54 +187,258 @@ export const levenshtein = (a: string, b: string): number => {
   return previous[goal.length];
 };
 
-export const typoToleranceFor = (length: number): number => {
-  if (length <= 3) {
-    return 0;
+interface WordToken {
+  folded: string;
+  raw: string;
+}
+
+const COMBINING_MARK = /^\p{M}+$/u;
+
+// Words of an answer, split on the folded (collapsed) whitespace. `folded` is
+// what alignment compares: the word with its own edge punctuation stripped
+// (the set foldChars trims at the string's edges), so "hello," matches
+// "hello"; a token made only of that punctuation is not a word and is
+// dropped. `raw` is the source slice from the word's first to its last
+// character (punctuation included), plus any trailing combining marks, so
+// inner quotes (l'eau, חו"ל) and decomposed accents survive for display.
+const tokenizeWords = (value: string): WordToken[] => {
+  const points = Array.from(value);
+  const words: WordToken[] = [];
+  let current: FoldedChar[] = [];
+
+  const flush = () => {
+    if (!current.length) {
+      return;
+    }
+    let start = 0;
+    let end = current.length;
+    while (start < end && TERMINAL_PUNCTUATION.has(current[start].folded)) {
+      start += 1;
+    }
+    while (end > start && TERMINAL_PUNCTUATION.has(current[end - 1].folded)) {
+      end -= 1;
+    }
+    if (start < end) {
+      const first = current[0].index;
+      let last = current[current.length - 1].index;
+      while (last + 1 < points.length && COMBINING_MARK.test(points[last + 1])) {
+        last += 1;
+      }
+      words.push({
+        folded: current
+          .slice(start, end)
+          .map((entry) => entry.folded)
+          .join(""),
+        raw: points.slice(first, last + 1).join("")
+      });
+    }
+    current = [];
+  };
+
+  for (const entry of foldChars(value)) {
+    if (entry.folded === " ") {
+      flush();
+    } else {
+      current.push(entry);
+    }
   }
-  if (length <= 7) {
-    return 1;
-  }
-  return Math.floor(length * 0.15);
+  flush();
+
+  return words;
 };
 
+// Two different words are "similar" (a misspelling rather than another word)
+// when their folded edit distance is at most a third of the expected word's
+// length, and always when it is a single edit.
+const isSimilarWord = (user: string, expected: string): boolean =>
+  levenshtein(user, expected) <= Math.max(1, Math.floor(Array.from(expected).length / 3));
+
+type AlignMove = "pair" | "extra" | "missing";
+
+interface WordAlignment {
+  edits: number;
+  moves: AlignMove[];
+}
+
+const TIE_EPSILON = 1e-9;
+
+// Word-level Levenshtein: insert, delete and substitute cost 1, an identical
+// (folded) word costs 0. Among alignments with the fewest edits, the one with
+// the lowest tiebreak penalty wins: an inserted/deleted word costs 1, a
+// substituted pair its normalised character distance (0 to 1), so a word is
+// paired with the closest candidate rather than reported missing + extra.
+// Remaining ties prefer pairing, then extra, then missing.
+const alignWords = (user: WordToken[], goal: WordToken[]): WordAlignment => {
+  const rows = user.length + 1;
+  const cols = goal.length + 1;
+  const edits: number[][] = Array.from({ length: rows }, () => new Array<number>(cols).fill(0));
+  const penalty: number[][] = Array.from({ length: rows }, () => new Array<number>(cols).fill(0));
+  const move: (AlignMove | null)[][] = Array.from({ length: rows }, () =>
+    new Array<AlignMove | null>(cols).fill(null)
+  );
+
+  for (let i = 1; i < rows; i += 1) {
+    edits[i][0] = i;
+    penalty[i][0] = i;
+    move[i][0] = "extra";
+  }
+  for (let j = 1; j < cols; j += 1) {
+    edits[0][j] = j;
+    penalty[0][j] = j;
+    move[0][j] = "missing";
+  }
+
+  for (let i = 1; i < rows; i += 1) {
+    for (let j = 1; j < cols; j += 1) {
+      const a = user[i - 1].folded;
+      const b = goal[j - 1].folded;
+      const same = a === b;
+      const pairPenalty = same
+        ? 0
+        : levenshtein(a, b) / Math.max(Array.from(a).length, Array.from(b).length, 1);
+
+      const candidates: Array<[AlignMove, number, number]> = [
+        ["pair", edits[i - 1][j - 1] + (same ? 0 : 1), penalty[i - 1][j - 1] + pairPenalty],
+        ["extra", edits[i - 1][j] + 1, penalty[i - 1][j] + 1],
+        ["missing", edits[i][j - 1] + 1, penalty[i][j - 1] + 1]
+      ];
+
+      let best = candidates[0];
+      for (const candidate of candidates.slice(1)) {
+        if (
+          candidate[1] < best[1] ||
+          (candidate[1] === best[1] && candidate[2] < best[2] - TIE_EPSILON)
+        ) {
+          best = candidate;
+        }
+      }
+
+      move[i][j] = best[0];
+      edits[i][j] = best[1];
+      penalty[i][j] = best[2];
+    }
+  }
+
+  const moves: AlignMove[] = [];
+  let i = user.length;
+  let j = goal.length;
+  while (i > 0 || j > 0) {
+    const step = move[i][j];
+    if (step === "pair") {
+      i -= 1;
+      j -= 1;
+    } else if (step === "extra") {
+      i -= 1;
+    } else {
+      j -= 1;
+    }
+    moves.push(step ?? "missing");
+  }
+
+  return { edits: edits[user.length][goal.length], moves: moves.reverse() };
+};
+
+// Word-by-word diff of the user's answer against one expected variant, in
+// reading order. Alignment runs on folded words (accents, case, quotes and
+// Hebrew final letters never count); entries carry the raw words for display.
+export const diffWords = (userAnswer: string, expected: string): WordDiff[] => {
+  const user = tokenizeWords(userAnswer);
+  const goal = tokenizeWords(expected);
+  const { moves } = alignWords(user, goal);
+
+  const entries: WordDiff[] = [];
+  let i = 0;
+  let j = 0;
+  for (const step of moves) {
+    if (step === "extra") {
+      entries.push({ kind: "extra", user: user[i].raw });
+      i += 1;
+    } else if (step === "missing") {
+      entries.push({ kind: "missing", expected: goal[j].raw });
+      j += 1;
+    } else {
+      const typed = user[i];
+      const wanted = goal[j];
+      if (typed.folded === wanted.folded) {
+        entries.push({ kind: "match", user: typed.raw, expected: wanted.raw });
+      } else if (isSimilarWord(typed.folded, wanted.folded)) {
+        entries.push({
+          kind: "misspelled",
+          user: typed.raw,
+          expected: wanted.raw,
+          chars: diffAnswer(typed.raw, wanted.raw)
+        });
+      } else {
+        entries.push({ kind: "wrong", user: typed.raw, expected: wanted.raw });
+      }
+      i += 1;
+      j += 1;
+    }
+  }
+
+  return entries;
+};
+
+// Comparison key of an answer: its words (edge punctuation stripped per word,
+// punctuation-only tokens dropped) joined by single spaces. checkAnswer and
+// diffWords both judge on these words, so a verdict and its diff never
+// disagree: "hello, world" is "hello world".
+const answerKey = (words: WordToken[]): string => words.map((word) => word.folded).join(" ");
+
+const hasParentheses = (value: string): boolean => /[()]/.test(value);
+
+// Strict check: "correct" only when the answer's words (folded, see
+// answerKey) equal one accepted variant's exactly. Otherwise `matchedAnswer`
+// is the closest variant, by number of word edits first and character edit
+// distance second, so a one-letter slip in one word ("ce rendre compte") is
+// compared with the phrase it nearly is ("se rendre compte"). On a full tie a
+// variant without literal parentheses wins, so the feedback never shows
+// "(se)" as a word to type. `distance` is the character edit distance between
+// the two keys.
 export const checkAnswer = (
   userAnswer: string,
   target: string,
   extra?: string[]
 ): AnswerCheckResult => {
-  const folded = foldAnswer(userAnswer);
+  const userWords = tokenizeWords(userAnswer);
+  const userKey = answerKey(userWords);
   const variants = getAcceptedAnswers(target, extra);
 
-  let closest: { variant: string; distance: number } | null = null;
-  let typo: { variant: string; distance: number } | null = null;
+  let closest: { variant: string; words: number; distance: number; parens: boolean } | null =
+    null;
 
   for (const variant of variants) {
-    const variantFolded = foldAnswer(variant);
-    if (variantFolded === folded) {
+    const variantWords = tokenizeWords(variant);
+    const variantKey = answerKey(variantWords);
+    if (variantKey === userKey) {
       return { verdict: "correct", matchedAnswer: variant, distance: 0 };
     }
 
-    const distance = levenshtein(folded, variantFolded);
-    if (!closest || distance < closest.distance) {
-      closest = { variant, distance };
+    // A variant that still lists several synonyms ("impact, effet") is only
+    // there for an exact match; as the feedback's reference it would show the
+    // separators and the other synonyms as expected words.
+    if (variants.length > 1 && SEGMENT_SEPARATORS.test(variant)) {
+      continue;
     }
-    if (
-      distance <= typoToleranceFor(Array.from(variantFolded).length) &&
-      (!typo || distance < typo.distance)
-    ) {
-      typo = { variant, distance };
-    }
-  }
 
-  if (typo) {
-    return { verdict: "correct-typo", matchedAnswer: typo.variant, distance: typo.distance };
+    const words = alignWords(userWords, variantWords).edits;
+    const distance = levenshtein(userKey, variantKey);
+    const parens = hasParentheses(variant);
+    if (
+      !closest ||
+      words < closest.words ||
+      (words === closest.words && distance < closest.distance) ||
+      (words === closest.words && distance === closest.distance && closest.parens && !parens)
+    ) {
+      closest = { variant, words, distance, parens };
+    }
   }
 
   // `closest` is always set: getAcceptedAnswers never returns an empty array.
   return {
     verdict: "incorrect",
     matchedAnswer: closest?.variant ?? target,
-    distance: closest?.distance ?? Array.from(folded).length
+    distance: closest?.distance ?? Array.from(userKey).length
   };
 };
 

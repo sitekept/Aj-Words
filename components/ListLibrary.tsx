@@ -220,8 +220,8 @@ export function ListLibrary({
               <>
                 <p>
                   {totalDue <= 1
-                    ? "1 mot vous attend aujourd’hui."
-                    : `${totalDue} mots vous attendent aujourd’hui.`}
+                    ? "1 mot t’attend aujourd’hui."
+                    : `${totalDue} mots t’attendent aujourd’hui.`}
                 </p>
                 <p className="library-greeting-next">
                   Pour commencer&nbsp;: <strong dir="auto">{nextList.title}</strong>
@@ -235,7 +235,7 @@ export function ListLibrary({
                 </Button>
               </>
             ) : (
-              <p>Tout est à jour pour aujourd’hui. Revenez demain&nbsp;!</p>
+              <p>Tout est à jour pour aujourd’hui. Reviens demain&nbsp;!</p>
             )}
           </div>
         </div>
@@ -334,9 +334,9 @@ export function ListLibrary({
           {canEdit ? (
             <>
               <p>
-                Créez une liste de mots, ou collez directement vos termes
-                exportés depuis Quizlet. Vous pourrez ensuite la réviser en
-                cartes mémo ou vous tester dessus.
+                Crée une liste de mots, ou colle directement tes termes
+                exportés depuis Quizlet. Tu pourras ensuite la réviser en
+                cartes mémo ou te tester dessus.
               </p>
               <Button icon={<Plus size={18} />} onClick={onCreate}>
                 Créer une liste
@@ -349,9 +349,9 @@ export function ListLibrary({
             // action that is not there.
             <p>
               Les listes sont fournies avec l&rsquo;application et aucune
-              n&rsquo;est arrivée avec cette version. Signalez-le avec
+              n&rsquo;est arrivée avec cette version. Signale-le avec
               &laquo;&nbsp;Donner mon avis&nbsp;&raquo; : il n&rsquo;y a rien à
-              faire de votre côté.
+              faire de ton côté.
             </p>
           )}
         </div>

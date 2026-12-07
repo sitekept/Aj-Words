@@ -5,6 +5,7 @@ export const QUIZ_MODES = [
   "test",
   "full-review",
   // Timed series at the real exam's pace; offered only for lists with `exam`.
+  // The mock exams (lib/mock-exams.ts) run in this mode too, with an exam plan.
   "exam"
 ] as const;
 

@@ -168,7 +168,7 @@ test("hand-written distractors are three or more, distinct, and never the answer
 
 test("a non-cloze card with distractors only appears in a restatement list", () => {
   // The runtime decides restatement by the card's shape (isRestatementItem):
-  // such a card is choice-only and shown as « Choisissez la phrase de même
+  // such a card is choice-only and shown as « Choisis la phrase de même
   // sens ». Outside a restatement list that would be a surprise.
   for (const entry of entries()) {
     for (const term of (entry.terms ?? []) as Array<Record<string, unknown>>) {

@@ -8,10 +8,14 @@ import {
   RotateCcw,
   Shuffle,
   Undo2,
-  Volume2
+  Volume2,
+  X
 } from "lucide-react";
+import { Confetti } from "@/components/Confetti";
+import { MotivationToast, useMotivationToast } from "@/components/MotivationToast";
 import { StatusBadge } from "@/components/StatusBadge";
 import { getClozePrompt, isClozeText } from "@/lib/cloze";
+import { encouragementFor } from "@/lib/motivation";
 import { isRestatementItem } from "@/lib/quiz-options";
 import { canSpeak, resolveSpeechLangs, speak } from "@/lib/speech";
 import { useSpeechVoices } from "@/lib/useSpeechVoices";
@@ -78,6 +82,16 @@ const shuffleIds = (items: VocabularyItem[]) => {
   return ids;
 };
 
+// The end-of-deck word, from how this pass went. A pass with fewer « Acquis »
+// than « En cours » gets an encouragement instead (lib/motivation.ts).
+const summaryReward = (learning: number, mastered: number): string => {
+  const total = learning + mastered;
+  if (total > 0 && mastered === total) {
+    return "Tout est acquis, bravo !";
+  }
+  return "Beau travail, tu avances bien !";
+};
+
 const progressTrackStyle = {
   height: "12px",
   borderRadius: "999px",
@@ -124,6 +138,14 @@ export function FlashcardMode({
   const [lastAction, setLastAction] = useState<LastAction | null>(null);
   const suppressClickRef = useRef(false);
   const resolvingRef = useRef(false);
+  const motivation = useMotivationToast();
+  // Drawn once for the component: the summary's encouragement (a pass with
+  // under LOW_SCORE_THRESHOLD % « Acquis ») does not change on re-render.
+  const [encouragementRoll] = useState(() => Math.random());
+  // The highest milestone already cheered in this pass, so « Annuler » then the
+  // same swipe again does not cheer the same ten cards twice. Back to 0 when
+  // the deck restarts.
+  const cheeredRef = useRef(0);
   const current = cards[index];
 
   // 0 until mounted on a speech-capable browser; bumps once voices load.
@@ -155,7 +177,7 @@ export function FlashcardMode({
       : current.translation
     : "";
   const frontLabel = isCloze
-    ? "Complétez la phrase"
+    ? "Complète la phrase"
     : isRestatement
       ? "Phrase"
       : "Mot";
@@ -173,6 +195,7 @@ export function FlashcardMode({
     setLastAction(null);
     setOrderedIds(null);
     resolvingRef.current = false;
+    cheeredRef.current = 0;
   }, [cards.length, initialIndex, list.id]);
 
   const resetDrag = () => {
@@ -205,6 +228,16 @@ export function FlashcardMode({
     onPositionChange(nextIndex);
     onAssess(current.id, outcome);
 
+    // Cards assessed in this pass of the deck, derived from the position (the
+    // same one that is saved to resume), so a reload carries on counting where
+    // the deck resumes and « Annuler » takes the count back with the card.
+    // The last card opens the summary instead, which has its own reward.
+    const assessed = index + 1;
+    if (!isLastCard && assessed > cheeredRef.current && assessed % 10 === 0) {
+      cheeredRef.current = assessed;
+      motivation.celebrate(assessed);
+    }
+
     window.setTimeout(() => {
       setExitDirection(null);
       setDrag(initialDrag);
@@ -231,6 +264,7 @@ export function FlashcardMode({
     setSummary({ learning: 0, mastered: 0 });
     setLastAction(null);
     resolvingRef.current = false;
+    cheeredRef.current = 0;
   };
 
   const undoLastAssessment = () => {
@@ -267,6 +301,7 @@ export function FlashcardMode({
     setComplete(false);
     setSummary({ learning: 0, mastered: 0 });
     setLastAction(null);
+    cheeredRef.current = 0;
   };
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
@@ -346,13 +381,15 @@ export function FlashcardMode({
   if (!current) {
     return (
       <section className="study-view">
-        <Button variant="ghost" size="sm" icon={<ArrowLeft size={17} />} onClick={onBack}>
-          Retour
-        </Button>
+        <header className="study-header">
+          <IconButton className="study-exit" label="Quitter l'exercice" onClick={onBack}>
+            <X size={20} aria-hidden="true" />
+          </IconButton>
+        </header>
         <div className="empty-state">
           <h2>Aucune carte</h2>
           <p className="muted">
-            Ajoutez des mots à cette liste pour réviser en cartes mémo.
+            Ajoute des mots à cette liste pour réviser en cartes mémo.
           </p>
         </div>
       </section>
@@ -361,15 +398,25 @@ export function FlashcardMode({
 
   if (complete) {
     const total = summary.learning + summary.mastered;
+    // The list already carries this pass's assessments.
+    const listMastered =
+      list.items.length > 0 && list.items.every((item) => item.status === "mastered");
+    // Under half of the pass marked « Acquis »: words and a next step, no
+    // confetti (lib/motivation.ts LOW_SCORE_THRESHOLD). Unrounded, so it is
+    // exactly « fewer Acquis than En cours ».
+    const encouragement =
+      total > 0
+        ? encouragementFor((summary.mastered / total) * 100, () => encouragementRoll)
+        : null;
 
     return (
       <section className="study-view" aria-labelledby="flashcard-title">
         <header className="study-header">
-          <Button variant="ghost" size="sm" icon={<ArrowLeft size={17} />} onClick={onBack}>
-            Retour
-          </Button>
-          <div>
-            <p className="eyebrow">{list.title}</p>
+          <IconButton className="study-exit" label="Quitter l'exercice" onClick={onBack}>
+            <X size={20} aria-hidden="true" />
+          </IconButton>
+          <div className="sr-only">
+            <p dir="auto">{list.title}</p>
             <h1 id="flashcard-title">Cartes mémo</h1>
           </div>
           <span className="study-count">
@@ -377,12 +424,32 @@ export function FlashcardMode({
           </span>
         </header>
 
+        {/* Remounted with the summary, so finishing again after « Annuler »
+            celebrates again. */}
+        {total > 0 && !encouragement ? (
+          <Confetti
+            variant={listMastered || summary.mastered >= total * 0.8 ? "big" : "normal"}
+          />
+        ) : null}
+
         <section className="flashcard-summary" aria-labelledby="flashcard-summary-title">
           <Mascot size={56} mood={summary.mastered >= summary.learning ? "happy" : "neutral"} />
           <p className="eyebrow">Session terminée</p>
           <h2 id="flashcard-summary-title">
             {total} {total <= 1 ? "carte revue" : "cartes revues"}
           </h2>
+          {encouragement ? (
+            <div className="flashcard-summary-encouragement">
+              <p className="flashcard-summary-encouragement-phrase">{encouragement}</p>
+              <p className="flashcard-summary-encouragement-nudge">
+                {"Refais un tour avec «\u00a0Recommencer\u00a0» : une deuxième lecture aide beaucoup."}
+              </p>
+            </div>
+          ) : (
+            <p className="flashcard-summary-reward">
+              {summaryReward(summary.learning, summary.mastered)}
+            </p>
+          )}
           <div className="flashcard-summary-grid">
             <article className="flashcard-summary-card learning">
               <span>En cours</span>
@@ -430,14 +497,16 @@ export function FlashcardMode({
   return (
     <section className="study-view" aria-labelledby="flashcard-title">
       <header className="study-header">
-        <Button variant="ghost" size="sm" icon={<ArrowLeft size={17} />} onClick={onBack}>
-          Retour
-        </Button>
-        <div>
-          <p className="eyebrow">{list.title}</p>
+        <IconButton className="study-exit" label="Quitter l'exercice" onClick={onBack}>
+          <X size={20} aria-hidden="true" />
+        </IconButton>
+        {/* Kept for assistive technology (the h1 names the view); on screen the
+            deck speaks for itself. */}
+        <div className="sr-only">
+          <p dir="auto">{list.title}</p>
           <h1 id="flashcard-title">Cartes mémo</h1>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+        <div className="study-meta">
           <IconButton
             label={orderedIds ? "Désactiver le mélange" : "Mélanger les cartes"}
             aria-pressed={Boolean(orderedIds)}
@@ -451,6 +520,8 @@ export function FlashcardMode({
           </span>
         </div>
       </header>
+
+      <MotivationToast message={motivation.message} onDismiss={motivation.dismiss} />
 
       {/* The deck advances and flips without moving focus, so nothing would
           otherwise tell a screen-reader user the card changed. Mounted for the
