@@ -4,7 +4,7 @@ import { gotoHome, seedExamChoice } from "./helpers";
 // « Examens blancs » (lib/mock-exams.ts): three timed mocks in the official
 // format plus « Examen complet » per exam, answered blind and corrected on the
 // score screen. AMIRNET mocks are timed per part (4 + 4 sentence completions,
-// then 3 restatements), each part waiting for « Commencer la partie ». A mock
+// 3 + 3 restatements, 4 completions), each part waiting for « Commencer la partie ». A mock
 // can be paused (the question is hidden) and stopped. And the light / dark
 // theme (lib/theme.ts).
 
@@ -31,7 +31,7 @@ test("each exam offers three mocks and a full exam", async ({ page }) => {
 
   await expect(page.getByRole("heading", { name: "Examens blancs" })).toBeVisible();
   for (const title of ["Examen blanc 1", "Examen blanc 2", "Examen blanc 3"]) {
-    await expect(mockCard(page, title)).toContainText("11 questions · 14 min");
+    await expect(mockCard(page, title)).toContainText("18 questions · 24 min");
   }
   await expect(mockCard(page, "Examen complet")).toContainText(/\d+ questions · \d+ h/);
 
@@ -56,14 +56,14 @@ test("a mock is timed per part, answered blind, and scored at the end", async ({
 
   await expect(page.getByRole("heading", { name: "Examen blanc 1" })).toBeVisible();
   await expect(page.locator(".exam-part")).toHaveText(
-    "Partie 1 sur 3 · Phrases à compléter"
+    "Partie 1 sur 5 · Phrases à compléter"
   );
   await expect(page.locator(".exam-timer")).toContainText(/0[34]:\d\d/);
-  await expect(page.locator(".study-count")).toHaveText("1 / 11");
+  await expect(page.locator(".study-count")).toHaveText("1 / 18");
 
   // No verdict after an answer: the next question comes at once.
   await answerFirstOption(page);
-  await expect(page.locator(".study-count")).toHaveText("2 / 11");
+  await expect(page.locator(".study-count")).toHaveText("2 / 18");
   await expect(page.locator(".answer-feedback")).toHaveCount(0);
 
   for (let question = 2; question <= 4; question += 1) {
@@ -71,29 +71,40 @@ test("a mock is timed per part, answered blind, and scored at the end", async ({
   }
   // Part 2 waits, on its whole budget.
   await expect(page.locator(".exam-timer")).toContainText("04:00");
-  await startNextPart(page, "Partie 2 sur 3");
-  await expect(page.locator(".exam-part")).toContainText("Partie 2 sur 3");
+  await startNextPart(page, "Partie 2 sur 5");
+  await expect(page.locator(".exam-part")).toContainText("Partie 2 sur 5");
   for (let question = 5; question <= 8; question += 1) {
     await answerFirstOption(page);
   }
   await expect(page.locator(".exam-timer")).toContainText("06:00");
-  await startNextPart(page, "Reformulation");
+  await startNextPart(page, "Partie 3 sur 5");
+  await expect(page.locator(".exam-part")).toContainText("Reformulation");
   for (let question = 9; question <= 11; question += 1) {
+    await answerFirstOption(page);
+  }
+  await startNextPart(page, "Partie 4 sur 5");
+  for (let question = 12; question <= 14; question += 1) {
+    await answerFirstOption(page);
+  }
+  await expect(page.locator(".exam-timer")).toContainText("04:00");
+  await startNextPart(page, "Partie 5 sur 5");
+  await expect(page.locator(".exam-part")).toContainText("Phrases à compléter");
+  for (let question = 15; question <= 18; question += 1) {
     await answerFirstOption(page);
   }
 
   await expect(page.getByRole("heading", { name: "Résultat" })).toBeVisible();
-  await expect(page.getByText(/bonnes? réponses? sur 11/)).toBeVisible();
+  await expect(page.getByText(/bonnes? réponses? sur 18/)).toBeVisible();
 
   await page.locator(".brand-button").click();
-  await expect(mockCard(page, "Examen blanc 1")).toContainText(/Dernier\s*:\s*\d+\/11/);
+  await expect(mockCard(page, "Examen blanc 1")).toContainText(/Dernier\s*:\s*\d+\/18/);
 });
 
 test("a mock resumes after a reload, clock included", async ({ page }) => {
   await gotoHome(page);
   await startMock(page, "Examen blanc 2");
   await answerFirstOption(page);
-  await expect(page.locator(".study-count")).toHaveText("2 / 11");
+  await expect(page.locator(".study-count")).toHaveText("2 / 18");
 
   await page.reload();
   await expect(page.getByRole("heading", { name: "Listes de mots" })).toBeVisible();
@@ -101,7 +112,7 @@ test("a mock resumes after a reload, clock included", async ({ page }) => {
 
   await mockCard(page, "Examen blanc 2").click();
   await page.getByRole("dialog").getByRole("button", { name: "Reprendre l’examen" }).click();
-  await expect(page.locator(".study-count")).toHaveText("2 / 11");
+  await expect(page.locator(".study-count")).toHaveText("2 / 18");
   await expect(page.locator(".exam-timer")).toContainText(/0[34]:\d\d/);
 });
 
@@ -142,8 +153,8 @@ test("a part whose time runs out is lost, and the next part waits", async ({ pag
   await answerFirstOption(page);
 
   await page.clock.fastForward("04:01");
-  await startNextPart(page, "Partie 2 sur 3");
-  await expect(page.locator(".study-count")).toHaveText("5 / 11");
+  await startNextPart(page, "Partie 2 sur 5");
+  await expect(page.locator(".study-count")).toHaveText("5 / 18");
 });
 
 test("a mock can be stopped: answers are scored, the rest is unanswered", async ({ page }) => {
@@ -154,12 +165,12 @@ test("a mock can be stopped: answers are scored, the rest is unanswered", async 
 
   await page.getByRole("button", { name: "Arrêter l’examen" }).click();
   const dialog = page.getByRole("dialog");
-  await expect(dialog).toContainText("9 questions sans réponse compteront comme fausses");
+  await expect(dialog).toContainText("16 questions sans réponse compteront comme fausses");
   await dialog.getByRole("button", { name: "Arrêter et voir le résultat" }).click();
 
   await expect(page.getByRole("heading", { name: "Résultat" })).toBeVisible();
   await expect(page.getByText("Examen arrêté")).toBeVisible();
-  await expect(page.getByText("9 questions non répondues")).toBeVisible();
+  await expect(page.getByText("16 questions non répondues")).toBeVisible();
 });
 
 test("the three mocks ask different questions", async ({ page }) => {

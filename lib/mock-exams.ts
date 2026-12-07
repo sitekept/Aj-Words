@@ -21,35 +21,42 @@ export const MOCK_EXAM_RUNS = ["blanc-1", "blanc-2", "blanc-3", "complet"] as co
 
 export type MockExamRun = (typeof MOCK_EXAM_RUNS)[number];
 
-/** One part of a mock: how many questions, drawn from which sections. */
+/** One timed part of a mock: how many questions, drawn from which sections. */
 interface MockPart {
   sections: readonly ListSection[];
   count: number;
-  /** Shown during the run (« Partie 1 sur 3 · … »). */
+  /** Shown during the run (« Partie 1 sur 5 · … »). */
   label: string;
-  /** Questions per separately timed section; the whole part when absent. */
-  timedChunk?: number;
 }
 
-// The official question types of each exam, in the order the exam asks them,
-// and how many of each one mock holds. Only official formats: sentence
-// completion and restatement. Vocabulary and connector cards train for them
-// but are not exam questions, so they appear only in « Examen complet ».
-// Counts and clocks follow lib/exams.ts: AMIRNET is asked as two
-// sentence-completion sections of 4 questions in 4 minutes, then one
-// restatement section of 3 in 6 minutes, each section on its own clock; YAEL
-// as one mixed series of 22 at 55 s a question. Reading comprehension, the
-// remaining part of both real exams, has no content in the library.
+const completionPart: MockPart = {
+  sections: ["completion"],
+  count: 4,
+  label: LIST_SECTION_INFO.completion.label
+};
+const restatementPart: MockPart = {
+  sections: ["restatement"],
+  count: 3,
+  label: LIST_SECTION_INFO.restatement.label
+};
+
+// The official parts of each exam, in the order the exam asks them, each on
+// its own clock (its time is the official pace of its cards, lib/exams.ts).
+// Only official formats: sentence completion and restatement. Vocabulary and
+// connector cards train for them but are not exam questions, so they appear
+// only in « Examen complet ».
+//
+// AMIRNET (Dec 2026, NITE examinee guidelines as quoted by search results and
+// the prep sites, which agree; nite.org.il itself could not be fetched): six
+// scored parts — completion 4 q / 4 min, completion 4 / 4, reading
+// comprehension 5 / 15, restatement 3 / 6, restatement 3 / 6, completion
+// 4 / 4 — then one or two unscored pilot parts. Reading comprehension has no
+// content in the library and the pilots are not scored, so a mock is the
+// other five parts: 18 questions, 24 minutes.
+// YAEL: one mixed series of 22 at 55 s a question (lib/exams.ts; not
+// re-verified).
 export const MOCK_FORMATS: Record<ExamId, readonly MockPart[]> = {
-  amirnet: [
-    {
-      sections: ["completion"],
-      count: EXAMS.amirnet.seriesLength,
-      label: LIST_SECTION_INFO.completion.label,
-      timedChunk: 4
-    },
-    { sections: ["restatement"], count: 3, label: LIST_SECTION_INFO.restatement.label }
-  ],
+  amirnet: [completionPart, completionPart, restatementPart, restatementPart, completionPart],
   yael: [
     {
       sections: ["completion", "restatement"],
@@ -140,18 +147,35 @@ const compose = (
     };
   }
 
+  // Each kind of question is dealt round-robin to the three mocks once; the
+  // parts asking that kind then take this mock's share in turn, so two parts
+  // never repeat a card.
   const index = runIndex(run);
+  const dealt = new Map<string, { items: SourcedItem[]; next: number }>();
   const chosen: SourcedItem[] = [];
   const sections: ExamSection[] = [];
   for (const part of MOCK_FORMATS[exam]) {
-    const partItems = examPool(exam, lists, part.sections)
-      .filter((_, position) => position % MOCK_EXAM_COUNT === index)
-      .slice(0, part.count);
-    const chunk = part.timedChunk ?? partItems.length;
-    for (let start = 0; start < partItems.length; start += chunk) {
-      const timed = partItems.slice(start, start + chunk);
-      sections.push({ label: part.label, count: timed.length, seconds: secondsFor(exam, timed) });
+    const key = part.sections.join("+");
+    let share = dealt.get(key);
+    if (!share) {
+      share = {
+        items: examPool(exam, lists, part.sections).filter(
+          (_, position) => position % MOCK_EXAM_COUNT === index
+        ),
+        next: 0
+      };
+      dealt.set(key, share);
     }
+    const partItems = share.items.slice(share.next, share.next + part.count);
+    share.next += partItems.length;
+    if (!partItems.length) {
+      continue;
+    }
+    sections.push({
+      label: part.label,
+      count: partItems.length,
+      seconds: secondsFor(exam, partItems)
+    });
     chosen.push(...partItems);
   }
   return { chosen, sections };
@@ -197,7 +221,7 @@ export const buildMockExam = (
   };
 };
 
-/** « 14 min », « 5 h 28 » — the budget shown before starting. */
+/** « 24 min », « 5 h 28 » — the budget shown before starting. */
 export const formatExamDuration = (totalSeconds: number) => {
   const minutes = Math.ceil(totalSeconds / 60);
   if (minutes < 60) {

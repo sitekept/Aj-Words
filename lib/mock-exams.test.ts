@@ -56,15 +56,16 @@ test("each exam has three mocks and a full exam", () => {
   }
 });
 
-test("an AMIRNET mock is 8 sentence completions then 3 restatements, 14 minutes", () => {
+test("an AMIRNET mock follows the official order without reading comprehension: 18 questions, 24 minutes", () => {
   for (const run of ["blanc-1", "blanc-2", "blanc-3"] as const) {
     const mock = buildMockExam("amirnet", lists, run)!;
     const sections = mock.list.items.map((item) => sectionOf(item.id, mock));
     assert.deepEqual(sections, [
       ...Array(8).fill("completion"),
-      ...Array(3).fill("restatement")
+      ...Array(6).fill("restatement"),
+      ...Array(4).fill("completion")
     ]);
-    assert.equal(mock.totalSeconds, 8 * 60 + 3 * 120);
+    assert.equal(mock.totalSeconds, 24 * 60);
     assert.equal(mock.ordered, true);
   }
 });
@@ -131,7 +132,7 @@ test("an exam without lists has no mock", () => {
 });
 
 test("durations read in minutes, then hours", () => {
-  assert.equal(formatExamDuration(840), "14 min");
+  assert.equal(formatExamDuration(1440), "24 min");
   assert.equal(formatExamDuration(1210), "21 min");
   assert.equal(formatExamDuration(3600), "1 h");
   assert.equal(formatExamDuration(20000), "5 h 34");
@@ -144,7 +145,9 @@ test("AMIRNET mock parts are timed separately, like the real exam", () => {
     [
       [4, 240],
       [4, 240],
-      [3, 360]
+      [3, 360],
+      [3, 360],
+      [4, 240]
     ]
   );
   assert.equal(
