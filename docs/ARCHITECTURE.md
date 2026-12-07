@@ -78,10 +78,10 @@ All types are defined in [`types/vocabulary.ts`](../types/vocabulary.ts).
 | `WordList` | `id`, `title`, `language?`, `exam?`, `items[]`, `testHistory[]`, `createdAt`, `updatedAt` | Top-level container. `exam` is an `ExamId` from [`lib/exams.ts`](../lib/exams.ts) (`amirnet` \| `yael`); omitted when absent, and a builtin takes it from the bundle. |
 | `VocabularyItem` | `id`, `word`, `translation`, `note?`, `example?`, `altAnswers?`, `tags?`, `status`, `attempts`, `correctCount`, `wrongCount`, `correctStreak`, `wrongStreak`, `lastTestedAt?`, `lastWrongAt?`, `box`, `dueAt`, `stability?`, `difficulty?`, `createdAt`, `updatedAt` | `status` is `new \| learning \| mastered`, always derived from `box`. `box` is the Leitner mastery scale; `dueAt` is scheduled by **FSRS** from `stability`/`difficulty` (see [§7](#7-progress-and-mastery)). |
 | `TestHistoryEntry` | `id`, `mode`, `attempts[]`, `correctCount`, `total`, `score`, `createdAt`, `unanswered?` | One completed quiz; `score` is a 0–100 percentage. `unanswered` (exam mode only) counts questions the clock cut off: they have no attempt but are part of `total`. |
-| `QuizAttempt` | `itemId`, `questionType`, `prompt`, `correctAnswer`, `userAnswer`, `isCorrect`, `options?` | `questionType` is `written \| choice`; `options` only for choice. |
+| `QuizAttempt` | `itemId`, `questionType`, `prompt`, `correctAnswer`, `userAnswer`, `isCorrect`, `options?`, `dontKnow?` | `questionType` is `written \| choice`; `options` only for choice. `dontKnow: true` marks « Je ne sais pas » (always also `isCorrect: false`; omitted when false) — see [§7](#7-progress-and-mastery). |
 | `ListProgress` | `total`, `mastered`, `learning`, `fresh` | **Derived** (via `getProgress`), never stored. |
 
-`QuizMode` is `written | choice | mixed | test | full-review | exam` (single source: [`lib/quiz-modes.ts`](../lib/quiz-modes.ts)).
+`QuizMode` is `written | choice | mixed | test | full-review | exam | mock-exam` (single source: [`lib/quiz-modes.ts`](../lib/quiz-modes.ts)). A `mock-exam` run is never stored anywhere ([§8](#examen-de-test-mock-exam-mode)).
 
 ### LocalStorage keys
 
@@ -249,7 +249,9 @@ Mastery is driven by a **Leitner spaced-repetition engine**
 ([`lib/srs.ts`](../lib/srs.ts)). Each `VocabularyItem` carries a `box` (0…`MAX_BOX`) and a
 `dueAt` date. `scheduleNext` promotes a card one box on a correct answer — each box has a
 longer interval (`LEITNER_INTERVALS`, in days) — and demotes it one box, due immediately,
-on a miss.
+on a miss. `scheduleOutcome(box, outcome, now)` wraps it for the three review outcomes
+(`ReviewOutcome`: `correct | wrong | unknown`): **`unknown`** — « Je ne sais pas » in a
+quiz — sends the card straight back to **box 0**, due now, however far along it was.
 
 | Box             | 0 | 1 | 2 | 3 | 4  | 5  | 6  | 7   |
 | --------------- | - | - | - | - | -- | -- | -- | --- |
@@ -272,12 +274,18 @@ stateDiagram-v2
   learning --> mastered: reach box 5 (5 correct in a row)
   mastered --> learning: wrong answer (box down one)
   learning --> learning: wrong answer (box down one)
+  mastered --> learning: « Je ne sais pas » (box 0)
+  learning --> learning: « Je ne sais pas » (box 0)
 ```
+
+A « Je ne sais pas » card cannot go back to `new`: it has attempts, so box 0 derives
+`learning`.
 
 Two functions apply outcomes (counters **and** the Leitner schedule), then re-derive status:
 
 - **`applyAttemptsToItems`** — folds `QuizAttempt`s onto the matching items; called per
-  finalized attempt during a quiz.
+  finalized attempt during a quiz. The outcome is `unknown` when `attempt.dontKnow`,
+  else `correct` / `wrong`; the counters treat `unknown` exactly like a miss.
 - **`applyFlashcardAssessmentToItems`** — applies a single swipe: `mastered` counts as a
   correct answer (promote one box), `learning` as a miss (demote one box).
 
@@ -304,7 +312,7 @@ the fundamentals were in place, closing that gap became worthwhile.
 **Decision.** [`lib/fsrs.ts`](../lib/fsrs.ts) implements FSRS-5 (19 default weights,
 request retention 0.9) as pure functions: `nextState(prev, grade, elapsedDays)` and
 `intervalDays(stability)`. It drives **`dueAt` only**. The `box` counter is unchanged —
-it still moves ±1 per outcome and remains the single source of `status`
+it still moves ±1 per outcome (« Je ne sais pas » aside, below) and remains the single source of `status`
 (`deriveStatusFromBox`), `ProgressSummary`, and everything the tests assert. Concretely,
 the two write sites (`applyAttemptsToItems`, `applyFlashcardAssessmentToItems`) advance
 `box` via `scheduleNext` exactly as before, then overwrite `dueAt` with
@@ -312,8 +320,16 @@ the two write sites (`applyAttemptsToItems`, `applyFlashcardAssessmentToItems`) 
 
 **Grade mapping.** A wrong answer → *Again*; a correct answer → *Good*; a flashcard
 `learning` swipe → *Again*, `mastered` → *Good*. *Hard* and *Easy* are reserved (a
-boolean attempt can't distinguish them), so the "small typo" verdict does not yet feed a
-softer grade — a future refinement.
+boolean attempt can't distinguish them). There is no "small typo" verdict to soften a
+grade any more: written answers are strict ([§8](#8-quiz-engine)).
+
+**« Je ne sais pas » (Dec 2026).** An admitted unknown is not a slip, so it is treated as
+a card never learned rather than as one *Again* review: `advanceSchedule` takes the
+outcome, and for `unknown` it sets box 0 (`scheduleOutcome`) and replaces the FSRS state
+with `initialState(1)` (stability ≈ 0.4 days) instead of calling `nextState`, which would
+keep part of the stability the card had built. It is the one place the Leitner box moves
+by more than one step; status stays derived from it. Flashcards have no such outcome:
+their « À revoir » swipe stays a plain miss.
 
 **Migration.** `stability`/`difficulty` are optional. `normalizeItem` infers them lazily
 for pre-FSRS cards (`stability ≈ the card's Leitner interval`, `difficulty` seeded from
@@ -350,8 +366,8 @@ flowchart TD
   mastered-but-due cards. It falls back to non-mastered, then to all, so a session is never
   empty, ordering the pool most-overdue-first with `getAdaptivePriority` as a tiebreak.
 - **Question type (`getQuestionType`)** — `written` is always written; `choice` is
-  multiple-choice when possible; `mixed`/`test` alternate by index; `exam` is choice
-  wherever the card allows it. Multiple choice requires at least 4 distinct answers in the
+  multiple-choice when possible; `mixed`/`test` alternate by index; `exam` and
+  `mock-exam` are choice wherever the card allows it. Multiple choice requires at least 4 distinct answers in the
   graded direction (`canUseChoice`; gap-fill cards use `canUseClozeChoice`), otherwise it
   falls back to written.
 - **Options (`buildOptions`, [`lib/quiz-options.ts`](../lib/quiz-options.ts))** — the
@@ -361,7 +377,9 @@ flowchart TD
   then plain words, and candidates sharing a logical-relation tag with the target
   ([`lib/relation-tags.ts`](../lib/relation-tags.ts)) last, since same-relation connectors
   are near-synonyms and would show two correct answers. Part-of-speech tags do not count
-  as relations.
+  as relations. A candidate sharing any accepted synonym with the answer
+  (`getAcceptedAnswers`: « caractéristique, trait » accepts « trait ») is never offered
+  either: it would be a second right option.
 - **Authored options and restatement** — a card carrying at least three usable
   hand-written `distractors` (`authoredDistractors`: trimmed, distinct, never the answer,
   compared folded) has **authored options**: its choice question is `word` plus three of
@@ -375,7 +393,7 @@ flowchart TD
   answer and, for a card with authored options, all come from its current `word` +
   authored distractors (`savedOptionsMatchCard`, so a distractor edited in the bundle
   does not linger); otherwise it rebuilds them, never degrading a restatement card to
-  written. Its eyebrow is « Choisissez la phrase de même sens » and its options are laid
+  written. Its eyebrow is « Choisis la phrase de même sens » and its options are laid
   out one full-width sentence per row. The rule is the **card shape, not
   `list.section`**: one predicate drives the choice-only rule, the eyebrow and the
   flashcard faces, and it holds for lists without a section. Restatement answers are
@@ -386,10 +404,36 @@ flowchart TD
   non-cloze card with distractors only in a `restatement` list, every card of a
   `restatement` list restatement-shaped, and every distractor usable by
   `authoredDistractors`.
-- **Grading** — answers are compared after `normalizeAnswer` /
-  `lib/answer-matching.ts`: trim, lowercase, diacritic and Hebrew-niqqud folding, Hebrew
-  final letters folded to regular forms (ך→כ, ם→מ, ן→נ, ף→פ, ץ→צ), comma/slash
-  alternatives, small-typo tolerance.
+- **Grading ([`lib/answer-matching.ts`](../lib/answer-matching.ts), pure) — strict
+  spelling, per word.** Folding forgives only what is not spelling: case, diacritics and
+  Hebrew niqqud, quotes (also mid-word, for Hebrew abbreviations), whitespace, edge
+  punctuation (also at each word's edges) and Hebrew final letters (ך→כ, ם→מ, ן→נ, ף→פ,
+  ץ→צ). Accepted variants (`getAcceptedAnswers`): synonyms split on `,` `;` `/`, optional
+  parentheticals (« (se) rendre compte » accepts « rendre compte » and « se rendre
+  compte »), and `altAnswers`. `checkAnswer` is `correct` only on an exact folded match
+  with one of them — **no typo tolerance** since Dec 2026 (the former length-based
+  allowance accepted « ce rendre compte » for « se rendre compte »). `matchedAnswer` is
+  the closest single variant (by word distance, then letter distance), never the whole
+  synonym list. Choice answers are exact string equality.
+- **Word diff (`diffWords`)** — on a written miss, a Levenshtein alignment **over words**
+  of the typed answer against `matchedAnswer`. Each word is `match`, `misspelled` (paired
+  with a close word, letter distance ≤ max(1, ⌊len/3⌋); its letters go through
+  `diffAnswer`), `wrong` (another word entirely), `missing` or `extra`. `QuizRunner`
+  renders one chip per word (`.diff-word-*`: a misspelled chip shows the typed letters,
+  then the right spelling) with an sr-only sentence spelling the same diff out.
+  « J'avais raison » (practice modes, written questions) turns the miss into a correct
+  answer, which also removes the diff.
+- **« Je ne sais pas »** — a `type="button"` next to « Valider », in every mode
+  (`test`, `exam` and `mock-exam` included), for written and choice questions alike. It
+  records `{ userAnswer: "", isCorrect: false, dontKnow: true }` under the same
+  deadline guard as « Valider », dropping whatever was typed or selected. The feedback
+  is the answer plus « Pas de souci — ce mot repart de zéro. » (« … regarde bien la
+  réponse. » on a retry or in the mock exam, which record nothing), with no diff and no
+  « J'avais raison ». Finalized like any miss (retry in the practice modes, wrong in the
+  score, where the answer reads « Je ne sais pas »), it resets the card in the SRS
+  ([§7](#7-progress-and-mastery)). `dontKnow` is kept by all three attempt normalizers
+  (stored lists, quiz sessions, bundle), so a reload between the button and « Suivant »
+  keeps it.
 - **In-session retry ([`lib/quiz-retry.ts`](../lib/quiz-retry.ts), pure)** — in the
   practice modes (`written`, `choice`, `mixed`, `full-review`), a missed card is asked
   again `RETRY_GAP` (3) questions later, or at the end when fewer remain, at most
@@ -401,16 +445,41 @@ flowchart TD
   update, no activity), and is absent from the score and `testHistory` — a correct retry
   must not undo the miss it rehearses. It keeps the card's question type, with choice
   options drawn afresh, shows an « À revoir » badge, and is saved in the session as
-  `QuizSessionQuestion.retry` so a reload resumes on it. `test` and `exam` never retry:
-  they are graded like the real thing, and the exam has a fixed length and time budget.
+  `QuizSessionQuestion.retry` so a reload resumes on it. `test`, `exam` and `mock-exam`
+  never retry: they are graded like the real thing, and the exams have a fixed length and
+  time budget.
 
 Progress is recorded **per finalized attempt** (`onAttemptFinalized` →
 `recordQuizProgress`), and an in-progress session is persisted via
 [`lib/quiz-session-storage.ts`](../lib/quiz-session-storage.ts) so a quiz survives a
 reload. On finish, `VocabularyApp` clears the saved session, calls `addTestHistory` (logs
 the attempt), then shows [`ScoreScreen`](../components/ScoreScreen.tsx) — score ring,
-"frequent errors / still learning / mastered now" insights, correct/mistake lists, a full
-per-question review, and a words-to-review list.
+a reward headline, "frequent errors / still learning / mastered now" insights,
+correct/mistake lists, a full per-question review, and a words-to-review list.
+
+**Exercise view.** While a quiz, flashcards or a score is on screen (`inExercise` in
+`VocabularyApp`), the top bar and the library panel go away at every width: only
+`header.exercise-topbar` with the logo (not clickable) and the exercise, centered in a
+~720px column. Each study header leads with a ✕ « Quitter l'exercice » (`onBack`); the
+list and mode titles stay in the DOM as `sr-only`. The score adds « Retour à la liste »
+beside « Recommencer ».
+
+**Rewards.** When a run ends, `ScoreScreen` (only with `celebrate`, never for a result
+reopened from the history) fires `Confetti` — a dependency-free canvas portalled to
+`<body>`, absent under `prefers-reduced-motion` — and shows a headline by score
+(`.score-reward`) plus « +N mots acquis » for the cards this run moved to mastered.
+**Below `LOW_SCORE_THRESHOLD` (50 %, [`lib/motivation.ts`](../lib/motivation.ts)) there
+is no confetti and no headline**: `.score-encouragement` shows a phrase from
+`encouragementFor(percent, random)` (pure, ten phrases in « tu ») and a concrete next
+step (the words to review then « Recommencer », or « Je ne sais pas » when only the
+clock cost points). The roll is drawn once in a `useState` initializer, so the phrase
+never changes while the screen is up. The same rule covers the mock exam (percent
+correct) and the flashcards summary (under half of the pass « Acquis »,
+`.flashcard-summary-encouragement`). In
+the practice modes, every tenth recorded attempt (« Je ne sais pas » included, retries
+excluded, counted on « Suivant ») shows a passing `MotivationToast` with a phrase from
+[`lib/motivation.ts`](../lib/motivation.ts) (`motivationFor`, pure, never the previous
+phrase); the assessments (`test`, `exam`, `mock-exam`) are never interrupted.
 
 ### Chrono examen (`exam` mode)
 
@@ -436,6 +505,46 @@ the score** (`total`, plus the optional `TestHistoryEntry.unanswered`, displayed
 `ScoreScreen`). As in `test`, the « J'avais raison » override is hidden. The countdown
 turns urgent in the last minute; the polite live region announces only that and time-up.
 
+**« Quitter l'examen ».** Both timed modes (`exam`, `mock-exam`) show an outline button
+`.exam-quit` in the study header, next to the ✕ (which keeps its behaviour: `onBack`,
+the Chrono examen session stays resumable). It opens a confirmation `Modal` « Quitter
+l'examen ? » (« Continuer l'examen », Escape or « Fermer » keep going; « Quitter » is the
+danger button). The clock keeps running behind it — an absolute deadline — and if it
+runs out meanwhile, time-up ends the run as usual and the dialog unmounts with the quiz
+view. Confirming calls `QuizRunner`'s `abandonRun`: a deadline already passed goes to
+time-up instead; otherwise `finishedRef` is set (the clock can no longer finish the run),
+`finalizePending` records an answer already checked but not « Suivant »-ed, and
+`onAbandon` runs — never `onFinish`. For `exam`, `VocabularyApp` clears the persisted
+quiz session (`clearQuizSession`) and returns to the list: no `testHistory` entry, the
+next « Chrono examen » is a fresh series, finalized answers stay in the SRS. For
+`mock-exam`, `onAbandon` is `leaveMockExam`, and there the ✕ also asks first (it would lose the whole run). Covered by
+`e2e/exam-quit.spec.ts`.
+
+### Examen de test (`mock-exam` mode)
+
+A whole mock exam per exam, from the « Examen de test — AMIRNET / YAEL » entry at the top
+of the library (both builds). [`lib/mock-exam.ts`](../lib/mock-exam.ts) is pure:
+`MOCK_EXAM_BLUEPRINT` (AMIRNET 20 = completion 8, restatement 4, vocabulary 5,
+connectors 3; YAEL 22 = 8 / 6 / 5 / 3), `buildMockExam(lists, exam, random)` (a uniform
+draw per section from every bundled list of the exam, topped up from the other
+sections when one runs short, no duplicate item, sections in blueprint order),
+`mockExamDurationMs` (each question at its section's `examPaceFor` pace) and
+`estimateMockScore(correct, total)` = 50 + round(100 × correct / total), clamped to
+50–150 — an indicative straight line, **not** NITE's equated conversion, and labelled so.
+
+`VocabularyApp` holds the run in component state only (`mockExam`: an in-memory synthetic
+`WordList` of the drawn canonical cards, the exam's whole card pool for distractors, the
+duration) and hands it to `QuizRunner` with `mode="mock-exam"`, `timeLimitMs` (deadline =
+now + budget, never resumed) and `distractorPool`. **Nothing is saved**, by construction:
+`persistSession={false}` (no `onSessionChange`, `initialSession` ignored),
+`onAttemptFinalized` and `onSessionChange` are no-ops (no SRS), `onFinish` only sets the
+in-memory score (no `addTestHistory`), `writeQuizSession` refuses a `mock-exam` session
+as a backstop, and leaving (✕, « Quitter l'examen » or « Retour aux listes »,
+`leaveMockExam`) does not write
+`ajwords.v1.ui`. localStorage is byte-identical after a run, a leave or a reload
+(asserted by `e2e/mock-exam.spec.ts`); the score — « Score estimé : X / 150 », the number
+right, unanswered questions, « Cette note n'est pas enregistrée. » — is lost once left.
+
 ## 9. Flashcards
 
 [`components/FlashcardMode.tsx`](../components/FlashcardMode.tsx) is a pointer-driven
@@ -453,6 +562,13 @@ swipe deck:
 - A **restatement** card turns the same way: the original sentence (`translation`) on the front, the restatement (`word`) and its `note` on the back. Its distractors are not shown.
 - Sentence cards (gap-fill, restatement) grow with their text: with `.flashcard-sentences` both faces share the card's single grid cell instead of being absolutely positioned in a fixed 360px box.
 - Honors `prefers-reduced-motion` (skips the exit animation delay).
+- An exercise view like the quiz (✕ « Quitter l'exercice », no top bar or library). Every
+  tenth card assessed in a pass (derived from the resume index, so « Annuler » cannot
+  cheer twice) shows a `MotivationToast`; the summary has a reward line
+  (`.flashcard-summary-reward`) and fires `Confetti` — unless under half of the pass was
+  marked « Acquis »: then an encouragement (`.flashcard-summary-encouragement`, see
+  **Rewards** in §8) and no confetti. No « Je ne sais pas » here: « À
+  revoir » already says it.
 
 ## 10. Import and export (removed)
 
@@ -502,11 +618,13 @@ Still present, on purpose:
 | Component | Role |
 | --- | --- |
 | `VocabularyApp.tsx` | Top-level orchestrator: view state machine, list selection, SW registration, UI persistence. |
-| `ListLibrary.tsx` | Sidebar of list cards with inline progress and edit/delete actions, sectioned by exam then « Mes listes ». |
+| `ListLibrary.tsx` | Sidebar of list cards with inline progress and edit/delete actions, sectioned by exam then « Mes listes »; the « Examen de test » entry of the chosen exam above the sections. |
 | `ListDetail.tsx` | Single-list view: words, progress summary, study launchers (« Chrono examen » on exam lists), test history. |
 | `FlashcardMode.tsx` | Swipe flashcard deck ([§9](#9-flashcards)). |
 | `QuizRunner.tsx` | Quiz engine UI and session logic ([§8](#8-quiz-engine)). |
-| `ScoreScreen.tsx` | Post-quiz results, insights, and review. |
+| `ScoreScreen.tsx` | Post-quiz results, reward headline (or, below 50 %, an encouragement and no confetti), insights, and review; the estimated 50–150 score of a mock exam. |
+| `Confetti.tsx` | One-shot canvas confetti, portalled to `<body>`; nothing under reduced motion. |
+| `MotivationToast.tsx` | The every-ten-words toast (`useMotivationToast` + a permanent `role="status"` region). |
 | `ListFormModal.tsx` / `WordFormModal.tsx` | Create/edit modals for lists and words. |
 | `ProgressSummary.tsx` | Mastered/learning/new breakdown for a list. |
 | `StatusBadge.tsx` | Small badge rendering a word's status. |
@@ -589,7 +707,20 @@ Two independent layers:
   sections.
 
   Spec files: `creation` (list + word CRUD, reload persistence), `written-quiz`
-  (verdicts, typo tolerance, diff, manual override, score), `choice` (option
+  (strict verdicts, word diff, manual override, score), `strict-spelling` (a typo or a
+  missing word is a miss with its `.diff-word-*` chip, accents/case/synonyms accepted,
+  « J'avais raison »), `dont-know` (« Je ne sais pas » in written, choice and Chrono
+  examen: feedback, no override, reload before « Suivant », box 0 in storage, retry,
+  score), `exercise-view` (no top bar or library in quiz/flashcards/score, logo not a
+  link, « Quitter l'exercice »), `rewards` (toast after the 10th word in a practice quiz,
+  none in « Me tester », confetti on score and flashcards summary, none with
+  `reducedMotion: "reduce"`; a 0 % quiz and a 1-of-4 flashcards pass get an
+  encouragement and no confetti), `mock-exam` (AMIRNET 20 to « Score estimé : 50 / 150 »
+  with an encouragement, YAEL 22, localStorage byte-identical after a run, a leave or a
+  reload), `exam-quit` (« Quitter l'examen »: « Continuer l'examen » / Escape keep the
+  same question, confirming drops the Chrono examen series — back on the list, session
+  cleared, no history, a fresh 1 / N next time — time-up with the dialog open still
+  scores, the mock exam leaves storage byte-identical), `choice` (option
   grid + highlighting, <4-word fallback), `direction-cloze` (reverse direction,
   cloze forcing typed input, gap-fill choice), `flashcards` (assess/undo/shuffle/
   progress), `exam-mode` (« Chrono examen » offered only on exam lists, four-option
@@ -600,8 +731,13 @@ Two independent layers:
   `no-import-export` (no import/export/share path in the authoring build; a legacy
   `#share=` link is inert), `session-reload` (mid-quiz resume), `offline` (SW caches
   serve the shell with the network cut), `reset-progress`, `feedback`,
-  `modal-a11y`, and `curated-library` (curated build only: exam sections, bundled
-  lists, progress overlays, no editing paths).
+  `modal-a11y`, `exam-home` (welcome screen, exam choice, no sources footer), and
+  `curated-library` (curated build only: exam sections, bundled lists, progress
+  overlays, no editing paths, the mock exam saving nothing).
+
+  To leave an exercise, specs use `getByRole("button", { name: "Quitter l'exercice",
+  exact: true })`; a substring « Retour » would also match « Retourner » (flashcard flip)
+  and « Retour à la liste ».
 
   Because quiz question order is intentionally randomized, specs derive each
   expected answer from the displayed prompt via lookup maps in

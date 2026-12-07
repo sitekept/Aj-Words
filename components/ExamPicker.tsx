@@ -14,13 +14,13 @@ const EXAM_CHOICES: Record<
     name: "AMIRNET",
     language: "Anglais",
     description:
-      "Le test d’anglais du NITE, qui fixe votre niveau d’anglais à l’université."
+      "Le test d’anglais du NITE, qui fixe ton niveau d’anglais à l’université."
   },
   yael: {
     name: "YAEL",
     language: "Hébreu",
     description:
-      "Le test d’hébreu du NITE, pour entrer à l’université quand l’hébreu n’est pas votre langue maternelle."
+      "Le test d’hébreu du NITE, pour entrer à l’université quand l’hébreu n’est pas ta langue maternelle."
   }
 };
 
@@ -59,14 +59,14 @@ export function ExamPicker({
         </h1>
         <p>
           {changing
-            ? "Choisissez l’examen que vous préparez maintenant. Votre progression est conservée pour les deux."
-            : "Révisez le vocabulaire et les exercices des examens du NITE, à votre rythme. Tout reste sur votre appareil."}
+            ? "Choisis l’examen que tu prépares maintenant. Ta progression est conservée pour les deux."
+            : "Révise le vocabulaire et les exercices des examens du NITE, à ton rythme. Tout reste sur ton appareil."}
         </p>
         <InstallAppGuide />
       </div>
 
       <h2 className="exam-picker-question" id="exam-picker-question">
-        Quel examen préparez-vous&nbsp;?
+        Quel examen prépares-tu&nbsp;?
       </h2>
       <ul className="exam-choices" aria-labelledby="exam-picker-question">
         {EXAM_IDS.map((exam) => {
@@ -142,7 +142,7 @@ export function ExamPicker({
         </div>
       ) : (
         <p className="exam-picker-note">
-          Vous pourrez changer d’examen à tout moment.
+          Tu pourras changer d’examen à tout moment.
         </p>
       )}
     </section>

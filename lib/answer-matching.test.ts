@@ -3,10 +3,10 @@ import assert from "node:assert/strict";
 import {
   checkAnswer,
   diffAnswer,
+  diffWords,
   foldAnswer,
   getAcceptedAnswers,
-  levenshtein,
-  typoToleranceFor
+  levenshtein
 } from "./answer-matching.ts";
 
 test("foldAnswer strips accents and niqqud", () => {
@@ -36,7 +36,12 @@ test("foldAnswer strips quotes, geresh, and gershayim anywhere", () => {
 
 test("getAcceptedAnswers builds synonym and parenthetical variants", () => {
   assert.deepEqual(getAcceptedAnswers("בטן, כרס"), ["בטן, כרס", "בטן", "כרס"]);
-  assert.deepEqual(getAcceptedAnswers('קיצור (ר"ת)'), ['קיצור (ר"ת)', "קיצור"]);
+  assert.deepEqual(getAcceptedAnswers('קיצור (ר"ת)'), ['קיצור (ר"ת)', "קיצור", 'קיצור ר"ת']);
+  assert.deepEqual(getAcceptedAnswers("(se) rendre compte"), [
+    "(se) rendre compte",
+    "rendre compte",
+    "se rendre compte"
+  ]);
   assert.deepEqual(getAcceptedAnswers("a / b", ["c"]), ["a / b", "a", "b", "c"]);
 });
 
@@ -67,18 +72,10 @@ test("levenshtein computes edit distance over code points", () => {
   assert.equal(levenshtein("😀a", "a"), 1);
 });
 
-test("typoToleranceFor scales with answer length", () => {
-  assert.equal(typoToleranceFor(3), 0);
-  assert.equal(typoToleranceFor(4), 1);
-  assert.equal(typoToleranceFor(7), 1);
-  assert.equal(typoToleranceFor(8), 1);
-  assert.equal(typoToleranceFor(14), 2);
-  assert.equal(typoToleranceFor(20), 3);
-});
-
-test("one-character typos on longer words are tolerated", () => {
-  assert.equal(checkAnswer("m3mrra", "m3mra").verdict, "correct-typo");
-  assert.equal(checkAnswer("housr", "house").verdict, "correct-typo");
+test("a one-character typo is incorrect: no typo tolerance", () => {
+  assert.equal(checkAnswer("m3mrra", "m3mra").verdict, "incorrect");
+  assert.equal(checkAnswer("housr", "house").verdict, "incorrect");
+  assert.equal(checkAnswer("resilent", "resilient").verdict, "incorrect");
 });
 
 test("short words tolerate no typos", () => {
@@ -89,6 +86,40 @@ test("two misses on a five-letter word are incorrect", () => {
   assert.equal(checkAnswer("houxx", "house").verdict, "incorrect");
 });
 
+test("verdicts are only correct or incorrect", () => {
+  for (const [answer, target] of [
+    ["housr", "house"],
+    ["house", "house"],
+    ["", "house"],
+    ["chat", "chien"]
+  ]) {
+    assert.ok(["correct", "incorrect"].includes(checkAnswer(answer, target).verdict));
+  }
+});
+
+test("folding still forgives case, accents, quotes, spacing and edge punctuation", () => {
+  assert.equal(checkAnswer("  CAFÉ  ", "café").verdict, "correct");
+  assert.equal(checkAnswer("cafe", "Café").verdict, "correct");
+  assert.equal(checkAnswer("Se  rendre compte !", "se rendre compte").verdict, "correct");
+  assert.equal(checkAnswer("leau", "l'eau").verdict, "correct");
+});
+
+test("a misspelled word in a phrase is incorrect", () => {
+  const result = checkAnswer("ce rendre compte", "se rendre compte");
+  assert.equal(result.verdict, "incorrect");
+  assert.equal(result.matchedAnswer, "se rendre compte");
+  assert.equal(result.distance, 1);
+});
+
+test("matchedAnswer prefers the variant with the fewest word edits", () => {
+  // "despite" is as close by characters, but "in spite of" is one word away.
+  assert.equal(checkAnswer("in spite", "in spite of / despite").matchedAnswer, "in spite of");
+  assert.equal(
+    checkAnswer("ce rendre compte", "se rendre compte, réaliser").matchedAnswer,
+    "se rendre compte"
+  );
+});
+
 test("checkAnswer reports matchedAnswer and distance", () => {
   const exact = checkAnswer("Café!", "café");
   assert.equal(exact.verdict, "correct");
@@ -96,6 +127,7 @@ test("checkAnswer reports matchedAnswer and distance", () => {
   assert.equal(exact.distance, 0);
 
   const typo = checkAnswer("housr", "house");
+  assert.equal(typo.verdict, "incorrect");
   assert.equal(typo.matchedAnswer, "house");
   assert.equal(typo.distance, 1);
 
@@ -148,7 +180,7 @@ test("checkAnswer ignores final vs regular Hebrew letter forms", () => {
   assert.equal(checkAnswer("שלומ", "שלום").verdict, "correct");
   assert.equal(checkAnswer("שלום", "שלומ").verdict, "correct");
   // The final letter must not hide a real difference.
-  assert.equal(checkAnswer("שלוב", "שלום").verdict, "correct-typo");
+  assert.equal(checkAnswer("שלוב", "שלום").verdict, "incorrect");
   assert.equal(checkAnswer("שבת", "שלום").verdict, "incorrect");
   assert.equal(checkAnswer("מלכ", "מלך").verdict, "correct");
 });
@@ -163,6 +195,181 @@ test("diffAnswer does not flag a final letter typed in its regular form", () => 
 test("Hebrew final-letter folding leaves Latin matching unchanged", () => {
   assert.equal(foldAnswer("Café, ÉTÉ"), "cafe, ete");
   assert.equal(checkAnswer("maison", "maison").verdict, "correct");
-  assert.equal(checkAnswer("maisom", "maison").verdict, "correct-typo");
+  assert.equal(checkAnswer("maisom", "maison").verdict, "incorrect");
   assert.equal(checkAnswer("chat", "chien").verdict, "incorrect");
+});
+
+test("diffWords marks the misspelled word and matches the rest", () => {
+  const diff = diffWords("ce rendre compte", "se rendre compte");
+  assert.deepEqual(
+    diff.map((entry) => entry.kind),
+    ["misspelled", "match", "match"]
+  );
+  const first = diff[0];
+  assert.equal(first.kind, "misspelled");
+  if (first.kind === "misspelled") {
+    assert.equal(first.user, "ce");
+    assert.equal(first.expected, "se");
+    assert.deepEqual(first.chars, diffAnswer("ce", "se"));
+  }
+  assert.deepEqual(diff[1], { kind: "match", user: "rendre", expected: "rendre" });
+});
+
+test("diffWords reports a missing word", () => {
+  assert.deepEqual(diffWords("in spite", "in spite of"), [
+    { kind: "match", user: "in", expected: "in" },
+    { kind: "match", user: "spite", expected: "spite" },
+    { kind: "missing", expected: "of" }
+  ]);
+});
+
+test("diffWords handles a reordered phrase", () => {
+  assert.deepEqual(diffWords("compte se rendre", "se rendre compte"), [
+    { kind: "extra", user: "compte" },
+    { kind: "match", user: "se", expected: "se" },
+    { kind: "match", user: "rendre", expected: "rendre" },
+    { kind: "missing", expected: "compte" }
+  ]);
+});
+
+test("diffWords reports an extra word", () => {
+  assert.deepEqual(diffWords("se rendre bien compte", "se rendre compte"), [
+    { kind: "match", user: "se", expected: "se" },
+    { kind: "match", user: "rendre", expected: "rendre" },
+    { kind: "extra", user: "bien" },
+    { kind: "match", user: "compte", expected: "compte" }
+  ]);
+});
+
+test("diffWords marks a completely different word as wrong", () => {
+  assert.deepEqual(diffWords("chat", "chien"), [
+    { kind: "wrong", user: "chat", expected: "chien" }
+  ]);
+  assert.deepEqual(diffWords("se rendre maison", "se rendre compte").map((e) => e.kind), [
+    "match",
+    "match",
+    "wrong"
+  ]);
+});
+
+test("diffWords on a single misspelled word carries diffAnswer's segments", () => {
+  const diff = diffWords("resilent", "resilient");
+  assert.equal(diff.length, 1);
+  const [entry] = diff;
+  assert.equal(entry.kind, "misspelled");
+  if (entry.kind === "misspelled") {
+    assert.equal(entry.user, "resilent");
+    assert.equal(entry.expected, "resilient");
+    assert.deepEqual(entry.chars, diffAnswer("resilent", "resilient"));
+  }
+});
+
+test("diffWords on an empty answer marks every expected word missing", () => {
+  assert.deepEqual(diffWords("", "se rendre compte"), [
+    { kind: "missing", expected: "se" },
+    { kind: "missing", expected: "rendre" },
+    { kind: "missing", expected: "compte" }
+  ]);
+  assert.deepEqual(diffWords("   ", "house"), [{ kind: "missing", expected: "house" }]);
+});
+
+test("diffWords aligns on folded words but keeps the raw forms", () => {
+  assert.deepEqual(diffWords("DÉJÀ  vu!", "déjà vu"), [
+    { kind: "match", user: "DÉJÀ", expected: "déjà" },
+    { kind: "match", user: "vu", expected: "vu" }
+  ]);
+  // Inner quotes and Hebrew final letters are display-only.
+  assert.deepEqual(diffWords("l'eau", "leau"), [
+    { kind: "match", user: "l'eau", expected: "leau" }
+  ]);
+  assert.deepEqual(diffWords("שלומ", "שלום"), [
+    { kind: "match", user: "שלומ", expected: "שלום" }
+  ]);
+  // A decomposed accent at the end of a word stays attached to it.
+  assert.equal(diffWords("cafe\u0301", "café")[0].kind, "match");
+  assert.deepEqual(diffWords("cafe\u0301", "café")[0], {
+    kind: "match",
+    user: "cafe\u0301",
+    expected: "café"
+  });
+});
+
+test("diffWords pairs a typo with its closest word", () => {
+  // "rendr" is closer to "rendre" than to "se": paired, not missing + extra.
+  assert.deepEqual(diffWords("rendr compte", "se rendre compte").map((e) => e.kind), [
+    "missing",
+    "misspelled",
+    "match"
+  ]);
+});
+
+test("diffWords lists extra words when nothing is expected", () => {
+  assert.deepEqual(diffWords("house", ""), [{ kind: "extra", user: "house" }]);
+});
+
+test("diffWords ignores punctuation attached to a word", () => {
+  assert.deepEqual(diffWords("hello, world", "hello world"), [
+    { kind: "match", user: "hello,", expected: "hello" },
+    { kind: "match", user: "world", expected: "world" }
+  ]);
+  assert.deepEqual(diffWords("l'eau!", "l'eau"), [
+    { kind: "match", user: "l'eau", expected: "l'eau" }
+  ]);
+  assert.deepEqual(diffWords("l'eau! froide", "l'eau froide"), [
+    { kind: "match", user: "l'eau!", expected: "l'eau" },
+    { kind: "match", user: "froide", expected: "froide" }
+  ]);
+  // A token made only of punctuation is not a word.
+  assert.deepEqual(diffWords("hello , world", "hello world").map((e) => e.kind), [
+    "match",
+    "match"
+  ]);
+  // A real misspelling next to punctuation still shows, without the comma.
+  const [entry] = diffWords("helo,", "hello");
+  assert.equal(entry.kind, "misspelled");
+  if (entry.kind === "misspelled") {
+    assert.deepEqual(entry.chars, diffAnswer("helo", "hello"));
+  }
+});
+
+test("checkAnswer and diffWords agree on word-edge punctuation", () => {
+  assert.equal(checkAnswer("hello, world", "hello world").verdict, "correct");
+  assert.equal(checkAnswer("hello world", "hello, world").verdict, "correct");
+  assert.equal(checkAnswer("hello , world", "hello world").verdict, "correct");
+  assert.equal(checkAnswer("l'eau!", "l'eau").verdict, "correct");
+  // Inner punctuation is still spelling.
+  assert.equal(checkAnswer("rendre-compte", "rendre compte").verdict, "incorrect");
+});
+
+test("a parenthetical's content may be typed without the brackets", () => {
+  assert.equal(checkAnswer("se rendre compte", "(se) rendre compte").verdict, "correct");
+  assert.equal(checkAnswer("rendre compte", "(se) rendre compte").verdict, "correct");
+  assert.equal(checkAnswer("comptes", "compte(s)").verdict, "correct");
+  assert.equal(checkAnswer("compte", "compte(s)").verdict, "correct");
+});
+
+test("matchedAnswer never shows literal parentheses when a bracket-free variant is as close", () => {
+  for (const answer of ["rendre compt", "se rendre compt", "ce rendre compte", ""]) {
+    const result = checkAnswer(answer, "(se) rendre compte");
+    assert.equal(result.verdict, "incorrect");
+    assert.ok(!/[()]/.test(result.matchedAnswer), `${answer} -> ${result.matchedAnswer}`);
+    const diff = diffWords(answer, result.matchedAnswer);
+    assert.ok(
+      diff.every((entry) => !("expected" in entry) || !entry.expected.includes("(")),
+      `${answer} -> ${JSON.stringify(diff)}`
+    );
+  }
+  assert.equal(checkAnswer("rendre compt", "(se) rendre compte").matchedAnswer, "rendre compte");
+});
+
+test("the closest variant is a single synonym, never the whole list of synonyms", () => {
+  const result = checkAnswer("impact efet", "impact, effet");
+  assert.equal(result.verdict, "incorrect");
+  assert.ok(!/[,;/]/.test(result.matchedAnswer), result.matchedAnswer);
+
+  const slash = checkAnswer("bonjour salu", "bonjour / salut");
+  assert.ok(!/[,;/]/.test(slash.matchedAnswer), slash.matchedAnswer);
+
+  // The full list still counts as an exact answer.
+  assert.equal(checkAnswer("impact, effet", "impact, effet").verdict, "correct");
 });

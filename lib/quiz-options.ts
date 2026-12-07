@@ -46,7 +46,7 @@
 // Relative + explicit extension: this module is pulled in by `node --test`,
 // whose ESM resolver handles neither the "@/" alias nor extensionless paths.
 // Type-only imports are erased before Node sees them, so they may still use "@/".
-import { foldAnswer, levenshtein } from "./answer-matching.ts";
+import { foldAnswer, getAcceptedAnswers, levenshtein } from "./answer-matching.ts";
 import { isClozeText } from "./cloze.ts";
 import { sharesRelationTag } from "./relation-tags.ts";
 import type { QuizDirection, VocabularyItem } from "@/types/vocabulary";
@@ -336,6 +336,9 @@ export const buildOptions = (
   const cloze = isClozeItem(item);
   const correct = gradedAnswerFor(item, direction);
   const correctKey = foldAnswer(correct);
+  // Every synonym the answer accepts ("caractéristique, trait" accepts
+  // "caractéristique"): a candidate sharing one would be a second right option.
+  const correctSynonyms = new Set(getAcceptedAnswers(correct).map(foldAnswer));
 
   // Seeded with the correct answer so an equal-but-different-card candidate is
   // rejected here, not silently absorbed by a dedupe after the draw. A value
@@ -355,7 +358,11 @@ export const buildOptions = (
 
     const value = cloze ? candidate.word : answerFor(candidate, direction);
     const key = foldAnswer(value);
-    if (!key || key === correctKey) {
+    if (
+      !key ||
+      key === correctKey ||
+      getAcceptedAnswers(value).some((synonym) => correctSynonyms.has(foldAnswer(synonym)))
+    ) {
       continue;
     }
 

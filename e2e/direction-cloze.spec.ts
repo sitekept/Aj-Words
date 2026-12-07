@@ -43,7 +43,7 @@ test("reverse direction prompts with the translation and grades the word", async
   await expect(reverseToggle).toHaveAttribute("aria-pressed", "true");
 
   await startMode(page, "Quiz écrit");
-  await expect(page.getByText("Tapez le mot")).toBeVisible();
+  await expect(page.getByText("Tape le mot")).toBeVisible();
 
   // The prompt is a translation; grading expects the word side.
   const reverseAnswers = answerMapFor(WORDS, "reverse");
@@ -64,7 +64,7 @@ test("cloze sentences are multiple choice in multiple-choice mode", async ({
 
   await startMode(page, "Choix multiple");
 
-  await expect(page.getByText("Complétez la phrase")).toBeVisible();
+  await expect(page.getByText("Complète la phrase")).toBeVisible();
   // Blank runs are normalized to a six-underscore blank in the prompt.
   await expect(quizPrompt(page)).toContainText("______");
 
@@ -93,7 +93,7 @@ test("cloze sentences stay typed in the written quiz", async ({ page }) => {
 
   await startMode(page, "Quiz écrit");
 
-  await expect(page.getByText("Complétez la phrase")).toBeVisible();
+  await expect(page.getByText("Complète la phrase")).toBeVisible();
   await expect(page.getByLabel("Réponse", { exact: true })).toBeVisible();
   await expect(page.locator(".choice-grid")).toHaveCount(0);
   await expect(quizPrompt(page)).toContainText("______");

@@ -94,15 +94,15 @@ export function SyncDeviceModal({
     >
       <div className="sync-device">
         <p className="sync-device-intro">
-          <Smartphone size={16} aria-hidden="true" /> Scannez ce code avec
-          l&rsquo;appareil photo de votre téléphone pour y retrouver vos listes —
+          <Smartphone size={16} aria-hidden="true" /> Scanne ce code avec
+          l&rsquo;appareil photo de ton téléphone pour y retrouver tes listes —
           sans compte, sans code à saisir. Le code ne sert qu&rsquo;une fois et
           expire au bout de quelques minutes.
         </p>
 
         {failed ? (
           <p className="field-error" role="alert">
-            Impossible de créer un code d&rsquo;association. Vérifiez votre connexion et réessayez.
+            Impossible de créer un code d&rsquo;association. Vérifie ta connexion et réessaie.
           </p>
         ) : link ? (
           <div className="sync-device-qr">

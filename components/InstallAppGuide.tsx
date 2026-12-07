@@ -23,7 +23,7 @@ const detectBrowser = (): Browser => {
 };
 
 /**
- * « Ajouter l'app sur votre téléphone »: how to install the PWA from Safari
+ * « Ajouter l'app sur ton téléphone »: how to install the PWA from Safari
  * and from Chrome. A closed <details> in the hero, so it costs one line until
  * opened; hidden by CSS once the app already runs installed (display-mode:
  * standalone), where the advice would be pointless.
@@ -39,12 +39,12 @@ export function InstallAppGuide() {
     <details className="install-guide">
       <summary>
         <Smartphone size={18} aria-hidden="true" />
-        <span>Ajouter l’app sur votre téléphone</span>
+        <span>Ajouter l’app sur ton téléphone</span>
       </summary>
 
       <div className="install-guide-body">
         <p>
-          Une icône sur l’écran d’accueil, en plein écran, et vos révisions
+          Une icône sur l’écran d’accueil, en plein écran, et tes révisions
           marchent même hors connexion. Aucun store, aucun compte.
         </p>
 
@@ -73,34 +73,34 @@ export function InstallAppGuide() {
         {browser === "safari" ? (
           <ol className="install-guide-steps" aria-label="Étapes sur Safari">
             <li>
-              Ouvrez AJ Words dans <strong>Safari</strong>.
+              Ouvre AJ Words dans <strong>Safari</strong>.
             </li>
             <li>
-              Touchez le bouton <strong>Partager</strong>{" "}
+              Touche le bouton <strong>Partager</strong>{" "}
               <Share
                 size={16}
                 aria-hidden="true"
                 className="install-guide-icon"
               />{" "}
-              (le carré avec une flèche vers le haut). Si vous ne le voyez pas,
-              touchez d’abord <strong>•••</strong> à côté de la barre d’adresse.
+              (le carré avec une flèche vers le haut). Si tu ne le vois pas,
+              touche d’abord <strong>•••</strong> à côté de la barre d’adresse.
             </li>
             <li>
-              Faites défiler et touchez{" "}
+              Fais défiler et touche{" "}
               <strong>« Sur l’écran d’accueil »</strong>.
             </li>
             <li>
-              Laissez « Ouvrir comme app web » activé, puis touchez{" "}
+              Laisse « Ouvrir comme app web » activé, puis touche{" "}
               <strong>« Ajouter »</strong>.
             </li>
           </ol>
         ) : (
           <ol className="install-guide-steps" aria-label="Étapes sur Chrome">
             <li>
-              Ouvrez AJ Words dans <strong>Chrome</strong>.
+              Ouvre AJ Words dans <strong>Chrome</strong>.
             </li>
             <li>
-              Touchez le menu{" "}
+              Touche le menu{" "}
               <EllipsisVertical
                 size={16}
                 aria-hidden="true"
@@ -109,11 +109,11 @@ export function InstallAppGuide() {
               en haut à droite.
             </li>
             <li>
-              Touchez <strong>« Ajouter à l’écran d’accueil »</strong> (ou{" "}
+              Touche <strong>« Ajouter à l’écran d’accueil »</strong> (ou{" "}
               <strong>« Installer l’application »</strong>).
             </li>
             <li>
-              Confirmez avec <strong>« Installer »</strong>. Sur iPhone, Chrome
+              Confirme avec <strong>« Installer »</strong>. Sur iPhone, Chrome
               passe par le bouton <strong>Partager</strong>{" "}
               <Share
                 size={16}

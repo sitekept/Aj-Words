@@ -151,7 +151,8 @@ const makeSnapshotTestHistory = (
             ? attempt.options.filter(
                 (option): option is string => typeof option === "string"
               )
-            : undefined
+            : undefined,
+          ...(attempt.dontKnow === true ? { dontKnow: true as const } : {})
         }))
       : [];
     const correctCount = attempts.filter((attempt) => attempt.isCorrect).length;
