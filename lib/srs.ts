@@ -47,6 +47,20 @@ export const scheduleNext = (
   return { box: clampBox(currentBox - 1), dueAt: now };
 };
 
+// What one review means for the schedule. "unknown" is « Je ne sais pas »: the
+// word is not known at all, so unlike "wrong" (one box down) it resets the card
+// to box 0.
+export type ReviewOutcome = "correct" | "wrong" | "unknown";
+
+export const scheduleOutcome = (
+  currentBox: number,
+  outcome: ReviewOutcome,
+  now: string
+): SrsSchedule =>
+  outcome === "unknown"
+    ? { box: 0, dueAt: now }
+    : scheduleNext(currentBox, outcome === "correct", now);
+
 export const isDue = (item: Pick<VocabularyItem, "dueAt">, now: string) => {
   if (!item.dueAt) {
     return true;

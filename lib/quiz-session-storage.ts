@@ -42,7 +42,9 @@ const normalizeAttempt = (value: unknown): QuizAttempt | null => {
       typeof value.correctAnswer === "string" ? value.correctAnswer : "",
     userAnswer: typeof value.userAnswer === "string" ? value.userAnswer : "",
     isCorrect: Boolean(value.isCorrect),
-    options: normalizeOptions(value.options)
+    options: normalizeOptions(value.options),
+    // Omitted unless exactly true, so ordinary attempts keep their exact shape.
+    ...(value.dontKnow === true ? { dontKnow: true as const } : {})
   };
 };
 
@@ -150,6 +152,12 @@ export const readQuizSession = (listId: string, mode: QuizMode) => {
 };
 
 export const writeQuizSession = (session: QuizSessionState) => {
+  // « Examen de test » saves nothing, a resumable session included: a reload
+  // loses it by design. QuizRunner already skips persistence for it; this is
+  // the backstop.
+  if (session.mode === "mock-exam") {
+    return;
+  }
   const sessions = readSessionMap();
   sessions[storageKeyFor(session.listId, session.mode)] = {
     ...session,

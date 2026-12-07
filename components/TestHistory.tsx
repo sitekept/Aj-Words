@@ -17,7 +17,9 @@ const modeLabels: Record<QuizMode, string> = {
   mixed: "Mixte",
   test: "Me tester",
   "full-review": "Révision complète",
-  exam: "Chrono examen"
+  exam: "Chrono examen",
+  // Never stored (a mock exam writes no history); here for the exhaustive map.
+  "mock-exam": "Examen de test"
 };
 
 const formatDate = (value: string) =>

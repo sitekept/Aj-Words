@@ -78,11 +78,11 @@ const localServiceWorkerResetScript = `
 const shouldResetLocalServiceWorker = process.env.NODE_ENV !== "production";
 
 // Same reason the welcome copy is gated: a curated build cannot honour
-// "créez vos listes", and this string is the page description and the share
+// "crée tes listes", and this string is the page description and the share
 // card's subtitle, so it is the first promise a tester reads.
 const APP_DESCRIPTION = canEditLibrary
-  ? "Créez vos listes de vocabulaire, révisez-les en cartes mémo et testez votre mémoire. Tout reste sur votre appareil."
-  : "Révisez vos listes de vocabulaire en cartes mémo et testez votre mémoire. Tout reste sur votre appareil.";
+  ? "Crée tes listes de vocabulaire, révise-les en cartes mémo et teste ta mémoire. Tout reste sur ton appareil."
+  : "Révise tes listes de vocabulaire en cartes mémo et teste ta mémoire. Tout reste sur ton appareil.";
 
 // Where the app is served from. Needed for absolute Open Graph URLs: without a
 // metadataBase, the share card's image resolves relative to nothing and the
@@ -107,13 +107,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "fr_FR",
     siteName: "AJ Words",
-    title: "AJ Words — apprenez votre vocabulaire",
+    title: "AJ Words — apprends ton vocabulaire",
     description: APP_DESCRIPTION,
     url: "/"
   },
   twitter: {
     card: "summary_large_image",
-    title: "AJ Words — apprenez votre vocabulaire",
+    title: "AJ Words — apprends ton vocabulaire",
     description: APP_DESCRIPTION
   },
   appleWebApp: {

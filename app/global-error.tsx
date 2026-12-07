@@ -31,8 +31,8 @@ export default function GlobalError({
             AJ Words n&rsquo;a pas pu démarrer
           </h1>
           <p style={{ color: "#657780", lineHeight: 1.5 }}>
-            Vos listes restent enregistrées dans ce navigateur. Réessayez, ou
-            rechargez la page.
+            Tes listes restent enregistrées dans ce navigateur. Réessaie, ou
+            recharge la page.
             {error.digest ? ` (${error.digest})` : ""}
           </p>
           <button

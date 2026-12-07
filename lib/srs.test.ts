@@ -11,7 +11,8 @@ import {
   inferSrsFromLegacy,
   initialSrs,
   isDue,
-  scheduleNext
+  scheduleNext,
+  scheduleOutcome
 } from "./srs.ts";
 
 const NOW = "2026-06-07T12:00:00.000Z";
@@ -144,4 +145,19 @@ test("MASTERED_BOX consecutive correct answers reach mastery", () => {
   }
   assert.equal(box, MASTERED_BOX);
   assert.equal(deriveStatusFromBox({ box, attempts }), "mastered");
+});
+
+test("scheduleOutcome 'unknown' resets any box to 0, due now", () => {
+  for (let box = 0; box <= MAX_BOX; box += 1) {
+    assert.deepEqual(scheduleOutcome(box, "unknown", NOW), { box: 0, dueAt: NOW });
+  }
+  assert.equal(deriveStatusFromBox({ box: 0, attempts: 3 }), "learning");
+});
+
+test("scheduleOutcome 'correct'/'wrong' match scheduleNext", () => {
+  for (let box = 0; box <= MAX_BOX; box += 1) {
+    assert.deepEqual(scheduleOutcome(box, "correct", NOW), scheduleNext(box, true, NOW));
+    assert.deepEqual(scheduleOutcome(box, "wrong", NOW), scheduleNext(box, false, NOW));
+  }
+  assert.equal(scheduleOutcome(6, "wrong", NOW).box, 5);
 });

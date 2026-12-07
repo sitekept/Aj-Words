@@ -1,10 +1,19 @@
-import { ArrowLeftRight, BookOpen, Pencil, Plus, Trash2 } from "lucide-react";
+import {
+  ArrowLeftRight,
+  BookOpen,
+  ChevronRight,
+  Pencil,
+  Plus,
+  Timer,
+  Trash2
+} from "lucide-react";
 import { ProgressSummary } from "@/components/ProgressSummary";
 import { countDue } from "@/lib/srs";
 import { Button, IconButton, cx } from "@/components/ui";
 import { EXAMS, groupListsByExam, isExamId, type ExamId } from "@/lib/exams";
 import { LIST_SECTION_INFO, groupListsBySection } from "@/lib/list-sections";
 import { UI_LOCALE } from "@/lib/formatting";
+import { MOCK_SCORE_MAX, mockExamLabel } from "@/lib/mock-exam";
 import type { WordList } from "@/types/vocabulary";
 
 interface ListLibraryProps {
@@ -21,13 +30,28 @@ interface ListLibraryProps {
    */
   exam: ExamId | null;
   lists: WordList[];
+  /**
+   * The chosen exam's « Examen de test », as one draw of it measures: shown
+   * above the sections in both builds (it adds no content, so it is no
+   * authoring path). Null hides it: no exam chosen, or no bundled card.
+   */
+  mockExam: MockExamSummary | null;
   selectedListId: string | null;
   onCreate: () => void;
   onDelete: (listId: string) => void;
   onEdit: (list: WordList) => void;
   onSelect: (listId: string) => void;
   onChangeExam: () => void;
+  onStartMockExam: (exam: ExamId) => void;
 }
+
+export interface MockExamSummary {
+  exam: ExamId;
+  questionCount: number;
+  durationMs: number;
+}
+
+const MOCK_EXAM_DESCRIPTION_ID = "mock-exam-description";
 
 /** Focus target after an exam is chosen (VocabularyApp). */
 export const LIBRARY_HEADING_ID = "library-title";
@@ -90,12 +114,14 @@ export function ListLibrary({
   canEdit,
   exam,
   lists,
+  mockExam,
   selectedListId,
   onCreate,
   onDelete,
   onEdit,
   onSelect,
-  onChangeExam
+  onChangeExam,
+  onStartMockExam
 }: ListLibraryProps) {
   const now = new Date().toISOString();
 
@@ -193,6 +219,32 @@ export function ListLibrary({
         </Button>
       </div>
 
+      {mockExam && mockExam.exam === exam ? (
+        // Named by its title alone (« Examen de test — AMIRNET »); the length,
+        // time and scale are its description.
+        <button
+          type="button"
+          className="mock-exam-entry"
+          aria-label={mockExamLabel(mockExam.exam)}
+          aria-describedby={MOCK_EXAM_DESCRIPTION_ID}
+          onClick={() => onStartMockExam(mockExam.exam)}
+        >
+          <span className="mock-exam-entry-icon" aria-hidden="true">
+            <Timer size={22} />
+          </span>
+          <span className="mock-exam-entry-text">
+            <strong>Examen de test</strong>
+            <small id={MOCK_EXAM_DESCRIPTION_ID}>
+              {mockExam.questionCount} questions tirées de toutes les listes{" "}
+              {mockExam.exam.toUpperCase()} ·{" "}
+              {Math.max(1, Math.round(mockExam.durationMs / 60_000))} min · note
+              estimée sur {MOCK_SCORE_MAX}
+            </small>
+          </span>
+          <ChevronRight className="mock-exam-entry-arrow" size={20} aria-hidden="true" />
+        </button>
+      ) : null}
+
       {groups.length ? (
         <div className="library-sections">
           {groups.map((group) => {
@@ -232,9 +284,9 @@ export function ListLibrary({
           {canEdit ? (
             <>
               <p>
-                Créez une liste de mots, ou collez directement vos termes
-                exportés depuis Quizlet. Vous pourrez ensuite la réviser en
-                cartes mémo ou vous tester dessus.
+                Crée une liste de mots, ou colle directement tes termes
+                exportés depuis Quizlet. Tu pourras ensuite la réviser en
+                cartes mémo ou te tester dessus.
               </p>
               <Button icon={<Plus size={18} />} onClick={onCreate}>
                 Créer une liste
@@ -247,9 +299,9 @@ export function ListLibrary({
             // action that is not there.
             <p>
               Les listes sont fournies avec l&rsquo;application et aucune
-              n&rsquo;est arrivée avec cette version. Signalez-le avec
+              n&rsquo;est arrivée avec cette version. Signale-le avec
               &laquo;&nbsp;Donner mon avis&nbsp;&raquo; : il n&rsquo;y a rien à
-              faire de votre côté.
+              faire de ton côté.
             </p>
           )}
         </div>

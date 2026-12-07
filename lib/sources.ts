@@ -1,5 +1,6 @@
-// The official sources the bundled library is built on, shown in the app's
-// footer. Pure data, no imports.
+// The official sources the bundled library is built on. Internal record only:
+// the app no longer shows them (the « Sources » footer was removed in Dec
+// 2026). Pure data, no imports.
 //
 // What « built on » means here, deliberately: no exam item is copied. NITE's
 // practice material forbids copying or distributing its items without written
@@ -13,7 +14,7 @@ import type { ExamId } from "./exams";
 
 export interface OfficialSource {
   id: string;
-  /** French title shown in the footer. */
+  /** French title of the document. */
   title: string;
   publisher: string;
   url: string;

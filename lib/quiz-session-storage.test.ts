@@ -107,3 +107,47 @@ test("a retry question keeps its flag across a reload; others stay unflagged", (
   assert.equal("retry" in questions[0], false);
   assert.equal("retry" in questions[2], false);
 });
+
+test("dontKnow survives on attempts and feedback; false/garbage is dropped", () => {
+  const attempt = {
+    itemId: "item-1",
+    questionType: "written",
+    prompt: "p",
+    correctAnswer: "a",
+    userAnswer: "",
+    isCorrect: false
+  };
+  seed({
+    ...baseSession,
+    attempts: [
+      { ...attempt, dontKnow: true },
+      { ...attempt, dontKnow: false },
+      { ...attempt, dontKnow: "true" },
+      { ...attempt }
+    ],
+    feedback: { ...attempt, dontKnow: true }
+  });
+  const session = readQuizSession("list-1", "written");
+  assert.ok(session);
+  assert.equal(session.feedback?.dontKnow, true);
+  assert.equal(session.attempts[0].dontKnow, true);
+  for (const index of [1, 2, 3]) {
+    assert.equal("dontKnow" in session.attempts[index], false);
+  }
+  entries.clear();
+  writeQuizSession(session);
+  assert.equal(readQuizSession("list-1", "written")?.feedback?.dontKnow, true);
+});
+
+test("a mock exam is never written, and other sessions are left untouched", () => {
+  seed({ ...baseSession });
+  const before = entries.get(STORAGE_KEY);
+  writeQuizSession({
+    ...baseSession,
+    listId: "mock-exam-amirnet-1",
+    mode: "mock-exam",
+    deadline: Date.now() + 60_000
+  });
+  assert.equal(entries.get(STORAGE_KEY), before);
+  assert.equal(readQuizSession("mock-exam-amirnet-1", "mock-exam"), null);
+});

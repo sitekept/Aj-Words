@@ -12,7 +12,9 @@ import { X } from "lucide-react";
 export const cx = (...classes: Array<string | false | null | undefined>) =>
   classes.filter(Boolean).join(" ");
 
-type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
+// outline: a secondary action that must still read as a button on a phone
+// (a ghost button there looks like plain text), quieter than secondary.
+type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "danger";
 type ButtonSize = "sm" | "md" | "lg";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

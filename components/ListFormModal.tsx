@@ -108,7 +108,7 @@ export function ListFormModal({
               <div>
                 <h3 id="terms-import-title">Termes</h3>
                 <p>
-                  Collez vos lignes exportées depuis Quizlet, avec une tabulation
+                  Colle tes lignes exportées depuis Quizlet, avec une tabulation
                   entre chaque terme et sa traduction.
                 </p>
               </div>
@@ -133,7 +133,7 @@ export function ListFormModal({
               <h3 id="edit-list-words-title">
                 {list.items.length} {list.items.length <= 1 ? "mot" : "mots"} dans cette liste
               </h3>
-              <p className="muted">Ajoutez du vocabulaire directement à cette liste.</p>
+              <p className="muted">Ajoute du vocabulaire directement à cette liste.</p>
             </div>
             <Button
               variant="secondary"
