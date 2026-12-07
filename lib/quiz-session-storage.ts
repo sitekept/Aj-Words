@@ -97,6 +97,12 @@ const normalizeSession = (
   const feedback = normalizeAttempt(value.feedback);
   const rawIndex = typeof value.index === "number" ? value.index : 0;
   const deadline = normalizeDeadline(value.deadline);
+  const pausedRemaining =
+    typeof value.pausedRemaining === "number" &&
+    Number.isFinite(value.pausedRemaining) &&
+    value.pausedRemaining >= 0
+      ? Math.floor(value.pausedRemaining)
+      : undefined;
 
   return {
     attempts,
@@ -114,7 +120,8 @@ const normalizeSession = (
     typedAnswer: typeof value.typedAnswer === "string" ? value.typedAnswer : "",
     updatedAt: typeof value.updatedAt === "string" ? value.updatedAt : "",
     // Omitted when absent, so untimed sessions keep their exact shape.
-    ...(deadline ? { deadline } : {})
+    ...(deadline ? { deadline } : {}),
+    ...(pausedRemaining !== undefined ? { pausedRemaining } : {})
   };
 };
 

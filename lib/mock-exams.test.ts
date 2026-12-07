@@ -136,3 +136,32 @@ test("durations read in minutes, then hours", () => {
   assert.equal(formatExamDuration(3600), "1 h");
   assert.equal(formatExamDuration(20000), "5 h 34");
 });
+
+test("AMIRNET mock parts are timed separately, like the real exam", () => {
+  const mock = buildMockExam("amirnet", lists, "blanc-1")!;
+  assert.deepEqual(
+    mock.sections.map(({ count, seconds }) => [count, seconds]),
+    [
+      [4, 240],
+      [4, 240],
+      [3, 360]
+    ]
+  );
+  assert.equal(
+    mock.sections.reduce((sum, section) => sum + section.count, 0),
+    mock.list.items.length
+  );
+});
+
+test("a YAEL mock is one timed part; the full exam one part per kind of list", () => {
+  assert.equal(buildMockExam("yael", lists, "blanc-3")!.sections.length, 1);
+  const full = buildMockExam("amirnet", lists, "complet")!;
+  assert.deepEqual(
+    full.sections.map((section) => section.label),
+    ["Mots", "Connecteurs", "Phrases à compléter", "Reformulation"]
+  );
+  assert.equal(
+    full.sections.reduce((sum, section) => sum + section.count, 0),
+    full.list.items.length
+  );
+});

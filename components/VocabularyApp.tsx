@@ -18,7 +18,7 @@ import { InstallAppGuide } from "@/components/InstallAppGuide";
 import { ListDetail } from "@/components/ListDetail";
 import { ListFormModal } from "@/components/ListFormModal";
 import { LIBRARY_HEADING_ID, ListLibrary, type MockExamCard } from "@/components/ListLibrary";
-import { QuizRunner } from "@/components/QuizRunner";
+import { QuizRunner, type QuizOutcome } from "@/components/QuizRunner";
 import { ScoreScreen } from "@/components/ScoreScreen";
 import { SyncDeviceModal } from "@/components/SyncDeviceModal";
 import { WordFormModal } from "@/components/WordFormModal";
@@ -233,7 +233,7 @@ export function VocabularyApp() {
   const [quizDirection, setQuizDirection] = useState<QuizDirection>("forward");
   const [quizAttempts, setQuizAttempts] = useState<QuizAttempt[]>([]);
   // Timed exam mode: what the clock cut off, shown on the score view.
-  const [quizOutcome, setQuizOutcome] = useState({
+  const [quizOutcome, setQuizOutcome] = useState<QuizOutcome>({
     unanswered: 0,
     timedOut: false
   });
@@ -324,6 +324,7 @@ export function VocabularyApp() {
       // Started and not finished. A run whose clock ran out while away still
       // reads « En cours » until opened, which shows its score at once.
       inProgress: Boolean(session?.deadline),
+      paused: session?.pausedRemaining !== undefined,
       lastResult: mockResults[mock.id] ?? null
     };
   });
@@ -914,7 +915,7 @@ export function VocabularyApp() {
                 direction="forward"
                 examPlan={{
                   title: activeMock.title,
-                  totalSeconds: activeMock.totalSeconds,
+                  sections: activeMock.sections,
                   ordered: activeMock.ordered
                 }}
                 initialSession={quizInitialSession}
@@ -955,6 +956,7 @@ export function VocabularyApp() {
                 attempts={quizAttempts}
                 unanswered={quizOutcome.unanswered}
                 timedOut={quizOutcome.timedOut}
+                stopped={quizOutcome.stopped}
                 onBack={goHome}
                 onRepeat={() => {
                   clearQuizSession(activeMock.id, "exam");
@@ -1038,10 +1040,27 @@ export function VocabularyApp() {
                 Comme le jour de l’examen&nbsp;: une seule réponse par question,
                 pas de retour en arrière, et la correction à la fin.
               </li>
+              {confirmingMock.sections.length > 1 ? (
+                <li>
+                  {confirmingMock.sections.length} parties, chacune avec son
+                  propre chrono&nbsp;:{" "}
+                  {confirmingMock.sections
+                    .map(
+                      (section) =>
+                        `${section.label.toLowerCase()} (${section.count} en ${formatExamDuration(section.seconds)})`
+                    )
+                    .join(", ")}
+                  . Le temps restant d’une partie n’est pas reporté.
+                </li>
+              ) : null}
               <li>
-                Le chrono démarre tout de suite et continue de tourner si vous
-                quittez l’app. Une question sans réponse à la fin du temps compte
-                comme fausse.
+                Une question sans réponse à la fin du chrono compte comme
+                fausse. Le chrono continue de tourner si l’app se ferme.
+              </li>
+              <li>
+                Vous pouvez mettre l’examen en pause (la question est alors
+                cachée) ou l’arrêter&nbsp;: vos réponses sont corrigées, le reste
+                compte comme non répondu.
               </li>
               {confirmingMock.run === "complet" ? (
                 <li>

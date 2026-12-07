@@ -116,6 +116,12 @@ export interface QuizSessionState {
    * other mode and on sessions saved before the mode existed.
    */
   deadline?: number;
+  /**
+   * A paused mock exam (lib/mock-exams.ts): the milliseconds left on the
+   * current part when it was paused. While set, the clock is stopped and
+   * `deadline` is stale; resuming sets a fresh deadline from it.
+   */
+  pausedRemaining?: number;
 }
 
 export interface TestHistoryEntry {

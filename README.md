@@ -9,7 +9,7 @@ A premium, offline-first vocabulary learning PWA. Build word lists, drill them w
 ## Features
 
 - **Exam library** — a bundled library of 617 cards in 17 lists for two exams, shown in sections: **Amirnet** (English → French, with the Hebrew in the note) and **YAEL** (Hebrew → French). Vocabulary, logical connectors, verbs with prepositions, gap-fill sentences and restatement questions, all in the official exam formats (provenance in `docs/SOURCES.md`).
-- **Mock exams** — « Examens blancs »: three timed mocks per exam in the official format (no shared question), answered blind and corrected at the end, plus « Examen complet » with every card at the official pace. Answers count toward each list's progress.
+- **Mock exams** — « Examens blancs »: three timed mocks per exam in the official format (no shared question), answered blind and corrected at the end, each part on its own clock as on the day, with pause and stop, plus « Examen complet » with every card at the official pace. Answers count toward each list's progress.
 - **Light & dark** — follows the system by default; a topbar button forces light or dark.
 - **Exam home** — a first-visit « Bienvenue » screen asks which exam you prepare (AMIRNET or YAEL); the choice is remembered on the device and can be changed at any time (« Changer d'examen »). The library then shows that exam's lists by kind of exercise: words, connectors, sentence completion (and restatement, once lists exist).
 - **Local word lists** — create, edit, and organize your own vocabulary lists in the browser (full build), or paste tab-separated terms from Quizlet.

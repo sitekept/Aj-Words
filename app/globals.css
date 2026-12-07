@@ -3617,3 +3617,56 @@ textarea:focus {
   font-size: 1.08rem;
   font-weight: 900;
 }
+
+/* Mock exams: parts, pause, stop */
+.exam-part {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+
+.exam-timer-paused {
+  color: var(--muted);
+  border-style: dashed;
+}
+
+.exam-paused {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.exam-paused h2 {
+  margin: 0;
+}
+
+.exam-paused .muted {
+  max-width: 46ch;
+  margin: 0;
+}
+
+.exam-paused .quiz-actions {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.exam-stop-link {
+  justify-self: start;
+  margin-top: 4px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.exam-stop-link:hover {
+  color: var(--danger);
+}

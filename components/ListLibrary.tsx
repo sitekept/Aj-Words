@@ -45,6 +45,8 @@ export interface MockExamCard {
   duration: string;
   /** A run whose clock is still going. */
   inProgress: boolean;
+  /** Paused with « Pause » or « Retour », or waiting for its next part. */
+  paused: boolean;
   lastResult: MockExamResult | null;
 }
 
@@ -279,7 +281,9 @@ export function ListLibrary({
                   {mock.questionCount <= 1 ? "question" : "questions"} · {mock.duration}
                 </span>
                 {mock.inProgress ? (
-                  <span className="mock-card-status mock-card-status-live">En cours</span>
+                  <span className="mock-card-status mock-card-status-live">
+                    {mock.paused ? "En pause" : "En cours"}
+                  </span>
                 ) : mock.lastResult ? (
                   <span className="mock-card-status">
                     Dernier&nbsp;: {mock.lastResult.correct}/{mock.lastResult.total}

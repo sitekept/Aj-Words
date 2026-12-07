@@ -11,7 +11,8 @@
 // on every fresh run.
 
 import { EXAMS, examPaceFor, type ExamId } from "./exams.ts";
-import { LIST_SECTIONS, type ListSection } from "./list-sections.ts";
+import { LIST_SECTIONS, LIST_SECTION_INFO, type ListSection } from "./list-sections.ts";
+import { totalExamSeconds, type ExamSection } from "./exam-sections.ts";
 import type { VocabularyItem, WordList } from "@/types/vocabulary";
 
 export const MOCK_EXAM_COUNT = 3;
@@ -24,22 +25,38 @@ export type MockExamRun = (typeof MOCK_EXAM_RUNS)[number];
 interface MockPart {
   sections: readonly ListSection[];
   count: number;
+  /** Shown during the run (« Partie 1 sur 3 · … »). */
+  label: string;
+  /** Questions per separately timed section; the whole part when absent. */
+  timedChunk?: number;
 }
 
 // The official question types of each exam, in the order the exam asks them,
 // and how many of each one mock holds. Only official formats: sentence
 // completion and restatement. Vocabulary and connector cards train for them
 // but are not exam questions, so they appear only in « Examen complet ».
-// Counts follow lib/exams.ts: AMIRNET is asked as two sentence-completion
-// sections of 4 (one series of 8) and one restatement section of 3; YAEL as
-// one mixed series of 22. Reading comprehension, the remaining part of both
-// real exams, has no content in the library.
+// Counts and clocks follow lib/exams.ts: AMIRNET is asked as two
+// sentence-completion sections of 4 questions in 4 minutes, then one
+// restatement section of 3 in 6 minutes, each section on its own clock; YAEL
+// as one mixed series of 22 at 55 s a question. Reading comprehension, the
+// remaining part of both real exams, has no content in the library.
 export const MOCK_FORMATS: Record<ExamId, readonly MockPart[]> = {
   amirnet: [
-    { sections: ["completion"], count: EXAMS.amirnet.seriesLength },
-    { sections: ["restatement"], count: 3 }
+    {
+      sections: ["completion"],
+      count: EXAMS.amirnet.seriesLength,
+      label: LIST_SECTION_INFO.completion.label,
+      timedChunk: 4
+    },
+    { sections: ["restatement"], count: 3, label: LIST_SECTION_INFO.restatement.label }
   ],
-  yael: [{ sections: ["completion", "restatement"], count: EXAMS.yael.seriesLength }]
+  yael: [
+    {
+      sections: ["completion", "restatement"],
+      count: EXAMS.yael.seriesLength,
+      label: "Phrases à compléter et reformulation"
+    }
+  ]
 };
 
 export interface MockExam {
@@ -53,9 +70,11 @@ export interface MockExam {
   list: WordList;
   /** Card id → id of the bundled list it belongs to. */
   sourceListIds: Map<string, string>;
-  /** Whole time budget at the official pace of each question's section. */
+  /** The timed parts, in run order; their counts add up to the list's. */
+  sections: ExamSection[];
+  /** Sum of the parts' budgets. */
   totalSeconds: number;
-  /** Mocks keep their fixed order; the full exam is shuffled per run. */
+  /** Mocks keep their fixed order; the full exam is shuffled per run, within each part. */
   ordered: boolean;
 }
 
@@ -88,21 +107,54 @@ const examPool = (
 
 const runIndex = (run: MockExamRun) => Number(run.slice(-1)) - 1;
 
-const chooseItems = (
+const secondsFor = (exam: ExamId, chosen: readonly SourcedItem[]) =>
+  chosen.reduce(
+    (sum, { list }) => sum + examPaceFor(exam, list.section).secondsPerQuestion,
+    0
+  );
+
+interface Composition {
+  chosen: SourcedItem[];
+  sections: ExamSection[];
+}
+
+const compose = (
   exam: ExamId,
   lists: readonly WordList[],
   run: MockExamRun
-): SourcedItem[] => {
+): Composition => {
+  // The full exam: every card, one timed part per kind of list, each at its
+  // official pace.
   if (run === "complet") {
-    return examPool(exam, lists, LIST_SECTIONS);
+    const parts = LIST_SECTIONS.map((section) => ({
+      section,
+      chosen: examPool(exam, lists, [section])
+    })).filter((part) => part.chosen.length);
+    return {
+      chosen: parts.flatMap((part) => part.chosen),
+      sections: parts.map((part) => ({
+        label: LIST_SECTION_INFO[part.section].label,
+        count: part.chosen.length,
+        seconds: secondsFor(exam, part.chosen)
+      }))
+    };
   }
 
   const index = runIndex(run);
-  return MOCK_FORMATS[exam].flatMap((part) =>
-    examPool(exam, lists, part.sections)
+  const chosen: SourcedItem[] = [];
+  const sections: ExamSection[] = [];
+  for (const part of MOCK_FORMATS[exam]) {
+    const partItems = examPool(exam, lists, part.sections)
       .filter((_, position) => position % MOCK_EXAM_COUNT === index)
-      .slice(0, part.count)
-  );
+      .slice(0, part.count);
+    const chunk = part.timedChunk ?? partItems.length;
+    for (let start = 0; start < partItems.length; start += chunk) {
+      const timed = partItems.slice(start, start + chunk);
+      sections.push({ label: part.label, count: timed.length, seconds: secondsFor(exam, timed) });
+    }
+    chosen.push(...partItems);
+  }
+  return { chosen, sections };
 };
 
 /**
@@ -114,17 +166,13 @@ export const buildMockExam = (
   lists: readonly WordList[],
   run: MockExamRun
 ): MockExam | null => {
-  const chosen = chooseItems(exam, lists, run);
+  const { chosen, sections } = compose(exam, lists, run);
   if (!chosen.length) {
     return null;
   }
 
   const id = mockExamId(exam, run);
   const title = mockExamTitle(run);
-  const totalSeconds = chosen.reduce(
-    (sum, { list }) => sum + examPaceFor(exam, list.section).secondsPerQuestion,
-    0
-  );
   const now = chosen[0].list.updatedAt;
 
   return {
@@ -143,7 +191,8 @@ export const buildMockExam = (
       updatedAt: now
     },
     sourceListIds: new Map(chosen.map(({ item, list }) => [item.id, list.id])),
-    totalSeconds,
+    sections,
+    totalSeconds: totalExamSeconds(sections),
     ordered: run !== "complet"
   };
 };

@@ -23,6 +23,8 @@ interface ScoreScreenProps {
   unanswered?: number;
   /** True right after the exam clock ran out (not when reviewing history). */
   timedOut?: boolean;
+  /** A mock exam stopped with « Arrêter l’examen » (not when reviewing history). */
+  stopped?: boolean;
   /** Replaces the mode label above « Résultat » (a mock exam's title). */
   eyebrow?: string;
 }
@@ -50,6 +52,7 @@ export function ScoreScreen({
   onRepeat,
   unanswered = 0,
   timedOut = false,
+  stopped = false,
   eyebrow
 }: ScoreScreenProps) {
   const correct = attempts.filter((attempt) => attempt.isCorrect);
@@ -142,6 +145,13 @@ export function ScoreScreen({
         <p className="exam-timeout-notice">
           <Clock size={18} aria-hidden="true" /> Temps écoulé : la série
           s&rsquo;est arrêtée à la fin du chrono.
+        </p>
+      ) : null}
+
+      {stopped ? (
+        <p className="exam-timeout-notice">
+          <Clock size={18} aria-hidden="true" /> Examen arrêté : les questions
+          restantes comptent comme non répondues.
         </p>
       ) : null}
 
