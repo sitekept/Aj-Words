@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { WebAnalytics } from "@/components/WebAnalytics";
 import { canEditLibrary } from "@/lib/app-mode";
 import "./globals.css";
 
@@ -154,6 +155,7 @@ export default function RootLayout({
           />
         ) : null}
         {children}
+        <WebAnalytics />
       </body>
     </html>
   );

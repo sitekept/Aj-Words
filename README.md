@@ -49,6 +49,7 @@ The dev script intentionally pins the dev server to Webpack with `--webpack` (Ne
 | `npm test` | Run pure logic tests with Node's built-in test runner. |
 | `npm run e2e` | Playwright suite — two sequential passes (authoring build, then curated). Builds and serves production itself on port 3000, so nothing may be listening there. |
 | `npm run build:curated` | Production build with the curated library locked (`NEXT_PUBLIC_CURATED_LIBRARY=1`). |
+| `npm run stats` | Print the number of users over the last 10, 20 and 30 days, from Vercel Web Analytics (see [Usage statistics](#usage-statistics)). |
 
 Pure logic tests use Node's built-in runner. Validate changes with `npm test`, `npm run lint`, `npm run build`, and manual testing in the browser.
 
@@ -56,7 +57,7 @@ Pure logic tests use Node's built-in runner. Validate changes with `npm test`, `
 
 ## Data & privacy
 
-Everything you create stays on your device in `localStorage`. There are no accounts, servers, or telemetry. There is no import, export or share-by-link: the app keeps rotating local backups internally, and the bundled library is maintained by editing the repository. If the app crashes, the error page offers « Enregistrer un diagnostic », a file to attach to a bug report (not a restorable backup).
+Everything you create stays on your device in `localStorage`. There are no accounts or servers. The only telemetry is anonymous page-view counting by Vercel Web Analytics on the production deployment (no cookie, no list content or progress, URL reduced to its path) — see [Usage statistics](#usage-statistics). There is no import, export or share-by-link: the app keeps rotating local backups internally, and the bundled library is maintained by editing the repository. If the app crashes, the error page offers « Enregistrer un diagnostic », a file to attach to a bug report (not a restorable backup).
 
 The interface is in French.
 
@@ -118,6 +119,26 @@ What it does (kept deliberately simple):
 3. Open **SQL → New query**, paste [`supabase/schema.sql`](supabase/schema.sql), and **Run** (creates the tables and the pairing RPC).
 4. Copy `.env.example` to `.env.local` and fill in `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Supabase **Settings → API**).
 5. `npm run build && npm run start`. The **Sync** button now appears; the build automatically adds your Supabase origin to the Content-Security-Policy `connect-src`.
+
+## Usage statistics
+
+How many people use the app is measured with **Vercel Web Analytics**, on the production deployment only (`VERCEL_ENV=production`, see `lib/analytics.ts`): no script is loaded in dev, in a local `npm run start`, in Playwright or on preview deployments. It sends anonymous page views — no cookie, no list content, no progress, and the URL is cut to its path (`?list=` and any `#fragment` are stripped). Its script and beacons are same-origin (`/_vercel/insights/`), so the CSP stays `'self'`.
+
+To read the figures:
+
+1. Vercel → the project → **Analytics** tab → **Enable** (counting starts at the next production deployment; there is no history before that).
+2. Fill `VERCEL_ANALYTICS_TOKEN`, `VERCEL_PROJECT_ID` and, for a team project, `VERCEL_TEAM_ID` in `.env.local` (see `.env.example`). They have no `NEXT_PUBLIC_` prefix: the token never reaches the app.
+3. `npm run stats`:
+
+   ```
+   Utilisateurs (visiteurs uniques, estimation Vercel Web Analytics)
+
+     10 derniers jours : 42   (310 pages vues)
+     20 derniers jours : 57   (520 pages vues)
+     30 derniers jours : 63   (700 pages vues)
+   ```
+
+Limits: Vercel identifies a visitor by a request hash discarded after 24 h, so a student who comes back on several days may count more than once — the figures are an estimate. Offline use of the installed PWA is not counted. The Hobby plan keeps one month of data (30 days fits; more needs Pro).
 
 ## Deployment
 

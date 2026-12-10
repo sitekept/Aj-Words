@@ -11,7 +11,10 @@ import packageJson from "./package.json" with { type: "json" };
 // exists. That is an acceptable trade here — the production bundle has no
 // eval, no dangerouslySetInnerHTML (the only inline script, the local
 // service-worker reset in app/layout.tsx, is dev-only) and loads no
-// third-party script. ('unsafe-eval' is added in development only, for React
+// third-party script. (Vercel Web Analytics, on the production deployment
+// only, is first-party: its script and beacons are same-origin routes under
+// /_vercel/insights/, so 'self' covers them; see `analyticsEnabled` below.)
+// ('unsafe-eval' is added in development only, for React
 // Refresh; see `scriptSrc` below.) The real hardening is everything else: nothing can be
 // framed, no plugins, no base-tag injection, no form posting or network call
 // to a foreign origin.
@@ -108,10 +111,16 @@ const securityHeaders = [
 const appVersion = packageJson.version;
 const appCommit = (process.env.VERCEL_GIT_COMMIT_SHA ?? "").slice(0, 7);
 
+// Vercel Web Analytics runs on the production deployment only (lib/analytics.ts).
+// Off Vercel — dev, a local `next start`, Playwright — its /_vercel/insights/
+// route does not exist, and preview deployments must not count as users.
+const analyticsEnabled = process.env.VERCEL_ENV === "production" ? "1" : "";
+
 const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_APP_VERSION: appVersion,
-    NEXT_PUBLIC_APP_COMMIT: appCommit
+    NEXT_PUBLIC_APP_COMMIT: appCommit,
+    NEXT_PUBLIC_ANALYTICS: analyticsEnabled
   },
   allowedDevOrigins: [
     "localhost",
