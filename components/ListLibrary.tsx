@@ -12,6 +12,7 @@ import { countDue } from "@/lib/srs";
 import { Button, IconButton, cx } from "@/components/ui";
 import { EXAMS, groupListsByExam, isExamId, type ExamId } from "@/lib/exams";
 import { LIST_SECTION_INFO, groupListsBySection } from "@/lib/list-sections";
+import { groupListsByCourse } from "@/lib/courses";
 import { UI_LOCALE } from "@/lib/formatting";
 import { MOCK_SCORE_MAX, mockExamLabel } from "@/lib/mock-exam";
 import type { WordList } from "@/types/vocabulary";
@@ -64,7 +65,33 @@ interface LibraryGroup {
   title: string;
   description?: string;
   lists: WordList[];
+  /**
+   * « Listes personnalisées » only, and only once a list has a course: one
+   * sub-group per course, then « Autres listes ». Absent ⇒ one flat grid.
+   */
+  courses?: CourseSubgroup[];
 }
+
+interface CourseSubgroup {
+  key: string;
+  title: string;
+  lists: WordList[];
+}
+
+/** Sub-groups by course, or undefined while no list has a course. */
+const buildCourseSubgroups = (lists: WordList[]): CourseSubgroup[] | undefined => {
+  const groups = groupListsByCourse(lists);
+  if (!groups.some((group) => group.course)) {
+    return undefined;
+  }
+
+  return groups.map((group, index) => ({
+    // The position keeps keys unique whatever the course name holds.
+    key: `course-${index}`,
+    title: group.course ?? "Autres listes",
+    lists: group.lists
+  }));
+};
 
 /**
  * With an exam: its lists by section (LIST_SECTIONS order, empty sections
@@ -85,7 +112,8 @@ const buildGroups = (
           title: "Listes personnalisées",
           description:
             "Tes cours, tes termes, tes formules : tout ce que tu veux apprendre en plus.",
-          lists: personalLists
+          lists: personalLists,
+          courses: buildCourseSubgroups(personalLists)
         }
       ]
     : [];
@@ -141,8 +169,11 @@ export function ListLibrary({
   // A lone « Listes personnalisées » group needs no heading: it keeps the flat
   // look of a library with no exam list.
   const groups = buildGroups(lists, exam);
+  // Course sub-headings need their section heading above them.
   const showHeadings = !(
-    groups.length === 1 && groups[0].key === PERSONAL_GROUP_KEY
+    groups.length === 1 &&
+    groups[0].key === PERSONAL_GROUP_KEY &&
+    !groups[0].courses
   );
 
   const renderCard = (list: WordList) => (
@@ -264,7 +295,31 @@ export function ListLibrary({
         <div className="library-sections">
           {groups.map((group) => {
             const key = group.key;
-            const grid = (
+            const grid = group.courses ? (
+              <div className="library-courses">
+                {group.courses.map((course) => {
+                  const courseHeadingId = `library-${key}-${course.key}`;
+                  return (
+                    <section
+                      className="library-course"
+                      aria-labelledby={courseHeadingId}
+                      key={course.key}
+                    >
+                      <h4
+                        className="library-course-title"
+                        id={courseHeadingId}
+                        dir="auto"
+                      >
+                        {course.title}
+                      </h4>
+                      <div className="list-grid">
+                        {course.lists.map(renderCard)}
+                      </div>
+                    </section>
+                  );
+                })}
+              </div>
+            ) : (
               <div className="list-grid">{group.lists.map(renderCard)}</div>
             );
 

@@ -223,6 +223,69 @@ test("local lists stay in « Listes personnalisées » whatever the exam", async
   );
 });
 
+test("« Listes personnalisées » is split by course", async ({ page }) => {
+  await gotoHome(page);
+
+  // A list created with a course…
+  await page.getByRole("button", { name: "Nouvelle liste" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Nom de la liste").fill("Formules de physique");
+  await dialog.getByLabel("Cours").fill("  Physique ");
+  await dialog.getByRole("button", { name: "Enregistrer" }).click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Formules de physique" })
+  ).toBeVisible();
+
+  // …and one without.
+  await createListWithTerms(page, "Sans cours", [
+    { word: "dog", translation: "chien" }
+  ]);
+  await goHome(page);
+
+  const personal = page.locator(".library-section", {
+    has: sectionHeading(page, "Listes personnalisées")
+  });
+  const courseTitles = personal.locator(".library-course-title");
+  // Courses alphabetically (the bundled Ilan list carries one), then the rest.
+  await expect(courseTitles).toHaveText([
+    "Maths — mechina Bar-Ilan",
+    "Physique",
+    "Autres listes"
+  ]);
+  const course = (title: string) =>
+    personal.locator(".library-course", {
+      has: page.getByRole("heading", { level: 4, name: title, exact: true })
+    });
+  await expect(
+    course("Physique").getByRole("button", { name: /^Formules de physique/ })
+  ).toBeVisible();
+  await expect(
+    course("Autres listes").getByRole("button", { name: /^Sans cours/ })
+  ).toBeVisible();
+  await expect(
+    course("Maths — mechina Bar-Ilan").getByRole("button", {
+      name: /^Mots ilan Berenstein/
+    })
+  ).toBeVisible();
+
+  // Editing the course moves the list; the form shows the stored course.
+  await personal
+    .getByRole("button", { name: "Modifier Sans cours", exact: true })
+    .click();
+  await expect(dialog.getByLabel("Cours")).toHaveValue("");
+  await dialog.getByLabel("Cours").fill("physique");
+  await dialog.getByRole("button", { name: "Enregistrer" }).click();
+  // Same course whatever the case: one « Physique » group, nothing left over.
+  await expect(courseTitles).toHaveText(["Maths — mechina Bar-Ilan", "Physique"]);
+  await expect(
+    course("Physique").getByRole("button", { name: /^Sans cours/ })
+  ).toBeVisible();
+
+  // It survives a reload.
+  await page.reload();
+  await expect(courseTitles).toHaveText(["Maths — mechina Bar-Ilan", "Physique"]);
+});
+
 test("the welcome screen explains how to install the app on a phone", async ({
   page
 }) => {

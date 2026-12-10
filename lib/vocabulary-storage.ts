@@ -26,6 +26,7 @@ import { isRetiredBuiltinList } from "@/lib/retired-lists";
 import { isQuizMode } from "@/lib/quiz-modes";
 import { normalizeExamId } from "@/lib/exams";
 import { normalizeListSection } from "@/lib/list-sections";
+import { normalizeCourse } from "@/lib/courses";
 import { readLatestBackup, writeRotatingBackup } from "@/lib/local-backup";
 import { createPersistedLists } from "@/lib/vocabulary-persistence";
 import {
@@ -307,6 +308,7 @@ const normalizeTestHistoryEntry = (
 export const normalizeList = (list: Partial<WordList>): WordList => {
   const exam = normalizeExamId(list.exam);
   const section = normalizeListSection(list.section);
+  const course = normalizeCourse(list.course);
 
   return {
     id: typeof list.id === "string" ? list.id : createId(),
@@ -316,6 +318,7 @@ export const normalizeList = (list: Partial<WordList>): WordList => {
     // exactly the shape it had before the field existed.
     ...(exam ? { exam } : {}),
     ...(section ? { section } : {}),
+    ...(course ? { course } : {}),
     items: Array.isArray(list.items) ? list.items.map(normalizeItem) : [],
     testHistory: Array.isArray(list.testHistory)
       ? list.testHistory.map(normalizeTestHistoryEntry)
@@ -618,14 +621,17 @@ export interface CreateItemInput {
 export const createList = (input: {
   title: string;
   language?: string;
+  course?: string;
   items?: CreateItemInput[];
 }): WordList => {
   const timestamp = now();
+  const course = normalizeCourse(input.course);
 
   return {
     id: createId(),
     title: input.title.trim(),
     language: input.language?.trim(),
+    ...(course ? { course } : {}),
     testHistory: [],
     items: (input.items ?? []).map((item) => ({
       id: createId(),

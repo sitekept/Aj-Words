@@ -61,7 +61,7 @@ Everything you create stays on your device in `localStorage`. There are no accou
 The interface is in French.
 
 The app ships a bundled library (`lib/builtin-vocabulary-data.json`: 17 lists, 617 cards, grouped by exam — see `lib/exams.ts`), which every install receives. Bundled lists are **content only** — no study progress travels with
-them; your own progress on them lives on your device and survives app updates. Lists without an exam — personal lists shipped in the bundle (course terms, formulas…) and your own lists — appear in a « Listes personnalisées » section, whatever exam you chose. When the bundle is empty, a fresh install seeds a single deletable demo list instead
+them; your own progress on them lives on your device and survives app updates. Lists without an exam — personal lists shipped in the bundle (course terms, formulas…) and your own lists — appear in a « Listes personnalisées » section, whatever exam you chose, grouped by the optional « Cours » you give each list. When the bundle is empty, a fresh install seeds a single deletable demo list instead
 (`lib/demo-list.ts`).
 
 ### Curating the bundled lists

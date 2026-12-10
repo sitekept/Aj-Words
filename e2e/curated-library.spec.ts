@@ -109,6 +109,10 @@ test("the library ships its lists and nothing can change them", async ({
   await expect(
     page.getByRole("heading", { name: "Listes personnalisées" })
   ).toBeVisible();
+  // Grouped by course, like in the authoring build.
+  await expect(
+    page.getByRole("heading", { level: 4, name: "Maths — mechina Bar-Ilan" })
+  ).toBeVisible();
   await expect(
     page.getByRole("button", { name: /^Mots ilan Berenstein/ })
   ).toBeVisible();

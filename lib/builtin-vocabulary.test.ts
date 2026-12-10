@@ -4,6 +4,7 @@ import { createRequire } from "node:module";
 import { CLOZE_RE } from "./cloze.ts";
 import { isExamId } from "./exams.ts";
 import { isListSection } from "./list-sections.ts";
+import { normalizeCourse } from "./courses.ts";
 import { authoredDistractors, isRestatementItem } from "./quiz-options.ts";
 import { resolveSpeechLangs } from "./speech.ts";
 import { RETIRED_BUILTIN_IDS } from "./retired-lists.ts";
@@ -25,6 +26,7 @@ type SeedEntry = {
   title?: unknown;
   exam?: unknown;
   section?: unknown;
+  course?: unknown;
   terms?: unknown;
   items?: unknown;
   testHistory?: unknown;
@@ -216,6 +218,28 @@ test("every bundled list has a valid exam id, or null for a personal list", () =
     assert.ok(
       entry.exam === null || isExamId(entry.exam),
       `${String(entry.id)} has an unknown exam "${String(entry.exam)}"`
+    );
+  }
+});
+
+test("a bundled course is clean, and only on personal lists", () => {
+  // Courses split « Listes personnalisées » into sub-groups; an exam list is
+  // never shown there, so a course on it would be silently ignored. A course
+  // must also be stored as normalizeCourse leaves it (no stray spaces, not
+  // empty, not too long), or the data file and the screen would disagree.
+  for (const entry of entries()) {
+    if (!("course" in entry)) {
+      continue;
+    }
+    assert.equal(
+      entry.exam,
+      null,
+      `${String(entry.id)} has a course but an exam: courses are for personal lists`
+    );
+    assert.equal(
+      normalizeCourse(entry.course),
+      entry.course,
+      `${String(entry.id)} has a course that is not normalized: "${String(entry.course)}"`
     );
   }
 });

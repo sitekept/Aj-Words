@@ -16,6 +16,7 @@ import {
   touchList
 } from "@/lib/vocabulary-storage";
 import { normalizeContentFields } from "@/lib/item-content";
+import { normalizeCourse } from "@/lib/courses";
 import { RETIRED_BUILTIN_IDS, restoredListId } from "@/lib/retired-lists";
 import type {
   FlashcardAssessment,
@@ -28,6 +29,8 @@ import type {
 export interface ListInput {
   title: string;
   language?: string;
+  /** Course of a personal list; empty or absent removes it (lib/courses.ts). */
+  course?: string;
   items?: WordInput[];
 }
 
@@ -60,6 +63,22 @@ export interface DeleteListResult {
 // One-shot per app lifetime: ask the browser to protect localStorage from
 // eviction. Entirely silent when unsupported or denied.
 let persistentStorageRequested = false;
+
+/**
+ * `list` with `course` set from the form's raw value, or the key removed when
+ * it is empty — never `course: undefined`, so a list without a course keeps
+ * the shape it had before the field existed.
+ */
+const withCourse = <T extends WordList>(list: T, rawCourse: string | undefined): T => {
+  const course = normalizeCourse(rawCourse);
+  const next = { ...list };
+  if (course) {
+    next.course = course;
+  } else {
+    delete next.course;
+  }
+  return next;
+};
 
 const requestPersistentStorage = () => {
   if (
@@ -120,11 +139,16 @@ export const useVocabularyStore = () => {
     const sourceList = lists.find((list) => list.id === listId);
 
     if (sourceList && isPublicListId(sourceList.id)) {
-      const copy = touchList({
-        ...createLocalCopy(sourceList),
-        title: input.title.trim(),
-        language: input.language?.trim()
-      });
+      const copy = touchList(
+        withCourse(
+          {
+            ...createLocalCopy(sourceList),
+            title: input.title.trim(),
+            language: input.language?.trim()
+          },
+          input.course
+        )
+      );
 
       setLists((current) => [copy, ...current]);
       return { copied: true, listId: copy.id };
@@ -134,11 +158,14 @@ export const useVocabularyStore = () => {
       current.map((list) =>
         list.id === listId
           ? (() => {
-              const nextList = {
-                ...list,
-                title: input.title.trim(),
-                language: input.language?.trim()
-              } as WordList & { description?: string };
+              const nextList = withCourse(
+                {
+                  ...list,
+                  title: input.title.trim(),
+                  language: input.language?.trim()
+                },
+                input.course
+              ) as WordList & { description?: string };
 
               delete nextList.description;
               return touchList(nextList);

@@ -9,11 +9,14 @@ import { parseQuizletTerms } from "@/lib/vocabulary-import";
 interface ListFormModalProps {
   open: boolean;
   list?: WordList | null;
+  /** Courses already used, offered as the « Cours » field is typed. */
+  courses?: readonly string[];
   onClose: () => void;
   onAddWord?: (list: WordList) => void;
   onSubmit: (input: {
     title: string;
     language?: string;
+    course?: string;
     items?: Array<{
       word: string;
       translation: string;
@@ -24,12 +27,14 @@ interface ListFormModalProps {
 export function ListFormModal({
   open,
   list,
+  courses,
   onClose,
   onAddWord,
   onSubmit
 }: ListFormModalProps) {
   const [title, setTitle] = useState("");
   const [language, setLanguage] = useState("");
+  const [course, setCourse] = useState("");
   const [termsInput, setTermsInput] = useState("");
   const importResult = useMemo(() => parseQuizletTerms(termsInput), [termsInput]);
   const hasImportInput = termsInput.trim().length > 0;
@@ -40,6 +45,7 @@ export function ListFormModal({
     if (open) {
       setTitle(list?.title ?? "");
       setLanguage(list?.language ?? "");
+      setCourse(list?.course ?? "");
       setTermsInput("");
     }
   }, [list, open]);
@@ -54,6 +60,7 @@ export function ListFormModal({
     onSubmit({
       title: trimmedTitle,
       language,
+      course,
       items: isCreating ? importResult.terms : undefined
     });
   };
@@ -100,6 +107,17 @@ export function ListFormModal({
           value={language}
           placeholder="Espagnol"
           onChange={setLanguage}
+        />
+        {/* Lists without an exam are grouped by course in « Listes
+            personnalisées ». Optional: empty leaves the list ungrouped. */}
+        <TextField
+          id="list-course"
+          label="Cours"
+          value={course}
+          placeholder="Maths, Physique…"
+          hint="Facultatif : range la liste avec les autres listes de ce cours."
+          suggestions={courses}
+          onChange={setCourse}
         />
         {isCreating ? (
           <section className="terms-import" aria-labelledby="terms-import-title">

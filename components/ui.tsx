@@ -239,6 +239,11 @@ interface TextFieldProps {
   rows?: number;
   hint?: ReactNode;
   error?: ReactNode;
+  /**
+   * Values the browser offers as the user types (a `<datalist>`), still
+   * letting them type anything else. Single-line fields only.
+   */
+  suggestions?: readonly string[];
   onChange: (value: string) => void;
 }
 
@@ -252,9 +257,12 @@ export function TextField({
   rows,
   hint,
   error,
+  suggestions,
   onChange
 }: TextFieldProps) {
   const descriptionId = error || hint ? `${id}-description` : undefined;
+  const suggestionsId =
+    !multiline && suggestions?.length ? `${id}-suggestions` : undefined;
 
   return (
     <label className="field" htmlFor={id}>
@@ -281,9 +289,17 @@ export function TextField({
           required={required}
           aria-describedby={descriptionId}
           aria-invalid={Boolean(error)}
+          list={suggestionsId}
           onChange={(event) => onChange(event.target.value)}
         />
       )}
+      {suggestionsId ? (
+        <datalist id={suggestionsId}>
+          {suggestions?.map((suggestion) => (
+            <option key={suggestion} value={suggestion} />
+          ))}
+        </datalist>
+      ) : null}
       {error ? (
         <small id={descriptionId} className="field-error">
           {error}

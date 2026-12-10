@@ -12,6 +12,7 @@ import {
 } from "@/lib/srs";
 import { normalizeExamId } from "@/lib/exams";
 import { normalizeListSection } from "@/lib/list-sections";
+import { normalizeCourse } from "@/lib/courses";
 import { normalizeQuizMode } from "@/lib/quiz-modes";
 import { normalizeContentFields } from "./item-content";
 
@@ -29,6 +30,8 @@ interface BuiltinVocabularyEntry {
   exam?: string | null;
   /** Validated with `normalizeListSection`, like `exam`. */
   section?: string;
+  /** Course of a personal list, normalized with `normalizeCourse`. */
+  course?: string;
   source?: string;
   terms?: Array<{
     word: string;
@@ -173,19 +176,23 @@ const makeSnapshotTestHistory = (
     };
   });
 
-export const builtinLists: WordList[] = builtinVocabulary.map((list) => ({
+export const builtinLists: WordList[] = builtinVocabulary.map((list) => {
+  const course = normalizeCourse(list.course);
+  return {
   id: list.id,
   title: list.title,
   language: list.language,
   exam: normalizeExamId(list.exam),
   section: normalizeListSection(list.section),
+  ...(course ? { course } : {}),
   testHistory: list.testHistory ? makeSnapshotTestHistory(list.testHistory) : [],
   createdAt: normalizeDate(list.createdAt, BUILTIN_CREATED_AT) ?? BUILTIN_CREATED_AT,
   updatedAt: normalizeDate(list.updatedAt, BUILTIN_CREATED_AT) ?? BUILTIN_CREATED_AT,
   items: list.items
     ? makeSnapshotItems(list.id, list.items)
     : makeItems(list.id, list.terms ?? [])
-}));
+  };
+});
 
 const builtinListsById = new Map(
   builtinLists.map((list) => [list.id, list])

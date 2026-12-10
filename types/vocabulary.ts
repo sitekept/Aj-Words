@@ -64,6 +64,12 @@ export interface WordList {
   exam?: ExamId;
   /** Kind of exercise inside its exam (lib/list-sections.ts). */
   section?: ListSection;
+  /**
+   * Course of a personal list (« Maths », « Physique »…), free text
+   * normalized by lib/courses.ts: « Listes personnalisées » shows one
+   * sub-group per course. Omitted when absent.
+   */
+  course?: string;
   items: VocabularyItem[];
   testHistory: TestHistoryEntry[];
   createdAt: string;

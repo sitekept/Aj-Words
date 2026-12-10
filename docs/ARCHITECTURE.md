@@ -75,7 +75,7 @@ All types are defined in [`types/vocabulary.ts`](../types/vocabulary.ts).
 
 | Type | Key fields | Notes |
 | --- | --- | --- |
-| `WordList` | `id`, `title`, `language?`, `exam?`, `items[]`, `testHistory[]`, `createdAt`, `updatedAt` | Top-level container. `exam` is an `ExamId` from [`lib/exams.ts`](../lib/exams.ts) (`amirnet` \| `yael`); omitted when absent, and a builtin takes it from the bundle. |
+| `WordList` | `id`, `title`, `language?`, `exam?`, `section?`, `course?`, `items[]`, `testHistory[]`, `createdAt`, `updatedAt` | Top-level container. `exam` is an `ExamId` from [`lib/exams.ts`](../lib/exams.ts) (`amirnet` \| `yael`); `section` a `ListSection` from [`lib/list-sections.ts`](../lib/list-sections.ts); `course` free text normalized by [`lib/courses.ts`](../lib/courses.ts), used only on lists without an exam. Each is omitted when absent, and a builtin takes them from the bundle. |
 | `VocabularyItem` | `id`, `word`, `translation`, `note?`, `example?`, `altAnswers?`, `tags?`, `status`, `attempts`, `correctCount`, `wrongCount`, `correctStreak`, `wrongStreak`, `lastTestedAt?`, `lastWrongAt?`, `box`, `dueAt`, `stability?`, `difficulty?`, `createdAt`, `updatedAt` | `status` is `new \| learning \| mastered`, always derived from `box`. `box` is the Leitner mastery scale; `dueAt` is scheduled by **FSRS** from `stability`/`difficulty` (see [§7](#7-progress-and-mastery)). |
 | `TestHistoryEntry` | `id`, `mode`, `attempts[]`, `correctCount`, `total`, `score`, `createdAt`, `unanswered?` | One completed quiz; `score` is a 0–100 percentage. `unanswered` (exam mode only) counts questions the clock cut off: they have no attempt but are part of `total`. |
 | `QuizAttempt` | `itemId`, `questionType`, `prompt`, `correctAnswer`, `userAnswer`, `isCorrect`, `options?`, `dontKnow?` | `questionType` is `written \| choice`; `options` only for choice. `dontKnow: true` marks « Je ne sais pas » (always also `isCorrect: false`; omitted when false) — see [§7](#7-progress-and-mastery). |
@@ -203,7 +203,11 @@ round-trips unchanged.
 `groupListsByExam` splits lists into one group per exam (in `EXAM_IDS` order) followed by a
 « Listes personnalisées » group (every list without an exam: bundled personal lists, which
 carry `"exam": null` in the data file, and lists created in the app); `ListLibrary` renders
-one section per group, and drops the headings when only « Listes personnalisées » exists. The exam also gates the « Chrono examen » mode
+one section per group, and drops the headings when only « Listes personnalisées » exists and
+no list in it has a course.
+Inside « Listes personnalisées », lists are sub-grouped by their optional free-text `course`
+(`lib/courses.ts` `groupListsByCourse`: alphabetical, case/accent-insensitive, then « Autres
+listes »), once at least one list has a course. The exam also gates the « Chrono examen » mode
 ([§8](#8-quiz-engine)).
 
 **Bundle content.** AMIRNET: English → French with the Hebrew in `note` (six vocabulary

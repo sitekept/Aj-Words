@@ -31,6 +31,7 @@ import { useCloudSync, type CloudSyncStatus } from "@/lib/useCloudSync";
 import { APP_BUILD_LABEL, buildFeedbackUrl } from "@/lib/app-version";
 import { readExamChoice, writeExamChoice } from "@/lib/exam-choice";
 import { isExamId, type ExamId } from "@/lib/exams";
+import { listCourses, resolveCourse } from "@/lib/courses";
 import { readQuizDirection, writeQuizDirection } from "@/lib/quiz-preferences";
 import {
   clearQuizSession,
@@ -297,6 +298,17 @@ export function VocabularyApp() {
   const visibleLists = canEditLibrary
     ? store.lists
     : store.lists.filter((list) => isPublicListId(list.id));
+  // The « Cours » field of the list form offers the courses already in use,
+  // so one course is not split by a typo. Only lists without an exam: a
+  // course on an exam list is never shown, so it must not be offered either.
+  const personalLists = useMemo(
+    () => visibleLists.filter((list) => !isExamId(list.exam)),
+    [visibleLists]
+  );
+  const courseSuggestions = useMemo(
+    () => listCourses(personalLists),
+    [personalLists]
+  );
   const visibleSelectedList = selectedListId
     ? store.listMap.get(selectedListId) ?? null
     : null;
@@ -522,7 +534,18 @@ export function VocabularyApp() {
   const submitListForm = (input: {
     title: string;
     language?: string;
+    course?: string;
   }) => {
+    const editedId =
+      listFormState?.mode === "edit" ? listFormState.list.id : null;
+    // A course typed as « physique » joins an existing « Physique ». The list
+    // being edited is left out, so fixing the case of its own course works.
+    const course = resolveCourse(
+      input.course,
+      listCourses(personalLists.filter((list) => list.id !== editedId))
+    );
+    input = { ...input, course };
+
     if (listFormState?.mode === "edit") {
       const result = store.updateList(listFormState.list.id, input);
       if (result.copied) {
@@ -998,6 +1021,7 @@ export function VocabularyApp() {
       <ListFormModal
         open={Boolean(listFormState)}
         list={listFormState?.mode === "edit" ? listFormState.list : null}
+        courses={courseSuggestions}
         onClose={() => setListFormState(null)}
         onAddWord={(list) => {
           openAddWord(list.id);
