@@ -400,11 +400,11 @@ export const createExportPayload = (lists: WordList[]): VocabularyExportFile => 
 
 export const parseExportPayload = (payload: unknown): ImportedListsResult => {
   if (!isRecord(payload)) {
-    throw new Error("Ce fichier n'est pas un export AJ Words valide.");
+    throw new Error("Ce fichier n'est pas un export Mila valide.");
   }
 
   if (payload.app !== EXPORT_APP_ID || payload.version !== EXPORT_VERSION) {
-    throw new Error("Ce fichier n'a pas été créé par cette version d'AJ Words.");
+    throw new Error("Ce fichier n'a pas été créé par cette version de Mila.");
   }
 
   if (!Array.isArray(payload.lists)) {
@@ -418,7 +418,7 @@ export const parseExportPayload = (payload: unknown): ImportedListsResult => {
 
   if (payload.lists.length > MAX_IMPORT_LISTS) {
     throw new Error(
-      `Cet export contient plus de ${MAX_IMPORT_LISTS} listes, ce qui dépasse ce qu'AJ Words peut importer en une fois.`
+      `Cet export contient plus de ${MAX_IMPORT_LISTS} listes, ce qui dépasse ce que Mila peut importer en une fois.`
     );
   }
 
@@ -427,7 +427,7 @@ export const parseExportPayload = (payload: unknown): ImportedListsResult => {
   );
   if (oversized) {
     throw new Error(
-      `Une de ces listes contient plus de ${MAX_IMPORT_ITEMS_PER_LIST} mots, ce qui dépasse ce qu'AJ Words peut importer.`
+      `Une de ces listes contient plus de ${MAX_IMPORT_ITEMS_PER_LIST} mots, ce qui dépasse ce que Mila peut importer.`
     );
   }
 

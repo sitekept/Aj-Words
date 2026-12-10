@@ -57,7 +57,7 @@ export const buildFeedbackUrl = (): string | null => {
   ].join("\n");
 
   const params = new URLSearchParams({
-    subject: `AJ Words — retour beta (${APP_BUILD_LABEL})`,
+    subject: `Mila — retour beta (${APP_BUILD_LABEL})`,
     body
   });
 

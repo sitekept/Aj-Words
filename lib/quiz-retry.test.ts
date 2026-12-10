@@ -17,7 +17,6 @@ test("practice modes retry missed cards; test and exam do not", () => {
   }
   assert.equal(retriesMissedCards("test"), false);
   assert.equal(retriesMissedCards("exam"), false);
-  assert.equal(retriesMissedCards("mock-exam"), false);
 });
 
 test("a miss queues a retry; a correct answer never does", () => {

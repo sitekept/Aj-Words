@@ -1,6 +1,6 @@
 # Architecture
 
-A deep dive into how AJ Words is structured: the data model, where state lives, the
+A deep dive into how Mila (formerly AJ Words) is structured: the data model, where state lives, the
 non-obvious flows (builtin lists, copy-on-write, progress merging), the quiz engine,
 and the PWA layer. For a quick start and feature overview see the
 [README](../README.md); for contributor/agent conventions see [CLAUDE.md](../CLAUDE.md).
@@ -27,7 +27,7 @@ and the PWA layer. For a quick start and feature overview see the
 
 ## 1. Overview and principles
 
-AJ Words is a **fully client-side** vocabulary-learning PWA built on Next.js 16 (App
+Mila is a **fully client-side** vocabulary-learning PWA built on Next.js 16 (App
 Router), React 19, and TypeScript (strict). There is **no backend, no database, and no
 API routes** — every byte of user data lives in the browser's `localStorage`.
 
@@ -81,7 +81,7 @@ All types are defined in [`types/vocabulary.ts`](../types/vocabulary.ts).
 | `QuizAttempt` | `itemId`, `questionType`, `prompt`, `correctAnswer`, `userAnswer`, `isCorrect`, `options?`, `dontKnow?` | `questionType` is `written \| choice`; `options` only for choice. `dontKnow: true` marks « Je ne sais pas » (always also `isCorrect: false`; omitted when false) — see [§7](#7-progress-and-mastery). |
 | `ListProgress` | `total`, `mastered`, `learning`, `fresh` | **Derived** (via `getProgress`), never stored. |
 
-`QuizMode` is `written | choice | mixed | test | full-review | exam | mock-exam` (single source: [`lib/quiz-modes.ts`](../lib/quiz-modes.ts)). A `mock-exam` run is never stored anywhere ([§8](#examen-de-test-mock-exam-mode)).
+`QuizMode` is `written | choice | mixed | test | full-review | exam` (single source: [`lib/quiz-modes.ts`](../lib/quiz-modes.ts)). The mock exams are `exam` runs with an `examPlan`. A former `mock-exam` mode (« Examen de test », never stored) was removed in Dec 2026; `normalizeQuizMode` rejects it.
 
 ### LocalStorage keys
 
@@ -371,8 +371,8 @@ flowchart TD
   mastered-but-due cards. It falls back to non-mastered, then to all, so a session is never
   empty, ordering the pool most-overdue-first with `getAdaptivePriority` as a tiebreak.
 - **Question type (`getQuestionType`)** — `written` is always written; `choice` is
-  multiple-choice when possible; `mixed`/`test` alternate by index; `exam` and
-  `mock-exam` are choice wherever the card allows it. Multiple choice requires at least 4 distinct answers in the
+  multiple-choice when possible; `mixed`/`test` alternate by index; `exam` is
+  choice wherever the card allows it. Multiple choice requires at least 4 distinct answers in the
   graded direction (`canUseChoice`; gap-fill cards use `canUseClozeChoice`), otherwise it
   falls back to written.
 - **Options (`buildOptions`, [`lib/quiz-options.ts`](../lib/quiz-options.ts))** — the
@@ -429,7 +429,7 @@ flowchart TD
   « J'avais raison » (practice modes, written questions) turns the miss into a correct
   answer, which also removes the diff.
 - **« Je ne sais pas »** — a `type="button"` next to « Valider », in every mode
-  (`test`, `exam` and `mock-exam` included), for written and choice questions alike. It
+  (`test` and `exam` included) except the mock exams (`examPlan`: answered blind), for written and choice questions alike. It
   records `{ userAnswer: "", isCorrect: false, dontKnow: true }` under the same
   deadline guard as « Valider », dropping whatever was typed or selected. The feedback
   is the answer plus « Pas de souci — ce mot repart de zéro. » (« … regarde bien la
@@ -450,7 +450,7 @@ flowchart TD
   update, no activity), and is absent from the score and `testHistory` — a correct retry
   must not undo the miss it rehearses. It keeps the card's question type, with choice
   options drawn afresh, shows an « À revoir » badge, and is saved in the session as
-  `QuizSessionQuestion.retry` so a reload resumes on it. `test`, `exam` and `mock-exam`
+  `QuizSessionQuestion.retry` so a reload resumes on it. `test` and `exam` (mock exams included)
   never retry: they are graded like the real thing, and the exams have a fixed length and
   time budget.
 
@@ -484,7 +484,7 @@ correct) and the flashcards summary (under half of the pass « Acquis »,
 the practice modes, every tenth recorded attempt (« Je ne sais pas » included, retries
 excluded, counted on « Suivant ») shows a passing `MotivationToast` with a phrase from
 [`lib/motivation.ts`](../lib/motivation.ts) (`motivationFor`, pure, never the previous
-phrase); the assessments (`test`, `exam`, `mock-exam`) are never interrupted.
+phrase); the assessments (`test`, `exam`, mock exams included) are never interrupted.
 
 ### Chrono examen (`exam` mode)
 
@@ -510,7 +510,7 @@ the score** (`total`, plus the optional `TestHistoryEntry.unanswered`, displayed
 `ScoreScreen`). As in `test`, the « J'avais raison » override is hidden. The countdown
 turns urgent in the last minute; the polite live region announces only that and time-up.
 
-**« Quitter l'examen ».** Both timed modes (`exam`, `mock-exam`) show an outline button
+**« Quitter l'examen ».** A per-list Chrono examen (`exam` without an `examPlan`) shows an outline button
 `.exam-quit` in the study header, next to the ✕ (which keeps its behaviour: `onBack`,
 the Chrono examen session stays resumable). It opens a confirmation `Modal` « Quitter
 l'examen ? » (« Continuer l'examen », Escape or « Fermer » keep going; « Quitter » is the
@@ -521,34 +521,9 @@ time-up instead; otherwise `finishedRef` is set (the clock can no longer finish 
 `finalizePending` records an answer already checked but not « Suivant »-ed, and
 `onAbandon` runs — never `onFinish`. For `exam`, `VocabularyApp` clears the persisted
 quiz session (`clearQuizSession`) and returns to the list: no `testHistory` entry, the
-next « Chrono examen » is a fresh series, finalized answers stay in the SRS. For
-`mock-exam`, `onAbandon` is `leaveMockExam`, and there the ✕ also asks first (it would lose the whole run). Covered by
+next « Chrono examen » is a fresh series, finalized answers stay in the SRS. The mock
+exams have « Arrêter l’examen » instead (scored, see the CLAUDE.md « Mock exams » notes). Covered by
 `e2e/exam-quit.spec.ts`.
-
-### Examen de test (`mock-exam` mode)
-
-A whole mock exam per exam, from the « Examen de test — AMIRNET / YAEL » entry at the top
-of the library (both builds). [`lib/mock-exam.ts`](../lib/mock-exam.ts) is pure:
-`MOCK_EXAM_BLUEPRINT` (AMIRNET 20 = completion 8, restatement 4, vocabulary 5,
-connectors 3; YAEL 22 = 8 / 6 / 5 / 3), `buildMockExam(lists, exam, random)` (a uniform
-draw per section from every bundled list of the exam, topped up from the other
-sections when one runs short, no duplicate item, sections in blueprint order),
-`mockExamDurationMs` (each question at its section's `examPaceFor` pace) and
-`estimateMockScore(correct, total)` = 50 + round(100 × correct / total), clamped to
-50–150 — an indicative straight line, **not** NITE's equated conversion, and labelled so.
-
-`VocabularyApp` holds the run in component state only (`mockExam`: an in-memory synthetic
-`WordList` of the drawn canonical cards, the exam's whole card pool for distractors, the
-duration) and hands it to `QuizRunner` with `mode="mock-exam"`, `timeLimitMs` (deadline =
-now + budget, never resumed) and `distractorPool`. **Nothing is saved**, by construction:
-`persistSession={false}` (no `onSessionChange`, `initialSession` ignored),
-`onAttemptFinalized` and `onSessionChange` are no-ops (no SRS), `onFinish` only sets the
-in-memory score (no `addTestHistory`), `writeQuizSession` refuses a `mock-exam` session
-as a backstop, and leaving (✕, « Quitter l'examen » or « Retour aux listes »,
-`leaveMockExam`) does not write
-`ajwords.v1.ui`. localStorage is byte-identical after a run, a leave or a reload
-(asserted by `e2e/mock-exam.spec.ts`); the score — « Score estimé : X / 150 », the number
-right, unanswered questions, « Cette note n'est pas enregistrée. » — is lost once left.
 
 ## 9. Flashcards
 
@@ -623,7 +598,7 @@ Still present, on purpose:
 | Component | Role |
 | --- | --- |
 | `VocabularyApp.tsx` | Top-level orchestrator: view state machine, list selection, SW registration, UI persistence. |
-| `ListLibrary.tsx` | Sidebar of list cards with inline progress and edit/delete actions, sectioned by exam then « Listes personnalisées »; the « Examen de test » entry of the chosen exam above the sections. |
+| `ListLibrary.tsx` | Sidebar of list cards with inline progress and edit/delete actions, sectioned by exam then « Listes personnalisées » (grouped by course); the « Examens blancs » of the chosen exam above the sections. |
 | `ListDetail.tsx` | Single-list view: words, progress summary, study launchers (« Chrono examen » on exam lists), test history. |
 | `FlashcardMode.tsx` | Swipe flashcard deck ([§9](#9-flashcards)). |
 | `QuizRunner.tsx` | Quiz engine UI and session logic ([§8](#8-quiz-engine)). |
@@ -634,9 +609,10 @@ Still present, on purpose:
 | `ProgressSummary.tsx` | Mastered/learning/new breakdown for a list. |
 | `StatusBadge.tsx` | Small badge rendering a word's status. |
 | `TestHistory.tsx` | Past test entries with a "review" action. |
-| `BrandLogo.tsx` | The AJ Words mark. |
+| `BrandLogo.tsx` | The Mila mark: the speech-bubble character, reduced to a logo. |
+| `ListLibrary.tsx` mock cards | « Examens blancs » section, fed by `lib/mock-exams.ts` (virtual lists run by `QuizRunner` with an `examPlan`, answered blind, one clock per part from `lib/exam-sections.ts`, pausable via `QuizSessionState.pausedRemaining`, stoppable). |
+| `Mascot.tsx` | Mila the mascot (`neutral` / `happy` / `oops`), decorative (`aria-hidden`), shown only at key moments: library greeting, the « Réviser » button, the welcome visual, a quiz verdict. |
 | `ui.tsx` | Design-system primitives: `Button`, `IconButton`, `Modal` (portaled to `document.body`), `TextField`, and the `cx` class-name helper. |
-| `AJWordsScene.tsx` | Dependency-light CSS welcome visual (a floating card stack). Honors reduced-motion without WebGL. |
 
 ## 13. Configuration notes
 
@@ -720,9 +696,8 @@ Two independent layers:
   link, « Quitter l'exercice »), `rewards` (toast after the 10th word in a practice quiz,
   none in « Me tester », confetti on score and flashcards summary, none with
   `reducedMotion: "reduce"`; a 0 % quiz and a 1-of-4 flashcards pass get an
-  encouragement and no confetti), `mock-exam` (AMIRNET 20 to « Score estimé : 50 / 150 »
-  with an encouragement, YAEL 22, localStorage byte-identical after a run, a leave or a
-  reload), `exam-quit` (« Quitter l'examen »: « Continuer l'examen » / Escape keep the
+  encouragement and no confetti), `mock-exams` (three mocks per exam plus the full exam,
+  blind answering, per-part clocks, pause, stop, reload resume), `exam-quit` (« Quitter l'examen »: « Continuer l'examen » / Escape keep the
   same question, confirming drops the Chrono examen series — back on the list, session
   cleared, no history, a fresh 1 / N next time — time-up with the dialog open still
   scores, the mock exam leaves storage byte-identical), `choice` (option

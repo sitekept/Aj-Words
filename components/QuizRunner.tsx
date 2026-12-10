@@ -8,16 +8,17 @@ import {
   type KeyboardEvent as ReactKeyboardEvent
 } from "react";
 import {
-  CheckCircle2,
   Circle,
-  CircleHelp,
   Clock,
   LogOut,
+  Pause,
+  Play,
   RotateCcw,
+  Square,
   Volume2,
-  X,
-  XCircle
+  X
 } from "lucide-react";
+import { Mascot } from "@/components/Mascot";
 import { Button, IconButton, Modal, cx } from "@/components/ui";
 import { MotivationToast, useMotivationToast } from "@/components/MotivationToast";
 import { checkAnswer, diffWords, type WordDiff } from "@/lib/answer-matching";
@@ -40,6 +41,13 @@ import {
   resolveDeadline,
   timerAnnouncement
 } from "@/lib/exam-timer";
+import {
+  nextSectionStart,
+  sectionIndexOf,
+  sectionStart,
+  type ExamSection
+} from "@/lib/exam-sections";
+import { formatExamDuration } from "@/lib/mock-exams";
 import { insertRetry, shouldQueueRetry } from "@/lib/quiz-retry";
 import { canSpeak, resolveSpeechLangs, speak } from "@/lib/speech";
 import { useSpeechVoices } from "@/lib/useSpeechVoices";
@@ -78,6 +86,8 @@ interface BuiltQuestion {
 export interface QuizOutcome {
   unanswered: number;
   timedOut: boolean;
+  /** A mock exam the student stopped with « Arrêter l’examen ». */
+  stopped?: boolean;
 }
 
 interface QuizRunnerProps {
@@ -102,23 +112,35 @@ interface QuizRunnerProps {
   onFinish: (attempts: QuizAttempt[], outcome: QuizOutcome) => void;
   onSessionChange: (session: QuizSessionState) => void;
   /**
-   * False for « Examen de test »: the run is never handed to
-   * `onSessionChange` (no resumable session anywhere; a reload loses it), and
-   * `initialSession` is ignored. Defaults to true.
+   * A mock exam (lib/mock-exams.ts): `list` is then a virtual list already in
+   * question order, split into parts that each have their own clock, rather
+   * than one pace per question. It is answered blind, can be paused and
+   * stopped (with a score), and has no « Je ne sais pas ». Only with mode
+   * "exam".
    */
-  persistSession?: boolean;
-  /**
-   * « Examen de test » only: the whole exam's time budget, in ms
-   * (lib/mock-exam.ts `mockExamDurationMs`). The deadline is now + this.
-   */
-  timeLimitMs?: number;
-  /**
-   * Cards choice options may be drawn from, instead of the run's own list. The
-   * mock exam passes every card of its exam: twenty drawn cards alone would
-   * give thin, repetitive distractors.
-   */
-  distractorPool?: VocabularyItem[];
+  examPlan?: ExamPlan;
 }
+
+export interface ExamPlan {
+  /** « Examen blanc 1 »…, shown as the run's heading. */
+  title: string;
+  /** The timed parts, in order; their counts add up to the list's length. */
+  sections: ExamSection[];
+  /** Keep the list's order (a numbered mock) or shuffle it within each part (the full exam). */
+  ordered: boolean;
+}
+
+// The full exam is reshuffled per run, but only within each part: the parts
+// keep their order and their clocks.
+const shuffleWithinSections = (items: VocabularyItem[], sections: ExamSection[]) => {
+  let start = 0;
+  const result: VocabularyItem[] = [];
+  for (const section of sections) {
+    result.push(...shuffle(items.slice(start, start + section.count)));
+    start += section.count;
+  }
+  return [...result, ...items.slice(start)];
+};
 
 // Labels only — the keys are persisted (testHistory[].mode, and the
 // "<listId>:<mode>" quiz-session storage keys).
@@ -128,20 +150,17 @@ const modeTitles: Record<QuizMode, string> = {
   mixed: "Test mixte",
   test: "Me tester",
   "full-review": "Révision complète",
-  exam: "Chrono examen",
-  "mock-exam": "Examen de test"
+  exam: "Chrono examen"
 };
 
 /**
- * Graded like the real thing: « Me tester », « Chrono examen » and « Examen
- * de test » offer no « J'avais raison » (and no retry, lib/quiz-retry.ts).
+ * Graded like the real thing: « Me tester » and « Chrono examen » (mock exams
+ * included) offer no « J'avais raison » (and no retry, lib/quiz-retry.ts).
  */
-const isAssessment = (mode: QuizMode): boolean =>
-  mode === "test" || mode === "exam" || mode === "mock-exam";
+const isAssessment = (mode: QuizMode): boolean => mode === "test" || mode === "exam";
 
-/** The two timed modes, asked as multiple choice wherever a card allows it. */
-const isTimedExam = (mode: QuizMode): boolean =>
-  mode === "exam" || mode === "mock-exam";
+/** The timed mode, asked as multiple choice wherever a card allows it. */
+const isTimedExam = (mode: QuizMode): boolean => mode === "exam";
 
 /**
  * Whether a run gets a word of encouragement every ten words. Practice modes
@@ -297,18 +316,19 @@ const buildQuestions = (
   list: WordList,
   mode: QuizMode,
   direction: QuizDirection,
-  distractorPool: VocabularyItem[]
+  examPlan?: ExamPlan
 ): BuiltQuestion[] => {
   const now = new Date().toISOString();
   const examPace = examPaceForRun(list, mode);
-  // The mock exam's list is already the exam, drawn in blueprint order
-  // (lib/mock-exam.ts): asked as is, never reordered by the SRS.
-  const items =
-    mode === "mock-exam"
+  // A mock exam's list is already the exam, in official order
+  // (lib/mock-exams.ts): asked as is, never reordered by the SRS.
+  const items = examPlan
+    ? examPlan.ordered
       ? list.items
-      : examPace
-        ? getExamSeries(list.items, examPace.seriesLength, now)
-        : getSessionItems(list.items, mode, now);
+      : shuffleWithinSections(list.items, examPlan.sections)
+    : examPace
+      ? getExamSeries(list.items, examPace.seriesLength, now)
+      : getSessionItems(list.items, mode, now);
 
   return items.map((item, index) => {
     const promptAnswer = describePromptAnswer(item, direction);
@@ -319,7 +339,7 @@ const buildQuestions = (
     const type = getQuestionType(
       mode,
       index,
-      supportsChoice(item, distractorPool, direction),
+      supportsChoice(item, list.items, direction),
       promptAnswer.isRestatement
     );
 
@@ -327,7 +347,7 @@ const buildQuestions = (
       item,
       type,
       options:
-        type === "choice" ? buildOptions(item, distractorPool, direction) : undefined,
+        type === "choice" ? buildOptions(item, list.items, direction) : undefined,
       ...promptAnswer
     };
   });
@@ -389,7 +409,7 @@ const createInitialState = (
   mode: QuizMode,
   session: QuizSessionState | null,
   direction: QuizDirection,
-  options: { distractorPool: VocabularyItem[]; timeLimitMs?: number }
+  examPlan?: ExamPlan
 ) => {
   // A resumed run keeps the direction it was started with; the toggle only
   // affects fresh runs. Sessions without the field predate directions.
@@ -397,7 +417,7 @@ const createInitialState = (
   const savedQuestions = hydrateQuestions(list, session);
   const questions = savedQuestions.length
     ? savedQuestions
-    : buildQuestions(list, mode, effectiveDirection, options.distractorPool);
+    : buildQuestions(list, mode, effectiveDirection, examPlan);
   const validQuestionIds = new Set(questions.map((question) => question.item.id));
   const attempts =
     session?.attempts.filter((attempt) => validQuestionIds.has(attempt.itemId)) ?? [];
@@ -411,28 +431,37 @@ const createInitialState = (
       : 0;
   // Exam mode: a run resuming its saved questions keeps its absolute deadline
   // (the clock kept running while away); a fresh or rebuilt series gets the
-  // whole budget from now. The mock exam is never resumed: its clock always
-  // starts now, with the whole exam's budget.
+  // whole budget from now. A mock exam is timed per part: the budget is the
+  // current part's.
   const examPace = examPaceForRun(list, mode);
-  const mockExamLimit =
-    mode === "mock-exam" && options.timeLimitMs && options.timeLimitMs > 0
-      ? options.timeLimitMs
-      : null;
-  const deadline = mockExamLimit
-    ? Date.now() + mockExamLimit
-    : examPace
+  const deadline =
+    examPlan && mode === "exam"
       ? resolveDeadline({
           savedDeadline: session?.deadline,
           resumesSavedQuestions: savedQuestions.length > 0,
-          questionCount: questions.length,
-          secondsPerQuestion: examPace.secondsPerQuestion,
+          questionCount: 1,
+          secondsPerQuestion:
+            examPlan.sections[sectionIndexOf(examPlan.sections, safeIndex)]?.seconds ?? 0,
           now: Date.now()
         })
-      : undefined;
+      : examPace
+        ? resolveDeadline({
+            savedDeadline: session?.deadline,
+            resumesSavedQuestions: savedQuestions.length > 0,
+            questionCount: questions.length,
+            secondsPerQuestion: examPace.secondsPerQuestion,
+            now: Date.now()
+          })
+        : undefined;
+
+  // A paused mock stays paused across a reload (or a ✕).
+  const pausedRemaining =
+    examPlan && savedQuestions.length > 0 ? session?.pausedRemaining : undefined;
 
   return {
     attempts,
     deadline,
+    pausedRemaining,
     direction: effectiveDirection,
     feedback,
     index: safeIndex,
@@ -458,7 +487,7 @@ const retryKeys = (questions: BuiltQuestion[]) =>
 
 export function QuizRunner({
   direction,
-  initialSession: initialSessionProp,
+  initialSession,
   list,
   mode,
   onBack,
@@ -466,22 +495,15 @@ export function QuizRunner({
   onAttemptFinalized,
   onFinish,
   onSessionChange,
-  persistSession = true,
-  timeLimitMs,
-  distractorPool
+  examPlan
 }: QuizRunnerProps) {
-  // Without persistence there is nothing to resume from.
-  const initialSession = persistSession ? initialSessionProp : null;
-  const choicePool = distractorPool ?? list.items;
   const [sessionState, setSessionState] = useState(() =>
-    createInitialState(list, mode, initialSession, direction, {
-      distractorPool: choicePool,
-      timeLimitMs
-    })
+    createInitialState(list, mode, initialSession, direction, examPlan)
   );
   const {
     attempts,
     deadline,
+    pausedRemaining,
     direction: sessionDirection,
     feedback,
     index,
@@ -539,43 +561,46 @@ export function QuizRunner({
 
     runKeyRef.current = { direction, initialSession, listId: list.id, mode };
     finishedRef.current = false;
-    setSessionState(
-      createInitialState(list, mode, initialSession, direction, {
-        distractorPool: choicePool,
-        timeLimitMs
-      })
-    );
+    setSessionState(createInitialState(list, mode, initialSession, direction, examPlan));
     // Progress updates replace the list object; resetting here would restart the quiz.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [direction, initialSession, list.id, mode]);
 
+  const toSession = (state: typeof sessionState): QuizSessionState => ({
+    attempts: state.attempts,
+    ...(state.deadline ? { deadline: state.deadline } : {}),
+    ...(state.pausedRemaining !== undefined
+      ? { pausedRemaining: state.pausedRemaining }
+      : {}),
+    direction: state.direction,
+    feedback: state.feedback,
+    index: state.index,
+    listId: list.id,
+    mode,
+    questions: serializeQuestions(state.questions),
+    selectedAnswer: state.selectedAnswer,
+    typedAnswer: state.typedAnswer,
+    updatedAt: new Date().toISOString()
+  });
+
   useEffect(() => {
-    if (!persistSession || !questions.length) {
+    if (!questions.length) {
       return;
     }
 
-    onSessionChange({
-      attempts,
-      ...(deadline ? { deadline } : {}),
-      direction: sessionDirection,
-      feedback,
-      index,
-      listId: list.id,
-      mode,
-      questions: serializeQuestions(questions),
-      selectedAnswer,
-      typedAnswer,
-      updatedAt: new Date().toISOString()
-    });
+    onSessionChange(toSession(sessionState));
+    // sessionState is the source; its fields are listed so the effect runs
+    // exactly when one of them changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     attempts,
     deadline,
+    pausedRemaining,
     feedback,
     index,
     list.id,
     mode,
     onSessionChange,
-    persistSession,
     questions,
     selectedAnswer,
     sessionDirection,
@@ -617,7 +642,9 @@ export function QuizRunner({
 
   // The clock ticks once a second at most, so between the deadline and the
   // next tick an answer could still slip in: check the deadline itself.
-  const deadlinePassed = () => Boolean(deadline && isExpired(deadline, Date.now()));
+  const paused = pausedRemaining !== undefined;
+  const deadlinePassed = () =>
+    Boolean(!paused && deadline && isExpired(deadline, Date.now()));
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
@@ -627,7 +654,7 @@ export function QuizRunner({
       return;
     }
 
-    if (!current || feedback) {
+    if (!current || feedback || paused) {
       return;
     }
 
@@ -670,7 +697,7 @@ export function QuizRunner({
       return;
     }
 
-    if (!current || feedback) {
+    if (!current || feedback || paused) {
       return;
     }
 
@@ -712,7 +739,7 @@ export function QuizRunner({
     return latestAttempts;
   };
 
-  const finish = (latestAttempts: QuizAttempt[], timedOut: boolean) => {
+  const finish = (latestAttempts: QuizAttempt[], timedOut: boolean, stopped = false) => {
     if (finishedRef.current) {
       return;
     }
@@ -720,22 +747,53 @@ export function QuizRunner({
 
     const answeredIds = new Set(latestAttempts.map((attempt) => attempt.itemId));
     onFinish(latestAttempts, {
-      // Only the clock leaves questions behind; they get no attempt, so no
-      // SRS update, no activity entry and no testHistory attempt.
-      unanswered: timedOut
-        ? questions.filter((question) => !answeredIds.has(question.item.id)).length
-        : 0,
-      timedOut
+      // Only the clock (and, in a mock, a part running out or « Arrêter »)
+      // leaves questions behind; they get no attempt, so no SRS update and no
+      // testHistory attempt.
+      unanswered:
+        timedOut || stopped || examPlan
+          ? questions.filter((question) => !answeredIds.has(question.item.id)).length
+          : 0,
+      timedOut,
+      ...(stopped ? { stopped } : {})
     });
   };
 
+  // A part of a mock starts paused on its full budget: the student starts its
+  // clock (« Commencer la partie »), as between the parts of the real exam.
+  const startOfPart = (partIndex: number) =>
+    examPlan ? examPlan.sections[partIndex].seconds * 1000 : 0;
+
+  // The tick and the visibility handler can both report the same expiry
+  // before a re-render: handle each deadline once.
+  const handledDeadlineRef = useRef<number | undefined>(undefined);
+
   // Time-up. An answer already checked but not yet "Next"-ed counts as
-  // answered, so it is finalized exactly as "Next" would have done.
+  // answered, so it is finalized exactly as "Next" would have done. In a mock,
+  // only the part is over: its unanswered questions are lost, and the next
+  // part waits for the student.
   const handleTimeUp = () => {
-    if (finishedRef.current) {
+    if (finishedRef.current || handledDeadlineRef.current === deadline) {
       return;
     }
-    finish(finalizePending(), true);
+    handledDeadlineRef.current = deadline;
+    const latestAttempts = finalizePending();
+    const nextStart = examPlan ? nextSectionStart(examPlan.sections, index) : null;
+
+    if (examPlan && nextStart !== null && nextStart < questions.length) {
+      setSessionState((value) => ({
+        ...value,
+        attempts: latestAttempts,
+        feedback: null,
+        index: nextStart,
+        pausedRemaining: startOfPart(sectionIndexOf(examPlan.sections, nextStart)),
+        selectedAnswer: "",
+        typedAnswer: ""
+      }));
+      return;
+    }
+
+    finish(latestAttempts, true);
   };
 
   // The interval below outlives renders; it always calls the latest handler.
@@ -750,7 +808,8 @@ export function QuizRunner({
   // dialog (it is an absolute deadline): if it runs out meanwhile, time-up
   // ends the run as usual and the dialog goes with the quiz view.
   const [confirmingQuit, setConfirmingQuit] = useState(false);
-  const canAbandon = isTimedExam(mode) && Boolean(onAbandon);
+  // A mock exam has its own way out with a score (« Arrêter l’examen »).
+  const canAbandon = isTimedExam(mode) && !examPlan && Boolean(onAbandon);
 
   const abandonRun = () => {
     setConfirmingQuit(false);
@@ -777,7 +836,7 @@ export function QuizRunner({
   // back to the foreground ticks at once, since background timers are
   // throttled.
   useEffect(() => {
-    if (!deadline) {
+    if (!deadline || paused) {
       return;
     }
 
@@ -812,13 +871,14 @@ export function QuizRunner({
       window.clearTimeout(timeoutId);
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
-  }, [deadline]);
+  }, [deadline, paused]);
 
   // The polite live region speaks twice at most (last minute, time-up). Its
   // text is set a moment after it changes rather than in the same commit, so
   // that resuming a run with under a minute left — region and text appearing
   // together — is still announced.
-  const timerMessage = deadline ? timerAnnouncement(remainingMs(deadline, clockNow)) : "";
+  const timerMessage =
+    deadline && !paused ? timerAnnouncement(remainingMs(deadline, clockNow)) : "";
   const [timerLiveText, setTimerLiveText] = useState("");
   useEffect(() => {
     const timeout = window.setTimeout(() => setTimerLiveText(timerMessage), 150);
@@ -850,6 +910,15 @@ export function QuizRunner({
       motivation.celebrate(latestAttempts.length);
     }
 
+    // A mock moving on to its next part: the time left on this one is not
+    // carried over, and the next one waits for « Commencer la partie ».
+    const entersPart =
+      examPlan &&
+      sectionIndexOf(examPlan.sections, index + 1) !==
+        sectionIndexOf(examPlan.sections, index)
+        ? sectionIndexOf(examPlan.sections, index + 1)
+        : null;
+
     setSessionState((value) => ({
       ...value,
       feedback: null,
@@ -857,8 +926,57 @@ export function QuizRunner({
       index: index + 1,
       questions: nextQuestions,
       selectedAnswer: "",
-      typedAnswer: ""
+      typedAnswer: "",
+      ...(entersPart !== null ? { pausedRemaining: startOfPart(entersPart) } : {})
     }));
+  };
+
+  // Pause: the clock stops on what is left, and the question is hidden.
+  const pauseExam = () => {
+    if (!examPlan || paused || !deadline) {
+      return null;
+    }
+    if (deadlinePassed()) {
+      timeUpRef.current();
+      return null;
+    }
+    const next = { ...sessionState, pausedRemaining: remainingMs(deadline, Date.now()) };
+    setSessionState(next);
+    return next;
+  };
+
+  const resumeExam = () => {
+    if (pausedRemaining === undefined) {
+      return;
+    }
+    setClockNow(Date.now());
+    setSessionState((value) => ({
+      ...value,
+      deadline: Date.now() + (value.pausedRemaining ?? 0),
+      pausedRemaining: undefined
+    }));
+  };
+
+  // The ✕ in a mock pauses it: stepping out is not meant to cost exam time.
+  // The paused session is saved now, since this view unmounts before its
+  // effects could save it.
+  const handleBack = () => {
+    if (examPlan && !finishedRef.current) {
+      const pausedState = pauseExam();
+      if (pausedState) {
+        onSessionChange(toSession(pausedState));
+      }
+    }
+    onBack();
+  };
+
+  const [confirmingStop, setConfirmingStop] = useState(false);
+  const stopExam = () => {
+    setConfirmingStop(false);
+    if (finishedRef.current) {
+      return;
+    }
+    finish(finalizePending(), false, true);
   };
 
   const markCurrentAnswerCorrect = () => {
@@ -915,10 +1033,24 @@ export function QuizRunner({
     ...current,
     options:
       current.type === "choice"
-        ? buildOptions(current.item, choicePool, sessionDirection)
+        ? buildOptions(current.item, list.items, sessionDirection)
         : undefined,
     retry: true
   });
+
+  // A mock exam is answered blind, like the real one: no verdict after each
+  // question — the answer is recorded and the next question comes at once.
+  // Everything is corrected on the score screen.
+  const blind = Boolean(examPlan);
+  const handleNextRef = useRef(handleNext);
+  useEffect(() => {
+    handleNextRef.current = handleNext;
+  });
+  useEffect(() => {
+    if (blind && feedback) {
+      handleNextRef.current();
+    }
+  }, [blind, feedback]);
 
   if (!current) {
     return (
@@ -938,7 +1070,27 @@ export function QuizRunner({
     );
   }
 
-  const timeLeft = deadline ? remainingMs(deadline, clockNow) : null;
+  const timeLeft = paused
+    ? pausedRemaining
+    : deadline
+      ? remainingMs(deadline, clockNow)
+      : null;
+  const partIndex = examPlan ? sectionIndexOf(examPlan.sections, index) : 0;
+  const part = examPlan?.sections[partIndex];
+  const showsParts = Boolean(examPlan && examPlan.sections.length > 1);
+  // Paused on a part's first question with its whole budget: the part has not
+  // started yet (it waits for « Commencer la partie »).
+  const betweenParts = Boolean(
+    examPlan &&
+      part &&
+      paused &&
+      partIndex > 0 &&
+      index === sectionStart(examPlan.sections, partIndex) &&
+      (pausedRemaining ?? 0) >= part.seconds * 1000
+  );
+  const unansweredCount =
+    questions.length -
+    new Set([...attempts, ...(feedback ? [feedback] : [])].map((a) => a.itemId)).size;
 
   // Time is up: the score view is on its way (see the interval above); never
   // show, even for a frame, a question that can no longer be answered.
@@ -971,7 +1123,7 @@ export function QuizRunner({
   const dontKnowNote = feedback?.dontKnow
     ? // A retry is never recorded, so it does not reset anything; nor is
       // anything of a mock exam.
-      current.retry || mode === "mock-exam"
+      current.retry
       ? "Pas de souci — regarde bien la réponse."
       : "Pas de souci — ce mot repart de zéro."
     : null;
@@ -979,7 +1131,10 @@ export function QuizRunner({
   // What a screen reader hears after each check: the verdict, the expected
   // answer when it was missed, and where we are in the deck. Empty between
   // questions so the next verdict always registers as a change.
-  const liveAnnouncement = feedback
+  // A blind mock never says whether an answer was right, not even here.
+  const liveAnnouncement = blind
+    ? ""
+    : feedback
     ? [
         feedback.isCorrect
           ? "Correct."
@@ -993,14 +1148,9 @@ export function QuizRunner({
   return (
     <section className="study-view quiz-view" aria-labelledby="quiz-title">
       <header className="study-header">
-        {/* In « Chrono examen » the ✕ pauses (the series resumes later), but a
-            mock exam is never saved: leaving it loses the whole run, so the ✕
-            asks first, like « Quitter l'examen ». */}
-        <IconButton
-          className="study-exit"
-          label="Quitter l'exercice"
-          onClick={mode === "mock-exam" && canAbandon ? () => setConfirmingQuit(true) : onBack}
-        >
+        {/* The ✕ steps out: « Chrono examen » resumes later where it was, and
+            a mock exam is paused first (handleBack). */}
+        <IconButton className="study-exit" label="Quitter l'exercice" onClick={handleBack}>
           <X size={20} aria-hidden="true" />
         </IconButton>
         {canAbandon ? (
@@ -1016,18 +1166,30 @@ export function QuizRunner({
             Quitter l&apos;examen
           </Button>
         ) : null}
-        {/* Kept for assistive technology (the h1 names the view); on screen the
-            exercise speaks for itself. */}
-        <div className="sr-only">
-          <p dir="auto">{list.title}</p>
-          <h1 id="quiz-title">{modeTitles[mode]}</h1>
+        {/* A mock exam shows which one it is and which part; otherwise the
+            names are kept for assistive technology (the h1 names the view) and
+            the exercise speaks for itself on screen. */}
+        <div className={examPlan ? "exam-heading" : "sr-only"}>
+          <p className={examPlan ? "eyebrow" : undefined} dir="auto">
+            {list.title}
+          </p>
+          <h1 id="quiz-title">{examPlan?.title ?? modeTitles[mode]}</h1>
+          {showsParts && part ? (
+            <p className="exam-part">
+              Partie {partIndex + 1} sur {examPlan?.sections.length} · {part.label}
+            </p>
+          ) : null}
         </div>
         <div className="study-meta">
           {timeLeft !== null ? (
             // role="timer" is implicitly aria-live="off": the per-second text
             // is not read out. The polite region below speaks twice instead.
             <span
-              className={cx("exam-timer", isUrgent(timeLeft) && "exam-timer-urgent")}
+              className={cx(
+                "exam-timer",
+                !paused && isUrgent(timeLeft) && "exam-timer-urgent",
+                paused && "exam-timer-paused"
+              )}
               role="timer"
               aria-label={`Temps restant : ${formatCountdown(timeLeft)}`}
             >
@@ -1038,6 +1200,17 @@ export function QuizRunner({
           <span className="study-count">
             {index + 1} / {questions.length}
           </span>
+          {examPlan && !paused ? (
+            <Button
+              variant="secondary"
+              size="sm"
+              icon={<Pause size={16} />}
+              onClick={pauseExam}
+              className="exam-pause-button"
+            >
+              <span className="exam-pause-label">Pause</span>
+            </Button>
+          ) : null}
         </div>
       </header>
 
@@ -1059,172 +1232,253 @@ export function QuizRunner({
         {liveAnnouncement}
       </p>
 
-      <form className="question-card" onSubmit={handleSubmit}>
-        {current.retry ? (
-          <p className="quiz-retry-badge">
-            <RotateCcw size={14} aria-hidden="true" />
-            À revoir — nouvel essai
-          </p>
-        ) : null}
-        <p className="eyebrow">
-          {current.isCloze
-            ? "Complète la phrase"
-            : current.isRestatement
-              ? "Choisis la phrase de même sens"
-              : current.type === "choice"
-                ? sessionDirection === "reverse"
-                  ? "Choisis le mot"
-                  : "Choisis la traduction"
-                : sessionDirection === "reverse"
-                  ? "Tape le mot"
-                  : "Tape la traduction"}
-        </p>
-        <div className="quiz-prompt">
-          <h2
-            className={cx(
-              current.isCloze && "cloze-prompt",
-              current.isRestatement && "restatement-prompt"
-            )}
-            dir="auto"
-          >
-            {current.prompt}
-          </h2>
-          {speechVersion > 0 && promptLang && canSpeak(promptLang) ? (
-            <IconButton
-              label={`Écouter « ${current.prompt} »`}
-              onClick={() => speak(current.prompt, promptLang)}
-            >
-              <Volume2 size={17} />
-            </IconButton>
-          ) : null}
-        </div>
-
-        {current.type === "choice" ? (
-          // A radiogroup, not a group of toggles: exactly one answer can be
-          // chosen. That also makes the whole set one Tab stop, with arrow
-          // keys moving between options, instead of four separate stops.
-          <div
-            className={cx(
-              "choice-grid",
-              current.isRestatement && "choice-grid-sentences"
-            )}
-            role="radiogroup"
-            aria-label="Réponses proposées"
-          >
-            {current.options?.map((option, optionIndex) => {
-              const selected = selectedAnswer === option;
-              // Roving tabindex: the selected option is the group's entry
-              // point, falling back to the first when nothing is chosen yet.
-              const isTabStop = selectedAnswer ? selected : optionIndex === 0;
-
-              return (
-                <button
-                  key={option}
-                  type="button"
-                  role="radio"
-                  aria-checked={selected}
-                  dir="auto"
-                  tabIndex={isTabStop ? 0 : -1}
-                  className={cx(
-                    "choice-option",
-                    selected && "choice-option-selected",
-                    answered && option === current.answer && "choice-option-correct",
-                    answered &&
-                      selected &&
-                      option !== current.answer &&
-                      "choice-option-wrong"
-                  )}
-                  disabled={answered}
-                  onKeyDown={(event) => moveChoiceFocus(event, optionIndex)}
-                  onClick={() =>
-                    setSessionState((value) => ({
-                      ...value,
-                      selectedAnswer: option
-                    }))
-                  }
-                >
-                  <Circle size={15} aria-hidden="true" />
-                  {option}
-                </button>
-              );
-            })}
-          </div>
-        ) : (
-          <label className="field quiz-answer" htmlFor="written-answer">
-            <span>Réponse</span>
-            <input
-              id="written-answer"
-              value={typedAnswer}
-              disabled={answered}
-              autoComplete="off"
-              onChange={(event) =>
-                setSessionState((value) => ({
-                  ...value,
-                  typedAnswer: event.target.value
-                }))
-              }
-            />
-          </label>
-        )}
-
-        {feedback ? (
-          <div
-            className={cx(
-              "answer-feedback",
-              feedback.isCorrect ? "correct" : "wrong",
-              feedback.dontKnow && "dont-know"
-            )}
-          >
-            {feedback.isCorrect ? (
-              <CheckCircle2 size={18} aria-hidden="true" />
-            ) : feedback.dontKnow ? (
-              <CircleHelp size={18} aria-hidden="true" />
-            ) : (
-              <XCircle size={18} aria-hidden="true" />
-            )}
-            <span className="answer-feedback-text">
-              <span>
-                {feedback.isCorrect ? "Correct" : `Réponse : ${feedback.correctAnswer}`}
-              </span>
-              {dontKnowNote ? (
-                <span className="answer-feedback-note">{dontKnowNote}</span>
-              ) : null}
-            </span>
-          </div>
-        ) : null}
-
-        {wordDiff ? <AnswerWordDiff entries={wordDiff} /> : null}
-
-        <div className="quiz-actions">
-          {!answered ? (
+      {examPlan && paused ? (
+        <div className="question-card exam-paused">
+          <Mascot size={64} mood={betweenParts ? "happy" : "neutral"} />
+          {betweenParts && part ? (
             <>
-              {/* Before « Valider » in the DOM so it is not the button Enter
-                  lands on; type="button" keeps Enter in the field submitting. */}
-              <Button type="button" variant="outline" onClick={handleDontKnow}>
-                Je ne sais pas
-              </Button>
-              <Button type="submit" disabled={!canSubmit}>
-                Valider
-              </Button>
+              <p className="eyebrow">
+                Partie {partIndex + 1} sur {examPlan.sections.length}
+              </p>
+              <h2>{part.label}</h2>
+              <p className="muted">
+                {part.count} {part.count <= 1 ? "question" : "questions"} ·{" "}
+                {formatExamDuration(part.seconds)}. Le chrono de cette partie
+                démarre quand tu commences.
+              </p>
             </>
           ) : (
             <>
-              {canMarkRight ? (
-                <Button
-                  type="button"
-                  variant="secondary"
-                  onClick={markCurrentAnswerCorrect}
-                >
-                  J&apos;avais raison
-                </Button>
-              ) : null}
-              <Button type="button" onClick={handleNext}>
-                {index === questions.length - 1 && !queuesRetry ? "Terminer" : "Suivant"}
-              </Button>
+              <h2>Examen en pause</h2>
+              <p className="muted">
+                Le chrono est arrêté
+                {showsParts ? " sur cette partie" : ""} : il reste{" "}
+                {formatCountdown(pausedRemaining ?? 0)}. La question reste
+                cachée jusqu’à la reprise.
+              </p>
             </>
           )}
+          <div className="quiz-actions">
+            <Button
+              type="button"
+              variant="ghost"
+              icon={<Square size={15} />}
+              onClick={() => setConfirmingStop(true)}
+            >
+              Arrêter l’examen
+            </Button>
+            <Button type="button" icon={<Play size={16} />} onClick={resumeExam}>
+              {betweenParts ? "Commencer la partie" : "Reprendre"}
+            </Button>
+          </div>
         </div>
-      </form>
+      ) : (
+        <form className="question-card" onSubmit={handleSubmit}>
+          {current.retry ? (
+            <p className="quiz-retry-badge">
+              <RotateCcw size={14} aria-hidden="true" />
+              À revoir — nouvel essai
+            </p>
+          ) : null}
+          <p className="eyebrow">
+            {current.isCloze
+              ? "Complète la phrase"
+              : current.isRestatement
+                ? "Choisis la phrase de même sens"
+                : current.type === "choice"
+                  ? sessionDirection === "reverse"
+                    ? "Choisis le mot"
+                    : "Choisis la traduction"
+                  : sessionDirection === "reverse"
+                    ? "Tape le mot"
+                    : "Tape la traduction"}
+          </p>
+          <div className="quiz-prompt">
+            <h2
+              className={cx(
+                current.isCloze && "cloze-prompt",
+                current.isRestatement && "restatement-prompt"
+              )}
+              dir="auto"
+            >
+              {current.prompt}
+            </h2>
+            {speechVersion > 0 && promptLang && canSpeak(promptLang) ? (
+              <IconButton
+                label={`Écouter « ${current.prompt} »`}
+                onClick={() => speak(current.prompt, promptLang)}
+              >
+                <Volume2 size={17} />
+              </IconButton>
+            ) : null}
+          </div>
+
+          {current.type === "choice" ? (
+            // A radiogroup, not a group of toggles: exactly one answer can be
+            // chosen. That also makes the whole set one Tab stop, with arrow
+            // keys moving between options, instead of four separate stops.
+            <div
+              className={cx(
+                "choice-grid",
+                current.isRestatement && "choice-grid-sentences"
+              )}
+              role="radiogroup"
+              aria-label="Réponses proposées"
+            >
+              {current.options?.map((option, optionIndex) => {
+                const selected = selectedAnswer === option;
+                // Roving tabindex: the selected option is the group's entry
+                // point, falling back to the first when nothing is chosen yet.
+                const isTabStop = selectedAnswer ? selected : optionIndex === 0;
+
+                return (
+                  <button
+                    key={option}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    dir="auto"
+                    tabIndex={isTabStop ? 0 : -1}
+                    className={cx(
+                      "choice-option",
+                      selected && "choice-option-selected",
+                      !blind && answered && option === current.answer && "choice-option-correct",
+                      !blind &&
+                        answered &&
+                        selected &&
+                        option !== current.answer &&
+                        "choice-option-wrong"
+                    )}
+                    disabled={answered}
+                    onKeyDown={(event) => moveChoiceFocus(event, optionIndex)}
+                    onClick={() =>
+                      setSessionState((value) => ({
+                        ...value,
+                        selectedAnswer: option
+                      }))
+                    }
+                  >
+                    <Circle size={15} aria-hidden="true" />
+                    {option}
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <label className="field quiz-answer" htmlFor="written-answer">
+              <span>Réponse</span>
+              <input
+                id="written-answer"
+                value={typedAnswer}
+                disabled={answered}
+                autoComplete="off"
+                onChange={(event) =>
+                  setSessionState((value) => ({
+                    ...value,
+                    typedAnswer: event.target.value
+                  }))
+                }
+              />
+            </label>
+          )}
+
+          {feedback && !blind ? (
+            <div
+              className={cx(
+                "answer-feedback",
+                feedback.isCorrect ? "correct" : "wrong",
+                feedback.dontKnow && "dont-know"
+              )}
+            >
+              <Mascot
+                size={40}
+                mood={feedback.isCorrect ? "happy" : feedback.dontKnow ? "neutral" : "oops"}
+              />
+              <span className="answer-feedback-text">
+                <span>
+                  {feedback.isCorrect ? "Correct" : `Réponse : ${feedback.correctAnswer}`}
+                </span>
+                {dontKnowNote ? (
+                  <span className="answer-feedback-note">{dontKnowNote}</span>
+                ) : null}
+              </span>
+            </div>
+          ) : null}
+
+          {wordDiff && !blind ? <AnswerWordDiff entries={wordDiff} /> : null}
+
+          <div className="quiz-actions">
+            {!answered ? (
+              <>
+                {/* Before « Valider » in the DOM so it is not the button Enter
+                    lands on; type="button" keeps Enter in the field submitting.
+                    Not in a mock exam: the real one has no such button. */}
+                {examPlan ? null : (
+                  <Button type="button" variant="outline" onClick={handleDontKnow}>
+                    Je ne sais pas
+                  </Button>
+                )}
+                <Button type="submit" disabled={!canSubmit}>
+                  Valider
+                </Button>
+              </>
+            ) : (
+              <>
+                {canMarkRight ? (
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    onClick={markCurrentAnswerCorrect}
+                  >
+                    J&apos;avais raison
+                  </Button>
+                ) : null}
+                <Button type="button" onClick={handleNext}>
+                  {index === questions.length - 1 && !queuesRetry ? "Terminer" : "Suivant"}
+                </Button>
+              </>
+            )}
+          </div>
+          {examPlan ? (
+            <button
+              type="button"
+              className="exam-stop-link"
+              onClick={() => setConfirmingStop(true)}
+            >
+              Arrêter l’examen
+            </button>
+          ) : null}
+        </form>
+      )}
+
+      {examPlan ? (
+        <Modal
+          open={confirmingStop}
+          title="Arrêter l’examen ?"
+          onClose={() => setConfirmingStop(false)}
+          footer={
+            <>
+              <Button variant="secondary" onClick={() => setConfirmingStop(false)}>
+                Continuer l’examen
+              </Button>
+              <Button variant="danger" onClick={stopExam}>
+                Arrêter et voir le résultat
+              </Button>
+            </>
+          }
+        >
+          <p>
+            Tes réponses sont corrigées tout de suite.{" "}
+            {unansweredCount > 0
+              ? `${unansweredCount} ${
+                  unansweredCount <= 1
+                    ? "question sans réponse comptera"
+                    : "questions sans réponse compteront"
+                } comme ${unansweredCount <= 1 ? "fausse" : "fausses"}.`
+              : ""}
+          </p>
+        </Modal>
+      ) : null}
 
       {canAbandon ? (
         <Modal
@@ -1243,9 +1497,8 @@ export function QuizRunner({
           }
         >
           <p className="exam-quit-lead">
-            {mode === "mock-exam"
-              ? "Ta progression dans cet examen sera perdue et aucune note ne sera calculée."
-              : "La série s’arrête ici et ne sera pas notée. Les réponses déjà validées restent comptées dans tes révisions."}
+            La série s’arrête ici et ne sera pas notée. Les réponses déjà
+            validées restent comptées dans tes révisions.
           </p>
           <p className="exam-quit-hint">Le chrono continue de tourner pendant ce temps.</p>
         </Modal>

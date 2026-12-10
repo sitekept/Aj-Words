@@ -33,7 +33,7 @@ export default function AppError({
   }, []);
 
   useEffect(() => {
-    console.error("AJ Words a rencontré une erreur :", error);
+    console.error("Mila a rencontré une erreur :", error);
   }, [error]);
 
   const exportRawLists = () => {
@@ -76,7 +76,7 @@ export default function AppError({
         <p className="eyebrow">
           <AlertTriangle size={15} aria-hidden="true" /> Une erreur est survenue
         </p>
-        <h1>AJ Words s&rsquo;est arrêté net</h1>
+        <h1>Mila s&rsquo;est arrêté net</h1>
         <p>
           {canEditLibrary ? (
             <>

@@ -18,12 +18,12 @@ export const RETRY_GAP = 3;
 export const MAX_RETRIES_PER_ITEM = 2;
 
 /**
- * Practice modes retry missed cards. « Me tester », « Chrono examen » and
- * « Examen de test » are graded like the real thing (no « J'avais raison »
- * either), and the two exams have a fixed length and time budget.
+ * Practice modes retry missed cards. « Me tester » and « Chrono examen » (the
+ * mock exams included) are graded like the real thing (no « J'avais raison »
+ * either), and the exams have a fixed length and time budget.
  */
 export const retriesMissedCards = (mode: QuizMode): boolean =>
-  mode !== "test" && mode !== "exam" && mode !== "mock-exam";
+  mode !== "test" && mode !== "exam";
 
 export interface RetryableQuestion {
   itemId: string;

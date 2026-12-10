@@ -1,12 +1,5 @@
-import {
-  ArrowLeftRight,
-  BookOpen,
-  ChevronRight,
-  Pencil,
-  Plus,
-  Timer,
-  Trash2
-} from "lucide-react";
+import { ArrowLeftRight, ArrowRight, BookOpen, Pencil, Plus, Timer, Trash2 } from "lucide-react";
+import { Mascot } from "@/components/Mascot";
 import { ProgressSummary } from "@/components/ProgressSummary";
 import { countDue } from "@/lib/srs";
 import { Button, IconButton, cx } from "@/components/ui";
@@ -14,7 +7,9 @@ import { EXAMS, groupListsByExam, isExamId, type ExamId } from "@/lib/exams";
 import { LIST_SECTION_INFO, groupListsBySection } from "@/lib/list-sections";
 import { groupListsByCourse } from "@/lib/courses";
 import { UI_LOCALE } from "@/lib/formatting";
-import { MOCK_SCORE_MAX, mockExamLabel } from "@/lib/mock-exam";
+import { getProgress } from "@/lib/vocabulary-storage";
+import type { MockExamRun } from "@/lib/mock-exams";
+import type { MockExamResult } from "@/lib/mock-exam-results";
 import type { WordList } from "@/types/vocabulary";
 
 interface ListLibraryProps {
@@ -32,28 +27,30 @@ interface ListLibraryProps {
    */
   exam: ExamId | null;
   lists: WordList[];
-  /**
-   * The chosen exam's « Examen de test », as one draw of it measures: shown
-   * above the sections in both builds (it adds no content, so it is no
-   * authoring path). Null hides it: no exam chosen, or no bundled card.
-   */
-  mockExam: MockExamSummary | null;
   selectedListId: string | null;
   onCreate: () => void;
   onDelete: (listId: string) => void;
   onEdit: (list: WordList) => void;
   onSelect: (listId: string) => void;
   onChangeExam: () => void;
-  onStartMockExam: (exam: ExamId) => void;
+  /** The chosen exam's mock exams (lib/mock-exams.ts), shown first. */
+  mockExams?: MockExamCard[];
+  onStartMock?: (run: MockExamRun) => void;
 }
 
-export interface MockExamSummary {
-  exam: ExamId;
+/** What a mock exam's card shows (built by VocabularyApp). */
+export interface MockExamCard {
+  id: string;
+  run: MockExamRun;
+  title: string;
   questionCount: number;
-  durationMs: number;
+  duration: string;
+  /** A run whose clock is still going. */
+  inProgress: boolean;
+  /** Paused with « Pause » or « Retour », or waiting for its next part. */
+  paused: boolean;
+  lastResult: MockExamResult | null;
 }
-
-const MOCK_EXAM_DESCRIPTION_ID = "mock-exam-description";
 
 /** Focus target after an exam is chosen (VocabularyApp). */
 export const LIBRARY_HEADING_ID = "library-title";
@@ -155,14 +152,14 @@ export function ListLibrary({
   canEdit,
   exam,
   lists,
-  mockExam,
   selectedListId,
   onCreate,
   onDelete,
   onEdit,
   onSelect,
   onChangeExam,
-  onStartMockExam
+  mockExams = [],
+  onStartMock
 }: ListLibraryProps) {
   const now = new Date().toISOString();
 
@@ -175,6 +172,18 @@ export function ListLibrary({
     groups[0].key === PERSONAL_GROUP_KEY &&
     !groups[0].courses
   );
+
+  // The greeting counts what the cards' « à revoir » badges count (countDue),
+  // over the lists on screen, and points at the first of them, in display
+  // order, that has something due — so it starts with « Mots » rather than
+  // with whichever list happens to be biggest.
+  const shownLists = groups.flatMap((group) => group.lists);
+  const dueByList = shownLists.map((list) => ({
+    list,
+    due: countDue(list.items, now)
+  }));
+  const totalDue = dueByList.reduce((sum, entry) => sum + entry.due, 0);
+  const nextList = dueByList.find((entry) => entry.due > 0)?.list ?? null;
 
   const renderCard = (list: WordList) => (
     <article
@@ -189,9 +198,7 @@ export function ListLibrary({
         className="list-card-main"
         onClick={() => onSelect(list.id)}
       >
-        <span className="list-icon" aria-hidden="true">
-          <BookOpen size={19} />
-        </span>
+        <ListRing items={list.items} />
         <span>
           <strong dir="auto">{list.title}</strong>
           <small>
@@ -250,6 +257,36 @@ export function ListLibrary({
         ) : null}
       </div>
 
+      {shownLists.length ? (
+        <div className="library-greeting">
+          <Mascot size={64} mood={totalDue ? "neutral" : "happy"} />
+          <div className="library-greeting-copy">
+            <p className="library-greeting-title">Bonjour&nbsp;!</p>
+            {nextList ? (
+              <>
+                <p>
+                  {totalDue <= 1
+                    ? "1 mot t’attend aujourd’hui."
+                    : `${totalDue} mots t’attendent aujourd’hui.`}
+                </p>
+                <p className="library-greeting-next">
+                  Pour commencer&nbsp;: <strong dir="auto">{nextList.title}</strong>
+                </p>
+                <Button
+                  className="library-greeting-button"
+                  icon={<ArrowRight size={18} />}
+                  onClick={() => onSelect(nextList.id)}
+                >
+                  Commencer
+                </Button>
+              </>
+            ) : (
+              <p>Tout est à jour pour aujourd’hui. Reviens demain&nbsp;!</p>
+            )}
+          </div>
+        </div>
+      ) : null}
+
       <div className="exam-current">
         <p>
           <span className="exam-current-label">Examen</span>{" "}
@@ -265,30 +302,43 @@ export function ListLibrary({
         </Button>
       </div>
 
-      {mockExam && mockExam.exam === exam ? (
-        // Named by its title alone (« Examen de test — AMIRNET »); the length,
-        // time and scale are its description.
-        <button
-          type="button"
-          className="mock-exam-entry"
-          aria-label={mockExamLabel(mockExam.exam)}
-          aria-describedby={MOCK_EXAM_DESCRIPTION_ID}
-          onClick={() => onStartMockExam(mockExam.exam)}
-        >
-          <span className="mock-exam-entry-icon" aria-hidden="true">
-            <Timer size={22} />
-          </span>
-          <span className="mock-exam-entry-text">
-            <strong>Examen de test</strong>
-            <small id={MOCK_EXAM_DESCRIPTION_ID}>
-              {mockExam.questionCount} questions tirées de toutes les listes{" "}
-              {mockExam.exam.toUpperCase()} ·{" "}
-              {Math.max(1, Math.round(mockExam.durationMs / 60_000))} min · note
-              estimée sur {MOCK_SCORE_MAX}
-            </small>
-          </span>
-          <ChevronRight className="mock-exam-entry-arrow" size={20} aria-hidden="true" />
-        </button>
+      {mockExams.length && onStartMock ? (
+        <section className="mock-exams" aria-labelledby="library-section-mocks">
+          <h3 className="mock-exams-title" id="library-section-mocks">
+            Examens blancs
+          </h3>
+          <p className="library-section-description">
+            Au format officiel, chronométrés, corrigés à la fin.
+          </p>
+          <div className="mock-grid">
+            {mockExams.map((mock) => (
+              <button
+                type="button"
+                key={mock.id}
+                className={cx("mock-card", mock.run === "complet" && "mock-card-full")}
+                onClick={() => onStartMock(mock.run)}
+              >
+                <span className="mock-card-icon" aria-hidden="true">
+                  <Timer size={18} />
+                </span>
+                <span className="mock-card-title">{mock.title}</span>
+                <span className="mock-card-meta">
+                  {mock.questionCount}{" "}
+                  {mock.questionCount <= 1 ? "question" : "questions"} · {mock.duration}
+                </span>
+                {mock.inProgress ? (
+                  <span className="mock-card-status mock-card-status-live">
+                    {mock.paused ? "En pause" : "En cours"}
+                  </span>
+                ) : mock.lastResult ? (
+                  <span className="mock-card-status">
+                    Dernier&nbsp;: {mock.lastResult.correct}/{mock.lastResult.total}
+                  </span>
+                ) : null}
+              </button>
+            ))}
+          </div>
+        </section>
       ) : null}
 
       {groups.length ? (
@@ -377,5 +427,26 @@ export function ListLibrary({
         </div>
       )}
     </section>
+  );
+}
+
+/**
+ * Share of mastered words as a ring, in place of the old book icon. Purely
+ * visual: the card's progress summary already gives the counts in text.
+ */
+function ListRing({ items }: { items: WordList["items"] }) {
+  const progress = getProgress(items);
+  const percent = progress.total
+    ? Math.round((progress.mastered / progress.total) * 100)
+    : 0;
+
+  return (
+    <span
+      className="list-ring"
+      aria-hidden="true"
+      style={{ ["--ring" as string]: `${percent * 3.6}deg` }}
+    >
+      <span>{percent}%</span>
+    </span>
   );
 }

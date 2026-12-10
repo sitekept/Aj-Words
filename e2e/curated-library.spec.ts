@@ -311,42 +311,15 @@ test("local lists left by an earlier build stay stored but out of sight", async 
   expect(stillStored).toBe(true);
 });
 
-// « Examen de test » ships in this build too: it adds no content (it only
-// draws from the bundle) and saves nothing. The full run is covered by
-// mock-exam.spec.ts in the authoring pass; this checks the entry is here and
-// that a run leaves storage byte for byte as it found it.
-test("the mock exam is offered and leaves storage untouched", async ({ page }) => {
+// The mock exams ship in this build too: they add no content (they only
+// draw from the bundle). The full runs are covered by mock-exams.spec.ts in
+// the authoring pass; this checks they are offered and start.
+test("the mock exams are offered and start", async ({ page }) => {
   await gotoHome(page);
-  const snapshot = () =>
-    page.evaluate(() => {
-      const entries: Record<string, string | null> = {};
-      for (let index = 0; index < window.localStorage.length; index += 1) {
-        const key = window.localStorage.key(index)!;
-        entries[key] = window.localStorage.getItem(key);
-      }
-      return entries;
-    });
-  const before = await snapshot();
-
-  const entry = page.getByRole("button", {
-    name: "Examen de test — AMIRNET",
-    exact: true
-  });
-  await expect(entry).toContainText("20 questions tirées de toutes les listes AMIRNET");
-  await entry.click();
-  await expect(page.locator(".study-count")).toHaveText("1 / 20");
-
-  await page.getByRole("button", { name: "Je ne sais pas", exact: true }).click();
-  await expect(page.locator(".answer-feedback")).toContainText("Réponse :");
-  await page.getByRole("button", { name: "Suivant" }).click();
-  await expect(page.locator(".study-count")).toHaveText("2 / 20");
-
+  await expect(page.locator(".mock-exams-title")).toContainText("Examens blancs");
+  await page.locator(".mock-card").filter({ hasText: "Examen blanc 1" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: /l’examen$/ }).click();
+  await expect(page.locator(".study-count")).toHaveText("1 / 18");
   await page.getByRole("button", { name: "Quitter l'exercice", exact: true }).click();
-  // A mock exam is never saved, so even the ✕ asks first.
-  await page
-    .getByRole("dialog", { name: "Quitter l'examen ?" })
-    .getByRole("button", { name: "Quitter", exact: true })
-    .click();
   await expect(page.getByRole("heading", { name: "Listes de mots" })).toBeVisible();
-  expect(await snapshot()).toEqual(before);
 });

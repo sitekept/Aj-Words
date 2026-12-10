@@ -9,8 +9,7 @@ test("recognizes supported quiz modes and rejects the removed daily review", () 
     "mixed",
     "test",
     "full-review",
-    "exam",
-    "mock-exam"
+    "exam"
   ]);
   assert.equal(isQuizMode("review-due"), false);
   assert.equal(normalizeQuizMode("review-due"), "test");
@@ -27,7 +26,7 @@ test("the timed exam mode is a persisted, valid mode", () => {
   assert.equal(normalizeQuizMode("exam", "written"), "exam");
 });
 
-test("the mock exam is a valid mode", () => {
-  assert.equal(isQuizMode("mock-exam"), true);
-  assert.equal(normalizeQuizMode("mock-exam", "written"), "mock-exam");
+test("the short-lived « mock-exam » mode is gone (it was never stored)", () => {
+  assert.equal(isQuizMode("mock-exam"), false);
+  assert.equal(normalizeQuizMode("mock-exam", "written"), "written");
 });
