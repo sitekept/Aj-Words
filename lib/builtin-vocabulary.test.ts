@@ -202,17 +202,30 @@ test("every card of a restatement list is restatement-shaped", () => {
   }
 });
 
-test("every bundled list has a valid exam id", () => {
+test("every bundled list has a valid exam id, or null for a personal list", () => {
   // lib/builtin-vocabulary.ts drops an unknown exam silently (the library then
-  // files the list under « Mes listes »), so a typo in the data file would
-  // quietly mis-group a list instead of failing. The bundle is exam content
-  // only, so the field is required.
+  // files the list under « Listes personnalisées »), so a typo in the data file
+  // would quietly mis-group a list instead of failing. The key is therefore
+  // required: an exam id, or an explicit `null` for a personal list (course
+  // terms, formulas… — no exam, shown whatever exam the student chose).
   for (const entry of entries()) {
     assert.ok(
-      isExamId(entry.exam),
-      `${String(entry.id)} has a missing or unknown exam "${String(entry.exam)}"`
+      "exam" in entry,
+      `${String(entry.id)} has no "exam" key (use null for a personal list)`
+    );
+    assert.ok(
+      entry.exam === null || isExamId(entry.exam),
+      `${String(entry.id)} has an unknown exam "${String(entry.exam)}"`
     );
   }
+});
+
+test("« Mots ilan Berenstein » is a personal list, not YAEL content", () => {
+  // Geometry vocabulary of the Bar-Ilan mechina: filed under YAEL it was drawn
+  // into the YAEL « Examen de test » and hidden from AMIRNET students.
+  const ilan = entries().find((entry) => entry.id === "yael-mots-ilan-berenstein");
+  assert.ok(ilan, "the Ilan Berenstein list is still bundled under its id");
+  assert.equal(ilan.exam, null);
 });
 
 type Term = { word: string; translation: string };

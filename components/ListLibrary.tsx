@@ -25,8 +25,9 @@ interface ListLibraryProps {
   canEdit: boolean;
   /**
    * The exam chosen on the welcome screen (lib/exam-choice.ts). Its lists are
-   * shown by section; lists without an exam (« Mes listes ») always show, so
-   * the maintainer can still author. `null` falls back to one group per exam.
+   * shown by section; lists without an exam (« Listes personnalisées »:
+   * bundled personal lists and the ones created in the app) always show.
+   * `null` falls back to one group per exam.
    */
   exam: ExamId | null;
   lists: WordList[];
@@ -56,6 +57,8 @@ const MOCK_EXAM_DESCRIPTION_ID = "mock-exam-description";
 /** Focus target after an exam is chosen (VocabularyApp). */
 export const LIBRARY_HEADING_ID = "library-title";
 
+const PERSONAL_GROUP_KEY = "personal";
+
 interface LibraryGroup {
   key: string;
   title: string;
@@ -65,16 +68,26 @@ interface LibraryGroup {
 
 /**
  * With an exam: its lists by section (LIST_SECTIONS order, empty sections
- * omitted), then « Mes listes ». Lists of the other exam are out of sight.
- * Without one: one group per exam, then « Mes listes ».
+ * omitted), then « Listes personnalisées ». Lists of the other exam are out of
+ * sight. Without one: one group per exam, then « Listes personnalisées ».
  */
 const buildGroups = (
   lists: WordList[],
   exam: ExamId | null
 ): LibraryGroup[] => {
-  const localLists = lists.filter((list) => !isExamId(list.exam));
-  const local: LibraryGroup[] = localLists.length
-    ? [{ key: "local", title: "Mes listes", lists: localLists }]
+  // Every list without an exam: personal lists shipped in the bundle (course
+  // terms, formulas…) and the ones created in the app, whatever the exam.
+  const personalLists = lists.filter((list) => !isExamId(list.exam));
+  const personal: LibraryGroup[] = personalLists.length
+    ? [
+        {
+          key: PERSONAL_GROUP_KEY,
+          title: "Listes personnalisées",
+          description:
+            "Tes cours, tes termes, tes formules : tout ce que tu veux apprendre en plus.",
+          lists: personalLists
+        }
+      ]
     : [];
 
   if (!exam) {
@@ -84,7 +97,7 @@ const buildGroups = (
           ? [{ key: group.exam, title: EXAMS[group.exam].label, lists: group.lists }]
           : []
       ),
-      ...local
+      ...personal
     ];
   }
 
@@ -101,7 +114,7 @@ const buildGroups = (
       : { key: "other", title: "Autres listes", lists: group.lists }
   );
 
-  return [...sectionGroups, ...local];
+  return [...sectionGroups, ...personal];
 };
 
 const formatDate = (value: string) =>
@@ -125,10 +138,12 @@ export function ListLibrary({
 }: ListLibraryProps) {
   const now = new Date().toISOString();
 
-  // A lone « Mes listes » group needs no heading: it keeps the flat look of a
-  // library with no exam list.
+  // A lone « Listes personnalisées » group needs no heading: it keeps the flat
+  // look of a library with no exam list.
   const groups = buildGroups(lists, exam);
-  const showHeadings = !(groups.length === 1 && groups[0].key === "local");
+  const showHeadings = !(
+    groups.length === 1 && groups[0].key === PERSONAL_GROUP_KEY
+  );
 
   const renderCard = (list: WordList) => (
     <article

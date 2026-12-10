@@ -21,8 +21,12 @@ interface BuiltinVocabularyEntry {
   id: string;
   title: string;
   language?: string;
-  /** Validated with `normalizeExamId`; an unknown value is dropped, like the file's other lenient fields. */
-  exam?: string;
+  /**
+   * Validated with `normalizeExamId`; an unknown value is dropped, like the
+   * file's other lenient fields. `null` is a personal list (« Listes
+   * personnalisées »): no exam, shown whatever exam the student chose.
+   */
+  exam?: string | null;
   /** Validated with `normalizeListSection`, like `exam`. */
   section?: string;
   source?: string;

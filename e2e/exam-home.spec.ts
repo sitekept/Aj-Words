@@ -78,7 +78,9 @@ test("choosing an exam shows its lists by section, and survives a reload", async
     "Mots",
     "Connecteurs",
     "Phrases à compléter",
-    "Reformulation"
+    "Reformulation",
+    // Lists without an exam, whatever the exam: the bundled personal list.
+    "Listes personnalisées"
   ]);
   await expect(
     page.getByText("Les mots de liaison : opposition, cause, condition…")
@@ -132,7 +134,9 @@ test("« Changer d'examen » switches to the other exam", async ({ page }) => {
     "Mots",
     "Connecteurs",
     "Phrases à compléter",
-    "Reformulation"
+    "Reformulation",
+    // Lists without an exam, whatever the exam: the bundled personal list.
+    "Listes personnalisées"
   ]);
   await expect(listCard(page, "YAEL — Connecteurs (מילות קישור)")).toBeVisible();
   await expect(listCard(page, "YAEL — Verbes et prépositions")).toBeVisible();
@@ -197,7 +201,7 @@ test("a link to a list skips the welcome screen on a first visit", async ({
   expect(await storedExam(page)).toBe("amirnet");
 });
 
-test("local lists stay in « Mes listes » whatever the exam", async ({
+test("local lists stay in « Listes personnalisées » whatever the exam", async ({
   page
 }) => {
   await gotoHome(page);
@@ -206,16 +210,16 @@ test("local lists stay in « Mes listes » whatever the exam", async ({
   ]);
   await goHome(page);
 
-  await expect(sectionHeading(page, "Mes listes")).toBeVisible();
+  await expect(sectionHeading(page, "Listes personnalisées")).toBeVisible();
   await expect(listCard(page, "Ma liste perso")).toBeVisible();
 
   await page.getByRole("button", { name: "Changer d’examen" }).click();
   await examCard(page, "YAEL").click();
-  await expect(sectionHeading(page, "Mes listes")).toBeVisible();
+  await expect(sectionHeading(page, "Listes personnalisées")).toBeVisible();
   await expect(listCard(page, "Ma liste perso")).toBeVisible();
-  // « Mes listes » comes after the exam's sections.
+  // « Listes personnalisées » comes after the exam's sections.
   await expect(page.locator(".library-section-title").last()).toHaveText(
-    "Mes listes"
+    "Listes personnalisées"
   );
 });
 
@@ -246,13 +250,33 @@ test("the welcome screen explains how to install the app on a phone", async ({
   ).toContainText("Ajouter à l’écran d’accueil");
 });
 
-test("the YAEL library holds « Mots ilan Berenstein »", async ({ page }) => {
+test("« Mots ilan Berenstein » is a personal list, under both exams", async ({
+  page
+}) => {
   await page.goto("/");
-  await examCard(page, "YAEL").click();
+
+  for (const exam of ["AMIRNET", "YAEL"] as const) {
+    if (exam === "YAEL") {
+      await page.getByRole("button", { name: "Changer d’examen" }).click();
+    }
+    await examCard(page, exam).click();
+
+    const personal = page.locator(".library-section", {
+      has: sectionHeading(page, "Listes personnalisées")
+    });
+    await expect(personal).toBeVisible();
+    await expect(
+      personal.getByRole("button", { name: /^Mots ilan Berenstein/ })
+    ).toBeVisible();
+  }
 
   await listCard(page, "Mots ilan Berenstein").click();
   await expect(
     page.getByRole("heading", { name: "Mots ilan Berenstein" })
   ).toBeVisible();
   await expect(page.getByText("hypoténuse", { exact: true })).toBeVisible();
+  // No exam, so no « Chrono examen » on it.
+  await expect(
+    page.getByRole("button", { name: "Chrono examen", exact: true })
+  ).toHaveCount(0);
 });

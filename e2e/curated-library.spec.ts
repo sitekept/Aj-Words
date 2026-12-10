@@ -76,12 +76,14 @@ test("the library ships its lists and nothing can change them", async ({
   await gotoHome(page);
 
   // The bundled lists are there to study: the chosen exam's (gotoHome picks
-  // AMIRNET), by kind of exercise (lib/list-sections.ts labels).
+  // AMIRNET), by kind of exercise (lib/list-sections.ts labels), then the
+  // bundled personal lists.
   await expect(page.locator(".library-section-title")).toHaveText([
     "Mots",
     "Connecteurs",
     "Phrases à compléter",
-    "Reformulation"
+    "Reformulation",
+    "Listes personnalisées"
   ]);
   await expect(bundledCard(page)).toBeVisible();
   await expect(
@@ -99,12 +101,17 @@ test("the library ships its lists and nothing can change them", async ({
   await page.getByRole("button", { name: "Changer d’examen" }).click();
   await page.getByRole("button", { name: /^AMIRNET\b/ }).click();
   await expect(bundledCard(page)).toBeVisible();
-  // The retired starter list and the demo are gone, and « Mes listes » is
-  // absent: a curated install has no local lists.
+  // The retired starter list and the demo are gone: a curated install has no
+  // local lists. « Listes personnalisées » holds only the bundled personal list.
   await expect(
     page.getByRole("button", { name: /^Anglais › français/ })
   ).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Mes listes" })).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: "Listes personnalisées" })
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: /^Mots ilan Berenstein/ })
+  ).toBeVisible();
 
   // Nothing in the top bar adds or moves content. "Exporter" and "Importer" are
   // gone together: an export nobody can import back is a dead end, and import
@@ -266,7 +273,11 @@ test("local lists left by an earlier build stay stored but out of sight", async 
   await gotoHome(page);
   await expect(bundledCard(page)).toBeVisible();
   await expect(page.getByText("Liste restée d'un ancien essai")).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Mes listes" })).toHaveCount(0);
+  // « Listes personnalisées » shows the bundled personal list, never the
+  // leftover local one.
+  await expect(
+    page.getByRole("button", { name: /^Mots ilan Berenstein/ })
+  ).toBeVisible();
 
   // Opening it by URL shows nothing of it either.
   await page.goto("/?list=leftover-local-list");

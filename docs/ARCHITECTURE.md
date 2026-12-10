@@ -201,8 +201,9 @@ for stored lists), which omit the key when it is absent so a list without an exa
 round-trips unchanged.
 
 `groupListsByExam` splits lists into one group per exam (in `EXAM_IDS` order) followed by a
-« Mes listes » group; `ListLibrary` renders one section per group, and drops the headings
-when only « Mes listes » exists. The exam also gates the « Chrono examen » mode
+« Listes personnalisées » group (every list without an exam: bundled personal lists, which
+carry `"exam": null` in the data file, and lists created in the app); `ListLibrary` renders
+one section per group, and drops the headings when only « Listes personnalisées » exists. The exam also gates the « Chrono examen » mode
 ([§8](#8-quiz-engine)).
 
 **Bundle content.** AMIRNET: English → French with the Hebrew in `note` (six vocabulary
@@ -618,7 +619,7 @@ Still present, on purpose:
 | Component | Role |
 | --- | --- |
 | `VocabularyApp.tsx` | Top-level orchestrator: view state machine, list selection, SW registration, UI persistence. |
-| `ListLibrary.tsx` | Sidebar of list cards with inline progress and edit/delete actions, sectioned by exam then « Mes listes »; the « Examen de test » entry of the chosen exam above the sections. |
+| `ListLibrary.tsx` | Sidebar of list cards with inline progress and edit/delete actions, sectioned by exam then « Listes personnalisées »; the « Examen de test » entry of the chosen exam above the sections. |
 | `ListDetail.tsx` | Single-list view: words, progress summary, study launchers (« Chrono examen » on exam lists), test history. |
 | `FlashcardMode.tsx` | Swipe flashcard deck ([§9](#9-flashcards)). |
 | `QuizRunner.tsx` | Quiz engine UI and session logic ([§8](#8-quiz-engine)). |

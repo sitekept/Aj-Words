@@ -446,7 +446,7 @@ blockquote {
   gap: 12px;
 }
 
-/* Library sections: one per exam, then « Mes listes ». Each keeps the existing
+/* Library sections: one per exam, then « Listes personnalisées ». Each keeps the existing
    .list-grid inside; only the gap between sections and the heading are new. */
 .library-sections {
   display: grid;

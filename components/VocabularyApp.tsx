@@ -318,7 +318,7 @@ export function VocabularyApp() {
     (Boolean(selectedList) || Boolean(mockExam)) &&
     (view === "quiz" || view === "flashcards" || view === "score");
   // What the library shows for the chosen exam: its lists, plus the lists that
-  // belong to no exam (« Mes listes »), which the choice never hides.
+  // belong to no exam (« Listes personnalisées »), which the choice never hides.
   const libraryLists = exam
     ? visibleLists.filter(
         (list) => list.exam === exam || !isExamId(list.exam)

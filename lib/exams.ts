@@ -74,7 +74,7 @@ export const normalizeExamId = (value: unknown): ExamId | undefined =>
   isExamId(value) ? value : undefined;
 
 export interface ExamGroup<T> {
-  /** `null` is the « Mes listes » group: lists without an exam. */
+  /** `null` is the « Listes personnalisées » group: lists without an exam. */
   exam: ExamId | null;
   lists: T[];
 }
