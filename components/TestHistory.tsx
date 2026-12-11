@@ -1,4 +1,5 @@
 import { CheckCircle2, Eye, History } from "lucide-react";
+import { RichText } from "@/components/RichText";
 import { Button } from "@/components/ui";
 import { UI_LOCALE } from "@/lib/formatting";
 import { dueByDay, hardestWords, sessionSuccessSeries } from "@/lib/stats";
@@ -93,7 +94,9 @@ export function TestHistory({ entries, items, onReview }: TestHistoryProps) {
               <ul className="stats-chip-list" aria-label="Mots les plus souvent manqués">
                 {hardest.map(({ item, wrongCount }) => (
                   <li className="stats-chip" key={item.id}>
-                    <span dir="auto">{item.word}</span>
+                    <span dir="auto">
+                      <RichText text={item.word} />
+                    </span>
                     <span
                       className="stats-chip-count"
                       aria-label={`manqué ${wrongCount} fois`}

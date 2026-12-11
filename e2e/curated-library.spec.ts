@@ -102,17 +102,21 @@ test("the library ships its lists and nothing can change them", async ({
   await page.getByRole("button", { name: /^AMIRNET\b/ }).click();
   await expect(bundledCard(page)).toBeVisible();
   // The retired starter list and the demo are gone: a curated install has no
-  // local lists. « Listes personnalisées » holds only the bundled personal list.
+  // local lists. « Listes personnalisées » holds only the bundled personal
+  // lists.
   await expect(
     page.getByRole("button", { name: /^Anglais › français/ })
   ).toHaveCount(0);
   await expect(
     page.getByRole("heading", { name: "Listes personnalisées" })
   ).toBeVisible();
-  // Grouped by course, like in the authoring build.
-  await expect(
-    page.getByRole("heading", { level: 4, name: "Maths — mechina Bar-Ilan" })
-  ).toBeVisible();
+  // Grouped by course, like in the authoring build (French collation), and
+  // with no « Autres listes »: every bundled personal list has a course.
+  await expect(page.locator(".library-course-title")).toHaveText([
+    "Excel",
+    "Maths — mechina Bar-Ilan",
+    "Micro-économie"
+  ]);
   await expect(
     page.getByRole("button", { name: /^Mots ilan Berenstein/ })
   ).toBeVisible();

@@ -21,6 +21,7 @@
     "@fontsource-variable/nunito": "^5.3.1",
     "@supabase/supabase-js": "^2.110.8",
     "@vercel/analytics": "^2.0.1",
+    "katex": "^0.19.1",
     "lucide-react": "^1.14.0",
     "next": "^16.2.9",
     "qrcode-generator": "^1.5.2",

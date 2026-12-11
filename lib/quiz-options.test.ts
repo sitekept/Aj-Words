@@ -3,6 +3,7 @@ import { test } from "node:test";
 import {
   CHOICE_OPTION_COUNT,
   answerFor,
+  answerRequiresChoice,
   authoredDistractors,
   buildOptions,
   canUseChoice,
@@ -573,4 +574,111 @@ test("a candidate sharing a synonym with the answer is never a distractor", () =
 
   // And the other way round: the shorter answer never gets the longer list.
   assert.ok(!optionsFor(items, 1).includes("caractéristique, trait"));
+});
+
+// --- Rich answers (maths / code markup) -------------------------------------
+
+test("a marked-up answer draws marked-up distractors while they remain", () => {
+  const items = [
+    makeItem("1", "Coût marginal", "$MC(X) = TC(X) - TC(X-1)$"),
+    makeItem("2", "Coût moyen", "$AC(X) = TC(X) / X$"),
+    makeItem("3", "Profit", "$\\pi = TR - TC$"),
+    makeItem("4", "Compter", "`COUNTA`"),
+    makeItem("5", "Marge", "marge"),
+    makeItem("6", "Marché", "marché"),
+    makeItem("7", "Coût", "coût")
+  ];
+
+  for (let run = 0; run < 20; run += 1) {
+    const options = buildOptions(items[0], items, "forward");
+    assert.equal(options.length, CHOICE_OPTION_COUNT);
+    for (const plain of ["marge", "marché", "coût"]) {
+      assert.ok(!options.includes(plain), `${plain} is plain: drawn only last`);
+    }
+  }
+});
+
+test("a plain answer draws plain distractors while they remain", () => {
+  const items = [
+    makeItem("1", "Coût marginal", "coût marginal"),
+    makeItem("2", "Coût moyen", "coût moyen"),
+    makeItem("3", "Coût fixe", "coût fixe"),
+    makeItem("4", "Coût total", "coût total"),
+    makeItem("5", "Formule", "$c(x) = x^2$"),
+    makeItem("6", "Fonction", "`COÛT.MARGINAL`")
+  ];
+
+  for (let run = 0; run < 20; run += 1) {
+    const options = buildOptions(items[0], items, "forward");
+    assert.equal(options.length, CHOICE_OPTION_COUNT);
+    assert.ok(!options.includes("$c(x) = x^2$"));
+    assert.ok(!options.includes("`COÛT.MARGINAL`"));
+  }
+});
+
+test("markup demotion falls back so four options are still shown", () => {
+  const items = [
+    makeItem("1", "Coût marginal", "$MC = \\Delta TC$"),
+    makeItem("2", "Coût moyen", "$AC = TC / X$"),
+    makeItem("3", "Marge", "marge"),
+    makeItem("4", "Marché", "marché")
+  ];
+
+  const options = optionsFor(items, 0);
+  assert.equal(options.length, CHOICE_OPTION_COUNT);
+  assert.deepEqual(
+    [...options].sort(),
+    ["$AC = TC / X$", "$MC = \\Delta TC$", "marché", "marge"].sort()
+  );
+});
+
+test("a relation tag still outranks markup: same-relation formulas come last", () => {
+  const items = [
+    makeItem("1", "a", "$x + 1$", ["opposition"]),
+    makeItem("2", "b", "$x + 2$", ["opposition"]),
+    makeItem("3", "c", "plain c"),
+    makeItem("4", "d", "plain d"),
+    makeItem("5", "e", "plain e")
+  ];
+
+  const options = optionsFor(items, 0);
+  assert.ok(!options.includes("$x + 2$"));
+  assert.equal(options.length, CHOICE_OPTION_COUNT);
+});
+
+test("answerRequiresChoice: a marked-up graded side, or a restatement card", () => {
+  const formula = makeItem("1", "Coût marginal", "$MC(X) = TC(X) - TC(X-1)$");
+  assert.equal(answerRequiresChoice(formula, "forward"), true);
+  assert.equal(answerRequiresChoice(formula, "reverse"), false, "the plain word stays writable");
+
+  const code = makeItem("2", "`COUNTA`", "Compte les cellules non vides");
+  assert.equal(answerRequiresChoice(code, "reverse"), true);
+  assert.equal(answerRequiresChoice(code, "forward"), false);
+
+  const plain = makeItem("3", "cat", "chat");
+  assert.equal(answerRequiresChoice(plain, "forward"), false);
+  assert.equal(answerRequiresChoice(plain, "reverse"), false);
+
+  const dollars = makeItem("4", "price", "10 $");
+  assert.equal(answerRequiresChoice(dollars, "forward"), false, "a lone $ is not markup");
+
+  const restatement = makeItem("5", "Same meaning.", "Original.", undefined, ["A.", "B.", "C."]);
+  assert.equal(answerRequiresChoice(restatement, "forward"), true);
+});
+
+test("formulas differing only by case or by a comma are distinct options", () => {
+  const items = [
+    makeItem("a", "Écart-type", "$\\sigma$"),
+    makeItem("b", "Somme", "$\\Sigma$"),
+    makeItem("c", "Variable", "$X$"),
+    makeItem("d", "Réalisation", "$x$"),
+    makeItem("e", "Fonction de deux variables", "$f(x,y)$"),
+    makeItem("f", "Autre fonction", "$f(x,z)$")
+  ];
+  assert.equal(countDistinctAnswers(items, "forward"), 6);
+  const options = buildOptions(items[0], items, "forward", (values) => values);
+  assert.equal(options.length, 4);
+  assert.ok(options.includes("$\\Sigma$"), "Σ is not folded into σ");
+  const withComma = buildOptions(items[4], items, "forward", (values) => values);
+  assert.ok(withComma.includes("$f(x,z)$"), "a comma inside a formula is no synonym separator");
 });

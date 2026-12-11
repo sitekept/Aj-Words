@@ -246,9 +246,13 @@ test("« Listes personnalisées » is split by course", async ({ page }) => {
     has: sectionHeading(page, "Listes personnalisées")
   });
   const courseTitles = personal.locator(".library-course-title");
-  // Courses alphabetically (the bundled Ilan list carries one), then the rest.
+  // Courses alphabetically, French collation (the bundled personal lists
+  // carry « Excel », « Maths — mechina Bar-Ilan » and « Micro-économie »),
+  // then the rest.
   await expect(courseTitles).toHaveText([
+    "Excel",
     "Maths — mechina Bar-Ilan",
+    "Micro-économie",
     "Physique",
     "Autres listes"
   ]);
@@ -276,14 +280,24 @@ test("« Listes personnalisées » is split by course", async ({ page }) => {
   await dialog.getByLabel("Cours").fill("physique");
   await dialog.getByRole("button", { name: "Enregistrer" }).click();
   // Same course whatever the case: one « Physique » group, nothing left over.
-  await expect(courseTitles).toHaveText(["Maths — mechina Bar-Ilan", "Physique"]);
+  await expect(courseTitles).toHaveText([
+    "Excel",
+    "Maths — mechina Bar-Ilan",
+    "Micro-économie",
+    "Physique"
+  ]);
   await expect(
     course("Physique").getByRole("button", { name: /^Sans cours/ })
   ).toBeVisible();
 
   // It survives a reload.
   await page.reload();
-  await expect(courseTitles).toHaveText(["Maths — mechina Bar-Ilan", "Physique"]);
+  await expect(courseTitles).toHaveText([
+    "Excel",
+    "Maths — mechina Bar-Ilan",
+    "Micro-économie",
+    "Physique"
+  ]);
 });
 
 test("the welcome screen explains how to install the app on a phone", async ({

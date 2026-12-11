@@ -5586,5 +5586,543 @@
         ]
       }
     ]
+  },
+  {
+    "id": "perso-excel-fonctions-role",
+    "title": "Excel — rôle des fonctions",
+    "language": "Anglais / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Excel",
+    "terms": [
+      {
+        "word": "SUM",
+        "translation": "Additionne toutes les valeurs ou plages de cellules sélectionnées.",
+        "note": "Syntaxe : `=SUM(nombre1, [nombre2], ...)` · Ex. : `=SUM(5, 3, 4, 2)` · `=SUM(A1:A10)`",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "AVERAGE",
+        "translation": "Calcule la moyenne arithmétique des arguments ou d'une plage.",
+        "note": "Syntaxe : `=AVERAGE(nombre1, [nombre2], ...)` · Ex. : `=AVERAGE(2, 4, 6)` · `=AVERAGE(B3:B10, 20, 68)` · `=AVERAGE(B1, B5, C10)*5`",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "MAX",
+        "translation": "Renvoie la valeur numérique la plus élevée d'une plage de données.",
+        "note": "Syntaxe : `=MAX(plage)` · Ex. : `=MAX(A1:A10)`",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "MIN",
+        "translation": "Renvoie la valeur numérique la plus petite d'une plage de données.",
+        "note": "Syntaxe : `=MIN(plage)` · Ex. : `=MIN(A1:A10)`",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "MOD",
+        "translation": "Renvoie le reste d'une division (souvent combiné avec `ROW()` pour cibler des lignes paires/impaires).",
+        "note": "Syntaxe : `=MOD(nombre, diviseur)` · Ex. : `=MOD(ROW(), 2)`",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "COUNT",
+        "translation": "Compte uniquement le nombre de cellules contenant des nombres.",
+        "note": "Syntaxe : `=COUNT(plage)` · Ex. : `=COUNT(A1:A10)`",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "COUNTA",
+        "translation": "Compte toutes les cellules non vides (nombres, textes, symboles).",
+        "note": "Syntaxe : `=COUNTA(plage)` · Ex. : `=COUNTA(A1:A10)`",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "COUNTBLANK",
+        "translation": "Compte uniquement le nombre de cellules vides dans une plage.",
+        "note": "Syntaxe : `=COUNTBLANK(plage)` · Ex. : `=COUNTBLANK(A1:A10)`",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "AND",
+        "translation": "Vérifie si toutes les conditions sont vraies. Renvoie `TRUE` si tout est vrai, sinon `FALSE`.",
+        "note": "Syntaxe : `=AND(logique1, [logique2], ...)` · Ex. : `=AND(3>2, 8=8)` → `TRUE`",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "OR",
+        "translation": "Vérifie si au moins une des conditions est vraie. Renvoie `TRUE` ou `FALSE`.",
+        "note": "Syntaxe : `=OR(logique1, [logique2], ...)` · Ex. : `=OR(3>2, 8=5)` → `TRUE`",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "IF",
+        "translation": "Effectue un test conditionnel et renvoie un résultat différent selon que le test est vrai ou faux.",
+        "note": "Syntaxe : `=IF(test_logique, valeur_si_vrai, valeur_si_faux)` · Ex. : `=IF(A1>=10, \"Validé\", \"Refusé\")`",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "SUMIF",
+        "translation": "Additionne les cellules d'une plage qui répondent à un critère précis.",
+        "note": "Syntaxe : `=SUMIF(plage, critère, [plage_somme])` · Ex. : `=SUMIF(C2:C14, \">499\")` · `=SUMIF(A2:A10, \">=5\")` · `=SUMIF(A1:A8, \"apple\", B1:B8)` · `=SUMIF(A2:A10, \"<10\", B2:B10)`",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "AVERAGEIF",
+        "translation": "Calcule la moyenne des cellules qui respectent un critère donné.",
+        "note": "Syntaxe : `=AVERAGEIF(plage, critère, [plage_moyenne])` · Ex. : `=AVERAGEIF(B3:B21, \"<49.55\")` · `=AVERAGEIF(A3:A21, \"Lior\", B3:B21)`",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "COUNTIF",
+        "translation": "Compte le nombre de cellules d'une plage qui correspondent à un critère.",
+        "note": "Syntaxe : `=COUNTIF(plage, critère)` · Ex. : `=COUNTIF(A1:A10, \">12\")` · `=COUNTIF(A1:A10, \">=19\")` · `=COUNTIF(A1:A10, \"<47\")` · `=COUNTIF(A1:A10, \"snickerdoodle\")`",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "CONCATENATE",
+        "translation": "Assemble plusieurs chaînes de texte ou cellules en une seule chaîne.",
+        "note": "Syntaxe : `=CONCATENATE(texte1, texte2, ...)` · Ex. : `=CONCATENATE(A3, \".\", B3, \"@company.com\")`",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "LEFT",
+        "translation": "Extrait un nombre donné de caractères depuis le début (gauche) d'un texte (1 par défaut).",
+        "note": "Syntaxe : `=LEFT(texte, [no_car])` · Ex. : `=LEFT(A3)` · `=LEFT(D3, 3)`",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "RIGHT",
+        "translation": "Extrait un nombre donné de caractères depuis la fin (droite) d'un texte.",
+        "note": "Syntaxe : `=RIGHT(texte, [no_car])` · Ex. : `=RIGHT(D3, 4)`",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "MID",
+        "translation": "Extrait des caractères au milieu d'un texte à partir d'une position donnée (MID = Middle).",
+        "note": "Syntaxe : `=MID(texte, no_départ, no_car)` · Ex. : `=MID(D3, 4, 6)`",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "TRIM",
+        "translation": "Supprime tous les espaces superflus en début, en fin et entre les mots (conserve un espace simple).",
+        "note": "Syntaxe : `=TRIM(texte)` · Ex. : `=TRIM(A1)`",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "CLEAN",
+        "translation": "Supprime tous les caractères non imprimables (retours à la ligne, carrés/rectangles parasites).",
+        "note": "Syntaxe : `=CLEAN(texte)` · Ex. : `=CLEAN(A1)` · Combiné : `=TRIM(CLEAN(A1))`",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "UPPER",
+        "translation": "Convertit toutes les lettres d'un texte en majuscules.",
+        "note": "Syntaxe : `=UPPER(texte)` · Ex. : `=UPPER(A1)`",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "LOWER",
+        "translation": "Convertit toutes les lettres d'un texte en minuscules.",
+        "note": "Syntaxe : `=LOWER(texte)` · Ex. : `=LOWER(A1)`",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "PROPER",
+        "translation": "Met en majuscule la première lettre de chaque mot.",
+        "note": "Syntaxe : `=PROPER(texte)` · Ex. : `=PROPER(A1)`",
+        "tags": [
+          "fonction"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perso-excel-fonctions-syntaxe",
+    "title": "Excel — syntaxe des fonctions",
+    "language": "Anglais / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Excel",
+    "terms": [
+      {
+        "word": "SUM",
+        "translation": "`=SUM(nombre1, [nombre2], ...)`",
+        "note": "Additionne toutes les valeurs ou plages de cellules sélectionnées.",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "AVERAGE",
+        "translation": "`=AVERAGE(nombre1, [nombre2], ...)`",
+        "note": "Calcule la moyenne arithmétique des arguments ou d'une plage.",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "MAX",
+        "translation": "`=MAX(plage)`",
+        "note": "Renvoie la valeur numérique la plus élevée d'une plage de données.",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "MIN",
+        "translation": "`=MIN(plage)`",
+        "note": "Renvoie la valeur numérique la plus petite d'une plage de données.",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "MOD",
+        "translation": "`=MOD(nombre, diviseur)`",
+        "note": "Renvoie le reste d'une division (souvent combiné avec `ROW()` pour cibler des lignes paires/impaires).",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "COUNT",
+        "translation": "`=COUNT(plage)`",
+        "note": "Compte uniquement le nombre de cellules contenant des nombres.",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "COUNTA",
+        "translation": "`=COUNTA(plage)`",
+        "note": "Compte toutes les cellules non vides (nombres, textes, symboles).",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "COUNTBLANK",
+        "translation": "`=COUNTBLANK(plage)`",
+        "note": "Compte uniquement le nombre de cellules vides dans une plage.",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "AND",
+        "translation": "`=AND(logique1, [logique2], ...)`",
+        "note": "Vérifie si toutes les conditions sont vraies. Renvoie `TRUE` si tout est vrai, sinon `FALSE`.",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "OR",
+        "translation": "`=OR(logique1, [logique2], ...)`",
+        "note": "Vérifie si au moins une des conditions est vraie. Renvoie `TRUE` ou `FALSE`.",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "IF",
+        "translation": "`=IF(test_logique, valeur_si_vrai, valeur_si_faux)`",
+        "note": "Effectue un test conditionnel et renvoie un résultat différent selon que le test est vrai ou faux.",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "SUMIF",
+        "translation": "`=SUMIF(plage, critère, [plage_somme])`",
+        "note": "Additionne les cellules d'une plage qui répondent à un critère précis.",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "AVERAGEIF",
+        "translation": "`=AVERAGEIF(plage, critère, [plage_moyenne])`",
+        "note": "Calcule la moyenne des cellules qui respectent un critère donné.",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "COUNTIF",
+        "translation": "`=COUNTIF(plage, critère)`",
+        "note": "Compte le nombre de cellules d'une plage qui correspondent à un critère.",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "CONCATENATE",
+        "translation": "`=CONCATENATE(texte1, texte2, ...)`",
+        "note": "Assemble plusieurs chaînes de texte ou cellules en une seule chaîne.",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "LEFT",
+        "translation": "`=LEFT(texte, [no_car])`",
+        "note": "Extrait un nombre donné de caractères depuis le début (gauche) d'un texte (1 par défaut).",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "RIGHT",
+        "translation": "`=RIGHT(texte, [no_car])`",
+        "note": "Extrait un nombre donné de caractères depuis la fin (droite) d'un texte.",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "MID",
+        "translation": "`=MID(texte, no_départ, no_car)`",
+        "note": "Extrait des caractères au milieu d'un texte à partir d'une position donnée (MID = Middle).",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "TRIM",
+        "translation": "`=TRIM(texte)`",
+        "note": "Supprime tous les espaces superflus en début, en fin et entre les mots (conserve un espace simple).",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "CLEAN",
+        "translation": "`=CLEAN(texte)`",
+        "note": "Supprime tous les caractères non imprimables (retours à la ligne, carrés/rectangles parasites).",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "UPPER",
+        "translation": "`=UPPER(texte)`",
+        "note": "Convertit toutes les lettres d'un texte en majuscules.",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "LOWER",
+        "translation": "`=LOWER(texte)`",
+        "note": "Convertit toutes les lettres d'un texte en minuscules.",
+        "tags": [
+          "fonction"
+        ]
+      },
+      {
+        "word": "PROPER",
+        "translation": "`=PROPER(texte)`",
+        "note": "Met en majuscule la première lettre de chaque mot.",
+        "tags": [
+          "fonction"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perso-micro-fpp",
+    "title": "Micro-éco — FPP & coût d'opportunité",
+    "language": "Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Micro-économie",
+    "terms": [
+      {
+        "word": "Coût d'opportunité total de X",
+        "translation": "$TC_X = Y_{\\max} - Y_0$",
+        "note": "עקומת התמורה (FPP)"
+      },
+      {
+        "word": "Coût d'opportunité total de Y",
+        "translation": "$TC_Y = X_{\\max} - X_0$",
+        "note": "עקומת התמורה (FPP)"
+      },
+      {
+        "word": "Coût d'opportunité moyen de X",
+        "translation": "$ATC_X = \\dfrac{Y_{\\max} - Y_0}{X_0}$",
+        "note": "עקומת התמורה (FPP)"
+      },
+      {
+        "word": "Coût d'opportunité moyen de Y",
+        "translation": "$ATC_Y = \\dfrac{X_{\\max} - X_0}{Y_0}$",
+        "note": "עקומת התמורה (FPP)"
+      },
+      {
+        "word": "Coût d'opportunité marginal de X",
+        "translation": "$MC_X = \\lvert \\text{pente} \\rvert = \\left\\lvert \\dfrac{\\Delta Y}{\\Delta X} \\right\\rvert = \\dfrac{1}{MC_Y}$",
+        "note": "עקומת התמורה (FPP)"
+      },
+      {
+        "word": "Pente d'un segment",
+        "translation": "$m = \\dfrac{Y_2 - Y_1}{X_2 - X_1}$",
+        "note": "עקומת התמורה (FPP)"
+      },
+      {
+        "word": "Équation d'un segment",
+        "translation": "$Y - Y_1 = m \\cdot (X - X_1)$",
+        "note": "עקומת התמורה (FPP) · avec $m$ la pente du segment"
+      }
+    ]
+  },
+  {
+    "id": "perso-micro-production",
+    "title": "Micro-éco — Production",
+    "language": "Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Micro-économie",
+    "terms": [
+      {
+        "word": "Productivité marginale du travail",
+        "translation": "$MP_L = \\dfrac{\\Delta Q}{\\Delta L}$",
+        "note": "תפוקה שולית · Pour 1 ouvrier en plus : $TP(L) - TP(L-1)$"
+      },
+      {
+        "word": "Productivité moyenne du travail",
+        "translation": "$AP_L = \\dfrac{TP}{L}$",
+        "note": "תפוקה ממוצעת"
+      },
+      {
+        "word": "Lien avec la production totale",
+        "translation": "$TP = \\sum MP_L$",
+        "note": "TP = production totale"
+      },
+      {
+        "word": "Productivité marginale d'un autre facteur",
+        "translation": "Variation de la production totale lors de l'ajout ou du retrait d'une unité de ce facteur, après réallocation optimale des ouvriers.",
+        "note": "$MP_{\\text{Champ}}$ / $MP_{\\text{Machine}}$"
+      },
+      {
+        "word": "Règle de décroissance",
+        "translation": "Si $MP_L$ est décroissante, alors $MP_1 > MP_2 > MP_3 > \\dots$",
+        "note": "תפוקה שולית"
+      }
+    ]
+  },
+  {
+    "id": "perso-micro-couts-profit",
+    "title": "Micro-éco — Coûts & profit",
+    "language": "Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Micro-économie",
+    "terms": [
+      {
+        "word": "Coût total",
+        "translation": "$TC(X) = FC + VC(X)$",
+        "note": "FC = coût fixe, VC = coût variable"
+      },
+      {
+        "word": "Coût total sans coût fixe",
+        "translation": "$TC(X) = \\sum_{i=1}^{X} MC(i)$",
+        "note": "Sans coût fixe"
+      },
+      {
+        "word": "Coût moyen",
+        "translation": "$AC(X) = \\dfrac{TC(X)}{X}$",
+        "note": "AC / ATC"
+      },
+      {
+        "word": "Coût variable moyen",
+        "translation": "$AVC(X) = \\dfrac{VC(X)}{X}$",
+        "note": "AVC"
+      },
+      {
+        "word": "Coût marginal",
+        "translation": "$MC(X) = TC(X) - TC(X-1) = VC(X) - VC(X-1)$",
+        "note": "MC"
+      },
+      {
+        "word": "Coût total à partir du coût moyen",
+        "translation": "$TC(X) = AC(X) \\times X$",
+        "note": "Passage utile dans les tableaux"
+      },
+      {
+        "word": "Coût total à partir du coût marginal",
+        "translation": "$TC(X) = TC(X-1) + MC(X)$",
+        "note": "Passage utile dans les tableaux"
+      },
+      {
+        "word": "Recette totale",
+        "translation": "$TR = P \\cdot X$",
+        "note": "TR"
+      },
+      {
+        "word": "Profit",
+        "translation": "$\\pi = P \\cdot X - TC(X)$",
+        "note": "π"
+      },
+      {
+        "word": "Seuil de production",
+        "translation": "Produire uniquement si $P \\ge \\min(AVC)$",
+        "note": "Sans coûts fixes : $\\min(AC)$"
+      },
+      {
+        "word": "Quantité optimale (cas discret)",
+        "translation": "Produire tant que $P \\ge MC(X)$, soit l'encadrement $MC(X) \\le P \\le MC(X+1)$",
+        "note": "Décision optimale"
+      },
+      {
+        "word": "Courbe d'offre",
+        "translation": "$S = MC$ (partie croissante au-dessus du minimum de $AVC$)",
+        "note": "S"
+      }
+    ]
   }
 ]

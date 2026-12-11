@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -11,6 +11,7 @@ import {
   XCircle
 } from "lucide-react";
 import { Confetti } from "@/components/Confetti";
+import { RichText } from "@/components/RichText";
 import { Button, IconButton } from "@/components/ui";
 import { encouragementFor } from "@/lib/motivation";
 import type { QuizAttempt, QuizMode, VocabularyItem, WordList } from "@/types/vocabulary";
@@ -65,8 +66,36 @@ const rewardHeadline = (percent: number): string =>
 
 // What the user answered, as the score shows it: an admitted « je ne sais
 // pas » is told apart from an empty answer.
+// Card words separated by commas, each rendered with its maths/code markup.
+function WordSeries({ items }: { items: VocabularyItem[] }) {
+  return (
+    <>
+      {items.map((item, index) => (
+        <Fragment key={item.id}>
+          {index > 0 ? ", " : null}
+          <RichText text={item.word} />
+        </Fragment>
+      ))}
+    </>
+  );
+}
+
 const answerLabel = (attempt: QuizAttempt): string =>
   attempt.dontKnow ? "Je ne sais pas" : attempt.userAnswer || "Pas de réponse";
+
+/**
+ * The learner's answer. A choice answer is one of the offered options, so it
+ * may hold a formula; a typed answer is shown as typed — « 5 $ » or a stray
+ * backtick must never be read as markup.
+ */
+function AnswerLabel({ attempt }: { attempt: QuizAttempt }) {
+  const label = answerLabel(attempt);
+  return attempt.questionType === "choice" && attempt.userAnswer && !attempt.dontKnow ? (
+    <RichText text={label} />
+  ) : (
+    <>{label}</>
+  );
+}
 
 export function ScoreScreen({
   attempts,
@@ -286,9 +315,7 @@ export function ScoreScreen({
               <span>Erreurs fréquentes</span>
               <p>
                 {progressInsights.frequentErrors.length
-                  ? progressInsights.frequentErrors
-                      .map((item) => item.word)
-                      .join(", ")
+                  ? <WordSeries items={progressInsights.frequentErrors} />
                   : "Aucune erreur répétée détectée."}
               </p>
             </article>
@@ -297,9 +324,7 @@ export function ScoreScreen({
               <span>Encore en cours</span>
               <p>
                 {progressInsights.learningWords.length
-                  ? progressInsights.learningWords
-                      .map((item) => item.word)
-                      .join(", ")
+                  ? <WordSeries items={progressInsights.learningWords} />
                   : "Aucun mot en cours d\u2019apprentissage dans ce résultat."}
               </p>
             </article>
@@ -308,9 +333,7 @@ export function ScoreScreen({
               <span>Acquis maintenant</span>
               <p>
                 {progressInsights.masteredWords.length
-                  ? progressInsights.masteredWords
-                      .map((item) => item.word)
-                      .join(", ")
+                  ? <WordSeries items={progressInsights.masteredWords} />
                   : "Aucun nouveau mot acquis pour l\u2019instant."}
               </p>
             </article>
@@ -326,8 +349,12 @@ export function ScoreScreen({
             <ul className="result-list">
               {correct.map((attempt) => (
                 <li key={`${attempt.itemId}-${attempt.prompt}-correct`}>
-                  <strong dir="auto">{attempt.prompt}</strong>
-                  <span dir="auto">{attempt.correctAnswer}</span>
+                  <strong dir="auto">
+                    <RichText text={attempt.prompt} />
+                  </strong>
+                  <span dir="auto">
+                    <RichText text={attempt.correctAnswer} />
+                  </span>
                 </li>
               ))}
             </ul>
@@ -344,9 +371,12 @@ export function ScoreScreen({
             <ul className="result-list">
               {mistakes.map((attempt) => (
                 <li key={`${attempt.itemId}-${attempt.prompt}-wrong`}>
-                  <strong dir="auto">{attempt.prompt}</strong>
+                  <strong dir="auto">
+                    <RichText text={attempt.prompt} />
+                  </strong>
                   <span dir="auto">
-                    {answerLabel(attempt)} / {attempt.correctAnswer}
+                    <AnswerLabel attempt={attempt} /> /{" "}
+                    <RichText text={attempt.correctAnswer} />
                   </span>
                 </li>
               ))}
@@ -370,7 +400,9 @@ export function ScoreScreen({
               <div className="attempt-top">
                 <div>
                   <small>{questionTypeLabels[attempt.questionType]}</small>
-                  <strong dir="auto">{attempt.prompt}</strong>
+                  <strong dir="auto">
+                    <RichText text={attempt.prompt} />
+                  </strong>
                 </div>
                 <span
                   className={`attempt-result ${attempt.isCorrect ? "correct" : "wrong"}`}
@@ -382,16 +414,24 @@ export function ScoreScreen({
               <dl className="attempt-answers">
                 <div>
                   <dt>Ta réponse</dt>
-                  <dd dir="auto">{answerLabel(attempt)}</dd>
+                  <dd dir="auto">
+                    <AnswerLabel attempt={attempt} />
+                  </dd>
                 </div>
                 <div>
                   <dt>Bonne réponse</dt>
-                  <dd dir="auto">{attempt.correctAnswer}</dd>
+                  <dd dir="auto">
+                    <RichText text={attempt.correctAnswer} />
+                  </dd>
                 </div>
               </dl>
               {!attempt.isCorrect ? (
                 <p className="correction">
-                  Correction : <strong>{attempt.prompt}</strong> = {attempt.correctAnswer}
+                  Correction :{" "}
+                  <strong>
+                    <RichText text={attempt.prompt} />
+                  </strong>{" "}
+                  = <RichText text={attempt.correctAnswer} />
                 </p>
               ) : null}
             </li>
@@ -405,7 +445,7 @@ export function ScoreScreen({
           <div className="review-chips">
             {reviewWords.map((item) => (
               <span key={item.id}>
-                {item.word} / {item.translation}
+                <RichText text={item.word} /> / <RichText text={item.translation} />
               </span>
             ))}
           </div>

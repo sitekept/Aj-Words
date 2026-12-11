@@ -1,0 +1,162 @@
+import { expect, test, type Page } from "@playwright/test";
+import { createListWithTerms, gotoHome, startMode, type WordPair } from "./helpers";
+
+// Course cards carry inline markup in their fields (lib/rich-text.ts): `$…$`
+// is maths rendered by KaTeX, `` `…` `` is code. A question whose answer is
+// marked up is always multiple choice (lib/quiz-options.ts
+// `answerRequiresChoice`): nobody types LaTeX. The other direction, graded on
+// the plain word, stays writable.
+
+// The Quizlet paste (`word\ttranslation`) carries `$` and backticks through
+// untouched.
+const FORMULAS: WordPair[] = [
+  { word: "Coût marginal", translation: "$MC(X) = TC(X) - TC(X-1)$" },
+  { word: "Coût moyen", translation: "$AC(X) = \\frac{TC(X)}{X}$" },
+  { word: "Profit", translation: "$\\pi = RT - CT$" },
+  { word: "Recette marginale", translation: "$Rm = \\Delta RT / \\Delta Q$" }
+];
+
+const FUNCTIONS: WordPair[] = [
+  { word: "Compter les cellules non vides", translation: "`NBVAL(plage)`" },
+  { word: "Additionner sous condition", translation: "`SOMME.SI(plage; critère)`" },
+  { word: "Moyenne", translation: "`MOYENNE(plage)`" },
+  { word: "Valeur maximale", translation: "`MAX(plage)`" }
+];
+
+/** Collects every console message or page error that mentions the CSP. */
+const watchCsp = (page: Page) => {
+  const violations: string[] = [];
+  page.on("console", (message) => {
+    if (/Content Security Policy/i.test(message.text())) {
+      violations.push(message.text());
+    }
+  });
+  page.on("pageerror", (error) => {
+    if (/Content Security Policy/i.test(error.message)) {
+      violations.push(error.message);
+    }
+  });
+  return violations;
+};
+
+const writtenInput = (page: Page) => page.getByLabel("Réponse", { exact: true });
+const options = (page: Page) => page.locator(".question-card .choice-option");
+
+/**
+ * Answers every question of the run (the first option each time) until the
+ * score screen, asserting on each that it is a choice question whose four
+ * options are all rendered maths. Missed cards come back as retries, so the
+ * run has no fixed length.
+ */
+const answerAllAsFormulaChoices = async (page: Page) => {
+  for (let question = 0; question < 20; question += 1) {
+    await expect(options(page)).toHaveCount(4);
+    await expect(options(page).locator(".rich-math .katex")).toHaveCount(4);
+    await expect(writtenInput(page)).toHaveCount(0);
+
+    await options(page).first().click();
+    await page.getByRole("button", { name: "Valider" }).click();
+    const feedback = page.locator(".answer-feedback");
+    await expect(feedback).toBeVisible();
+    // A choice question: never « J'avais raison » (written answers only).
+    await expect(page.getByRole("button", { name: "J'avais raison" })).toHaveCount(0);
+    if (!(await feedback.evaluate((node) => node.classList.contains("correct")))) {
+      // « Réponse : » shows the expected formula rendered, not its TeX.
+      await expect(feedback.locator(".katex")).toBeVisible();
+    }
+
+    const next = page.getByRole("button", { name: /^(Suivant|Terminer)$/ });
+    const label = (await next.innerText()).trim();
+    await next.click();
+    if (label === "Terminer") {
+      return;
+    }
+    await expect(feedback).toBeHidden();
+  }
+  throw new Error("The run never reached its score screen.");
+};
+
+test("formulas render with KaTeX in the list rows and on the flashcards", async ({
+  page
+}) => {
+  const csp = watchCsp(page);
+  await gotoHome(page);
+  await createListWithTerms(page, "E2E Formules", FORMULAS);
+
+  // List rows: rendered maths, no raw TeX delimiters.
+  const rows = page.locator(".word-row");
+  await expect(rows).toHaveCount(4);
+  await expect(rows.locator(".rich-math .katex")).toHaveCount(4);
+  await expect(page.locator(".word-list")).not.toContainText("$MC(X)");
+
+  // Flashcards: the word on the front, the formula on the back.
+  await startMode(page, "Cartes mémo");
+  await expect(page.locator(".flashcard-front")).not.toContainText("$");
+  await page.getByRole("button", { name: "Retourner" }).click();
+  await expect(page.locator(".flashcard-back .rich-math .katex")).toBeVisible();
+
+  expect(csp).toEqual([]);
+});
+
+test("a choice quiz in the word → formula direction offers rendered formulas", async ({
+  page
+}) => {
+  const csp = watchCsp(page);
+  await gotoHome(page);
+  await createListWithTerms(page, "E2E Formules QCM", FORMULAS);
+
+  await startMode(page, "Choix multiple");
+  await expect(page.getByText("Choisis la formule")).toBeVisible();
+  await answerAllAsFormulaChoices(page);
+
+  // The score screen renders the formulas too.
+  await expect(page.locator(".result-list .rich-math .katex").first()).toBeVisible();
+  expect(csp).toEqual([]);
+});
+
+test("« Quiz écrit » asks a formula answer as multiple choice, the plain word stays typed", async ({
+  page
+}) => {
+  const csp = watchCsp(page);
+  await gotoHome(page);
+  await createListWithTerms(page, "E2E Formules écrit", FORMULAS);
+
+  // Not hidden: the reverse direction is writable.
+  await startMode(page, "Quiz écrit");
+  await expect(page.getByText("Choisis la formule")).toBeVisible();
+  await answerAllAsFormulaChoices(page);
+
+  // Reverse: the formula is the prompt, the plain word is typed.
+  await page.getByRole("button", { name: "Retour à la liste" }).click();
+  const reverseToggle = page.getByRole("button", { name: "Traduction → Mot" });
+  await reverseToggle.click();
+  await expect(reverseToggle).toHaveAttribute("aria-pressed", "true");
+  await startMode(page, "Quiz écrit");
+  await expect(page.getByText("Tape le mot")).toBeVisible();
+  await expect(page.locator(".question-card h2 .rich-math .katex")).toBeVisible();
+  await expect(writtenInput(page)).toBeVisible();
+  await expect(page.locator(".choice-grid")).toHaveCount(0);
+
+  expect(csp).toEqual([]);
+});
+
+test("code renders in a monospace chip and is asked as multiple choice", async ({
+  page
+}) => {
+  const csp = watchCsp(page);
+  await gotoHome(page);
+  await createListWithTerms(page, "E2E Fonctions", FUNCTIONS);
+
+  const code = page.locator(".word-row code.rich-code");
+  await expect(code).toHaveCount(4);
+  await expect(code.filter({ hasText: "NBVAL(plage)" })).toBeVisible();
+  // The delimiters are markup, not text.
+  await expect(page.locator(".word-list")).not.toContainText("`");
+
+  await startMode(page, "Quiz écrit");
+  await expect(options(page)).toHaveCount(4);
+  await expect(options(page).locator("code.rich-code")).toHaveCount(4);
+  await expect(writtenInput(page)).toHaveCount(0);
+
+  expect(csp).toEqual([]);
+});

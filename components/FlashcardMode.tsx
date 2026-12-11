@@ -18,6 +18,8 @@ import { getClozePrompt, isClozeText } from "@/lib/cloze";
 import { encouragementFor } from "@/lib/motivation";
 import { isRestatementItem } from "@/lib/quiz-options";
 import { canSpeak, resolveSpeechLangs, speak } from "@/lib/speech";
+import { hasRichMarkup, parseRichText } from "@/lib/rich-text";
+import { RichText } from "@/components/RichText";
 import { useSpeechVoices } from "@/lib/useSpeechVoices";
 import { Mascot } from "@/components/Mascot";
 import { Button, IconButton, cx } from "@/components/ui";
@@ -176,12 +178,31 @@ export function FlashcardMode({
       ? current.word
       : current.translation
     : "";
+  // A course card (lib/rich-text.ts markup: a formula, a function's syntax) is
+  // a notion and its formula, not a word and its translation, and its note
+  // (Hebrew term, syntax and examples) belongs on the back with it.
+  const isFormula =
+    !sentenceFirst &&
+    current !== undefined &&
+    parseRichText(current.translation).some((segment) => segment.kind === "math");
+  const isCourseCard =
+    !sentenceFirst &&
+    current !== undefined &&
+    (hasRichMarkup(current.translation) || hasRichMarkup(current.note ?? ""));
   const frontLabel = isCloze
     ? "Complète la phrase"
     : isRestatement
       ? "Phrase"
-      : "Mot";
-  const backLabel = isCloze ? "Réponse" : isRestatement ? "Même sens" : "Traduction";
+      : isFormula
+        ? "Notion"
+        : "Mot";
+  const backLabel = isCloze
+    ? "Réponse"
+    : isRestatement
+      ? "Même sens"
+      : isFormula
+        ? "Formule"
+        : "Traduction";
   const faceLang = flipped && !sentenceFirst ? speechLangs.translation : speechLangs.word;
   const faceText = flipped ? backText : frontText;
 
@@ -614,7 +635,7 @@ export function FlashcardMode({
                 )}
                 dir="auto"
               >
-                {frontText}
+                <RichText text={frontText} />
               </strong>
               <StatusBadge status={current.status} />
             </span>
@@ -624,11 +645,11 @@ export function FlashcardMode({
                 className={cx(isRestatement && "flashcard-sentence")}
                 dir="auto"
               >
-                {backText}
+                <RichText text={backText} />
               </strong>
-              {sentenceFirst && current.note ? (
+              {(sentenceFirst || isCourseCard) && current.note ? (
                 <span className="flashcard-note" dir="auto">
-                  {current.note}
+                  <RichText text={current.note} />
                 </span>
               ) : null}
             </span>
@@ -660,7 +681,8 @@ export function FlashcardMode({
         >
           Retourner
         </Button>
-        {speechVersion > 0 && faceLang && canSpeak(faceLang) ? (
+        {/* Maths and code are never read aloud: TeX source is no speech. */}
+        {speechVersion > 0 && faceLang && canSpeak(faceLang) && !hasRichMarkup(faceText) ? (
           <IconButton
             label={`Écouter « ${faceText} »`}
             onClick={() => speak(faceText, faceLang)}

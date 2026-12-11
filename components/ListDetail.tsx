@@ -24,6 +24,8 @@ import { countDue } from "@/lib/srs";
 import { getProgress } from "@/lib/vocabulary-storage";
 import { examPaceFor } from "@/lib/exams";
 import { isRestatementItem, listSupportsChoice } from "@/lib/quiz-options";
+import { hasRichMarkup, plainText } from "@/lib/rich-text";
+import { RichText } from "@/components/RichText";
 import { canSpeak, resolveSpeechLangs, speak } from "@/lib/speech";
 import { useSpeechVoices } from "@/lib/useSpeechVoices";
 import { Button, IconButton } from "@/components/ui";
@@ -92,8 +94,9 @@ export function ListDetail({
   const speechVersion = useSpeechVoices();
   const speechLangs = resolveSpeechLangs(list.language);
 
+  // Maths and code are never read aloud: TeX source is no speech.
   const speakButton = (text: string, lang: string | undefined) =>
-    speechVersion > 0 && lang && canSpeak(lang) ? (
+    speechVersion > 0 && lang && canSpeak(lang) && !hasRichMarkup(text) ? (
       <IconButton
         label={`Écouter « ${text} »`}
         onClick={() => speak(text, lang)}
@@ -125,6 +128,11 @@ export function ListDetail({
   // Some restatement cards among others: « Test mixte » still asks those as
   // choice, so its description must say so.
   const hasRestatements = !choiceOnly && list.items.some(isRestatementItem);
+  // Formulas and code are graded by choice, never typed (QuizRunner's
+  // answerRequiresChoice): say so where the written quiz is described.
+  const hasMarkedUpCards = list.items.some(
+    (item) => hasRichMarkup(item.word) || hasRichMarkup(item.translation),
+  );
   // The timed mode simulates a real exam, so only exam lists offer it, at the
   // official pace of the list's section.
   const examInfo = list.exam ? examPaceFor(list.exam, list.section) : null;
@@ -157,7 +165,7 @@ export function ListDetail({
   };
 
   const confirmWordDelete = (item: VocabularyItem) => {
-    if (window.confirm(`Supprimer « ${item.word} » de cette liste ?`)) {
+    if (window.confirm(`Supprimer « ${plainText(item.word)} » de cette liste ?`)) {
       onDeleteWord(item.id);
     }
   };
@@ -341,10 +349,13 @@ export function ListDetail({
             <>
               <dt>Quiz écrit</dt>
               <dd>
-                Tu tapes la réponse. Les accents et les petites fautes de
-                frappe sont tolérés.
+                Tu tapes la réponse. Les accents et les majuscules ne
+                comptent pas, mais l&rsquo;orthographe doit être exacte.
                 {hasRestatements
                   ? " Les reformulations restent à choix multiple : une phrase se choisit, elle ne se tape pas."
+                  : null}
+                {hasMarkedUpCards
+                  ? " Quand la réponse est une formule ou du code, elle reste à choix multiple : tu tapes seulement le nom."
                   : null}
               </dd>
             </>
@@ -445,22 +456,26 @@ export function ListDetail({
                       <div className="word-copy">
                         <div className="word-pair">
                           <div className="word-side">
-                            <strong dir="auto">{item.word}</strong>
+                            <strong dir="auto">
+                              <RichText text={item.word} />
+                            </strong>
                             {speakButton(item.word, speechLangs.word)}
                           </div>
                           <div className="word-side">
-                            <span dir="auto">{item.translation}</span>
+                            <span dir="auto">
+                              <RichText text={item.translation} />
+                            </span>
                             {speakButton(item.translation, speechLangs.translation)}
                           </div>
                         </div>
                         {item.note ? (
                           <p className="muted word-note" dir="auto">
-                            {item.note}
+                            <RichText text={item.note} />
                           </p>
                         ) : null}
                         {item.example ? (
                           <p className="muted word-note word-example" dir="auto">
-                            {item.example}
+                            <RichText text={item.example} />
                           </p>
                         ) : null}
                         {item.tags?.length ? (
@@ -478,13 +493,13 @@ export function ListDetail({
                         {canEdit ? (
                           <div className="inline-actions">
                             <IconButton
-                              label={`Modifier ${item.word}`}
+                              label={`Modifier ${plainText(item.word)}`}
                               onClick={() => onEditWord(item)}
                             >
                               <Pencil size={16} />
                             </IconButton>
                             <IconButton
-                              label={`Supprimer ${item.word}`}
+                              label={`Supprimer ${plainText(item.word)}`}
                               variant="danger"
                               onClick={() => confirmWordDelete(item)}
                             >

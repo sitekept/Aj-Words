@@ -8,7 +8,7 @@ A premium, offline-first vocabulary learning PWA. Build word lists, drill them w
 
 ## Features
 
-- **Exam library** — a bundled library of 617 cards in 17 lists for two exams, shown in sections: **Amirnet** (English → French, with the Hebrew in the note) and **YAEL** (Hebrew → French). Vocabulary, logical connectors, verbs with prepositions, gap-fill sentences and restatement questions, all in the official exam formats (provenance in `docs/SOURCES.md`).
+- **Exam library** — a bundled library of 687 cards in 22 lists — two exams plus personal course lists (Excel, micro-économie, maths), shown in sections: **Amirnet** (English → French, with the Hebrew in the note) and **YAEL** (Hebrew → French). Vocabulary, logical connectors, verbs with prepositions, gap-fill sentences and restatement questions, all in the official exam formats (provenance in `docs/SOURCES.md`).
 - **Mock exams** — « Examens blancs »: three timed mocks per exam in the official format (no shared question), answered blind and corrected at the end, each part on its own clock as on the day, with pause and stop, plus « Examen complet » with every card at the official pace. Answers count toward each list's progress.
 - **Light & dark** — follows the system by default; a topbar button forces light or dark.
 - **Exam home** — a first-visit « Bienvenue » screen asks which exam you prepare (AMIRNET or YAEL); the choice is remembered on the device and can be changed at any time (« Changer d'examen »). The library then shows that exam's lists by kind of exercise: words, connectors, sentence completion (and restatement, once lists exist).
@@ -64,7 +64,7 @@ Everything you create stays on your device in `localStorage`. There are no accou
 
 The interface is in French.
 
-The app ships a bundled library (`lib/builtin-vocabulary-data.json`: 17 lists, 617 cards, grouped by exam — see `lib/exams.ts`), which every install receives. Bundled lists are **content only** — no study progress travels with
+The app ships a bundled library (`lib/builtin-vocabulary-data.json`: 22 lists, 687 cards, grouped by exam — see `lib/exams.ts`), which every install receives. Bundled lists are **content only** — no study progress travels with
 them; your own progress on them lives on your device and survives app updates. Lists without an exam — personal lists shipped in the bundle (course terms, formulas…) and your own lists — appear in a « Listes personnalisées » section, whatever exam you chose, grouped by the optional « Cours » you give each list. When the bundle is empty, a fresh install seeds a single deletable demo list instead
 (`lib/demo-list.ts`).
 
@@ -81,12 +81,17 @@ import or generation script. Per list: an `id`, a `title`, a `language`, an `exa
   in `note`.
 - AMIRNET lists are English → French with the Hebrew in the note; YAEL lists are
   Hebrew → French.
+- **Formulas and code**: inside any card field, `$…$` is LaTeX math (rendered with
+  KaTeX, offline) and `` `…` `` is code; `\$` is a literal dollar. A question whose
+  answer holds a formula or code is always multiple choice. Every formula must compile
+  (`npm test` checks it with KaTeX).
 
 Standing rules, all guarded by `lib/builtin-vocabulary.test.ts` (run `npm test`):
 
 - Use the `terms` shape only. `lib/builtin-vocabulary.ts` compiles it into permanently
   fresh cards; the legacy `items` shape would carry someone's study progress.
-- Every list needs a valid `exam`, or the library would silently mis-group it.
+- Every list needs a valid `exam`, or `null` for a personal list (then optionally a
+  `course`), or the library would silently mis-group it.
 - A **new** list needs a **new** id. Retired ids are tombstoned on load
   (`lib/retired-lists.ts`) and the list would vanish everywhere, silently.
 - Before **removing** a list from the bundle, append its id to `RETIRED_BUILTIN_IDS`, or

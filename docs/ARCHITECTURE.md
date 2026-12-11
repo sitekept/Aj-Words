@@ -115,7 +115,7 @@ through small helpers (`readPreferredListId`/`writePreferredListId`,
 
 ## 5. Builtin lists and copy-on-write
 
-> **Current state:** the bundle ships **17 lists / 617 cards** for two exams (see
+> **Current state:** the bundle ships **22 lists / 687 cards**: two exams plus six personal course lists (see
 > [§5.2](#52-exams-and-the-library-sections)), so builtin lists are live. The old
 > starter list was retired (its id is among the tombstones of
 > [§5.1](#51-retired-builtin-lists)). The bundle is authored **only** by editing
@@ -385,6 +385,15 @@ flowchart TD
   as relations. A candidate sharing any accepted synonym with the answer
   (`getAcceptedAnswers`: « caractéristique, trait » accepts « trait ») is never offered
   either: it would be a second right option.
+- **Formulas and code** — card fields may hold inline markup (`lib/rich-text.ts`):
+  `$…$` LaTeX rendered by KaTeX, `` `…` `` code, `\$` a literal dollar. Every card text
+  on screen goes through `components/RichText.tsx` (`katex.render` into a ref, no
+  `dangerouslySetInnerHTML`). A question whose **expected answer** has markup is
+  **choice-only** in every mode, its retries and a resumed session — the written
+  checker splits on `, ; /` and drops parentheses, which would grade a typed formula
+  as nonsense — and its distractors come from other marked-up answers first. The
+  reverse direction (formula → notion) stays writable. `__` inside markup is never a
+  gap-fill blank.
 - **Authored options and restatement** — a card carrying at least three usable
   hand-written `distractors` (`authoredDistractors`: trimmed, distinct, never the answer,
   compared folded) has **authored options**: its choice question is `word` plus three of

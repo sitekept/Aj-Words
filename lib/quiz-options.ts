@@ -42,12 +42,20 @@
 // (isRestatementItem), so the rule holds for retries, resumed sessions and
 // lists without a section alike. Restatement cards are never drawn as
 // distractors for other cards: their answers are whole sentences.
+//
+// Rich answers. A graded side carrying inline markup (lib/rich-text.ts: `$…$`
+// maths, `` `…` `` code) cannot fairly be typed — nobody types LaTeX — so such
+// a question is choice-only too (answerRequiresChoice). Its distractors are
+// drawn among other marked-up answers first (formulas against formulas), and
+// a plain answer draws plain distractors first, so the odd one out is never
+// given away by its typography.
 
 // Relative + explicit extension: this module is pulled in by `node --test`,
 // whose ESM resolver handles neither the "@/" alias nor extensionless paths.
 // Type-only imports are erased before Node sees them, so they may still use "@/".
 import { foldAnswer, getAcceptedAnswers, levenshtein } from "./answer-matching.ts";
 import { isClozeText } from "./cloze.ts";
+import { hasRichMarkup } from "./rich-text.ts";
 import { sharesRelationTag } from "./relation-tags.ts";
 import type { QuizDirection, VocabularyItem } from "@/types/vocabulary";
 
@@ -147,11 +155,11 @@ export const authoredDistractors = (
     return [];
   }
 
-  const seen = new Set<string>([foldAnswer(item.word)]);
+  const seen = new Set<string>([optionKey(item.word)]);
   const kept: string[] = [];
   for (const raw of item.distractors) {
     const value = typeof raw === "string" ? raw.trim() : "";
-    const key = foldAnswer(value);
+    const key = value ? optionKey(value) : "";
     if (!key || seen.has(key)) {
       continue;
     }
@@ -193,6 +201,15 @@ export const savedOptionsMatchCard = (
   return options.every((option) => allowed.has(option));
 };
 
+/**
+ * The key two options are compared by. Plain answers fold (case, accents,
+ * quotes), like the answer checker. A formula or code must not: `$\Sigma$` and
+ * `$\sigma$`, `$X$` and `$x$` are different answers, and folding drops the
+ * backticks of code. Those compare on their source, whitespace collapsed.
+ */
+const optionKey = (value: string): string =>
+  hasRichMarkup(value) ? `rich:${value.trim().replace(/\s+/g, " ")}` : foldAnswer(value);
+
 /** Ordinary card: neither gap-fill nor restatement; follows the direction. */
 const isOrdinaryItem = (item: VocabularyItem): boolean =>
   !isClozeItem(item) && !isRestatementItem(item);
@@ -200,7 +217,7 @@ const isOrdinaryItem = (item: VocabularyItem): boolean =>
 const countDistinct = (values: string[]): number => {
   const seen = new Set<string>();
   for (const value of values) {
-    const key = foldAnswer(value);
+    const key = optionKey(value);
     if (key) {
       seen.add(key);
     }
@@ -274,6 +291,20 @@ export const gradedAnswerFor = (
     : answerFor(item, direction);
 
 /**
+ * Whether the question this card makes in this direction must be multiple
+ * choice: a restatement card always, and any card whose graded answer carries
+ * maths or code markup (« Coût marginal » → `$MC(X) = …$`). The other
+ * direction of the same card, graded on a plain word, stays writable.
+ * Choice-only still needs choice to be possible (supportsChoice): QuizRunner
+ * falls back to its usual question type otherwise.
+ */
+export const answerRequiresChoice = (
+  item: VocabularyItem,
+  direction: QuizDirection
+): boolean =>
+  isRestatementItem(item) || hasRichMarkup(gradedAnswerFor(item, direction));
+
+/**
  * Up to `count` distractors for `correct`, drawn tier by tier: a later tier is
  * only reached when the earlier ones run out. Within a tier, candidates are
  * ranked by similarity and drawn from the top CANDIDATE_POOL_SIZE.
@@ -335,10 +366,15 @@ export const buildOptions = (
 
   const cloze = isClozeItem(item);
   const correct = gradedAnswerFor(item, direction);
-  const correctKey = foldAnswer(correct);
+  const correctKey = optionKey(correct);
+  const correctIsRich = hasRichMarkup(correct);
   // Every synonym the answer accepts ("caractéristique, trait" accepts
   // "caractéristique"): a candidate sharing one would be a second right option.
-  const correctSynonyms = new Set(getAcceptedAnswers(correct).map(foldAnswer));
+  // Not for formulas or code, where `,` `;` `/` are part of the answer
+  // (`$f(x,y)$`, `$a/b$`): splitting them would reject same-family formulas.
+  const correctSynonyms = correctIsRich
+    ? new Set<string>()
+    : new Set(getAcceptedAnswers(correct).map(foldAnswer));
 
   // Seeded with the correct answer so an equal-but-different-card candidate is
   // rejected here, not silently absorbed by a dedupe after the draw. A value
@@ -357,19 +393,24 @@ export const buildOptions = (
     }
 
     const value = cloze ? candidate.word : answerFor(candidate, direction);
-    const key = foldAnswer(value);
+    const key = value.trim() ? optionKey(value) : "";
     if (
       !key ||
       key === correctKey ||
-      getAcceptedAnswers(value).some((synonym) => correctSynonyms.has(foldAnswer(synonym)))
+      (!correctIsRich &&
+        !hasRichMarkup(value) &&
+        getAcceptedAnswers(value).some((synonym) => correctSynonyms.has(foldAnswer(synonym))))
     ) {
       continue;
     }
 
     // 0: preferred. +1: a plain word offered for a gap-fill sentence.
-    // +2: same logical relation, i.e. probably also correct.
+    // +2: markup on one side only (a formula among words, or a word among
+    // formulas: the odd one out at a glance). +4: same logical relation, i.e.
+    // probably also correct.
     const tier =
-      (sharesRelationTag(item, candidate) ? 2 : 0) +
+      (sharesRelationTag(item, candidate) ? 4 : 0) +
+      (hasRichMarkup(value) !== correctIsRich ? 2 : 0) +
       (cloze && !candidateIsCloze ? 1 : 0);
     const previous = best.get(key);
     if (!previous || tier < previous.tier) {
@@ -377,7 +418,7 @@ export const buildOptions = (
     }
   }
 
-  const tiers: string[][] = [[], [], [], []];
+  const tiers: string[][] = Array.from({ length: 8 }, () => []);
   for (const { value, tier } of best.values()) {
     tiers[tier].push(value);
   }

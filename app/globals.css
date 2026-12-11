@@ -1975,7 +1975,7 @@ blockquote {
   gap: 8px;
 }
 
-.review-chips span {
+.review-chips > span {
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
@@ -3998,7 +3998,7 @@ textarea:focus {
   border-color: var(--danger-line);
 }
 
-.review-chips span {
+.review-chips > span {
   border: 2px solid var(--line);
   background: var(--surface);
 }
@@ -4158,4 +4158,58 @@ textarea:focus {
 
 .exam-pause-button svg {
   flex-shrink: 0;
+}
+
+/* Rich card content (components/RichText.tsx, lib/rich-text.ts): `$…$` math
+   rendered by KaTeX and `…` code, inline in quiz prompts and options,
+   flashcards, list rows and the score screen. Kept last on purpose: the reset
+   below must win over the containers' own `… span` rules of equal
+   specificity (`.flashcard-side span`, `.word-pair span`, `.result-list span`,
+   `.insight-card span`), which would otherwise mute, colour or narrow every
+   span KaTeX builds. */
+span.rich-math,
+.rich-math span {
+  max-width: none;
+  color: inherit;
+}
+
+/* Maths keeps KaTeX's own weights whatever the container's (a bold <strong>,
+   `.insight-card span`): KaTeX's `.katex .mathbf`-style rules are more
+   specific than this one, so \mathbf and \textbf still win. */
+.rich-math span {
+  font-weight: normal;
+}
+
+/* The reset above would also mute KaTeX's error colour (`throwOnError: false`
+   shows a formula it cannot parse in red): keep it visible. */
+.rich-math .katex-error {
+  color: #cc0000;
+}
+
+/* KaTeX's default 1.21em is sized for body copy next to display maths; inline
+   in an option or a list row, a touch above the text reads best. */
+.rich-math .katex {
+  font-size: 1.08em;
+}
+
+/* A flashcard face is already set very large (2.35rem). */
+.flashcard-side strong .rich-math .katex {
+  font-size: 0.75em;
+}
+
+.rich-code {
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius-sm) / 2);
+  background: var(--surface-soft);
+  padding: 0.05em 0.35em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+  font-weight: inherit;
+  overflow-wrap: anywhere;
+}
+
+/* A choice option is a flex row (icon, label): its label is one flex item, so
+   text, maths and code inside it flow together instead of becoming items. */
+.choice-option-label {
+  min-width: 0;
 }

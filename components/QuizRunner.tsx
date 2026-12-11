@@ -19,10 +19,12 @@ import {
   X
 } from "lucide-react";
 import { Mascot } from "@/components/Mascot";
+import { RichText } from "@/components/RichText";
 import { Button, IconButton, Modal, cx } from "@/components/ui";
 import { MotivationToast, useMotivationToast } from "@/components/MotivationToast";
 import { checkAnswer, diffWords, type WordDiff } from "@/lib/answer-matching";
 import {
+  answerRequiresChoice,
   buildOptions,
   hasAuthoredOptions,
   isRestatementItem,
@@ -31,6 +33,11 @@ import {
   supportsChoice
 } from "@/lib/quiz-options";
 import { getClozePrompt, isClozeText } from "@/lib/cloze";
+import { hasRichMarkup, parseRichText, plainText } from "@/lib/rich-text";
+
+/** The answer holds a formula (`$…$`), so « traduction » would be the wrong word. */
+const isFormulaText = (text: string): boolean =>
+  parseRichText(text).some((segment) => segment.kind === "math");
 import { examPaceFor, type ExamPace } from "@/lib/exams";
 import {
   formatCountdown,
@@ -291,8 +298,15 @@ const getQuestionType = (
   choiceAvailable: boolean,
   choiceOnly: boolean
 ): QuizQuestionType => {
-  // A restatement card is never typed: choosing the sentence is the exercise.
-  if (choiceOnly) {
+  // Never typed, in any mode (lib/quiz-options.ts `answerRequiresChoice`): a
+  // restatement card, where choosing the sentence is the exercise, and a card
+  // whose graded answer is maths or code markup, which nobody can type. The
+  // latter needs four distinct answers like any choice question; a list too
+  // small for that (fewer than four distinct answers on the graded side)
+  // falls through to the mode's usual type, so the formula is then typed as
+  // before — rare, and better than an unanswerable question. Restatement
+  // cards always have their own options, so for them this never happens.
+  if (choiceOnly && choiceAvailable) {
     return "choice";
   }
 
@@ -335,12 +349,13 @@ const buildQuestions = (
     // Per card: distinct answers on the graded side, not card count (four
     // cards sharing three translations cannot fill four options), and cloze
     // cards draw on the list's words rather than the direction's side. Cards
-    // with authored options always support choice; restatement ones require it.
+    // with authored options always support choice; restatement ones and those
+    // whose answer carries maths/code markup require it.
     const type = getQuestionType(
       mode,
       index,
       supportsChoice(item, list.items, direction),
-      promptAnswer.isRestatement
+      answerRequiresChoice(item, direction)
     );
 
     return {
@@ -380,14 +395,19 @@ const hydrateQuestions = (
     // questions saved as written stay written. A card with authored options
     // must also show only its own current set (savedOptionsMatchCard): stale
     // ones are rebuilt from it, and a restatement card, which can never be
-    // typed, gets fresh options whatever was saved.
+    // typed, gets fresh options whatever was saved. So does a card whose
+    // answer carries maths/code markup (answerRequiresChoice), e.g. saved as
+    // written before the rule existed — when its list can fill four options;
+    // otherwise it stays as saved, like getQuestionType's fallback.
     const optionsUsable =
       question.type === "choice" &&
       Boolean(question.options?.includes(promptAnswer.answer)) &&
       savedOptionsMatchCard(item, question.options ?? []);
     const rebuildChoice =
       promptAnswer.isRestatement ||
-      (question.type === "choice" && hasAuthoredOptions(item));
+      (question.type === "choice" && hasAuthoredOptions(item)) ||
+      (hasRichMarkup(promptAnswer.answer) &&
+        supportsChoice(item, list.items, direction));
     const options = optionsUsable
       ? question.options
       : rebuildChoice
@@ -1139,8 +1159,8 @@ export function QuizRunner({
         feedback.isCorrect
           ? "Correct."
           : feedback.dontKnow
-            ? `La réponse est ${feedback.correctAnswer}. ${dontKnowNote}`
-            : `Incorrect. La réponse est ${feedback.correctAnswer}.`,
+            ? `La réponse est ${plainText(feedback.correctAnswer)}. ${dontKnowNote}`
+            : `Incorrect. La réponse est ${plainText(feedback.correctAnswer)}.`,
         `Question ${index + 1} sur ${questions.length}${current.retry ? ", à revoir" : ""}.`
       ].join(" ")
     : "";
@@ -1288,7 +1308,9 @@ export function QuizRunner({
                 : current.type === "choice"
                   ? sessionDirection === "reverse"
                     ? "Choisis le mot"
-                    : "Choisis la traduction"
+                    : isFormulaText(current.answer)
+                      ? "Choisis la formule"
+                      : "Choisis la traduction"
                   : sessionDirection === "reverse"
                     ? "Tape le mot"
                     : "Tape la traduction"}
@@ -1301,9 +1323,13 @@ export function QuizRunner({
               )}
               dir="auto"
             >
-              {current.prompt}
+              <RichText text={current.prompt} />
             </h2>
-            {speechVersion > 0 && promptLang && canSpeak(promptLang) ? (
+            {/* Maths and code are never read aloud: TeX source is no speech. */}
+            {speechVersion > 0 &&
+            promptLang &&
+            canSpeak(promptLang) &&
+            !hasRichMarkup(current.prompt) ? (
               <IconButton
                 label={`Écouter « ${current.prompt} »`}
                 onClick={() => speak(current.prompt, promptLang)}
@@ -1359,7 +1385,9 @@ export function QuizRunner({
                     }
                   >
                     <Circle size={15} aria-hidden="true" />
-                    {option}
+                    <span className="choice-option-label">
+                      <RichText text={option} />
+                    </span>
                   </button>
                 );
               })}
@@ -1396,7 +1424,13 @@ export function QuizRunner({
               />
               <span className="answer-feedback-text">
                 <span>
-                  {feedback.isCorrect ? "Correct" : `Réponse : ${feedback.correctAnswer}`}
+                  {feedback.isCorrect ? (
+                    "Correct"
+                  ) : (
+                    <>
+                      Réponse : <RichText text={feedback.correctAnswer} />
+                    </>
+                  )}
                 </span>
                 {dontKnowNote ? (
                   <span className="answer-feedback-note">{dontKnowNote}</span>

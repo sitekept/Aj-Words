@@ -8,6 +8,7 @@ import { normalizeCourse } from "./courses.ts";
 import { authoredDistractors, isRestatementItem } from "./quiz-options.ts";
 import { resolveSpeechLangs } from "./speech.ts";
 import { RETIRED_BUILTIN_IDS } from "./retired-lists.ts";
+import { hasRichMarkup, parseRichText } from "./rich-text.ts";
 
 const require = createRequire(import.meta.url);
 const seedData = require("./builtin-vocabulary-data.json") as unknown;
@@ -343,5 +344,74 @@ test("a bundled list has enough distinct answers for multiple choice", () => {
       answers.size >= 4,
       `${String(entry.id)} has ${answers.size} distinct answers; choice modes need 4`
     );
+  }
+});
+
+const CARD_FIELDS = ["word", "translation", "note", "example"] as const;
+
+/** Every (list, card, field, text) of the bundle, for the markup guards. */
+const cardFields = () =>
+  entries().flatMap((entry) =>
+    termsOf(entry).flatMap((term) =>
+      CARD_FIELDS.flatMap((field) => {
+        const value = (term as Record<string, unknown>)[field];
+        return typeof value === "string"
+          ? [{ where: `${String(entry.id)} / "${term.word}" / ${field}`, value }]
+          : [];
+      })
+    )
+  );
+
+test("every math segment of the bundle compiles with KaTeX", () => {
+  const katex = require("katex") as {
+    renderToString: (tex: string, options: { throwOnError: boolean }) => string;
+  };
+  for (const { where, value } of cardFields()) {
+    for (const segment of parseRichText(value)) {
+      if (segment.kind !== "math") continue;
+      assert.doesNotThrow(
+        () => katex.renderToString(segment.value, { throwOnError: true }),
+        `${where}: invalid LaTeX « ${segment.value} »`
+      );
+    }
+  }
+});
+
+test("every dollar sign in the bundle is escaped or part of a parsed math segment", () => {
+  // A `$` with no partner is plain text by design (lib/rich-text.ts), so a
+  // typo in a formula would silently show raw TeX. Guard: after removing the
+  // math/code segments and the `\$` escapes, no `$` may remain.
+  for (const { where, value } of cardFields()) {
+    const leftover = parseRichText(value)
+      .filter((segment) => segment.kind === "text")
+      .map((segment) => segment.value)
+      .join("");
+    // Text segments are already unescaped (`\$` → `$`), so look at the source:
+    // keep only the source outside the parsed non-text segments.
+    let outside = "";
+    let cursor = 0;
+    for (const segment of parseRichText(value)) {
+      if (segment.kind === "text") continue;
+      outside += value.slice(cursor, segment.start);
+      cursor = segment.end;
+    }
+    outside += value.slice(cursor);
+    assert.equal(
+      /(^|[^\\])\$/.test(outside),
+      false,
+      `${where}: unmatched or unparsed "$" (${leftover})`
+    );
+  }
+});
+
+test("a list whose cards carry markup has at least 4 cards", () => {
+  for (const entry of entries()) {
+    const marked = termsOf(entry).some((term) =>
+      CARD_FIELDS.some((field) => {
+        const value = (term as Record<string, unknown>)[field];
+        return typeof value === "string" && hasRichMarkup(value);
+      })
+    );
+    if (marked) assert.ok(termsOf(entry).length >= 4, `${String(entry.id)} has too few cards`);
   }
 });
