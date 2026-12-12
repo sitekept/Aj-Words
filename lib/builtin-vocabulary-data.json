@@ -6046,7 +6046,7 @@
       {
         "word": "Productivité marginale d'un autre facteur",
         "translation": "Variation de la production totale lors de l'ajout ou du retrait d'une unité de ce facteur, après réallocation optimale des ouvriers.",
-        "note": "$MP_{\\text{Champ}}$ / $MP_{\\text{Machine}}$"
+        "note": "תפוקה שולית"
       },
       {
         "word": "Règle de décroissance",
