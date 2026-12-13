@@ -204,3 +204,99 @@ test("clearAllQuizSessions drops every session and nothing else", async () => {
   assert.equal(hasQuizSessionInProgress(), false);
   assert.equal(readQuizSession("list-1", "written"), null);
 });
+
+// A change of language drops the sessions without running them. An answer
+// already checked — the feedback on screen — had not reached its card yet:
+// « Suivant » does that. It is read here so it can be recorded first.
+test("readPendingAttempts gives the checked answer of each exercise in progress", async () => {
+  const { readPendingAttempts } = await import("./quiz-session-storage.ts");
+  const attempt = {
+    itemId: "item-1",
+    questionType: "written",
+    prompt: "approach",
+    correctAnswer: "approche",
+    userAnswer: "aproche",
+    isCorrect: false
+  };
+
+  // Nothing checked: nothing pending.
+  seed(baseSession as unknown as Record<string, unknown>);
+  assert.deepEqual(readPendingAttempts(), []);
+
+  // Checked, not yet « Suivant »-ed: the attempt, with its list.
+  seed({ ...baseSession, attempts: [attempt], feedback: attempt });
+  const pending = readPendingAttempts();
+  assert.equal(pending.length, 1);
+  assert.equal(pending[0].listId, "list-1");
+  assert.equal(pending[0].attempt.itemId, "item-1");
+  assert.equal(pending[0].attempt.isCorrect, false);
+  assert.equal(pending[0].attempt.userAnswer, "aproche");
+
+  // « Je ne sais pas » keeps its flag, which sends the card back to box 0.
+  seed({ ...baseSession, feedback: { ...attempt, userAnswer: "", dontKnow: true } });
+  assert.equal(readPendingAttempts()[0].attempt.dontKnow, true);
+
+  // One per exercise in progress, a mock exam's virtual list included.
+  entries.clear();
+  entries.set(
+    STORAGE_KEY,
+    JSON.stringify({
+      "list-1:written": { ...baseSession, feedback: attempt },
+      "mock:amirnet:1:exam": {
+        ...baseSession,
+        listId: "mock:amirnet:1",
+        mode: "exam",
+        questions: [{ itemId: "amirnet-mots-01-v2-term-003", type: "choice" }],
+        feedback: { ...attempt, itemId: "amirnet-mots-01-v2-term-003" }
+      }
+    })
+  );
+  assert.deepEqual(
+    readPendingAttempts()
+      .map((entry) => `${entry.listId} ${entry.attempt.itemId}`)
+      .sort(),
+    ["list-1 item-1", "mock:amirnet:1 amirnet-mots-01-v2-term-003"]
+  );
+});
+
+test("readPendingAttempts leaves out what « Suivant » would not have recorded", async () => {
+  const { readPendingAttempts } = await import("./quiz-session-storage.ts");
+  const attempt = {
+    itemId: "item-1",
+    questionType: "written",
+    prompt: "approach",
+    correctAnswer: "approche",
+    userAnswer: "approche",
+    isCorrect: true
+  };
+
+  // A retry's answer is practice only: the first answer already counted.
+  seed({
+    ...baseSession,
+    questions: [{ itemId: "item-1", type: "written", retry: true }],
+    feedback: attempt
+  });
+  assert.deepEqual(readPendingAttempts(), []);
+
+  // A feedback that is not the answer to the question on screen.
+  seed({
+    ...baseSession,
+    questions: [{ itemId: "item-2", type: "written" }],
+    feedback: attempt
+  });
+  assert.deepEqual(readPendingAttempts(), []);
+
+  // A session that would not resume: stored under another list's key.
+  entries.clear();
+  entries.set(
+    STORAGE_KEY,
+    JSON.stringify({ "other:written": { ...baseSession, feedback: attempt } })
+  );
+  assert.deepEqual(readPendingAttempts(), []);
+
+  // No storage at all, or not JSON.
+  entries.clear();
+  assert.deepEqual(readPendingAttempts(), []);
+  entries.set(STORAGE_KEY, "{");
+  assert.deepEqual(readPendingAttempts(), []);
+});

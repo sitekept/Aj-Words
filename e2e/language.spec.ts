@@ -423,6 +423,81 @@ test("a ?lang=he link over an exercise in progress asks before switching", async
   expect(await stored(page, SESSIONS_KEY)).toBeNull();
 });
 
+test("an answer checked but not yet « Suivant »-ed is recorded when the language changes", async ({
+  page
+}) => {
+  // A French tester left a written quiz on its verdict (✕ on the feedback
+  // panel): the answer is in the session and not on the card yet — « Suivant »
+  // is what records it. The dialog promises that progress is kept, so the
+  // change of language records it before dropping the series. A mock exam's
+  // virtual list maps to the card's own list, as while it runs.
+  const missed = `${LIST_ID}-term-001`;
+  const known = `${LIST_ID}-term-005`;
+  const attempt = (itemId: string, isCorrect: boolean) => ({
+    itemId,
+    questionType: "written",
+    prompt: "prompt",
+    correctAnswer: "answer",
+    userAnswer: isCorrect ? "answer" : "anwser",
+    isCorrect
+  });
+  const session = (listId: string, mode: string, itemId: string, isCorrect: boolean) => ({
+    listId,
+    mode,
+    questions: [
+      { itemId, type: "written" },
+      { itemId: `${LIST_ID}-term-009`, type: "written" }
+    ],
+    attempts: [attempt(itemId, isCorrect)],
+    index: 0,
+    feedback: attempt(itemId, isCorrect),
+    selectedAnswer: "",
+    typedAnswer: "",
+    updatedAt: "2026-12-13T00:00:00.000Z"
+  });
+  await seedKey(page, "ajwords.v1.exam", "amirnet");
+  await seedKey(
+    page,
+    SESSIONS_KEY,
+    JSON.stringify({
+      [`${LIST_ID}:written`]: session(LIST_ID, "written", missed, false),
+      "mock:amirnet:blanc-1:exam": session("mock:amirnet:blanc-1", "exam", known, true)
+    })
+  );
+  const progressOf = (itemId: string) =>
+    page.evaluate(
+      ({ listId, id }) => {
+        const lists = JSON.parse(window.localStorage.getItem("worddeck.v1.lists") ?? "[]");
+        const item = lists
+          .find((candidate: { id: string }) => candidate.id === listId)
+          ?.items.find((candidate: { id: string }) => candidate.id === id);
+        return item
+          ? { attempts: item.attempts, wrongCount: item.wrongCount, box: item.box }
+          : null;
+      },
+      { listId: LIST_ID, id: itemId }
+    );
+
+  await page.goto("/?lang=he");
+  const dialog = page.getByRole("dialog", { name: "Changer de langue ?" });
+  await expect(dialog).toBeVisible();
+  // Nothing is recorded while the question is only asked.
+  expect(await progressOf(missed)).toBeNull();
+  await dialog.getByRole("button", { name: "Changer de langue", exact: true }).click();
+  await expect(dialog).toBeHidden();
+  await expectDocument(page, "he");
+  expect(await stored(page, SESSIONS_KEY)).toBeNull();
+
+  await expect.poll(() => progressOf(missed)).toEqual({ attempts: 1, wrongCount: 1, box: 0 });
+  await expect.poll(() => progressOf(known)).toEqual({ attempts: 1, wrongCount: 0, box: 1 });
+  // Once, not twice: nothing else on the list moved.
+  const touched = await page.evaluate((listId) => {
+    const lists = JSON.parse(window.localStorage.getItem("worddeck.v1.lists") ?? "[]");
+    return lists.find((candidate: { id: string }) => candidate.id === listId)?.items.length;
+  }, LIST_ID);
+  expect(touched).toBe(2);
+});
+
 test("changing language with a paused mock exam asks first", async ({ page }) => {
   await seedKey(page, LOCALE_KEY, "fr");
   await seedExamChoice(page);

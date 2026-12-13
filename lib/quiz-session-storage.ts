@@ -194,6 +194,40 @@ export const hasQuizSessionInProgress = () => {
 };
 
 /**
+ * The answers already checked but not yet recorded on their list, one at most
+ * per exercise in progress: the feedback of the question on screen, which
+ * « Suivant » would have sent to the card's schedule. Whoever drops the
+ * sessions without running them (a change of language) records these first,
+ * or a checked answer is lost while the app says progress is kept. A retry's
+ * answer is practice only and never recorded, so it is left out. `listId` is
+ * the session's own: a real list, or a mock exam's virtual one (`mock:…`),
+ * which the caller maps to the card's list.
+ */
+export const readPendingAttempts = (): { listId: string; attempt: QuizAttempt }[] => {
+  const sessions = readSessionMap();
+  return Object.entries(sessions).flatMap(([key, value]) => {
+    if (!isRecord(value) || typeof value.listId !== "string") {
+      return [];
+    }
+    const mode = value.mode as QuizMode;
+    if (typeof mode !== "string" || key !== storageKeyFor(value.listId, mode)) {
+      return [];
+    }
+    const session = normalizeSession(value, value.listId, mode);
+    const question = session?.questions[session.index];
+    if (
+      !session?.feedback ||
+      !question ||
+      question.retry ||
+      question.itemId !== session.feedback.itemId
+    ) {
+      return [];
+    }
+    return [{ listId: session.listId, attempt: session.feedback }];
+  });
+};
+
+/**
  * Drops every exercise in progress. A change of language does this: a series
  * started in one language holds its questions and options in that language.
  * Progress already recorded on the lists is untouched.

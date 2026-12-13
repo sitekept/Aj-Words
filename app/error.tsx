@@ -10,7 +10,12 @@ import { APP_BUILD_LABEL, buildFeedbackUrl } from "@/lib/app-version";
 import { wrapExportPayload } from "@/lib/export-format";
 import { messagesFor } from "@/lib/i18n";
 import { MessagesProvider } from "@/lib/i18n/context";
-import { DEFAULT_LOCALE, readLocaleResolution, type Locale } from "@/lib/locale";
+import {
+  DEFAULT_LOCALE,
+  isLocale,
+  readLocaleResolution,
+  type Locale
+} from "@/lib/locale";
 
 // Without this, any render error in VocabularyApp (which is the whole app —
 // one big client component behind a four-line page) left the tester on a blank
@@ -30,15 +35,19 @@ export default function AppError({
   reset: () => void;
 }) {
   const [feedbackUrl, setFeedbackUrl] = useState<string | null>(null);
-  // The language, read like the rest of the app (lib/locale.ts) — never
-  // written: this page decides nothing. <html lang dir> is already set by the
-  // layout's inline script.
+  // The language — never written: this page decides nothing. <html lang dir>
+  // already says which one the app was in (the layout's inline script, then
+  // the app itself), and that is read first: a language that storage refused
+  // to keep (a `?lang=he` link in a browser that blocks storage) exists
+  // nowhere else once the link has left the address bar, and resolving again
+  // would answer in French inside a right-to-left page.
   const [locale, setLocale] = useState<Locale | null>(null);
   const messages = messagesFor(locale);
   const t = messages.errors.page;
 
   useEffect(() => {
-    setLocale(readLocaleResolution().locale);
+    const shown = document.documentElement.lang;
+    setLocale(isLocale(shown) ? shown : readLocaleResolution().locale);
   }, []);
 
   useEffect(() => {

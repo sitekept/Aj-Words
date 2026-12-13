@@ -705,7 +705,7 @@ Still present, on purpose:
 
 - [`app/manifest.ts`](../app/manifest.ts) is a Next metadata route served at
   `/manifest.webmanifest` (name, icons, standalone display, theme colors).
-- [`public/sw.js`](../public/sw.js) is the service worker (cache name `aj-words-v*`, currently `aj-words-v7`).
+- [`public/sw.js`](../public/sw.js) is the service worker (cache name `aj-words-v*`, currently `aj-words-v6`).
   Strategies by request:
   - **navigation** → network-first, falling back to the cached `/` shell when offline;
   - **`/icons/*` and `/apple-touch-icon.png`** → stale-while-revalidate;
@@ -1018,6 +1018,8 @@ sequenceDiagram
     A->>L: confirmation dialog, in the language in use (the one being chosen, on a first choice)
     L->>A: confirms (cancel changes nothing)
   end
+  A->>S: readPendingAttempts(): the answer each session had checked, not yet « Suivant »-ed
+  A->>H: recordQuizProgress(list, [attempt]) for each (a mock's card goes to its own list)
   A->>S: clearAllQuizSessions()
   A->>S: writeLocale(next) (a refusal only keeps it in memory)
   A->>A: applyDocumentLocale(next): html lang and dir
@@ -1027,7 +1029,8 @@ sequenceDiagram
 ```
 
 Exercises in progress are dropped because their questions and options are in the old language;
-**progress is never dropped** — card ids do not depend on the language, so the overlay
+**progress is never dropped** — an answer already checked reaches its card first (« Suivant » is
+what normally records it), and card ids do not depend on the language, so the overlay
 re-attaches to the other language's card ([§5.3](#53-the-bundle-in-two-languages)). The test
 history keeps the answers as they were given; its labels follow the current language. The lists and
 the language they are read in live in one state, so no render and no save sees them in

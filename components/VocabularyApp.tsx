@@ -65,6 +65,7 @@ import {
   clearAllQuizSessions,
   clearQuizSession,
   hasQuizSessionInProgress,
+  readPendingAttempts,
   readQuizSession,
   writeQuizSession
 } from "@/lib/quiz-session-storage";
@@ -552,6 +553,22 @@ export function VocabularyApp() {
   // screen. No page reload.
   const commitLocale = (next: Locale) => {
     if (next !== locale) {
+      // An answer already checked but not yet « Suivant »-ed is progress too
+      // (a quiz left on its verdict with ✕): « Suivant » would have recorded
+      // it, so it is recorded before its series goes. A mock exam's virtual
+      // list maps to the card's own bundled list, as while it runs.
+      for (const { listId, attempt } of readPendingAttempts()) {
+        const target = listId.startsWith("mock:")
+          ? store.lists.find(
+              (list) =>
+                isPublicListId(list.id) &&
+                list.items.some((item) => item.id === attempt.itemId)
+            )?.id
+          : listId;
+        if (target) {
+          store.recordQuizProgress(target, [attempt]);
+        }
+      }
       clearAllQuizSessions();
       setQuizInitialSession(null);
     }
