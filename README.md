@@ -2,13 +2,14 @@
 
 (Formerly « AJ Words ». The repository, the package name and the `ajwords.*` / `worddeck.*` storage keys keep the old name on purpose — see CLAUDE.md.)
 
-A premium, offline-first vocabulary learning PWA. Build word lists, drill them with tactile swipe flashcards, and test recall with adaptive quizzes — all on-device, no account required.
+A premium, offline-first vocabulary learning PWA. Build word lists, drill them with tactile swipe flashcards, and test recall with adaptive quizzes — all on-device, no account required. It comes in two languages, **French** and **Hebrew** (right to left), in one app at one address.
 
 <!-- screenshot placeholder -->
 
 ## Features
 
-- **Exam library** — a bundled library of 1059 cards in 45 lists — two exams plus personal course lists (comptabilité, Excel, micro-économie, statistiques, maths), shown in sections: **Amirnet** (English → French, with the Hebrew in the note) and **YAEL** (Hebrew → French). Vocabulary, logical connectors, verbs with prepositions, gap-fill sentences and restatement questions, all in the official exam formats (provenance in `docs/SOURCES.md`).
+- **Two languages** — the app asks « Français » or « עברית » on a first visit, remembers the choice, and a « Langue » control changes it later. Existing testers are French without being asked; a link ending in `?lang=he` opens the app directly in Hebrew. Hebrew reads right to left throughout: the interface, and 37 of the 45 bundled lists (AMIRNET English → Hebrew, and the course lists with Hebrew definitions). The YAEL lists teach Hebrew to French speakers, so they are hidden in Hebrew. A card keeps its identity across languages, so progress follows the learner when they switch.
+- **Exam library** — a bundled library of 1059 cards in 45 lists — two exams plus personal course lists (comptabilité, Excel, micro-économie, statistiques, maths), shown in sections: **Amirnet** (English → French, with the Hebrew in the note; English → Hebrew in the Hebrew version) and **YAEL** (Hebrew → French; French version only). Vocabulary, logical connectors, verbs with prepositions, gap-fill sentences and restatement questions, all in the official exam formats (provenance in `docs/SOURCES.md`).
 - **Mock exams** — « Examens blancs »: three timed mocks per exam in the official format (no shared question), answered blind and corrected at the end, each part on its own clock as on the day, with pause and stop, plus « Examen complet » with every card at the official pace. Answers count toward each list's progress.
 - **Light & dark** — follows the system by default; a topbar button forces light or dark.
 - **Exam home** — a first-visit « Bienvenue » screen asks what you revise (AMIRNET, YAEL or « Listes personnalisées »); the choice is remembered on the device and can be changed at any time (« Changer d'examen »). The library then shows that exam's lists by kind of exercise: words, connectors, sentence completion (and restatement, once lists exist).
@@ -38,6 +39,8 @@ npm install
 npm run dev          # http://localhost:3000
 ```
 
+To open the app in Hebrew, go to `http://localhost:3000/?lang=he` (the same link works on a deployment). On a first visit without it, the app asks for the language; on a device that already holds Mila data it is French without asking. To see the language screen again, clear the site's storage (the choice lives under `ajwords.v1.locale`) or use the « Langue » control.
+
 The dev script intentionally pins the dev server to Webpack with `--webpack` (Next 16 defaults to Turbopack; the production `build` still uses it). To test on a phone over your LAN, run `npm run dev:host` and open `http://<your-machine-ip>:3000`.
 
 ## Scripts
@@ -56,13 +59,21 @@ The dev script intentionally pins the dev server to Webpack with `--webpack` (Ne
 
 Pure logic tests use Node's built-in runner. Validate changes with `npm test`, `npm run lint`, `npm run build`, and manual testing in the browser.
 
+One more check is **not** an npm script: the reference captures of the French version, which guard the rule that the Hebrew work never changes the French page. Run it by hand, with port 3000 free (it builds and serves production itself):
+
+```bash
+npx playwright test --config docs/hebrew-version/baseline/playwright.visual.config.mjs
+```
+
+It must pass with nothing updated; never pass `--update-snapshots`. See [CLAUDE.md](CLAUDE.md) (« Two languages »).
+
 `package.json` also carries a PostCSS override to keep Next's pinned transitive dependency on a patched `8.5.x` release; keep `npm audit` clean when changing framework dependencies.
 
 ## Data & privacy
 
 Everything you create stays on your device in `localStorage`. There are no accounts or servers. The only telemetry is anonymous page-view counting by Vercel Web Analytics on the production deployment (no cookie, no list content or progress, URL reduced to its path) — see [Usage statistics](#usage-statistics). There is no import, export or share-by-link: the app keeps rotating local backups internally, and the bundled library is maintained by editing the repository. If the app crashes, the error page offers « Enregistrer un diagnostic », a file to attach to a bug report (not a restorable backup).
 
-The interface is in French.
+The interface is in French or in Hebrew, at the learner's choice (see **Two languages** in the feature list). The language is stored on the device (`ajwords.v1.locale`) like the rest; page metadata (title, share card, manifest) stays French.
 
 The app ships a bundled library (`lib/builtin-vocabulary-data.json`: 45 lists, 1059 cards, grouped by exam — see `lib/exams.ts`), which every install receives. Bundled lists are **content only** — no study progress travels with
 them; your own progress on them lives on your device and survives app updates. Lists without an exam — personal lists shipped in the bundle (course terms, formulas…) and your own lists — are the welcome menu's third choice, « Listes personnalisées », grouped by the optional « Cours » you give each list. When the bundle is empty, a fresh install seeds a single deletable demo list instead
@@ -80,7 +91,8 @@ import or generation script. Per list: an `id`, a `title`, a `language`, an `exa
 - A **gap-fill** card has `____` in `translation`, the answer in `word`, and its meaning
   in `note`.
 - AMIRNET lists are English → French with the Hebrew in the note; YAEL lists are
-  Hebrew → French.
+  Hebrew → French. Those fields are the **French version** of the card; the Hebrew
+  version is a `he` block (next section).
 - **Formulas and code**: inside any card field, `$…$` is LaTeX math (rendered with
   KaTeX, offline), `` `…` `` is code, `[[fig:<name>]]` a built-in drawing (a
   distribution's shape or an economics graph — FPP, costs, supply and demand…,
@@ -90,7 +102,7 @@ import or generation script. Per list: an `id`, a `title`, a `language`, an `exa
 
 Standing rules, all guarded by `lib/builtin-vocabulary.test.ts` (run `npm test`):
 
-- Use the `terms` shape only. `lib/builtin-vocabulary.ts` compiles it into permanently
+- Use the `terms` shape only. `lib/builtin-catalogue.ts` (wired by `lib/builtin-vocabulary.ts`) compiles it into permanently
   fresh cards; the legacy `items` shape would carry someone's study progress.
 - Every list needs a valid `exam`, or `null` for a personal list (then optionally a
   `course`), or the library would silently mis-group it.
@@ -107,6 +119,44 @@ the old one.
 
 Testers get new lists, and cards appended to existing ones, on their next load, with
 their existing progress intact.
+
+### The Hebrew version of a list: `he` blocks
+
+A list is written in French; its Hebrew version is an optional `he` block, on the list and
+on each card, holding **only the fields that change**:
+
+```jsonc
+{
+  "id": "amirnet-mots-01-v2", "title": "Amirnet — Mots 1", "language": "Anglais / Français", "exam": "amirnet",
+  "he": { "title": "אמירנט — מילים 1", "language": "אנגלית / עברית" },
+  "terms": [
+    { "word": "ability", "translation": "capacité, aptitude", "note": "héb. : יכולת", "tags": ["nom"],
+      "he": { "translation": "יכולת, כישרון", "note": "" } }
+  ]
+}
+```
+
+- A list block holds `title`, `course`, `language`; a card block `word`, `translation`,
+  `note`, `example`, `altAnswers`, `distractors`. A field left out keeps the French value;
+  `""` (or `[]`) removes the field in Hebrew; `tags` are never translated.
+- A list is shown in Hebrew **only if it has a `he` block**. Today 37 of the 45 do: the
+  nine AMIRNET lists and 28 course lists. The seven YAEL lists and « Mots ilan Berenstein »
+  have none and stay hidden in Hebrew. An exam has a Hebrew version for **all** its lists
+  or none (a mock exam would otherwise ask French questions in Hebrew).
+- Same cards, same ids, same order in both languages — the append-only rule above holds
+  for both, and it is what lets progress follow the learner from one language to the other.
+  Formulas (`$…$`), drawings (`[[fig:…]]`) and T-accounts (`[[T:…]]`) are identical in both
+  versions; no French may remain in a Hebrew version, and a Hebrew course definition is one
+  answer (written with « · », never a `,` `;` `/` list).
+- All of this is checked by `npm test` (`lib/bundle-language-rules.ts`, run by
+  `lib/builtin-vocabulary.test.ts`). How to write a Hebrew card, with the course
+  conventions: `docs/hebrew-version/content-guide.md` (in French); the Hebrew terms of the
+  interface: `docs/hebrew-version/glossary.md`.
+
+The interface texts are not in the bundle: they live in a dictionary, one file per screen
+and per language (`lib/i18n/fr/`, `lib/i18n/he/`). A text added to one language and not the
+other fails `npm test` and `tsc`. Details in [CLAUDE.md](CLAUDE.md) and
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (§15).
 
 Whatever is in the bundle is in this public repository, and readable by anyone.
 
@@ -198,14 +248,16 @@ The app is installable and caches its shell for offline use. The service worker 
 ## Project layout
 
 ```
-app/          Next.js App Router — layout, page, manifest route, global styles
+app/          Next.js App Router — layout, page, manifest route, global styles (incl. the right-to-left block)
 components/   React UI — VocabularyApp orchestrator, study modes, modals, ui.tsx primitives
-lib/          Data layer — storage, store hook, exam registry and timer, builtin lists, Quizlet-paste parsing (+ bundled JSON)
+lib/          Data layer — storage, store hook, exam registry and timer, builtin lists in two languages, Quizlet-paste parsing (+ bundled JSON)
+lib/i18n/     The interface dictionary — fr/ and he/, one file per screen
 types/        Shared TypeScript types (the data model)
 public/        PWA assets — service worker, icons, manifest target
 ```
 
 ## Documentation
 
-- **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** — deep dive: data model, state/persistence, the builtin-list copy-on-write model, the quiz engine, the PWA, and flow diagrams.
+- **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** — deep dive: data model, state/persistence, the builtin-list copy-on-write model, the bilingual catalogue, language and the dictionary, right to left, the quiz engine, the PWA, and flow diagrams.
 - **[CLAUDE.md](CLAUDE.md)** — conventions and gotchas for contributors (and AI agents) working in this repo.
+- **[docs/hebrew-version/](docs/hebrew-version/)** — working notes of the Hebrew version, in French: the plan and its journal, how a dictionary text is written, the glossary of Hebrew terms, how a Hebrew card is written, and the French reference captures.

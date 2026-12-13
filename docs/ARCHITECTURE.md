@@ -1,7 +1,8 @@
 # Architecture
 
 A deep dive into how Mila (formerly AJ Words) is structured: the data model, where state lives, the
-non-obvious flows (builtin lists, copy-on-write, progress merging), the quiz engine,
+non-obvious flows (builtin lists, copy-on-write, progress merging), the two languages
+(French and Hebrew: the bilingual catalogue, the dictionary, right to left), the quiz engine,
 and the PWA layer. For a quick start and feature overview see the
 [README](../README.md); for contributor/agent conventions see [CLAUDE.md](../CLAUDE.md).
 
@@ -13,6 +14,8 @@ and the PWA layer. For a quick start and feature overview see the
 4. [State and persistence](#4-state-and-persistence)
 5. [Builtin lists and copy-on-write](#5-builtin-lists-and-copy-on-write)
    - [5.1 Retired builtin lists](#51-retired-builtin-lists)
+   - [5.2 Exams and the library sections](#52-exams-and-the-library-sections)
+   - [5.3 The bundle in two languages](#53-the-bundle-in-two-languages)
 6. [List load and progress merge](#6-list-load-and-progress-merge)
 7. [Progress and mastery](#7-progress-and-mastery)
 8. [Quiz engine](#8-quiz-engine)
@@ -22,6 +25,8 @@ and the PWA layer. For a quick start and feature overview see the
 12. [Component map](#12-component-map)
 13. [Configuration notes](#13-configuration-notes)
 14. [Testing](#14-testing)
+15. [Language and the dictionary](#15-language-and-the-dictionary)
+16. [Right to left](#16-right-to-left)
 
 ---
 
@@ -29,7 +34,9 @@ and the PWA layer. For a quick start and feature overview see the
 
 Mila is a **fully client-side** vocabulary-learning PWA built on Next.js 16 (App
 Router), React 19, and TypeScript (strict). There is **no backend, no database, and no
-API routes** — every byte of user data lives in the browser's `localStorage`.
+API routes** — every byte of user data lives in the browser's `localStorage`. It comes in
+**two languages, French and Hebrew**, in the same app at the same address
+([§15](#15-language-and-the-dictionary), [§16](#16-right-to-left)).
 
 The whole app is one route. [`app/page.tsx`](../app/page.tsx) renders a single client
 component, [`components/VocabularyApp.tsx`](../components/VocabularyApp.tsx), which owns
@@ -47,17 +54,23 @@ Guiding constraints:
   always recomputed from its counters; stored status is only an output.
 - **Bundled lists are shared and read-only**, with copy-on-write on first edit (see
   [§5](#5-builtin-lists-and-copy-on-write)).
+- **The French page never changes because of the Hebrew version.** Same texts to the byte,
+  same DOM, same pixels, guarded by reference captures
+  ([§14](#14-testing), [§15](#15-language-and-the-dictionary)). The language is a
+  parameter of the content (the dictionary, the bundled lists), never a fork of the code.
 
 ## 2. Layered architecture
 
 ```mermaid
 flowchart TD
   P["app/page.tsx"] --> VA["VocabularyApp.tsx"]
-  VA --> Views["ListDetail / FlashcardMode / QuizRunner / ScoreScreen"]
-  VA --> Hook["useVocabularyStore.ts"]
+  VA --> Loc["locale.ts: which language"]
+  VA --> Prov["MessagesProvider: i18n/ dictionary"]
+  Prov --> Views["ListDetail / FlashcardMode / QuizRunner / ScoreScreen"]
+  VA --> Hook["useVocabularyStore(locale)"]
   Hook --> Lib["vocabulary-storage.ts (pure logic)"]
   Lib --> LS[("localStorage")]
-  Lib --> Builtin["builtin-vocabulary.ts + .json"]
+  Lib --> Builtin["builtin-vocabulary.ts → builtin-catalogue.ts + .json (fr + he)"]
 ```
 
 - **UI layer** — `VocabularyApp` plus the view/modal components in `components/`.
@@ -66,8 +79,13 @@ flowchart TD
   `recordQuizProgress`, …) and never leaks `localStorage` details upward.
 - **Storage layer** — `vocabulary-storage.ts` is pure functions over plain objects:
   load/save, normalization, progress math, export/import payloads.
-- **Seed data** — `builtin-vocabulary.ts` compiles the bundled
-  `builtin-vocabulary-data.json` into typed `WordList`s.
+- **Seed data** — `builtin-vocabulary.ts` wires the bundled
+  `builtin-vocabulary-data.json` to `builtin-catalogue.ts`, which compiles it into typed
+  `WordList`s **in a given language** ([§5.3](#53-the-bundle-in-two-languages)).
+- **Language layer** — `locale.ts` decides the language (and sets `<html lang dir>` before
+  the first paint); `lib/i18n/` holds every interface text, one file per screen and per
+  language; components read them with `useMessages()` and pure modules take `messages` as
+  their last parameter ([§15](#15-language-and-the-dictionary)).
 
 ## 3. Data model
 
@@ -81,6 +99,12 @@ All types are defined in [`types/vocabulary.ts`](../types/vocabulary.ts).
 | `QuizAttempt` | `itemId`, `questionType`, `prompt`, `correctAnswer`, `userAnswer`, `isCorrect`, `options?`, `dontKnow?` | `questionType` is `written \| choice`; `options` only for choice. `dontKnow: true` marks « Je ne sais pas » (always also `isCorrect: false`; omitted when false) — see [§7](#7-progress-and-mastery). |
 | `ListProgress` | `total`, `mastered`, `learning`, `fresh` | **Derived** (via `getProgress`), never stored. |
 
+A bundled list also exists as a raw **entry** of the data file (`BuiltinVocabularyEntry` in
+[`lib/builtin-catalogue.ts`](../lib/builtin-catalogue.ts)): the French list, plus an optional
+`he` block on the list (`title`, `course`, `language`) and on each term (`word`,
+`translation`, `note`, `example`, `altAnswers`, `distractors`). It is the input of the
+catalogue ([§5.3](#53-the-bundle-in-two-languages)); a `WordList` never carries a `he` block.
+
 `QuizMode` is `written | choice | mixed | test | full-review | exam` (single source: [`lib/quiz-modes.ts`](../lib/quiz-modes.ts)). The mock exams are `exam` runs with an `examPlan`. A former `mock-exam` mode (« Examen de test », never stored) was removed in Dec 2026; `normalizeQuizMode` rejects it.
 
 ### LocalStorage keys
@@ -92,21 +116,34 @@ All types are defined in [`types/vocabulary.ts`](../types/vocabulary.ts).
 | `ajwords.v1.flashcards` | `{ [listId]: { nextIndex, updatedAt } }` — per-list flashcard resume position | `VocabularyApp` |
 | `ajwords.v1.quizSessions` | `{ [listId:mode]: QuizSessionState }` — in-progress quiz, resumed after reload; exam runs also store their absolute `deadline` | `lib/quiz-session-storage.ts` |
 | `ajwords.v1.quizPrefs` | `{ [listId]: { direction } }` — per-list quiz direction | `lib/quiz-preferences.ts` |
+| `ajwords.v1.locale` | `"fr"` \| `"he"` — the language; absent ⇒ inferred or asked ([§15](#15-language-and-the-dictionary)). Written only on an explicit choice or a `?lang=` link, never by inference | `lib/locale.ts` |
+| `ajwords.v1.exam` | what the welcome screen chose: an `ExamId` or `"perso"` | `lib/exam-choice.ts` |
+| `ajwords.v1.mockResults` | the last result of each mock exam | `lib/mock-exam-results.ts` |
+| `ajwords.v1.theme` | `light` \| `dark`; absent ⇒ follows the system | `lib/theme.ts` |
 
 ## 4. State and persistence
 
 [`useVocabularyStore`](../lib/useVocabularyStore.ts) is the single source of truth for
 list data:
 
-- **Hydrate on mount** — an effect calls `loadLists()` once and sets `hydrated`.
-- **Autosave on change** — a second effect calls `saveLists(lists)` whenever `lists`
-  changes (guarded by `hydrated` so the initial empty state doesn't clobber storage).
+- **Hydrate once the language is known** — `useVocabularyStore(locale)` takes the app's
+  language (null until [§15](#15-language-and-the-dictionary) has resolved it) and, as soon
+  as it is not null, calls `loadLists(locale)` once and sets `hydrated`: the bundled lists'
+  content depends on the language, so nothing loads before it.
+- **Autosave on change** — a second effect calls `saveLists(lists, locale)` whenever the
+  state changes (guarded by `hydrated` so the initial empty state doesn't clobber storage).
+  The lists and the language they are read in live in **one** state object, so a save can
+  never diff Hebrew lists against the French baseline.
   Public lists are compacted before persistence: untouched bundled lists are omitted,
   and touched bundled lists store only per-item progress overlays plus test history.
 - **Intent-level mutators** — `addList`, `updateList`, `deleteList`, `addWord`,
   `updateWord`, `deleteWord`, `recordQuizProgress`, `recordFlashcardProgress`,
   `addTestHistory`, `importLists`. The mutators that can touch a builtin list return
   `{ copied: boolean, listId }` so the UI can react to a copy-on-write fork.
+
+A later change of language re-reads the bundled lists in memory
+(`resolveBuiltinContent`) during the render that sees the new language — progress and test
+history kept, local lists untouched, no reload.
 
 `VocabularyApp` keeps the remaining **UI** state (current view, selected list, modal
 state, in-flight quiz attempts) and manages the two UI-only `localStorage` keys directly
@@ -116,7 +153,8 @@ through small helpers (`readPreferredListId`/`writePreferredListId`,
 ## 5. Builtin lists and copy-on-write
 
 > **Current state:** the bundle ships **45 lists / 1059 cards**: two exams plus twenty-nine personal course lists (see
-> [§5.2](#52-exams-and-the-library-sections)), so builtin lists are live. The old
+> [§5.2](#52-exams-and-the-library-sections)), so builtin lists are live; 37 of them also have a
+> Hebrew version ([§5.3](#53-the-bundle-in-two-languages)). The old
 > starter list was retired (its id is among the tombstones of
 > [§5.1](#51-retired-builtin-lists)). The bundle is authored **only** by editing
 > [`lib/builtin-vocabulary-data.json`](../lib/builtin-vocabulary-data.json) by hand — no
@@ -129,8 +167,9 @@ through small helpers (`readPreferredListId`/`writePreferredListId`,
 This is the central non-obvious concept. The app once shipped 19 pre-seeded lists
 (Darija + Hebrew Quizlet units) with their owner's progress; the bundle now holds the exam library, in
 [`lib/builtin-vocabulary-data.json`](../lib/builtin-vocabulary-data.json), compiled into
-typed `WordList`s by [`lib/builtin-vocabulary.ts`](../lib/builtin-vocabulary.ts). Builtin
-lists are treated as **shared / read-only**:
+typed `WordList`s by [`lib/builtin-catalogue.ts`](../lib/builtin-catalogue.ts) (reached
+through [`lib/builtin-vocabulary.ts`](../lib/builtin-vocabulary.ts)), in the language of the
+moment. Builtin lists are treated as **shared / read-only**:
 
 - `isPublicListId` (= `isBuiltinListId`) gates every place a list could be mutated.
 - A builtin list **cannot be deleted**, and any edit to it (rename, add/edit/delete a
@@ -194,9 +233,9 @@ list on the next reload.
 ### 5.2 Exams and the library sections
 
 [`lib/exams.ts`](../lib/exams.ts) is a pure registry: `EXAM_IDS` (`amirnet`, `yael`) and
-`EXAMS`, giving each exam a French `label`, `secondsPerQuestion` and `seriesLength`
+`EXAMS`, giving each exam a French `label` (`examLabel(exam, messages)` is the label in the language in use), `secondsPerQuestion` and `seriesLength`
 (pacing from NITE: Amirnet 60 s, series of 8; YAEL 55 s, series of 22). `normalizeExamId`
-is applied by both parse paths (`builtin-vocabulary.ts` for the bundle, `normalizeList`
+is applied by both parse paths (`compileEntry` in `builtin-catalogue.ts`, reached through `builtin-vocabulary.ts`, for the bundle; `normalizeList`
 for stored lists), which omit the key when it is absent so a list without an exam
 round-trips unchanged.
 
@@ -206,10 +245,11 @@ carry `"exam": null` in the data file, and lists created in the app); `ListLibra
 one section per group, and drops the headings when only « Listes personnalisées » exists and
 no list in it has a course. That grouping is the fallback with nothing chosen: the welcome menu
 (`components/ExamPicker.tsx`, `lib/exam-choice.ts`) offers AMIRNET, YAEL and « Listes
-personnalisées », and the library shows only the chosen one's lists.
+personnalisées » (a choice with no list to show gets no card: in Hebrew there is no YAEL, and the
+personal lists are called « קורסים »), and the library shows only the chosen one's lists.
 Inside « Listes personnalisées », lists are sub-grouped by their optional free-text `course`
-(`lib/courses.ts` `groupListsByCourse`: alphabetical, case/accent-insensitive, then « Autres
-listes »), once at least one list has a course. The exam also gates the « Chrono examen » mode
+(`lib/courses.ts` `groupListsByCourse`: alphabetical in the collation of the language in use,
+case/accent-insensitive, then « Autres listes »), once at least one list has a course. The exam also gates the « Chrono examen » mode
 ([§8](#8-quiz-engine)).
 
 **Bundle content.** AMIRNET: English → French with the Hebrew in `note` (six vocabulary
@@ -220,15 +260,87 @@ part-of-speech tag; a gap-fill card has `____` in `translation`, the answer in `
 and its meaning in `note`. Since Dec 2026 the Psychometric test has no English section,
 and AMIRNET is the English exam.
 
+### 5.3 The bundle in two languages
+
+[`lib/builtin-catalogue.ts`](../lib/builtin-catalogue.ts) is the pure module that reads an
+entry of `builtin-vocabulary-data.json` in French or in Hebrew (it imports no JSON, so
+`node --test` runs it on fixture entries; `builtin-vocabulary.ts` wires the real file). An
+entry is the **French** list; a Hebrew version is an optional `he` block over it:
+
+| Block | Fields it may override | Never |
+| --- | --- | --- |
+| list `he` | `title`, `course`, `language` | `id`, `exam`, `section` |
+| term `he` | `word`, `translation`, `note`, `example`, `altAnswers`, `distractors` | `tags` (the distractor logic keys on the French relation tags) |
+
+A field absent from a block keeps the French value; `""` or `[]` **removes** the field in
+Hebrew. `resolveBuiltinEntry(entry, locale)` returns the entry as it reads in that language
+(same shape, no `he` left, ids, order and count those of the French entry), and
+`compileEntry` turns it into a `WordList` through `makeItems` — fresh cards with the
+**positional ids** `<listId>-term-NNN`, which never depend on the language.
+
+```mermaid
+flowchart LR
+  J["data file entry: French + optional he block"] --> R["resolveBuiltinEntry(entry, locale)"]
+  R --> C["compileEntry: makeItems, ids listId-term-NNN"]
+  C --> W["WordList in that language"]
+  W --> CAT["createBuiltinCatalogue: compiled once per language, then cached"]
+  CAT --> API["listsFor(locale) · get(id, locale) · has(id) · hasVersion(id, locale)"]
+```
+
+Two questions are kept apart, and mixing them is the bug to avoid:
+
+- **Existence — `listsFor(locale)` always returns all 45 lists.** A list with no `he` block
+  comes with its French content. `mergeStoredLists` keeps only the lists of the catalogue
+  and `saveLists` rewrites the progress overlays from memory, so a list absent from the
+  Hebrew catalogue would lose its stored progress at the first save. `has(id)` /
+  `isPublicListId` / `isBuiltinListId` never depend on the language.
+- **Visibility — `hasVersion(id, locale)` / `isListVisibleIn(list, locale)`.** French shows
+  everything; Hebrew shows a bundled list only if it has a `he` block, and always shows a
+  list created in the app. `VocabularyApp`'s `isListShown` combines it with the curated-build
+  rule and is the single predicate for every place a list can surface (library, welcome
+  counts, the open list, the remembered list and `?list=` links, the mock-exam pool).
+
+Today 37 of the 45 lists have a Hebrew version (770 cards): the nine AMIRNET lists
+(English → Hebrew) and 28 course lists (Hebrew term → Hebrew definition). The seven YAEL lists
+and `yael-mots-ilan-berenstein` teach Hebrew to those who do not speak it: no `he` block, hidden
+in Hebrew, their progress kept like any other list's.
+
+**Progress re-attaches by card id, in both languages.** `mergeBuiltinListWithLocalState(stored,
+locale)` rebuilds a bundled list from the catalogue **in that language**, then overlays the
+stored per-item counters by item id and keeps the stored test history; the write side
+(`createPersistedLists`) diffs against the reference list in the current language, so an
+untouched list is still dropped from storage and no list looks modified just because its
+title is Hebrew. Because a card is the same card in both languages, switching language
+loses nothing (`lib/vocabulary-storage-locale.test.ts`; fr → he → fr, the rotating backups
+included).
+
+**The content rules** live in [`lib/bundle-language-rules.ts`](../lib/bundle-language-rules.ts), pure
+checkers returning violations, run on the real bundle by `lib/builtin-vocabulary.test.ts` (and
+proved on fixtures by `lib/bundle-language-rules.test.ts`):
+
+| Rule | What it requires |
+| --- | --- |
+| shape | only localizable fields, as strings or string lists; a list with a Hebrew version localizes its title (in Hebrew) and its course and language whenever the French list has them; a term block only in a list that has one; `terms` shape only, no progress |
+| content | every check the French bundle test applies (distractors, duplicates, blanks, enough distinct answers for choice, dollars, KaTeX, speech languages) also passes on the lists **as resolved in Hebrew**; the kind of question is the same in both (`distractors` neither dropped nor added, a gap-fill keeps its blank). A bundle test without a Hebrew mirror (`HEBREW_MIRRORS`) fails |
+| french | no French in a Hebrew version: accented letters, elisions, French function words — outside `$…$`, code and `[[…]]`; not « Latin letters » (AMIRNET's English and Excel's code are Latin); on a course list every note and prose answer holds Hebrew letters |
+| markup | `$…$`, `[[fig:…]]`, `[[T:…]]` identical in both versions, field by field, as a multiset (order may follow the Hebrew sentence); only a French `\text{…}` inside a formula is translated; code keeps its functions and references, its argument names become Excel's English ones |
+| synonyms | on a course list a Hebrew prose answer is **one** answer: it must not split into accepted « synonyms » (`synonymSegments` cuts on `, ; /` between short pieces, and Hebrew is shorter than French); enumerations use « · », variants go to `altAnswers`. An exam word's gloss may list its meanings |
+| exam | an exam exists in a language only if **all** its lists do: a Hebrew AMIRNET mock exam with one French list would ask French questions, and filtering the draw instead would break the round-robin deal that makes the three mocks share no question (`lib/mock-exams.ts`) |
+
+A card appended to a list that has a Hebrew version needs its `he` fields in the same change.
+How a Hebrew card is written: `docs/hebrew-version/content-guide.md`.
+
 ## 6. List load and progress merge
 
-Word **content** for builtin lists always comes from the bundled JSON, but a user's
-**progress** on those words must survive reloads. `loadLists` reconciles the two:
+Word **content** for builtin lists always comes from the bundled JSON — in the language
+of the moment — but a user's **progress** on those words must survive reloads (and a change
+of language). `loadLists(locale)` reconciles the two:
 
 ```mermaid
 flowchart TD
   S[("localStorage: worddeck.v1.lists")] --> PA["parse + normalize"]
-  B["builtin lists (from JSON)"] --> MAP{"for each builtin id"}
+  LC["language known (lib/locale.ts)"] --> B
+  B["builtin lists in that language: catalogue.listsFor(locale), all 45"] --> MAP{"for each builtin id"}
   PA --> MAP
   MAP -- "stored exists" --> MG["mergeBuiltinListWithLocalState: JSON words + stored progress"]
   MAP -- "no stored" --> KEEP["use builtin as-is"]
@@ -239,14 +351,18 @@ flowchart TD
 ```
 
 - `mergeBuiltinListWithLocalState` rebuilds each builtin list from its canonical JSON
-  items, then overlays the stored per-item counters/status/timestamps where the item id
+  items **as they read in `locale`**, then overlays the stored per-item counters/status/timestamps where the item id
   matches. Words added or removed in the JSON therefore win; the user's stats follow
-  along by id.
+  along by id — in French or in Hebrew, since ids do not depend on the language.
+- Hidden lists (no Hebrew version) are loaded and saved too, so their progress is kept.
 - Local (non-public) lists are returned verbatim.
 - The result is `[...publicLists, ...localLists]`.
+- When the language changes later, `resolveBuiltinContent(lists, locale)` runs the same merge
+  from memory instead of storage.
 
 > **Maintenance note:** the runtime path (`vocabulary-storage.ts` `normalize*`) and the
-> build-time path ([`builtin-vocabulary.ts`](../lib/builtin-vocabulary.ts))
+> build-time path (`compileEntry` in [`builtin-catalogue.ts`](../lib/builtin-catalogue.ts),
+> reached through [`builtin-vocabulary.ts`](../lib/builtin-vocabulary.ts))
 > independently parse and validate the same shapes. Change one and you almost certainly
 > need to change the other.
 
@@ -342,7 +458,7 @@ their « À revoir » swipe stays a plain miss.
 for pre-FSRS cards (`stability ≈ the card's Leitner interval`, `difficulty` seeded from
 misses) and **never touches an existing `dueAt`**; a brand-new card gets no FSRS state
 until its first review, which initializes it. The bundled JSON carries no FSRS fields —
-`builtin-vocabulary.ts` does not require them.
+`compileEntry` in `builtin-catalogue.ts` (reached through `builtin-vocabulary.ts`) does not require them.
 
 **Rollback.** `scheduleNext` remains exported; repointing the two write sites back to its
 `dueAt` restores pure Leitner scheduling without a data change.
@@ -589,13 +705,17 @@ Still present, on purpose:
 
 - [`app/manifest.ts`](../app/manifest.ts) is a Next metadata route served at
   `/manifest.webmanifest` (name, icons, standalone display, theme colors).
-- [`public/sw.js`](../public/sw.js) is the service worker (cache name `aj-words-v4`).
+- [`public/sw.js`](../public/sw.js) is the service worker (cache name `aj-words-v*`, currently `aj-words-v7`).
   Strategies by request:
   - **navigation** → network-first, falling back to the cached `/` shell when offline;
   - **`/icons/*` and `/apple-touch-icon.png`** → stale-while-revalidate;
   - **`/manifest.webmanifest`** → cache-first;
   - **`/_next/static/*`** → stale-while-revalidate;
   - other **`/_next/*`** requests → bypassed (let Next handle dynamic internals).
+
+  The Hebrew font (Rubik, `@fontsource-variable/rubik`) is a `/_next/static/*` asset like any
+  other: offline it is available only once it has been requested, and until then the phone's
+  own Hebrew font shows. The service worker itself knows nothing of the language.
 
 > **Dev gotcha — the service worker is deliberately disabled in development.** It
 > registers **only in production over HTTPS or a LAN host**. In dev, *two* mechanisms
@@ -611,7 +731,11 @@ Still present, on purpose:
 
 | Component | Role |
 | --- | --- |
-| `VocabularyApp.tsx` | Top-level orchestrator: view state machine, list selection, SW registration, UI persistence. |
+| `VocabularyApp.tsx` | Top-level orchestrator: view state machine, list selection, SW registration, UI persistence, and the language (resolves it, provides the dictionary, applies a change). |
+| `LanguagePicker.tsx` | The language screen (« Choisis ta langue · בחרו שפה »): replaces everything until a language is known, and again from the « Langue » control. Bilingual by nature: each card is written in its own language. |
+| `LoadingScreen.tsx` | The loading screen, which is also the server render: its text is in the markup in every language, CSS shows the one of `<html lang>`. |
+| `TaggedText.tsx` | Renders a dictionary sentence holding numbered tags (`<1>…</1>`, `<2/>`) without a wrapper element. |
+| `Isolate.tsx` | Keeps one card text whole inside a line that joins several, as a bidi isolate in Hebrew; renders its children bare in French. |
 | `ListLibrary.tsx` | Sidebar of list cards with inline progress and edit/delete actions, showing only what the welcome menu chose: an exam's lists by section, with its « Examens blancs » above them, or « Listes personnalisées » grouped by course. |
 | `ListDetail.tsx` | Single-list view: words, progress summary, study launchers (« Chrono examen » on exam lists), test history. |
 | `FlashcardMode.tsx` | Swipe flashcard deck ([§9](#9-flashcards)). |
@@ -683,20 +807,32 @@ rows stay in the accessibility tree and reachable by browser find.
 
 ## 14. Testing
 
-Two independent layers:
+Three independent layers:
 
 - **Unit tests** (`npm test`) — Node's built-in runner over `lib/*.test.ts`,
   covering the pure logic modules (SRS, answer matching, cloze, persistence,
-  session storage, stats, …). No framework, no DOM.
+  session storage, stats, …). No framework, no DOM. The two languages have their
+  own: `locale` (resolution order, the inline script run against the same cases),
+  `builtin-catalogue` (a `he` block, visibility, ids), `bundle-language-rules` and
+  `builtin-vocabulary` (the content rules of [§5.3](#53-the-bundle-in-two-languages) on the
+  real bundle), `vocabulary-storage-locale` (progress across fr → he → fr),
+  `i18n-parity` (same keys and arities in both dictionaries, Hebrew letters in every
+  Hebrew text but three), `i18n-escapes`, `i18n-tags`, `i18n-accessors`,
+  `i18n-locale-helpers`, `tag-labels`, `text-direction`, and `tutoiement`, which also
+  scans the French dictionary.
 - **End-to-end tests** (`npm run e2e`) — Playwright specs in
   [`e2e/`](../e2e), configured by
   [`playwright.config.ts`](../playwright.config.ts). The config's `webServer`
   runs `npm run build && npm run start` itself, because the offline smoke test
   exercises the real service worker and the SW **only registers in
   production** ([§11](#11-pwa-and-service-worker)). Two Chromium projects run
-  every spec: `desktop` (1440x1000) and `mobile` (390x844 with touch/mobile
-  emulation). Each test gets a fresh browser context, so it starts from a
-  clean localStorage. Specs build their own fixtures (through « Nouvelle liste ») rather
+  every spec of the default pass: `desktop` (1440x1000) and `mobile` (390x844 with
+  touch/mobile emulation); the second pass (`E2E_CURATED=1`) runs the two
+  `curated-*` specs as `curated` and `curated-mobile`. Each test gets a fresh
+  browser context, so it starts from a clean localStorage — except that the config
+  gives every test a `storageState` holding `ajwords.v1.locale = fr`, so the whole
+  suite runs on the French page and never meets the language screen
+  (`language.spec.ts` opts out and starts empty). Specs build their own fixtures (through « Nouvelle liste ») rather
   than relying on bundled content; the exception is `curated-library`, which runs
   against the curated build in a second pass (`E2E_CURATED=1`) and asserts the exam
   sections.
@@ -725,9 +861,24 @@ Two independent layers:
   `no-import-export` (no import/export/share path in the authoring build; a legacy
   `#share=` link is inert), `session-reload` (mid-quiz resume), `offline` (SW caches
   serve the shell with the network cut), `reset-progress`, `feedback`,
-  `modal-a11y`, `exam-home` (welcome screen, exam choice, no sources footer), and
-  `curated-library` (curated build only: exam sections, bundled lists, progress
-  overlays, no editing paths, the mock exam saving nothing).
+  `modal-a11y`, `exam-home` (welcome screen, exam choice, no sources footer), `language`
+  (the language screen on a first visit, an existing tester inferred French, the
+  `?lang=he` link and the URL it leaves, `<html lang dir>`, the « Langue » control and
+  the confirmation under an exercise in progress or a paused mock exam),
+  `language-lists` (progress across fr → he → fr, YAEL hidden in Hebrew even through a
+  `?list=` link, a stored `yael` choice, a list made in the app), `hebrew-flows`
+  (the Hebrew version run: multiple-choice and written quizzes, « Je ne sais pas », flashcards,
+  questions with hand-written options, formula answers, a mock exam, the Chrono examen, and
+  progress shared with French — selecting by structure and bundle content only),
+  and the two curated-build specs, `curated-library` (exam sections, bundled lists,
+  progress overlays, no editing paths, the mock exam saving nothing) and
+  `curated-language` (the same locked build in Hebrew: AMIRNET and the courses, never
+  YAEL, no creation path).
+
+  **A Hebrew-mode spec never selects by a wording.** The Hebrew texts are still open to
+  correction, so a spec waits for the **content** (card words, and the list titles read from
+  the bundle by `hebrewBundleTitles()` in `e2e/helpers.ts`), the **structure** (ids, classes,
+  roles, `lang` / `dir`) or **storage**; the French specs keep selecting by the French text.
 
   To leave an exercise, specs use `getByRole("button", { name: "Quitter l'exercice",
   exact: true })`; a substring « Retour » would also match « Retourner » (flashcard flip)
@@ -738,3 +889,189 @@ Two independent layers:
   [`e2e/helpers.ts`](../e2e/helpers.ts) rather than assuming order. The `e2e/`
   directory is excluded from `tsconfig.json` and eslint; Playwright compiles
   the specs itself.
+- **French reference captures** — [`docs/hebrew-version/baseline/`](hebrew-version/baseline):
+  `npx playwright test --config docs/hebrew-version/baseline/playwright.visual.config.mjs`.
+  82 checks of the **French** page: 60 exact-text captures (`text-fr.spec.mjs`: all
+  displayed and hidden text and every `aria-label` / `title` / `placeholder`, character
+  for character — Playwright's text matching normalizes whitespace, so only this sees a
+  no-break space turned into a plain one) and 22 screenshots to the pixel
+  (`visual-fr.spec.mjs`, `maxDiffPixels: 0`, desktop and mobile). Random parts are pinned (seeded
+  `Math.random`, frozen clock). It builds and serves production itself on port 3000 and
+  never reuses a server, like the e2e suite, and is not part of `npm run e2e`. It guards the
+  rule that the Hebrew version must not change the French page: **a reference is never updated
+  to make a change pass** (no `--update-snapshots`; a re-recording is a deliberate correction of
+  a French text, as when 768affb restored two spaces the JSX had dropped).
+
+## 15. Language and the dictionary
+
+The app has two languages, `fr` and `he` (`LOCALES` in [`lib/locale.ts`](../lib/locale.ts)). The
+language is chosen once, remembered, and from then on is a parameter of everything the learner
+reads: the interface texts (the dictionary), the content of the bundled lists
+([§5.3](#53-the-bundle-in-two-languages)), dates and sorting, the writing direction
+([§16](#16-right-to-left)). The working notes behind this section, in French:
+`docs/hebrew-version/PLAN.md` (§3.1, §3.2), `i18n-api.md`, `glossary.md`.
+
+### 15.1 From the stored choice to the first paint and the provider
+
+```mermaid
+flowchart TD
+  SRV["server HTML: lang=fr dir=ltr; loading and 404 texts in every language"] --> SCR["LOCALE_INIT_SCRIPT, inline, before first paint: stored, then ?lang=, then inferred"]
+  SCR -- "a language found" --> ATTR["html lang and dir set: Hebrew never flashes left to right"]
+  SCR -- "none" --> KEEP["document stays fr / ltr"]
+  ATTR --> EFF["hydration: VocabularyApp effect, readLocaleResolution()"]
+  KEEP --> EFF
+  EFF --> Q{"locale?"}
+  Q -- "none" --> LP["LanguagePicker: asks"]
+  Q -- "fr or he" --> PRV["MessagesProvider(locale, messagesFor(locale))"]
+  LP -- "choose" --> COMMIT["commitLocale"]
+  COMMIT --> PRV
+  PRV --> STORE["useVocabularyStore(locale): loadLists(locale)"]
+  PRV --> CMP["components: useMessages() / useLocale()"]
+```
+
+**Resolution order** (`resolveLocale`, a pure function of its inputs, never throws):
+
+| # | Source | Rule |
+| --- | --- | --- |
+| 1 | stored `ajwords.v1.locale` | wins over everything |
+| 2 | `?lang=fr\|he` | beats an *inferred* language, never a *chosen* one. Held back (`deferredLink`, with the inferred language kept before and after hydration) when it would change the language under an exercise in progress in `ajwords.v1.quizSessions`: the confirmation is asked first |
+| 3 | inference | any other `ajwords.v1.*` / `worddeck.v1.*` key ⇒ an existing tester ⇒ `fr`. **Nothing is written** |
+| 4 | none | the language screen asks |
+
+The key is written only on an explicit choice or when a link decided, never by inference.
+`?lang=` is removed from the address bar once read (`history.replaceState(null, …)`, so Next's
+router does not restore it), every other parameter and the hash kept.
+
+**The inline script cannot import `resolveLocale`** — it runs before any bundle — so
+`LOCALE_INIT_SCRIPT` re-states it in a string built from the same constants, and
+`lib/locale.test.ts` runs it against the same cases as the function. `app/global-error.tsx`
+carries its own copy of the script (a separate document). With no language the script leaves
+the document as rendered, `lang="fr" dir="ltr"`.
+
+**Nothing translated is rendered before the language is known.** The server render is the
+loading screen, and `LoadingScreen` and the prerendered `app/not-found.tsx` hold their texts in
+every language, shown by `.locale-only-fr` / `.locale-only-he` according to `<html lang>`.
+`VocabularyApp` resolves in an effect after mount (`localeReady`) and the store loads nothing
+until the language is known, so the lists are never in the wrong language for one frame.
+
+### 15.2 The dictionary
+
+```
+lib/i18n/index.ts       MESSAGES = { fr, he }, Messages, Screen, messagesFor(locale), pendingScreens()
+lib/i18n/context.ts     useMessages(), useLocale(), MessagesProvider
+lib/i18n/tags.ts        parseTaggedText(), stripTags()      (numbered inline tags)
+lib/i18n/fr/<screen>.ts the French texts of one screen      (28 screens)
+lib/i18n/he/<screen>.ts the same keys, in Hebrew
+components/TaggedText.tsx, components/Isolate.tsx
+```
+
+- **French is the reference.** `Messages` is derived from the French objects, and each Hebrew
+  file is `satisfies Messages`: a missing or extra Hebrew key is a compile error.
+  `lib/i18n-parity.test.ts` also checks, at run time, the same keys and the same function
+  **arities** (a plural that forgot its count), no empty text, no array, and a Hebrew letter in
+  every Hebrew text except three (`shell.brand`, `welcome.brand`, `shell.sceneBubbles.a`,
+  listed in the test, which also refuses an entry that became Hebrew or vanished).
+  `pendingScreens` once listed the screens still showing French; it is empty now and a test
+  asserts it.
+- **Shape of a text.** A string, or a **function** of its values for a variable or a plural
+  (`listCount: (n) => …`); French plural is `n <= 1` (zero singular), Hebrew chooses its forms in
+  its own function. **One entry per whole sentence** — never fragments glued in a component —
+  because Hebrew orders its words differently. A sentence with an inline element is one entry
+  with **numbered tags**: `"Touche <1>Partager</1> puis <2/> …"`, drawn by `TaggedText`.
+  Invisible characters are written as escapes (` `), never pasted (`lib/i18n-escapes.test.ts`).
+  Motivation toasts are strings with a `{n}` placeholder, so `motivationFor` can tell a phrase
+  already shown from its template.
+- **Reading.** Components: `useMessages()` / `useLocale()` (French defaults without a provider).
+  Pure modules in `lib/`: the whole `Messages` as the **last, optional** parameter, French by
+  default, so existing callers and tests keep their meaning (`examLabel`, `listSectionInfo`,
+  `buildMockExam`, `formatExamDuration`, `timerAnnouncement`, `authoredChoiceEyebrow` /
+  `authoredChoiceFaces`, `motivationFor`, `encouragementFor`, `dueByDay`, `plainText`,
+  `buildFeedbackUrl`, `normalizeList`, `createLocalCopy`, …); what needs `Intl` or collation takes a
+  `Locale` (`uiLocale`, `courseLocale`, `groupListsByCourse`, `listCourses`, `resolveCourse`;
+  `INTL_LOCALES = { fr: "fr-FR", he: "he-IL" }`). The French tables (`EXAMS` labels,
+  `LIST_SECTION_INFO`, `MOTIVATION_PHRASES`, `UI_LOCALE`…) remain as the French set; code that
+  displays text uses the localized accessor.
+- **Stored values are not translated.** Label tables are keyed by persisted data (`status`,
+  `QuizMode`, `ListSection`, `ExamId`, theme, sync state): only their values live in the
+  dictionary. **Card tags stay French in the data** (distractor selection compares them,
+  `lib/relation-tags.ts`) and are shown through `tagLabel(tag, messages)` (`lib/tag-labels.ts`),
+  falling back to the tag as typed.
+- **Texts written into storage** (the « copie locale » suffix, « Liste sans titre », the demo list)
+  are written in the language of the moment and never rewritten.
+- **Left French on purpose**: what is fixed at build time — the page title and description, the
+  share card, the manifest — and the course notation inside drawings (`D`, `S`, `MR`, `Md`, `X̄`).
+- **Voice.** French: « tu ». Hebrew: the plural, gender-neutral address, with one Hebrew
+  word per term as fixed by `docs/hebrew-version/glossary.md`. No test enforces the Hebrew
+  voice; the glossary does.
+
+### 15.3 Changing the language
+
+```mermaid
+sequenceDiagram
+  actor L as Learner
+  participant A as VocabularyApp
+  participant S as localStorage
+  participant H as useVocabularyStore
+  L->>A: picks a language (picker, « Langue », or a ?lang= link held back)
+  A->>S: hasQuizSessionInProgress()? (a paused mock exam counts)
+  opt an exercise is in progress
+    A->>L: confirmation dialog, in the language in use (the one being chosen, on a first choice)
+    L->>A: confirms (cancel changes nothing)
+  end
+  A->>S: clearAllQuizSessions()
+  A->>S: writeLocale(next) (a refusal only keeps it in memory)
+  A->>A: applyDocumentLocale(next): html lang and dir
+  A->>H: locale = next
+  H->>H: resolveBuiltinContent(lists, next), same render, no reload
+  H->>S: saveLists(lists, next): overlays diffed against the new language
+```
+
+Exercises in progress are dropped because their questions and options are in the old language;
+**progress is never dropped** — card ids do not depend on the language, so the overlay
+re-attaches to the other language's card ([§5.3](#53-the-bundle-in-two-languages)). The test
+history keeps the answers as they were given; its labels follow the current language. The lists and
+the language they are read in live in one state, so no render and no save sees them in
+different languages. A stored welcome choice that the new language hides (`yael` in Hebrew) is
+not rewritten: Hebrew shows the welcome screen, and French finds YAEL again; likewise a list open
+or remembered that Hebrew hides stays remembered for French.
+
+## 16. Right to left
+
+`<html dir="rtl">` is set with the language ([§15.1](#151-from-the-stored-choice-to-the-first-paint-and-the-provider)).
+The rule that governs the stylesheet is the same as for the texts: **the French page must not
+move.**
+
+- **Logical properties.** The base stylesheet (`app/globals.css`) uses `margin-inline-*`,
+  `padding-inline-*`, `border-inline-*`, `inset-inline-*`, `text-align: start`…, which render
+  identically in French and turn on their own in Hebrew. Safe-area insets
+  (`env(safe-area-inset-*)`) stay physical.
+- **One scoped block**, « Right to left (Hebrew …) », at the end of the file, holds everything
+  that needs more — every selector under `html[dir="rtl"]` or `html[lang="he"]`. To add a rule for
+  Hebrew: add it there, scoped; never edit a base rule to serve Hebrew (its physical value is what the
+  French page shows); `:where(html[lang="he"])` loosens a rule without raising its specificity.
+  An element that is, or holds, `dir="auto"` keeps its **physical** base rule (`.choice-option`,
+  `.library-course-title`, `.list-card-main`) and is turned in the block: a logical keyword
+  would follow the element's own text, and a Hebrew option on the French page would jump to the
+  right. Hebrew typography is there too: Rubik first, no `text-transform`, letter-spacing or
+  simulated italics, looser line heights on card faces.
+
+| Turns with the page | Stays physical, on purpose |
+| --- | --- |
+| layout, indents, accent bars, margins (logical properties) | **flashcards**: the swipe gesture, its rail and action row, the decision badges, the exit transforms — right is « בשליטה », left « לחזרה », in both languages (the summary screen's own buttons do turn) |
+| pointing icons (`.icon-mirror`: back, undo, quit; never a symmetric icon) | **drawings and plots** (`.rich-figure { direction: ltr }`): axis labels anchored at a text's start or end would land on the curves |
+| the arrow keys of the multiple-choice grid (`arrowKeyStep`) | the **T-account**: « חובה » on the right, « זכות » on the left, at fixed coordinates — never flipped |
+| a typed arrow between two terms, written « ← » in a Hebrew string | **time axes**: the history and due-date bars read oldest left, newest right, in both languages |
+| `.exam-choice-arrow` | the **score ring** and number pairs (« 85 % », « 1 / 50 »): left to right, as isolates |
+
+**Direction of card text.** `dir="auto"` follows the first *strong* character, which is wrong in
+Hebrew for a note that opens with a quoted English word or a formula. `cardDir(text, locale)`
+([`lib/text-direction.ts`](../lib/text-direction.ts), reached by `useCardDir()`) returns `"rtl"`
+for any text holding a Hebrew letter in the Hebrew version and `"auto"` everywhere else — in
+French always `"auto"`, so the French DOM is what it always was. `fieldDir` starts an empty text
+field `rtl` in Hebrew so its placeholder and caret sit on the right. `<Isolate>` wraps each part
+of a line that joins several card texts in a bidi isolate (Hebrew only; bare in French), so an
+English word or a formula cannot reorder with its neighbour or drag the separator across.
+
+A change here is checked in Hebrew on desktop and mobile in a real browser, and with the
+French reference captures ([§14](#14-testing)): a stray rule shows up as a pixel difference on the
+French page.
