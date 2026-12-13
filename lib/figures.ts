@@ -15,7 +15,12 @@
 // a unit box and sampled the same way. The cost curves come from one cubic
 // variable cost, so MC really crosses AVC and ATC at their minimum.
 //
+// What a drawing shows, in words (its `alt`), lives in the dictionary
+// (lib/i18n/<locale>/figures.ts, one entry per name): `figureAlt`.
+//
 // Pure and framework-free (no `@/` imports): safe to import from node tests.
+
+import { MESSAGES, type Messages } from "./i18n/index.ts";
 
 export type FigureMarker = {
   /** Position on the horizontal axis, 0…1. */
@@ -30,8 +35,6 @@ export type FigureGeometry = {
 };
 
 type FigureDefinition = {
-  /** What the drawing shows, in words: aria-label, speech, plain text. */
-  alt: string;
   density: (x: number) => number;
   /** Draw the mode, median and mean. */
   measures?: boolean;
@@ -59,7 +62,6 @@ type PlotCurveDefinition = {
 };
 
 type PlotDefinition = {
-  alt: string;
   axes: { x: string; y: string };
   curves: PlotCurveDefinition[];
   dots?: Array<{ x: number; y: number; label: string }>;
@@ -116,8 +118,7 @@ const OGIVE_MEDIAN_X = 0.4 + 0.18 * ((0.5 - 0.35) / (0.7 - 0.35));
 // floor) the other way round.
 const demandAt = (price: number) => 0.05 + ((0.9 - price) * 0.9) / 0.8;
 const supplyAt = (price: number) => 0.05 + ((price - 0.1) * 0.9) / 0.8;
-const priceLinePlot = (alt: string, label: string, price: number): PlotDefinition => ({
-  alt,
+const priceLinePlot = (label: string, price: number): PlotDefinition => ({
   axes: { x: "X", y: "P" },
   curves: [
     { label: "D", at: line(0.05, 0.9, 0.95, 0.1) },
@@ -132,23 +133,10 @@ const priceLinePlot = (alt: string, label: string, price: number): PlotDefinitio
 });
 
 const PLOTS: Record<string, PlotDefinition> = {
-  "prix-max": priceLinePlot(
-    "Prix plafond : la droite Pmax sous l'équilibre E coupe l'offre S à gauche (quantité échangée) et la demande D à droite ; l'écart est l'excès de demande",
-    "Pmax",
-    0.3
-  ),
-  "prix-min": priceLinePlot(
-    "Prix plancher : la droite Pmin au-dessus de l'équilibre E coupe la demande D à gauche (quantité échangée) et l'offre S à droite ; l'écart est l'excès d'offre",
-    "Pmin",
-    0.7
-  ),
-  "ouverture-import": priceLinePlot(
-    "Ouverture aux importations : la droite du prix mondial P* sous l'équilibre E coupe l'offre locale S à gauche et la demande D à droite ; l'écart est importé",
-    "P*",
-    0.3
-  ),
+  "prix-max": priceLinePlot("Pmax", 0.3),
+  "prix-min": priceLinePlot("Pmin", 0.7),
+  "ouverture-import": priceLinePlot("P*", 0.3),
   ogive: {
-    alt: "Graphique cumulé : polygone croissant des fréquences cumulées aux bornes supérieures des classes, de 0 à n ; la médiane se lit là où F atteint n/2",
     axes: { x: "x", y: "F" },
     curves: [{ label: "F", at: ogive }],
     dots: [
@@ -157,7 +145,6 @@ const PLOTS: Record<string, PlotDefinition> = {
     ]
   },
   fpp: {
-    alt: "Frontière des possibilités de production : courbe décroissante et concave entre X et Y",
     axes: { x: "X", y: "Y" },
     curves: [
       {
@@ -167,12 +154,10 @@ const PLOTS: Record<string, PlotDefinition> = {
     ]
   },
   "production-totale": {
-    alt: "Production totale : croissante avec le travail, d'abord convexe puis concave, jusqu'à un maximum",
     axes: { x: "L", y: "Q" },
     curves: [{ label: "TP", at: (t) => [0.92 * t, 0.9 * (3 * t * t - 2 * t ** 3)] }]
   },
   "mp-ap": {
-    alt: "Productivité marginale et moyenne : deux courbes en U inversé, MP coupe AP à son maximum",
     axes: { x: "L", y: "Q" },
     curves: [
       { label: "MP", at: (t) => [0.92 * t, (6 * t - 6 * t * t) / 1.6], labelAt: 0.5 },
@@ -181,7 +166,6 @@ const PLOTS: Record<string, PlotDefinition> = {
     dots: [{ x: 0.92 * 0.75, y: 1.125 / 1.6, label: "" }]
   },
   "tc-vc": {
-    alt: "Coût total et coût variable : deux courbes croissantes séparées par le coût fixe (la droite FC) ; VC part de l'origine, TC de FC",
     axes: { x: "X", y: "C" },
     curves: [
       { label: "TC", at: (t) => [0.04 + 0.86 * t, (vc(t) + 0.25) / 1.1] },
@@ -190,7 +174,6 @@ const PLOTS: Record<string, PlotDefinition> = {
     ]
   },
   "couts-unitaires": {
-    alt: "Coûts unitaires : MC, ATC et AVC en U ; MC coupe AVC puis ATC à leur minimum",
     axes: { x: "X", y: "C" },
     curves: [
       { label: "MC", at: costCurve(mc) },
@@ -200,17 +183,14 @@ const PLOTS: Record<string, PlotDefinition> = {
     ]
   },
   demande: {
-    alt: "Courbe de demande : décroissante, le prix monte, la quantité demandée baisse",
     axes: { x: "X", y: "P" },
     curves: [{ label: "D", at: line(0.05, 0.9, 0.9, 0.08) }]
   },
   offre: {
-    alt: "Courbe d'offre : croissante, la branche montante de MC",
     axes: { x: "X", y: "P" },
     curves: [{ label: "S", at: line(0.05, 0.08, 0.9, 0.9) }]
   },
   equilibre: {
-    alt: "Équilibre : la demande D et l'offre S se coupent au point E",
     axes: { x: "X", y: "P" },
     curves: [
       { label: "D", at: line(0.05, 0.9, 0.95, 0.1) },
@@ -219,7 +199,6 @@ const PLOTS: Record<string, PlotDefinition> = {
     dots: [{ x: 0.5, y: 0.5, label: "E" }]
   },
   engel: {
-    alt: "Courbes d'Engel : croissante pour un bien normal, verticale pour un bien neutre, décroissante pour un bien inférieur",
     axes: { x: "X", y: "I" },
     curves: [
       { label: "נורמאלי", at: line(0.45, 0.3, 0.85, 0.88) },
@@ -228,7 +207,6 @@ const PLOTS: Record<string, PlotDefinition> = {
     ]
   },
   "monopole-mr": {
-    alt: "Monopole : la recette marginale MR part du même point que la demande D, avec une pente deux fois plus forte",
     axes: { x: "X", y: "P" },
     curves: [
       { label: "D", at: line(0.05, 0.9, 0.9, 0.08) },
@@ -238,34 +216,28 @@ const PLOTS: Record<string, PlotDefinition> = {
 };
 
 const FIGURES: Record<string, FigureDefinition> = {
-  cloche: { alt: "Courbe en cloche, symétrique", density: bell },
+  cloche: { density: bell },
   "bimodale-u": {
-    alt: "Courbe en U : deux pics, aux valeurs basses et aux valeurs hautes",
     density: (x) => 0.1 + (2 * x - 1) ** 2
   },
   uniforme: {
-    alt: "Distribution uniforme : même hauteur partout",
     density: (x) => (x >= 0.08 && x <= 0.92 ? 1 : 0)
   },
-  "asym-positive": { alt: "Courbe asymétrique, queue à droite", density: rightTail },
-  "asym-negative": { alt: "Courbe asymétrique, queue à gauche", density: leftTail },
+  "asym-positive": { density: rightTail },
+  "asym-negative": { density: leftTail },
   multimodale: {
-    alt: "Courbe multimodale : plusieurs pics",
     density: (x) =>
       0.7 * gaussian(x, 0.17, 0.06) + gaussian(x, 0.5, 0.08) + 0.55 * gaussian(x, 0.82, 0.06)
   },
   "cloche-mesures": {
-    alt: "Courbe en cloche : moyenne, médiane et mode au même endroit",
     density: bell,
     measures: true
   },
   "asym-positive-mesures": {
-    alt: "Queue à droite : le mode, puis la médiane, puis la moyenne",
     density: rightTail,
     measures: true
   },
   "asym-negative-mesures": {
-    alt: "Queue à gauche : la moyenne, puis la médiane, puis le mode",
     density: leftTail,
     measures: true
   }
@@ -277,8 +249,15 @@ const own = (record: object, name: string) => Object.prototype.hasOwnProperty.ca
 
 export const isFigureName = (name: string): boolean => own(FIGURES, name) || own(PLOTS, name);
 
-export const figureAlt = (name: string): string =>
-  (own(FIGURES, name) ? FIGURES[name].alt : own(PLOTS, name) ? PLOTS[name].alt : null) ?? name;
+/**
+ * What drawing `name` shows, in words (aria-label, speech, plain text), in the
+ * language of `messages` (French by default); the name itself when it is not
+ * a registered drawing.
+ */
+export const figureAlt = (name: string, messages: Messages = MESSAGES.fr): string => {
+  const alts: Readonly<Record<string, string>> = messages.figures.alt;
+  return isFigureName(name) && own(alts, name) ? alts[name] : name;
+};
 
 const SAMPLES = 160;
 

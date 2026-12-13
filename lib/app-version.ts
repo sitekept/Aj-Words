@@ -9,6 +9,8 @@
  * Both values are injected at build time by next.config.ts, so this module
  * stays free of `process.env` guesswork at runtime.
  */
+import { MESSAGES, type Messages } from "./i18n/index.ts";
+
 export const APP_VERSION = process.env.NEXT_PUBLIC_APP_VERSION ?? "dev";
 
 /** Short commit SHA when the host exposes one (Vercel does); empty otherwise. */
@@ -36,29 +38,20 @@ export const FEEDBACK_EMAIL = "sitekept@gmail.com";
 /**
  * A pre-addressed bug report: the build and the browser are filled in already,
  * because a tester cannot be expected to know either, and a report without them
- * is hard to act on. The rest is left for them to write.
+ * is hard to act on. The rest is left for them to write. Subject and body are
+ * in the language of `messages` (French by default).
  */
-export const buildFeedbackUrl = (): string | null => {
+export const buildFeedbackUrl = (messages: Messages = MESSAGES.fr): string | null => {
   if (!FEEDBACK_EMAIL) {
     return null;
   }
 
   const browser =
-    typeof navigator === "undefined" ? "inconnu" : navigator.userAgent;
-
-  const body = [
-    "Décris ce qui s'est passé, et ce que tu faisais juste avant :",
-    "",
-    "",
-    "---",
-    "Merci de laisser les lignes ci-dessous, elles m'aident à reproduire :",
-    `Version : ${APP_BUILD_LABEL}`,
-    `Navigateur : ${browser}`
-  ].join("\n");
+    typeof navigator === "undefined" ? messages.feedback.unknownBrowser : navigator.userAgent;
 
   const params = new URLSearchParams({
-    subject: `Mila — retour beta (${APP_BUILD_LABEL})`,
-    body
+    subject: messages.feedback.subject(APP_BUILD_LABEL),
+    body: messages.feedback.body(APP_BUILD_LABEL, browser)
   });
 
   // URLSearchParams encodes spaces as "+", which mail clients render literally

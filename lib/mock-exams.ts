@@ -10,9 +10,10 @@
 // pool is dealt round-robin to the three mocks. The full exam is reshuffled
 // on every fresh run.
 
-import { EXAMS, examPaceFor, type ExamId } from "./exams.ts";
-import { LIST_SECTIONS, LIST_SECTION_INFO, type ListSection } from "./list-sections.ts";
+import { EXAMS, examLabel, examPaceFor, type ExamId } from "./exams.ts";
+import { LIST_SECTIONS, listSectionInfo, type ListSection } from "./list-sections.ts";
 import { totalExamSeconds, type ExamSection } from "./exam-sections.ts";
+import { MESSAGES, type Messages } from "./i18n/index.ts";
 import type { VocabularyItem, WordList } from "@/types/vocabulary";
 
 export const MOCK_EXAM_COUNT = 3;
@@ -25,20 +26,40 @@ export type MockExamRun = (typeof MOCK_EXAM_RUNS)[number];
 interface MockPart {
   sections: readonly ListSection[];
   count: number;
-  /** Shown during the run (« Partie 1 sur 5 · … »). */
+  /**
+   * What the part is called during the run (« Partie 1 sur 5 · … »): its
+   * section's label, or the dictionary's `exams.mock.mixedPart` for a part
+   * mixing sections (`mockPartLabel`).
+   */
+  labelKey: ListSection | "mixed";
+  /** That label in French. */
   label: string;
 }
 
-const completionPart: MockPart = {
+/** The label of `part` in the language of `messages` (French by default). */
+export const mockPartLabel = (
+  part: Pick<MockPart, "labelKey">,
+  messages: Messages = MESSAGES.fr
+): string =>
+  part.labelKey === "mixed"
+    ? messages.exams.mock.mixedPart
+    : listSectionInfo(part.labelKey, messages).label;
+
+const mockPart = (part: Omit<MockPart, "label">): MockPart => ({
+  ...part,
+  label: mockPartLabel(part)
+});
+
+const completionPart = mockPart({
   sections: ["completion"],
   count: 4,
-  label: LIST_SECTION_INFO.completion.label
-};
-const restatementPart: MockPart = {
+  labelKey: "completion"
+});
+const restatementPart = mockPart({
   sections: ["restatement"],
   count: 3,
-  label: LIST_SECTION_INFO.restatement.label
-};
+  labelKey: "restatement"
+});
 
 // The official parts of each exam, in the order the exam asks them, each on
 // its own clock (its time is the official pace of its cards, lib/exams.ts).
@@ -58,11 +79,11 @@ const restatementPart: MockPart = {
 export const MOCK_FORMATS: Record<ExamId, readonly MockPart[]> = {
   amirnet: [completionPart, completionPart, restatementPart, restatementPart, completionPart],
   yael: [
-    {
+    mockPart({
       sections: ["completion", "restatement"],
       count: EXAMS.yael.seriesLength,
-      label: "Phrases à compléter et reformulation"
-    }
+      labelKey: "mixed"
+    })
   ]
 };
 
@@ -92,8 +113,11 @@ export const mockExamId = (exam: ExamId, run: MockExamRun) =>
 
 export const isMockExamId = (id: string) => id.startsWith(MOCK_PREFIX);
 
-export const mockExamTitle = (run: MockExamRun) =>
-  run === "complet" ? "Examen complet" : `Examen blanc ${run.slice(-1)}`;
+/** « Examen blanc 1 » … « Examen complet », in the language of `messages`. */
+export const mockExamTitle = (run: MockExamRun, messages: Messages = MESSAGES.fr) =>
+  run === "complet"
+    ? messages.exams.mock.complete
+    : messages.exams.mock.numbered(Number(run.slice(-1)));
 
 interface SourcedItem {
   item: VocabularyItem;
@@ -141,7 +165,8 @@ interface Composition {
 const compose = (
   exam: ExamId,
   lists: readonly WordList[],
-  run: MockExamRun
+  run: MockExamRun,
+  messages: Messages
 ): Composition => {
   // The full exam: every card, one timed part per kind of list, each at its
   // official pace.
@@ -153,7 +178,7 @@ const compose = (
     return {
       chosen: parts.flatMap((part) => part.chosen),
       sections: parts.map((part) => ({
-        label: LIST_SECTION_INFO[part.section].label,
+        label: listSectionInfo(part.section, messages).label,
         count: part.chosen.length,
         seconds: secondsFor(exam, part.chosen)
       }))
@@ -185,7 +210,7 @@ const compose = (
       continue;
     }
     sections.push({
-      label: part.label,
+      label: mockPartLabel(part, messages),
       count: partItems.length,
       seconds: secondsFor(exam, partItems)
     });
@@ -196,20 +221,23 @@ const compose = (
 
 /**
  * The mock `run` of `exam`, built from `lists` (the bundled lists, with the
- * user's progress). Null when the exam has no card for it.
+ * user's progress). Null when the exam has no card for it. Its title, its
+ * list's title and its parts' labels are in the language of `messages`
+ * (French by default).
  */
 export const buildMockExam = (
   exam: ExamId,
   lists: readonly WordList[],
-  run: MockExamRun
+  run: MockExamRun,
+  messages: Messages = MESSAGES.fr
 ): MockExam | null => {
-  const { chosen, sections } = compose(exam, lists, run);
+  const { chosen, sections } = compose(exam, lists, run, messages);
   if (!chosen.length) {
     return null;
   }
 
   const id = mockExamId(exam, run);
-  const title = mockExamTitle(run);
+  const title = mockExamTitle(run, messages);
   const now = chosen[0].list.updatedAt;
 
   return {
@@ -220,7 +248,7 @@ export const buildMockExam = (
     list: {
       id,
       // The exam's name: QuizRunner shows it above the mock's own title.
-      title: EXAMS[exam].label,
+      title: examLabel(exam, messages),
       exam,
       items: chosen.map(({ item }) => item),
       testHistory: [],
@@ -234,13 +262,14 @@ export const buildMockExam = (
   };
 };
 
-/** « 24 min », « 5 h 28 » — the budget shown before starting. */
-export const formatExamDuration = (totalSeconds: number) => {
+/**
+ * « 24 min », « 5 h 28 » — the budget shown before starting, in the language
+ * of `messages` (French by default).
+ */
+export const formatExamDuration = (totalSeconds: number, messages: Messages = MESSAGES.fr) => {
   const minutes = Math.ceil(totalSeconds / 60);
   if (minutes < 60) {
-    return `${minutes} min`;
+    return messages.exams.mock.minutes(minutes);
   }
-  const hours = Math.floor(minutes / 60);
-  const rest = minutes % 60;
-  return rest ? `${hours} h ${String(rest).padStart(2, "0")}` : `${hours} h`;
+  return messages.exams.mock.hours(Math.floor(minutes / 60), minutes % 60);
 };

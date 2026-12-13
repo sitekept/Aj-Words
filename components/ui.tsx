@@ -8,6 +8,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
+import { useMessages } from "@/lib/i18n/context";
 
 export const cx = (...classes: Array<string | false | null | undefined>) =>
   classes.filter(Boolean).join(" ");
@@ -81,6 +82,7 @@ interface ModalProps {
 export function Modal({ open, title, children, footer, onClose }: ModalProps) {
   const dialogRef = useRef<HTMLElement>(null);
   const titleId = useId();
+  const messages = useMessages();
 
   useLayoutEffect(() => {
     if (!open) {
@@ -171,7 +173,7 @@ export function Modal({ open, title, children, footer, onClose }: ModalProps) {
       >
         <header className="modal-header">
           <h2 id={titleId}>{title}</h2>
-          <IconButton label="Fermer" onClick={onClose}>
+          <IconButton label={messages.ui.close} onClick={onClose}>
             <X size={18} />
           </IconButton>
         </header>

@@ -18,11 +18,10 @@ import {
 } from "./builtin-vocabulary.ts";
 import type { BuiltinCatalogue } from "./builtin-catalogue.ts";
 import { DEFAULT_LOCALE, type Locale } from "./locale.ts";
+import { MESSAGES, messagesFor, type Messages } from "./i18n/index.ts";
 import {
   DEMO_LIST_ID,
-  DEMO_LIST_LANGUAGE,
-  DEMO_LIST_PAIRS,
-  DEMO_LIST_TITLE
+  DEMO_LIST_PAIRS
 } from "./demo-list.ts";
 import { EXPORT_APP_ID, EXPORT_VERSION } from "./export-format.ts";
 import { normalizeContentFields } from "./item-content.ts";
@@ -311,14 +310,21 @@ const normalizeTestHistoryEntry = (
   };
 };
 
-export const normalizeList = (list: Partial<WordList>): WordList => {
+/**
+ * `messages`: the language a missing title is written in (« Liste sans
+ * titre »), French by default. Written into storage, never rewritten.
+ */
+export const normalizeList = (
+  list: Partial<WordList>,
+  messages: Messages = MESSAGES.fr
+): WordList => {
   const exam = normalizeExamId(list.exam);
   const section = normalizeListSection(list.section);
   const course = normalizeCourse(list.course);
 
   return {
     id: typeof list.id === "string" ? list.id : createId(),
-    title: typeof list.title === "string" ? list.title : "Liste sans titre",
+    title: typeof list.title === "string" ? list.title : messages.storage.untitledList,
     language: typeof list.language === "string" ? list.language : "",
     // Omitted rather than `exam: undefined`, so a list without an exam keeps
     // exactly the shape it had before the field existed.
@@ -401,13 +407,18 @@ const mergeBuiltinListWithLocalState = (
   };
 };
 
-export const createLocalCopy = (list: WordList): WordList => {
+/**
+ * A local, editable copy of `list` (a bundled list the learner edits). Its
+ * title is suffixed in the language of `messages` (French by default), and
+ * stays so: it is stored data.
+ */
+export const createLocalCopy = (list: WordList, messages: Messages = MESSAGES.fr): WordList => {
   const timestamp = now();
 
   return {
     ...list,
     id: createId(),
-    title: `${list.title} (copie locale)`,
+    title: messages.storage.localCopy(list.title),
     createdAt: timestamp,
     updatedAt: timestamp,
     items: list.items.map((item) => ({
@@ -424,7 +435,13 @@ export const createExportPayload = (lists: WordList[]): VocabularyExportFile => 
   lists: lists.map((list) => normalizeList(list))
 });
 
-export const parseExportPayload = (payload: unknown): ImportedListsResult => {
+// The errors below are internal (only caught by loadListsFromBackup, never
+// shown), so they stay here, in French. `messages` only names a list stored
+// without a title.
+export const parseExportPayload = (
+  payload: unknown,
+  messages: Messages = MESSAGES.fr
+): ImportedListsResult => {
   if (!isRecord(payload)) {
     throw new Error("Ce fichier n'est pas un export Mila valide.");
   }
@@ -458,7 +475,7 @@ export const parseExportPayload = (payload: unknown): ImportedListsResult => {
   }
 
   const lists = payload.lists.map((list) =>
-    normalizeList(isRecord(list) ? (list as Partial<WordList>) : {})
+    normalizeList(isRecord(list) ? (list as Partial<WordList>) : {}, messages)
   );
 
   // A single file carrying the same list id twice used to let the later copy
@@ -535,7 +552,7 @@ const loadListsFromBackup = (
       return null;
     }
 
-    const { lists } = parseExportPayload(JSON.parse(backup));
+    const { lists } = parseExportPayload(JSON.parse(backup), messagesFor(locale));
     return lists.length ? mergeStoredLists(lists, locale, catalogue) : null;
   } catch {
     return null;
@@ -546,12 +563,13 @@ const loadListsFromBackup = (
  * The deletable starter list for a fresh install. Built with `createList` — the
  * same helper the app uses for a user-created list — so the cards come out as
  * genuinely new (`status: "new"`, `box: 0`) and the data model stays in one
- * place. Only the id is overridden, to keep it stable across reloads.
+ * place. Only the id is overridden, to keep it stable across reloads. Its title
+ * and language are written in `locale` (its cards are content, not interface).
  */
-const createDemoList = (): WordList => ({
+const createDemoList = (locale: Locale): WordList => ({
   ...createList({
-    title: DEMO_LIST_TITLE,
-    language: DEMO_LIST_LANGUAGE,
+    title: messagesFor(locale).storage.demo.title,
+    language: messagesFor(locale).storage.demo.language,
     items: DEMO_LIST_PAIRS
   }),
   id: DEMO_LIST_ID
@@ -566,8 +584,8 @@ const createDemoList = (): WordList => ({
  * get rid of it. A bundled list needs no seeding: the catalogue is already in
  * every merge.
  */
-const seedLists = (bundled: WordList[]): WordList[] =>
-  bundled.length ? bundled : [...bundled, createDemoList()];
+const seedLists = (bundled: WordList[], locale: Locale): WordList[] =>
+  bundled.length ? bundled : [...bundled, createDemoList(locale)];
 
 /**
  * The lists, from storage, in `locale`: every bundled list read in that
@@ -593,7 +611,7 @@ export const loadLists = (
   try {
     raw = window.localStorage.getItem(STORAGE_KEY);
   } catch {
-    return seedLists(bundled);
+    return seedLists(bundled, locale);
   }
 
   if (!raw) {
@@ -602,7 +620,7 @@ export const loadLists = (
     // this is the ONLY branch that seeds — once anything is persisted (even an
     // empty `[]` after the tester deletes the demo) `raw` is truthy and we
     // never seed again.
-    return seedLists(bundled);
+    return seedLists(bundled, locale);
   }
 
   try {
@@ -611,7 +629,11 @@ export const loadLists = (
       return loadListsFromBackup(locale, catalogue) ?? bundled;
     }
 
-    return mergeStoredLists(parsed.map(normalizeList), locale, catalogue);
+    return mergeStoredLists(
+      parsed.map((list) => normalizeList(list, messagesFor(locale))),
+      locale,
+      catalogue
+    );
   } catch {
     return loadListsFromBackup(locale, catalogue) ?? bundled;
   }
@@ -631,7 +653,7 @@ const looksLikeQuotaError = (error: unknown) =>
  * progress overlays diffed against the catalogue IN THAT LANGUAGE (against the
  * other one, every title would differ and every list would look modified).
  * The overlay's shape does not depend on the language, and it never carries
- * a `he` block. French by default.
+ * a `he` block. French by default; a failure's message is in `locale` too.
  */
 export const saveLists = (
   lists: WordList[],
@@ -649,16 +671,17 @@ export const saveLists = (
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(persistedLists));
   } catch (error) {
+    const saveFailed = messagesFor(locale).storage.saveFailed;
     return {
       ok: false,
       // No message may point at an export button: the app has no user export.
       message: looksLikeQuotaError(error)
         ? canEditLibrary
-          ? "Le stockage de ton navigateur est plein : les dernières modifications n'ont pas pu être enregistrées. Libère de l'espace sur cet appareil, puis recharge la page."
-          : "Le stockage de ton navigateur est plein : les dernières modifications n'ont pas pu être enregistrées. Libère de l'espace, puis recharge la page."
+          ? saveFailed.full
+          : saveFailed.fullCurated
         : canEditLibrary
-          ? "Les dernières modifications n'ont pas pu être enregistrées dans le navigateur. Recharge la page et réessaie."
-          : "Les dernières modifications n'ont pas pu être enregistrées dans le navigateur."
+          ? saveFailed.other
+          : saveFailed.otherCurated
     };
   }
 

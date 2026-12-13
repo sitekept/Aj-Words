@@ -21,6 +21,7 @@ import "katex/dist/katex.min.css";
 import katex from "katex";
 import { Fragment, useEffect, useRef } from "react";
 import { figureAlt, figureGeometry, plotGeometry } from "@/lib/figures";
+import { useMessages } from "@/lib/i18n/context";
 import { parseRichText, parseTAccount, plainText, tAccountAlt } from "@/lib/rich-text";
 
 function MathSegment({ tex }: { tex: string }) {
@@ -62,6 +63,7 @@ const TOP = 24;
 const PLOT_RIGHT = 132;
 
 function PlotSegment({ name }: { name: string }) {
+  const messages = useMessages();
   const plot = plotGeometry(name);
   if (!plot) {
     return null;
@@ -78,7 +80,7 @@ function PlotSegment({ name }: { name: string }) {
       className="rich-figure rich-figure-plot"
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       role="img"
-      aria-label={figureAlt(name)}
+      aria-label={figureAlt(name, messages)}
       focusable="false"
     >
       <path
@@ -118,6 +120,7 @@ function PlotSegment({ name }: { name: string }) {
 }
 
 function FigureSegment({ name }: { name: string }) {
+  const messages = useMessages();
   if (plotGeometry(name)) {
     return <PlotSegment name={name} />;
   }
@@ -137,7 +140,7 @@ function FigureSegment({ name }: { name: string }) {
       className="rich-figure"
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       role="img"
-      aria-label={figureAlt(name)}
+      aria-label={figureAlt(name, messages)}
       focusable="false"
     >
       <path className="rich-figure-area" d={area} />
@@ -165,6 +168,7 @@ function FigureSegment({ name }: { name: string }) {
 const T_ROW = 10;
 
 function TAccountSegment({ body }: { body: string }) {
+  const messages = useMessages();
   const account = parseTAccount(body);
   if (!account) {
     return null;
@@ -182,7 +186,7 @@ function TAccountSegment({ body }: { body: string }) {
       className="rich-figure rich-taccount"
       viewBox={`0 0 160 ${height}`}
       role="img"
-      aria-label={tAccountAlt(account)}
+      aria-label={tAccountAlt(account, messages)}
       focusable="false"
     >
       <text className="rich-taccount-title" x={80} y={10} textAnchor="middle">
@@ -214,11 +218,12 @@ function TAccountSegment({ body }: { body: string }) {
 }
 
 export function RichText({ text }: { text: string }) {
+  const messages = useMessages();
   const segments = parseRichText(text);
 
   if (segments.every((segment) => segment.kind === "text")) {
     // No markup: the string itself (only a `\$` escape changes anything).
-    return <>{plainText(text)}</>;
+    return <>{plainText(text, messages)}</>;
   }
 
   return (

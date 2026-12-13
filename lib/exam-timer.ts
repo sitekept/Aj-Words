@@ -1,7 +1,9 @@
 // Pure helpers for the timed "exam" quiz mode. The countdown is driven by an
 // absolute deadline (epoch ms) stored in the quiz session: every tick derives
 // the time left from Date.now(), so nothing accumulates drift and a reload
-// resumes with exactly the time actually left. No imports: safe for node tests.
+// resumes with exactly the time actually left. Pure: safe for node tests.
+
+import { MESSAGES, type Messages } from "./i18n/index.ts";
 
 /** Below this, the countdown turns urgent and screen readers are warned once. */
 export const URGENT_THRESHOLD_MS = 60_000;
@@ -64,12 +66,13 @@ export const formatCountdown = (remaining: number): string => {
 };
 
 /**
- * What the polite live region says. It changes only twice — on entering the
- * last minute and at time-up — so a screen reader is not read every second.
+ * What the polite live region says, in the language of `messages` (French by
+ * default). It changes only twice — on entering the last minute and at
+ * time-up — so a screen reader is not read every second.
  */
-export const timerAnnouncement = (remaining: number): string =>
+export const timerAnnouncement = (remaining: number, messages: Messages = MESSAGES.fr): string =>
   remaining <= 0
-    ? "Temps écoulé."
+    ? messages.timer.timeUp
     : isUrgent(remaining)
-      ? "Il reste moins d’une minute."
+      ? messages.timer.lastMinute
       : "";

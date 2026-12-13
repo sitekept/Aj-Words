@@ -1,8 +1,9 @@
 // The exams the bundled library prepares for. A list may carry an optional
-// `exam` id; the library groups lists by it. Pure module (type-only imports
-// only) — same shape as lib/quiz-modes.ts. Adding an exam starts here, then
-// ListLibrary.
+// `exam` id; the library groups lists by it. Pure module — same shape as
+// lib/quiz-modes.ts. Adding an exam starts here (and its name in
+// lib/i18n/<locale>/exams.ts), then ListLibrary.
 
+import { MESSAGES, type Messages } from "./i18n/index.ts";
 import type { ListSection } from "@/lib/list-sections";
 
 export const EXAM_IDS = ["amirnet", "yael"] as const;
@@ -18,7 +19,10 @@ export interface ExamPace {
 }
 
 export interface ExamInfo extends ExamPace {
-  /** Section heading in the library (UI language: French). */
+  /**
+   * Section heading in the library, in French (from the dictionary). In a
+   * component, use `examLabel(id, messages)`: it follows the language.
+   */
   label: string;
 }
 
@@ -29,16 +33,20 @@ export interface ExamInfo extends ExamPace {
 // pace overrides them in SECTION_PACES below.
 export const EXAMS: Record<ExamId, ExamInfo> = {
   amirnet: {
-    label: "Amirnet — anglais",
+    label: MESSAGES.fr.exams.names.amirnet,
     secondsPerQuestion: 60,
     seriesLength: 8
   },
   yael: {
-    label: "YAEL — hébreu",
+    label: MESSAGES.fr.exams.names.yael,
     secondsPerQuestion: 55,
     seriesLength: 22
   }
 };
+
+/** The name of `exam` in the language of `messages` (French by default). */
+export const examLabel = (exam: ExamId, messages: Messages = MESSAGES.fr): string =>
+  messages.exams.names[exam];
 
 // Sections whose official pace differs from their exam's default. Amirnet
 // restatement is 3 questions in 6 minutes (120 s each) — one real section.

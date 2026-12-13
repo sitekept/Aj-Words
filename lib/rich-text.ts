@@ -23,6 +23,7 @@
 // Pure and framework-free (no `@/` imports): safe to import from node tests.
 
 import { figureAlt, isFigureName } from "./figures.ts";
+import { MESSAGES, type Messages } from "./i18n/index.ts";
 
 export type RichSegmentKind = "text" | "math" | "code" | "figure" | "taccount";
 
@@ -177,24 +178,26 @@ export const hasFigure = (source: string): boolean =>
 export const hasTAccount = (source: string): boolean =>
   parseRichText(source).some((segment) => segment.kind === "taccount");
 
-/** A T-account in words: aria-label, speech, plain text. */
-export const tAccountAlt = (account: TAccount): string => {
-  const side = (entries: string[]) => (entries.length ? entries.join(", ") : "rien");
-  return `Compte en T ${account.title} — חובה : ${side(account.debit)} ; זכות : ${side(account.credit)} ; solde ${account.balance}`;
-};
+/**
+ * A T-account in words: aria-label, speech, plain text — in the language of
+ * `messages` (French by default).
+ */
+export const tAccountAlt = (account: TAccount, messages: Messages = MESSAGES.fr): string =>
+  messages.figures.tAccount(account);
 
 /**
  * A plain-text rendering for places that cannot show markup (accessible
  * labels, search): delimiters dropped, TeX and code kept as written, a
- * drawing or a T-account replaced by its description.
+ * drawing or a T-account replaced by its description, in the language of
+ * `messages` (French by default).
  */
-export const plainText = (source: string): string =>
+export const plainText = (source: string, messages: Messages = MESSAGES.fr): string =>
   parseRichText(source)
     .map((segment) =>
       segment.kind === "figure"
-        ? figureAlt(segment.value)
+        ? figureAlt(segment.value, messages)
         : segment.kind === "taccount"
-          ? tAccountAlt(parseTAccount(segment.value)!)
+          ? tAccountAlt(parseTAccount(segment.value)!, messages)
           : segment.value
     )
     .join("");

@@ -1,4 +1,5 @@
 import { cx } from "@/components/ui";
+import { useMessages } from "@/lib/i18n/context";
 
 interface BrandLogoProps {
   className?: string;
@@ -11,12 +12,13 @@ interface BrandLogoProps {
  * variables) so the mark renders the same in the PWA icons generated from it.
  */
 export function BrandLogo({ className, title = "Mila" }: BrandLogoProps) {
+  const messages = useMessages();
   return (
     <svg
       className={cx("brand-logo", className)}
       viewBox="0 0 64 64"
       role="img"
-      aria-label={`Logo ${title}`}
+      aria-label={messages.ui.logo(title)}
       focusable="false"
     >
       <path

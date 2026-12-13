@@ -14,11 +14,16 @@
 // `createList` in lib/vocabulary-storage.ts — the same helper the app uses when
 // a user creates a list — so the data model stays in one place and this module
 // needs no import from the storage module (which would be circular).
+import { MESSAGES } from "./i18n/index.ts";
+
 export const DEMO_LIST_ID = "demo-en-fr-v1";
 
-export const DEMO_LIST_TITLE = "Démo — anglais › français";
+// The demo's title and language are interface texts, written into storage in
+// the language of the moment: they live in the dictionary
+// (lib/i18n/<locale>/storage.ts, `storage.demo`). These are the French ones.
+export const DEMO_LIST_TITLE = MESSAGES.fr.storage.demo.title;
 
-export const DEMO_LIST_LANGUAGE = "Anglais / Français";
+export const DEMO_LIST_LANGUAGE = MESSAGES.fr.storage.demo.language;
 
 export const DEMO_LIST_PAIRS: Array<{ word: string; translation: string }> = [
   { word: "the word", translation: "le mot" },

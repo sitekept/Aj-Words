@@ -11,27 +11,22 @@
 // characters): on a 375px phone the toast then stays on one line, over the
 // logo and clear of the exercise.
 
+// The phrases themselves live in the dictionary (lib/i18n/<locale>/motivation.ts).
+
+import { MESSAGES, type Messages } from "./i18n/index.ts";
+
 /** A toast every this many words. */
 export const MOTIVATION_STEP = 10;
 
-/** `{n}` is replaced by the count. */
-export const MOTIVATION_PHRASES: readonly string[] = [
-  "{n} mots déjà, tu avances bien !",
-  "{n} mots au compteur, belle régularité !",
-  "Bravo, {n} mots travaillés !",
-  "Chaque mot compte, et tu en as déjà {n}.",
-  "{n} mots de plus pour le jour J !",
-  "{n} mots : tu construis du solide.",
-  "Tu tiens le rythme, ne lâche rien !",
-  "Petit à petit, ton vocabulaire grandit.",
-  "Tes efforts paient, continue comme ça !",
-  "Mot après mot, l’examen se prépare !",
-  "Belle série ! Ta mémoire te dira merci.",
-  "Garde cette énergie, tu progresses !",
-  "Quelle constance, bravo !",
-  "Ça rentre ! Continue sur ta lancée.",
-  "Encore un palier franchi, bravo !"
-];
+/**
+ * The toast templates in the language of `messages` (French by default), in
+ * draw order. `{n}` is replaced by the count.
+ */
+export const motivationPhrases = (messages: Messages = MESSAGES.fr): readonly string[] =>
+  Object.values(messages.motivation.toasts);
+
+/** The toast templates in French. A component uses `motivationPhrases`. */
+export const MOTIVATION_PHRASES: readonly string[] = motivationPhrases();
 
 const fill = (template: string, count: number) =>
   template.split("{n}").join(String(count));
@@ -48,21 +43,24 @@ const isFromTemplate = (template: string, text: string) =>
  * The phrase to show once `count` words are done, or null when `count` is not
  * a milestone (a positive multiple of MOTIVATION_STEP). Never the same phrase
  * as `previous`, even with another number in it. `random` is injectable for
- * tests and returns a number in [0, 1), like Math.random.
+ * tests and returns a number in [0, 1), like Math.random. In the language of
+ * `messages` (French by default).
  */
 export const motivationFor = (
   count: number,
   previous?: string | null,
-  random: () => number = Math.random
+  random: () => number = Math.random,
+  messages: Messages = MESSAGES.fr
 ): string | null => {
   if (!Number.isInteger(count) || count <= 0 || count % MOTIVATION_STEP !== 0) {
     return null;
   }
 
+  const phrases = motivationPhrases(messages);
   const candidates = previous
-    ? MOTIVATION_PHRASES.filter((template) => !isFromTemplate(template, previous))
-    : MOTIVATION_PHRASES;
-  const pool = candidates.length ? candidates : MOTIVATION_PHRASES;
+    ? phrases.filter((template) => !isFromTemplate(template, previous))
+    : phrases;
+  const pool = candidates.length ? candidates : phrases;
   const pick = Math.min(pool.length - 1, Math.max(0, Math.floor(random() * pool.length)));
 
   return fill(pool[pick], count);
@@ -81,38 +79,33 @@ export const isLowScore = (percent: number): boolean =>
   Number.isFinite(percent) && percent < LOW_SCORE_THRESHOLD;
 
 /**
- * Said after a low score. Same voice as the toasts: tutoiement, no agreement
- * with the learner's gender, warm without talking down. Each one stands alone
- * (no count); the screen adds a concrete next step under it.
+ * Said after a low score, in the language of `messages` (French by default).
+ * Same voice as the toasts: tutoiement, no agreement with the learner's
+ * gender, warm without talking down. Each one stands alone (no count); the
+ * screen adds a concrete next step under it.
  */
-export const ENCOURAGEMENT_PHRASES: readonly string[] = [
-  "Pas de panique : chaque erreur t’apprend un mot.",
-  "Le plus dur, c’est de commencer — et tu l’as fait.",
-  "Refais une série demain, tu verras la différence.",
-  "Tes erreurs d’aujourd’hui sont tes révisions de demain.",
-  "Un mot raté puis corrigé se retient souvent mieux.",
-  "Ce score n’est qu’un point de départ.",
-  "Tu sais maintenant exactement quoi travailler.",
-  "La régularité compte plus que le score du jour.",
-  "Chaque série te rapproche du jour J, même celle-ci.",
-  "Tout le monde commence par se tromper : continue."
-];
+export const encouragementPhrases = (messages: Messages = MESSAGES.fr): readonly string[] =>
+  Object.values(messages.motivation.encouragements);
+
+/** The encouragements in French. A component uses `encouragementPhrases`. */
+export const ENCOURAGEMENT_PHRASES: readonly string[] = encouragementPhrases();
 
 /**
  * A phrase of encouragement for a result of `percent`, or null when the
  * result is not low (it gets the reward headline and the confetti instead).
  * `random` is injectable for tests and returns a number in [0, 1), like
  * Math.random; a screen passes a value it drew once, so the phrase does not
- * change while it is shown.
+ * change while it is shown. In the language of `messages` (French by default).
  */
 export const encouragementFor = (
   percent: number,
-  random: () => number = Math.random
+  random: () => number = Math.random,
+  messages: Messages = MESSAGES.fr
 ): string | null => {
   if (!isLowScore(percent)) {
     return null;
   }
-  const pool = ENCOURAGEMENT_PHRASES;
+  const pool = encouragementPhrases(messages);
   const pick = Math.min(pool.length - 1, Math.max(0, Math.floor(random() * pool.length)));
   return pool[pick];
 };

@@ -57,6 +57,7 @@ import { foldAnswer, getAcceptedAnswers, levenshtein } from "./answer-matching.t
 import { isClozeText } from "./cloze.ts";
 import { hasFigure, hasRichMarkup, hasTAccount } from "./rich-text.ts";
 import { sharesRelationTag } from "./relation-tags.ts";
+import { MESSAGES, type Messages } from "./i18n/index.ts";
 import type { QuizDirection, VocabularyItem } from "@/types/vocabulary";
 
 export const CHOICE_OPTION_COUNT = 4;
@@ -207,23 +208,44 @@ export const authoredChoiceKind = (
   return "answer";
 };
 
-/** The quiz eyebrow of an authored-choice question. */
-export const AUTHORED_CHOICE_EYEBROWS: Record<AuthoredChoiceKind, string> = {
-  restatement: "Choisis la phrase de même sens",
-  entry: "Choisis la bonne écriture",
-  taccount: "Choisis le bon compte en T",
-  order: "Choisis le bon ordre",
-  answer: "Choisis la bonne réponse"
+const AUTHORED_CHOICE_KINDS: readonly AuthoredChoiceKind[] = [
+  "restatement",
+  "entry",
+  "taccount",
+  "order",
+  "answer"
+];
+
+/**
+ * The quiz eyebrow of an authored-choice question, in the language of
+ * `messages` (French by default).
+ */
+export const authoredChoiceEyebrow = (
+  kind: AuthoredChoiceKind,
+  messages: Messages = MESSAGES.fr
+): string => messages.quizOptions.eyebrows[kind];
+
+/**
+ * Flashcard face labels (front, back) of an authored-choice card, in the
+ * language of `messages` (French by default).
+ */
+export const authoredChoiceFaces = (
+  kind: AuthoredChoiceKind,
+  messages: Messages = MESSAGES.fr
+): [string, string] => {
+  const { front, back } = messages.quizOptions.faces[kind];
+  return [front, back];
 };
 
-/** Flashcard face labels (front, back) of an authored-choice card. */
-export const AUTHORED_CHOICE_FACES: Record<AuthoredChoiceKind, [string, string]> = {
-  restatement: ["Phrase", "Même sens"],
-  entry: ["Opération", "Écriture"],
-  taccount: ["Opérations", "Compte en T"],
-  order: ["Question", "Bon ordre"],
-  answer: ["Question", "Réponse"]
-};
+/** The eyebrows in French. A component uses `authoredChoiceEyebrow`. */
+export const AUTHORED_CHOICE_EYEBROWS = Object.fromEntries(
+  AUTHORED_CHOICE_KINDS.map((kind) => [kind, authoredChoiceEyebrow(kind)])
+) as Record<AuthoredChoiceKind, string>;
+
+/** The face labels in French. A component uses `authoredChoiceFaces`. */
+export const AUTHORED_CHOICE_FACES = Object.fromEntries(
+  AUTHORED_CHOICE_KINDS.map((kind) => [kind, authoredChoiceFaces(kind)])
+) as Record<AuthoredChoiceKind, [string, string]>;
 
 /**
  * Whether options saved with a session may still be shown for this card. For

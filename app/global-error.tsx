@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { messagesFor } from "@/lib/i18n";
 import {
   DEFAULT_LOCALE,
   LOCALE_INIT_SCRIPT,
@@ -26,12 +27,13 @@ export default function GlobalError({
   // never runs an inline script — React only warns about it in development),
   // read in the state initialiser so the first frame already has the right
   // <html lang dir>. `suppressHydrationWarning` covers the server's "fr".
-  // Its text is not translated yet.
+  // Its texts follow the same language (lib/i18n/<locale>/errors.ts `global`).
   const [locale, setLocale] = useState<Locale>(() =>
     typeof window === "undefined"
       ? DEFAULT_LOCALE
       : (readLocaleResolution().locale ?? DEFAULT_LOCALE)
   );
+  const t = messagesFor(locale).errors.global;
 
   useEffect(() => {
     setLocale(readLocaleResolution().locale ?? DEFAULT_LOCALE);
@@ -54,14 +56,8 @@ export default function GlobalError({
       >
         <script dangerouslySetInnerHTML={{ __html: LOCALE_INIT_SCRIPT }} />
         <div style={{ maxWidth: "32rem", textAlign: "center" }}>
-          <h1 style={{ fontSize: "1.4rem", marginBottom: "0.5rem" }}>
-            Mila n&rsquo;a pas pu démarrer
-          </h1>
-          <p style={{ color: "#657780", lineHeight: 1.5 }}>
-            Tes listes restent enregistrées dans ce navigateur. Réessaie, ou
-            recharge la page.
-            {error.digest ? ` (${error.digest})` : ""}
-          </p>
+          <h1 style={{ fontSize: "1.4rem", marginBottom: "0.5rem" }}>{t.title}</h1>
+          <p style={{ color: "#657780", lineHeight: 1.5 }}>{t.body(error.digest ?? "")}</p>
           <button
             type="button"
             onClick={reset}
@@ -76,7 +72,7 @@ export default function GlobalError({
               cursor: "pointer"
             }}
           >
-            Réessayer
+            {t.retry}
           </button>
         </div>
       </body>

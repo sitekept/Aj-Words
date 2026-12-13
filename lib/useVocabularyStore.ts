@@ -19,6 +19,7 @@ import {
 import { normalizeContentFields } from "@/lib/item-content";
 import { normalizeCourse } from "@/lib/courses";
 import { RETIRED_BUILTIN_IDS, restoredListId } from "@/lib/retired-lists";
+import { messagesFor } from "@/lib/i18n";
 import type { Locale } from "@/lib/locale";
 import type {
   FlashcardAssessment,
@@ -123,6 +124,9 @@ export const useVocabularyStore = (locale: Locale | null) => {
   const [storageError, setStorageError] = useState<string | null>(null);
   const firstPersistSkippedRef = useRef(false);
   const { lists } = state;
+  // The language a local copy's title is written in (« (copie locale) »):
+  // stored data, written once, never rewritten. A stable object per language.
+  const storageMessages = messagesFor(locale);
 
   // Every mutator below works on the lists only; the language goes along.
   const setLists = useCallback(
@@ -187,7 +191,7 @@ export const useVocabularyStore = (locale: Locale | null) => {
       const copy = touchList(
         withCourse(
           {
-            ...createLocalCopy(sourceList),
+            ...createLocalCopy(sourceList, storageMessages),
             title: input.title.trim(),
             language: input.language?.trim()
           },
@@ -219,7 +223,7 @@ export const useVocabularyStore = (locale: Locale | null) => {
       )
     );
     return { copied: false, listId };
-  }, [lists, setLists]);
+  }, [lists, setLists, storageMessages]);
 
   const deleteList = useCallback((listId: string): DeleteListResult => {
     if (isPublicListId(listId)) {
@@ -236,7 +240,7 @@ export const useVocabularyStore = (locale: Locale | null) => {
     const sourceList = lists.find((list) => list.id === listId);
     if (sourceList && isPublicListId(sourceList.id)) {
       const copy = touchList({
-        ...createLocalCopy(sourceList),
+        ...createLocalCopy(sourceList, storageMessages),
         items: [nextItem, ...sourceList.items]
       });
 
@@ -255,7 +259,7 @@ export const useVocabularyStore = (locale: Locale | null) => {
       )
     );
     return { copied: false, item: nextItem, listId };
-  }, [lists, setLists]);
+  }, [lists, setLists, storageMessages]);
 
   const updateWord = useCallback(
     (listId: string, itemId: string, input: WordInput): ListMutationResult => {
@@ -277,7 +281,7 @@ export const useVocabularyStore = (locale: Locale | null) => {
 
       if (sourceList && isPublicListId(sourceList.id)) {
         const copy = touchList({
-          ...createLocalCopy(sourceList),
+          ...createLocalCopy(sourceList, storageMessages),
           items: sourceList.items.map((item) =>
             item.id === itemId ? applyInput(item) : item
           )
@@ -301,7 +305,7 @@ export const useVocabularyStore = (locale: Locale | null) => {
       );
       return { copied: false, listId };
     },
-    [lists, setLists]
+    [lists, setLists, storageMessages]
   );
 
   const deleteWord = useCallback((listId: string, itemId: string): ListMutationResult => {
@@ -309,7 +313,7 @@ export const useVocabularyStore = (locale: Locale | null) => {
 
     if (sourceList && isPublicListId(sourceList.id)) {
       const copy = touchList({
-        ...createLocalCopy(sourceList),
+        ...createLocalCopy(sourceList, storageMessages),
         items: sourceList.items.filter((item) => item.id !== itemId)
       });
 
@@ -328,7 +332,7 @@ export const useVocabularyStore = (locale: Locale | null) => {
       )
     );
     return { copied: false, listId };
-  }, [lists, setLists]);
+  }, [lists, setLists, storageMessages]);
 
   const recordQuizProgress = useCallback((listId: string, attempts: QuizAttempt[]) => {
     setLists((current) =>
@@ -434,7 +438,7 @@ export const useVocabularyStore = (locale: Locale | null) => {
           incomingLists
             .map((list) => {
               if (isPublicListId(list.id)) {
-                return createLocalCopy(list);
+                return createLocalCopy(list, storageMessages);
               }
 
               // A list carrying the id of a retired builtin (the 22 starter
@@ -484,7 +488,7 @@ export const useVocabularyStore = (locale: Locale | null) => {
 
       return summary;
     },
-    [lists, setLists]
+    [lists, setLists, storageMessages]
   );
 
   const listMap = useMemo(

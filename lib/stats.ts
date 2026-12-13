@@ -1,5 +1,5 @@
 import type { TestHistoryEntry, VocabularyItem } from "@/types/vocabulary";
-import { UI_LOCALE } from "./formatting.ts";
+import { MESSAGES, type Messages } from "./i18n/index.ts";
 
 // Progress-statistics helpers (pure, framework-free).
 //
@@ -73,41 +73,41 @@ export const toDateKey = (dayStart: Date) => {
   return `${dayStart.getFullYear()}-${month}-${day}`;
 };
 
-const bucketLabel = (dayStart: Date, index: number) => {
+const bucketLabel = (dayStart: Date, index: number, messages: Messages) => {
   if (index === 0) {
-    return "aujourd'hui";
+    return messages.stats.today;
   }
 
   if (index === 1) {
-    return "demain";
+    return messages.stats.tomorrow;
   }
 
   // Within a week the weekday is unambiguous; beyond that fall back to a
-  // numeric date — day-first, as French convention has it.
+  // short numeric date, in the language's own convention.
   if (index < 7) {
-    return new Intl.DateTimeFormat(UI_LOCALE, { weekday: "short" }).format(
-      dayStart
-    );
+    return messages.stats.weekday(dayStart);
   }
 
-  return `${dayStart.getDate()}/${dayStart.getMonth() + 1}`;
+  return messages.stats.date(dayStart);
 };
 
 // Count how many cards come due on each of the next `days` calendar days.
 // Anything overdue — plus missing/invalid due dates, which the SRS treats as
 // due now — folds into day 0 ("Today"). Cards due beyond the window are
-// omitted; they are not review work yet.
+// omitted; they are not review work yet. The labels are in the language of
+// `messages` (French by default).
 export const dueByDay = (
   items: VocabularyItem[],
   nowIso: string,
-  days = 7
+  days = 7,
+  messages: Messages = MESSAGES.fr
 ): DueBucket[] => {
   const dayStart = startOfDay(new Date(nowIso));
   const buckets = Array.from({ length: Math.max(0, days) }, (_, index) => {
     const bucketStart = addCalendarDays(dayStart, index);
     return {
       date: toDateKey(bucketStart),
-      label: bucketLabel(bucketStart, index),
+      label: bucketLabel(bucketStart, index, messages),
       count: 0
     };
   });

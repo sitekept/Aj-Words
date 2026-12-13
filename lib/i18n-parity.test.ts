@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { LOCALES } from "./locale.ts";
-import { MESSAGES } from "./i18n/index.ts";
+import { MESSAGES, pendingScreens, type Messages, type Screen } from "./i18n/index.ts";
 
 // The Hebrew dictionary must have exactly the French shape: the type system
 // already refuses a missing or extra key (`satisfies Messages`), this also
@@ -64,8 +64,42 @@ test("no text is empty", () => {
   }
 });
 
+// A screen whose Hebrew file only re-exports the French object is « pending »
+// (phase 2 moves the texts, phase 3 translates them): it is the only thing
+// this test skips.
 test("the Hebrew texts are written in Hebrew", () => {
-  for (const [path, text] of strings(MESSAGES.he)) {
-    assert.match(text, /\p{Script=Hebrew}/u, path);
+  const pending = new Set<string>(pendingScreens(MESSAGES.he));
+  for (const [screen, texts] of Object.entries(MESSAGES.he)) {
+    if (pending.has(screen)) {
+      continue;
+    }
+    for (const [path, text] of strings(texts, screen)) {
+      assert.match(text, /\p{Script=Hebrew}/u, path);
+    }
   }
+});
+
+test("the screens translated in phase 1 are not pending", () => {
+  const pending = pendingScreens(MESSAGES.he);
+  for (const screen of ["app", "examPicker", "language", "notFound"] as const) {
+    assert.ok(!pending.includes(screen), screen);
+    assert.notEqual(MESSAGES.he[screen], MESSAGES.fr[screen], screen);
+  }
+});
+
+test("pendingScreens lists exactly the screens that are the French object", () => {
+  const screens = Object.keys(MESSAGES.fr) as Screen[];
+  assert.deepEqual(pendingScreens(MESSAGES.fr), screens);
+  assert.deepEqual(
+    pendingScreens(MESSAGES.he),
+    screens.filter((screen) => MESSAGES.he[screen] === MESSAGES.fr[screen])
+  );
+
+  // A dictionary that re-exports every French screen but one: only that one
+  // is translated — a copy, even equal in content, is not the French object.
+  const oneTranslated: Messages = { ...MESSAGES.fr, timer: { ...MESSAGES.fr.timer } };
+  assert.deepEqual(
+    pendingScreens(oneTranslated),
+    screens.filter((screen) => screen !== "timer")
+  );
 });

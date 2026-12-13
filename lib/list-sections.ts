@@ -1,11 +1,14 @@
 // The kind of exercise a list holds, inside its exam. The home screen shows one
-// entry per section of the chosen exam. Pure module, no imports — same shape
-// as lib/quiz-modes.ts and lib/exams.ts: adding a section starts here.
+// entry per section of the chosen exam. Pure module — same shape as
+// lib/quiz-modes.ts and lib/exams.ts: adding a section starts here (and its
+// texts in lib/i18n/<locale>/exams.ts).
 //
 // The section mirrors the question types of the real exams (NITE, see
 // docs/SOURCES.md): vocabulary and connectors are what sentence completion
 // tests, and sentence completion and restatement are question types of both
 // AMIRNET and YAEL.
+
+import { MESSAGES, type Messages } from "./i18n/index.ts";
 
 export const LIST_SECTIONS = [
   "vocabulary",
@@ -17,29 +20,27 @@ export const LIST_SECTIONS = [
 export type ListSection = (typeof LIST_SECTIONS)[number];
 
 export interface ListSectionInfo {
-  /** Heading on the exam's home screen (UI language: French). */
+  /** Heading on the exam's home screen. */
   label: string;
   /** One line under the heading. */
   description: string;
 }
 
+/**
+ * The section's heading and description in the language of `messages`
+ * (French by default): what a component uses.
+ */
+export const listSectionInfo = (
+  section: ListSection,
+  messages: Messages = MESSAGES.fr
+): ListSectionInfo => messages.exams.sections[section];
+
+/** In French, from the dictionary. A component uses `listSectionInfo`. */
 export const LIST_SECTION_INFO: Record<ListSection, ListSectionInfo> = {
-  vocabulary: {
-    label: "Mots",
-    description: "Le vocabulaire que testent les phrases à compléter."
-  },
-  connectors: {
-    label: "Connecteurs",
-    description: "Les mots de liaison : opposition, cause, condition…"
-  },
-  completion: {
-    label: "Phrases à compléter",
-    description: "Une phrase, un mot manquant, quatre propositions."
-  },
-  restatement: {
-    label: "Reformulation",
-    description: "Une phrase, quatre reformulations : une seule garde le sens."
-  }
+  vocabulary: listSectionInfo("vocabulary"),
+  connectors: listSectionInfo("connectors"),
+  completion: listSectionInfo("completion"),
+  restatement: listSectionInfo("restatement")
 };
 
 const sectionSet = new Set<string>(LIST_SECTIONS);

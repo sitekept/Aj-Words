@@ -3,13 +3,14 @@
 import { useEffect, useState } from "react";
 import { AlertTriangle, Download, RotateCcw } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
+import { TaggedText } from "@/components/TaggedText";
 import { Button } from "@/components/ui";
 import { canEditLibrary } from "@/lib/app-mode";
 import { APP_BUILD_LABEL, buildFeedbackUrl } from "@/lib/app-version";
 import { wrapExportPayload } from "@/lib/export-format";
 import { messagesFor } from "@/lib/i18n";
 import { MessagesProvider } from "@/lib/i18n/context";
-import { readLocaleResolution, type Locale } from "@/lib/locale";
+import { DEFAULT_LOCALE, readLocaleResolution, type Locale } from "@/lib/locale";
 
 // Without this, any render error in VocabularyApp (which is the whole app —
 // one big client component behind a four-line page) left the tester on a blank
@@ -31,8 +32,10 @@ export default function AppError({
   const [feedbackUrl, setFeedbackUrl] = useState<string | null>(null);
   // The language, read like the rest of the app (lib/locale.ts) — never
   // written: this page decides nothing. <html lang dir> is already set by the
-  // layout's inline script. Its own text is not translated yet.
+  // layout's inline script.
   const [locale, setLocale] = useState<Locale | null>(null);
+  const messages = messagesFor(locale);
+  const t = messages.errors.page;
 
   useEffect(() => {
     setLocale(readLocaleResolution().locale);
@@ -40,8 +43,8 @@ export default function AppError({
 
   useEffect(() => {
     // navigator is read inside the URL builder, so defer to the client.
-    setFeedbackUrl(buildFeedbackUrl());
-  }, []);
+    setFeedbackUrl(buildFeedbackUrl(messagesFor(locale)));
+  }, [locale]);
 
   useEffect(() => {
     console.error("Mila a rencontré une erreur :", error);
@@ -85,50 +88,36 @@ export default function AppError({
       <div className="error-card">
         <BrandLogo />
         <p className="eyebrow">
-          <AlertTriangle size={15} aria-hidden="true" /> Une erreur est survenue
+          <AlertTriangle size={15} aria-hidden="true" /> {t.eyebrow}
         </p>
-        <h1>Mila s&rsquo;est arrêté net</h1>
+        <h1>{t.title}</h1>
         <p>
-          {canEditLibrary ? (
-            <>
-              <strong>Tes listes sont intactes.</strong> Elles sont enregistrées
-              dans ce navigateur, pas dans cette page — réessayer ne les efface
-              pas.
-            </>
-          ) : (
-            <>
-              <strong>Ta progression est intacte.</strong> Elle est
-              enregistrée dans ce navigateur, pas dans cette page — réessayer ne
-              l&rsquo;efface pas.
-            </>
-          )}
+          <TaggedText
+            text={canEditLibrary ? t.listsSafe : t.progressSafe}
+            tags={{ 1: (text) => <strong>{text}</strong> }}
+          />
         </p>
         <div className="error-actions">
           <Button icon={<RotateCcw size={18} />} onClick={reset}>
-            Réessayer
+            {t.retry}
           </Button>
           <Button
             variant="secondary"
             icon={<Download size={18} />}
             onClick={exportRawLists}
           >
-            Enregistrer un diagnostic
+            {t.diagnostic}
           </Button>
         </div>
-        <p className="field-hint">
-          Si cela se reproduit, signale-le en précisant ce que tu faisais
-          juste avant, et joins le diagnostic ci-dessus si tu l&rsquo;as
-          enregistré. Version {APP_BUILD_LABEL}
-          {error.digest ? ` · ${error.digest}` : ""}.
-        </p>
-        {feedbackUrl ? (
-          <a href={feedbackUrl}>
-            Donner mon avis
-          </a>
-        ) : null}
+        <p className="field-hint">{t.hint(APP_BUILD_LABEL, error.digest ?? "")}</p>
+        {feedbackUrl ? <a href={feedbackUrl}>{t.feedback}</a> : null}
       </div>
     </main>
   );
 
-  return <MessagesProvider messages={messagesFor(locale)}>{page}</MessagesProvider>;
+  return (
+    <MessagesProvider locale={locale ?? DEFAULT_LOCALE} messages={messages}>
+      {page}
+    </MessagesProvider>
+  );
 }

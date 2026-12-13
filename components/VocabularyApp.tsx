@@ -915,7 +915,7 @@ export function VocabularyApp() {
   // reopens it.
   if (!locale || pickingLocale) {
     return (
-      <MessagesProvider messages={messages}>
+      <MessagesProvider locale={locale ?? DEFAULT_LOCALE} messages={messages}>
         <main id="workspace" tabIndex={-1} className="language-screen">
           <LanguagePicker
             currentLocale={pickingLocale ? locale : null}
@@ -1442,5 +1442,9 @@ export function VocabularyApp() {
     </div>
   );
 
-  return <MessagesProvider messages={messages}>{appShell}</MessagesProvider>;
+  return (
+    <MessagesProvider locale={locale ?? DEFAULT_LOCALE} messages={messages}>
+      {appShell}
+    </MessagesProvider>
+  );
 }
