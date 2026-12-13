@@ -7,6 +7,9 @@ import { Button } from "@/components/ui";
 import { canEditLibrary } from "@/lib/app-mode";
 import { APP_BUILD_LABEL, buildFeedbackUrl } from "@/lib/app-version";
 import { wrapExportPayload } from "@/lib/export-format";
+import { messagesFor } from "@/lib/i18n";
+import { MessagesProvider } from "@/lib/i18n/context";
+import { readLocaleResolution, type Locale } from "@/lib/locale";
 
 // Without this, any render error in VocabularyApp (which is the whole app —
 // one big client component behind a four-line page) left the tester on a blank
@@ -26,6 +29,14 @@ export default function AppError({
   reset: () => void;
 }) {
   const [feedbackUrl, setFeedbackUrl] = useState<string | null>(null);
+  // The language, read like the rest of the app (lib/locale.ts) — never
+  // written: this page decides nothing. <html lang dir> is already set by the
+  // layout's inline script. Its own text is not translated yet.
+  const [locale, setLocale] = useState<Locale | null>(null);
+
+  useEffect(() => {
+    setLocale(readLocaleResolution().locale);
+  }, []);
 
   useEffect(() => {
     // navigator is read inside the URL builder, so defer to the client.
@@ -69,7 +80,7 @@ export default function AppError({
     }
   };
 
-  return (
+  const page = (
     <main className="error-screen">
       <div className="error-card">
         <BrandLogo />
@@ -118,4 +129,6 @@ export default function AppError({
       </div>
     </main>
   );
+
+  return <MessagesProvider messages={messagesFor(locale)}>{page}</MessagesProvider>;
 }

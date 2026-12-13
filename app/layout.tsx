@@ -1,8 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { WebAnalytics } from "@/components/WebAnalytics";
 import { canEditLibrary } from "@/lib/app-mode";
+import { LOCALE_INIT_SCRIPT } from "@/lib/locale";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "@fontsource-variable/nunito";
+// Hebrew letters (Nunito has none). Imported only: the font-family rule that
+// uses it, under html[lang="he"], belongs to the right-to-left stylesheet.
+import "@fontsource-variable/rubik";
 import "./globals.css";
 
 const localServiceWorkerResetScript = `
@@ -150,11 +154,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // data-theme is set by the inline script before React hydrates, so the
-    // attribute legitimately differs from the server HTML.
-    <html lang="fr" suppressHydrationWarning>
+    // data-theme, lang and dir are set by the inline scripts before React
+    // hydrates, so the attributes legitimately differ from the server HTML.
+    // With no language known yet (the language screen), the document stays
+    // lang="fr" dir="ltr".
+    <html lang="fr" dir="ltr" suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: LOCALE_INIT_SCRIPT }} />
         {shouldResetLocalServiceWorker ? (
           <script
             dangerouslySetInnerHTML={{ __html: localServiceWorkerResetScript }}

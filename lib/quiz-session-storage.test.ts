@@ -145,3 +145,62 @@ test("a paused mock exam keeps the time left on its part", () => {
   writeQuizSession({ ...baseSession, pausedRemaining: -3 } as never);
   assert.equal(readQuizSession("list-1", "written")?.pausedRemaining, undefined);
 });
+
+// A change of language asks first when an exercise is in progress, then drops
+// every session (lib/locale.ts, VocabularyApp).
+test("hasQuizSessionInProgress sees a resumable session, a paused mock exam included", async () => {
+  const { hasQuizSessionInProgress } = await import("./quiz-session-storage.ts");
+
+  entries.clear();
+  assert.equal(hasQuizSessionInProgress(), false);
+
+  seed(baseSession as unknown as Record<string, unknown>);
+  assert.equal(hasQuizSessionInProgress(), true);
+
+  entries.clear();
+  entries.set(
+    STORAGE_KEY,
+    JSON.stringify({
+      "mock:amirnet:1:exam": {
+        ...baseSession,
+        listId: "mock:amirnet:1",
+        mode: "exam",
+        deadline: 1_900_000_000_000,
+        pausedRemaining: 120_000
+      }
+    })
+  );
+  assert.equal(hasQuizSessionInProgress(), true);
+});
+
+test("hasQuizSessionInProgress ignores what would not resume", async () => {
+  const { hasQuizSessionInProgress } = await import("./quiz-session-storage.ts");
+
+  // No question left.
+  seed({ ...baseSession, questions: [] });
+  assert.equal(hasQuizSessionInProgress(), false);
+
+  // Stored under another list's key.
+  entries.clear();
+  entries.set(STORAGE_KEY, JSON.stringify({ "other:written": baseSession }));
+  assert.equal(hasQuizSessionInProgress(), false);
+
+  // Not JSON.
+  entries.clear();
+  entries.set(STORAGE_KEY, "{");
+  assert.equal(hasQuizSessionInProgress(), false);
+});
+
+test("clearAllQuizSessions drops every session and nothing else", async () => {
+  const { clearAllQuizSessions, hasQuizSessionInProgress } = await import(
+    "./quiz-session-storage.ts"
+  );
+
+  seed(baseSession as unknown as Record<string, unknown>);
+  entries.set("worddeck.v1.lists", "[]");
+  clearAllQuizSessions();
+  assert.equal(entries.has(STORAGE_KEY), false);
+  assert.equal(entries.get("worddeck.v1.lists"), "[]");
+  assert.equal(hasQuizSessionInProgress(), false);
+  assert.equal(readQuizSession("list-1", "written"), null);
+});

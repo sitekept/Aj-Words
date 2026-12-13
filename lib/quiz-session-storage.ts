@@ -172,3 +172,40 @@ export const clearQuizSession = (listId: string, mode: QuizMode) => {
   delete sessions[storageKeyFor(listId, mode)];
   writeSessionMap(sessions);
 };
+
+/**
+ * Whether any exercise is in progress — a quiz, a Chrono examen, a mock exam
+ * (paused or not) — read from storage, the only place that knows about every
+ * list at once. Only sessions that would really resume count.
+ */
+export const hasQuizSessionInProgress = () => {
+  const sessions = readSessionMap();
+  return Object.entries(sessions).some(([key, value]) => {
+    if (!isRecord(value) || typeof value.listId !== "string") {
+      return false;
+    }
+    const mode = value.mode as QuizMode;
+    return (
+      typeof mode === "string" &&
+      key === storageKeyFor(value.listId, mode) &&
+      normalizeSession(value, value.listId, mode) !== null
+    );
+  });
+};
+
+/**
+ * Drops every exercise in progress. A change of language does this: a series
+ * started in one language holds its questions and options in that language.
+ * Progress already recorded on the lists is untouched.
+ */
+export const clearAllQuizSessions = () => {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  try {
+    window.localStorage.removeItem(QUIZ_SESSION_STORAGE_KEY);
+  } catch {
+    // Nothing better to do: the sessions stay resumable.
+  }
+};

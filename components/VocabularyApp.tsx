@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   Home,
+  Languages,
   MessageSquare,
   Moon,
   Plus,
@@ -15,6 +16,8 @@ import { Mascot } from "@/components/Mascot";
 import { EXAM_PICKER_HEADING_ID, ExamPicker } from "@/components/ExamPicker";
 import { FlashcardMode } from "@/components/FlashcardMode";
 import { InstallAppGuide } from "@/components/InstallAppGuide";
+import { LanguagePicker } from "@/components/LanguagePicker";
+import { LoadingScreen } from "@/components/LoadingScreen";
 import { ListDetail } from "@/components/ListDetail";
 import { ListFormModal } from "@/components/ListFormModal";
 import { LIBRARY_HEADING_ID, ListLibrary, type MockExamCard } from "@/components/ListLibrary";
@@ -33,6 +36,15 @@ import {
   type LibraryChoice
 } from "@/lib/exam-choice";
 import { listCourses, resolveCourse } from "@/lib/courses";
+import { messagesFor } from "@/lib/i18n";
+import { MessagesProvider } from "@/lib/i18n/context";
+import {
+  applyDocumentLocale,
+  readLocaleResolution,
+  removeLocaleParamFromUrl,
+  writeLocale,
+  type Locale
+} from "@/lib/locale";
 import { EXAMS, isExamId, type ExamId } from "@/lib/exams";
 import {
   MOCK_EXAM_RUNS,
@@ -47,7 +59,9 @@ import {
 } from "@/lib/mock-exam-results";
 import { readQuizDirection, writeQuizDirection } from "@/lib/quiz-preferences";
 import {
+  clearAllQuizSessions,
   clearQuizSession,
+  hasQuizSessionInProgress,
   readQuizSession,
   writeQuizSession
 } from "@/lib/quiz-session-storage";
@@ -218,7 +232,17 @@ const writePreferredListId = (listId: string | null) => {
 };
 
 export function VocabularyApp() {
-  const store = useVocabularyStore();
+  // The app's language (lib/locale.ts): resolved after mount, null while the
+  // language screen must ask. `localeReady` tells « not read yet » (the
+  // loading screen, which is also the server render) from « nothing to read »
+  // (the language screen). The store loads nothing before a language is known.
+  const [locale, setLocale] = useState<Locale | null>(null);
+  const [localeReady, setLocaleReady] = useState(false);
+  // The language screen reopened from the « Langue » control.
+  const [pickingLocale, setPickingLocale] = useState(false);
+  // A change of language waiting for confirmation: an exercise is in progress.
+  const [localeToConfirm, setLocaleToConfirm] = useState<Locale | null>(null);
+  const store = useVocabularyStore(locale);
   const cloudSync = useCloudSync(store);
   const [syncModalOpen, setSyncModalOpen] = useState(false);
   const [selectedListId, setSelectedListId] = useState<string | null>(null);
@@ -406,6 +430,29 @@ export function VocabularyApp() {
     setUiHydrated(true);
   }, [store.hydrated, store.listMap, uiHydrated]);
 
+  // The language: stored, else a `?lang=` link, else inferred from existing
+  // data, else none (the language screen). A link decides only over an
+  // inferred language, and is then remembered — unless an exercise started in
+  // the inferred language is in progress: `resolveLocale` then keeps the
+  // inferred language (as the inline script did before the first paint) and
+  // holds the link back as `deferredLink`, asked first like any other change.
+  // `?lang=` leaves the URL either way, every other parameter (`?list=`) and
+  // the hash (`#pair=`) kept.
+  useEffect(() => {
+    const resolution = readLocaleResolution();
+
+    if (resolution.deferredLink) {
+      setLocaleToConfirm(resolution.deferredLink);
+    } else if (resolution.source === "link" && resolution.locale) {
+      writeLocale(resolution.locale);
+    }
+
+    removeLocaleParamFromUrl();
+    applyDocumentLocale(resolution.locale);
+    setLocale(resolution.locale);
+    setLocaleReady(true);
+  }, []);
+
   useEffect(() => {
     setFeedbackUrl(buildFeedbackUrl());
     setMockResults(readMockResults());
@@ -429,15 +476,66 @@ export function VocabularyApp() {
     setThemePreference(next);
   };
 
+  // Applies a language chosen on the language screen (or confirmed). A real
+  // change drops the exercises in progress — their questions are in the old
+  // language — never the progress. If storage refuses the write, the language
+  // still applies for the visit rather than sending back to the language
+  // screen. No page reload.
+  const commitLocale = (next: Locale) => {
+    if (next !== locale) {
+      clearAllQuizSessions();
+      setQuizInitialSession(null);
+    }
+    writeLocale(next);
+    applyDocumentLocale(next);
+    setLocale(next);
+    setLocaleToConfirm(null);
+    if (pickingLocale) {
+      setPickingLocale(false);
+      setPendingFocusId("workspace");
+    } else if (locale === null) {
+      // The first choice: the language screen unmounts with the focused
+      // card, so focus moves to what replaces it rather than to <body>.
+      setPendingFocusId("workspace");
+    }
+  };
+
+  // The first choice included: an exercise in progress (read from storage, a
+  // paused mock exam included) is only dropped once confirmed. Choosing the
+  // language already in use changes nothing but remembers it.
+  const chooseLocale = (next: Locale) => {
+    if (next !== locale && hasQuizSessionInProgress()) {
+      setLocaleToConfirm(next);
+      return;
+    }
+    commitLocale(next);
+  };
+
+  const openLanguagePicker = () => {
+    setPickingLocale(true);
+    window.scrollTo({ top: 0 });
+  };
+
+  const cancelLocaleChange = () => {
+    setPickingLocale(false);
+    setPendingFocusId("workspace");
+  };
+
+  const appReady = store.hydrated && uiHydrated;
+
   useEffect(() => {
     if (!pendingFocusId) {
       return;
     }
-    document
-      .getElementById(pendingFocusId)
-      ?.focus({ preventScroll: pendingFocusId === EXAM_PICKER_HEADING_ID });
+    const target = document.getElementById(pendingFocusId);
+    // After the first language choice the lists load first: the loading
+    // screen has no target yet, so the focus waits for the app.
+    if (!target && !appReady) {
+      return;
+    }
+    target?.focus({ preventScroll: pendingFocusId === EXAM_PICKER_HEADING_ID });
     setPendingFocusId(null);
-  }, [pendingFocusId]);
+  }, [pendingFocusId, appReady]);
 
   // Each list remembers its own quiz direction; refresh it on selection change.
   useEffect(() => {
@@ -709,15 +807,54 @@ export function VocabularyApp() {
     }
   };
 
-  if (!store.hydrated || !uiHydrated) {
+  const messages = messagesFor(locale);
+  // On a first choice there is no language yet: the question is asked in the
+  // language being chosen.
+  const confirmMessages = messagesFor(locale ?? localeToConfirm);
+  const localeConfirmModal = (
+    <Modal
+      open={Boolean(localeToConfirm)}
+      title={confirmMessages.app.changeLanguage.title}
+      onClose={() => setLocaleToConfirm(null)}
+      footer={
+        <>
+          <Button variant="ghost" onClick={() => setLocaleToConfirm(null)}>
+            {confirmMessages.app.changeLanguage.cancel}
+          </Button>
+          <Button onClick={() => localeToConfirm && commitLocale(localeToConfirm)}>
+            {confirmMessages.app.changeLanguage.confirm}
+          </Button>
+        </>
+      }
+    >
+      <p className="modal-lead">{confirmMessages.app.changeLanguage.body}</p>
+    </Modal>
+  );
+
+  if (!localeReady) {
+    return <LoadingScreen />;
+  }
+
+  // The language screen replaces everything — topbar included — until a
+  // language is known, on every width; and again when the « Langue » control
+  // reopens it.
+  if (!locale || pickingLocale) {
     return (
-      <main className="loading-screen">
-        <div className="loading-card">
-          <BrandLogo />
-          <span>Chargement de Mila</span>
-        </div>
-      </main>
+      <MessagesProvider messages={messages}>
+        <main id="workspace" tabIndex={-1} className="language-screen">
+          <LanguagePicker
+            currentLocale={pickingLocale ? locale : null}
+            onChoose={chooseLocale}
+            onCancel={pickingLocale && locale ? cancelLocaleChange : undefined}
+          />
+        </main>
+        {localeConfirmModal}
+      </MessagesProvider>
     );
+  }
+
+  if (!store.hydrated || !uiHydrated) {
+    return <LoadingScreen />;
   }
 
   const appFooter = (
@@ -731,7 +868,7 @@ export function VocabularyApp() {
     </footer>
   );
 
-  return (
+  const appShell = (
     <div className={inExercise ? "app-shell app-shell-exercise" : "app-shell"}>
       <a className="skip-link" href="#workspace">
         Aller au contenu
@@ -747,6 +884,14 @@ export function VocabularyApp() {
             <strong>Mila</strong>
           </button>
           <div className="topbar-actions">
+            {/* Not in an exercise: the exercise topbar holds only the logo. */}
+            <IconButton
+              className="language-toggle"
+              label={messages.app.languageControl}
+              onClick={openLanguagePicker}
+            >
+              <Languages size={19} />
+            </IconButton>
             <IconButton
               className="theme-toggle"
               label={`Thème : ${THEME_LABELS[themePreference]} (changer)`}
@@ -817,6 +962,7 @@ export function VocabularyApp() {
             lists={visibleLists}
             onChoose={chooseExam}
             onCancel={exam && pickingExam ? cancelExamChange : undefined}
+            onChangeLanguage={openLanguagePicker}
           />
           <div className="exam-home-foot">{appFooter}</div>
         </main>
@@ -1216,6 +1362,10 @@ export function VocabularyApp() {
           </>
         ) : null}
       </Modal>
+
+      {localeConfirmModal}
     </div>
   );
+
+  return <MessagesProvider messages={messages}>{appShell}</MessagesProvider>;
 }

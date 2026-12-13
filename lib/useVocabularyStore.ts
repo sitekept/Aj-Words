@@ -18,6 +18,7 @@ import {
 import { normalizeContentFields } from "@/lib/item-content";
 import { normalizeCourse } from "@/lib/courses";
 import { RETIRED_BUILTIN_IDS, restoredListId } from "@/lib/retired-lists";
+import type { Locale } from "@/lib/locale";
 import type {
   FlashcardAssessment,
   QuizAttempt,
@@ -96,16 +97,24 @@ const requestPersistentStorage = () => {
     .catch(() => undefined);
 };
 
-export const useVocabularyStore = () => {
+/**
+ * `locale`: the app's language (lib/locale.ts), null until it is known. The
+ * lists are not loaded before: the language screen comes first, and the
+ * bundled lists' content will depend on the language.
+ */
+export const useVocabularyStore = (locale: Locale | null) => {
   const [lists, setLists] = useState<WordList[]>([]);
   const [hydrated, setHydrated] = useState(false);
   const [storageError, setStorageError] = useState<string | null>(null);
   const firstPersistSkippedRef = useRef(false);
 
   useEffect(() => {
+    if (!locale || hydrated) {
+      return;
+    }
     setLists(loadLists());
     setHydrated(true);
-  }, []);
+  }, [locale, hydrated]);
 
   useEffect(() => {
     if (!hydrated) {

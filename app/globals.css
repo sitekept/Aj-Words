@@ -4333,3 +4333,189 @@ span.rich-math,
 .choice-option-label {
   min-width: 0;
 }
+
+/* ==========================================================================
+   Language (lib/locale.ts): the language screen, the « Langue » control, and
+   text written in every language (loading screen, 404 page).
+   New rules only, appended here: logical properties and existing tokens, so
+   they read the same right to left and follow the dark theme.
+   ========================================================================== */
+
+/* A text present in every language: CSS shows the one of <html lang>, which
+   the inline script sets before the first paint. With no language known yet
+   the document is lang="fr". */
+html:not([lang="he"]) .locale-only-he,
+html[lang="he"] .locale-only-fr {
+  display: none;
+}
+
+/* The language screen replaces the whole app, topbar included, on every
+   width: one centred card. */
+.language-screen {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  padding-block: 24px;
+  padding-inline: 16px;
+}
+
+.language-picker {
+  display: grid;
+  gap: 22px;
+  width: 100%;
+  max-width: 720px;
+  border: 2px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface-warm);
+  padding-block: 28px;
+  padding-inline: 18px;
+  text-align: center;
+}
+
+.language-picker-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1.3rem;
+  font-weight: 880;
+}
+
+.language-picker-title {
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.25;
+}
+
+/* Each language's half wraps as a whole, at the separator: a wrap inside the
+   Hebrew half would split it across lines in reading order. */
+.language-picker-prompt {
+  display: inline-block;
+}
+
+.language-picker-separator {
+  color: var(--muted);
+}
+
+.language-choices {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.language-choice {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 4px 0 var(--line);
+  color: var(--text);
+  padding-block: 22px;
+  padding-inline: 18px;
+  text-align: center;
+  transition:
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.language-choice:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.language-choice:active {
+  transform: translateY(1px) scale(0.995);
+}
+
+.language-choice-current {
+  border-color: var(--success);
+  background: linear-gradient(180deg, var(--surface), var(--success-soft));
+}
+
+.language-choice-name {
+  font-size: 1.7rem;
+  font-weight: 880;
+  line-height: 1.15;
+}
+
+.language-choice-description {
+  color: var(--muted);
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.language-choice-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
+  background: var(--success-soft);
+  color: var(--success);
+  padding-block: 2px;
+  padding-inline: 10px;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.language-picker-actions {
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 560px) {
+  .language-picker {
+    padding-block: 40px;
+    padding-inline: 40px;
+  }
+
+  .language-picker-title {
+    font-size: 2rem;
+  }
+
+  .language-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .language-choice {
+    transition: none;
+  }
+
+  .language-choice:hover,
+  .language-choice:active {
+    transform: none;
+  }
+}
+
+/* The « Langue » control: in the topbar, next to the theme button… */
+.language-toggle {
+  color: var(--text);
+}
+
+/* …and at the foot of the exam welcome screen. */
+.exam-picker-language {
+  display: flex;
+  justify-content: start;
+}
+
+/* The skip link hides off-screen to the left: right to left, that side is the
+   scrollable one, and the page became ~10 000 px wide. Right to left it hides
+   on its start side (the right), which never scrolls, and shows there. Only
+   under dir="rtl": the French page is untouched. */
+html[dir="rtl"] .skip-link {
+  left: auto;
+  inset-inline-start: -9999px;
+  border-radius: 0 0 0 var(--radius);
+}
+
+html[dir="rtl"] .skip-link:focus {
+  inset-inline-start: 0;
+}

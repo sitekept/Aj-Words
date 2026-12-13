@@ -1,4 +1,4 @@
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Languages } from "lucide-react";
 import { InstallAppGuide } from "@/components/InstallAppGuide";
 import { Button, cx } from "@/components/ui";
 import { listCourses } from "@/lib/courses";
@@ -8,6 +8,7 @@ import {
   type LibraryChoice
 } from "@/lib/exam-choice";
 import { EXAM_IDS } from "@/lib/exams";
+import { useMessages } from "@/lib/i18n/context";
 import { LIST_SECTION_INFO, groupListsBySection } from "@/lib/list-sections";
 
 // Presentation of each choice on the welcome screen: the exams, then the
@@ -50,6 +51,8 @@ interface ExamPickerProps {
   onChoose: (choice: LibraryChoice) => void;
   /** Present only when changing exam: goes back without changing anything. */
   onCancel?: () => void;
+  /** The « Langue » control: reopens the language screen. */
+  onChangeLanguage?: () => void;
 }
 
 /**
@@ -61,9 +64,11 @@ export function ExamPicker({
   currentExam,
   lists,
   onChoose,
-  onCancel
+  onCancel,
+  onChangeLanguage
 }: ExamPickerProps) {
   const changing = Boolean(onCancel);
+  const messages = useMessages();
 
   return (
     <section className="exam-picker" aria-labelledby={EXAM_PICKER_HEADING_ID}>
@@ -169,6 +174,19 @@ export function ExamPicker({
           Tu pourras changer d’examen à tout moment.
         </p>
       )}
+
+      {onChangeLanguage ? (
+        <div className="exam-picker-language">
+          <Button
+            variant="ghost"
+            size="sm"
+            icon={<Languages size={17} aria-hidden="true" />}
+            onClick={onChangeLanguage}
+          >
+            {messages.app.languageControl}
+          </Button>
+        </div>
+      ) : null}
     </section>
   );
 }
