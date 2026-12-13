@@ -423,3 +423,106 @@ test("a list whose cards carry markup has at least 4 cards", () => {
     if (marked) assert.ok(termsOf(entry).length >= 4, `${String(entry.id)} has too few cards`);
   }
 });
+
+// ---------------------------------------------------------------------------
+// The Hebrew version (lib/builtin-catalogue.ts for the shape of the `he`
+// blocks, lib/bundle-language-rules.ts for the rules). Each checker is proved
+// on fixtures in lib/bundle-language-rules.test.ts — the real bundle has no
+// Hebrew yet, so until phase 3 these pass trivially on it.
+
+const languageRules = await import("./bundle-language-rules.ts");
+const compileTex = (tex: string) => {
+  (require("katex") as {
+    renderToString: (tex: string, options: { throwOnError: boolean; strict: string }) => string;
+  }).renderToString(tex, { throwOnError: true, strict: "ignore" });
+};
+const bundleEntries = () =>
+  entries() as unknown as Parameters<typeof languageRules.checkHebrewBundle>[0];
+const assertNoViolation = (
+  violations: ReturnType<typeof languageRules.checkHebrewBundle>
+) => assert.deepEqual(violations, [], languageRules.formatViolations(violations));
+
+test("the he blocks hold only what can be localized, terms only, no progress", () => {
+  assertNoViolation(languageRules.checkTranslationShape(bundleEntries()));
+});
+
+test("rule 1: every content check also passes on the lists resolved in Hebrew", () => {
+  assertNoViolation(languageRules.checkResolvedContent(bundleEntries(), "he", { compileTex }));
+});
+
+test("rule 1 mirrors the checks above: the French lists pass it too", () => {
+  assertNoViolation(languageRules.checkResolvedContent(bundleEntries(), "fr", { compileTex }));
+});
+
+// Rule 1 runs every bundle test above on the lists resolved in Hebrew. It is a
+// hand-written mirror (checkResolvedContent), so this ties the two together:
+// each bundle test above names the rule-1 check that mirrors it, or why the
+// language cannot change what it guards. A bundle test added above without an
+// entry here fails, so a new guard never silently skips the Hebrew lists.
+const HEBREW_MIRRORS: Record<string, string> = {
+  "the seed file is an array, so the module cannot crash at import time": "not per language: the file itself",
+  "every bundled list has an id and a title": "title (ids are never localized)",
+  "no bundled id is a retired one": "not per language: ids are never localized",
+  "bundled ids are unique": "not per language: ids are never localized",
+  "the bundle ships content only — never anyone's progress": "shape: terms-only, progress (checkTranslationShape)",
+  "every bundled list has a valid section": "not per language: section is never localized",
+  "hand-written distractors are three or more, distinct, and never the answer": "distractors",
+  "a non-cloze card with distractors only appears in a restatement list or a course list": "restatement",
+  "every card of a restatement list is restatement-shaped": "restatement",
+  "every bundled list has a valid exam id, or null for a personal list": "not per language: exam is never localized",
+  "a bundled course is clean, and only on personal lists": "course",
+  "« Mots ilan Berenstein » is a personal list, not YAEL content": "not per language: exam is never localized",
+  "every bundled list has at least 4 terms": "min-terms",
+  "within a list, no word and no translation appears twice": "duplicates",
+  "cloze lists have exactly one blank per card, and only they do": "blanks",
+  "the bundle contains no Hebrew niqqud": "not per language: it scans the raw entries, `he` blocks included",
+  "bundled language names resolve to speech languages": "speech",
+  "a bundled list has enough distinct answers for multiple choice": "distinct-answers",
+  "every math segment of the bundle compiles with KaTeX": "katex",
+  "every dollar sign in the bundle is escaped or part of a parsed math segment": "dollars",
+  "a list whose cards carry markup has at least 4 cards": "markup-min-cards"
+};
+
+test("every bundle test above has its Hebrew mirror in rule 1", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL(import.meta.url), "utf8");
+  const frenchPart = source.slice(0, source.indexOf("const languageRules ="));
+  const names = [...frenchPart.matchAll(/^test\(\s*"((?:[^"\\]|\\.)*)"/gm)].map((match) => match[1]);
+  assert.ok(names.length >= 20, `found only ${names.length} bundle tests`);
+  const checks = new Set<string>(languageRules.RESOLVED_CONTENT_CHECKS);
+  for (const name of names) {
+    const mirror = HEBREW_MIRRORS[name];
+    assert.ok(mirror, `the bundle test « ${name} » has no Hebrew mirror: add its check to checkResolvedContent (lib/bundle-language-rules.ts) and name it in HEBREW_MIRRORS`);
+    const check = mirror.split(" ")[0];
+    assert.ok(
+      mirror.startsWith("not per language:") || mirror.startsWith("shape:") || checks.has(check),
+      `« ${name} » names « ${check} », which is not a rule-1 check`
+    );
+  }
+  for (const name of Object.keys(HEBREW_MIRRORS)) {
+    assert.ok(names.includes(name), `HEBREW_MIRRORS names a test that no longer exists: « ${name} »`);
+  }
+});
+
+test("rule 2: no French in a list that has a Hebrew version", () => {
+  assertNoViolation(languageRules.checkNoFrench(bundleEntries()));
+});
+
+test("rule 3: formulas, figures and T-accounts are identical in both languages", () => {
+  assertNoViolation(languageRules.checkMarkupParity(bundleEntries()));
+});
+
+test("rule 4: no Hebrew prose answer splits into synonyms", () => {
+  assertNoViolation(languageRules.checkSingleAnswer(bundleEntries()));
+});
+
+test("an exam exists in Hebrew only if all its lists do", () => {
+  assertNoViolation(languageRules.checkExamCompleteness(bundleEntries()));
+});
+
+test("the Hebrew language names resolve to speech languages", () => {
+  assert.deepEqual(resolveSpeechLangs("אנגלית / עברית"), { word: "en", translation: "he" });
+  assert.deepEqual(resolveSpeechLangs("עברית / עברית"), { word: "he", translation: "he" });
+  assert.deepEqual(resolveSpeechLangs("עברית / צרפתית"), { word: "he", translation: "fr" });
+  assert.deepEqual(resolveSpeechLangs("עברית"), { word: "he" });
+});

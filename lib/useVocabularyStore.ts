@@ -12,6 +12,7 @@ import {
   loadLists,
   replaceItemInList,
   resetItemsProgress,
+  resolveBuiltinContent,
   saveLists,
   touchList
 } from "@/lib/vocabulary-storage";
@@ -98,26 +99,61 @@ const requestPersistentStorage = () => {
 };
 
 /**
+ * The lists in memory and the language their bundled lists are read in. One
+ * state, never two: the lists and the baseline they are saved against
+ * (`saveLists(lists, locale)`) can then never be in different languages, in
+ * any render or any save.
+ */
+interface StoreState {
+  lists: WordList[];
+  locale: Locale | null;
+}
+
+/**
  * `locale`: the app's language (lib/locale.ts), null until it is known. The
  * lists are not loaded before: the language screen comes first, and the
- * bundled lists' content will depend on the language.
+ * bundled lists' content depends on the language. A later change of language
+ * re-reads the bundled lists in memory (`resolveBuiltinContent`): progress and
+ * test history kept, local lists untouched, no reload; the save that follows
+ * diffs against the new language's baseline.
  */
 export const useVocabularyStore = (locale: Locale | null) => {
-  const [lists, setLists] = useState<WordList[]>([]);
+  const [state, setState] = useState<StoreState>({ lists: [], locale: null });
   const [hydrated, setHydrated] = useState(false);
   const [storageError, setStorageError] = useState<string | null>(null);
   const firstPersistSkippedRef = useRef(false);
+  const { lists } = state;
+
+  // Every mutator below works on the lists only; the language goes along.
+  const setLists = useCallback(
+    (update: (current: WordList[]) => WordList[]) =>
+      setState((current) => ({ ...current, lists: update(current.lists) })),
+    []
+  );
 
   useEffect(() => {
     if (!locale || hydrated) {
       return;
     }
-    setLists(loadLists());
+    setState({ lists: loadLists(locale), locale });
     setHydrated(true);
   }, [locale, hydrated]);
 
+  // The language changed after hydration: re-read the bundled lists now,
+  // during this render (React re-renders before committing), so no render
+  // shows the lists in one language with the app in the other — and no save
+  // can run with the lists and the baseline in different languages either,
+  // since both live in `state`.
+  if (hydrated && locale && state.locale && state.locale !== locale) {
+    setState((current) =>
+      current.locale === locale || !current.locale
+        ? current
+        : { lists: resolveBuiltinContent(current.lists, locale), locale }
+    );
+  }
+
   useEffect(() => {
-    if (!hydrated) {
+    if (!hydrated || !state.locale) {
       return;
     }
 
@@ -128,7 +164,7 @@ export const useVocabularyStore = (locale: Locale | null) => {
       return;
     }
 
-    const result = saveLists(lists);
+    const result = saveLists(state.lists, state.locale);
 
     if (result.ok) {
       setStorageError(null);
@@ -136,13 +172,13 @@ export const useVocabularyStore = (locale: Locale | null) => {
     } else {
       setStorageError(result.message);
     }
-  }, [hydrated, lists]);
+  }, [hydrated, state]);
 
   const addList = useCallback((input: ListInput) => {
     const nextList = createList(input);
     setLists((current) => [nextList, ...current]);
     return nextList;
-  }, []);
+  }, [setLists]);
 
   const updateList = useCallback((listId: string, input: ListInput): ListMutationResult => {
     const sourceList = lists.find((list) => list.id === listId);
@@ -183,7 +219,7 @@ export const useVocabularyStore = (locale: Locale | null) => {
       )
     );
     return { copied: false, listId };
-  }, [lists]);
+  }, [lists, setLists]);
 
   const deleteList = useCallback((listId: string): DeleteListResult => {
     if (isPublicListId(listId)) {
@@ -192,7 +228,7 @@ export const useVocabularyStore = (locale: Locale | null) => {
 
     setLists((current) => current.filter((list) => list.id !== listId));
     return { deleted: true, isPublicList: false };
-  }, []);
+  }, [setLists]);
 
   const addWord = useCallback((listId: string, input: WordInput) => {
     const nextItem = createItem(input);
@@ -219,7 +255,7 @@ export const useVocabularyStore = (locale: Locale | null) => {
       )
     );
     return { copied: false, item: nextItem, listId };
-  }, [lists]);
+  }, [lists, setLists]);
 
   const updateWord = useCallback(
     (listId: string, itemId: string, input: WordInput): ListMutationResult => {
@@ -265,7 +301,7 @@ export const useVocabularyStore = (locale: Locale | null) => {
       );
       return { copied: false, listId };
     },
-    [lists]
+    [lists, setLists]
   );
 
   const deleteWord = useCallback((listId: string, itemId: string): ListMutationResult => {
@@ -292,7 +328,7 @@ export const useVocabularyStore = (locale: Locale | null) => {
       )
     );
     return { copied: false, listId };
-  }, [lists]);
+  }, [lists, setLists]);
 
   const recordQuizProgress = useCallback((listId: string, attempts: QuizAttempt[]) => {
     setLists((current) =>
@@ -305,7 +341,7 @@ export const useVocabularyStore = (locale: Locale | null) => {
           : list
       )
     );
-  }, []);
+  }, [setLists]);
 
   const recordFlashcardProgress = useCallback(
     (listId: string, itemId: string, outcome: FlashcardAssessment) => {
@@ -324,7 +360,7 @@ export const useVocabularyStore = (locale: Locale | null) => {
         )
       );
     },
-    []
+    [setLists]
   );
 
   // Progress-only restore, mirroring recordFlashcardProgress semantics: no
@@ -342,7 +378,7 @@ export const useVocabularyStore = (locale: Locale | null) => {
         )
       );
     },
-    []
+    [setLists]
   );
 
   /**
@@ -366,7 +402,7 @@ export const useVocabularyStore = (locale: Locale | null) => {
           : list
       )
     );
-  }, []);
+  }, [setLists]);
 
   const addTestHistory = useCallback(
     (
@@ -388,7 +424,7 @@ export const useVocabularyStore = (locale: Locale | null) => {
 
       return nextEntry;
     },
-    []
+    [setLists]
   );
 
   const importLists = useCallback(
@@ -448,7 +484,7 @@ export const useVocabularyStore = (locale: Locale | null) => {
 
       return summary;
     },
-    [lists]
+    [lists, setLists]
   );
 
   const listMap = useMemo(

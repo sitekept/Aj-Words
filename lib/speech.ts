@@ -35,7 +35,11 @@ const LANGUAGE_CODES: Record<string, string> = {
   arabe: "ar",
   russian: "ru",
   russe: "ru",
-  dutch: "nl"
+  dutch: "nl",
+  // The Hebrew version's list language names (« אנגלית / עברית »).
+  "אנגלית": "en",
+  "עברית": "he",
+  "צרפתית": "fr"
 };
 
 const fold = (value: string) =>

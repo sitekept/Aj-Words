@@ -15,14 +15,17 @@
 
 import type { Locale } from "../locale.ts";
 import { app as frApp } from "./fr/app.ts";
+import { examPicker as frExamPicker } from "./fr/exam-picker.ts";
 import { language as frLanguage } from "./fr/language.ts";
 import { notFound as frNotFound } from "./fr/not-found.ts";
 import { app as heApp } from "./he/app.ts";
+import { examPicker as heExamPicker } from "./he/exam-picker.ts";
 import { language as heLanguage } from "./he/language.ts";
 import { notFound as heNotFound } from "./he/not-found.ts";
 
 const fr = {
   app: frApp,
+  examPicker: frExamPicker,
   language: frLanguage,
   notFound: frNotFound
 };
@@ -31,6 +34,7 @@ export type Messages = typeof fr;
 
 const he = {
   app: heApp,
+  examPicker: heExamPicker,
   language: heLanguage,
   notFound: heNotFound
 } satisfies Messages;

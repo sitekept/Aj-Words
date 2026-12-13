@@ -23,7 +23,6 @@ test.use({ storageState: { cookies: [], origins: [] } });
 const LOCALE_KEY = "ajwords.v1.locale";
 const SESSIONS_KEY = "ajwords.v1.quizSessions";
 const LIST_ID = "amirnet-mots-01-v2";
-const LIST_TITLE = "Amirnet — Mots 1";
 
 const languageHeading = (page: Page) =>
   page.getByRole("heading", { level: 1, name: "Choisis ta langue · בחרו שפה" });
@@ -153,14 +152,36 @@ test("an existing tester with only a theme key is French, without being asked", 
   expect(await stored(page, LOCALE_KEY)).toBeNull();
 });
 
+// A list made in the app: shown in every language. (No bundled list has a
+// Hebrew version yet, so in Hebrew every bundled list is hidden —
+// e2e/language-lists.spec.ts.)
+const LOCAL_LIST_ID = "e2e-local-link";
+const LOCAL_LIST_TITLE = "E2E Liste du lien";
+
 test("a ?lang=he link opens in Hebrew, stores it, and leaves the URL", async ({
   page
 }) => {
-  await page.goto(`/?lang=he&list=${LIST_ID}#e2e-hash`);
+  await seedKey(
+    page,
+    "worddeck.v1.lists",
+    JSON.stringify([
+      {
+        id: LOCAL_LIST_ID,
+        title: LOCAL_LIST_TITLE,
+        language: "Anglais / Français",
+        items: [
+          { id: "w-0", word: "north", translation: "nord" },
+          { id: "w-1", word: "south", translation: "sud" }
+        ],
+        testHistory: []
+      }
+    ])
+  );
+  await page.goto(`/?lang=he&list=${LOCAL_LIST_ID}#e2e-hash`);
 
   await expectDocument(page, "he");
   await expect(
-    page.getByRole("heading", { level: 1, name: LIST_TITLE })
+    page.getByRole("heading", { level: 1, name: LOCAL_LIST_TITLE })
   ).toBeVisible();
   expect(await stored(page, LOCALE_KEY)).toBe("he");
   // Right to left, the off-screen skip link must not widen the page.
@@ -172,7 +193,7 @@ test("a ?lang=he link opens in Hebrew, stores it, and leaves the URL", async ({
   // `lang` is gone; `list` and the hash are kept.
   await expect
     .poll(() => page.evaluate(() => window.location.search))
-    .toBe(`?list=${LIST_ID}`);
+    .toBe(`?list=${LOCAL_LIST_ID}`);
   expect(await page.evaluate(() => window.location.hash)).toBe("#e2e-hash");
 
   // Navigating in the app does not bring it back: the ?list= mirror rewrites
@@ -183,16 +204,35 @@ test("a ?lang=he link opens in Hebrew, stores it, and leaves the URL", async ({
   expect(await page.evaluate(() => window.location.search)).toBe("");
   await press(
     page,
-    page.getByRole("button", { name: new RegExp(`^${LIST_TITLE}`) }).first()
+    page.getByRole("button", { name: new RegExp(`^${LOCAL_LIST_TITLE}`) }).first()
   );
   await expect(
-    page.getByRole("heading", { level: 1, name: LIST_TITLE })
+    page.getByRole("heading", { level: 1, name: LOCAL_LIST_TITLE })
   ).toBeVisible();
-  expect(await page.evaluate(() => window.location.search)).toBe(`?list=${LIST_ID}`);
+  expect(await page.evaluate(() => window.location.search)).toBe(`?list=${LOCAL_LIST_ID}`);
 
   // Stored, so a reload without the link stays in Hebrew.
   await page.goto("/");
   await expectDocument(page, "he");
+});
+
+test("a ?lang=he link on a first visit skips the language screen and stores עברית", async ({
+  page
+}) => {
+  // The classmate's first visit: nothing stored at all, so nothing to infer
+  // French from — the link alone decides.
+  await page.goto("/?lang=he");
+
+  await expectDocument(page, "he");
+  await expect(page.locator(".exam-picker")).toBeVisible();
+  await expect(languageHeading(page)).toHaveCount(0);
+  expect(await stored(page, LOCALE_KEY)).toBe("he");
+  await expect.poll(() => page.evaluate(() => window.location.search)).toBe("");
+
+  // Stored: the next visit, without the link, is in Hebrew too.
+  await page.goto("/");
+  await expectDocument(page, "he");
+  await expect(languageHeading(page)).toHaveCount(0);
 });
 
 test("a ?lang=he link never overrides a language chosen in the app", async ({

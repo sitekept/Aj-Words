@@ -39,6 +39,7 @@ import { listCourses, resolveCourse } from "@/lib/courses";
 import { messagesFor } from "@/lib/i18n";
 import { MessagesProvider } from "@/lib/i18n/context";
 import {
+  DEFAULT_LOCALE,
   applyDocumentLocale,
   readLocaleResolution,
   removeLocaleParamFromUrl,
@@ -66,7 +67,7 @@ import {
   writeQuizSession
 } from "@/lib/quiz-session-storage";
 import { useVocabularyStore, type WordInput } from "@/lib/useVocabularyStore";
-import { isPublicListId } from "@/lib/vocabulary-storage";
+import { isListVisibleIn, isPublicListId } from "@/lib/vocabulary-storage";
 import {
   applyTheme,
   nextThemePreference,
@@ -184,6 +185,20 @@ const writeFlashcardPosition = (listId: string, nextIndex: number) => {
 };
 
 
+/**
+ * Is `list` shown here? A curated build shows the bundled library only: local
+ * lists left in storage by an earlier build (the old demo list, a list made
+ * before the library was locked) stay stored but out of sight, since a tester
+ * could neither edit nor delete them. And a language shows only the lists
+ * written in it (lib/builtin-catalogue.ts): in Hebrew, a bundled list without
+ * a Hebrew version stays loaded — its progress kept and saved — but hidden.
+ * One rule for every place a list can surface: the library, the welcome
+ * screen, the open list, a remembered list or a `?list=` link, the mock exams.
+ */
+const isListShown = (list: { id: string }, locale: Locale | null) =>
+  (canEditLibrary || isPublicListId(list.id)) &&
+  isListVisibleIn(list, locale ?? DEFAULT_LOCALE);
+
 // The cards already « acquis », to tell afterwards which ones a run mastered.
 const masteredIds = (list: WordList): ReadonlySet<string> =>
   new Set(list.items.filter((item) => item.status === "mastered").map((item) => item.id));
@@ -231,6 +246,25 @@ const writePreferredListId = (listId: string | null) => {
   window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
 };
 
+/**
+ * Drops a `?list=` link from the URL and leaves the remembered list alone:
+ * for a list that exists but this language hides. Forgetting it would wipe
+ * another, visible remembered list (a link to a YAEL list in Hebrew), or the
+ * list to come back to in French.
+ */
+const removeListParamFromUrl = () => {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  const url = new URL(window.location.href);
+  if (!url.searchParams.has("list")) {
+    return;
+  }
+  url.searchParams.delete("list");
+  window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+};
+
 export function VocabularyApp() {
   // The app's language (lib/locale.ts): resolved after mount, null while the
   // language screen must ask. `localeReady` tells « not read yet » (the
@@ -248,10 +282,9 @@ export function VocabularyApp() {
   const [selectedListId, setSelectedListId] = useState<string | null>(null);
   // What was chosen on the welcome screen — an exam, or « Listes
   // personnalisées » (null until chosen) — and whether the student is on the
-  // picker to change it. Read with the UI state, after mount.
-  const [exam, setExam] = useState<LibraryChoice | null>(null);
-  // The chosen exam itself, for the mock exams; null for the personal lists.
-  const examId: ExamId | null = isExamId(exam) ? exam : null;
+  // picker to change it. Read with the UI state, after mount. What the app
+  // uses is `exam` below: this choice, while the language shows any of it.
+  const [chosenExam, setExam] = useState<LibraryChoice | null>(null);
   const [pickingExam, setPickingExam] = useState(false);
   // Choosing, changing or cancelling the exam unmounts the focused button, so
   // focus is handed to the heading of what replaces it once it has rendered.
@@ -301,13 +334,17 @@ export function VocabularyApp() {
   // « Système » until the student forces light or dark (topbar button).
   const [themePreference, setThemePreference] = useState<ThemePreference>("system");
 
-  // A curated build shows the bundled library only. Local lists left in storage
-  // by an earlier build (the old demo list, a list made before the library was
-  // locked) stay stored but out of sight: a tester could neither edit nor delete
-  // them here, and they are not part of the library being tested.
-  const visibleLists = canEditLibrary
-    ? store.lists
-    : store.lists.filter((list) => isPublicListId(list.id));
+  // The lists shown here: see `isListShown` (curated build, language).
+  const visibleLists = store.lists.filter((list) => isListShown(list, locale));
+  // A choice the language shows nothing of (YAEL in Hebrew) is no choice: the
+  // welcome screen asks again. The stored choice is kept, so switching back
+  // to French returns to it.
+  const exam =
+    chosenExam && visibleLists.some((list) => libraryChoiceOf(list) === chosenExam)
+      ? chosenExam
+      : null;
+  // The chosen exam itself, for the mock exams; null for the personal lists.
+  const examId: ExamId | null = isExamId(exam) ? exam : null;
   // The « Cours » field of the list form offers the courses already in use,
   // so one course is not split by a typo. Only lists without an exam: a
   // course on an exam list is never shown, so it must not be offered either.
@@ -319,15 +356,23 @@ export function VocabularyApp() {
     () => listCourses(personalLists),
     [personalLists]
   );
-  const visibleSelectedList = selectedListId
+  const storedSelectedList = selectedListId
     ? store.listMap.get(selectedListId) ?? null
     : null;
   const selectedList =
-    visibleSelectedList &&
-    (canEditLibrary || isPublicListId(visibleSelectedList.id))
-      ? visibleSelectedList
+    storedSelectedList && isListShown(storedSelectedList, locale)
+      ? storedSelectedList
       : null;
-  const hasSelectedList = Boolean(selectedListId);
+  // A list that exists but is not shown here (hidden by the language) is not
+  // « loading »: the selection is dropped (effect below) instead of leaving
+  // the panel on « Chargement de la liste ».
+  const selectionHidden = Boolean(storedSelectedList) && !selectedList;
+  // …hidden by the language only (a bundled list with no version in it): it
+  // stays the remembered list, to come back to in French.
+  const selectionHiddenByLanguage =
+    selectionHidden &&
+    Boolean(storedSelectedList && isListShown(storedSelectedList, DEFAULT_LOCALE));
+  const hasSelectedList = Boolean(selectedListId) && !selectionHidden;
   const hasWorkspaceSelection = hasSelectedList || Boolean(mockRun);
   // The welcome screen replaces both panels until an exam is chosen, and again
   // while changing it. An open list wins: `?list=` must land on the list.
@@ -346,11 +391,21 @@ export function VocabularyApp() {
     : visibleLists;
   // The mock exams are cut from the bundled lists only, in both builds: they
   // are the same exams for everyone, and a local copy of a bundled list keeps
-  // its card ids (it would otherwise ask its cards twice).
+  // its card ids (it would otherwise ask its cards twice). Only those shown
+  // in the language: an exam exists in a language only when ALL its lists do
+  // (lib/builtin-vocabulary.test.ts), so this keeps a whole exam or none, and
+  // the round-robin deal of lib/mock-exams.ts is never cut into.
   const bundledLists = useMemo(
-    () => store.lists.filter((list) => isPublicListId(list.id)),
-    [store.lists]
+    () =>
+      store.lists.filter(
+        (list) => isPublicListId(list.id) && isListShown(list, locale)
+      ),
+    [store.lists, locale]
   );
+  // A mock exam of an exam the language does not show is dropped (effect
+  // below), like a hidden list.
+  const mockHidden =
+    Boolean(mockRun) && !bundledLists.some((list) => list.exam === mockRun?.exam);
   // Built from the lists as they are now, so a run always sees the latest
   // progress; each answer is written back to the card's own list.
   const activeMock = useMemo(
@@ -396,39 +451,59 @@ export function VocabularyApp() {
     }
 
     const preferredListId = readPreferredListId();
-    let chosenExam = readExamChoice();
-    const preferredList = preferredListId
+    let storedExam = readExamChoice();
+    // Same visibility rule as `selectedList`: restoring a list this build or
+    // this language hides would leave the panel stuck on its loading state —
+    // and a `?list=` link to a hidden list (YAEL in Hebrew) would rewrite the
+    // stored choice below to an exam the language does not show.
+    const storedPreferredList = preferredListId
       ? store.listMap.get(preferredListId)
       : undefined;
+    const preferredList =
+      storedPreferredList && isListShown(storedPreferredList, locale)
+        ? storedPreferredList
+        : undefined;
 
     // Opening a list shown under another choice (a `?list=` link, the
     // remembered list) switches to it — its exam, or « Listes personnalisées »
     // — rather than showing a library without it.
-    if (
-      preferredList &&
-      (canEditLibrary || isPublicListId(preferredList.id)) &&
-      libraryChoiceOf(preferredList) !== chosenExam
-    ) {
-      chosenExam = libraryChoiceOf(preferredList);
-      writeExamChoice(chosenExam);
+    if (preferredList && libraryChoiceOf(preferredList) !== storedExam) {
+      storedExam = libraryChoiceOf(preferredList);
+      writeExamChoice(storedExam);
     }
-    setExam(chosenExam);
+    setExam(storedExam);
 
-    // Same visibility rule as `selectedList`: restoring a list a curated build
-    // hides would leave the panel stuck on its loading state.
-    if (
-      preferredListId &&
-      store.listMap.has(preferredListId) &&
-      (canEditLibrary || isPublicListId(preferredListId))
-    ) {
-      setSelectedListId(preferredListId);
+    if (preferredList) {
+      setSelectedListId(preferredList.id);
       setView("list");
+    } else if (storedPreferredList && isListShown(storedPreferredList, DEFAULT_LOCALE)) {
+      // Hidden by the language only (a bundled list with no version in it):
+      // the link leaves the URL, the remembered list stays for French.
+      removeListParamFromUrl();
     } else if (preferredListId) {
       writePreferredListId(null);
     }
 
     setUiHydrated(true);
-  }, [store.hydrated, store.listMap, uiHydrated]);
+  }, [store.hydrated, store.listMap, uiHydrated, locale]);
+
+  // The language changed under an open list (or a mock exam) it does not
+  // show: back to the library — or to the welcome screen, when the choice
+  // itself is not shown either.
+  useEffect(() => {
+    if (!selectionHidden && !mockHidden) {
+      return;
+    }
+    setMockRun(null);
+    setSelectedListId(null);
+    setView("home");
+    if (selectionHiddenByLanguage) {
+      // Same as a `?list=` link to it: out of the URL, still remembered.
+      removeListParamFromUrl();
+    } else {
+      writePreferredListId(null);
+    }
+  }, [selectionHidden, selectionHiddenByLanguage, mockHidden]);
 
   // The language: stored, else a `?lang=` link, else inferred from existing
   // data, else none (the language screen). A link decides only over an

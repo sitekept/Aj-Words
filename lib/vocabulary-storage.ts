@@ -8,27 +8,32 @@ import type {
   VocabularyItem,
   WordList
 } from "@/types/vocabulary";
+// Relative imports with `.ts`: `node --test` loads this module (the merge and
+// save paths are unit-tested against a fixture catalogue).
 import {
+  builtinCatalogue,
   builtinLists,
-  getBuiltinList,
-  isBuiltinListId
-} from "@/lib/builtin-vocabulary";
+  isBuiltinListId,
+  isListVisibleIn
+} from "./builtin-vocabulary.ts";
+import type { BuiltinCatalogue } from "./builtin-catalogue.ts";
+import { DEFAULT_LOCALE, type Locale } from "./locale.ts";
 import {
   DEMO_LIST_ID,
   DEMO_LIST_LANGUAGE,
   DEMO_LIST_PAIRS,
   DEMO_LIST_TITLE
-} from "@/lib/demo-list";
-import { EXPORT_APP_ID, EXPORT_VERSION } from "@/lib/export-format";
-import { normalizeContentFields } from "./item-content";
-import { canEditLibrary } from "@/lib/app-mode";
-import { isRetiredBuiltinList } from "@/lib/retired-lists";
-import { isQuizMode } from "@/lib/quiz-modes";
-import { normalizeExamId } from "@/lib/exams";
-import { normalizeListSection } from "@/lib/list-sections";
-import { normalizeCourse } from "@/lib/courses";
-import { readLatestBackup, writeRotatingBackup } from "@/lib/local-backup";
-import { createPersistedLists } from "@/lib/vocabulary-persistence";
+} from "./demo-list.ts";
+import { EXPORT_APP_ID, EXPORT_VERSION } from "./export-format.ts";
+import { normalizeContentFields } from "./item-content.ts";
+import { canEditLibrary } from "./app-mode.ts";
+import { isRetiredBuiltinList } from "./retired-lists.ts";
+import { isQuizMode } from "./quiz-modes.ts";
+import { normalizeExamId } from "./exams.ts";
+import { normalizeListSection } from "./list-sections.ts";
+import { normalizeCourse } from "./courses.ts";
+import { readLatestBackup, writeRotatingBackup } from "./local-backup.ts";
+import { createPersistedLists } from "./vocabulary-persistence.ts";
 import {
   clampBox,
   deriveStatusFromBox,
@@ -37,7 +42,7 @@ import {
   LEITNER_INTERVALS,
   scheduleOutcome,
   type ReviewOutcome
-} from "@/lib/srs";
+} from "./srs.ts";
 import {
   initialState as fsrsInitialState,
   intervalDays,
@@ -45,7 +50,7 @@ import {
   nextState as fsrsNextState,
   type FsrsGrade,
   type FsrsState
-} from "@/lib/fsrs";
+} from "./fsrs.ts";
 
 const STORAGE_KEY = "worddeck.v1.lists";
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -80,6 +85,7 @@ export const createId = () => {
   return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 };
 
+/** The bundled lists in French (see `builtinListsFor` for another language). */
 export const initialLists: WordList[] = builtinLists;
 
 const normalizeCount = (value: unknown) =>
@@ -331,10 +337,30 @@ export const normalizeList = (list: Partial<WordList>): WordList => {
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
 
+/** Is `listId` a bundled list? Never depends on the language. */
 export const isPublicListId = isBuiltinListId;
 
-const mergeBuiltinListWithLocalState = (storedList: WordList): WordList => {
-  const builtinList = getBuiltinList(storedList.id);
+/**
+ * Is `list` shown in `locale`? Every list in French; in Hebrew a bundled list
+ * only when it has a Hebrew version. A list created in the app always is.
+ * Visibility only: a hidden bundled list stays loaded, merged and saved.
+ */
+export { isListVisibleIn };
+
+/**
+ * A bundled list as it reads in `locale` — content (texts, title, course,
+ * language) from the catalogue — carrying `storedList`'s progress, test
+ * history and update date. Content always comes from the catalogue, progress
+ * always from the stored (or in-memory) list, matched by card id: card ids
+ * never depend on the language, so nothing is lost in either direction.
+ * Not a bundled list: returned as is.
+ */
+const mergeBuiltinListWithLocalState = (
+  storedList: WordList,
+  locale: Locale = DEFAULT_LOCALE,
+  catalogue: BuiltinCatalogue = builtinCatalogue
+): WordList => {
+  const builtinList = catalogue.get(storedList.id, locale);
   if (!builtinList) {
     return storedList;
   }
@@ -452,24 +478,57 @@ export const parseExportPayload = (payload: unknown): ImportedListsResult => {
   };
 };
 
-const mergeStoredLists = (storedLists: WordList[]): WordList[] => {
-  // `isPublicListId` is passed so the shape-based backstop skips builtins that
+/**
+ * The stored lists (normalized) merged onto the catalogue in `locale`: EVERY
+ * bundled list, in the catalogue's order, with its stored progress re-attached
+ * — hidden ones included (a list missing here would lose its progress on the
+ * next save, which rewrites the overlays from memory) — then the local lists
+ * verbatim. Retired builtins are dropped (lib/retired-lists.ts).
+ */
+export const mergeStoredLists = (
+  storedLists: WordList[],
+  locale: Locale = DEFAULT_LOCALE,
+  catalogue: BuiltinCatalogue = builtinCatalogue
+): WordList[] => {
+  // `catalogue.has` is passed so the shape-based backstop skips builtins that
   // still ship: their stored progress overlay is textless by design, which is
   // the very shape the backstop hunts for.
   const liveLists = storedLists.filter(
-    (list) => !isRetiredBuiltinList(list, isPublicListId)
+    (list) => !isRetiredBuiltinList(list, catalogue.has)
   );
   const storedById = new Map(liveLists.map((list) => [list.id, list]));
-  const publicLists = initialLists.map((list) => {
+  const publicLists = catalogue.listsFor(locale).map((list) => {
     const storedList = storedById.get(list.id);
-    return storedList ? mergeBuiltinListWithLocalState(storedList) : list;
+    return storedList
+      ? mergeBuiltinListWithLocalState(storedList, locale, catalogue)
+      : list;
   });
-  const localLists = liveLists.filter((list) => !isPublicListId(list.id));
+  const localLists = liveLists.filter((list) => !catalogue.has(list.id));
 
   return [...publicLists, ...localLists];
 };
 
-const loadListsFromBackup = (): WordList[] | null => {
+/**
+ * The lists in memory, their bundled lists re-read in `locale` (the language
+ * changed): the same merge as on load, from memory instead of storage. Every
+ * bit of progress and test history is kept; local lists are untouched (same
+ * objects, same order).
+ */
+export const resolveBuiltinContent = (
+  lists: WordList[],
+  locale: Locale,
+  catalogue: BuiltinCatalogue = builtinCatalogue
+): WordList[] =>
+  lists.map((list) =>
+    catalogue.has(list.id)
+      ? mergeBuiltinListWithLocalState(list, locale, catalogue)
+      : list
+  );
+
+const loadListsFromBackup = (
+  locale: Locale,
+  catalogue: BuiltinCatalogue
+): WordList[] | null => {
   try {
     const backup = readLatestBackup(window.localStorage);
     if (!backup) {
@@ -477,7 +536,7 @@ const loadListsFromBackup = (): WordList[] | null => {
     }
 
     const { lists } = parseExportPayload(JSON.parse(backup));
-    return lists.length ? mergeStoredLists(lists) : null;
+    return lists.length ? mergeStoredLists(lists, locale, catalogue) : null;
   } catch {
     return null;
   }
@@ -504,15 +563,25 @@ const createDemoList = (): WordList => ({
  * The demo exists only to stop a brand-new install from being an empty screen,
  * so a non-empty bundle makes it redundant — and worse than redundant in the
  * curated-library build, where "Supprimer" is hidden and the tester could not
- * get rid of it. A bundled list needs no seeding: `initialLists` is already in
+ * get rid of it. A bundled list needs no seeding: the catalogue is already in
  * every merge.
  */
-const seedLists = (): WordList[] =>
-  initialLists.length ? initialLists : [...initialLists, createDemoList()];
+const seedLists = (bundled: WordList[]): WordList[] =>
+  bundled.length ? bundled : [...bundled, createDemoList()];
 
-export const loadLists = (): WordList[] => {
+/**
+ * The lists, from storage, in `locale`: every bundled list read in that
+ * language (hidden ones included, see `mergeStoredLists`) with its stored
+ * progress, then the local lists. French by default; `catalogue` is the real
+ * bundle unless a test injects one.
+ */
+export const loadLists = (
+  locale: Locale = DEFAULT_LOCALE,
+  catalogue: BuiltinCatalogue = builtinCatalogue
+): WordList[] => {
+  const bundled = catalogue.listsFor(locale);
   if (typeof window === "undefined") {
-    return initialLists;
+    return bundled;
   }
 
   // Reading localStorage can THROW, not just return null: Safari with site data
@@ -524,7 +593,7 @@ export const loadLists = (): WordList[] => {
   try {
     raw = window.localStorage.getItem(STORAGE_KEY);
   } catch {
-    return seedLists();
+    return seedLists(bundled);
   }
 
   if (!raw) {
@@ -533,18 +602,18 @@ export const loadLists = (): WordList[] => {
     // this is the ONLY branch that seeds — once anything is persisted (even an
     // empty `[]` after the tester deletes the demo) `raw` is truthy and we
     // never seed again.
-    return seedLists();
+    return seedLists(bundled);
   }
 
   try {
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) {
-      return loadListsFromBackup() ?? initialLists;
+      return loadListsFromBackup(locale, catalogue) ?? bundled;
     }
 
-    return mergeStoredLists(parsed.map(normalizeList));
+    return mergeStoredLists(parsed.map(normalizeList), locale, catalogue);
   } catch {
-    return loadListsFromBackup() ?? initialLists;
+    return loadListsFromBackup(locale, catalogue) ?? bundled;
   }
 };
 
@@ -557,12 +626,25 @@ const looksLikeQuotaError = (error: unknown) =>
     error.code === 22 ||
     error.code === 1014);
 
-export const saveLists = (lists: WordList[]): SaveResult => {
+/**
+ * Saves `lists`, whose bundled lists are read in `locale`: they are stored as
+ * progress overlays diffed against the catalogue IN THAT LANGUAGE (against the
+ * other one, every title would differ and every list would look modified).
+ * The overlay's shape does not depend on the language, and it never carries
+ * a `he` block. French by default.
+ */
+export const saveLists = (
+  lists: WordList[],
+  locale: Locale = DEFAULT_LOCALE,
+  catalogue: BuiltinCatalogue = builtinCatalogue
+): SaveResult => {
   if (typeof window === "undefined") {
     return { ok: true };
   }
 
-  const persistedLists = createPersistedLists(lists, isPublicListId, getBuiltinList);
+  const persistedLists = createPersistedLists(lists, catalogue.has, (listId) =>
+    catalogue.get(listId, locale)
+  );
 
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(persistedLists));

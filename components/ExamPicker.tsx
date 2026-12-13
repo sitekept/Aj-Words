@@ -69,6 +69,13 @@ export function ExamPicker({
 }: ExamPickerProps) {
   const changing = Boolean(onCancel);
   const messages = useMessages();
+  // A choice with no list to show has no card — the personal lists on a fresh
+  // authoring install, an exam the language does not show (YAEL in Hebrew) —
+  // rather than a door to an empty room. With none left, the screen says so.
+  const choices = CHOICES.flatMap((exam) => {
+    const examLists = lists.filter((list) => libraryChoiceOf(list) === exam);
+    return examLists.length ? [{ exam, examLists }] : [];
+  });
 
   return (
     <section className="exam-picker" aria-labelledby={EXAM_PICKER_HEADING_ID}>
@@ -85,83 +92,86 @@ export function ExamPicker({
         <InstallAppGuide />
       </div>
 
-      <h2 className="exam-picker-question" id="exam-picker-question">
-        Que veux-tu réviser&nbsp;?
-      </h2>
-      <ul className="exam-choices" aria-labelledby="exam-picker-question">
-        {CHOICES.map((exam) => {
-          const choice = EXAM_CHOICES[exam];
-          const examLists = lists.filter((list) => libraryChoiceOf(list) === exam);
-          const count = examLists.length;
-          // Personal lists: no card while there is none to show (a fresh
-          // authoring install), rather than a door to an empty room.
-          if (exam === PERSONAL_LIBRARY && count === 0) {
-            return null;
-          }
-          // What the choice holds today: an exam's sections in order (sections
-          // with no list yet are simply not announced), the courses of the
-          // personal lists.
-          const sections =
-            exam === PERSONAL_LIBRARY
-              ? listCourses(examLists).join(" · ")
-              : groupListsBySection(examLists)
-                  .flatMap((group) =>
-                    group.section ? [LIST_SECTION_INFO[group.section].label] : []
-                  )
-                  .join(" · ");
-          const isCurrent = exam === currentExam;
-          const nameId = `exam-choice-${exam}-name`;
-          const metaId = `exam-choice-${exam}-meta`;
-          const descriptionId = `exam-choice-${exam}-description`;
+      {choices.length ? (
+        <>
+          <h2 className="exam-picker-question" id="exam-picker-question">
+            Que veux-tu réviser&nbsp;?
+          </h2>
+          <ul className="exam-choices" aria-labelledby="exam-picker-question">
+            {choices.map(({ exam, examLists }) => {
+              const choice = EXAM_CHOICES[exam];
+              const count = examLists.length;
+              // What the choice holds today: an exam's sections in order (sections
+              // with no list yet are simply not announced), the courses of the
+              // personal lists.
+              const sections =
+                exam === PERSONAL_LIBRARY
+                  ? listCourses(examLists).join(" · ")
+                  : groupListsBySection(examLists)
+                      .flatMap((group) =>
+                        group.section ? [LIST_SECTION_INFO[group.section].label] : []
+                      )
+                      .join(" · ");
+              const isCurrent = exam === currentExam;
+              const nameId = `exam-choice-${exam}-name`;
+              const metaId = `exam-choice-${exam}-meta`;
+              const descriptionId = `exam-choice-${exam}-description`;
 
-          return (
-            <li key={exam}>
-              <button
-                type="button"
-                className={cx(
-                  "exam-choice",
-                  `exam-choice-${exam}`,
-                  isCurrent && "exam-choice-current"
-                )}
-                // Name: exam, language, what it holds and « Choix actuel »;
-                // the one-line description is announced as the description.
-                aria-labelledby={`${nameId} ${metaId}`}
-                aria-describedby={descriptionId}
-                aria-current={isCurrent ? "true" : undefined}
-                onClick={() => onChoose(exam)}
-              >
-                <span className="exam-choice-head">
-                  <span className="exam-choice-name" id={nameId}>
-                    <strong>{choice.name}</strong>{" "}
-                    <span className="exam-choice-language">
-                      {choice.language}
+              return (
+                <li key={exam}>
+                  <button
+                    type="button"
+                    className={cx(
+                      "exam-choice",
+                      `exam-choice-${exam}`,
+                      isCurrent && "exam-choice-current"
+                    )}
+                    // Name: exam, language, what it holds and « Choix actuel »;
+                    // the one-line description is announced as the description.
+                    aria-labelledby={`${nameId} ${metaId}`}
+                    aria-describedby={descriptionId}
+                    aria-current={isCurrent ? "true" : undefined}
+                    onClick={() => onChoose(exam)}
+                  >
+                    <span className="exam-choice-head">
+                      <span className="exam-choice-name" id={nameId}>
+                        <strong>{choice.name}</strong>{" "}
+                        <span className="exam-choice-language">
+                          {choice.language}
+                        </span>
+                      </span>
+                      <ArrowRight
+                        className="exam-choice-arrow"
+                        size={20}
+                        aria-hidden="true"
+                      />
                     </span>
-                  </span>
-                  <ArrowRight
-                    className="exam-choice-arrow"
-                    size={20}
-                    aria-hidden="true"
-                  />
-                </span>
-                <span className="exam-choice-description" id={descriptionId}>
-                  {choice.description}
-                </span>
-                <span className="exam-choice-meta" id={metaId}>
-                  <span>
-                    {count} {count <= 1 ? "liste" : "listes"}
-                    {sections ? ` · ${sections}` : ""}
-                  </span>
-                  {isCurrent ? (
-                    <span className="exam-choice-badge">
-                      <Check size={14} aria-hidden="true" /> Choix actuel
+                    <span className="exam-choice-description" id={descriptionId}>
+                      {choice.description}
                     </span>
-                  ) : null}
-                </span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
+                    <span className="exam-choice-meta" id={metaId}>
+                      <span>
+                        {count} {count <= 1 ? "liste" : "listes"}
+                        {sections ? ` · ${sections}` : ""}
+                      </span>
+                      {isCurrent ? (
+                        <span className="exam-choice-badge">
+                          <Check size={14} aria-hidden="true" /> Choix actuel
+                        </span>
+                      ) : null}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      ) : (
+        <div className="exam-picker-empty">
+          <h2 className="exam-picker-question">{messages.examPicker.empty.title}</h2>
+          <p className="exam-picker-note">{messages.examPicker.empty.body}</p>
+        </div>
+      )}
 
       {changing ? (
         <div className="exam-picker-actions">
@@ -169,11 +179,11 @@ export function ExamPicker({
             Annuler
           </Button>
         </div>
-      ) : (
+      ) : choices.length ? (
         <p className="exam-picker-note">
           Tu pourras changer d’examen à tout moment.
         </p>
-      )}
+      ) : null}
 
       {onChangeLanguage ? (
         <div className="exam-picker-language">
