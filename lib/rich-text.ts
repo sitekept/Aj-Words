@@ -7,6 +7,10 @@
 // - `` `…` `` — code, shown in a monospace font
 // - `[[fig:<name>]]` — a built-in drawing (lib/figures.ts), e.g. a
 //   distribution curve; an unknown name stays plain text
+// - `[[T:<compte>|<débits>|<crédits>|<solde>]]` — an accounting T-account,
+//   entries separated by `;` (« 200,000 (1); 20,000 (7) »), either side may be
+//   empty, the balance names its side (חובה or זכות); anything else stays
+//   plain text
 //
 // `\$` is a literal dollar sign (outside math). An opening `$` or backtick
 // with no closing partner is plain text, and a `$` pair only opens math under
@@ -20,12 +24,13 @@
 
 import { figureAlt, isFigureName } from "./figures.ts";
 
-export type RichSegmentKind = "text" | "math" | "code" | "figure";
+export type RichSegmentKind = "text" | "math" | "code" | "figure" | "taccount";
 
 export type RichSegment = {
   kind: RichSegmentKind;
   /** Text to show (unescaped), TeX source for math, code for code, the
-   * drawing's name for a figure. */
+   * drawing's name for a figure, the raw fields of a T-account
+   * (parseTAccount reads them). */
   value: string;
   /** Offsets of the whole segment in the source string, markup included. */
   start: number;
@@ -57,6 +62,36 @@ const isMathPair = (source: string, opening: number, closing: number): boolean =
 
 const FIGURE_OPEN = "[[fig:";
 const FIGURE_CLOSE = "]]";
+const TACCOUNT_OPEN = "[[T:";
+
+export type TAccount = {
+  title: string;
+  /** חובה side, one entry per line. */
+  debit: string[];
+  /** זכות side. */
+  credit: string[];
+  balance: string;
+};
+
+const entriesOf = (field: string) =>
+  field
+    .split(";")
+    .map((entry) => entry.trim())
+    .filter((entry) => entry && entry !== "—");
+
+/** The fields of a `[[T:…]]` token's body, or null when it is not one. */
+export const parseTAccount = (body: string): TAccount | null => {
+  const fields = body.split("|");
+  // The balance names its side (« 204,000 (חובה) »): the drawing puts it
+  // under that side, so a balance without one is not a T-account.
+  if (fields.length !== 4 || !fields[0].trim() || !/חובה|זכות/.test(fields[3])) return null;
+  return {
+    title: fields[0].trim(),
+    debit: entriesOf(fields[1]),
+    credit: entriesOf(fields[2]),
+    balance: fields[3].trim(),
+  };
+};
 
 /** Splits a card field into text, math, code and figure segments. */
 export const parseRichText = (source: string): RichSegment[] => {
@@ -92,6 +127,18 @@ export const parseRichText = (source: string): RichSegment[] => {
       }
     }
 
+    if (char === "[" && source.startsWith(TACCOUNT_OPEN, index)) {
+      const closing = source.indexOf(FIGURE_CLOSE, index + TACCOUNT_OPEN.length);
+      const body = closing === -1 ? "" : source.slice(index + TACCOUNT_OPEN.length, closing);
+      if (parseTAccount(body)) {
+        flushText(index);
+        segments.push({ kind: "taccount", value: body, start: index, end: closing + FIGURE_CLOSE.length });
+        index = closing + FIGURE_CLOSE.length;
+        textStart = index;
+        continue;
+      }
+    }
+
     if (char === "$" || char === "`") {
       const closing = findClosing(source, char, index + 1);
       const inner = closing === -1 ? "" : source.slice(index + 1, closing);
@@ -118,7 +165,7 @@ export const parseRichText = (source: string): RichSegment[] => {
   return segments;
 };
 
-/** True when the field holds at least one math, code or figure segment. */
+/** True when the field holds at least one math, code, figure or T-account. */
 export const hasRichMarkup = (source: string): boolean =>
   parseRichText(source).some((segment) => segment.kind !== "text");
 
@@ -126,14 +173,30 @@ export const hasRichMarkup = (source: string): boolean =>
 export const hasFigure = (source: string): boolean =>
   parseRichText(source).some((segment) => segment.kind === "figure");
 
+/** True when the field holds a T-account. */
+export const hasTAccount = (source: string): boolean =>
+  parseRichText(source).some((segment) => segment.kind === "taccount");
+
+/** A T-account in words: aria-label, speech, plain text. */
+export const tAccountAlt = (account: TAccount): string => {
+  const side = (entries: string[]) => (entries.length ? entries.join(", ") : "rien");
+  return `Compte en T ${account.title} — חובה : ${side(account.debit)} ; זכות : ${side(account.credit)} ; solde ${account.balance}`;
+};
+
 /**
  * A plain-text rendering for places that cannot show markup (accessible
  * labels, search): delimiters dropped, TeX and code kept as written, a
- * drawing replaced by its description.
+ * drawing or a T-account replaced by its description.
  */
 export const plainText = (source: string): string =>
   parseRichText(source)
-    .map((segment) => (segment.kind === "figure" ? figureAlt(segment.value) : segment.value))
+    .map((segment) =>
+      segment.kind === "figure"
+        ? figureAlt(segment.value)
+        : segment.kind === "taccount"
+          ? tAccountAlt(parseTAccount(segment.value)!)
+          : segment.value
+    )
     .join("");
 
 /**

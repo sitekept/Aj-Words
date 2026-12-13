@@ -6469,6 +6469,1506 @@
     ]
   },
   {
+    "id": "perso-compta-bases",
+    "title": "Compta — Bases & écritures",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Comptabilité",
+    "terms": [
+      {
+        "word": "חשבונאות / הנהלת חשבונות",
+        "translation": "Système d'enregistrement de toutes les transactions commerciales d'une entreprise servant de base à la présentation des états financiers.",
+        "note": "Comptabilité"
+      },
+      {
+        "word": "פעולה עסקית / אירוע חשבונאי",
+        "translation": "Opération économique réalisée par l'entreprise (achat, vente, emprunt, paiement, distribution de dividende) devant être identifiée et enregistrée.",
+        "note": "Transaction commerciale / Événement comptable"
+      },
+      {
+        "word": "תהליך הרישום החשבונאי",
+        "translation": "Enchaînement de cinq étapes : identification de l'opération, écriture au journal, report dans les comptes en T, balance de vérification, états financiers.",
+        "note": "Processus d'enregistrement comptable"
+      },
+      {
+        "word": "זיהוי פעולה עסקית ← רישום פקודת יומן ← כרטיסי T ← מאזן בוחן ← דוחות כספיים",
+        "translation": "סדר שלבי תהליך הרישום החשבונאי",
+        "note": "Ordre du processus d'enregistrement comptable : de l'opération aux états financiers",
+        "distractors": [
+          "זיהוי פעולה עסקית ← כרטיסי T ← רישום פקודת יומן ← מאזן בוחן ← דוחות כספיים",
+          "זיהוי פעולה עסקית ← רישום פקודת יומן ← כרטיסי T ← דוחות כספיים ← מאזן בוחן",
+          "זיהוי פעולה עסקית ← רישום פקודת יומן ← מאזן בוחן ← כרטיסי T ← דוחות כספיים"
+        ]
+      },
+      {
+        "word": "פקודת יומן",
+        "translation": "Enregistrement comptable distinct établi pour chaque opération commerciale, composé d'un côté Débit et d'un côté Crédit.",
+        "note": "Écriture de journal"
+      },
+      {
+        "word": "חובה",
+        "translation": "Côté droit de l'écriture de journal et du compte en T ; enregistre l'augmentation d'un actif ou d'une charge, ou la diminution d'un passif ou des capitaux propres.",
+        "note": "Débit · abrégé ח׳ · côté droit, en hébreu, de l'écriture et du compte en T"
+      },
+      {
+        "word": "זכות",
+        "translation": "Côté gauche de l'écriture de journal et du compte en T ; enregistre l'augmentation d'un passif, des capitaux propres ou d'un produit, ou la diminution d'un actif.",
+        "note": "Crédit · abrégé ז׳ · côté gauche, en hébreu, de l'écriture et du compte en T"
+      },
+      {
+        "word": "איזון פקודת יומן",
+        "translation": "$\\sum \\text{חובה} = \\sum \\text{זכות}$",
+        "note": "Équilibre de l'écriture · dans chaque écriture, le total au débit égale toujours le total au crédit"
+      },
+      {
+        "word": "סעיפים מאזניים",
+        "translation": "Comptes figurant au bilan qui représentent le solde d'un élément financier à une date précise et se reportent d'une année sur l'autre.",
+        "note": "Postes de bilan"
+      },
+      {
+        "word": "סעיפים תוצאתיים",
+        "translation": "Comptes figurant au compte de résultat qui mesurent les produits ou les charges d'une période et repartent d'un solde nul au début de chaque exercice.",
+        "note": "Postes de résultat"
+      },
+      {
+        "word": "מספר השלמה",
+        "translation": "Montant déduit par différence pour équilibrer un état financier ou un tableau (notamment le poste עודפים au bilan).",
+        "note": "Chiffre d'équilibre (Plug Number) · abrégé P.N"
+      },
+      {
+        "word": "יתרת פתיחה",
+        "translation": "Solde reporté au 1er janvier dans les comptes en T de bilan à partir du solde de clôture de l'année précédente.",
+        "note": "Solde d'ouverture · abrégé י.פ"
+      },
+      {
+        "word": "כלל הרישום של סעיף תוצאתי מול סעיף מאזני",
+        "translation": "Lorsqu'une écriture relie un poste de bilan et un poste de résultat, le poste de résultat s'inscrit toujours du côté opposé au poste de bilan.",
+        "note": "Règle d'opposition entre poste de résultat et poste de bilan · Source 1 p. 2"
+      },
+      {
+        "word": "איפוס כרטיסים תוצאתיים בתחילת שנה",
+        "translation": "Contrairement aux comptes de bilan qui reportent leur solde de clôture en solde d'ouverture, les comptes de résultat repartent chaque année d'un solde nul.",
+        "note": "Remise à zéro annuelle des comptes de résultat · כרטיסים תוצאתיים – מתחילים מיתרה של אפס"
+      },
+      {
+        "word": "נכס גדל: חובה · התחייבות גדלה: זכות · נכס קטן: זכות · התחייבות קטנה: חובה",
+        "translation": "תרשים הזרימה לרישום פקודות יומן: באיזה צד רושמים?",
+        "note": "Arbre de décision du cours : un actif augmente en חובה (לחייב), une dette en זכות (לזכות) ; la diminution va de l'autre côté",
+        "distractors": [
+          "נכס גדל: זכות · התחייבות גדלה: חובה · נכס קטן: חובה · התחייבות קטנה: זכות",
+          "נכס גדל: חובה · התחייבות גדלה: זכות · נכס קטן: חובה · התחייבות קטנה: זכות",
+          "נכס גדל: חובה · התחייבות גדלה: חובה · נכס קטן: זכות · התחייבות קטנה: זכות"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perso-compta-bilan-resultat",
+    "title": "Compta — Actifs, passifs & résultat",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Comptabilité",
+    "terms": [
+      {
+        "word": "נכס / נכסים",
+        "translation": "Ressource économique détenue par l'entreprise à une date donnée (trésorerie, créances clients, stocks, immobilisations).",
+        "note": "Actif / Actifs"
+      },
+      {
+        "word": "התחייבות / התחייבויות",
+        "translation": "Obligation financière de l'entreprise envers des tiers à une date donnée (fournisseurs, emprunts, dividendes à payer).",
+        "note": "Passif / Dettes"
+      },
+      {
+        "word": "הון עצמי",
+        "translation": "$\\text{הון עצמי} = \\text{נכסים} - \\text{התחייבויות}$",
+        "note": "Capitaux propres · Égal à la différence entre le total des actifs et le total des dettes ; comprend le capital social et les réserves."
+      },
+      {
+        "word": "הכנסה / הכנסות",
+        "translation": "Flux positif généré par l'activité au cours de la période (ventes, prestations, intérêts) qui augmente les réserves et s'inscrit toujours en זכות.",
+        "note": "Produit / Revenus"
+      },
+      {
+        "word": "הוצאה / הוצאות",
+        "translation": "Consommation de biens ou services au cours de la période (salaires, électricité, achats, loyer) qui réduit le résultat et s'inscrit toujours en חובה.",
+        "note": "Charge / Dépenses"
+      },
+      {
+        "word": "מלאי פתיחה",
+        "translation": "Stock de marchandises invendues à la fin de l'exercice précédent et transféré en charge au début du nouvel exercice.",
+        "note": "Stock d'ouverture"
+      },
+      {
+        "word": "ספירת מלאי / מלאי סגירה",
+        "translation": "Comptage des marchandises restant en entrepôt au 31 décembre et transfert de leur valeur du compte de résultat vers l'actif du bilan.",
+        "note": "Inventaire physique / Stock de clôture"
+      },
+      {
+        "word": "עלות המכירות / עלות המכר",
+        "translation": "$\\text{עלות המכירות} = \\text{מלאי פתיחה} + \\text{קניות} - \\text{מלאי סגירה}$",
+        "note": "Coût des ventes · Coût des marchandises effectivement vendues au cours de la période."
+      },
+      {
+        "word": "רווח גולמי",
+        "translation": "$\\text{רווח גולמי} = \\text{מכירות} - \\text{עלות המכירות}$",
+        "note": "Marge brute · Différence entre le chiffre d'affaires des ventes et le coût des ventes."
+      },
+      {
+        "word": "רווח נקי / הפסד נקי",
+        "translation": "$\\text{רווח נקי} = \\text{מכירות} - \\text{עלות המכירות} - \\text{הוצאות}$",
+        "note": "Résultat net (bénéfice ou perte) · Résultat final de la période après déduction de toutes les charges et des impôts."
+      },
+      {
+        "word": "דיבידנד שהוכרז",
+        "translation": "Distribution de bénéfices décidée par l'entreprise qui vient directement en déduction des réserves dans l'état des variations des capitaux propres.",
+        "note": "Dividende déclaré"
+      },
+      {
+        "word": "דיבידנד לשלם",
+        "translation": "Dette inscrite au passif du bilan pour la part du dividende déclaré qui n'a pas encore été payée en espèces.",
+        "note": "Dividende à payer"
+      },
+      {
+        "word": "נכסים שוטפים",
+        "translation": "Actifs destinés à être encaissés ou consommés dans les 12 mois suivant la date du bilan, incluant toujours la trésorerie, les stocks et les clients.",
+        "note": "Actifs courants"
+      },
+      {
+        "word": "נכסים לא שוטפים",
+        "translation": "Actifs conservés au-delà de 12 mois après la date du bilan, notamment les immobilisations corporelles.",
+        "note": "Actifs non courants"
+      },
+      {
+        "word": "התחייבויות שוטפות",
+        "translation": "Dettes qui seront réglées dans les 12 mois suivant la date du bilan.",
+        "note": "Passifs courants"
+      },
+      {
+        "word": "התחייבויות לא שוטפות",
+        "translation": "Dettes dont le remboursement interviendra au-delà de 12 mois après la date du bilan.",
+        "note": "Passifs non courants"
+      }
+    ]
+  },
+  {
+    "id": "perso-compta-immobilisations",
+    "title": "Compta — Immobilisations & amortissement",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Comptabilité",
+    "terms": [
+      {
+        "word": "רכוש קבוע",
+        "translation": "Actif non courant détenu pour l'activité de l'entreprise sur plusieurs exercices (bâtiment, ligne de production, véhicule, équipement).",
+        "note": "Immobilisations corporelles"
+      },
+      {
+        "word": "עלות מקורית",
+        "translation": "Coût d'acquisition initial d'une immobilisation inscrit à l'actif du bilan.",
+        "note": "Coût d'origine"
+      },
+      {
+        "word": "פחת / הוצאות פחת",
+        "translation": "$\\text{הוצאות פחת} = \\text{עלות מקורית} \\times \\dfrac{1}{\\text{אורך חיים}} \\times \\dfrac{\\text{חודשים}}{12}$",
+        "note": "Amortissement / Dotation aux amortissements · Répartition systématique du coût d'une immobilisation sur sa durée d'utilité."
+      },
+      {
+        "word": "פחת שנצבר",
+        "translation": "Compte de bilan correcteur cumulant l'ensemble des amortissements constatés sur une immobilisation depuis son acquisition.",
+        "note": "Amortissements cumulés"
+      },
+      {
+        "word": "עלות מופחתת",
+        "translation": "$\\text{עלות מופחתת} = \\text{עלות מקורית} - \\text{פחת שנצבר}$",
+        "note": "Valeur nette comptable · Valeur nette de l'immobilisation présentée à l'actif du bilan."
+      },
+      {
+        "word": "מימוש רכוש קבוע",
+        "translation": "Vente d'une immobilisation nécessitant la constatation de l'amortissement jusqu'à la date de vente puis la sortie du coût d'origine et de l'amortissement cumulé.",
+        "note": "Cession d'immobilisation"
+      },
+      {
+        "word": "רווח הון / הפסד הון",
+        "translation": "$\\text{רווח או הפסד הון} = \\text{תמורה} - \\text{עלות מופחתת}$",
+        "note": "Plus-value ou moins-value de cession · Écart entre le prix de cession d'une immobilisation et sa valeur nette comptable à la date de vente."
+      },
+      {
+        "word": "הנח פחת זניח",
+        "translation": "Mention d'énoncé indiquant qu'aucune dotation aux amortissements ne doit être comptabilisée sur l'immobilisation concernée.",
+        "note": "Hypothèse d'amortissement négligeable"
+      },
+      {
+        "word": "עלות מקורית ← פחת שנצבר ← עלות מופחתת",
+        "translation": "סדר השורות בביאור על רכוש קבוע",
+        "note": "Annexe sur les immobilisations : coût d'origine − amortissements cumulés (entre parenthèses) = valeur nette comptable",
+        "distractors": [
+          "פחת שנצבר ← עלות מקורית ← עלות מופחתת",
+          "עלות מקורית ← עלות מופחתת ← פחת שנצבר",
+          "עלות מופחתת ← פחת שנצבר ← עלות מקורית"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perso-compta-principes",
+    "title": "Compta — Principes & normes",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Comptabilité",
+    "terms": [
+      {
+        "word": "מדיניות חשבונאית",
+        "translation": "Ensemble des principes, conventions, directives et règles adoptés par l'entreprise pour préparer et présenter ses états financiers.",
+        "note": "Politique comptable"
+      },
+      {
+        "word": "עקרון התקופה החשבונאית / תקופת חתך",
+        "translation": "Découpage de l'activité continue de l'entreprise en périodes fixes (au minimum un trimestre et au maximum une année) pour établir les états financiers.",
+        "note": "Principe de périodicité / Période de coupure"
+      },
+      {
+        "word": "עקרון העקביות וההשוואתיות / מספרי השוואה",
+        "translation": "Obligation d'appliquer un traitement comptable identique d'une période à l'autre et de présenter les chiffres comparatifs des périodes précédentes.",
+        "note": "Principe de permanence des méthodes et comparabilité · Les sociétés publiques présentent les chiffres comparatifs des deux années précédentes (חוק ניירות ערך) ; un changement de méthode exige un changement de loi, de norme ou de circonstances économiques"
+      },
+      {
+        "word": "עקרון העסק החי",
+        "translation": "Hypothèse selon laquelle l'entreprise poursuivra son activité dans un avenir prévisible sans liquidation ni cessation d'activité.",
+        "note": "Principe de continuité d'exploitation"
+      },
+      {
+        "word": "עקרון היחידה הכספית",
+        "translation": "Obligation de présenter les états financiers et leurs chiffres comparatifs dans une seule et même unité monétaire (shekel, dollar, euro).",
+        "note": "Principe de l'unité monétaire"
+      },
+      {
+        "word": "עקרון העלות ההיסטורית",
+        "translation": "Évaluation des actifs, passifs et capitaux propres à leur coût d'acquisition ou contrepartie d'origine plutôt qu'à leur valeur de marché.",
+        "note": "Principe du coût historique · Exceptions où s'applique la juste valeur : ניירות ערך סחירים לטווח קצר (obligatoire), נכסים לא מוחשיים מסוימים, נדל\"ן להשקעה et רכוש קבוע (au choix)"
+      },
+      {
+        "word": "שווי הוגן",
+        "translation": "Méthode d'évaluation dérogeant au coût historique, obligatoire pour les titres négociables à court terme et optionnelle pour les immobilisations corporelles et immeubles de placement.",
+        "note": "Juste valeur · Obligatoire pour ניירות ערך סחירים לטווח קצר ; au choix pour נכסים לא מוחשיים מסוימים, נדל\"ן להשקעה et רכוש קבוע"
+      },
+      {
+        "word": "עקרון השמרנות / הזהירות",
+        "translation": "Obligation de comptabiliser immédiatement les pertes probables (ex. provision pour litige si probabilité supérieure à 50%) sans jamais enregistrer de gains latents non réalisés.",
+        "note": "Principe de prudence · Une provision pour litige (הפרשה כנגד התביעה) est comptabilisée dès que la probabilité de perdre dépasse 50 % ; un gain attendu d'une plainte de l'entreprise n'est jamais comptabilisé avant jugement définitif"
+      },
+      {
+        "word": "עקרון הצבירה / חשבונאות על בסיס צבירה",
+        "translation": "Comptabilisation des produits et charges dans la période où les opérations ont lieu, indépendamment de la date d'encaissement ou de décaissement.",
+        "note": "Principe de comptabilité d'engagement"
+      },
+      {
+        "word": "עקרון ההקבלה של הוצאות להכנסות",
+        "translation": "Inscription au compte de résultat des seules charges se rapportant aux produits comptabilisés au cours de la même période.",
+        "note": "Principe de rattachement des charges aux produits"
+      },
+      {
+        "word": "עקרון המהותיות / שיקולי עלות-תועלת",
+        "translation": "Critère déterminant qu'une information doit être présentée si son omission ou inexactitude peut influencer les décisions des utilisateurs raisonnables, sous contrainte de coût-avantage.",
+        "note": "Principe d'importance relative / Coût-avantage · Deux critères : היכולת להבין את הדוחות הכספיים et היכולת לקבל החלטות נאותות"
+      },
+      {
+        "word": "חברות ציבוריות מול חברות פרטיות בדיווח כספי",
+        "translation": "Les sociétés cotées en bourse doivent publier des états financiers trimestriels (חוק ניירות ערך), tandis que les sociétés privées n'ont d'obligation légale que pour la déclaration fiscale annuelle (פקודת מס הכנסה).",
+        "note": "Sociétés publiques vs sociétés privées (obligations de publication)"
+      },
+      {
+        "word": "אובייקטיביות מול רלוונטיות",
+        "translation": "Arbitrage comptable entre le coût historique (objectif et vérifiable) et la juste valeur (plus pertinente économiquement mais plus subjective).",
+        "note": "Objectivité contre pertinence"
+      },
+      {
+        "word": "שיעורי מהותיות מקובלים בפרקטיקה",
+        "translation": "En pratique comptable, une information est jugée significative si elle atteint entre $5\\%$ et $10\\%$ du résultat net (רווח נקי) ou entre $0.25\\%$ et $0.5\\%$ du total du bilan (סך כל המאזן).",
+        "note": "Seuils quantitatifs usuels de matérialité · Deux critères : compréhension et prise de décision"
+      }
+    ]
+  },
+  {
+    "id": "perso-compta-publications",
+    "title": "Compta — Publications comptables (ישראל / ארה״ב)",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Comptabilité",
+    "terms": [
+      {
+        "word": "תקני חשבונאות",
+        "translation": "Ensemble des règles comptables officielles dont l'évolution peut justifier un changement de méthode comptable sous réserve d'informations en annexe.",
+        "note": "Normes comptables · Israël / Internationale · Mentionnées dans עקרון העקביות וההשוואתיות"
+      },
+      {
+        "word": "חוק ניירות ערך",
+        "translation": "Loi israélienne obligeant les sociétés cotées en bourse à publier des états financiers trimestriels accompagnés des chiffres comparatifs des deux années précédentes.",
+        "note": "Loi sur les valeurs mobilières · Israël · S'applique aux sociétés publiques cotées en bourse (חברות ציבוריות)"
+      },
+      {
+        "word": "פקודת מס הכנסה",
+        "translation": "Législation fiscale israélienne imposant aux sociétés publiques comme aux sociétés privées de déposer des états financiers annuels auprès de l'administration fiscale.",
+        "note": "Ordonnance de l'impôt sur le revenu · Israël · S'applique à toutes les sociétés (ציבוריות ופרטיות)"
+      },
+      {
+        "word": "גילוי דעת של לשכת רואי החשבון בישראל",
+        "translation": "Publications professionnelles émises jusqu'en 1997 (arrêtées le 1.1.98 lors de la création de l'organisme indépendant de normalisation) ; certaines restent en vigueur et l'Ordre publie toujours des avis d'audit.",
+        "note": "Avis comptables de l'Ordre des experts-comptables d'Israël · Israël"
+      },
+      {
+        "word": "תקני חשבונאות של המוסד הישראלי לתקינה בחשבונאות",
+        "translation": "Normes et clarifications (הבהרות) publiées par l'organisme indépendant créé en 4/97 par accord entre l'Autorité des titres (רשות לניירות ערך) et l'Ordre des experts-comptables.",
+        "note": "Normes de l'Institut israélien de normalisation comptable · Israël"
+      },
+      {
+        "word": "המסגרת המושגית לעריכת דוחות כספיים והצגתם",
+        "translation": "Document publié en 10/05 constituant la « constitution » (חוקה) de la normalisation comptable israélienne à laquelle aucune norme (חוק) ne peut déroger.",
+        "note": "Cadre conceptuel israélien de préparation et présentation des états financiers · Israël"
+      },
+      {
+        "word": "תקנות של רשות לניירות ערך",
+        "translation": "Règlements comptables édictés en vertu de חוק ניירות ערך et s'appliquant exclusivement aux sociétés publiques cotées en bourse.",
+        "note": "Règlements de l'Autorité israélienne des titres (ISA) · Israël"
+      },
+      {
+        "word": "המוסד לתקינה חשבונאית בארה\"ב / FASB",
+        "translation": "Organisme américain de normalisation comptable créé en 1973.",
+        "note": "Financial Accounting Standards Board (FASB) · États-Unis"
+      },
+      {
+        "word": "תקן אמריקאי בחשבונאות / ARB / APB / FAS / SFAS",
+        "translation": "Séries historiques de normes comptables américaines : ARB (1938-1959), APB (1959-1972), FAS (1973-2000) et SFAS (à partir de 2001).",
+        "note": "Normes comptables américaines (ARB, APB, FAS, SFAS) · États-Unis"
+      },
+      {
+        "word": "נייר עמדה של לשכת רואי החשבון בארה\"ב / SOP",
+        "translation": "Document de position comptable publié par l'institut américain des experts-comptables (AICPA).",
+        "note": "Statement of Position (SOP) · États-Unis"
+      },
+      {
+        "word": "רשות לניירות ערך בארה\"ב / SEC",
+        "translation": "Autorité fédérale américaine de régulation des marchés financiers et des valeurs mobilières.",
+        "note": "Securities and Exchange Commission (SEC) · États-Unis"
+      },
+      {
+        "word": "פרסום חשבונאי של סגל הרשות לניירות ערך בארה\"ב / SAB",
+        "translation": "Bulletin comptable publié par le personnel technique de la SEC américaine.",
+        "note": "Staff Accounting Bulletin (SAB) · États-Unis"
+      },
+      {
+        "word": "צוות שכפוף לרשות לניירות ערך בארה\"ב / EITF",
+        "translation": "Groupe de travail rattaché à la SEC américaine chargé d'examiner les questions comptables émergentes et de publier les traitements requis.",
+        "note": "Emerging Issues Task Force (EITF) · États-Unis"
+      },
+      {
+        "word": "המסגרת המושגית של התקינה החשבונאית בארה\"ב / CON",
+        "translation": "Cadre conceptuel américain jouant le rôle de « constitution » (חוקה) que les normes comptables américaines ne peuvent pas contredire.",
+        "note": "Statement of Financial Accounting Concepts (CON) · États-Unis"
+      },
+      {
+        "word": "הבהרה לתקן אמריקאי בחשבונאות / FIN",
+        "translation": "Interprétations officielles précisant l'application des normes comptables américaines du FASB.",
+        "note": "FASB Interpretations (FIN) · États-Unis"
+      }
+    ]
+  },
+  {
+    "id": "perso-compta-comptes",
+    "title": "Compta — Comptes : חובה ou זכות",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Comptabilité",
+    "terms": [
+      {
+        "word": "Actif (נכס) · augmente en חובה · solde en חובה",
+        "translation": "מזומנים / מזומן",
+        "note": "Trésorerie / Espèces · diminue en זכות",
+        "distractors": [
+          "Actif (נכס) · augmente en זכות · solde en זכות",
+          "Passif (התחייבות) · augmente en זכות · solde en זכות",
+          "Passif (התחייבות) · augmente en חובה · solde en חובה"
+        ]
+      },
+      {
+        "word": "Actif (נכס) · augmente en חובה · solde en חובה",
+        "translation": "לקוחות",
+        "note": "Clients / Créances clients · diminue en זכות",
+        "distractors": [
+          "Actif (נכס) · augmente en זכות · solde en זכות",
+          "Passif (התחייבות) · augmente en זכות · solde en זכות",
+          "Passif (התחייבות) · augmente en חובה · solde en חובה"
+        ]
+      },
+      {
+        "word": "Actif (נכס) · augmente en חובה · solde en חובה",
+        "translation": "מלאי / מלאי סגירה – מאזן",
+        "note": "Stock / Stock de clôture au bilan · diminue en זכות",
+        "distractors": [
+          "Actif (נכס) · augmente en זכות · solde en זכות",
+          "Passif (התחייבות) · augmente en זכות · solde en זכות",
+          "Passif (התחייבות) · augmente en חובה · solde en חובה"
+        ]
+      },
+      {
+        "word": "Actif (נכס) · augmente en חובה · solde en חובה",
+        "translation": "השקעה במניות / ניירות ערך סחירים",
+        "note": "Placement en actions / Titres négociables · diminue en זכות",
+        "distractors": [
+          "Actif (נכס) · augmente en זכות · solde en זכות",
+          "Passif (התחייבות) · augmente en זכות · solde en זכות",
+          "Passif (התחייבות) · augmente en חובה · solde en חובה"
+        ]
+      },
+      {
+        "word": "Actif (נכס) · augmente en חובה · solde en חובה",
+        "translation": "הלוואה שניתנה",
+        "note": "Prêt accordé · diminue en זכות · Piège : הלוואה שניתנה est une créance (actif, חובה), הלוואה שהתקבלה une dette (זכות)",
+        "distractors": [
+          "Actif (נכס) · augmente en זכות · solde en זכות",
+          "Passif (התחייבות) · augmente en זכות · solde en זכות",
+          "Passif (התחייבות) · augmente en חובה · solde en חובה"
+        ]
+      },
+      {
+        "word": "Actif (נכס) · augmente en חובה · solde en חובה",
+        "translation": "קרקע",
+        "note": "Terrain · diminue en זכות",
+        "distractors": [
+          "Actif (נכס) · augmente en זכות · solde en זכות",
+          "Passif (התחייבות) · augmente en זכות · solde en זכות",
+          "Passif (התחייבות) · augmente en חובה · solde en חובה"
+        ]
+      },
+      {
+        "word": "Actif (נכס) · augmente en חובה · solde en חובה",
+        "translation": "רכוש קבוע / מבנה / קו ייצור / מכונת אריזה / חנות / ריהוט משרדי / כלי רכב (עלות מקורית)",
+        "note": "Immobilisations corporelles (coût d'origine) · diminue en זכות",
+        "distractors": [
+          "Actif (נכס) · augmente en זכות · solde en זכות",
+          "Passif (התחייבות) · augmente en זכות · solde en זכות",
+          "Passif (התחייבות) · augmente en חובה · solde en חובה"
+        ]
+      },
+      {
+        "word": "Passif (התחייבות) · augmente en זכות · solde en זכות",
+        "translation": "ספקים",
+        "note": "Fournisseurs · diminue en חובה",
+        "distractors": [
+          "Passif (התחייבות) · augmente en חובה · solde en חובה",
+          "Actif (נכס) · augmente en חובה · solde en חובה",
+          "Actif (נכס) · augmente en זכות · solde en זכות"
+        ]
+      },
+      {
+        "word": "Passif (התחייבות) · augmente en זכות · solde en זכות",
+        "translation": "הלוואות / הלוואה שהתקבלה / הלוואה בנקאית / הלוואה שנלקחה",
+        "note": "Emprunts / Emprunt bancaire reçu · diminue en חובה · Piège : הלוואה שהתקבלה est une dette (זכות), הלוואה שניתנה une créance (actif, חובה)",
+        "distractors": [
+          "Passif (התחייבות) · augmente en חובה · solde en חובה",
+          "Actif (נכס) · augmente en חובה · solde en חובה",
+          "Actif (נכס) · augmente en זכות · solde en זכות"
+        ]
+      },
+      {
+        "word": "Passif (התחייבות) · augmente en זכות · solde en זכות",
+        "translation": "דיבידנד לשלם",
+        "note": "Dividende à payer · diminue en חובה",
+        "distractors": [
+          "Passif (התחייבות) · augmente en חובה · solde en חובה",
+          "Actif (נכס) · augmente en חובה · solde en חובה",
+          "Actif (נכס) · augmente en זכות · solde en זכות"
+        ]
+      },
+      {
+        "word": "Passif (התחייבות) · augmente en זכות · solde en זכות",
+        "translation": "הפרשה לתביעה משפטית",
+        "note": "Provision pour litige · diminue en חובה",
+        "distractors": [
+          "Passif (התחייבות) · augmente en חובה · solde en חובה",
+          "Actif (נכס) · augmente en חובה · solde en חובה",
+          "Actif (נכס) · augmente en זכות · solde en זכות"
+        ]
+      },
+      {
+        "word": "Capitaux propres (הון עצמי) · augmente en זכות · solde en זכות",
+        "translation": "הון מניות / הון מניות רגילות",
+        "note": "Capital social / Actions ordinaires · diminue en חובה",
+        "distractors": [
+          "Capitaux propres (הון עצמי) · augmente en חובה · solde en חובה",
+          "Passif (התחייבות) · augmente en זכות · solde en זכות",
+          "Passif (התחייבות) · augmente en חובה · solde en חובה"
+        ]
+      },
+      {
+        "word": "Capitaux propres (הון עצמי) · augmente en זכות · solde en זכות",
+        "translation": "עודפים",
+        "note": "Réserves / Bénéfices non distribués · diminue en חובה",
+        "distractors": [
+          "Capitaux propres (הון עצמי) · augmente en חובה · solde en חובה",
+          "Passif (התחייבות) · augmente en זכות · solde en זכות",
+          "Passif (התחייבות) · augmente en חובה · solde en חובה"
+        ]
+      },
+      {
+        "word": "Produit (הכנסה) · augmente en זכות · solde en זכות",
+        "translation": "מכירות / הכנסות משירותי ניהול",
+        "note": "Ventes / Produits de prestations · diminue en חובה",
+        "distractors": [
+          "Produit (הכנסה) · augmente en חובה · solde en חובה",
+          "Charge (הוצאה) · augmente en חובה · solde en חובה",
+          "Charge (הוצאה) · augmente en זכות · solde en זכות"
+        ]
+      },
+      {
+        "word": "Produit (הכנסה) · augmente en זכות · solde en זכות",
+        "translation": "הכנסות ריבית",
+        "note": "Produits financiers / Intérêts reçus · diminue en חובה",
+        "distractors": [
+          "Produit (הכנסה) · augmente en חובה · solde en חובה",
+          "Charge (הוצאה) · augmente en חובה · solde en חובה",
+          "Charge (הוצאה) · augmente en זכות · solde en זכות"
+        ]
+      },
+      {
+        "word": "Produit (הכנסה) · augmente en זכות · solde en זכות",
+        "translation": "רווח הון",
+        "note": "Plus-value de cession · diminue en חובה",
+        "distractors": [
+          "Produit (הכנסה) · augmente en חובה · solde en חובה",
+          "Charge (הוצאה) · augmente en חובה · solde en חובה",
+          "Charge (הוצאה) · augmente en זכות · solde en זכות"
+        ]
+      },
+      {
+        "word": "Charge (הוצאה) · augmente en חובה · solde en חובה",
+        "translation": "קניות",
+        "note": "Achats de marchandises · diminue en זכות",
+        "distractors": [
+          "Charge (הוצאה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en חובה · solde en חובה"
+        ]
+      },
+      {
+        "word": "Charge (הוצאה) · augmente en חובה · solde en חובה",
+        "translation": "עלות המכירות / עלות המכר",
+        "note": "Coût des ventes · diminue en זכות · Dans son compte en T, le מלאי סגירה s'inscrit en זכות, en déduction des achats",
+        "distractors": [
+          "Charge (הוצאה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en חובה · solde en חובה"
+        ]
+      },
+      {
+        "word": "Charge (הוצאה) · augmente en חובה · solde en חובה",
+        "translation": "מלאי פתיחה – רווח והפסד",
+        "note": "Stock d'ouverture au compte de résultat · diminue en זכות",
+        "distractors": [
+          "Charge (הוצאה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en חובה · solde en חובה"
+        ]
+      },
+      {
+        "word": "Charge (הוצאה) · augmente en חובה · solde en חובה",
+        "translation": "הוצאות פחת",
+        "note": "Dotations aux amortissements · diminue en זכות",
+        "distractors": [
+          "Charge (הוצאה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en חובה · solde en חובה"
+        ]
+      },
+      {
+        "word": "Charge (הוצאה) · augmente en חובה · solde en חובה",
+        "translation": "הוצאות שכר עבודה",
+        "note": "Charges de personnel / Salaires · diminue en זכות",
+        "distractors": [
+          "Charge (הוצאה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en חובה · solde en חובה"
+        ]
+      },
+      {
+        "word": "Charge (הוצאה) · augmente en חובה · solde en חובה",
+        "translation": "הוצאות חשמל / הוצאות מים / הוצאות מיסי עירייה",
+        "note": "Charges d'électricité, d'eau, taxe municipale · diminue en זכות",
+        "distractors": [
+          "Charge (הוצאה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en חובה · solde en חובה"
+        ]
+      },
+      {
+        "word": "Charge (הוצאה) · augmente en חובה · solde en חובה",
+        "translation": "הוצאות שכירות / הוצאות ארוחות וכיבודים",
+        "note": "Charges de loyer, restauration et réceptions · diminue en זכות",
+        "distractors": [
+          "Charge (הוצאה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en חובה · solde en חובה"
+        ]
+      },
+      {
+        "word": "Charge (הוצאה) · augmente en חובה · solde en חובה",
+        "translation": "הוצאות ריבית / הוצאות מס",
+        "note": "Charges d'intérêts / Impôts sur les bénéfices · diminue en זכות",
+        "distractors": [
+          "Charge (הוצאה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en חובה · solde en חובה"
+        ]
+      },
+      {
+        "word": "Charge (הוצאה) · augmente en חובה · solde en חובה",
+        "translation": "הפסד הון",
+        "note": "Moins-value de cession · diminue en זכות",
+        "distractors": [
+          "Charge (הוצאה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en חובה · solde en חובה"
+        ]
+      },
+      {
+        "word": "Compte correcteur (חשבון מנוגד) · augmente en זכות · solde en זכות",
+        "translation": "פחת שנצבר",
+        "note": "Amortissements cumulés · diminue en חובה · Exception : Bien que présenté dans la section des actifs du bilan sous le coût d'origine, ce compte correcteur vient en déduction de l'immobilisation et augmente donc en זכות.",
+        "distractors": [
+          "Compte correcteur (חשבון מנוגד) · augmente en חובה · solde en חובה",
+          "Actif (נכס) · augmente en חובה · solde en חובה",
+          "Compte correcteur (חשבון מנוגד) · augmente en זכות · solde en חובה"
+        ]
+      },
+      {
+        "word": "Capitaux propres (הון עצמי) · augmente en חובה · solde en חובה",
+        "translation": "דיבידנד שהוכרז",
+        "note": "Dividende déclaré · diminue en זכות · Exception : Bien que rattaché aux capitaux propres, ce compte diminue les réserves (עודפים) et s'enregistre donc en חובה lors de la déclaration. · Dans les écritures du cours, ni מאזני ni תוצאתי : « מוצג בדו\"ח על השינויים בהון »",
+        "distractors": [
+          "Capitaux propres (הון עצמי) · augmente en זכות · solde en זכות",
+          "Passif (התחייבות) · augmente en זכות · solde en זכות",
+          "Capitaux propres (הון עצמי) · augmente en חובה · solde en זכות"
+        ]
+      },
+      {
+        "word": "Charge (הוצאה) · augmente en זכות · solde en זכות",
+        "translation": "מלאי סגירה – דו\"ח רווח והפסד",
+        "note": "Stock de clôture au compte de résultat · diminue en חובה · Exception : Bien qu'appartenant au calcul de la charge עלות המכירות, il vient en diminution des achats de l'exercice et s'inscrit en זכות.",
+        "distractors": [
+          "Charge (הוצאה) · augmente en חובה · solde en חובה",
+          "Produit (הכנסה) · augmente en חובה · solde en חובה",
+          "Charge (הוצאה) · augmente en זכות · solde en חובה"
+        ]
+      },
+      {
+        "word": "Actif (נכס) · augmente en חובה · solde en חובה",
+        "translation": "הוצ' שכירות מראש / הוצאות שכירות מראש",
+        "note": "Loyer payé d'avance · diminue en זכות",
+        "distractors": [
+          "Actif (נכס) · augmente en זכות · solde en זכות",
+          "Passif (התחייבות) · augmente en זכות · solde en זכות",
+          "Passif (התחייבות) · augmente en חובה · solde en חובה"
+        ]
+      },
+      {
+        "word": "Charge (הוצאה) · augmente en חובה · solde en חובה",
+        "translation": "הוצ' שכירות / הוצ' משירותי ייעוץ",
+        "note": "Charges de loyer / Charges de conseil · diminue en זכות",
+        "distractors": [
+          "Charge (הוצאה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en חובה · solde en חובה"
+        ]
+      },
+      {
+        "word": "Produit (הכנסה) · augmente en זכות · solde en זכות",
+        "translation": "הכנסות משירותי ייעוץ / הכנסות משירותי ניהול",
+        "note": "Produits de services de conseil / Produits de services de gestion · diminue en חובה",
+        "distractors": [
+          "Produit (הכנסה) · augmente en חובה · solde en חובה",
+          "Charge (הוצאה) · augmente en חובה · solde en חובה",
+          "Charge (הוצאה) · augmente en זכות · solde en זכות"
+        ]
+      },
+      {
+        "word": "Charge (הוצאה) · augmente en חובה · solde en חובה",
+        "translation": "הוצאות פרסום",
+        "note": "Charges de publicité · diminue en זכות",
+        "distractors": [
+          "Charge (הוצאה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en חובה · solde en חובה"
+        ]
+      },
+      {
+        "word": "Charge (הוצאה) · augmente en חובה · solde en חובה",
+        "translation": "הוצאות השמת כח אדם / הוצאות שכר טרחה",
+        "note": "Frais de recrutement / Honoraires juridiques · diminue en זכות",
+        "distractors": [
+          "Charge (הוצאה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en חובה · solde en חובה"
+        ]
+      },
+      {
+        "word": "Charge (הוצאה) · augmente en חובה · solde en חובה",
+        "translation": "הוצאות שכירות של מפעל ייצור",
+        "note": "Charges de loyer d'atelier de production · diminue en זכות",
+        "distractors": [
+          "Charge (הוצאה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en חובה · solde en חובה"
+        ]
+      },
+      {
+        "word": "Charge (הוצאה) · augmente en חובה · solde en חובה",
+        "translation": "הוצאות שכר עבודה של עובדי הייצור / עובדי המנהלה",
+        "note": "Salaires du personnel de production / du personnel administratif · diminue en זכות",
+        "distractors": [
+          "Charge (הוצאה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en זכות · solde en זכות",
+          "Produit (הכנסה) · augmente en חובה · solde en חובה"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perso-compta-journal",
+    "title": "Compta — Écritures de journal",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Comptabilité",
+    "terms": [
+      {
+        "word": "ח: מזומן / ז: הון מניות",
+        "translation": "הנפקת מניות תמורת מזומן",
+        "note": "Émission d'actions contre espèces · La trésorerie (actif) augmente au débit et le capital social (capitaux propres) augmente au crédit",
+        "distractors": [
+          "ח: הון מניות / ז: מזומן",
+          "ח: מזומן / ז: מכירות",
+          "ח: לקוחות / ז: הון מניות"
+        ]
+      },
+      {
+        "word": "ח: קניות / ז: מזומן",
+        "translation": "קנייה של מלאי במזומן",
+        "note": "Achat de stock au comptant · Les achats sont enregistrés en charge תוצאתי au débit et la sortie de trésorerie au crédit",
+        "distractors": [
+          "ח: מזומן / ז: קניות",
+          "ח: קניות / ז: ספקים",
+          "ח: מלאי סגירה – מאזן / ז: מזומן"
+        ]
+      },
+      {
+        "word": "ח: קניות / ז: ספקים",
+        "translation": "קנייה של מלאי באשראי",
+        "note": "Achat de stock à crédit · La charge d'achats augmente au débit et la dette fournisseur (passif) augmente au crédit",
+        "distractors": [
+          "ח: ספקים / ז: קניות",
+          "ח: קניות / ז: מזומן",
+          "ח: לקוחות / ז: ספקים"
+        ]
+      },
+      {
+        "word": "ח: מזומן / ז: מכירות",
+        "translation": "מכירה של מלאי במזומן",
+        "note": "Vente de stock au comptant · La trésorerie (actif) augmente au débit et le produit des ventes augmente au crédit",
+        "distractors": [
+          "ח: מכירות / ז: מזומן",
+          "ח: לקוחות / ז: מכירות",
+          "ח: מזומן / ז: מלאי"
+        ]
+      },
+      {
+        "word": "ח: לקוחות / ז: מכירות",
+        "translation": "מכירה של מלאי באשראי",
+        "note": "Vente de stock à crédit · La créance client (actif) augmente au débit et le produit des ventes augmente au crédit",
+        "distractors": [
+          "ח: מכירות / ז: לקוחות",
+          "ח: מזומן / ז: מכירות",
+          "ח: לקוחות / ז: ספקים"
+        ]
+      },
+      {
+        "word": "ח: מזומן / ז: לקוחות",
+        "translation": "גביית חוב מלקוח במזומן",
+        "note": "Encaissement d'une créance client · La trésorerie augmente au débit tandis que la créance client diminue au crédit sans nouveau produit",
+        "distractors": [
+          "ח: לקוחות / ז: מזומן",
+          "ח: מזומן / ז: מכירות",
+          "ח: מזומן / ז: ספקים"
+        ]
+      },
+      {
+        "word": "ח: ספקים / ז: מזומן",
+        "translation": "תשלום חוב לספק במזומן",
+        "note": "Paiement d'une dette fournisseur · La dette fournisseur (passif) diminue au débit et la trésorerie diminue au crédit",
+        "distractors": [
+          "ח: מזומן / ז: ספקים",
+          "ח: קניות / ז: מזומן",
+          "ח: ספקים / ז: לקוחות"
+        ]
+      },
+      {
+        "word": "ח: הוצאות שכר עבודה / ז: מזומן",
+        "translation": "תשלום הוצאות שכר עבודה במזומן",
+        "note": "Paiement des salaires au comptant · Toute charge augmente au débit et le décaissement diminue l'actif au crédit",
+        "distractors": [
+          "ח: מזומן / ז: הוצאות שכר עבודה",
+          "ח: הוצאות שכר עבודה / ז: ספקים",
+          "ח: הון מניות / ז: מזומן"
+        ]
+      },
+      {
+        "word": "ח: הוצאות חשמל / ז: מזומן",
+        "translation": "תשלום הוצאות חשמל / מים / מיסי עירייה במזומן",
+        "note": "Paiement des charges courantes (électricité, eau, taxe municipale) · La charge consommée durant la période est débitée et la trésorerie est créditée",
+        "distractors": [
+          "ח: מזומן / ז: הוצאות חשמל",
+          "ח: הוצאות חשמל / ז: ספקים",
+          "ח: רכוש קבוע / ז: מזומן"
+        ]
+      },
+      {
+        "word": "ח: מזומן / ז: הלוואה שהתקבלה",
+        "translation": "קבלת הלוואה במזומן",
+        "note": "Obtention d'un emprunt au comptant · La trésorerie (actif) augmente au débit et l'emprunt reçu (passif) augmente au crédit",
+        "distractors": [
+          "ח: הלוואה שהתקבלה / ז: מזומן",
+          "ח: מזומן / ז: הלוואה שניתנה",
+          "ח: מזומן / ז: הכנסות ריבית"
+        ]
+      },
+      {
+        "word": "ח: הלוואה שהתקבלה / ז: מזומן",
+        "translation": "פירעון הלוואה שהתקבלה במזומן",
+        "note": "Remboursement d'un emprunt reçu · Le remboursement du capital emprunté diminue la dette au débit et réduit la trésorerie au crédit",
+        "distractors": [
+          "ח: מזומן / ז: הלוואה שהתקבלה",
+          "ח: הוצאות ריבית / ז: מזומן",
+          "ח: הלוואה שניתנה / ז: מזומן"
+        ]
+      },
+      {
+        "word": "ח: הלוואה שניתנה / ז: מזומן",
+        "translation": "מתן הלוואה במזומן",
+        "note": "Octroi d'un prêt au comptant · Un prêt accordé est une créance (actif) qui augmente au débit contre une sortie de trésorerie au crédit",
+        "distractors": [
+          "ח: מזומן / ז: הלוואה שניתנה",
+          "ח: הוצאות ריבית / ז: מזומן",
+          "ח: הלוואה שהתקבלה / ז: מזומן"
+        ]
+      },
+      {
+        "word": "ח: מזומן / ז: הכנסות ריבית",
+        "translation": "קבלת הכנסות ריבית במזומן",
+        "note": "Encaissement de produits d'intérêts · La trésorerie augmente au débit et les produits financiers augmentent au crédit",
+        "distractors": [
+          "ח: הכנסות ריבית / ז: מזומן",
+          "ח: מזומן / ז: הלוואה שניתנה",
+          "ח: הוצאות ריבית / ז: מזומן"
+        ]
+      },
+      {
+        "word": "ח: השקעה במניות / ז: מזומן",
+        "translation": "השקעה במניות במזומן",
+        "note": "Placement en actions au comptant · L'investissement financier est un actif qui augmente au débit contre une sortie de trésorerie au crédit",
+        "distractors": [
+          "ח: מזומן / ז: השקעה במניות",
+          "ח: השקעה במניות / ז: הון מניות",
+          "ח: הוצאות מימון / ז: מזומן"
+        ]
+      },
+      {
+        "word": "ח: מלאי סגירה – מאזן / ז: מלאי סגירה – דו\"ח רווח והפסד",
+        "translation": "רישום מלאי סגירה בסוף השנה",
+        "note": "Constatation du stock de clôture en fin d'exercice · Transfère le stock invendu du compte de résultat (crédit) vers l'actif du bilan (débit)",
+        "distractors": [
+          "ח: מלאי סגירה – דו\"ח רווח והפסד / ז: מלאי סגירה – מאזן",
+          "ח: מלאי סגירה – מאזן / ז: מזומן",
+          "ח: קניות / ז: מלאי סגירה – מאזן"
+        ]
+      },
+      {
+        "word": "ח: מלאי פתיחה – רווח והפסד / ז: מלאי סגירה – מאזן",
+        "translation": "העברת מלאי סגירה משנה קודמת למלאי פתיחה בשנה הנוכחית",
+        "note": "Transfert du stock de clôture N-1 en stock d'ouverture N · Réintègre le stock de début d'année dans le coût des ventes (débit) et solde le stock de clôture précédent au bilan (crédit)",
+        "distractors": [
+          "ח: מלאי סגירה – מאזן / ז: מלאי פתיחה – רווח והפסד",
+          "ח: מלאי פתיחה – רווח והפסד / ז: מזומן",
+          "ח: קניות / ז: ספקים"
+        ]
+      },
+      {
+        "word": "ח: רכוש קבוע – עלות מקורית / ז: מזומן",
+        "translation": "רכישת רכוש קבוע במזומן",
+        "note": "Acquisition d'une immobilisation au comptant · L'immobilisation est inscrite à son coût d'origine au débit et la trésorerie diminue au crédit",
+        "distractors": [
+          "ח: מזומן / ז: רכוש קבוע – עלות מקורית",
+          "ח: הוצאות פחת / ז: מזומן",
+          "ח: קניות / ז: מזומן"
+        ]
+      },
+      {
+        "word": "ח: מבנה – עלות מקורית / ז: הלוואה בנקאית",
+        "translation": "רכישת מבנה באמצעות הלוואה בנקאית",
+        "note": "Acquisition d'un bâtiment financée par emprunt bancaire · L'actif immobilier augmente au débit et la dette bancaire augmente au crédit sans décaissement immédiat",
+        "distractors": [
+          "ח: הלוואה בנקאית / ז: מבנה – עלות מקורית",
+          "ח: מבנה – עלות מקורית / ז: מזומן",
+          "ח: הוצאות שכירות / ז: הלוואה בנקאית"
+        ]
+      },
+      {
+        "word": "ח: הוצאות פחת / ז: רכוש קבוע – פחת שנצבר",
+        "translation": "רישום הוצאות פחת שנתיות",
+        "note": "Enregistrement de la dotation annuelle aux amortissements · La charge d'amortissement est débitée et le compte correcteur פחת שנצבר est crédité pour conserver le coût d'origine",
+        "distractors": [
+          "ח: רכוש קבוע – פחת שנצבר / ז: הוצאות פחת",
+          "ח: הוצאות פחת / ז: רכוש קבוע – עלות מקורית",
+          "ח: הוצאות פחת / ז: מזומן"
+        ]
+      },
+      {
+        "word": "ח: מזומן ; ח: רכוש קבוע – פחת שנצבר / ז: רכוש קבוע – עלות מקורית ; ז: רווח הון",
+        "translation": "מימוש רכוש קבוע ברווח הון",
+        "note": "Cession d'une immobilisation avec plus-value · On débite la trésorerie et l'amortissement cumulé, on crédite le coût d'origine et la plus-value de cession",
+        "distractors": [
+          "ח: מזומן / ז: רכוש קבוע – עלות מקורית",
+          "ח: מזומן ; ח: רכוש קבוע – עלות מקורית / ז: רכוש קבוע – פחת שנצבר ; ז: רווח הון",
+          "ח: מזומן ; ח: רכוש קבוע – פחת שנצבר ; ח: רווח הון / ז: רכוש קבוע – עלות מקורית"
+        ]
+      },
+      {
+        "word": "ח: מזומן ; ח: רכוש קבוע – פחת שנצבר ; ח: הפסד הון / ז: רכוש קבוע – עלות מקורית",
+        "translation": "מימוש רכוש קבוע בהפסד הון",
+        "note": "Cession d'une immobilisation avec moins-value · La moins-value de cession est une charge enregistrée au débit pour solder l'immobilisation",
+        "distractors": [
+          "ח: מזומן ; ח: רכוש קבוע – פחת שנצבר / ז: רכוש קבוע – עלות מקורית ; ז: הפסד הון",
+          "ח: מזומן / ז: רכוש קבוע – עלות מקורית ; ז: הפסד הון",
+          "ח: מזומן ; ח: הפסד הון / ז: רכוש קבוע – עלות מקורית"
+        ]
+      },
+      {
+        "word": "ח: דיבידנד שהוכרז / ז: מזומן ; ז: דיבידנד לשלם",
+        "translation": "הכרזה על דיבידנד (חלקו במזומן וחלקו לשלם)",
+        "note": "Déclaration d'un dividende (partiellement versé et partiellement à payer) · La déclaration diminue les capitaux propres (débit), réduit la trésorerie versée (crédit) et crée une dette pour le solde (crédit)",
+        "distractors": [
+          "ח: מזומן ; ח: דיבידנד לשלם / ז: דיבידנד שהוכרז",
+          "ח: הוצאות דיבידנד / ז: מזומן",
+          "ח: דיבידנד שהוכרז / ז: הון מניות"
+        ]
+      },
+      {
+        "word": "ח: דיבידנד לשלם / ז: מזומן",
+        "translation": "תשלום דיבידנד לשלם במזומן",
+        "note": "Paiement ultérieur du dividende à payer · La dette דיבידנד לשלם diminue au débit et la trésorerie diminue au crédit",
+        "distractors": [
+          "ח: מזומן / ז: דיבידנד לשלם",
+          "ח: דיבידנד שהוכרז / ז: מזומן",
+          "ח: עודפים / ז: מזומן"
+        ]
+      },
+      {
+        "word": "ח: הוצאות פרסום / ז: מזומן",
+        "translation": "החברה שילמה עבור קמפיין פרסום סך של 20,000 ש\"ח",
+        "note": "Paiement d'une campagne publicitaire de 20 000 ₪ · La charge de publicité augmente au débit et la trésorerie diminue au crédit",
+        "distractors": [
+          "ח: מזומן / ז: הוצאות פרסום",
+          "ח: הוצאות פרסום / ז: ספקים",
+          "ח: רכוש קבוע / ז: מזומן"
+        ]
+      },
+      {
+        "word": "ח: הוצאות ריבית / ז: מזומן",
+        "translation": "החברה שילמה ריבית עבור ההלוואה בסכום של 5,000 ש\"ח",
+        "note": "Paiement d'intérêts d'emprunt de 5 000 ₪ · Les intérêts payés constituent une charge financière débitée contre une sortie de trésorerie",
+        "distractors": [
+          "ח: מזומן / ז: הוצאות ריבית",
+          "ח: הלוואה שהתקבלה / ז: מזומן",
+          "ח: הוצאות ריבית / ז: הכנסות ריבית"
+        ]
+      },
+      {
+        "word": "ח: מזומן / ז: הכנסות משירותי ייעוץ",
+        "translation": "החברה העניקה שירותי ייעוץ בסכום של 250,000 ש\"ח במזומן",
+        "note": "Prestation de services de conseil au comptant (250 000 ₪) · L'encaissement augmente la trésorerie au débit et les produits de conseil au crédit",
+        "distractors": [
+          "ח: הכנסות משירותי ייעוץ / ז: מזומן",
+          "ח: לקוחות / ז: הכנסות משירותי ייעוץ",
+          "ח: מזומן / ז: מכירות"
+        ]
+      },
+      {
+        "word": "ח: מזומן ; ח: לקוחות / ז: הכנסות משירותי ייעוץ",
+        "translation": "החברה העניקה שירותי ייעוץ בסכום של 600,000 ש\"ח, 40% באשראי (240,000) ו-60% במזומן (360,000)",
+        "note": "Prestation de services de conseil mixte (60% comptant, 40% à crédit) · On débite la trésorerie encaissée (360 000) et la créance client (240 000) pour le total des produits (600 000) au crédit",
+        "distractors": [
+          "ח: הכנסות משירותי ייעוץ / ז: מזומן ; ז: לקוחות",
+          "ח: מזומן / ז: הכנסות משירותי ייעוץ",
+          "ח: מזומן ; ח: ספקים / ז: הכנסות משירותי ייעוץ"
+        ]
+      },
+      {
+        "word": "ח: מזומן / ז: הלוואה שניתנה",
+        "translation": "העובד אשר קיבל הלוואה מהחברה, החזיר סך של 10,000 ש\"ח",
+        "note": "Remboursement par un salarié d'un prêt accordé (10 000 ₪) · La trésorerie encaissée augmente au débit et la créance de prêt accordé diminue au crédit",
+        "distractors": [
+          "ח: הלוואה שניתנה / ז: מזומן",
+          "ח: מזומן / ז: הלוואה שהתקבלה",
+          "ח: מזומן / ז: הכנסות ריבית"
+        ]
+      },
+      {
+        "word": "ח: הוצאות שכירות / ז: מזומן",
+        "translation": "במשך שנת 2019 שכרה החברה משרד תמורת סך של 20,000 ש\"ח",
+        "note": "Paiement du loyer annuel d'un bureau (20 000 ₪) · Le loyer consommé durant l'exercice est enregistré en charge au débit contre la trésorerie au crédit",
+        "distractors": [
+          "ח: מזומן / ז: הוצאות שכירות",
+          "ח: משרד / ז: מזומן",
+          "ח: הוצאות שכירות / ז: ספקים"
+        ]
+      },
+      {
+        "word": "ח: מבנה – עלות מקורית / ז: הלוואה שהתקבלה ; ז: מזומן",
+        "translation": "רכישת מבנה בסך 300,000 תמורת 150,000 במזומן ו-150,000 בהלוואה שהתקבלה",
+        "note": "Acquisition d'un bâtiment (300 000 ₪) payée moitié comptant et moitié par emprunt · L'immobilisation entre à l'actif au débit (300 000) contre la dette d'emprunt (150 000) et le cash (150 000) au crédit",
+        "distractors": [
+          "ח: הלוואה שהתקבלה ; ח: מזומן / ז: מבנה – עלות מקורית",
+          "ח: מבנה – עלות מקורית / ז: מזומן",
+          "ח: מבנה – עלות מקורית ; ח: הלוואה שהתקבלה / ז: מזומן"
+        ]
+      },
+      {
+        "word": "ח: דיבידנד לשלם / ז: מזומן",
+        "translation": "תשלום דיבידנד לשלם במזומן ב-1.2.19 בסך 25,000 (50% מדיבידנד שהוכרז שנה קודמת)",
+        "note": "Paiement partiel (50%) d'un dividende à payer constaté l'année précédente (25 000 ₪) · Le règlement éteint la dette דיבידנד לשלם au débit sans impacter une seconde fois דיבידנד שהוכרז",
+        "distractors": [
+          "ח: דיבידנד שהוכרז / ז: מזומן",
+          "ח: מזומן / ז: דיבידנד לשלם",
+          "ח: עודפים / ז: מזומן"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perso-compta-regularisations",
+    "title": "Compta — Loyer payé d'avance (שכ״ד מראש)",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Comptabilité",
+    "terms": [
+      {
+        "word": "הוצאות מראש / שכ\"ד מראש",
+        "translation": "Charge payée d'avance avant sa consommation effective ; constitue un actif au bilan tant que le service n'a pas été consommé.",
+        "note": "Charges payées d'avance / Loyer payé d'avance · Le versement précède la charge"
+      },
+      {
+        "word": "ח: שכ\"ד מראש / ז: מזומן",
+        "translation": "1.1.11 החברה שילמה מראש שכירות של מבנה הייצור לשנתיים בסך 100,000",
+        "note": "Paiement d'avance du loyer du bâtiment de production pour 2 ans (100 000 ₪) · rien n'est encore consommé : c'est un actif (הוצאות מראש)",
+        "distractors": [
+          "ח: הוצאת שכ\"ד / ז: מזומן",
+          "ח: מזומן / ז: שכ\"ד מראש",
+          "ח: שכ\"ד מראש / ז: ספקים"
+        ]
+      },
+      {
+        "word": "ח: הוצאת שכ\"ד / ז: שכ\"ד מראש",
+        "translation": "31.12.11 הכרה בהוצאת שכ\"ד לשנת 2011 מתוך 100,000 ששולמו מראש לשנתיים",
+        "note": "Fin 2011 : 12 mois sur 24 consommés, 50 000 ₪ de charge · principe de rattachement (עקרון ההקבלה)",
+        "distractors": [
+          "ח: שכ\"ד מראש / ז: הוצאת שכ\"ד",
+          "ח: הוצאת שכ\"ד / ז: מזומן",
+          "ח: הוצאת שכ\"ד / ז: הוצאות לשלם"
+        ]
+      },
+      {
+        "word": "50,000",
+        "translation": "100,000 שולמו ב-1.1.11 עבור שכירות לשנתיים: כמה הוצאת שכ\"ד מכירים ב-2011?",
+        "note": "La charge suit la consommation, pas le paiement : 100 000 × 12 / 24 = 50 000 ; les 50 000 restants sont au bilan (שכ\"ד מראש)",
+        "distractors": [
+          "100,000",
+          "25,000",
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perso-compta-stocks",
+    "title": "Compta — Stocks & achats",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Comptabilité",
+    "terms": [
+      {
+        "word": "קניות באשראי",
+        "translation": "Acquisition de marchandises auprès d'un fournisseur sans paiement immédiat, créant une dette au passif dans le compte ספקים.",
+        "note": "Achats à crédit"
+      },
+      {
+        "word": "מלאי סגירה – מאזן",
+        "translation": "Valeur des marchandises restant en entrepôt au 31 décembre après inventaire physique, inscrite à l'actif courant du bilan.",
+        "note": "Stock de clôture au bilan"
+      },
+      {
+        "word": "מלאי סגירה – דו\"ח רווח והפסד",
+        "translation": "Poste de résultat enregistré au crédit en fin d'exercice pour soustraire les marchandises invendues du coût des ventes.",
+        "note": "Stock de clôture au compte de résultat"
+      },
+      {
+        "word": "חישוב מלאי סגירה מתוך עלות המכר",
+        "translation": "$\\text{מלאי סגירה} = \\text{מלאי פתיחה} + \\text{קניות} - \\text{עלות המכר}$",
+        "note": "Formule inverse du stock de clôture · Utilisée lorsque le coût des ventes est donné dans l'énoncé"
+      },
+      {
+        "word": "שיטת המלאי התקופתי",
+        "translation": "Méthode de suivi où l'entreprise ne connaît pas son stock en continu et doit effectuer un inventaire physique (ספירת מלאי) en fin d'exercice.",
+        "note": "Système d'inventaire intermittent (périodique)"
+      },
+      {
+        "word": "שיטת המלאי התמידי",
+        "translation": "Méthode permettant de connaître à chaque instant la quantité et le coût du stock disponible sans attendre l'inventaire annuel.",
+        "note": "Système d'inventaire permanent"
+      },
+      {
+        "word": "נוסחת חישוב מלאי סגירה ביחידות",
+        "translation": "$\\text{מלאי סגירה (ביחידות)} = \\text{מלאי פתיחה (ביחידות)} + \\text{קניות (ביחידות)} - \\text{מכירות (ביחידות)}$",
+        "note": "Calcul du stock de clôture en unités · Multiplié ensuite par עלות ליחידה pour obtenir la valeur en shekels"
+      },
+      {
+        "word": "ח: קניות / ז: מזומן ; ז: ספקים",
+        "translation": "קניות בסך 700,000 מתוכן 300,000 במזומן ו-400,000 באשראי ספקים",
+        "note": "Achat mixte de 700 000 ₪ (300 000 au comptant et 400 000 à crédit) · La totalité des achats est débitée (700 000), contre la sortie de cash (300 000) et la dette fournisseur (400 000) au crédit",
+        "distractors": [
+          "ח: קניות / ז: ספקים",
+          "ח: מזומן ; ח: ספקים / ז: קניות",
+          "ח: קניות ; ח: ספקים / ז: מזומן"
+        ]
+      },
+      {
+        "word": "מכירות ← מלאי פתיחה ← קניות ← מלאי סגירה (בניכוי) ← עלות המכירות ← רווח גולמי",
+        "translation": "מבנה חישוב עלות המכירות והרווח הגולמי",
+        "note": "Structure du calcul du coût des ventes et de la marge brute",
+        "distractors": [
+          "מכירות ← מלאי פתיחה ← קניות ← עלות המכירות ← מלאי סגירה (בניכוי) ← רווח גולמי",
+          "מכירות ← מלאי פתיחה ← קניות ← מלאי סגירה (בניכוי) ← רווח גולמי ← עלות המכירות",
+          "רווח גולמי ← מלאי פתיחה ← קניות ← מלאי סגירה (בניכוי) ← עלות המכירות ← מכירות"
+        ]
+      },
+      {
+        "word": "רישום קניות במהלך שנה N (ח' קניות) ← ספירת מלאי ב-31.12.N ורישום מלאי סגירה (ח' מלאי סגירה מאזן / ז' מלאי סגירה רוו\"ה) ← העברת היתרה ל-1.1.N+1 כיתרת פתיחה (י.פ) ← הפיכת מלאי הסגירה למלאי פתיחה ב-1.1.N+1 (ח' מלאי פתיחה רוו\"ה / ז' מלאי סגירה מאזן)",
+        "translation": "מחזור הטיפול במלאי בין שתי שנות כספים",
+        "note": "Cycle annuel du stock entre l'exercice N et l'exercice N+1",
+        "distractors": [
+          "ספירת מלאי ב-31.12.N ורישום מלאי סגירה (ח' מלאי סגירה מאזן / ז' מלאי סגירה רוו\"ה) ← רישום קניות במהלך שנה N (ח' קניות) ← העברת היתרה ל-1.1.N+1 כיתרת פתיחה (י.פ) ← הפיכת מלאי הסגירה למלאי פתיחה ב-1.1.N+1 (ח' מלאי פתיחה רוו\"ה / ז' מלאי סגירה מאזן)",
+          "רישום קניות במהלך שנה N (ח' קניות) ← העברת היתרה ל-1.1.N+1 כיתרת פתיחה (י.פ) ← ספירת מלאי ב-31.12.N ורישום מלאי סגירה (ח' מלאי סגירה מאזן / ז' מלאי סגירה רוו\"ה) ← הפיכת מלאי הסגירה למלאי פתיחה ב-1.1.N+1 (ח' מלאי פתיחה רוו\"ה / ז' מלאי סגירה מאזן)",
+          "הפיכת מלאי הסגירה למלאי פתיחה ב-1.1.N+1 (ח' מלאי פתיחה רוו\"ה / ז' מלאי סגירה מאזן) ← ספירת מלאי ב-31.12.N ורישום מלאי סגירה (ח' מלאי סגירה מאזן / ז' מלאי סגירה רוו\"ה) ← העברת היתרה ל-1.1.N+1 כיתרת פתיחה (י.פ) ← רישום קניות במהלך שנה N (ח' קניות)"
+        ]
+      },
+      {
+        "word": "מלאי פתיחה (יחידות) ← קניות במהלך השנה (בפלוס) ← מכירות במהלך השנה (בסוגריים) ← יתרת יחידות במלאי סגירה ← כפל בעלות ליחידה ← סה\"כ מלאי סגירה בש\"ח",
+        "translation": "טבלת ספירת מלאי סגירה ביחידות",
+        "note": "Calcul du stock de clôture en unités et en valeur",
+        "distractors": [
+          "מלאי פתיחה (יחידות) ← קניות במהלך השנה (בפלוס) ← מכירות במהלך השנה (בסוגריים) ← כפל בעלות ליחידה ← יתרת יחידות במלאי סגירה ← סה\"כ מלאי סגירה בש\"ח",
+          "מלאי פתיחה (יחידות) ← קניות במהלך השנה (בפלוס) ← מכירות במהלך השנה (בסוגריים) ← יתרת יחידות במלאי סגירה ← סה\"כ מלאי סגירה בש\"ח ← כפל בעלות ליחידה",
+          "מלאי פתיחה (יחידות) ← קניות במהלך השנה (בפלוס) ← יתרת יחידות במלאי סגירה ← מכירות במהלך השנה (בסוגריים) ← כפל בעלות ליחידה ← סה\"כ מלאי סגירה בש\"ח"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perso-compta-comptes-t",
+    "title": "Compta — Comptes en T",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Comptabilité",
+    "terms": [
+      {
+        "word": "[[T:מזומנים|200,000 (1); 20,000 (7)|12,000 (2); 4,000 (5)|204,000 (חובה)]]",
+        "translation": "כרטיס T של מזומנים: (1) הנפקת מניות 200,000 ; (2) קנייה במזומן 12,000 ; (5) קנייה במזומן 4,000 ; (7) מכירה במזומן 20,000",
+        "note": "Compte en T מזומנים · Compte d'actif courant dont le solde de clôture devient solde d'ouverture (י.פ) l'année suivante",
+        "distractors": [
+          "[[T:מזומנים|12,000 (2); 4,000 (5)|200,000 (1); 20,000 (7)|204,000 (זכות)]]",
+          "[[T:מזומנים|200,000 (1); 20,000 (7)|12,000 (2); 4,000 (5)|204,000 (זכות)]]",
+          "[[T:מזומנים|200,000 (1); 20,000 (7); 12,000 (2)|4,000 (5)|228,000 (חובה)]]"
+        ]
+      },
+      {
+        "word": "[[T:עלות המכירות|12,000 (2); 4,000 (5); 6,000 (6)|4,000 (8)|18,000 (חובה)]]",
+        "translation": "כרטיס T של עלות המכירות: (2) קנייה 12,000 ; (5) קנייה 4,000 ; (6) קנייה 6,000 ; (8) מלאי סגירה 4,000",
+        "note": "Compte en T עלות המכירות · Exception sur compte de charge : le stock de clôture (8) vient diminuer le coût des ventes en זכות",
+        "distractors": [
+          "[[T:עלות המכירות|4,000 (8)|12,000 (2); 4,000 (5); 6,000 (6)|18,000 (זכות)]]",
+          "[[T:עלות המכירות|12,000 (2); 4,000 (5); 6,000 (6)|4,000 (8)|18,000 (זכות)]]",
+          "[[T:עלות המכירות|12,000 (2); 4,000 (5); 6,000 (6); 4,000 (8)|—|26,000 (חובה)]]"
+        ]
+      },
+      {
+        "word": "[[T:ספקים|6,000 (2)|6,000 (י.פ); 14,000 (7)|14,000 (זכות)]]",
+        "translation": "כרטיס T של ספקים: (י.פ) יתרת פתיחה 6,000 ; (2) תשלום לספק 6,000 ; (7) קנייה באשראי 14,000",
+        "note": "Compte en T ספקים · Compte de passif avec report du solde d'ouverture au crédit et règlement au débit",
+        "distractors": [
+          "[[T:ספקים|6,000 (י.פ); 14,000 (7)|6,000 (2)|14,000 (חובה)]]",
+          "[[T:ספקים|6,000 (2)|6,000 (י.פ); 14,000 (7)|14,000 (חובה)]]",
+          "[[T:ספקים|6,000 (2); 6,000 (י.פ)|14,000 (7)|2,000 (זכות)]]"
+        ]
+      },
+      {
+        "word": "[[T:לקוחות|25,500 (י.פ); 26,000 (8)|12,000 (3)|39,500 (חובה)]]",
+        "translation": "כרטיס T של לקוחות: (י.פ) יתרת פתיחה 25,500 ; (3) גבייה מלקוח 12,000 ; (8) מכירה באשראי 26,000",
+        "note": "Compte en T לקוחות · Compte d'actif courant : les ventes à crédit augmentent en חובה et les encaissements diminuent en זכות",
+        "distractors": [
+          "[[T:לקוחות|12,000 (3)|25,500 (י.פ); 26,000 (8)|39,500 (זכות)]]",
+          "[[T:לקוחות|25,500 (י.פ); 26,000 (8)|12,000 (3)|39,500 (זכות)]]",
+          "[[T:לקוחות|25,500 (י.פ); 26,000 (8); 12,000 (3)|—|63,500 (חובה)]]"
+        ]
+      },
+      {
+        "word": "[[T:קו ייצור – פחת שנצבר|53,333 (2)|33,333 (י.פ); 20,000 (1)|0 (זכות)]]",
+        "translation": "כרטיס T של קו ייצור – פחת שנצבר: (י.פ) יתרת פתיחה 33,333 ; (1) הוצאות פחת עד המימוש 20,000 ; (2) מימוש קו ייצור 53,333",
+        "note": "Compte en T קו ייצור – פחת שנצבר · Exception compte correcteur (חשבון מנוגד) : solde normal en זכות, entièrement soldé au débit lors de la cession de l'actif",
+        "distractors": [
+          "[[T:קו ייצור – פחת שנצבר|33,333 (י.פ); 20,000 (1)|53,333 (2)|0 (חובה)]]",
+          "[[T:קו ייצור – פחת שנצבר|53,333 (2); 33,333 (י.פ)|20,000 (1)|66,666 (חובה)]]",
+          "[[T:קו ייצור – פחת שנצבר|53,333 (2)|33,333 (י.פ); 20,000 (1)|106,666 (זכות)]]"
+        ]
+      },
+      {
+        "word": "[[T:קו ייצור – עלות מקורית|200,000 (י.פ)|200,000 (2)|0 (חובה)]]",
+        "translation": "כרטיס T של קו ייצור – עלות מקורית: (י.פ) יתרת פתיחה 200,000 ; (2) מימוש קו ייצור 200,000",
+        "note": "Compte en T קו ייצור – עלות מקורית · Compte d'immobilisation soldé au crédit lors de la cession complète de l'équipement",
+        "distractors": [
+          "[[T:קו ייצור – עלות מקורית|200,000 (2)|200,000 (י.פ)|0 (זכות)]]",
+          "[[T:קו ייצור – עלות מקורית|200,000 (י.פ); 200,000 (2)|—|400,000 (חובה)]]",
+          "[[T:קו ייצור – עלות מקורית|200,000 (י.פ)|200,000 (2)|400,000 (חובה)]]"
+        ]
+      },
+      {
+        "word": "[[T:חנות – פחת שנצבר|—|11,667 (3)|11,667 (זכות)]]",
+        "translation": "כרטיס T של חנות – פחת שנצבר: (3) הפחתת חנות לשנת 2018 בסך 11,667",
+        "note": "Compte en T חנות – פחת שנצבר · Exception compte correcteur d'actif (חשבון מנוגד) : augmente uniquement en זכות tant que l'actif reste dans l'entreprise",
+        "distractors": [
+          "[[T:חנות – פחת שנצבר|11,667 (3)|—|11,667 (חובה)]]",
+          "[[T:חנות – פחת שנצבר|—|11,667 (3)|11,667 (חובה)]]",
+          "[[T:חנות – פחת שנצבר|11,667 (3)|11,667 (3)|0 (זכות)]]"
+        ]
+      },
+      {
+        "word": "[[T:דיבידנד לשלם|—|35,000 (9)|35,000 (זכות)]]",
+        "translation": "כרטיס T של דיבידנד לשלם: (9) הכרזה על דיבידנד 50,000 מתוכו 15,000 שולם במזומן ו-35,000 לשלם",
+        "note": "Compte en T דיבידנד לשלם · Passif courant inscrit au crédit jusqu'au versement effectif aux actionnaires l'année suivante",
+        "distractors": [
+          "[[T:דיבידנד לשלם|35,000 (9)|—|35,000 (חובה)]]",
+          "[[T:דיבידנד לשלם|—|35,000 (9)|35,000 (חובה)]]",
+          "[[T:דיבידנד לשלם|35,000 (9)|35,000 (9)|0 (זכות)]]"
+        ]
+      },
+      {
+        "word": "[[T:הוצאות שכירות מראש|72,000 (12)|18,000 (13)|54,000 (חובה)]]",
+        "translation": "כרטיס T של הוצאות שכירות מראש: (12) תשלום שכירות מראש 72,000 ; (13) הכרה בהוצאות שכירות ייצור 18,000",
+        "note": "Compte en T הוצאות שכירות מראש · Actif dont la fraction consommée durant l'exercice est déduite au crédit",
+        "distractors": [
+          "[[T:הוצאות שכירות מראש|18,000 (13)|72,000 (12)|54,000 (זכות)]]",
+          "[[T:הוצאות שכירות מראש|72,000 (12)|18,000 (13)|54,000 (זכות)]]",
+          "[[T:הוצאות שכירות מראש|72,000 (12); 18,000 (13)|—|90,000 (חובה)]]"
+        ]
+      },
+      {
+        "word": "[[T:ספקים|—|150,000 (12)|150,000 (זכות)]]",
+        "translation": "כרטיס T של ספקים: (12) קנייה באשראי 150,000",
+        "note": "Compte en T ספקים · Compte de passif courant augmentant au crédit lors d'un achat à crédit",
+        "distractors": [
+          "[[T:ספקים|150,000 (12)|—|150,000 (חובה)]]",
+          "[[T:ספקים|—|150,000 (12)|150,000 (חובה)]]",
+          "[[T:ספקים|150,000 (12)|150,000 (12)|0 (זכות)]]"
+        ]
+      },
+      {
+        "word": "[[T:עלות המכירות|650,000 (12)|100,000 (20)|550,000 (חובה)]]",
+        "translation": "כרטיס T של עלות המכירות: (12) קניות 650,000 ; (20) מלאי סגירה 100,000",
+        "note": "Compte en T עלות המכירות · Le stock de clôture (20) s'inscrit en זכות pour diminuer le coût des ventes",
+        "distractors": [
+          "[[T:עלות המכירות|100,000 (20)|650,000 (12)|550,000 (זכות)]]",
+          "[[T:עלות המכירות|650,000 (12)|100,000 (20)|550,000 (זכות)]]",
+          "[[T:עלות המכירות|650,000 (12); 100,000 (20)|—|750,000 (חובה)]]"
+        ]
+      },
+      {
+        "word": "[[T:עלות המכירות|500,000 (12)|300,000 (20)|200,000 (חובה)]]",
+        "translation": "כרטיס T של עלות המכירות: (12) קניות 500,000 ; (20) מלאי סגירה 300,000",
+        "note": "Compte en T עלות המכירות · Le stock de clôture s'inscrit en זכות, en déduction des achats",
+        "distractors": [
+          "[[T:עלות המכירות|300,000 (20)|500,000 (12)|200,000 (זכות)]]",
+          "[[T:עלות המכירות|500,000 (12)|300,000 (20)|200,000 (זכות)]]",
+          "[[T:עלות המכירות|500,000 (12); 300,000 (20)|—|800,000 (חובה)]]"
+        ]
+      },
+      {
+        "word": "[[T:מלאי|4,000 (י.פ); 10,000 (9)|4,000 (1)|10,000 (חובה)]]",
+        "translation": "כרטיס T של מלאי: (י.פ) יתרת פתיחה 4,000 ; (1) העברה למלאי פתיחה 4,000 ; (9) רישום מלאי סגירה 10,000",
+        "note": "Compte en T מלאי · Le stock d'ouverture est soldé au crédit au 1.1 et remplacé par le nouveau stock de clôture au débit au 31.12",
+        "distractors": [
+          "[[T:מלאי|4,000 (1)|4,000 (י.פ); 10,000 (9)|10,000 (זכות)]]",
+          "[[T:מלאי|4,000 (י.פ); 10,000 (9)|4,000 (1)|10,000 (זכות)]]",
+          "[[T:מלאי|4,000 (י.פ); 10,000 (9); 4,000 (1)|—|18,000 (חובה)]]"
+        ]
+      },
+      {
+        "word": "[[T:הון מניות|—|200,000 (1)|200,000 (זכות)]]",
+        "translation": "כרטיס T של הון מניות: (1) הנפקת מניות 200,000",
+        "note": "Compte en T הון מניות · Compte de capitaux propres reporté comme solde d'ouverture (י.פ) au crédit l'année suivante",
+        "distractors": [
+          "[[T:הון מניות|200,000 (1)|—|200,000 (חובה)]]",
+          "[[T:הון מניות|—|200,000 (1)|200,000 (חובה)]]",
+          "[[T:הון מניות|200,000 (1)|200,000 (1)|0 (זכות)]]"
+        ]
+      },
+      {
+        "word": "[[T:מכירות|—|12,000 (3); 13,500 (4); 20,000 (7)|45,500 (זכות)]]",
+        "translation": "כרטיס T של מכירות: (3) מכירה באשראי 12,000 ; (4) מכירה באשראי 13,500 ; (7) מכירה במזומן 20,000",
+        "note": "Compte en T מכירות · Compte de résultat qui repart d'un solde nul au début de l'exercice suivant",
+        "distractors": [
+          "[[T:מכירות|12,000 (3); 13,500 (4); 20,000 (7)|—|45,500 (חובה)]]",
+          "[[T:מכירות|—|12,000 (3); 13,500 (4); 20,000 (7)|45,500 (חובה)]]",
+          "[[T:מכירות|12,000 (3)|13,500 (4); 20,000 (7)|21,500 (זכות)]]"
+        ]
+      },
+      {
+        "word": "[[T:מלאי סגירה מאזן|4,000 (8)|—|4,000 (חובה)]]",
+        "translation": "כרטיס T של מלאי סגירה מאזן: (8) העברת מלאי סגירה למאזן 4,000",
+        "note": "Compte en T מלאי סגירה מאזן · Actif inscrit au bilan au 31.12 puis transféré en מלאי פתיחה au 1.1 suivant",
+        "distractors": [
+          "[[T:מלאי סגירה מאזן|—|4,000 (8)|4,000 (זכות)]]",
+          "[[T:מלאי סגירה מאזן|4,000 (8)|—|4,000 (זכות)]]",
+          "[[T:מלאי סגירה מאזן|4,000 (8)|4,000 (8)|0 (חובה)]]"
+        ]
+      },
+      {
+        "word": "[[T:הוצאות פחת|10,000 (3); 2,500 (5)|—|12,500 (חובה)]]",
+        "translation": "כרטיס T של הוצאות פחת: (3) הפחתת קו ייצור 10,000 ; (5) הפחתת מבנה 2,500",
+        "note": "Compte en T הוצאות פחת · Compte de charge cumulant les dotations aux amortissements de toutes les immobilisations sur l'exercice",
+        "distractors": [
+          "[[T:הוצאות פחת|—|10,000 (3); 2,500 (5)|12,500 (זכות)]]",
+          "[[T:הוצאות פחת|10,000 (3); 2,500 (5)|—|12,500 (זכות)]]",
+          "[[T:הוצאות פחת|2,500 (5)|10,000 (3)|7,500 (זכות)]]"
+        ]
+      },
+      {
+        "word": "[[T:מבנה – פחת שנצבר|—|2,500 (5)|2,500 (זכות)]]",
+        "translation": "כרטיס T של מבנה – פחת שנצבר: (5) הפחתת מבנה לשנת 2018 בסך 2,500",
+        "note": "Compte en T מבנה – פחת שנצבר · Compte correcteur d'actif (חשבון מנוגד) augmentant au crédit",
+        "distractors": [
+          "[[T:מבנה – פחת שנצבר|2,500 (5)|—|2,500 (חובה)]]",
+          "[[T:מבנה – פחת שנצבר|—|2,500 (5)|2,500 (חובה)]]",
+          "[[T:מבנה – פחת שנצבר|2,500 (5)|2,500 (5)|0 (זכות)]]"
+        ]
+      },
+      {
+        "word": "[[T:הוצאות פחת – ייצור|20,000 (1); 25,000 (7); 1,388 (14)|—|46,388 (חובה)]]",
+        "translation": "כרטיס T של הוצאות פחת – ייצור: (1) הפחתת קו ייצור 20,000 ; (7) הפחתת מכונת אריזה 25,000 ; (14) הפחתת מכונת ייצור 1,388",
+        "note": "Compte en T הוצאות פחת – ייצור · Compte de charge regroupant les amortissements des équipements de production (dans le corrigé du cours, le total est arrondi à 46,388)",
+        "distractors": [
+          "[[T:הוצאות פחת – ייצור|—|20,000 (1); 25,000 (7); 1,388 (14)|46,388 (זכות)]]",
+          "[[T:הוצאות פחת – ייצור|20,000 (1); 25,000 (7); 1,388 (14)|—|46,388 (זכות)]]",
+          "[[T:הוצאות פחת – ייצור|25,000 (7); 1,388 (14)|20,000 (1)|6,388 (חובה)]]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perso-compta-rapports",
+    "title": "Compta — Rapports financiers",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Comptabilité",
+    "terms": [
+      {
+        "word": "דו\"ח רווח והפסד",
+        "translation": "Il reflète l'ensemble des produits et des charges de l'entreprise sur la période et se conclut par le résultat net (bénéfice ou perte).",
+        "note": "Compte de résultat · sur une période · Le רווח נקי est transféré dans le דו\"ח על השינויים בהון העצמי et augmente les עודפים au מאזן"
+      },
+      {
+        "word": "מאזן / דו\"ח על המצב הכספי",
+        "translation": "Il présente le total des actifs, des passifs et des capitaux propres accumulés par l'entreprise à une date précise.",
+        "note": "Bilan / État de la situation financière · à une date précise · Intègre le solde final des עודפים issu du דו\"ח על השינויים בהון העצמי et le מלאי סגירה du compte de résultat · Dans les bilans du cours, les montants du côté התחייבויות והון עצמי s'écrivent entre parenthèses (soldes en זכות)"
+      },
+      {
+        "word": "דו\"ח על השינויים בהון העצמי",
+        "translation": "Il détaille l'évolution des composantes des capitaux propres (capital social et réserves) au cours de la période.",
+        "note": "État des variations des capitaux propres · sur une période · Reçoit le רווח נקי du דו\"ח רווח והפסד et alimente la section הון עצמי du מאזן"
+      },
+      {
+        "word": "מאזן בוחן",
+        "translation": "Il centralise tous les soldes débiteurs et créditeurs des comptes en T avant la préparation des états financiers.",
+        "note": "Balance de vérification · à une date précise · Étape intermédiaire du תהליך הרישום החשבונאי reliant les כרטיסי T au דו\"ח רווח והפסד et au מאזן"
+      },
+      {
+        "word": "מכירות ← עלות המכירות ← רווח גולמי ← הוצאות פחת ← הוצאות שכר עבודה ← הוצאות חשמל ← הוצאות מימון ← הוצאות מס ← רווח נקי",
+        "translation": "סדר הסעיפים בדו\"ח רווח והפסד",
+        "note": "Ordre du compte de résultat, des ventes au résultat net",
+        "distractors": [
+          "מכירות ← רווח גולמי ← עלות המכירות ← הוצאות פחת ← הוצאות שכר עבודה ← הוצאות חשמל ← הוצאות מימון ← הוצאות מס ← רווח נקי",
+          "מכירות ← עלות המכירות ← הוצאות פחת ← רווח גולמי ← הוצאות שכר עבודה ← הוצאות חשמל ← הוצאות מימון ← הוצאות מס ← רווח נקי",
+          "מכירות ← עלות המכירות ← רווח גולמי ← הוצאות פחת ← הוצאות שכר עבודה ← הוצאות חשמל ← הוצאות מימון ← רווח נקי ← הוצאות מס"
+        ]
+      },
+      {
+        "word": "נכסים שוטפים ← נכסים לא שוטפים ← התחייבויות שוטפות ← התחייבויות לא שוטפות ← הון עצמי",
+        "translation": "סדר הסעיפים במאזן",
+        "note": "Ordre du bilan : les actifs, puis les passifs et les capitaux propres",
+        "distractors": [
+          "נכסים לא שוטפים ← נכסים שוטפים ← התחייבויות שוטפות ← התחייבויות לא שוטפות ← הון עצמי",
+          "נכסים שוטפים ← נכסים לא שוטפים ← התחייבויות לא שוטפות ← התחייבויות שוטפות ← הון עצמי",
+          "נכסים שוטפים ← נכסים לא שוטפים ← התחייבויות שוטפות ← הון עצמי ← התחייבויות לא שוטפות"
+        ]
+      },
+      {
+        "word": "יתרת פתיחה ← רווח נקי לתקופה ← דיבידנד שהוכרז ← יתרת סגירה",
+        "translation": "סדר השורות בדו\"ח על השינויים בהון העצמי",
+        "note": "Ordre de l'état des variations des capitaux propres",
+        "distractors": [
+          "יתרת פתיחה ← דיבידנד שהוכרז ← רווח נקי לתקופה ← יתרת סגירה",
+          "רווח נקי לתקופה ← יתרת פתיחה ← דיבידנד שהוכרז ← יתרת סגירה",
+          "יתרת פתיחה ← רווח נקי לתקופה ← יתרת סגירה ← דיבידנד שהוכרז"
+        ]
+      },
+      {
+        "word": "דו\"ח רווח והפסד ← דו\"ח על השינויים בהון העצמי ← מאזן (עודפים)",
+        "translation": "מסלול הרווח הנקי בין הדוחות",
+        "note": "Le parcours du résultat net d'un rapport à l'autre",
+        "distractors": [
+          "דו\"ח על השינויים בהון העצמי ← דו\"ח רווח והפסד ← מאזן (עודפים)",
+          "דו\"ח רווח והפסד ← מאזן (עודפים) ← דו\"ח על השינויים בהון העצמי",
+          "מאזן (עודפים) ← דו\"ח על השינויים בהון העצמי ← דו\"ח רווח והפסד"
+        ]
+      },
+      {
+        "word": "מלאי פתיחה ← קניות ← מלאי סגירה ← עלות המכירות",
+        "translation": "סדר טבלת התנועה במלאי",
+        "note": "Tableau du mouvement des stocks : stock d'ouverture + achats − stock de clôture = coût des ventes",
+        "distractors": [
+          "קניות ← מלאי פתיחה ← מלאי סגירה ← עלות המכירות",
+          "מלאי פתיחה ← מלאי סגירה ← קניות ← עלות המכירות",
+          "מלאי פתיחה ← קניות ← עלות המכירות ← מלאי סגירה"
+        ]
+      }
+    ]
+  },
+  {
     "id": "perso-stats-variables-graphiques",
     "title": "Stats — Variables, tableaux & graphiques",
     "language": "Hébreu / Français",

@@ -55,7 +55,7 @@
 // Type-only imports are erased before Node sees them, so they may still use "@/".
 import { foldAnswer, getAcceptedAnswers, levenshtein } from "./answer-matching.ts";
 import { isClozeText } from "./cloze.ts";
-import { hasFigure, hasRichMarkup } from "./rich-text.ts";
+import { hasFigure, hasRichMarkup, hasTAccount } from "./rich-text.ts";
 import { sharesRelationTag } from "./relation-tags.ts";
 import type { QuizDirection, VocabularyItem } from "@/types/vocabulary";
 
@@ -181,6 +181,49 @@ export const hasAuthoredOptions = (
 export const isRestatementItem = (
   item: Pick<VocabularyItem, "word" | "translation" | "distractors">
 ): boolean => !isClozeItem(item) && hasAuthoredOptions(item);
+
+/**
+ * What an authored-choice card asks, for its labels only (the mechanics —
+ * choice-only, `translation` -> `word`, its own options — are the same for
+ * all): an exam list's restatement, or a course card whose hand-written traps
+ * are journal entries (`ח: … / ז: …`), T-accounts (`[[T:…]]`), an order
+ * (`A ← B ← C`, or `→` in a left-to-right text) or any other answer. Decided from the answer, and from the
+ * list only to tell a restatement (exam lists, « restatement » sections) from
+ * a course question.
+ */
+export type AuthoredChoiceKind = "restatement" | "entry" | "taccount" | "order" | "answer";
+
+export const authoredChoiceKind = (
+  answer: string,
+  list?: { exam?: unknown; section?: unknown }
+): AuthoredChoiceKind => {
+  // An exam list (its mock exams too) or a restatement section: always a
+  // restatement, whatever the sentence looks like.
+  if (!list || list.exam || list.section === "restatement") return "restatement";
+  const value = answer.trim();
+  if (hasTAccount(value)) return "taccount";
+  if (/^ח[:׳']/.test(value)) return "entry";
+  if (/ [←→] /.test(value)) return "order";
+  return "answer";
+};
+
+/** The quiz eyebrow of an authored-choice question. */
+export const AUTHORED_CHOICE_EYEBROWS: Record<AuthoredChoiceKind, string> = {
+  restatement: "Choisis la phrase de même sens",
+  entry: "Choisis la bonne écriture",
+  taccount: "Choisis le bon compte en T",
+  order: "Choisis le bon ordre",
+  answer: "Choisis la bonne réponse"
+};
+
+/** Flashcard face labels (front, back) of an authored-choice card. */
+export const AUTHORED_CHOICE_FACES: Record<AuthoredChoiceKind, [string, string]> = {
+  restatement: ["Phrase", "Même sens"],
+  entry: ["Opération", "Écriture"],
+  taccount: ["Opérations", "Compte en T"],
+  order: ["Question", "Bon ordre"],
+  answer: ["Question", "Réponse"]
+};
 
 /**
  * Whether options saved with a session may still be shown for this card. For

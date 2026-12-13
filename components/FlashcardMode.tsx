@@ -16,7 +16,7 @@ import { MotivationToast, useMotivationToast } from "@/components/MotivationToas
 import { StatusBadge } from "@/components/StatusBadge";
 import { getClozePrompt, isClozeText } from "@/lib/cloze";
 import { encouragementFor } from "@/lib/motivation";
-import { isRestatementItem } from "@/lib/quiz-options";
+import { AUTHORED_CHOICE_FACES, authoredChoiceKind, isRestatementItem } from "@/lib/quiz-options";
 import { canSpeak, resolveSpeechLangs, speak } from "@/lib/speech";
 import { hasFigure, hasRichMarkup, parseRichText } from "@/lib/rich-text";
 import { RichText } from "@/components/RichText";
@@ -165,6 +165,10 @@ export function FlashcardMode({
   // meaning and its `note` on the back. Its distractors are not shown.
   const isCloze = current ? isClozeText(current.translation) : false;
   const isRestatement = current ? isRestatementItem(current) : false;
+  // Authored-choice labels: « Phrase » / « Même sens » for an exam
+  // restatement, « Opération » / « Écriture » for a journal entry…
+  const authoredFaces =
+    current && isRestatement ? AUTHORED_CHOICE_FACES[authoredChoiceKind(current.word, list)] : null;
   const sentenceFirst = isCloze || isRestatement;
   const frontText = current
     ? isCloze
@@ -193,15 +197,15 @@ export function FlashcardMode({
     (hasRichMarkup(current.translation) || hasRichMarkup(current.note ?? ""));
   const frontLabel = isCloze
     ? "Complète la phrase"
-    : isRestatement
-      ? "Phrase"
+    : authoredFaces
+      ? authoredFaces[0]
       : isFormula || isCurve
         ? "Notion"
         : "Mot";
   const backLabel = isCloze
     ? "Réponse"
-    : isRestatement
-      ? "Même sens"
+    : authoredFaces
+      ? authoredFaces[1]
       : isCurve
         ? "Courbe"
         : isFormula

@@ -4281,6 +4281,47 @@ span.rich-math,
   fill: var(--text);
 }
 
+/* T-accounts: ink on the page colour, the rules in the muted tone. */
+.rich-taccount {
+  width: min(100%, 15rem);
+}
+
+.rich-taccount text {
+  fill: var(--text);
+  font-family: inherit;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.rich-taccount .rich-taccount-title {
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.rich-taccount .rich-taccount-side {
+  fill: var(--muted);
+}
+
+.rich-taccount-rule {
+  stroke: var(--text);
+  stroke-width: 1.4;
+}
+
+.rich-taccount-total {
+  stroke: var(--muted);
+  stroke-dasharray: 3 2;
+}
+
+.rich-taccount .rich-taccount-balance {
+  fill: var(--primary);
+  font-weight: 800;
+}
+
+/* A T-account stays readable in a list row: wider than a curve. */
+.word-pair .rich-figure.rich-taccount {
+  width: 14rem;
+}
+
 /* A list row is dense: a smaller drawing, aligned with its text. */
 .word-pair .rich-figure {
   width: 10rem;

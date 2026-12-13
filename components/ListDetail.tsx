@@ -23,7 +23,7 @@ import { TestHistory } from "@/components/TestHistory";
 import { countDue } from "@/lib/srs";
 import { getProgress } from "@/lib/vocabulary-storage";
 import { examPaceFor } from "@/lib/exams";
-import { isRestatementItem, listSupportsChoice } from "@/lib/quiz-options";
+import { authoredChoiceKind, isRestatementItem, listSupportsChoice } from "@/lib/quiz-options";
 import { hasRichMarkup, plainText } from "@/lib/rich-text";
 import { RichText } from "@/components/RichText";
 import { canSpeak, resolveSpeechLangs, speak } from "@/lib/speech";
@@ -128,6 +128,14 @@ export function ListDetail({
   // Some restatement cards among others: « Test mixte » still asks those as
   // choice, so its description must say so.
   const hasRestatements = !choiceOnly && list.items.some(isRestatementItem);
+  // The same cards on a course list are questions with traps (an entry, a
+  // T-account…), not restatements: the help names them so.
+  const authoredAreRestatements = list.items.some(
+    (item) => isRestatementItem(item) && authoredChoiceKind(item.word, list) === "restatement"
+  );
+  const authoredName = authoredAreRestatements
+    ? { plural: "Les reformulations", verbs: "une phrase se choisit, elle ne se tape pas" }
+    : { plural: "Les questions à pièges", verbs: "elles se choisissent, elles ne se tapent pas" };
   // Formulas and code are graded by choice, never typed (QuizRunner's
   // answerRequiresChoice): say so where the written quiz is described.
   const hasMarkedUpCards = list.items.some(
@@ -352,7 +360,7 @@ export function ListDetail({
                 Tu tapes la réponse. Les accents et les majuscules ne
                 comptent pas, mais l&rsquo;orthographe doit être exacte.
                 {hasRestatements
-                  ? " Les reformulations restent à choix multiple : une phrase se choisit, elle ne se tape pas."
+                  ? ` ${authoredName.plural} restent à choix multiple : ${authoredName.verbs}.`
                   : null}
                 {hasMarkedUpCards
                   ? " Quand la réponse est une formule ou du code, elle reste à choix multiple : tu tapes seulement le nom."
@@ -365,9 +373,11 @@ export function ListDetail({
           <dt>Test mixte</dt>
           <dd>
             {choiceOnly
-              ? "Sur cette liste, toutes les questions sont à choix multiple : une reformulation se choisit, elle ne se tape pas."
+              ? authoredAreRestatements
+                ? "Sur cette liste, toutes les questions sont à choix multiple : une reformulation se choisit, elle ne se tape pas."
+                : "Sur cette liste, toutes les questions sont à choix multiple : les pièges se choisissent, ils ne se tapent pas."
               : hasRestatements
-                ? "Alterne choix multiple et réponse à taper d\u2019une question à l\u2019autre ; les reformulations restent toujours à choix multiple."
+                ? `Alterne choix multiple et réponse à taper d\u2019une question à l\u2019autre ; ${authoredName.plural.toLowerCase()} restent toujours à choix multiple.`
                 : "Alterne choix multiple et réponse à taper d\u2019une question à l\u2019autre."}
           </dd>
           <dt>Révision complète</dt>

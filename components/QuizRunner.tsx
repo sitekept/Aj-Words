@@ -28,6 +28,8 @@ import {
   buildOptions,
   hasAuthoredOptions,
   isRestatementItem,
+  AUTHORED_CHOICE_EYEBROWS,
+  authoredChoiceKind,
   savedOptionsMatchCard,
   shuffle,
   supportsChoice
@@ -1304,7 +1306,7 @@ export function QuizRunner({
             {current.isCloze
               ? "Complète la phrase"
               : current.isRestatement
-                ? "Choisis la phrase de même sens"
+                ? AUTHORED_CHOICE_EYEBROWS[authoredChoiceKind(current.answer, list)]
                 : current.type === "choice"
                   ? sessionDirection === "reverse"
                     ? "Choisis le mot"

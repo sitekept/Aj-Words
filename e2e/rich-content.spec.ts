@@ -227,3 +227,37 @@ test("an economics graph is drawn with its axes and labelled curves", async ({ p
   await expect(page.locator(".word-list")).not.toContainText("[[fig:");
   expect(csp).toEqual([]);
 });
+
+test("an accounting list asks journal entries and T-accounts with hand-written traps", async ({
+  page
+}) => {
+  const csp = watchCsp(page);
+  await gotoHome(page);
+  await page.goto("/?list=perso-compta-comptes-t");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Compta — Comptes en T" })
+  ).toBeVisible();
+  // Each exercise's answer is a drawn T-account, never the raw token.
+  await expect(page.locator(".word-row svg.rich-taccount")).toHaveCount(19);
+  await expect(page.locator(".word-list")).not.toContainText("[[T:");
+  await expect(
+    page.getByRole("img", { name: /^Compte en T מזומנים — חובה : 200,000 \(1\), 20,000 \(7\)/ })
+  ).toBeVisible();
+
+  // Every question is a choice between four T-accounts.
+  await page.getByRole("button", { name: "Choix multiple", exact: true }).click();
+  await expect(page.locator(".question-card .eyebrow")).toHaveText("Choisis le bon compte en T");
+  await expect(options(page)).toHaveCount(4);
+  for (let index = 0; index < 4; index += 1) {
+    await expect(options(page).nth(index).locator("svg.rich-taccount")).toHaveCount(1);
+  }
+
+  // Journal entries: « Choisis la bonne écriture », four entries.
+  await page.getByRole("button", { name: "Quitter l'exercice", exact: true }).click();
+  await page.goto("/?list=perso-compta-journal");
+  await page.getByRole("button", { name: "Choix multiple", exact: true }).click();
+  await expect(page.locator(".question-card .eyebrow")).toHaveText("Choisis la bonne écriture");
+  await expect(options(page)).toHaveCount(4);
+  await expect(options(page).first()).toContainText("ח:");
+  expect(csp).toEqual([]);
+});

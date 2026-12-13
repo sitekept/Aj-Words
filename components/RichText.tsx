@@ -2,7 +2,8 @@
 
 // Renders a card field that may carry inline markup (lib/rich-text.ts):
 // `$…$` as KaTeX math, `` `…` `` as code, `[[fig:<name>]]` as a built-in SVG
-// drawing (lib/figures.ts), everything else as plain text.
+// drawing (lib/figures.ts), `[[T:…]]` as an accounting T-account (an SVG
+// too), everything else as plain text.
 //
 // A field with no markup renders as the bare string, exactly as before this
 // component existed, so ordinary cards (and every e2e selector on them) are
@@ -20,7 +21,7 @@ import "katex/dist/katex.min.css";
 import katex from "katex";
 import { Fragment, useEffect, useRef } from "react";
 import { figureAlt, figureGeometry, plotGeometry } from "@/lib/figures";
-import { parseRichText, plainText } from "@/lib/rich-text";
+import { parseRichText, parseTAccount, plainText, tAccountAlt } from "@/lib/rich-text";
 
 function MathSegment({ tex }: { tex: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -158,6 +159,60 @@ function FigureSegment({ name }: { name: string }) {
   );
 }
 
+// A T-account as the course draws it: the account's name on top, חובה on
+// the right, זכות on the left (Hebrew order), one entry per row, and the
+// balance under a dashed rule, on the side it falls on.
+const T_ROW = 10;
+
+function TAccountSegment({ body }: { body: string }) {
+  const account = parseTAccount(body);
+  if (!account) {
+    return null;
+  }
+  const rows = Math.max(account.debit.length, account.credit.length, 1);
+  const top = 30;
+  const bottom = top + rows * T_ROW;
+  const height = bottom + 18;
+  const DEBIT_X = 118;
+  const CREDIT_X = 42;
+  const balanceX = /זכות/.test(account.balance) && !/חובה/.test(account.balance) ? CREDIT_X : DEBIT_X;
+
+  return (
+    <svg
+      className="rich-figure rich-taccount"
+      viewBox={`0 0 160 ${height}`}
+      role="img"
+      aria-label={tAccountAlt(account)}
+      focusable="false"
+    >
+      <text className="rich-taccount-title" x={80} y={10} textAnchor="middle">
+        {account.title}
+      </text>
+      <path className="rich-taccount-rule" d={`M10 14 L150 14 M80 14 L80 ${bottom}`} fill="none" />
+      <text className="rich-taccount-side" x={DEBIT_X} y={23} textAnchor="middle">
+        ח׳
+      </text>
+      <text className="rich-taccount-side" x={CREDIT_X} y={23} textAnchor="middle">
+        ז׳
+      </text>
+      {account.debit.map((entry, index) => (
+        <text key={`d${index}`} x={DEBIT_X} y={top + 3 + index * T_ROW} textAnchor="middle" direction="ltr">
+          {entry}
+        </text>
+      ))}
+      {account.credit.map((entry, index) => (
+        <text key={`c${index}`} x={CREDIT_X} y={top + 3 + index * T_ROW} textAnchor="middle" direction="ltr">
+          {entry}
+        </text>
+      ))}
+      <path className="rich-taccount-total" d={`M${balanceX - 34} ${bottom + 3} L${balanceX + 34} ${bottom + 3}`} />
+      <text className="rich-taccount-balance" x={balanceX} y={bottom + 13} textAnchor="middle" direction="ltr">
+        {account.balance}
+      </text>
+    </svg>
+  );
+}
+
 export function RichText({ text }: { text: string }) {
   const segments = parseRichText(text);
 
@@ -173,6 +228,8 @@ export function RichText({ text }: { text: string }) {
           <MathSegment key={`${segment.start}:${segment.value}`} tex={segment.value} />
         ) : segment.kind === "figure" ? (
           <FigureSegment key={segment.start} name={segment.value} />
+        ) : segment.kind === "taccount" ? (
+          <TAccountSegment key={segment.start} body={segment.value} />
         ) : segment.kind === "code" ? (
           <code key={segment.start} className="rich-code" dir="ltr">
             {segment.value}

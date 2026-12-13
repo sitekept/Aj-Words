@@ -115,7 +115,7 @@ through small helpers (`readPreferredListId`/`writePreferredListId`,
 
 ## 5. Builtin lists and copy-on-write
 
-> **Current state:** the bundle ships **33 lists / 823 cards**: two exams plus seventeen personal course lists (see
+> **Current state:** the bundle ships **44 lists / 1001 cards**: two exams plus twenty-eight personal course lists (see
 > [§5.2](#52-exams-and-the-library-sections)), so builtin lists are live. The old
 > starter list was retired (its id is among the tombstones of
 > [§5.1](#51-retired-builtin-lists)). The bundle is authored **only** by editing
@@ -390,7 +390,8 @@ flowchart TD
 - **Formulas and code** — card fields may hold inline markup (`lib/rich-text.ts`):
   `$…$` LaTeX rendered by KaTeX, `` `…` `` code, `[[fig:<name>]]` a built-in SVG
   drawing from the `lib/figures.ts` registry (distribution shapes, with Mo / Md / X̄
-  placed on the sampled density, and economics plots with labelled axes and curves), `\$` a literal dollar. Every card text
+  placed on the sampled density, and economics plots with labelled axes and curves),
+  `[[T:compte|débits|crédits|solde]]` an accounting T-account drawn as an SVG, `\$` a literal dollar. Every card text
   on screen goes through `components/RichText.tsx` (`katex.render` into a ref, no
   `dangerouslySetInnerHTML`). A question whose **expected answer** has markup is
   **choice-only** in every mode, its retries and a resumed session — the written

@@ -169,11 +169,15 @@ test("hand-written distractors are three or more, distinct, and never the answer
   }
 });
 
-test("a non-cloze card with distractors only appears in a restatement list", () => {
-  // The runtime decides restatement by the card's shape (isRestatementItem):
-  // such a card is choice-only and shown as « Choisis la phrase de même
-  // sens ». Outside a restatement list that would be a surprise.
+test("a non-cloze card with distractors only appears in a restatement list or a course list", () => {
+  // The runtime decides authored choice by the card's shape (isRestatementItem):
+  // such a card is choice-only. On an exam list it is a restatement (« Choisis
+  // la phrase de même sens »), so outside a restatement section it would be a
+  // surprise. A personal course list (`exam: null`) may carry them: there they
+  // are questions with hand-written traps (journal entries, T-accounts…),
+  // labelled by authoredChoiceKind.
   for (const entry of entries()) {
+    if (entry.exam === null) continue;
     for (const term of (entry.terms ?? []) as Array<Record<string, unknown>>) {
       const card = asCard(term);
       const nonClozeWithDistractors =
@@ -269,8 +273,12 @@ test("within a list, no word and no translation appears twice", () => {
     const words = new Set<string>();
     const translations = new Set<string>();
     for (const term of termsOf(entry)) {
+      // One exception: on a course list, a question with hand-written traps
+      // is always asked translation -> word, so its answer may be shared (ten
+      // accounts are all « Actif · augmente en חובה »); its prompt may not.
+      const sharedAnswer = entry.exam === null && isRestatementItem(asCard(term as never));
       assert.equal(
-        words.has(term.word),
+        !sharedAnswer && words.has(term.word),
         false,
         `${String(entry.id)}: duplicate word "${term.word}"`
       );

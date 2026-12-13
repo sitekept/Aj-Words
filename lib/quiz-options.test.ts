@@ -698,3 +698,19 @@ test("a drawing is offered among drawings before formulas or words", () => {
   assert.equal(options.length, 4);
   assert.ok(options.every((option) => option.includes("[[fig:")), options.join(" | "));
 });
+
+test("an authored-choice card is labelled by what it asks", async () => {
+  const { authoredChoiceKind, AUTHORED_CHOICE_EYEBROWS } = await import("./quiz-options.ts");
+  const course = { exam: null, section: "vocabulary" };
+  assert.equal(authoredChoiceKind("ח: מזומן / ז: הון מניות", course), "entry");
+  assert.equal(authoredChoiceKind("[[T:מזומנים|1 (1)|—|1 (חובה)]]", course), "taccount");
+  assert.equal(authoredChoiceKind("מכירות ← עלות המכירות ← רווח גולמי", course), "order");
+  assert.equal(authoredChoiceKind("Actif (נכס) · augmente en חובה · solde en חובה", course), "answer");
+  // An exam list, its mock exams or a « restatement » section: a restatement.
+  assert.equal(authoredChoiceKind("The results were surprising.", { exam: "amirnet", section: "restatement" }), "restatement");
+  assert.equal(authoredChoiceKind("The results were surprising.", { exam: null, section: "restatement" }), "restatement");
+  assert.equal(authoredChoiceKind("The results were surprising."), "restatement");
+  // An exam sentence never takes a course label, even with an arrow in it.
+  assert.equal(authoredChoiceKind("A → B, then C.", { exam: "yael", section: "restatement" }), "restatement");
+  assert.equal(AUTHORED_CHOICE_EYEBROWS.entry, "Choisis la bonne écriture");
+});

@@ -261,10 +261,11 @@ test("« Listes personnalisées » is split by course", async ({ page }) => {
   });
   const courseTitles = personal.locator(".library-course-title");
   // Courses alphabetically, French collation (the bundled personal lists
-  // carry « Excel », « Maths — mechina Bar-Ilan », « Micro-économie » and
+  // carry « Comptabilité », « Excel », « Maths — mechina Bar-Ilan », « Micro-économie » and
   // « Statistiques »),
   // then the rest.
   await expect(courseTitles).toHaveText([
+    "Comptabilité",
     "Excel",
     "Maths — mechina Bar-Ilan",
     "Micro-économie",
@@ -297,6 +298,7 @@ test("« Listes personnalisées » is split by course", async ({ page }) => {
   await dialog.getByRole("button", { name: "Enregistrer" }).click();
   // Same course whatever the case: one « Physique » group, nothing left over.
   await expect(courseTitles).toHaveText([
+    "Comptabilité",
     "Excel",
     "Maths — mechina Bar-Ilan",
     "Micro-économie",
@@ -310,6 +312,7 @@ test("« Listes personnalisées » is split by course", async ({ page }) => {
   // It survives a reload.
   await page.reload();
   await expect(courseTitles).toHaveText([
+    "Comptabilité",
     "Excel",
     "Maths — mechina Bar-Ilan",
     "Micro-économie",

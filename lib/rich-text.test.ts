@@ -71,3 +71,26 @@ test("underscores inside math or code are never a cloze blank", () => {
   assert.equal(isClozeText("Le ____ de $x_i$"), true);
   assert.equal(getClozePrompt("Le __ de $x__i$"), "Le ______ de $x__i$");
 });
+
+test("a T-account token parses into its four fields, anything else stays text", async () => {
+  const { parseTAccount, hasTAccount, tAccountAlt } = await import("./rich-text.ts");
+  const source = "[[T:מזומנים|200,000 (1); 20,000 (7)|12,000 (2)|208,000 (חובה)]]";
+  assert.deepEqual(kinds(source), [["taccount", "מזומנים|200,000 (1); 20,000 (7)|12,000 (2)|208,000 (חובה)"]]);
+  assert.deepEqual(parseTAccount("מזומנים|200,000 (1); 20,000 (7)|—|220,000 (חובה)"), {
+    title: "מזומנים",
+    debit: ["200,000 (1)", "20,000 (7)"],
+    credit: [],
+    balance: "220,000 (חובה)",
+  });
+  assert.equal(hasTAccount(source), true);
+  // Three fields, no title, or no closing: plain text.
+  assert.equal(hasTAccount("[[T:מזומנים|1|2]]"), false);
+  assert.equal(hasTAccount("[[T:|1|2|3]]"), false);
+  assert.equal(hasTAccount("[[T:א|1|2|3"), false);
+  // A balance must say its side.
+  assert.equal(hasTAccount("[[T:א|1 (1)|—|1]]"), false);
+  // Its plain form says both sides and the balance.
+  const account = parseTAccount("ספקים|6,000 (2)|14,000 (7)|8,000 (זכות)")!;
+  assert.equal(plainText("[[T:ספקים|6,000 (2)|14,000 (7)|8,000 (זכות)]]"), tAccountAlt(account));
+  assert.match(tAccountAlt(account), /חובה : 6,000 \(2\) ; זכות : 14,000 \(7\) ; solde 8,000 \(זכות\)/);
+});

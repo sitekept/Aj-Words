@@ -115,6 +115,7 @@ test("the library ships its lists and nothing can change them", async ({
   // Grouped by course, like in the authoring build (French collation), and
   // with no « Autres listes »: every bundled personal list has a course.
   await expect(page.locator(".library-course-title")).toHaveText([
+    "Comptabilité",
     "Excel",
     "Maths — mechina Bar-Ilan",
     "Micro-économie",
