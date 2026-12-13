@@ -4535,7 +4535,8 @@ html[dir="rtl"] .rich-figure {
 }
 
 /* « 85 % »: the number, then the sign. */
-html[dir="rtl"] .score-ring {
+html[dir="rtl"] .score-ring,
+html[dir="rtl"] .history-score {
   direction: ltr;
 }
 
@@ -4595,9 +4596,36 @@ html[dir="rtl"] .choice-option {
   text-align: start;
 }
 
+/* One part of a joined line (components/Isolate.tsx, Hebrew version only)
+   that holds no Hebrew letter: an English sentence, a formula. Left inline, a
+   long one breaks in the middle of the right-to-left line and its last words
+   land beside the « = answer » that follows. As one box it stays in the line
+   when short and takes lines of its own, left to right, when long. */
+html[dir="rtl"] .card-isolate[dir="auto"] {
+  display: inline-block;
+  max-inline-size: 100%;
+}
+
 /* A directional icon that already has its own class turns with the text. */
 html[dir="rtl"] .exam-choice-arrow {
   transform: scaleX(-1);
+}
+
+/* The other directional icons (back and forward arrows, undo, quit) carry
+   .icon-mirror in the components. Symmetric ones (shuffle, rotate, play, the
+   speaker) never do. */
+html[dir="rtl"] .icon-mirror {
+  transform: scaleX(-1);
+}
+
+/* A number pair or a signed count is read left to right in both languages:
+   « 1 / 50 », never « 50 / 1 » (the neutral « / » between two numbers takes
+   the right-to-left direction of the line, which swaps them), and « ✗3 ». As
+   an isolate it also cannot reorder with the words around it. */
+html[dir="rtl"] .study-count,
+html[dir="rtl"] .stats-chip-count {
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 /* Hebrew typography. Nunito has no Hebrew letters: Rubik (imported in
@@ -4626,6 +4654,14 @@ html[lang="he"] .word-example {
 
 html[lang="he"] .diff-typed {
   letter-spacing: 0;
+}
+
+/* KaTeX has no Hebrew metrics: a Hebrew word inside \text{} falls back to a
+   system font. Inside the formula (left to right) its trailing geresh or
+   punctuation would be placed on the wrong side of the word; the text run is
+   its own isolate and takes the direction of its first strong letter. */
+html[dir="rtl"] .katex .text {
+  unicode-bidi: plaintext;
 }
 
 /* The faces of a flashcard are set tight for Latin headwords; Hebrew letters

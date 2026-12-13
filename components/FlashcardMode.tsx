@@ -16,6 +16,7 @@ import { MotivationToast, useMotivationToast } from "@/components/MotivationToas
 import { StatusBadge } from "@/components/StatusBadge";
 import { getClozePrompt, isClozeText } from "@/lib/cloze";
 import { useMessages } from "@/lib/i18n/context";
+import { useCardDir } from "@/lib/useCardDir";
 import type { Messages } from "@/lib/i18n/index";
 import { encouragementFor } from "@/lib/motivation";
 import { authoredChoiceFaces, authoredChoiceKind, isRestatementItem } from "@/lib/quiz-options";
@@ -119,6 +120,7 @@ export function FlashcardMode({
   onUndo
 }: FlashcardModeProps) {
   const messages = useMessages();
+  const dirOf = useCardDir();
   // Stable shuffled ID order so per-swipe store updates never reshuffle
   // mid-session; null means the list's own order.
   const [orderedIds, setOrderedIds] = useState<string[] | null>(null);
@@ -446,7 +448,7 @@ export function FlashcardMode({
             <X size={20} aria-hidden="true" />
           </IconButton>
           <div className="sr-only">
-            <p dir="auto">{list.title}</p>
+            <p dir={dirOf(list.title)}>{list.title}</p>
             <h1 id="flashcard-title">{messages.flashcards.title}</h1>
           </div>
           <span className="study-count">
@@ -493,13 +495,13 @@ export function FlashcardMode({
           <div className="flashcard-actions">
             <Button
               variant="ghost"
-              icon={<Undo2 size={18} />}
+              icon={<Undo2 size={18} className="icon-mirror" />}
               onClick={undoLastAssessment}
               disabled={!lastAction}
             >
               {messages.flashcards.undo}
             </Button>
-            <Button variant="secondary" icon={<ArrowLeft size={18} />} onClick={onBack}>
+            <Button variant="secondary" icon={<ArrowLeft size={18} className="icon-mirror" />} onClick={onBack}>
               {messages.flashcards.summary.backToList}
             </Button>
             <Button icon={<RotateCcw size={18} />} onClick={restart}>
@@ -533,7 +535,7 @@ export function FlashcardMode({
         {/* Kept for assistive technology (the h1 names the view); on screen the
             deck speaks for itself. */}
         <div className="sr-only">
-          <p dir="auto">{list.title}</p>
+          <p dir={dirOf(list.title)}>{list.title}</p>
           <h1 id="flashcard-title">{messages.flashcards.title}</h1>
         </div>
         <div className="study-meta">
@@ -642,7 +644,7 @@ export function FlashcardMode({
                   isCloze && "flashcard-cloze",
                   isRestatement && "flashcard-sentence"
                 )}
-                dir="auto"
+                dir={dirOf(frontText)}
               >
                 <RichText text={frontText} />
               </strong>
@@ -652,12 +654,12 @@ export function FlashcardMode({
               <small>{backLabel}</small>
               <strong
                 className={cx(isRestatement && "flashcard-sentence")}
-                dir="auto"
+                dir={dirOf(backText)}
               >
                 <RichText text={backText} />
               </strong>
               {(sentenceFirst || isCourseCard) && current.note ? (
-                <span className="flashcard-note" dir="auto">
+                <span className="flashcard-note" dir={dirOf(current.note)}>
                   <RichText text={current.note} />
                 </span>
               ) : null}
@@ -669,7 +671,7 @@ export function FlashcardMode({
       <div className="flashcard-actions">
         <Button
           variant="ghost"
-          icon={<Undo2 size={18} />}
+          icon={<Undo2 size={18} className="icon-mirror" />}
           onClick={undoLastAssessment}
           disabled={Boolean(exitDirection) || !lastAction}
         >

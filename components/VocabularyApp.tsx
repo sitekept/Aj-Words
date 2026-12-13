@@ -25,6 +25,7 @@ import { QuizRunner, type QuizOutcome } from "@/components/QuizRunner";
 import { ScoreScreen } from "@/components/ScoreScreen";
 import { SyncDeviceModal } from "@/components/SyncDeviceModal";
 import { TaggedText } from "@/components/TaggedText";
+import { cardDir } from "@/lib/text-direction";
 import { WordFormModal } from "@/components/WordFormModal";
 import { Button, IconButton, Modal, cx } from "@/components/ui";
 import { canEditLibrary } from "@/lib/app-mode";
@@ -1415,7 +1416,13 @@ export function VocabularyApp() {
             <p className="modal-lead">
               <TaggedText
                 text={messages.shell.resetProgress.body(resetProgressList.items.length)}
-                tags={{ 1: () => <strong dir="auto">{resetProgressList.title}</strong> }}
+                tags={{
+                  1: () => (
+                    <strong dir={cardDir(resetProgressList.title, textLocale)}>
+                      {resetProgressList.title}
+                    </strong>
+                  )
+                }}
               />
             </p>
             <p className="field-hint">{messages.shell.resetProgress.irreversible}</p>

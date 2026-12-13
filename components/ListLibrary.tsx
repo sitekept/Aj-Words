@@ -10,6 +10,7 @@ import { listSectionInfo, groupListsBySection } from "@/lib/list-sections";
 import { groupListsByCourse } from "@/lib/courses";
 import { uiLocale } from "@/lib/formatting";
 import { useLocale, useMessages } from "@/lib/i18n/context";
+import { useCardDir } from "@/lib/useCardDir";
 import type { Messages } from "@/lib/i18n";
 import type { Locale } from "@/lib/locale";
 import { getProgress } from "@/lib/vocabulary-storage";
@@ -182,6 +183,7 @@ export function ListLibrary({
   const messages = useMessages();
   const t = messages.library;
   const locale = useLocale();
+  const dirOf = useCardDir();
   const now = new Date().toISOString();
 
   // A lone « Listes personnalisées » group needs no heading: it keeps the flat
@@ -221,7 +223,7 @@ export function ListLibrary({
       >
         <ListRing items={list.items} />
         <span>
-          <strong dir="auto">{list.title}</strong>
+          <strong dir={dirOf(list.title)}>{list.title}</strong>
           <small>
             {t.card.wordCount(list.items.length)}
             {list.language ? t.card.language(list.language) : ""}
@@ -291,12 +293,12 @@ export function ListLibrary({
                 <p className="library-greeting-next">
                   <TaggedText
                     text={t.greeting.next}
-                    tags={{ 1: () => <strong dir="auto">{nextList.title}</strong> }}
+                    tags={{ 1: () => <strong dir={dirOf(nextList.title)}>{nextList.title}</strong> }}
                   />
                 </p>
                 <Button
                   className="library-greeting-button"
-                  icon={<ArrowRight size={18} />}
+                  icon={<ArrowRight size={18} className="icon-mirror" />}
                   onClick={() => onSelect(nextList.id)}
                 >
                   {t.greeting.start}
@@ -387,7 +389,7 @@ export function ListLibrary({
                       <h4
                         className="library-course-title"
                         id={courseHeadingId}
-                        dir="auto"
+                        dir={locale === "he" ? "rtl" : "auto"}
                       >
                         {course.title}
                       </h4>

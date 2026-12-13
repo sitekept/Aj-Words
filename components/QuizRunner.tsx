@@ -19,6 +19,7 @@ import {
   X
 } from "lucide-react";
 import { Mascot } from "@/components/Mascot";
+import { Isolate } from "@/components/Isolate";
 import { RichText } from "@/components/RichText";
 import { TaggedText } from "@/components/TaggedText";
 import { Button, IconButton, Modal, cx } from "@/components/ui";
@@ -58,7 +59,9 @@ import {
   type ExamSection
 } from "@/lib/exam-sections";
 import { formatExamDuration } from "@/lib/mock-exams";
-import { useMessages } from "@/lib/i18n/context";
+import { useLocale, useMessages } from "@/lib/i18n/context";
+import { arrowKeyStep } from "@/lib/text-direction";
+import { useCardDir, useFieldDir } from "@/lib/useCardDir";
 import type { Messages } from "@/lib/i18n";
 import { insertRetry, shouldQueueRetry } from "@/lib/quiz-retry";
 import { canSpeak, resolveSpeechLangs, speak } from "@/lib/speech";
@@ -512,6 +515,8 @@ export function QuizRunner({
   examPlan
 }: QuizRunnerProps) {
   const messages = useMessages();
+  const dirOf = useCardDir();
+  const fieldDirOf = useFieldDir();
   const [sessionState, setSessionState] = useState(() =>
     createInitialState(list, mode, initialSession, direction, examPlan)
   );
@@ -633,12 +638,12 @@ export function QuizRunner({
       return;
     }
 
-    const step =
-      event.key === "ArrowRight" || event.key === "ArrowDown"
-        ? 1
-        : event.key === "ArrowLeft" || event.key === "ArrowUp"
-          ? -1
-          : 0;
+    // The grid reads in the page's direction: in Hebrew its two columns are
+    // mirrored, so left and right swap (up and down never do). The group's
+    // direction, not the button's: an option is dir="auto" and may be Latin.
+    const group = event.currentTarget.parentElement;
+    const rtl = group ? getComputedStyle(group).direction === "rtl" : false;
+    const step = arrowKeyStep(event.key, rtl);
     if (!step) {
       return;
     }
@@ -650,7 +655,6 @@ export function QuizRunner({
       selectedAnswer: options[nextIndex]
     }));
 
-    const group = event.currentTarget.parentElement;
     const buttons = group?.querySelectorAll<HTMLButtonElement>("[role='radio']");
     buttons?.[nextIndex]?.focus();
   };
@@ -1176,7 +1180,7 @@ export function QuizRunner({
             className="exam-quit"
             variant="outline"
             size="sm"
-            icon={<LogOut size={16} aria-hidden="true" />}
+            icon={<LogOut size={16} aria-hidden="true" className="icon-mirror" />}
             onClick={() => setConfirmingQuit(true)}
           >
             {messages.quiz.header.quitExam}
@@ -1186,7 +1190,7 @@ export function QuizRunner({
             names are kept for assistive technology (the h1 names the view) and
             the exercise speaks for itself on screen. */}
         <div className={examPlan ? "exam-heading" : "sr-only"}>
-          <p className={examPlan ? "eyebrow" : undefined} dir="auto">
+          <p className={examPlan ? "eyebrow" : undefined} dir={dirOf(list.title)}>
             {list.title}
           </p>
           <h1 id="quiz-title">{examPlan?.title ?? messages.quiz.modeTitles[mode]}</h1>
@@ -1323,7 +1327,7 @@ export function QuizRunner({
                 current.isCloze && "cloze-prompt",
                 current.isRestatement && "restatement-prompt"
               )}
-              dir="auto"
+              dir={dirOf(current.prompt)}
             >
               <RichText text={current.prompt} />
             </h2>
@@ -1365,7 +1369,7 @@ export function QuizRunner({
                     type="button"
                     role="radio"
                     aria-checked={selected}
-                    dir="auto"
+                    dir={dirOf(option)}
                     tabIndex={isTabStop ? 0 : -1}
                     className={cx(
                       "choice-option",
@@ -1399,6 +1403,7 @@ export function QuizRunner({
               <span>{messages.quiz.answerField}</span>
               <input
                 id="written-answer"
+                dir={fieldDirOf(typedAnswer)}
                 value={typedAnswer}
                 disabled={answered}
                 autoComplete="off"
@@ -1431,7 +1436,13 @@ export function QuizRunner({
                   ) : (
                     <TaggedText
                       text={messages.quiz.verdict.answerIs}
-                      tags={{ 1: () => <RichText text={feedback.correctAnswer} /> }}
+                      tags={{
+                        1: () => (
+                          <Isolate text={feedback.correctAnswer}>
+                            <RichText text={feedback.correctAnswer} />
+                          </Isolate>
+                        )
+                      }}
                     />
                   )}
                 </span>
@@ -1562,6 +1573,7 @@ const wordDiffLabel = (entry: WordDiff, messages: Messages): string => {
 // Hebrew answer reads right to left.
 function AnswerWordDiff({ entries }: { entries: WordDiff[] }) {
   const messages = useMessages();
+  const locale = useLocale();
 
   return (
     <p className="answer-diff" dir="auto">
@@ -1619,7 +1631,9 @@ function AnswerWordDiff({ entries }: { entries: WordDiff[] }) {
           }
         })}
       </span>
-      <span className="sr-only" dir="ltr">
+      {/* The sentence is in the interface's language: Hebrew reads right to
+          left. */}
+      <span className="sr-only" dir={locale === "he" ? "rtl" : "ltr"}>
         {messages.quiz.diff.spoken(entries.map((entry) => wordDiffLabel(entry, messages)))}
       </span>
     </p>

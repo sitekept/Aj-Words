@@ -9,14 +9,15 @@
 // - Plain text is a string; a text with a plural or a variable is a function
 //   taking its values (`listCount: (n: number) => …`). French plural: `n <= 1`
 //   is singular (zero included). Hebrew picks its own forms in its function.
-// - A Hebrew screen file that re-exports the French object
-//   (`export { quiz } from "../fr/quiz.ts"`) is « pending »: the Hebrew
-//   version shows French there until phase 3 translates it (`pendingScreens`).
+// - Every Hebrew screen is translated. A Hebrew file that re-exported the
+//   French object (`export { quiz } from "../fr/quiz.ts"`) would be
+//   « pending » and show French: `pendingScreens` lists such screens and
+//   lib/i18n-parity.test.ts requires that list to be empty.
 // - Pure data, no React: pure modules take `messages: Messages = MESSAGES.fr`
 //   as their last parameter. React components read them with `useMessages()`
 //   (lib/i18n/context.ts), provided by VocabularyApp.
-// - Every screen is registered here, once: the phase-2 tasks fill their own
-//   files and never edit this one.
+// - Every screen is registered here, once; a new screen adds its two files
+//   and its two lines below.
 // - Relative imports with `.ts`, like the rest of lib/: `node --test` runs it.
 
 import type { Locale } from "../locale.ts";

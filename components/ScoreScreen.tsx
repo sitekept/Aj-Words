@@ -11,11 +11,13 @@ import {
   XCircle
 } from "lucide-react";
 import { Confetti } from "@/components/Confetti";
+import { Isolate } from "@/components/Isolate";
 import { RichText } from "@/components/RichText";
 import { Button, IconButton } from "@/components/ui";
 import { useMessages } from "@/lib/i18n/context";
 import type { Messages } from "@/lib/i18n/index";
 import { encouragementFor } from "@/lib/motivation";
+import { useCardDir } from "@/lib/useCardDir";
 import type { QuizAttempt, QuizMode, VocabularyItem, WordList } from "@/types/vocabulary";
 
 interface ScoreScreenProps {
@@ -60,7 +62,9 @@ function WordSeries({ items }: { items: VocabularyItem[] }) {
       {items.map((item, index) => (
         <Fragment key={item.id}>
           {index > 0 ? ", " : null}
-          <RichText text={item.word} />
+          <Isolate text={item.word}>
+            <RichText text={item.word} />
+          </Isolate>
         </Fragment>
       ))}
     </>
@@ -81,9 +85,11 @@ function AnswerLabel({ attempt }: { attempt: QuizAttempt }) {
   const messages = useMessages();
   const label = answerLabel(attempt, messages);
   return attempt.questionType === "choice" && attempt.userAnswer && !attempt.dontKnow ? (
-    <RichText text={label} />
+    <Isolate text={label}>
+      <RichText text={label} />
+    </Isolate>
   ) : (
-    <>{label}</>
+    <Isolate text={label}>{label}</Isolate>
   );
 }
 
@@ -101,6 +107,7 @@ export function ScoreScreen({
   masteredAtStart = null
 }: ScoreScreenProps) {
   const messages = useMessages();
+  const dirOf = useCardDir();
   const correct = attempts.filter((attempt) => attempt.isCorrect);
   const mistakes = attempts.filter((attempt) => !attempt.isCorrect);
   // In an exam series an unanswered question is a lost point, as on the day.
@@ -284,7 +291,7 @@ export function ScoreScreen({
         </Button>
         {/* The ✕ above does the same, but a labelled way out is easier to find
             at the end of a run. */}
-        <Button icon={<ArrowLeft size={18} />} variant="ghost" onClick={onBack}>
+        <Button icon={<ArrowLeft size={18} className="icon-mirror" />} variant="ghost" onClick={onBack}>
           {isMockExam ? messages.score.backToLists : messages.score.backToList}
         </Button>
       </div>
@@ -333,10 +340,10 @@ export function ScoreScreen({
             <ul className="result-list">
               {correct.map((attempt) => (
                 <li key={`${attempt.itemId}-${attempt.prompt}-correct`}>
-                  <strong dir="auto">
+                  <strong dir={dirOf(attempt.prompt)}>
                     <RichText text={attempt.prompt} />
                   </strong>
-                  <span dir="auto">
+                  <span dir={dirOf(attempt.correctAnswer)}>
                     <RichText text={attempt.correctAnswer} />
                   </span>
                 </li>
@@ -355,12 +362,18 @@ export function ScoreScreen({
             <ul className="result-list">
               {mistakes.map((attempt) => (
                 <li key={`${attempt.itemId}-${attempt.prompt}-wrong`}>
-                  <strong dir="auto">
+                  <strong dir={dirOf(attempt.prompt)}>
                     <RichText text={attempt.prompt} />
                   </strong>
-                  <span dir="auto">
+                  <span
+                    dir={dirOf(
+                      `${answerLabel(attempt, messages)} ${attempt.correctAnswer}`
+                    )}
+                  >
                     <AnswerLabel attempt={attempt} /> /{" "}
-                    <RichText text={attempt.correctAnswer} />
+                    <Isolate text={attempt.correctAnswer}>
+                      <RichText text={attempt.correctAnswer} />
+                    </Isolate>
                   </span>
                 </li>
               ))}
@@ -384,7 +397,7 @@ export function ScoreScreen({
               <div className="attempt-top">
                 <div>
                   <small>{messages.score.questionTypeLabels[attempt.questionType]}</small>
-                  <strong dir="auto">
+                  <strong dir={dirOf(attempt.prompt)}>
                     <RichText text={attempt.prompt} />
                   </strong>
                 </div>
@@ -398,13 +411,13 @@ export function ScoreScreen({
               <dl className="attempt-answers">
                 <div>
                   <dt>{messages.score.yourAnswer}</dt>
-                  <dd dir="auto">
+                  <dd dir={dirOf(answerLabel(attempt, messages))}>
                     <AnswerLabel attempt={attempt} />
                   </dd>
                 </div>
                 <div>
                   <dt>{messages.score.rightAnswer}</dt>
-                  <dd dir="auto">
+                  <dd dir={dirOf(attempt.correctAnswer)}>
                     <RichText text={attempt.correctAnswer} />
                   </dd>
                 </div>
@@ -413,9 +426,14 @@ export function ScoreScreen({
                 <p className="correction">
                   {messages.score.correction}{" "}
                   <strong>
-                    <RichText text={attempt.prompt} />
+                    <Isolate text={attempt.prompt}>
+                      <RichText text={attempt.prompt} />
+                    </Isolate>
                   </strong>{" "}
-                  = <RichText text={attempt.correctAnswer} />
+                  ={" "}
+                  <Isolate text={attempt.correctAnswer}>
+                    <RichText text={attempt.correctAnswer} />
+                  </Isolate>
                 </p>
               ) : null}
             </li>
@@ -429,7 +447,13 @@ export function ScoreScreen({
           <div className="review-chips">
             {reviewWords.map((item) => (
               <span key={item.id}>
-                <RichText text={item.word} /> / <RichText text={item.translation} />
+                <Isolate text={item.word}>
+                  <RichText text={item.word} />
+                </Isolate>{" "}
+                /{" "}
+                <Isolate text={item.translation}>
+                  <RichText text={item.translation} />
+                </Isolate>
               </span>
             ))}
           </div>

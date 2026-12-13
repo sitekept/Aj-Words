@@ -3,6 +3,7 @@ import { RichText } from "@/components/RichText";
 import { Button } from "@/components/ui";
 import { uiLocale } from "@/lib/formatting";
 import { useLocale, useMessages } from "@/lib/i18n/context";
+import { useCardDir } from "@/lib/useCardDir";
 import type { Locale } from "@/lib/locale";
 import { dueByDay, hardestWords, sessionSuccessSeries } from "@/lib/stats";
 import type { TestHistoryEntry, VocabularyItem } from "@/types/vocabulary";
@@ -25,6 +26,7 @@ export function TestHistory({ entries, items, onReview }: TestHistoryProps) {
   const messages = useMessages();
   const t = messages.history;
   const locale = useLocale();
+  const dirOf = useCardDir();
   const latestEntries = entries.slice(0, 8);
 
   // Compact stats over the full history/list (charts are pure CSS; the data
@@ -84,7 +86,7 @@ export function TestHistory({ entries, items, onReview }: TestHistoryProps) {
               <ul className="stats-chip-list" aria-label={t.hardestList}>
                 {hardest.map(({ item, wrongCount }) => (
                   <li className="stats-chip" key={item.id}>
-                    <span dir="auto">
+                    <span dir={dirOf(item.word)}>
                       <RichText text={item.word} />
                     </span>
                     <span

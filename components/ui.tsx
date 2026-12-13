@@ -9,6 +9,7 @@ import {
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { useMessages } from "@/lib/i18n/context";
+import { useFieldDir } from "@/lib/useCardDir";
 
 export const cx = (...classes: Array<string | false | null | undefined>) =>
   classes.filter(Boolean).join(" ");
@@ -262,6 +263,7 @@ export function TextField({
   suggestions,
   onChange
 }: TextFieldProps) {
+  const fieldDirOf = useFieldDir();
   const descriptionId = error || hint ? `${id}-description` : undefined;
   const suggestionsId =
     !multiline && suggestions?.length ? `${id}-suggestions` : undefined;
@@ -275,6 +277,7 @@ export function TextField({
       {multiline ? (
         <textarea
           id={id}
+          dir={fieldDirOf(value)}
           value={value}
           placeholder={placeholder}
           required={required}
@@ -286,6 +289,7 @@ export function TextField({
       ) : (
         <input
           id={id}
+          dir={fieldDirOf(value)}
           value={value}
           placeholder={placeholder}
           required={required}

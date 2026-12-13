@@ -25,7 +25,8 @@ import { getProgress } from "@/lib/vocabulary-storage";
 import { examPaceFor } from "@/lib/exams";
 import { authoredChoiceKind, isRestatementItem, listSupportsChoice } from "@/lib/quiz-options";
 import { hasRichMarkup, plainText } from "@/lib/rich-text";
-import { useMessages } from "@/lib/i18n/context";
+import { useLocale, useMessages } from "@/lib/i18n/context";
+import { useCardDir, useFieldDir } from "@/lib/useCardDir";
 import { tagLabel } from "@/lib/tag-labels";
 import { RichText } from "@/components/RichText";
 import { canSpeak, resolveSpeechLangs, speak } from "@/lib/speech";
@@ -87,6 +88,9 @@ export function ListDetail({
 }: ListDetailProps) {
   const messages = useMessages();
   const t = messages.listDetail;
+  const locale = useLocale();
+  const dirOf = useCardDir();
+  const fieldDirOf = useFieldDir();
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
 
@@ -183,7 +187,7 @@ export function ListDetail({
   return (
     <section className="detail" aria-labelledby="detail-title">
       <div className="mobile-back">
-        <Button variant="ghost" size="sm" icon={<ArrowLeft size={17} />} onClick={onBack}>
+        <Button variant="ghost" size="sm" icon={<ArrowLeft size={17} className="icon-mirror" />} onClick={onBack}>
           {t.back}
         </Button>
       </div>
@@ -192,7 +196,9 @@ export function ListDetail({
         <DetailRing items={list.items} />
         <div className="detail-title">
           <p className="eyebrow">{list.language || t.defaultLanguage}</p>
-          <h1 id="detail-title">{list.title}</h1>
+          <h1 id="detail-title" dir={locale === "he" ? dirOf(list.title) : undefined}>
+            {list.title}
+          </h1>
         </div>
         <div className="header-actions">
           {hasWords ? (
@@ -399,6 +405,7 @@ export function ListDetail({
           <>
             <input
               type="search"
+              dir={fieldDirOf(query)}
               aria-label={t.words.search}
               placeholder={t.words.search}
               value={query}
@@ -434,25 +441,25 @@ export function ListDetail({
                       <div className="word-copy">
                         <div className="word-pair">
                           <div className="word-side">
-                            <strong dir="auto">
+                            <strong dir={dirOf(item.word)}>
                               <RichText text={item.word} />
                             </strong>
                             {speakButton(item.word, speechLangs.word)}
                           </div>
                           <div className="word-side">
-                            <span dir="auto">
+                            <span dir={dirOf(item.translation)}>
                               <RichText text={item.translation} />
                             </span>
                             {speakButton(item.translation, speechLangs.translation)}
                           </div>
                         </div>
                         {item.note ? (
-                          <p className="muted word-note" dir="auto">
+                          <p className="muted word-note" dir={dirOf(item.note)}>
                             <RichText text={item.note} />
                           </p>
                         ) : null}
                         {item.example ? (
-                          <p className="muted word-note word-example" dir="auto">
+                          <p className="muted word-note word-example" dir={dirOf(item.example)}>
                             <RichText text={item.example} />
                           </p>
                         ) : null}
