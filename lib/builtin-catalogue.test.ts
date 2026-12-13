@@ -17,9 +17,9 @@ import {
   isListVisibleIn
 } from "./builtin-vocabulary.ts";
 
-// The bundled lists in two languages (lib/builtin-catalogue.ts). The real
-// bundle has no Hebrew yet, so the resolution is proved on a small fixture
-// catalogue whose Hebrew really differs from its French.
+// The bundled lists in two languages (lib/builtin-catalogue.ts). The
+// resolution is proved on a small fixture catalogue, so that it does not move
+// with the content; the last two tests look at the real bundle.
 
 const FIXTURE: BuiltinVocabularyEntry[] = [
   {
@@ -281,14 +281,63 @@ test("the real bundle: every list in both languages, French by default", () => {
     builtinListsFor("he").map((list) => list.id),
     builtinLists.map((list) => list.id)
   );
-  // No Hebrew yet: the Hebrew set is the French content, and YAEL is there.
+  // YAEL teaches Hebrew to those who do not speak it: it has no Hebrew
+  // version, so its Hebrew self is its French self and the Hebrew library
+  // hides it.
   assert.deepEqual(getBuiltinList("yael-mots-v2", "he"), getBuiltinList("yael-mots-v2"));
   assert.equal(getBuiltinList("yael-mots-v2"), getBuiltinList("yael-mots-v2", "fr"));
   assert.equal(isBuiltinListId("yael-mots-v2"), true);
   assert.equal(isBuiltinListId("not-a-list"), false);
-  // Hidden in Hebrew until it has a Hebrew version; a local list never is.
   assert.equal(isListVisibleIn({ id: "yael-mots-v2" }, "fr"), true);
   assert.equal(isListVisibleIn({ id: "yael-mots-v2" }, "he"), false);
-  assert.equal(isListVisibleIn({ id: "amirnet-mots-01-v2" }, "he"), false);
+  // AMIRNET and the course lists have one; a local list is always shown.
+  assert.equal(isListVisibleIn({ id: "amirnet-mots-01-v2" }, "he"), true);
   assert.equal(isListVisibleIn({ id: "some-local-list" }, "he"), true);
+});
+
+test("the real bundle: the Hebrew library is AMIRNET and the courses", () => {
+  const hebrew = builtinListsFor("he");
+  const shown = hebrew.filter((list) => isListVisibleIn(list, "he"));
+  const hidden = hebrew.filter((list) => !isListVisibleIn(list, "he"));
+
+  assert.equal(shown.length, 37);
+  assert.equal(shown.filter((list) => list.exam === "amirnet").length, 9);
+  assert.equal(shown.filter((list) => list.exam === undefined).length, 28);
+  // An exam is shown whole or not at all: the mock exams draw from every list.
+  assert.equal(shown.some((list) => list.exam === "yael"), false);
+  assert.deepEqual(
+    hidden.map((list) => list.id).sort(),
+    [
+      "yael-completion-01-v2",
+      "yael-completion-02-v2",
+      "yael-milot-kishur-v2",
+      "yael-mots-ilan-berenstein",
+      "yael-mots-v2",
+      "yael-nisuach-01-v2",
+      "yael-nisuach-02-v2",
+      "yael-verbes-v2"
+    ]
+  );
+
+  // The same cards under the same ids — progress is stored by id, so it
+  // follows the learner from one language to the other — with another answer.
+  const french = getBuiltinList("amirnet-mots-01-v2", "fr")!;
+  const inHebrew = getBuiltinList("amirnet-mots-01-v2", "he")!;
+  assert.equal(inHebrew.title, "אמירנט — מילים 1");
+  assert.deepEqual(
+    inHebrew.items.map((item) => item.id),
+    french.items.map((item) => item.id)
+  );
+  assert.deepEqual(
+    inHebrew.items.map((item) => item.word),
+    french.items.map((item) => item.word)
+  );
+  assert.equal(
+    inHebrew.items.every((item, index) => item.translation !== french.items[index].translation),
+    true
+  );
+  assert.equal(
+    inHebrew.items.every((item) => /[\u0590-\u05ff]/.test(item.translation)),
+    true
+  );
 });

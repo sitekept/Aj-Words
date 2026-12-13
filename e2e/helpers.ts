@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { expect, type Page } from "@playwright/test";
 
 export interface WordPair {
@@ -147,3 +149,30 @@ export const nextQuestion = async (page: Page, last = false) => {
 };
 
 export const feedback = (page: Page) => page.locator(".answer-feedback");
+
+interface BundleEntry {
+  exam: string | null;
+  he?: { title?: string };
+}
+
+/**
+ * The titles the Hebrew library must show, read from the bundle itself
+ * (lib/builtin-vocabulary-data.json): the lists that have a Hebrew version,
+ * AMIRNET's apart from the course lists (« Listes personnalisées »). The
+ * lists without one (YAEL, and `yael-mots-ilan-berenstein`) are hidden in
+ * Hebrew, so they are not here. Comparing the screen to these catches a
+ * French title or a hidden list showing up in Hebrew without hard-coding 37
+ * titles; the specs also fix the counts, so the bundle cannot shrink unseen.
+ */
+export const hebrewBundleTitles = () => {
+  const entries = JSON.parse(
+    readFileSync(path.join(process.cwd(), "lib", "builtin-vocabulary-data.json"), "utf8")
+  ) as BundleEntry[];
+  const titlesOf = (isShown: (entry: BundleEntry) => boolean) =>
+    entries.flatMap((entry) => (isShown(entry) && entry.he?.title ? [entry.he.title] : []));
+
+  return {
+    amirnet: titlesOf((entry) => entry.exam === "amirnet"),
+    personal: titlesOf((entry) => entry.exam === null)
+  };
+};
