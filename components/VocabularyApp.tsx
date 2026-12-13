@@ -24,10 +24,11 @@ import { LIBRARY_HEADING_ID, ListLibrary, type MockExamCard } from "@/components
 import { QuizRunner, type QuizOutcome } from "@/components/QuizRunner";
 import { ScoreScreen } from "@/components/ScoreScreen";
 import { SyncDeviceModal } from "@/components/SyncDeviceModal";
+import { TaggedText } from "@/components/TaggedText";
 import { WordFormModal } from "@/components/WordFormModal";
 import { Button, IconButton, Modal, cx } from "@/components/ui";
 import { canEditLibrary } from "@/lib/app-mode";
-import { useCloudSync, type CloudSyncStatus } from "@/lib/useCloudSync";
+import { useCloudSync } from "@/lib/useCloudSync";
 import { APP_BUILD_LABEL, buildFeedbackUrl } from "@/lib/app-version";
 import {
   libraryChoiceOf,
@@ -46,7 +47,7 @@ import {
   writeLocale,
   type Locale
 } from "@/lib/locale";
-import { EXAMS, isExamId, type ExamId } from "@/lib/exams";
+import { examLabel, isExamId, type ExamId } from "@/lib/exams";
 import {
   MOCK_EXAM_RUNS,
   buildMockExam,
@@ -86,12 +87,6 @@ import type {
   WordList
 } from "@/types/vocabulary";
 
-const THEME_LABELS: Record<ThemePreference, string> = {
-  system: "système",
-  light: "clair",
-  dark: "sombre"
-};
-
 type AppView =
   | "home"
   | "list"
@@ -108,17 +103,6 @@ type TransferNotice = {
   tone: "success" | "error";
   message: string;
 } | null;
-
-// The raw CloudSyncStatus values leaked into the UI through the Sync button's
-// tooltip ("Sync status: synced"). Keys stay as the type defines them; only the
-// displayed wording is translated.
-const SYNC_STATUS_LABELS: Record<CloudSyncStatus, string> = {
-  disabled: "désactivée",
-  connecting: "connexion…",
-  syncing: "en cours…",
-  synced: "à jour",
-  error: "échec"
-};
 
 const UI_STATE_KEY = "ajwords.v1.ui";
 const FLASHCARD_STATE_KEY = "ajwords.v1.flashcards";
@@ -276,6 +260,11 @@ export function VocabularyApp() {
   const [pickingLocale, setPickingLocale] = useState(false);
   // A change of language waiting for confirmation: an exercise is in progress.
   const [localeToConfirm, setLocaleToConfirm] = useState<Locale | null>(null);
+  // VocabularyApp provides the texts, so it reads them itself rather than
+  // through useMessages(); the components below read them from the provider.
+  const messages = messagesFor(locale);
+  // The language for what the dictionary does not carry (sorting, Intl).
+  const textLocale = locale ?? DEFAULT_LOCALE;
   const store = useVocabularyStore(locale);
   const cloudSync = useCloudSync(store);
   const [syncModalOpen, setSyncModalOpen] = useState(false);
@@ -353,8 +342,8 @@ export function VocabularyApp() {
     [visibleLists]
   );
   const courseSuggestions = useMemo(
-    () => listCourses(personalLists),
-    [personalLists]
+    () => listCourses(personalLists, textLocale),
+    [personalLists, textLocale]
   );
   const storedSelectedList = selectedListId
     ? store.listMap.get(selectedListId) ?? null
@@ -411,19 +400,19 @@ export function VocabularyApp() {
   const activeMock = useMemo(
     () =>
       mockRun
-        ? buildMockExam(mockRun.exam, bundledLists, mockRun.run)
+        ? buildMockExam(mockRun.exam, bundledLists, mockRun.run, messages)
         : null,
-    [mockRun, bundledLists]
+    [mockRun, bundledLists, messages]
   );
   const examMocks = useMemo(
     () =>
       examId
         ? MOCK_EXAM_RUNS.flatMap((run) => {
-            const mock = buildMockExam(examId, bundledLists, run);
+            const mock = buildMockExam(examId, bundledLists, run, messages);
             return mock ? [mock] : [];
           })
         : [],
-    [examId, bundledLists]
+    [examId, bundledLists, messages]
   );
   const mockCards: MockExamCard[] = examMocks.map((mock) => {
     const session = readQuizSession(mock.id, "exam");
@@ -432,7 +421,7 @@ export function VocabularyApp() {
       run: mock.run,
       title: mock.title,
       questionCount: mock.list.items.length,
-      duration: formatExamDuration(mock.totalSeconds),
+      duration: formatExamDuration(mock.totalSeconds, messages),
       // Started and not finished. A run whose clock ran out while away still
       // reads « En cours » until opened, which shows its score at once.
       inProgress: Boolean(session?.deadline),
@@ -529,10 +518,14 @@ export function VocabularyApp() {
   }, []);
 
   useEffect(() => {
-    setFeedbackUrl(buildFeedbackUrl());
     setMockResults(readMockResults());
     setThemePreference(readThemePreference());
   }, []);
+
+  // The report's subject and body are in the language of the interface.
+  useEffect(() => {
+    setFeedbackUrl(buildFeedbackUrl(messages));
+  }, [messages]);
 
   // The inline script already applied the stored theme before the first
   // paint; this keeps it in step with the button and, on « Système », with
@@ -724,13 +717,12 @@ export function VocabularyApp() {
     if (isPublicListId(listId)) {
       setTransferNotice({
         tone: "error",
-        message:
-          "Les listes partagées restent disponibles pour tout le monde. Modifie-la ou ajoute un mot pour en créer ta copie locale."
+        message: messages.shell.sharedListsKept
       });
       return;
     }
 
-    if (window.confirm(`Supprimer « ${list.title} » et tous ses mots ?`)) {
+    if (window.confirm(messages.shell.deleteListConfirm(list.title))) {
       const result = store.deleteList(listId);
       if (result.deleted && selectedListId === listId) {
         goHome();
@@ -749,7 +741,8 @@ export function VocabularyApp() {
     // being edited is left out, so fixing the case of its own course works.
     const course = resolveCourse(
       input.course,
-      listCourses(personalLists.filter((list) => list.id !== editedId))
+      listCourses(personalLists.filter((list) => list.id !== editedId), textLocale),
+      textLocale
     );
     input = { ...input, course };
 
@@ -759,7 +752,7 @@ export function VocabularyApp() {
         showList(result.listId);
         setTransferNotice({
           tone: "success",
-          message: "Une copie locale a été créée pour tes modifications."
+          message: messages.shell.localCopyCreated
         });
       }
       setListFormState(null);
@@ -802,7 +795,7 @@ export function VocabularyApp() {
       showList(result.listId);
       setTransferNotice({
         tone: "success",
-        message: "Une copie locale a été créée pour tes modifications."
+        message: messages.shell.localCopyCreated
       });
     }
 
@@ -877,12 +870,11 @@ export function VocabularyApp() {
       showList(result.listId);
       setTransferNotice({
         tone: "success",
-        message: "Une copie locale a été créée pour tes modifications."
+        message: messages.shell.localCopyCreated
       });
     }
   };
 
-  const messages = messagesFor(locale);
   // On a first choice there is no language yet: the question is asked in the
   // language being chosen.
   const confirmMessages = messagesFor(locale ?? localeToConfirm);
@@ -934,10 +926,10 @@ export function VocabularyApp() {
 
   const appFooter = (
     <footer className="app-footer">
-      <span>Version {APP_BUILD_LABEL}</span>
+      <span>{messages.shell.version(APP_BUILD_LABEL)}</span>
       {feedbackUrl ? (
         <a href={feedbackUrl}>
-          <MessageSquare size={14} aria-hidden="true" /> Donner mon avis
+          <MessageSquare size={14} aria-hidden="true" /> {messages.shell.feedback}
         </a>
       ) : null}
     </footer>
@@ -946,7 +938,7 @@ export function VocabularyApp() {
   const appShell = (
     <div className={inExercise ? "app-shell app-shell-exercise" : "app-shell"}>
       <a className="skip-link" href="#workspace">
-        Aller au contenu
+        {messages.shell.skipLink}
       </a>
       {inExercise ? (
         <header className="exercise-topbar">
@@ -956,7 +948,7 @@ export function VocabularyApp() {
         <header className="app-topbar">
           <button type="button" className="brand-button" onClick={goHome}>
             <BrandLogo />
-            <strong>Mila</strong>
+            <strong>{messages.shell.brand}</strong>
           </button>
           <div className="topbar-actions">
             {/* Not in an exercise: the exercise topbar holds only the logo. */}
@@ -969,7 +961,7 @@ export function VocabularyApp() {
             </IconButton>
             <IconButton
               className="theme-toggle"
-              label={`Thème : ${THEME_LABELS[themePreference]} (changer)`}
+              label={messages.shell.themeToggle(messages.shell.themeLabels[themePreference])}
               onClick={cycleTheme}
             >
               {themePreference === "dark" ? (
@@ -981,7 +973,7 @@ export function VocabularyApp() {
               )}
             </IconButton>
             <Button variant="ghost" size="sm" icon={<Home size={17} />} onClick={goHome}>
-              Accueil
+              {messages.shell.home}
             </Button>
             {cloudSync.cloudEnabled ? (
               <Button
@@ -990,9 +982,9 @@ export function VocabularyApp() {
                 size="sm"
                 icon={<Smartphone size={17} />}
                 onClick={() => setSyncModalOpen(true)}
-                title={`Synchronisation : ${SYNC_STATUS_LABELS[cloudSync.status]}`}
+                title={messages.shell.syncTitle(messages.shell.syncStatusLabels[cloudSync.status])}
               >
-                <span className="topbar-action-label">Synchroniser</span>
+                <span className="topbar-action-label">{messages.shell.syncButton}</span>
               </Button>
             ) : null}
             {canEditLibrary ? (
@@ -1002,7 +994,7 @@ export function VocabularyApp() {
                 icon={<Plus size={17} />}
                 onClick={() => setListFormState({ mode: "create" })}
               >
-                <span className="topbar-new-label">Nouvelle liste</span>
+                <span className="topbar-new-label">{messages.shell.newList}</span>
               </Button>
             ) : null}
           </div>
@@ -1076,10 +1068,8 @@ export function VocabularyApp() {
             {!hasWorkspaceSelection ? (
               <section className="welcome-panel" aria-labelledby="welcome-title">
                 <div className="welcome-copy">
-                  <p className="eyebrow">Mila</p>
-                  <h1 id="welcome-title">
-                    Apprends tes mots avec rythme et concentration
-                  </h1>
+                  <p className="eyebrow">{messages.shell.brand}</p>
+                  <h1 id="welcome-title">{messages.shell.welcomeTitle}</h1>
                   {/* The welcome panel is the one place a creation path survived
                       the curated-library lockdown: the topbar button was gated,
                       this one was not, and it shipped live to production. It is
@@ -1088,8 +1078,8 @@ export function VocabularyApp() {
                       to a tester who cannot is the same hollow offer. */}
                   <p>
                     {canEditLibrary
-                      ? "Crée tes listes de vocabulaire, révise-les en cartes mémo et teste ta mémoire. Tout reste sur ton appareil."
-                      : "Choisis une liste, révise-la en cartes mémo et teste ta mémoire. Tout reste sur ton appareil."}
+                      ? messages.shell.welcomeIntroEditable
+                      : messages.shell.welcomeIntroCurated}
                   </p>
                   <div className="welcome-actions">
                     {canEditLibrary ? (
@@ -1097,27 +1087,27 @@ export function VocabularyApp() {
                         icon={<Plus size={18} />}
                         onClick={() => setListFormState({ mode: "create" })}
                       >
-                        Créer une liste
+                        {messages.shell.createList}
                       </Button>
                     ) : null}
                     <span className="welcome-metric">
-                      <strong>{libraryLists.length}</strong>
-                      {canEditLibrary
-                        ? libraryLists.length <= 1
-                          ? " liste enregistrée"
-                          : " listes enregistrées"
-                        : libraryLists.length <= 1
-                          ? " liste disponible"
-                          : " listes disponibles"}
+                      <TaggedText
+                        text={
+                          canEditLibrary
+                            ? messages.shell.listsStored(libraryLists.length)
+                            : messages.shell.listsAvailable(libraryLists.length)
+                        }
+                        tags={{ 1: (count) => <strong>{count}</strong> }}
+                      />
                     </span>
                   </div>
                   <InstallAppGuide />
                 </div>
                 <div className="mila-scene" aria-hidden="true">
                   <Mascot size={180} />
-                  <span className="mila-scene-bubble mila-scene-bubble-a">however</span>
-                  <span className="mila-scene-bubble mila-scene-bubble-b">לכן</span>
-                  <span className="mila-scene-bubble mila-scene-bubble-c">pénurie</span>
+                  <span className="mila-scene-bubble mila-scene-bubble-a">{messages.shell.sceneBubbles.a}</span>
+                  <span className="mila-scene-bubble mila-scene-bubble-b">{messages.shell.sceneBubbles.b}</span>
+                  <span className="mila-scene-bubble mila-scene-bubble-c">{messages.shell.sceneBubbles.c}</span>
                 </div>
               </section>
             ) : null}
@@ -1125,7 +1115,7 @@ export function VocabularyApp() {
             {hasSelectedList && !selectedList ? (
               <section className="detail" aria-labelledby="list-loading-title">
                 <div className="empty-state">
-                  <h2 id="list-loading-title">Chargement de la liste</h2>
+                  <h2 id="list-loading-title">{messages.shell.listLoading}</h2>
                 </div>
               </section>
             ) : null}
@@ -1253,7 +1243,10 @@ export function VocabularyApp() {
 
             {activeMock && view === "score" ? (
               <ScoreScreen
-                mockTitle={`${EXAMS[activeMock.exam].label} · ${activeMock.title}`}
+                mockTitle={messages.shell.mockScoreTitle(
+                  examLabel(activeMock.exam, messages),
+                  activeMock.title
+                )}
                 list={activeMock.list}
                 mode="exam"
                 attempts={quizAttempts}
@@ -1329,15 +1322,24 @@ export function VocabularyApp() {
 
       <Modal
         open={Boolean(confirmingMock)}
-        title={confirmingMock ? `${confirmingMock.title} — ${EXAMS[confirmingMock.exam].label}` : ""}
+        title={
+          confirmingMock
+            ? messages.shell.mockRules.title(
+                confirmingMock.title,
+                examLabel(confirmingMock.exam, messages)
+              )
+            : ""
+        }
         onClose={() => setMockToConfirm(null)}
         footer={
           <>
             <Button variant="ghost" onClick={() => setMockToConfirm(null)}>
-              Annuler
+              {messages.shell.mockRules.cancel}
             </Button>
             <Button onClick={() => mockToConfirm && startMock(mockToConfirm)}>
-              {confirmingCard?.inProgress ? "Reprendre l’examen" : "Commencer l’examen"}
+              {confirmingCard?.inProgress
+                ? messages.shell.mockRules.resume
+                : messages.shell.mockRules.start}
             </Button>
           </>
         }
@@ -1345,49 +1347,36 @@ export function VocabularyApp() {
         {confirmingMock && confirmingCard ? (
           <div className="mock-rules">
             <p className="mock-rules-summary">
-              <strong>
-                {confirmingCard.questionCount}{" "}
-                {confirmingCard.questionCount <= 1 ? "question" : "questions"}
-              </strong>{" "}
-              · <strong>{confirmingCard.duration}</strong>
+              <TaggedText
+                text={messages.shell.mockRules.summary(
+                  confirmingCard.questionCount,
+                  confirmingCard.duration
+                )}
+                tags={{
+                  1: (text) => <strong>{text}</strong>,
+                  2: (text) => <strong>{text}</strong>
+                }}
+              />
             </p>
             <ul>
-              <li>
-                Comme le jour de l’examen&nbsp;: une seule réponse par question,
-                pas de retour en arrière, et la correction à la fin.
-              </li>
+              <li>{messages.shell.mockRules.asOnTheDay}</li>
               {confirmingMock.sections.length > 1 ? (
                 <li>
-                  {confirmingMock.sections.length}{" "}parties, chacune avec son
-                  propre chrono&nbsp;:{" "}
-                  {confirmingMock.sections
-                    .map(
-                      (section) =>
-                        `${section.label.toLowerCase()} (${section.count} en ${formatExamDuration(section.seconds)})`
-                    )
-                    .join(", ")}
-                  . Le temps restant d’une partie n’est pas reporté.
+                  {messages.shell.mockRules.parts(
+                    confirmingMock.sections.map((section) => ({
+                      label: section.label,
+                      count: section.count,
+                      duration: formatExamDuration(section.seconds, messages)
+                    }))
+                  )}
                 </li>
               ) : null}
-              <li>
-                Une question sans réponse à la fin du chrono compte comme
-                fausse. Le chrono continue de tourner si l’app se ferme.
-              </li>
-              <li>
-                Tu peux mettre l’examen en pause (la question est alors
-                cachée) ou l’arrêter&nbsp;: tes réponses sont corrigées, le reste
-                compte comme non répondu.
-              </li>
+              <li>{messages.shell.mockRules.unanswered}</li>
+              <li>{messages.shell.mockRules.pauseOrStop}</li>
               {confirmingMock.run === "complet" ? (
-                <li>
-                  Toutes les cartes de l’examen, au rythme officiel de chaque
-                  partie. Tes réponses comptent dans la progression de chaque liste.
-                </li>
+                <li>{messages.shell.mockRules.fullExam}</li>
               ) : (
-                <li>
-                  Uniquement des questions au format officiel. Tes réponses
-                  comptent dans la progression de leurs listes.
-                </li>
+                <li>{messages.shell.mockRules.officialFormat}</li>
               )}
             </ul>
           </div>
@@ -1396,12 +1385,12 @@ export function VocabularyApp() {
 
       <Modal
         open={Boolean(resetProgressList)}
-        title="Réinitialiser la progression ?"
+        title={messages.shell.resetProgress.title}
         onClose={() => setResetProgressList(null)}
         footer={
           <>
             <Button variant="ghost" onClick={() => setResetProgressList(null)}>
-              Annuler
+              {messages.shell.resetProgress.cancel}
             </Button>
             <Button
               variant="danger"
@@ -1410,13 +1399,13 @@ export function VocabularyApp() {
                   store.resetProgress(resetProgressList.id);
                   setTransferNotice({
                     tone: "success",
-                    message: `Progression réinitialisée pour « ${resetProgressList.title} ».`
+                    message: messages.shell.resetProgress.done(resetProgressList.title)
                   });
                 }
                 setResetProgressList(null);
               }}
             >
-              Réinitialiser
+              {messages.shell.resetProgress.confirm}
             </Button>
           </>
         }
@@ -1424,16 +1413,12 @@ export function VocabularyApp() {
         {resetProgressList ? (
           <>
             <p className="modal-lead">
-              Toutes les cartes de{" "}
-              <strong dir="auto">{resetProgressList.title}</strong> repassent à
-              l&rsquo;état « nouveau » : tentatives, séries, planification des
-              révisions et historique des tests sont effacés.{" "}
-              {resetProgressList.items.length <= 1
-                ? "Le mot lui-même est conservé"
-                : `Les ${resetProgressList.items.length} mots eux-mêmes sont conservés`}
-              .
+              <TaggedText
+                text={messages.shell.resetProgress.body(resetProgressList.items.length)}
+                tags={{ 1: () => <strong dir="auto">{resetProgressList.title}</strong> }}
+              />
             </p>
-            <p className="field-hint">C&rsquo;est irréversible.</p>
+            <p className="field-hint">{messages.shell.resetProgress.irreversible}</p>
           </>
         ) : null}
       </Modal>

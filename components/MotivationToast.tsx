@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Sparkles } from "lucide-react";
+import { useMessages } from "@/lib/i18n/context";
 import { motivationFor } from "@/lib/motivation";
 
 // A passing word of encouragement every ten words (lib/motivation.ts). It never
@@ -28,16 +29,17 @@ export function useMotivationToast() {
   const [message, setMessage] = useState<MotivationMessage | null>(null);
   const previousRef = useRef<string | null>(null);
   const idRef = useRef(0);
+  const messages = useMessages();
 
   const celebrate = useCallback((count: number) => {
-    const text = motivationFor(count, previousRef.current);
+    const text = motivationFor(count, previousRef.current, Math.random, messages);
     if (!text) {
       return;
     }
     previousRef.current = text;
     idRef.current += 1;
     setMessage({ id: idRef.current, text });
-  }, []);
+  }, [messages]);
 
   const dismiss = useCallback(() => setMessage(null), []);
 

@@ -6,6 +6,7 @@ import { Copy, Smartphone } from "lucide-react";
 
 import { Button, Modal } from "@/components/ui";
 import type { PairingLink } from "@/lib/device-pairing";
+import { useMessages } from "@/lib/i18n/context";
 
 // A short pairing URL → a scannable QR as a data URL. "M" error correction is a
 // good balance for a short string; cellSize/margin keep it crisp on phones.
@@ -27,6 +28,7 @@ export function SyncDeviceModal({
   onClose,
   makePairingLink
 }: SyncDeviceModalProps) {
+  const messages = useMessages();
   const [link, setLink] = useState<PairingLink | null>(null);
   const [failed, setFailed] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -77,42 +79,39 @@ export function SyncDeviceModal({
   return (
     <Modal
       open={open}
-      title="Synchroniser un autre appareil"
+      title={messages.sync.title}
       onClose={onClose}
       footer={
         <>
           {link ? (
             <Button variant="secondary" icon={<Copy size={16} />} onClick={copyLink}>
-              {copied ? "Lien copié" : "Copier le lien"}
+              {copied ? messages.sync.linkCopied : messages.sync.copyLink}
             </Button>
           ) : null}
           <Button variant="ghost" onClick={onClose}>
-            Terminé
+            {messages.sync.done}
           </Button>
         </>
       }
     >
       <div className="sync-device">
         <p className="sync-device-intro">
-          <Smartphone size={16} aria-hidden="true" /> Scanne ce code avec
-          l&rsquo;appareil photo de ton téléphone pour y retrouver tes listes —
-          sans compte, sans code à saisir. Le code ne sert qu&rsquo;une fois et
-          expire au bout de quelques minutes.
+          <Smartphone size={16} aria-hidden="true" /> {messages.sync.intro}
         </p>
 
         {failed ? (
           <p className="field-error" role="alert">
-            Impossible de créer un code d&rsquo;association. Vérifie ta connexion et réessaie.
+            {messages.sync.failed}
           </p>
         ) : link ? (
           <div className="sync-device-qr">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={toQrDataUrl(link.url)} alt="QR code d'association" width={192} height={192} />
+            <img src={toQrDataUrl(link.url)} alt={messages.sync.qrAlt} width={192} height={192} />
             <code className="sync-device-code">{link.code}</code>
           </div>
         ) : (
           <p className="sync-device-loading" role="status">
-            Création du code d&rsquo;association&hellip;
+            {messages.sync.loading}
           </p>
         )}
       </div>

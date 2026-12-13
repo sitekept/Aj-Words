@@ -5,6 +5,7 @@ import { Save } from "lucide-react";
 import type { VocabularyItem } from "@/types/vocabulary";
 import type { WordInput } from "@/lib/useVocabularyStore";
 import { Button, Modal, TextField } from "@/components/ui";
+import { useMessages } from "@/lib/i18n/context";
 
 interface WordFormModalProps {
   open: boolean;
@@ -30,6 +31,7 @@ export function WordFormModal({
   onClose,
   onSubmit
 }: WordFormModalProps) {
+  const messages = useMessages();
   const [word, setWord] = useState("");
   const [translation, setTranslation] = useState("");
   const [note, setNote] = useState("");
@@ -68,15 +70,15 @@ export function WordFormModal({
   return (
     <Modal
       open={open}
-      title={item ? "Modifier le mot" : "Ajouter un mot"}
+      title={item ? messages.wordForm.editTitle : messages.wordForm.addTitle}
       onClose={onClose}
       footer={
         <>
           <Button variant="secondary" onClick={onClose}>
-            Annuler
+            {messages.wordForm.cancel}
           </Button>
           <Button form="word-form" type="submit" icon={<Save size={18} />}>
-            Enregistrer
+            {messages.wordForm.save}
           </Button>
         </>
       }
@@ -84,48 +86,48 @@ export function WordFormModal({
       <form id="word-form" className="form-stack" onSubmit={handleSubmit}>
         <TextField
           id="word"
-          label="Mot"
+          label={messages.wordForm.wordLabel}
           value={word}
           required
-          placeholder="hola"
+          placeholder={messages.wordForm.wordPlaceholder}
           onChange={setWord}
         />
         <TextField
           id="translation"
-          label="Traduction"
+          label={messages.wordForm.translationLabel}
           value={translation}
           required
-          placeholder="bonjour"
+          placeholder={messages.wordForm.translationPlaceholder}
           onChange={setTranslation}
         />
         <TextField
           id="word-note"
-          label="Note"
+          label={messages.wordForm.noteLabel}
           value={note}
-          placeholder="Rappel ou nuance (facultatif)"
+          placeholder={messages.wordForm.notePlaceholder}
           onChange={setNote}
         />
         <TextField
           id="word-example"
-          label="Phrase d'exemple"
+          label={messages.wordForm.exampleLabel}
           value={example}
-          placeholder="¿Hola, qué tal?"
+          placeholder={messages.wordForm.examplePlaceholder}
           onChange={setExample}
         />
         <TextField
           id="word-alt-answers"
-          label="Autres réponses acceptées"
+          label={messages.wordForm.altAnswersLabel}
           value={altAnswersText}
-          placeholder="salut, bonjour"
-          hint="Séparées par des virgules ; acceptées aussi dans les quiz écrits"
+          placeholder={messages.wordForm.altAnswersPlaceholder}
+          hint={messages.wordForm.altAnswersHint}
           onChange={setAltAnswersText}
         />
         <TextField
           id="word-tags"
-          label="Étiquettes"
+          label={messages.wordForm.tagsLabel}
           value={tagsText}
-          placeholder="salutations, unité 1"
-          hint="Séparées par des virgules"
+          placeholder={messages.wordForm.tagsPlaceholder}
+          hint={messages.wordForm.tagsHint}
           onChange={setTagsText}
         />
       </form>

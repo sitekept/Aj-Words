@@ -1,7 +1,26 @@
-// Texts of components/WordFormModal.tsx — filled by phase-2 task 2.3 (docs/hebrew-version/PLAN.md),
-// created empty by task 2.0 so that the parallel tasks never edit the same
-// file. Conventions: docs/hebrew-version/i18n-api.md.
+// The word form (components/WordFormModal.tsx): add or edit a card.
+// Conventions: docs/hebrew-version/i18n-api.md.
 
-export const wordForm = {};
+export const wordForm = {
+  addTitle: "Ajouter un mot",
+  editTitle: "Modifier le mot",
+  cancel: "Annuler",
+  save: "Enregistrer",
+  wordLabel: "Mot",
+  wordPlaceholder: "hola",
+  translationLabel: "Traduction",
+  translationPlaceholder: "bonjour",
+  noteLabel: "Note",
+  notePlaceholder: "Rappel ou nuance (facultatif)",
+  exampleLabel: "Phrase d'exemple",
+  examplePlaceholder: "¿Hola, qué tal?",
+  altAnswersLabel: "Autres réponses acceptées",
+  altAnswersPlaceholder: "salut, bonjour",
+  altAnswersHint:
+    "Séparées par des virgules ; acceptées aussi dans les quiz écrits",
+  tagsLabel: "Étiquettes",
+  tagsPlaceholder: "salutations, unité 1",
+  tagsHint: "Séparées par des virgules"
+};
 
 export type WordFormMessages = typeof wordForm;

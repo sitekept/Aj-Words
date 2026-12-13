@@ -1,9 +1,11 @@
 import { CheckCircle2, Eye, History } from "lucide-react";
 import { RichText } from "@/components/RichText";
 import { Button } from "@/components/ui";
-import { UI_LOCALE } from "@/lib/formatting";
+import { uiLocale } from "@/lib/formatting";
+import { useLocale, useMessages } from "@/lib/i18n/context";
+import type { Locale } from "@/lib/locale";
 import { dueByDay, hardestWords, sessionSuccessSeries } from "@/lib/stats";
-import type { QuizMode, TestHistoryEntry, VocabularyItem } from "@/types/vocabulary";
+import type { TestHistoryEntry, VocabularyItem } from "@/types/vocabulary";
 
 interface TestHistoryProps {
   entries: TestHistoryEntry[];
@@ -11,18 +13,8 @@ interface TestHistoryProps {
   onReview: (entry: TestHistoryEntry) => void;
 }
 
-// Labels only: the keys are the persisted QuizMode values.
-const modeLabels: Record<QuizMode, string> = {
-  written: "Écrit",
-  choice: "Choix multiple",
-  mixed: "Mixte",
-  test: "Me tester",
-  "full-review": "Révision complète",
-  exam: "Chrono examen"
-};
-
-const formatDate = (value: string) =>
-  new Intl.DateTimeFormat(UI_LOCALE, {
+const formatDate = (value: string, locale: Locale) =>
+  new Intl.DateTimeFormat(uiLocale(locale), {
     month: "short",
     day: "numeric",
     hour: "2-digit",
@@ -30,30 +22,30 @@ const formatDate = (value: string) =>
   }).format(new Date(value));
 
 export function TestHistory({ entries, items, onReview }: TestHistoryProps) {
+  const messages = useMessages();
+  const t = messages.history;
+  const locale = useLocale();
   const latestEntries = entries.slice(0, 8);
 
   // Compact stats over the full history/list (charts are pure CSS; the data
   // helpers live in lib/stats.ts). Each block only renders when it has data.
   const sessions = sessionSuccessSeries(entries);
   const hardest = items ? hardestWords(items) : [];
-  const dueBuckets = items ? dueByDay(items, new Date().toISOString()) : [];
+  const dueBuckets = items ? dueByDay(items, new Date().toISOString(), 7, messages) : [];
   const dueTotal = dueBuckets.reduce((sum, bucket) => sum + bucket.count, 0);
   const maxDue = Math.max(...dueBuckets.map((bucket) => bucket.count), 1);
   const hasStats = sessions.length > 0 || hardest.length > 0 || dueTotal > 0;
 
   const latestScore = sessions.length ? sessions[sessions.length - 1].score : 0;
-  const dueSummary = dueBuckets
-    .filter((bucket) => bucket.count > 0)
-    .map((bucket) => `${bucket.label}: ${bucket.count}`)
-    .join(", ");
+  const dueDays = dueBuckets.filter((bucket) => bucket.count > 0);
 
   return (
     <section className="test-history-section" aria-labelledby="test-history-heading">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">Résultats</p>
+          <p className="eyebrow">{t.eyebrow}</p>
           <h2 id="test-history-heading">
-            <History size={20} /> Historique des tests
+            <History size={20} /> {t.title}
           </h2>
         </div>
       </div>
@@ -62,13 +54,11 @@ export function TestHistory({ entries, items, onReview }: TestHistoryProps) {
         <div className="stats-panel">
           {sessions.length ? (
             <div className="stats-block">
-              <h3>Progression</h3>
+              <h3>{t.progressTitle}</h3>
               <div
                 className="stats-chart-scroll"
                 role="img"
-                aria-label={`Score par session, de la plus ancienne à la plus récente, sur ${sessions.length} ${
-                  sessions.length <= 1 ? "session" : "sessions"
-                }. Dernier score ${latestScore} pour cent.`}
+                aria-label={t.sessionsChart(sessions.length, latestScore)}
               >
                 <div
                   className="stats-bars"
@@ -80,7 +70,7 @@ export function TestHistory({ entries, items, onReview }: TestHistoryProps) {
                       key={point.id}
                       className="stats-bar"
                       style={{ height: `${Math.max(point.score, 4)}%` }}
-                      title={`${point.score}% — ${formatDate(point.createdAt)}`}
+                      title={t.sessionBarTitle(point.score, formatDate(point.createdAt, locale))}
                     />
                   ))}
                 </div>
@@ -90,8 +80,8 @@ export function TestHistory({ entries, items, onReview }: TestHistoryProps) {
 
           {hardest.length ? (
             <div className="stats-block">
-              <h3>Mots les plus difficiles</h3>
-              <ul className="stats-chip-list" aria-label="Mots les plus souvent manqués">
+              <h3>{t.hardestTitle}</h3>
+              <ul className="stats-chip-list" aria-label={t.hardestList}>
                 {hardest.map(({ item, wrongCount }) => (
                   <li className="stats-chip" key={item.id}>
                     <span dir="auto">
@@ -99,7 +89,7 @@ export function TestHistory({ entries, items, onReview }: TestHistoryProps) {
                     </span>
                     <span
                       className="stats-chip-count"
-                      aria-label={`manqué ${wrongCount} fois`}
+                      aria-label={t.missed(wrongCount)}
                     >
                       ✗{wrongCount}
                     </span>
@@ -111,20 +101,18 @@ export function TestHistory({ entries, items, onReview }: TestHistoryProps) {
 
           {dueTotal > 0 ? (
             <div className="stats-block">
-              <h3>À revoir sous 7 jours</h3>
+              <h3>{t.dueTitle}</h3>
               <div
                 className="stats-due"
                 role="img"
-                aria-label={`${dueTotal} ${
-                  dueTotal <= 1 ? "carte à revoir" : "cartes à revoir"
-                } dans les 7 prochains jours. ${dueSummary}.`}
+                aria-label={t.dueChart(dueTotal, dueDays)}
               >
                 <div className="stats-due-bars" aria-hidden="true">
                   {dueBuckets.map((bucket) => (
                     <div
                       className="stats-due-col"
                       key={bucket.date}
-                      title={`${bucket.count} à revoir ${bucket.label}`}
+                      title={t.dueDayTitle(bucket.count, bucket.label)}
                     >
                       <strong>{bucket.count}</strong>
                       <span className="stats-due-meter">
@@ -151,17 +139,17 @@ export function TestHistory({ entries, items, onReview }: TestHistoryProps) {
         <div className="history-list">
           {latestEntries.map((entry) => (
             <article className="history-row" key={entry.id}>
-              <div className="history-score" aria-label={`${entry.score} pour cent`}>
+              <div className="history-score" aria-label={t.scoreAria(entry.score)}>
                 <strong>{entry.score}</strong>
                 <span>%</span>
               </div>
               <div className="history-meta">
-                <strong>{modeLabels[entry.mode]}</strong>
+                <strong>{t.modes[entry.mode]}</strong>
                 <span>
                   <CheckCircle2 size={14} />
-                  {entry.correctCount} / {entry.total} justes
+                  {t.correctOf(entry.correctCount, entry.total)}
                 </span>
-                <small>{formatDate(entry.createdAt)}</small>
+                <small>{formatDate(entry.createdAt, locale)}</small>
               </div>
               <Button
                 variant="secondary"
@@ -169,14 +157,14 @@ export function TestHistory({ entries, items, onReview }: TestHistoryProps) {
                 icon={<Eye size={16} />}
                 onClick={() => onReview(entry)}
               >
-                Revoir
+                {t.review}
               </Button>
             </article>
           ))}
         </div>
       ) : (
         <div className="history-empty">
-          <p className="muted">Aucun test pour l&rsquo;instant.</p>
+          <p className="muted">{t.empty}</p>
         </div>
       )}
     </section>

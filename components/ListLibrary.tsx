@@ -1,13 +1,17 @@
 import { ArrowLeftRight, ArrowRight, BookOpen, Pencil, Plus, Timer, Trash2 } from "lucide-react";
 import { Mascot } from "@/components/Mascot";
+import { TaggedText } from "@/components/TaggedText";
 import { ProgressSummary } from "@/components/ProgressSummary";
 import { countDue } from "@/lib/srs";
 import { Button, IconButton, cx } from "@/components/ui";
 import { PERSONAL_LIBRARY, type LibraryChoice } from "@/lib/exam-choice";
-import { EXAMS, groupListsByExam, isExamId } from "@/lib/exams";
-import { LIST_SECTION_INFO, groupListsBySection } from "@/lib/list-sections";
+import { examLabel, groupListsByExam, isExamId } from "@/lib/exams";
+import { listSectionInfo, groupListsBySection } from "@/lib/list-sections";
 import { groupListsByCourse } from "@/lib/courses";
-import { UI_LOCALE } from "@/lib/formatting";
+import { uiLocale } from "@/lib/formatting";
+import { useLocale, useMessages } from "@/lib/i18n/context";
+import type { Messages } from "@/lib/i18n";
+import type { Locale } from "@/lib/locale";
 import { getProgress } from "@/lib/vocabulary-storage";
 import type { MockExamRun } from "@/lib/mock-exams";
 import type { MockExamResult } from "@/lib/mock-exam-results";
@@ -77,8 +81,12 @@ interface CourseSubgroup {
 }
 
 /** Sub-groups by course, or undefined while no list has a course. */
-const buildCourseSubgroups = (lists: WordList[]): CourseSubgroup[] | undefined => {
-  const groups = groupListsByCourse(lists);
+const buildCourseSubgroups = (
+  lists: WordList[],
+  messages: Messages,
+  locale: Locale
+): CourseSubgroup[] | undefined => {
+  const groups = groupListsByCourse(lists, locale);
   if (!groups.some((group) => group.course)) {
     return undefined;
   }
@@ -86,7 +94,7 @@ const buildCourseSubgroups = (lists: WordList[]): CourseSubgroup[] | undefined =
   return groups.map((group, index) => ({
     // The position keeps keys unique whatever the course name holds.
     key: `course-${index}`,
-    title: group.course ?? "Autres listes",
+    title: group.course ?? messages.library.otherLists,
     lists: group.lists
   }));
 };
@@ -99,7 +107,9 @@ const buildCourseSubgroups = (lists: WordList[]): CourseSubgroup[] | undefined =
  */
 const buildGroups = (
   lists: WordList[],
-  exam: LibraryChoice | null
+  exam: LibraryChoice | null,
+  messages: Messages,
+  locale: Locale
 ): LibraryGroup[] => {
   // Every list without an exam: personal lists shipped in the bundle (course
   // terms, formulas…) and the ones created in the app, whatever the exam.
@@ -108,11 +118,10 @@ const buildGroups = (
     ? [
         {
           key: PERSONAL_GROUP_KEY,
-          title: "Listes personnalisées",
-          description:
-            "Tes cours, tes termes, tes formules : tout ce que tu veux apprendre en plus.",
+          title: messages.library.current.personalName,
+          description: messages.library.personalDescription,
           lists: personalLists,
-          courses: buildCourseSubgroups(personalLists)
+          courses: buildCourseSubgroups(personalLists, messages, locale)
         }
       ]
     : [];
@@ -125,7 +134,7 @@ const buildGroups = (
     return [
       ...groupListsByExam(lists).flatMap((group) =>
         group.exam
-          ? [{ key: group.exam, title: EXAMS[group.exam].label, lists: group.lists }]
+          ? [{ key: group.exam, title: examLabel(group.exam, messages), lists: group.lists }]
           : []
       ),
       ...personal
@@ -134,22 +143,25 @@ const buildGroups = (
 
   const sectionGroups = groupListsBySection(
     lists.filter((list) => list.exam === exam)
-  ).map((group) =>
-    group.section
-      ? {
-          key: group.section,
-          title: LIST_SECTION_INFO[group.section].label,
-          description: LIST_SECTION_INFO[group.section].description,
-          lists: group.lists
-        }
-      : { key: "other", title: "Autres listes", lists: group.lists }
-  );
+  ).map((group) => {
+    if (!group.section) {
+      return { key: "other", title: messages.library.otherLists, lists: group.lists };
+    }
+
+    const info = listSectionInfo(group.section, messages);
+    return {
+      key: group.section,
+      title: info.label,
+      description: info.description,
+      lists: group.lists
+    };
+  });
 
   return sectionGroups;
 };
 
-const formatDate = (value: string) =>
-  new Intl.DateTimeFormat(UI_LOCALE, {
+const formatDate = (value: string, locale: Locale) =>
+  new Intl.DateTimeFormat(uiLocale(locale), {
     month: "short",
     day: "numeric"
   }).format(new Date(value));
@@ -167,11 +179,14 @@ export function ListLibrary({
   mockExams = [],
   onStartMock
 }: ListLibraryProps) {
+  const messages = useMessages();
+  const t = messages.library;
+  const locale = useLocale();
   const now = new Date().toISOString();
 
   // A lone « Listes personnalisées » group needs no heading: it keeps the flat
   // look of a library with no exam list.
-  const groups = buildGroups(lists, exam);
+  const groups = buildGroups(lists, exam, messages, locale);
   // Course sub-headings need their section heading above them.
   const showHeadings = !(
     groups.length === 1 &&
@@ -208,20 +223,20 @@ export function ListLibrary({
         <span>
           <strong dir="auto">{list.title}</strong>
           <small>
-            {list.items.length} {list.items.length <= 1 ? "mot" : "mots"}
-            {list.language ? ` · ${list.language}` : ""}
+            {t.card.wordCount(list.items.length)}
+            {list.language ? t.card.language(list.language) : ""}
           </small>
         </span>
       </button>
       <ProgressSummary items={list.items} compact />
       <div className="list-card-footer">
         <span>
-          Modifiée le {formatDate(list.updatedAt)}
+          {t.card.modified(formatDate(list.updatedAt, locale))}
           {countDue(list.items, now) > 0 ? (
             <>
               {" "}
               <span className="due-badge">
-                {countDue(list.items, now)} à revoir
+                {t.card.due(countDue(list.items, now))}
               </span>
             </>
           ) : null}
@@ -229,13 +244,13 @@ export function ListLibrary({
         {canEdit ? (
           <div className="inline-actions">
             <IconButton
-              label={`Modifier ${list.title}`}
+              label={t.card.edit(list.title)}
               onClick={() => onEdit(list)}
             >
               <Pencil size={16} />
             </IconButton>
             <IconButton
-              label={`Supprimer ${list.title}`}
+              label={t.card.delete(list.title)}
               variant="danger"
               onClick={() => onDelete(list.id)}
             >
@@ -251,14 +266,14 @@ export function ListLibrary({
     <section className="library" aria-labelledby={LIBRARY_HEADING_ID}>
       <div className="section-heading">
         <div>
-          <p className="eyebrow">Bibliothèque</p>
+          <p className="eyebrow">{t.eyebrow}</p>
           <h2 id={LIBRARY_HEADING_ID} tabIndex={-1}>
-            Listes de mots
+            {t.title}
           </h2>
         </div>
         {canEdit ? (
           <Button size="sm" icon={<Plus size={17} />} onClick={onCreate}>
-            Nouvelle
+            {t.create}
           </Button>
         ) : null}
       </div>
@@ -267,27 +282,28 @@ export function ListLibrary({
         <div className="library-greeting">
           <Mascot size={64} mood={totalDue ? "neutral" : "happy"} />
           <div className="library-greeting-copy">
-            <p className="library-greeting-title">Bonjour&nbsp;!</p>
+            <p className="library-greeting-title">{t.greeting.title}</p>
             {nextList ? (
               <>
                 <p>
-                  {totalDue <= 1
-                    ? "1 mot t’attend aujourd’hui."
-                    : `${totalDue} mots t’attendent aujourd’hui.`}
+                  {t.greeting.due(totalDue)}
                 </p>
                 <p className="library-greeting-next">
-                  Pour commencer&nbsp;: <strong dir="auto">{nextList.title}</strong>
+                  <TaggedText
+                    text={t.greeting.next}
+                    tags={{ 1: () => <strong dir="auto">{nextList.title}</strong> }}
+                  />
                 </p>
                 <Button
                   className="library-greeting-button"
                   icon={<ArrowRight size={18} />}
                   onClick={() => onSelect(nextList.id)}
                 >
-                  Commencer
+                  {t.greeting.start}
                 </Button>
               </>
             ) : (
-              <p>Tout est à jour pour aujourd’hui. Reviens demain&nbsp;!</p>
+              <p>{t.greeting.allDone}</p>
             )}
           </div>
         </div>
@@ -296,14 +312,14 @@ export function ListLibrary({
       <div className="exam-current">
         <p>
           <span className="exam-current-label">
-            {exam === PERSONAL_LIBRARY ? "Révision" : "Examen"}
+            {exam === PERSONAL_LIBRARY ? t.current.personalLabel : t.current.examLabel}
           </span>{" "}
           <strong>
             {exam === PERSONAL_LIBRARY
-              ? "Listes personnalisées"
+              ? t.current.personalName
               : exam
-                ? EXAMS[exam].label
-                : "Aucun examen choisi"}
+                ? examLabel(exam, messages)
+                : t.current.none}
           </strong>
         </p>
         <Button
@@ -312,17 +328,17 @@ export function ListLibrary({
           icon={<ArrowLeftRight size={16} />}
           onClick={onChangeExam}
         >
-          {exam ? "Changer d’examen" : "Choisir un examen"}
+          {exam ? t.current.change : t.current.choose}
         </Button>
       </div>
 
       {mockExams.length && onStartMock ? (
         <section className="mock-exams" aria-labelledby="library-section-mocks">
           <h3 className="mock-exams-title" id="library-section-mocks">
-            Examens blancs
+            {t.mock.title}
           </h3>
           <p className="library-section-description">
-            Au format officiel, chronométrés, corrigés à la fin.
+            {t.mock.description}
           </p>
           <div className="mock-grid">
             {mockExams.map((mock) => (
@@ -337,16 +353,15 @@ export function ListLibrary({
                 </span>
                 <span className="mock-card-title">{mock.title}</span>
                 <span className="mock-card-meta">
-                  {mock.questionCount}{" "}
-                  {mock.questionCount <= 1 ? "question" : "questions"} · {mock.duration}
+                  {t.mock.meta(mock.questionCount, mock.duration)}
                 </span>
                 {mock.inProgress ? (
                   <span className="mock-card-status mock-card-status-live">
-                    {mock.paused ? "En pause" : "En cours"}
+                    {mock.paused ? t.mock.paused : t.mock.live}
                   </span>
                 ) : mock.lastResult ? (
                   <span className="mock-card-status">
-                    Dernier&nbsp;: {mock.lastResult.correct}/{mock.lastResult.total}
+                    {t.mock.last(mock.lastResult.correct, mock.lastResult.total)}
                   </span>
                 ) : null}
               </button>
@@ -414,16 +429,12 @@ export function ListLibrary({
       ) : (
         <div className="empty-state">
           <BookOpen size={28} />
-          <h3>Aucune liste pour l&rsquo;instant</h3>
+          <h3>{t.empty.title}</h3>
           {canEdit ? (
             <>
-              <p>
-                Crée une liste de mots, ou colle directement tes termes
-                exportés depuis Quizlet. Tu pourras ensuite la réviser en
-                cartes mémo ou te tester dessus.
-              </p>
+              <p>{t.empty.text}</p>
               <Button icon={<Plus size={18} />} onClick={onCreate}>
-                Créer une liste
+                {t.empty.create}
               </Button>
             </>
           ) : (
@@ -431,12 +442,7 @@ export function ListLibrary({
             // come from the bundle, so an empty library means the deployment
             // shipped without them. Say so plainly instead of offering an
             // action that is not there.
-            <p>
-              Les listes sont fournies avec l&rsquo;application et aucune
-              n&rsquo;est arrivée avec cette version. Signale-le avec
-              &laquo;&nbsp;Donner mon avis&nbsp;&raquo; : il n&rsquo;y a rien à
-              faire de ton côté.
-            </p>
+            <p>{t.empty.curated}</p>
           )}
         </div>
       )}

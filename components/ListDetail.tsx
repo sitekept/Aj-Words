@@ -25,6 +25,8 @@ import { getProgress } from "@/lib/vocabulary-storage";
 import { examPaceFor } from "@/lib/exams";
 import { authoredChoiceKind, isRestatementItem, listSupportsChoice } from "@/lib/quiz-options";
 import { hasRichMarkup, plainText } from "@/lib/rich-text";
+import { useMessages } from "@/lib/i18n/context";
+import { tagLabel } from "@/lib/tag-labels";
 import { RichText } from "@/components/RichText";
 import { canSpeak, resolveSpeechLangs, speak } from "@/lib/speech";
 import { useSpeechVoices } from "@/lib/useSpeechVoices";
@@ -63,13 +65,9 @@ interface ListDetailProps {
 
 type StatusFilter = "all" | LearningStatus;
 
-// Labels only: `value` is matched against the persisted `status` field.
-const STATUS_FILTERS: Array<{ value: StatusFilter; label: string }> = [
-  { value: "all", label: "Tous" },
-  { value: "new", label: "Nouveaux" },
-  { value: "learning", label: "En cours" },
-  { value: "mastered", label: "Acquis" }
-];
+// `value` is matched against the persisted `status` field; the labels are
+// read from the dictionary (`listDetail.words.filters`).
+const STATUS_FILTER_VALUES: StatusFilter[] = ["all", "new", "learning", "mastered"];
 
 export function ListDetail({
   canEdit,
@@ -87,6 +85,8 @@ export function ListDetail({
   onStartFlashcards,
   onStartQuiz
 }: ListDetailProps) {
+  const messages = useMessages();
+  const t = messages.listDetail;
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
 
@@ -98,7 +98,7 @@ export function ListDetail({
   const speakButton = (text: string, lang: string | undefined) =>
     speechVersion > 0 && lang && canSpeak(lang) && !hasRichMarkup(text) ? (
       <IconButton
-        label={`Écouter « ${text} »`}
+        label={t.listen(text)}
         onClick={() => speak(text, lang)}
       >
         <Volume2 size={16} />
@@ -133,9 +133,7 @@ export function ListDetail({
   const authoredAreRestatements = list.items.some(
     (item) => isRestatementItem(item) && authoredChoiceKind(item.word, list) === "restatement"
   );
-  const authoredName = authoredAreRestatements
-    ? { plural: "Les reformulations", verbs: "une phrase se choisit, elle ne se tape pas" }
-    : { plural: "Les questions à pièges", verbs: "elles se choisissent, elles ne se tapent pas" };
+  const authoredKind = authoredAreRestatements ? "restatement" : "traps";
   // Formulas and code are graded by choice, never typed (QuizRunner's
   // answerRequiresChoice): say so where the written quiz is described.
   const hasMarkedUpCards = list.items.some(
@@ -162,7 +160,11 @@ export function ListDetail({
       item.translation.toLowerCase().includes(normalizedQuery) ||
       (item.note?.toLowerCase().includes(normalizedQuery) ?? false) ||
       (item.example?.toLowerCase().includes(normalizedQuery) ?? false) ||
-      (item.tags?.some((tag) => tag.toLowerCase().includes(normalizedQuery)) ??
+      (item.tags?.some(
+        (tag) =>
+          tag.toLowerCase().includes(normalizedQuery) ||
+          tagLabel(tag, messages).toLowerCase().includes(normalizedQuery)
+      ) ??
         false)
     );
   });
@@ -173,7 +175,7 @@ export function ListDetail({
   };
 
   const confirmWordDelete = (item: VocabularyItem) => {
-    if (window.confirm(`Supprimer « ${plainText(item.word)} » de cette liste ?`)) {
+    if (window.confirm(t.words.confirmDelete(plainText(item.word, messages)))) {
       onDeleteWord(item.id);
     }
   };
@@ -182,29 +184,29 @@ export function ListDetail({
     <section className="detail" aria-labelledby="detail-title">
       <div className="mobile-back">
         <Button variant="ghost" size="sm" icon={<ArrowLeft size={17} />} onClick={onBack}>
-          Listes
+          {t.back}
         </Button>
       </div>
 
       <header className="detail-header">
         <DetailRing items={list.items} />
         <div className="detail-title">
-          <p className="eyebrow">{list.language || "Vocabulaire"}</p>
+          <p className="eyebrow">{list.language || t.defaultLanguage}</p>
           <h1 id="detail-title">{list.title}</h1>
         </div>
         <div className="header-actions">
           {hasWords ? (
-            <IconButton label="Réinitialiser la progression" onClick={onResetProgress}>
+            <IconButton label={t.reset} onClick={onResetProgress}>
               <RotateCcw size={18} />
             </IconButton>
           ) : null}
           {canEdit ? (
             <>
-              <IconButton label="Modifier la liste" onClick={onEditList}>
+              <IconButton label={t.editList} onClick={onEditList}>
                 <Pencil size={18} />
               </IconButton>
               <IconButton
-                label="Supprimer la liste"
+                label={t.deleteList}
                 variant="danger"
                 onClick={onDeleteList}
               >
@@ -218,14 +220,14 @@ export function ListDetail({
       <ProgressSummary items={list.items} />
 
       {hasWords && dueCount === 0 ? (
-        <p className="muted">Rien à revoir pour le moment — tu es à jour</p>
+        <p className="muted">{t.upToDate}</p>
       ) : null}
 
       {choiceOnly ? null : (
         <div
           className="inline-actions quiz-direction-toggle"
           role="group"
-          aria-label="Sens des questions"
+          aria-label={t.direction.label}
         >
           <Button
             size="sm"
@@ -233,7 +235,7 @@ export function ListDetail({
             aria-pressed={direction === "forward"}
             onClick={() => onDirectionChange("forward")}
           >
-            Mot → Traduction
+            {t.direction.forward}
           </Button>
           <Button
             size="sm"
@@ -241,7 +243,7 @@ export function ListDetail({
             aria-pressed={direction === "reverse"}
             onClick={() => onDirectionChange("reverse")}
           >
-            Traduction → Mot
+            {t.direction.reverse}
           </Button>
         </div>
       )}
@@ -253,18 +255,16 @@ export function ListDetail({
           actually does is explained in the <details> below rather than in a
           `title`: a title would win the accessible-name computation, so each
           button would announce its whole description instead of its label. */}
-      <div className="mode-grid" aria-label="Modes d'étude">
+      <div className="mode-grid" aria-label={t.modes.label}>
         <Button
           className="mode-primary"
           icon={<Mascot size={44} />}
           onClick={() => onStartQuiz("test")}
           disabled={!hasWords}
         >
-          {dueCount > 0 ? `Réviser (${dueCount})` : "Me tester"}
+          {dueCount > 0 ? t.modes.review(dueCount) : t.modes.test}
           <ModeHint>
-            {dueCount > 0
-              ? "Les mots à revoir aujourd’hui d’abord"
-              : "Un test rapide sur la liste"}
+            {dueCount > 0 ? t.modes.reviewHint : t.modes.testHint}
           </ModeHint>
         </Button>
         <Button
@@ -273,8 +273,8 @@ export function ListDetail({
           onClick={onStartFlashcards}
           disabled={!hasWords}
         >
-          Cartes mémo
-          <ModeHint>Retourne, glisse</ModeHint>
+          {t.modes.flashcards}
+          <ModeHint>{t.modes.flashcardsHint}</ModeHint>
         </Button>
         {choiceOnly ? null : (
           <Button
@@ -283,8 +283,8 @@ export function ListDetail({
             onClick={() => onStartQuiz("written")}
             disabled={!hasWords}
           >
-            Quiz écrit
-            <ModeHint>Tape la réponse</ModeHint>
+            {t.modes.written}
+            <ModeHint>{t.modes.writtenHint}</ModeHint>
           </Button>
         )}
         <Button
@@ -293,8 +293,8 @@ export function ListDetail({
           onClick={() => onStartQuiz("choice")}
           disabled={!hasChoiceSet}
         >
-          Choix multiple
-          <ModeHint>Quatre propositions</ModeHint>
+          {t.modes.choice}
+          <ModeHint>{t.modes.choiceHint}</ModeHint>
         </Button>
         <Button
           variant="secondary"
@@ -302,8 +302,8 @@ export function ListDetail({
           onClick={() => onStartQuiz("mixed")}
           disabled={!hasChoiceSet}
         >
-          Test mixte
-          <ModeHint>Écrit et choix</ModeHint>
+          {t.modes.mixed}
+          <ModeHint>{t.modes.mixedHint}</ModeHint>
         </Button>
         <Button
           variant="secondary"
@@ -311,8 +311,8 @@ export function ListDetail({
           onClick={() => onStartQuiz("full-review")}
           disabled={!hasWords}
         >
-          Révision complète
-          <ModeHint>Toute la liste</ModeHint>
+          {t.modes.fullReview}
+          <ModeHint>{t.modes.fullReviewHint}</ModeHint>
         </Button>
         {examInfo ? (
           <Button
@@ -321,8 +321,8 @@ export function ListDetail({
             onClick={() => onStartQuiz("exam")}
             disabled={!hasWords}
           >
-            Chrono examen
-            <ModeHint>Au rythme de l’examen</ModeHint>
+            {t.modes.exam}
+            <ModeHint>{t.modes.examHint}</ModeHint>
           </Button>
         ) : null}
       </div>
@@ -331,83 +331,52 @@ export function ListDetail({
           would not help: browsers do not reliably show `title` on disabled
           elements. */}
       {hasWords && !hasChoiceSet ? (
-        <p className="muted">
-          Les modes à choix multiple demandent au moins quatre réponses
-          différentes dans la liste, du côté interrogé.
-        </p>
+        <p className="muted">{t.needFourAnswers}</p>
       ) : null}
 
       {/* Nothing used to say what these modes do, which is the first thing a
           newcomer asks. Collapsed by default so it costs no room, and a native
           <details> needs no JavaScript and is keyboard-accessible. */}
       <details className="mode-help">
-        <summary>À quoi correspond chaque mode ?</summary>
+        <summary>{t.help.summary}</summary>
         <dl>
-          <dt>{dueCount > 0 ? "Réviser" : "Me tester"}</dt>
-          <dd>
-            Interroge en priorité les mots à revoir aujourd&rsquo;hui, puis ceux
-            que tu n&rsquo;as pas encore acquis.
-          </dd>
-          <dt>Cartes mémo</dt>
-          <dd>
-            Des cartes à retourner : glisse vers la droite si c&rsquo;est
-            acquis, vers la gauche si c&rsquo;est à revoir.
-          </dd>
+          <dt>{dueCount > 0 ? t.help.reviewTerm : t.modes.test}</dt>
+          <dd>{t.help.review}</dd>
+          <dt>{t.modes.flashcards}</dt>
+          <dd>{t.help.flashcards}</dd>
           {choiceOnly ? null : (
             <>
-              <dt>Quiz écrit</dt>
+              <dt>{t.modes.written}</dt>
               <dd>
-                Tu tapes la réponse. Les accents et les majuscules ne
-                comptent pas, mais l&rsquo;orthographe doit être exacte.
-                {hasRestatements
-                  ? ` ${authoredName.plural} restent à choix multiple : ${authoredName.verbs}.`
-                  : null}
-                {hasMarkedUpCards
-                  ? " Quand la réponse est une formule ou du code, elle reste à choix multiple : tu tapes seulement le nom."
-                  : null}
+                {t.help.written({
+                  authored: hasRestatements ? authoredKind : null,
+                  markedUp: hasMarkedUpCards
+                })}
               </dd>
             </>
           )}
-          <dt>Choix multiple</dt>
-          <dd>Tu choisis parmi quatre réponses proposées.</dd>
-          <dt>Test mixte</dt>
+          <dt>{t.modes.choice}</dt>
+          <dd>{t.help.choice}</dd>
+          <dt>{t.modes.mixed}</dt>
           <dd>
-            {choiceOnly
-              ? authoredAreRestatements
-                ? "Sur cette liste, toutes les questions sont à choix multiple : une reformulation se choisit, elle ne se tape pas."
-                : "Sur cette liste, toutes les questions sont à choix multiple : les pièges se choisissent, ils ne se tapent pas."
-              : hasRestatements
-                ? `Alterne choix multiple et réponse à taper d\u2019une question à l\u2019autre ; ${authoredName.plural.toLowerCase()} restent toujours à choix multiple.`
-                : "Alterne choix multiple et réponse à taper d\u2019une question à l\u2019autre."}
+            {t.help.mixed({
+              choiceOnly,
+              authored: choiceOnly || hasRestatements ? authoredKind : null
+            })}
           </dd>
-          <dt>Révision complète</dt>
-          <dd>
-            Passe toute la liste dans un ordre aléatoire, sans tenir compte des
-            échéances.
-          </dd>
+          <dt>{t.modes.fullReview}</dt>
+          <dd>{t.help.fullReview}</dd>
           {examInfo ? (
             <>
-              <dt>Chrono examen</dt>
-              <dd>
-                Une série de {examInfo.seriesLength} questions au rythme de
-                l&rsquo;examen ({examInfo.secondsPerQuestion}&nbsp;s par question),
-                en choix multiple dès que possible. À la fin du temps, la série
-                s&rsquo;arrête et les questions sans réponse ne comptent pas
-                dans ta progression.
-              </dd>
+              <dt>{t.modes.exam}</dt>
+              <dd>{t.help.exam(examInfo.seriesLength, examInfo.secondsPerQuestion)}</dd>
             </>
           ) : null}
         </dl>
         {choiceOnly ? (
-          <p className="muted">
-            Ici, chaque question montre une phrase et propose quatre
-            reformulations : une seule garde le sens de la phrase.
-          </p>
+          <p className="muted">{t.help.restatementNote}</p>
         ) : (
-          <p className="muted">
-            Le sens des questions ci-dessus (mot → traduction, ou l&rsquo;inverse)
-            est mémorisé pour cette liste.
-          </p>
+          <p className="muted">{t.help.directionNote}</p>
         )}
       </details>
 
@@ -416,12 +385,12 @@ export function ListDetail({
       <section className="word-section" aria-labelledby="words-heading">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">Termes</p>
-            <h2 id="words-heading">Mots</h2>
+            <p className="eyebrow">{t.words.eyebrow}</p>
+            <h2 id="words-heading">{t.words.title}</h2>
           </div>
           {canEdit ? (
             <Button size="sm" icon={<Plus size={17} />} onClick={onAddWord}>
-              Ajouter un mot
+              {t.words.add}
             </Button>
           ) : null}
         </div>
@@ -430,32 +399,31 @@ export function ListDetail({
           <>
             <input
               type="search"
-              aria-label="Rechercher un mot"
-              placeholder="Rechercher un mot"
+              aria-label={t.words.search}
+              placeholder={t.words.search}
               value={query}
               onChange={(event) => setQuery(event.target.value)}
             />
             <div
               className="inline-actions"
               role="group"
-              aria-label="Filtrer les mots par statut"
+              aria-label={t.words.filterLabel}
             >
-              {STATUS_FILTERS.map((option) => (
+              {STATUS_FILTER_VALUES.map((value) => (
                 <Button
-                  key={option.value}
+                  key={value}
                   size="sm"
-                  variant={statusFilter === option.value ? "primary" : "ghost"}
-                  aria-pressed={statusFilter === option.value}
-                  onClick={() => setStatusFilter(option.value)}
+                  variant={statusFilter === value ? "primary" : "ghost"}
+                  aria-pressed={statusFilter === value}
+                  onClick={() => setStatusFilter(value)}
                 >
-                  {option.label}
+                  {t.words.filters[value]}
                 </Button>
               ))}
             </div>
             {isFiltering ? (
               <p className="muted">
-                {visibleItems.length} {visibleItems.length <= 1 ? "mot" : "mots"} sur{" "}
-                {list.items.length}
+                {t.words.shown(visibleItems.length, list.items.length)}
               </p>
             ) : null}
             {visibleItems.length ? (
@@ -492,7 +460,7 @@ export function ListDetail({
                           <div className="tag-chips">
                             {item.tags.map((tag) => (
                               <span className="tag-chip" key={tag} dir="auto">
-                                {tag}
+                                {tagLabel(tag, messages)}
                               </span>
                             ))}
                           </div>
@@ -503,13 +471,13 @@ export function ListDetail({
                         {canEdit ? (
                           <div className="inline-actions">
                             <IconButton
-                              label={`Modifier ${plainText(item.word)}`}
+                              label={t.words.edit(plainText(item.word, messages))}
                               onClick={() => onEditWord(item)}
                             >
                               <Pencil size={16} />
                             </IconButton>
                             <IconButton
-                              label={`Supprimer ${plainText(item.word)}`}
+                              label={t.words.delete(plainText(item.word, messages))}
                               variant="danger"
                               onClick={() => confirmWordDelete(item)}
                             >
@@ -528,7 +496,7 @@ export function ListDetail({
                       icon={<Plus size={18} />}
                       onClick={onAddWord}
                     >
-                      Ajouter un mot
+                      {t.words.add}
                     </Button>
                   </div>
                 ) : null}
@@ -536,10 +504,10 @@ export function ListDetail({
             ) : (
               <div className="empty-state">
                 <Search size={28} />
-                <h3>Aucun mot ne correspond</h3>
-                <p className="muted">Essaie une autre recherche, ou efface les filtres.</p>
+                <h3>{t.words.noMatch}</h3>
+                <p className="muted">{t.words.noMatchHint}</p>
                 <Button variant="secondary" onClick={clearFilters}>
-                  Effacer les filtres
+                  {t.words.clearFilters}
                 </Button>
               </div>
             )}
@@ -547,21 +515,16 @@ export function ListDetail({
         ) : (
           <div className="empty-state">
             <BookOpen size={28} />
-            <h3>Aucun mot dans cette liste</h3>
+            <h3>{t.words.emptyTitle}</h3>
             {canEdit ? (
               <>
-                <p className="muted">
-                  Ajoute des mots ici pour commencer à l&rsquo;étudier.
-                </p>
+                <p className="muted">{t.words.emptyHint}</p>
                 <Button icon={<Plus size={18} />} onClick={onAddWord}>
-                  Ajouter un mot
+                  {t.words.add}
                 </Button>
               </>
             ) : (
-              <p className="muted">
-                Cette liste est arrivée vide avec l&rsquo;application.
-                Signale-le avec &laquo;&nbsp;Donner mon avis&nbsp;&raquo;.
-              </p>
+              <p className="muted">{t.words.emptyCurated}</p>
             )}
           </div>
         )}
@@ -587,6 +550,7 @@ function ModeHint({ children }: { children: string }) {
 /** Mastered share as a ring beside the title. Visual only: the progress
  * summary under the header gives the same counts in text. */
 function DetailRing({ items }: { items: VocabularyItem[] }) {
+  const t = useMessages().listDetail;
   const progress = getProgress(items);
   const share = progress.total ? progress.mastered / progress.total : 0;
 
@@ -598,7 +562,7 @@ function DetailRing({ items }: { items: VocabularyItem[] }) {
     >
       <span>
         <strong>{progress.mastered}</strong>
-        <small>sur {progress.total}</small>
+        <small>{t.ringTotal(progress.total)}</small>
       </span>
     </div>
   );

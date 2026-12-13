@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { EllipsisVertical, Share, Smartphone } from "lucide-react";
+import { TaggedText } from "@/components/TaggedText";
 import { cx } from "@/components/ui";
+import { useMessages } from "@/lib/i18n/context";
 
 type Browser = "safari" | "chrome";
 
@@ -29,29 +31,33 @@ const detectBrowser = (): Browser => {
  * standalone), where the advice would be pointless.
  */
 export function InstallAppGuide() {
+  const messages = useMessages();
   const [browser, setBrowser] = useState<Browser>("safari");
 
   useEffect(() => {
     setBrowser(detectBrowser());
   }, []);
 
+  const guide = messages.installGuide;
+  const bold = (text: ReactNode) => <strong>{text}</strong>;
+  const shareIcon = () => (
+    <Share size={16} aria-hidden="true" className="install-guide-icon" />
+  );
+
   return (
     <details className="install-guide">
       <summary>
         <Smartphone size={18} aria-hidden="true" />
-        <span>Ajouter l’app sur ton téléphone</span>
+        <span>{guide.summary}</span>
       </summary>
 
       <div className="install-guide-body">
-        <p>
-          Une icône sur l’écran d’accueil, en plein écran, et tes révisions
-          marchent même hors connexion. Aucun store, aucun compte.
-        </p>
+        <p>{guide.intro}</p>
 
         <div
           className="install-guide-switch"
           role="group"
-          aria-label="Navigateur"
+          aria-label={guide.browserGroup}
         >
           {BROWSERS.map((option) => (
             <button
@@ -71,56 +77,50 @@ export function InstallAppGuide() {
         </div>
 
         {browser === "safari" ? (
-          <ol className="install-guide-steps" aria-label="Étapes sur Safari">
+          <ol className="install-guide-steps" aria-label={guide.safari.stepsLabel}>
             <li>
-              Ouvre Mila dans <strong>Safari</strong>.
+              <TaggedText text={guide.safari.open} tags={{ 1: bold }} />
             </li>
             <li>
-              Touche le bouton <strong>Partager</strong>{" "}
-              <Share
-                size={16}
-                aria-hidden="true"
-                className="install-guide-icon"
-              />{" "}
-              (le carré avec une flèche vers le haut). Si tu ne le vois pas,
-              touche d’abord <strong>•••</strong> à côté de la barre d’adresse.
+              <TaggedText
+                text={guide.safari.share}
+                tags={{ 1: bold, 2: shareIcon, 3: bold }}
+              />
             </li>
             <li>
-              Fais défiler et touche{" "}
-              <strong>« Sur l’écran d’accueil »</strong>.
+              <TaggedText text={guide.safari.home} tags={{ 1: bold }} />
             </li>
             <li>
-              Laisse « Ouvrir comme app web » activé, puis touche{" "}
-              <strong>« Ajouter »</strong>.
+              <TaggedText text={guide.safari.add} tags={{ 1: bold }} />
             </li>
           </ol>
         ) : (
-          <ol className="install-guide-steps" aria-label="Étapes sur Chrome">
+          <ol className="install-guide-steps" aria-label={guide.chrome.stepsLabel}>
             <li>
-              Ouvre Mila dans <strong>Chrome</strong>.
+              <TaggedText text={guide.chrome.open} tags={{ 1: bold }} />
             </li>
             <li>
-              Touche le menu{" "}
-              <EllipsisVertical
-                size={16}
-                aria-hidden="true"
-                className="install-guide-icon"
-              />{" "}
-              en haut à droite.
+              <TaggedText
+                text={guide.chrome.menu}
+                tags={{
+                  1: () => (
+                    <EllipsisVertical
+                      size={16}
+                      aria-hidden="true"
+                      className="install-guide-icon"
+                    />
+                  ),
+                }}
+              />
             </li>
             <li>
-              Touche <strong>« Ajouter à l’écran d’accueil »</strong> (ou{" "}
-              <strong>« Installer l’application »</strong>).
+              <TaggedText text={guide.chrome.home} tags={{ 1: bold, 2: bold }} />
             </li>
             <li>
-              Confirme avec <strong>« Installer »</strong>. Sur iPhone, Chrome
-              passe par le bouton <strong>Partager</strong>{" "}
-              <Share
-                size={16}
-                aria-hidden="true"
-                className="install-guide-icon"
-              />{" "}
-              de la barre d’adresse, puis « Ajouter à l’écran d’accueil ».
+              <TaggedText
+                text={guide.chrome.confirm}
+                tags={{ 1: bold, 2: bold, 3: shareIcon }}
+              />
             </li>
           </ol>
         )}

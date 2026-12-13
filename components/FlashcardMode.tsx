@@ -15,8 +15,10 @@ import { Confetti } from "@/components/Confetti";
 import { MotivationToast, useMotivationToast } from "@/components/MotivationToast";
 import { StatusBadge } from "@/components/StatusBadge";
 import { getClozePrompt, isClozeText } from "@/lib/cloze";
+import { useMessages } from "@/lib/i18n/context";
+import type { Messages } from "@/lib/i18n/index";
 import { encouragementFor } from "@/lib/motivation";
-import { AUTHORED_CHOICE_FACES, authoredChoiceKind, isRestatementItem } from "@/lib/quiz-options";
+import { authoredChoiceFaces, authoredChoiceKind, isRestatementItem } from "@/lib/quiz-options";
 import { canSpeak, resolveSpeechLangs, speak } from "@/lib/speech";
 import { hasFigure, hasRichMarkup, parseRichText } from "@/lib/rich-text";
 import { RichText } from "@/components/RichText";
@@ -86,12 +88,12 @@ const shuffleIds = (items: VocabularyItem[]) => {
 
 // The end-of-deck word, from how this pass went. A pass with fewer « Acquis »
 // than « En cours » gets an encouragement instead (lib/motivation.ts).
-const summaryReward = (learning: number, mastered: number): string => {
+const summaryReward = (learning: number, mastered: number, messages: Messages): string => {
   const total = learning + mastered;
   if (total > 0 && mastered === total) {
-    return "Tout est acquis, bravo !";
+    return messages.flashcards.summary.rewardAll;
   }
-  return "Beau travail, tu avances bien !";
+  return messages.flashcards.summary.rewardOther;
 };
 
 const progressTrackStyle = {
@@ -116,6 +118,7 @@ export function FlashcardMode({
   onPositionChange,
   onUndo
 }: FlashcardModeProps) {
+  const messages = useMessages();
   // Stable shuffled ID order so per-swipe store updates never reshuffle
   // mid-session; null means the list's own order.
   const [orderedIds, setOrderedIds] = useState<string[] | null>(null);
@@ -168,7 +171,7 @@ export function FlashcardMode({
   // Authored-choice labels: « Phrase » / « Même sens » for an exam
   // restatement, « Opération » / « Écriture » for a journal entry…
   const authoredFaces =
-    current && isRestatement ? AUTHORED_CHOICE_FACES[authoredChoiceKind(current.word, list)] : null;
+    current && isRestatement ? authoredChoiceFaces(authoredChoiceKind(current.word, list), messages) : null;
   const sentenceFirst = isCloze || isRestatement;
   const frontText = current
     ? isCloze
@@ -196,21 +199,21 @@ export function FlashcardMode({
     current !== undefined &&
     (hasRichMarkup(current.translation) || hasRichMarkup(current.note ?? ""));
   const frontLabel = isCloze
-    ? "Complète la phrase"
+    ? messages.flashcards.faces.fillTheSentence
     : authoredFaces
       ? authoredFaces[0]
       : isFormula || isCurve
-        ? "Notion"
-        : "Mot";
+        ? messages.flashcards.faces.notion
+        : messages.flashcards.faces.word;
   const backLabel = isCloze
-    ? "Réponse"
+    ? messages.flashcards.faces.answer
     : authoredFaces
       ? authoredFaces[1]
       : isCurve
-        ? "Courbe"
+        ? messages.flashcards.faces.curve
         : isFormula
-          ? "Formule"
-          : "Traduction";
+          ? messages.flashcards.faces.formula
+          : messages.flashcards.faces.translation;
   const faceLang = flipped && !sentenceFirst ? speechLangs.translation : speechLangs.word;
   const faceText = flipped ? backText : frontText;
 
@@ -411,15 +414,13 @@ export function FlashcardMode({
     return (
       <section className="study-view">
         <header className="study-header">
-          <IconButton className="study-exit" label="Quitter l'exercice" onClick={onBack}>
+          <IconButton className="study-exit" label={messages.flashcards.quitExercise} onClick={onBack}>
             <X size={20} aria-hidden="true" />
           </IconButton>
         </header>
         <div className="empty-state">
-          <h2>Aucune carte</h2>
-          <p className="muted">
-            Ajoute des mots à cette liste pour réviser en cartes mémo.
-          </p>
+          <h2>{messages.flashcards.empty.title}</h2>
+          <p className="muted">{messages.flashcards.empty.body}</p>
         </div>
       </section>
     );
@@ -435,18 +436,18 @@ export function FlashcardMode({
     // exactly « fewer Acquis than En cours ».
     const encouragement =
       total > 0
-        ? encouragementFor((summary.mastered / total) * 100, () => encouragementRoll)
+        ? encouragementFor((summary.mastered / total) * 100, () => encouragementRoll, messages)
         : null;
 
     return (
       <section className="study-view" aria-labelledby="flashcard-title">
         <header className="study-header">
-          <IconButton className="study-exit" label="Quitter l'exercice" onClick={onBack}>
+          <IconButton className="study-exit" label={messages.flashcards.quitExercise} onClick={onBack}>
             <X size={20} aria-hidden="true" />
           </IconButton>
           <div className="sr-only">
             <p dir="auto">{list.title}</p>
-            <h1 id="flashcard-title">Cartes mémo</h1>
+            <h1 id="flashcard-title">{messages.flashcards.title}</h1>
           </div>
           <span className="study-count">
             {cards.length} / {cards.length}
@@ -463,29 +464,29 @@ export function FlashcardMode({
 
         <section className="flashcard-summary" aria-labelledby="flashcard-summary-title">
           <Mascot size={56} mood={summary.mastered >= summary.learning ? "happy" : "neutral"} />
-          <p className="eyebrow">Session terminée</p>
+          <p className="eyebrow">{messages.flashcards.summary.eyebrow}</p>
           <h2 id="flashcard-summary-title">
-            {total} {total <= 1 ? "carte revue" : "cartes revues"}
+            {messages.flashcards.summary.cardsReviewed(total)}
           </h2>
           {encouragement ? (
             <div className="flashcard-summary-encouragement">
               <p className="flashcard-summary-encouragement-phrase">{encouragement}</p>
               <p className="flashcard-summary-encouragement-nudge">
-                {"Refais un tour avec «\u00a0Recommencer\u00a0» : une deuxième lecture aide beaucoup."}
+                {messages.flashcards.summary.nudge}
               </p>
             </div>
           ) : (
             <p className="flashcard-summary-reward">
-              {summaryReward(summary.learning, summary.mastered)}
+              {summaryReward(summary.learning, summary.mastered, messages)}
             </p>
           )}
           <div className="flashcard-summary-grid">
             <article className="flashcard-summary-card learning">
-              <span>En cours</span>
+              <span>{messages.flashcards.summary.learning}</span>
               <strong>{summary.learning}</strong>
             </article>
             <article className="flashcard-summary-card mastered">
-              <span>Acquis</span>
+              <span>{messages.flashcards.summary.mastered}</span>
               <strong>{summary.mastered}</strong>
             </article>
           </div>
@@ -496,13 +497,13 @@ export function FlashcardMode({
               onClick={undoLastAssessment}
               disabled={!lastAction}
             >
-              Annuler
+              {messages.flashcards.undo}
             </Button>
             <Button variant="secondary" icon={<ArrowLeft size={18} />} onClick={onBack}>
-              Retour à la liste
+              {messages.flashcards.summary.backToList}
             </Button>
             <Button icon={<RotateCcw size={18} />} onClick={restart}>
-              Recommencer
+              {messages.flashcards.summary.repeat}
             </Button>
           </div>
         </section>
@@ -526,18 +527,18 @@ export function FlashcardMode({
   return (
     <section className="study-view" aria-labelledby="flashcard-title">
       <header className="study-header">
-        <IconButton className="study-exit" label="Quitter l'exercice" onClick={onBack}>
+        <IconButton className="study-exit" label={messages.flashcards.quitExercise} onClick={onBack}>
           <X size={20} aria-hidden="true" />
         </IconButton>
         {/* Kept for assistive technology (the h1 names the view); on screen the
             deck speaks for itself. */}
         <div className="sr-only">
           <p dir="auto">{list.title}</p>
-          <h1 id="flashcard-title">Cartes mémo</h1>
+          <h1 id="flashcard-title">{messages.flashcards.title}</h1>
         </div>
         <div className="study-meta">
           <IconButton
-            label={orderedIds ? "Désactiver le mélange" : "Mélanger les cartes"}
+            label={orderedIds ? messages.flashcards.unshuffle : messages.flashcards.shuffle}
             aria-pressed={Boolean(orderedIds)}
             onClick={toggleShuffle}
             style={orderedIds ? { color: "var(--primary)" } : undefined}
@@ -556,15 +557,15 @@ export function FlashcardMode({
           otherwise tell a screen-reader user the card changed. Mounted for the
           whole session so each update registers as a change. */}
       <p className="sr-only" role="status" aria-live="polite">
-        {`Carte ${index + 1} sur ${cards.length}. ${
-          flipped ? `${backLabel} : ${backText}` : `${frontLabel} : ${frontText}`
-        }`}
+        {flipped
+          ? messages.flashcards.cardAnnouncement(index + 1, cards.length, backLabel, backText)
+          : messages.flashcards.cardAnnouncement(index + 1, cards.length, frontLabel, frontText)}
       </p>
 
       <div
         className="flashcard-progress"
         role="progressbar"
-        aria-label="Progression du paquet"
+        aria-label={messages.flashcards.progress}
         aria-valuemin={0}
         aria-valuemax={cards.length}
         aria-valuenow={index}
@@ -580,8 +581,8 @@ export function FlashcardMode({
 
       <div className="flashcard-shell">
         <div className="flashcard-swipe-rail" aria-hidden="true">
-          <span className="learning">À revoir</span>
-          <span className="mastered">Acquis</span>
+          <span className="learning">{messages.flashcards.toReview}</span>
+          <span className="mastered">{messages.flashcards.mastered}</span>
         </div>
 
         <div
@@ -600,10 +601,10 @@ export function FlashcardMode({
           onPointerCancel={resetDrag}
         >
           <span className="flashcard-decision flashcard-decision-learning">
-            À revoir
+            {messages.flashcards.toReview}
           </span>
           <span className="flashcard-decision flashcard-decision-mastered">
-            Acquis
+            {messages.flashcards.mastered}
           </span>
           <button
             type="button"
@@ -617,11 +618,11 @@ export function FlashcardMode({
             aria-label={
               sentenceFirst
                 ? flipped
-                  ? "Afficher la phrase"
-                  : "Afficher la réponse"
+                  ? messages.flashcards.flipToSentence
+                  : messages.flashcards.flipToAnswer
                 : flipped
-                  ? "Afficher le mot"
-                  : "Afficher la traduction"
+                  ? messages.flashcards.flipToWord
+                  : messages.flashcards.flipToTranslation
             }
             aria-pressed={flipped}
             onClick={(event) => {
@@ -672,7 +673,7 @@ export function FlashcardMode({
           onClick={undoLastAssessment}
           disabled={Boolean(exitDirection) || !lastAction}
         >
-          Annuler
+          {messages.flashcards.undo}
         </Button>
         <Button
           variant="secondary"
@@ -680,19 +681,19 @@ export function FlashcardMode({
           onClick={() => assessCard("learning")}
           disabled={Boolean(exitDirection)}
         >
-          À revoir
+          {messages.flashcards.toReview}
         </Button>
         <Button
           variant="secondary"
           icon={<RotateCcw size={18} />}
           onClick={() => setFlipped((value) => !value)}
         >
-          Retourner
+          {messages.flashcards.flip}
         </Button>
         {/* Maths and code are never read aloud: TeX source is no speech. */}
         {speechVersion > 0 && faceLang && canSpeak(faceLang) && !hasRichMarkup(faceText) ? (
           <IconButton
-            label={`Écouter « ${faceText} »`}
+            label={messages.flashcards.listen(faceText)}
             onClick={() => speak(faceText, faceLang)}
           >
             <Volume2 size={18} />
@@ -703,7 +704,7 @@ export function FlashcardMode({
           onClick={() => assessCard("mastered")}
           disabled={Boolean(exitDirection)}
         >
-          Acquis
+          {messages.flashcards.mastered}
         </Button>
       </div>
     </section>

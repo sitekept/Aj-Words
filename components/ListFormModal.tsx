@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 import { FilePlus2, Plus, Save } from "lucide-react";
 import type { WordList } from "@/types/vocabulary";
 import { Button, Modal, TextField } from "@/components/ui";
+import { useMessages } from "@/lib/i18n/context";
 import { parseQuizletTerms } from "@/lib/vocabulary-import";
 
 interface ListFormModalProps {
@@ -32,6 +33,7 @@ export function ListFormModal({
   onAddWord,
   onSubmit
 }: ListFormModalProps) {
+  const messages = useMessages();
   const [title, setTitle] = useState("");
   const [language, setLanguage] = useState("");
   const [course, setCourse] = useState("");
@@ -65,29 +67,22 @@ export function ListFormModal({
     });
   };
 
-  // `<= 1` throughout, not `=== 1`: zero is singular in French.
   const importSummary = hasInvalidImportLines
-    ? `${importResult.invalidLineNumbers.length} ${
-        importResult.invalidLineNumbers.length <= 1 ? "ligne invalide" : "lignes invalides"
-      } : ${importResult.invalidLineNumbers.slice(0, 5).join(", ")}${
-        importResult.invalidLineNumbers.length > 5 ? ", ..." : ""
-      }`
-    : `${importResult.terms.length} ${
-        importResult.terms.length <= 1 ? "paire valide" : "paires valides"
-      }`;
+    ? messages.listForm.invalidLines(importResult.invalidLineNumbers)
+    : messages.listForm.validPairs(importResult.terms.length);
 
   return (
     <Modal
       open={open}
-      title={list ? "Modifier la liste" : "Créer une liste"}
+      title={list ? messages.listForm.editTitle : messages.listForm.createTitle}
       onClose={onClose}
       footer={
         <>
           <Button variant="secondary" onClick={onClose}>
-            Annuler
+            {messages.listForm.cancel}
           </Button>
           <Button form="list-form" type="submit" icon={<Save size={18} />}>
-            Enregistrer
+            {messages.listForm.save}
           </Button>
         </>
       }
@@ -95,27 +90,27 @@ export function ListFormModal({
       <form id="list-form" className="form-stack" onSubmit={handleSubmit}>
         <TextField
           id="list-title"
-          label="Nom de la liste"
+          label={messages.listForm.titleLabel}
           value={title}
           required
-          placeholder="Voyage en Espagne"
+          placeholder={messages.listForm.titlePlaceholder}
           onChange={setTitle}
         />
         <TextField
           id="list-language"
-          label="Langue"
+          label={messages.listForm.languageLabel}
           value={language}
-          placeholder="Espagnol"
+          placeholder={messages.listForm.languagePlaceholder}
           onChange={setLanguage}
         />
         {/* Lists without an exam are grouped by course in « Listes
             personnalisées ». Optional: empty leaves the list ungrouped. */}
         <TextField
           id="list-course"
-          label="Cours"
+          label={messages.listForm.courseLabel}
           value={course}
-          placeholder="Maths, Physique…"
-          hint="Facultatif : range la liste avec les autres listes de ce cours."
+          placeholder={messages.listForm.coursePlaceholder}
+          hint={messages.listForm.courseHint}
           suggestions={courses}
           onChange={setCourse}
         />
@@ -124,20 +119,17 @@ export function ListFormModal({
             <div className="terms-import-heading">
               <FilePlus2 size={18} aria-hidden="true" />
               <div>
-                <h3 id="terms-import-title">Termes</h3>
-                <p>
-                  Colle tes lignes exportées depuis Quizlet, avec une tabulation
-                  entre chaque terme et sa traduction.
-                </p>
+                <h3 id="terms-import-title">{messages.listForm.terms}</h3>
+                <p>{messages.listForm.pasteHelp}</p>
               </div>
             </div>
             <TextField
               id="terms-import"
-              label="Lignes importées"
+              label={messages.listForm.pasteLabel}
               value={termsInput}
               multiline
               rows={7}
-              placeholder={"hola\tbonjour\ngracias\tmerci"}
+              placeholder={messages.listForm.pastePlaceholder}
               error={hasInvalidImportLines ? importSummary : undefined}
               hint={!hasInvalidImportLines && hasImportInput ? importSummary : undefined}
               onChange={setTermsInput}
@@ -147,18 +139,18 @@ export function ListFormModal({
         {list ? (
           <section className="edit-list-words" aria-labelledby="edit-list-words-title">
             <div>
-              <p className="eyebrow">Mots</p>
+              <p className="eyebrow">{messages.listForm.wordsEyebrow}</p>
               <h3 id="edit-list-words-title">
-                {list.items.length} {list.items.length <= 1 ? "mot" : "mots"} dans cette liste
+                {messages.listForm.wordsCount(list.items.length)}
               </h3>
-              <p className="muted">Ajoute du vocabulaire directement à cette liste.</p>
+              <p className="muted">{messages.listForm.wordsHelp}</p>
             </div>
             <Button
               variant="secondary"
               icon={<Plus size={18} />}
               onClick={() => onAddWord?.(list)}
             >
-              Ajouter un mot
+              {messages.listForm.addWord}
             </Button>
           </section>
         ) : null}

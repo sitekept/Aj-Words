@@ -13,6 +13,8 @@ import {
 import { Confetti } from "@/components/Confetti";
 import { RichText } from "@/components/RichText";
 import { Button, IconButton } from "@/components/ui";
+import { useMessages } from "@/lib/i18n/context";
+import type { Messages } from "@/lib/i18n/index";
 import { encouragementFor } from "@/lib/motivation";
 import type { QuizAttempt, QuizMode, VocabularyItem, WordList } from "@/types/vocabulary";
 
@@ -40,29 +42,14 @@ interface ScoreScreenProps {
   masteredAtStart?: ReadonlySet<string> | null;
 }
 
-// Labels only: the keys are persisted QuizMode / QuizQuestionType values.
-const modeLabels: Record<QuizMode, string> = {
-  written: "Quiz écrit",
-  choice: "Choix multiple",
-  mixed: "Test mixte",
-  test: "Me tester",
-  "full-review": "Révision complète",
-  exam: "Chrono examen"
-};
-
-const questionTypeLabels = {
-  written: "Écrit",
-  choice: "Choix multiple"
-};
-
 // A word for the result, from the score. Only from LOW_SCORE_THRESHOLD up
 // (lib/motivation.ts): below it, the screen shows an encouragement instead.
-const rewardHeadline = (percent: number): string =>
+const rewardHeadline = (percent: number, messages: Messages): string =>
   percent >= 90
-    ? "Impressionnant !"
+    ? messages.score.rewardTop
     : percent >= 70
-      ? "Très beau travail !"
-      : "Bien joué, ça progresse !";
+      ? messages.score.rewardGood
+      : messages.score.rewardOther;
 
 // What the user answered, as the score shows it: an admitted « je ne sais
 // pas » is told apart from an empty answer.
@@ -80,8 +67,10 @@ function WordSeries({ items }: { items: VocabularyItem[] }) {
   );
 }
 
-const answerLabel = (attempt: QuizAttempt): string =>
-  attempt.dontKnow ? "Je ne sais pas" : attempt.userAnswer || "Pas de réponse";
+const answerLabel = (attempt: QuizAttempt, messages: Messages): string =>
+  attempt.dontKnow
+    ? messages.score.dontKnow
+    : attempt.userAnswer || messages.score.noAnswer;
 
 /**
  * The learner's answer. A choice answer is one of the offered options, so it
@@ -89,7 +78,8 @@ const answerLabel = (attempt: QuizAttempt): string =>
  * backtick must never be read as markup.
  */
 function AnswerLabel({ attempt }: { attempt: QuizAttempt }) {
-  const label = answerLabel(attempt);
+  const messages = useMessages();
+  const label = answerLabel(attempt, messages);
   return attempt.questionType === "choice" && attempt.userAnswer && !attempt.dontKnow ? (
     <RichText text={label} />
   ) : (
@@ -110,6 +100,7 @@ export function ScoreScreen({
   celebrate = false,
   masteredAtStart = null
 }: ScoreScreenProps) {
+  const messages = useMessages();
   const correct = attempts.filter((attempt) => attempt.isCorrect);
   const mistakes = attempts.filter((attempt) => !attempt.isCorrect);
   // In an exam series an unanswered question is a lost point, as on the day.
@@ -133,23 +124,21 @@ export function ScoreScreen({
         !masteredAtStart.has(item.id)
     ).length;
   }, [attempts, list.items, masteredAtStart]);
-  const unansweredLabel = `${unanswered} ${
-    unanswered <= 1 ? "question non répondue" : "questions non répondues"
-  }`;
+  const unansweredLabel = messages.score.unanswered(unanswered);
   const isMockExam = Boolean(mockTitle);
   // Below LOW_SCORE_THRESHOLD: no confetti and no headline, a word of
   // encouragement and a concrete next step instead. The phrase is drawn once
   // per screen (the roll is kept in state), so a re-render never swaps it.
   const [encouragementRoll] = useState(() => Math.random());
-  const encouragement = encouragementFor(percent, () => encouragementRoll);
+  const encouragement = encouragementFor(percent, () => encouragementRoll, messages);
   const encouragementNudge = mistakes.length
     ? isMockExam
-      ? "Repasse les mots à revoir plus bas, puis retente un examen avec «\u00a0Recommencer\u00a0»."
-      : "Repasse les mots à revoir plus bas, puis relance une série avec «\u00a0Recommencer\u00a0»."
+      ? messages.score.nudgeMistakesMock
+      : messages.score.nudgeMistakes
     : unanswered
       ? isMockExam
-        ? "Des questions sont restées sans réponse : à l’examen, une réponse au hasard vaut mieux qu’une case vide."
-        : "Le temps a manqué : n’hésite pas à passer une question difficile avec «\u00a0Je ne sais pas\u00a0»."
+        ? messages.score.nudgeUnansweredMock
+        : messages.score.nudgeUnanswered
       : null;
   const resultWords = encouragement ? (
     <div className="score-encouragement">
@@ -159,11 +148,9 @@ export function ScoreScreen({
       ) : null}
     </div>
   ) : (
-    <p className="score-reward">{rewardHeadline(percent)}</p>
+    <p className="score-reward">{rewardHeadline(percent, messages)}</p>
   );
-  const correctSummary = `${correct.length} bonne${correct.length > 1 ? "s" : ""} réponse${
-    correct.length > 1 ? "s" : ""
-  } sur ${questionTotal}`;
+  const correctSummary = messages.score.correctSummary(correct.length, questionTotal);
 
   // The quiz view (and its live region) is gone by the time the clock runs
   // out, so time-up is announced from here. Filled after mount, not in the
@@ -177,7 +164,7 @@ export function ScoreScreen({
     const timeout = window.setTimeout(
       () =>
         setTimeUpAnnouncement(
-          `Temps écoulé. ${correct.length} sur ${questionTotal}, ${unansweredLabel}.`
+          messages.score.timeUpAnnouncement(correct.length, questionTotal, unansweredLabel)
         ),
       150
     );
@@ -226,15 +213,15 @@ export function ScoreScreen({
   return (
     <section className="study-view score-view" aria-labelledby="score-title">
       <header className="study-header">
-        <IconButton className="study-exit" label="Quitter l'exercice" onClick={onBack}>
+        <IconButton className="study-exit" label={messages.score.quitExercise} onClick={onBack}>
           <X size={20} aria-hidden="true" />
         </IconButton>
         {/* A mock exam says which one it was; otherwise the mode label is kept
             for assistive technology (the h1 names the view) and the score ring
             below says it on screen. */}
         <div className={mockTitle ? undefined : "sr-only"}>
-          <p className={mockTitle ? "eyebrow" : undefined}>{mockTitle ?? modeLabels[mode]}</p>
-          <h1 id="score-title">Résultat</h1>
+          <p className={mockTitle ? "eyebrow" : undefined}>{mockTitle ?? messages.score.modeLabels[mode]}</p>
+          <h1 id="score-title">{messages.score.title}</h1>
         </div>
       </header>
 
@@ -245,16 +232,13 @@ export function ScoreScreen({
       {timedOut ? (
         <p className="exam-timeout-notice">
           <Clock size={18} aria-hidden="true" />{" "}
-          {isMockExam
-            ? "Temps écoulé : l’examen s’est arrêté à la fin du chrono."
-            : "Temps écoulé : la série s’est arrêtée à la fin du chrono."}
+          {isMockExam ? messages.score.timeUpMock : messages.score.timeUpSeries}
         </p>
       ) : null}
 
       {stopped ? (
         <p className="exam-timeout-notice">
-          <Clock size={18} aria-hidden="true" /> Examen arrêté : les questions
-          restantes comptent comme non répondues.
+          <Clock size={18} aria-hidden="true" /> {messages.score.stopped}
         </p>
       ) : null}
 
@@ -265,7 +249,7 @@ export function ScoreScreen({
       <div className="score-hero">
         <div
           className="score-ring"
-          aria-label={`${percent} pour cent de bonnes réponses`}
+          aria-label={messages.score.ringLabel(percent)}
           style={{ ["--ring" as string]: `${percent * 3.6}deg` }}
         >
           <span>{percent}</span>
@@ -276,19 +260,19 @@ export function ScoreScreen({
           <h2>{correctSummary}</h2>
           <p>
             {mistakes.length
-              ? `${mistakes.length} ${mistakes.length <= 1 ? "mot à revoir" : "mots à revoir"}`
+              ? messages.score.wordsToReview(mistakes.length)
               : unanswered
                 ? attempts.length
-                  ? "Aucune erreur"
-                  : "Aucune réponse donnée"
-                : "Tout est juste"}
+                  ? messages.score.noMistake
+                  : messages.score.noAnswerGiven
+                : messages.score.allCorrect}
           </p>
           {unanswered ? (
             <p className="score-unanswered">{unansweredLabel}</p>
           ) : null}
           {newlyMastered > 0 ? (
             <p className="score-gained">
-              +{newlyMastered} {newlyMastered <= 1 ? "mot acquis" : "mots acquis"}
+              {messages.score.gained(newlyMastered)}
             </p>
           ) : null}
         </div>
@@ -296,45 +280,45 @@ export function ScoreScreen({
 
       <div className="score-actions">
         <Button icon={<RotateCcw size={18} />} variant="secondary" onClick={onRepeat}>
-          Recommencer
+          {messages.score.repeat}
         </Button>
         {/* The ✕ above does the same, but a labelled way out is easier to find
             at the end of a run. */}
         <Button icon={<ArrowLeft size={18} />} variant="ghost" onClick={onBack}>
-          {isMockExam ? "Retour aux listes" : "Retour à la liste"}
+          {isMockExam ? messages.score.backToLists : messages.score.backToList}
         </Button>
       </div>
 
       {/* A mock exam records each answer to its card's own list, so its
           progress is reported like any run's. */}
       <section className="progress-insights" aria-labelledby="progress-insights-heading">
-          <h2 id="progress-insights-heading">Point de progression</h2>
+          <h2 id="progress-insights-heading">{messages.score.insights.title}</h2>
           <div className="insight-grid">
             <article className="insight-card">
               <strong>{progressInsights.frequentErrors.length}</strong>
-              <span>Erreurs fréquentes</span>
+              <span>{messages.score.insights.frequentErrors}</span>
               <p>
                 {progressInsights.frequentErrors.length
                   ? <WordSeries items={progressInsights.frequentErrors} />
-                  : "Aucune erreur répétée détectée."}
+                  : messages.score.insights.frequentErrorsEmpty}
               </p>
             </article>
             <article className="insight-card">
               <strong>{progressInsights.learningWords.length}</strong>
-              <span>Encore en cours</span>
+              <span>{messages.score.insights.learning}</span>
               <p>
                 {progressInsights.learningWords.length
                   ? <WordSeries items={progressInsights.learningWords} />
-                  : "Aucun mot en cours d\u2019apprentissage dans ce résultat."}
+                  : messages.score.insights.learningEmpty}
               </p>
             </article>
             <article className="insight-card">
               <strong>{progressInsights.masteredWords.length}</strong>
-              <span>Acquis maintenant</span>
+              <span>{messages.score.insights.mastered}</span>
               <p>
                 {progressInsights.masteredWords.length
                   ? <WordSeries items={progressInsights.masteredWords} />
-                  : "Aucun nouveau mot acquis pour l\u2019instant."}
+                  : messages.score.insights.masteredEmpty}
               </p>
             </article>
           </div>
@@ -343,7 +327,7 @@ export function ScoreScreen({
       <div className="result-grid">
         <section className="result-panel" aria-labelledby="correct-heading">
           <h2 id="correct-heading">
-            <CheckCircle2 size={18} /> Bonnes réponses
+            <CheckCircle2 size={18} /> {messages.score.correctHeading}
           </h2>
           {correct.length ? (
             <ul className="result-list">
@@ -359,13 +343,13 @@ export function ScoreScreen({
               ))}
             </ul>
           ) : (
-            <p className="muted">Aucune bonne réponse pour l&rsquo;instant.</p>
+            <p className="muted">{messages.score.correctEmpty}</p>
           )}
         </section>
 
         <section className="result-panel" aria-labelledby="mistakes-heading">
           <h2 id="mistakes-heading">
-            <XCircle size={18} /> Erreurs
+            <XCircle size={18} /> {messages.score.mistakesHeading}
           </h2>
           {mistakes.length ? (
             <ul className="result-list">
@@ -382,14 +366,14 @@ export function ScoreScreen({
               ))}
             </ul>
           ) : (
-            <p className="muted">Aucune erreur.</p>
+            <p className="muted">{messages.score.mistakesEmpty}</p>
           )}
         </section>
       </div>
 
       <section className="test-review-panel" aria-labelledby="test-review-heading">
         <h2 id="test-review-heading">
-          <ListChecks size={18} /> Détail des réponses
+          <ListChecks size={18} /> {messages.score.detailHeading}
         </h2>
         <ol className="attempt-list">
           {attempts.map((attempt, index) => (
@@ -399,7 +383,7 @@ export function ScoreScreen({
             >
               <div className="attempt-top">
                 <div>
-                  <small>{questionTypeLabels[attempt.questionType]}</small>
+                  <small>{messages.score.questionTypeLabels[attempt.questionType]}</small>
                   <strong dir="auto">
                     <RichText text={attempt.prompt} />
                   </strong>
@@ -408,18 +392,18 @@ export function ScoreScreen({
                   className={`attempt-result ${attempt.isCorrect ? "correct" : "wrong"}`}
                 >
                   {attempt.isCorrect ? <CheckCircle2 size={15} /> : <XCircle size={15} />}
-                  {attempt.isCorrect ? "Correct" : "Erreur"}
+                  {attempt.isCorrect ? messages.score.attemptCorrect : messages.score.attemptWrong}
                 </span>
               </div>
               <dl className="attempt-answers">
                 <div>
-                  <dt>Ta réponse</dt>
+                  <dt>{messages.score.yourAnswer}</dt>
                   <dd dir="auto">
                     <AnswerLabel attempt={attempt} />
                   </dd>
                 </div>
                 <div>
-                  <dt>Bonne réponse</dt>
+                  <dt>{messages.score.rightAnswer}</dt>
                   <dd dir="auto">
                     <RichText text={attempt.correctAnswer} />
                   </dd>
@@ -427,7 +411,7 @@ export function ScoreScreen({
               </dl>
               {!attempt.isCorrect ? (
                 <p className="correction">
-                  Correction :{" "}
+                  {messages.score.correction}{" "}
                   <strong>
                     <RichText text={attempt.prompt} />
                   </strong>{" "}
@@ -440,7 +424,7 @@ export function ScoreScreen({
       </section>
 
       <section className="review-panel" aria-labelledby="review-heading">
-        <h2 id="review-heading">Mots à revoir</h2>
+        <h2 id="review-heading">{messages.score.reviewHeading}</h2>
         {reviewWords.length ? (
           <div className="review-chips">
             {reviewWords.map((item) => (
@@ -450,7 +434,7 @@ export function ScoreScreen({
             ))}
           </div>
         ) : (
-          <p className="muted">Aucun mot à revoir.</p>
+          <p className="muted">{messages.score.reviewEmpty}</p>
         )}
       </section>
     </section>

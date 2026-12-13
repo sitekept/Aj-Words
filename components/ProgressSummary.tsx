@@ -1,4 +1,5 @@
 import { CheckCircle2, Circle, Clock3 } from "lucide-react";
+import { useMessages } from "@/lib/i18n/context";
 import { getProgress } from "@/lib/vocabulary-storage";
 import type { VocabularyItem } from "@/types/vocabulary";
 
@@ -8,6 +9,7 @@ interface ProgressSummaryProps {
 }
 
 export function ProgressSummary({ items, compact }: ProgressSummaryProps) {
+  const t = useMessages().progress.summary;
   const progress = getProgress(items);
   const masteredWidth = progress.total
     ? `${(progress.mastered / progress.total) * 100}%`
@@ -26,22 +28,22 @@ export function ProgressSummary({ items, compact }: ProgressSummaryProps) {
         <span className="progress-learning" style={{ width: learningWidth }} />
         <span className="progress-new" style={{ width: freshWidth }} />
       </div>
-      <dl className="progress-stats" aria-label="Progression d'apprentissage">
+      <dl className="progress-stats" aria-label={t.label}>
         <div>
           <dt>
-            <CheckCircle2 size={14} /> Acquis
+            <CheckCircle2 size={14} /> {t.mastered}
           </dt>
           <dd>{progress.mastered}</dd>
         </div>
         <div>
           <dt>
-            <Clock3 size={14} /> En cours
+            <Clock3 size={14} /> {t.learning}
           </dt>
           <dd>{progress.learning}</dd>
         </div>
         <div>
           <dt>
-            <Circle size={14} /> Nouveaux
+            <Circle size={14} /> {t.fresh}
           </dt>
           <dd>{progress.fresh}</dd>
         </div>

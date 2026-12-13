@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { Mascot } from "@/components/Mascot";
 import { RichText } from "@/components/RichText";
+import { TaggedText } from "@/components/TaggedText";
 import { Button, IconButton, Modal, cx } from "@/components/ui";
 import { MotivationToast, useMotivationToast } from "@/components/MotivationToast";
 import { checkAnswer, diffWords, type WordDiff } from "@/lib/answer-matching";
@@ -28,7 +29,7 @@ import {
   buildOptions,
   hasAuthoredOptions,
   isRestatementItem,
-  AUTHORED_CHOICE_EYEBROWS,
+  authoredChoiceEyebrow,
   authoredChoiceKind,
   savedOptionsMatchCard,
   shuffle,
@@ -57,6 +58,8 @@ import {
   type ExamSection
 } from "@/lib/exam-sections";
 import { formatExamDuration } from "@/lib/mock-exams";
+import { useMessages } from "@/lib/i18n/context";
+import type { Messages } from "@/lib/i18n";
 import { insertRetry, shouldQueueRetry } from "@/lib/quiz-retry";
 import { canSpeak, resolveSpeechLangs, speak } from "@/lib/speech";
 import { useSpeechVoices } from "@/lib/useSpeechVoices";
@@ -149,17 +152,6 @@ const shuffleWithinSections = (items: VocabularyItem[], sections: ExamSection[])
     start += section.count;
   }
   return [...result, ...items.slice(start)];
-};
-
-// Labels only — the keys are persisted (testHistory[].mode, and the
-// "<listId>:<mode>" quiz-session storage keys).
-const modeTitles: Record<QuizMode, string> = {
-  written: "Quiz écrit",
-  choice: "Choix multiple",
-  mixed: "Test mixte",
-  test: "Me tester",
-  "full-review": "Révision complète",
-  exam: "Chrono examen"
 };
 
 /**
@@ -519,6 +511,7 @@ export function QuizRunner({
   onSessionChange,
   examPlan
 }: QuizRunnerProps) {
+  const messages = useMessages();
   const [sessionState, setSessionState] = useState(() =>
     createInitialState(list, mode, initialSession, direction, examPlan)
   );
@@ -900,7 +893,7 @@ export function QuizRunner({
   // that resuming a run with under a minute left — region and text appearing
   // together — is still announced.
   const timerMessage =
-    deadline && !paused ? timerAnnouncement(remainingMs(deadline, clockNow)) : "";
+    deadline && !paused ? timerAnnouncement(remainingMs(deadline, clockNow), messages) : "";
   const [timerLiveText, setTimerLiveText] = useState("");
   useEffect(() => {
     const timeout = window.setTimeout(() => setTimerLiveText(timerMessage), 150);
@@ -1078,15 +1071,13 @@ export function QuizRunner({
     return (
       <section className="study-view">
         <header className="study-header">
-          <IconButton className="study-exit" label="Quitter l'exercice" onClick={onBack}>
+          <IconButton className="study-exit" label={messages.quiz.exit} onClick={onBack}>
             <X size={20} aria-hidden="true" />
           </IconButton>
         </header>
         <div className="empty-state">
-          <h2>Aucune question</h2>
-          <p className="muted">
-            Ajoute des mots à cette liste pour pouvoir te tester dessus.
-          </p>
+          <h2>{messages.quiz.empty.title}</h2>
+          <p className="muted">{messages.quiz.empty.hint}</p>
         </div>
       </section>
     );
@@ -1146,8 +1137,8 @@ export function QuizRunner({
     ? // A retry is never recorded, so it does not reset anything; nor is
       // anything of a mock exam.
       current.retry
-      ? "Pas de souci — regarde bien la réponse."
-      : "Pas de souci — ce mot repart de zéro."
+      ? messages.quiz.verdict.dontKnowRetry
+      : messages.quiz.verdict.dontKnow
     : null;
 
   // What a screen reader hears after each check: the verdict, the expected
@@ -1159,11 +1150,14 @@ export function QuizRunner({
     : feedback
     ? [
         feedback.isCorrect
-          ? "Correct."
+          ? messages.quiz.announce.correct
           : feedback.dontKnow
-            ? `La réponse est ${plainText(feedback.correctAnswer)}. ${dontKnowNote}`
-            : `Incorrect. La réponse est ${plainText(feedback.correctAnswer)}.`,
-        `Question ${index + 1} sur ${questions.length}${current.retry ? ", à revoir" : ""}.`
+            ? messages.quiz.announce.dontKnow(
+                plainText(feedback.correctAnswer, messages),
+                dontKnowNote ?? ""
+              )
+            : messages.quiz.announce.incorrect(plainText(feedback.correctAnswer, messages)),
+        messages.quiz.announce.position(index + 1, questions.length, Boolean(current.retry))
       ].join(" ")
     : "";
 
@@ -1172,7 +1166,7 @@ export function QuizRunner({
       <header className="study-header">
         {/* The ✕ steps out: « Chrono examen » resumes later where it was, and
             a mock exam is paused first (handleBack). */}
-        <IconButton className="study-exit" label="Quitter l'exercice" onClick={handleBack}>
+        <IconButton className="study-exit" label={messages.quiz.exit} onClick={handleBack}>
           <X size={20} aria-hidden="true" />
         </IconButton>
         {canAbandon ? (
@@ -1185,7 +1179,7 @@ export function QuizRunner({
             icon={<LogOut size={16} aria-hidden="true" />}
             onClick={() => setConfirmingQuit(true)}
           >
-            Quitter l&apos;examen
+            {messages.quiz.header.quitExam}
           </Button>
         ) : null}
         {/* A mock exam shows which one it is and which part; otherwise the
@@ -1195,10 +1189,14 @@ export function QuizRunner({
           <p className={examPlan ? "eyebrow" : undefined} dir="auto">
             {list.title}
           </p>
-          <h1 id="quiz-title">{examPlan?.title ?? modeTitles[mode]}</h1>
+          <h1 id="quiz-title">{examPlan?.title ?? messages.quiz.modeTitles[mode]}</h1>
           {showsParts && part ? (
             <p className="exam-part">
-              Partie {partIndex + 1} sur {examPlan?.sections.length} · {part.label}
+              {messages.quiz.header.part(
+                partIndex + 1,
+                examPlan?.sections.length ?? 0,
+                part.label
+              )}
             </p>
           ) : null}
         </div>
@@ -1213,7 +1211,7 @@ export function QuizRunner({
                 paused && "exam-timer-paused"
               )}
               role="timer"
-              aria-label={`Temps restant : ${formatCountdown(timeLeft)}`}
+              aria-label={messages.quiz.header.timerLabel(formatCountdown(timeLeft))}
             >
               <Clock size={16} aria-hidden="true" />
               {formatCountdown(timeLeft)}
@@ -1230,7 +1228,7 @@ export function QuizRunner({
               onClick={pauseExam}
               className="exam-pause-button"
             >
-              <span className="exam-pause-label">Pause</span>
+              <span className="exam-pause-label">{messages.quiz.header.pause}</span>
             </Button>
           ) : null}
         </div>
@@ -1260,23 +1258,23 @@ export function QuizRunner({
           {betweenParts && part ? (
             <>
               <p className="eyebrow">
-                Partie {partIndex + 1} sur {examPlan.sections.length}
+                {messages.quiz.paused.partIntro(partIndex + 1, examPlan.sections.length)}
               </p>
               <h2>{part.label}</h2>
               <p className="muted">
-                {part.count} {part.count <= 1 ? "question" : "questions"} ·{" "}
-                {formatExamDuration(part.seconds)}. Le chrono de cette partie
-                démarre quand tu commences.
+                {messages.quiz.paused.partRules(
+                  part.count,
+                  formatExamDuration(part.seconds, messages)
+                )}
               </p>
             </>
           ) : (
             <>
-              <h2>Examen en pause</h2>
+              <h2>{messages.quiz.paused.title}</h2>
               <p className="muted">
-                Le chrono est arrêté
-                {showsParts ? " sur cette partie" : ""} : il reste{" "}
-                {formatCountdown(pausedRemaining ?? 0)}. La question reste
-                cachée jusqu’à la reprise.
+                {showsParts
+                  ? messages.quiz.paused.clockStoppedPart(formatCountdown(pausedRemaining ?? 0))
+                  : messages.quiz.paused.clockStopped(formatCountdown(pausedRemaining ?? 0))}
               </p>
             </>
           )}
@@ -1287,10 +1285,10 @@ export function QuizRunner({
               icon={<Square size={15} />}
               onClick={() => setConfirmingStop(true)}
             >
-              Arrêter l’examen
+              {messages.quiz.stopExam.action}
             </Button>
             <Button type="button" icon={<Play size={16} />} onClick={resumeExam}>
-              {betweenParts ? "Commencer la partie" : "Reprendre"}
+              {betweenParts ? messages.quiz.paused.startPart : messages.quiz.paused.resume}
             </Button>
           </div>
         </div>
@@ -1299,25 +1297,25 @@ export function QuizRunner({
           {current.retry ? (
             <p className="quiz-retry-badge">
               <RotateCcw size={14} aria-hidden="true" />
-              À revoir — nouvel essai
+              {messages.quiz.retryBadge}
             </p>
           ) : null}
           <p className="eyebrow">
             {current.isCloze
-              ? "Complète la phrase"
+              ? messages.quiz.eyebrow.cloze
               : current.isRestatement
-                ? AUTHORED_CHOICE_EYEBROWS[authoredChoiceKind(current.answer, list)]
+                ? authoredChoiceEyebrow(authoredChoiceKind(current.answer, list), messages)
                 : current.type === "choice"
                   ? sessionDirection === "reverse"
-                    ? "Choisis le mot"
+                    ? messages.quiz.eyebrow.chooseWord
                     : hasFigure(current.answer)
-                      ? "Choisis la courbe"
+                      ? messages.quiz.eyebrow.chooseCurve
                       : isFormulaText(current.answer)
-                        ? "Choisis la formule"
-                        : "Choisis la traduction"
+                        ? messages.quiz.eyebrow.chooseFormula
+                        : messages.quiz.eyebrow.chooseTranslation
                   : sessionDirection === "reverse"
-                    ? "Tape le mot"
-                    : "Tape la traduction"}
+                    ? messages.quiz.eyebrow.typeWord
+                    : messages.quiz.eyebrow.typeTranslation}
           </p>
           <div className="quiz-prompt">
             <h2
@@ -1335,7 +1333,7 @@ export function QuizRunner({
             canSpeak(promptLang) &&
             !hasRichMarkup(current.prompt) ? (
               <IconButton
-                label={`Écouter « ${current.prompt} »`}
+                label={messages.quiz.listen(current.prompt)}
                 onClick={() => speak(current.prompt, promptLang)}
               >
                 <Volume2 size={17} />
@@ -1353,7 +1351,7 @@ export function QuizRunner({
                 current.isRestatement && "choice-grid-sentences"
               )}
               role="radiogroup"
-              aria-label="Réponses proposées"
+              aria-label={messages.quiz.optionsLabel}
             >
               {current.options?.map((option, optionIndex) => {
                 const selected = selectedAnswer === option;
@@ -1398,7 +1396,7 @@ export function QuizRunner({
             </div>
           ) : (
             <label className="field quiz-answer" htmlFor="written-answer">
-              <span>Réponse</span>
+              <span>{messages.quiz.answerField}</span>
               <input
                 id="written-answer"
                 value={typedAnswer}
@@ -1429,11 +1427,12 @@ export function QuizRunner({
               <span className="answer-feedback-text">
                 <span>
                   {feedback.isCorrect ? (
-                    "Correct"
+                    messages.quiz.verdict.correct
                   ) : (
-                    <>
-                      Réponse : <RichText text={feedback.correctAnswer} />
-                    </>
+                    <TaggedText
+                      text={messages.quiz.verdict.answerIs}
+                      tags={{ 1: () => <RichText text={feedback.correctAnswer} /> }}
+                    />
                   )}
                 </span>
                 {dontKnowNote ? (
@@ -1453,11 +1452,11 @@ export function QuizRunner({
                     Not in a mock exam: the real one has no such button. */}
                 {examPlan ? null : (
                   <Button type="button" variant="outline" onClick={handleDontKnow}>
-                    Je ne sais pas
+                    {messages.quiz.actions.dontKnow}
                   </Button>
                 )}
                 <Button type="submit" disabled={!canSubmit}>
-                  Valider
+                  {messages.quiz.actions.validate}
                 </Button>
               </>
             ) : (
@@ -1468,11 +1467,13 @@ export function QuizRunner({
                     variant="secondary"
                     onClick={markCurrentAnswerCorrect}
                   >
-                    J&apos;avais raison
+                    {messages.quiz.actions.iWasRight}
                   </Button>
                 ) : null}
                 <Button type="button" onClick={handleNext}>
-                  {index === questions.length - 1 && !queuesRetry ? "Terminer" : "Suivant"}
+                  {index === questions.length - 1 && !queuesRetry
+                    ? messages.quiz.actions.finish
+                    : messages.quiz.actions.next}
                 </Button>
               </>
             )}
@@ -1483,7 +1484,7 @@ export function QuizRunner({
               className="exam-stop-link"
               onClick={() => setConfirmingStop(true)}
             >
-              Arrêter l’examen
+              {messages.quiz.stopExam.action}
             </button>
           ) : null}
         </form>
@@ -1492,28 +1493,22 @@ export function QuizRunner({
       {examPlan ? (
         <Modal
           open={confirmingStop}
-          title="Arrêter l’examen ?"
+          title={messages.quiz.stopExam.title}
           onClose={() => setConfirmingStop(false)}
           footer={
             <>
               <Button variant="secondary" onClick={() => setConfirmingStop(false)}>
-                Continuer l’examen
+                {messages.quiz.stopExam.keepGoing}
               </Button>
               <Button variant="danger" onClick={stopExam}>
-                Arrêter et voir le résultat
+                {messages.quiz.stopExam.confirm}
               </Button>
             </>
           }
         >
           <p>
-            Tes réponses sont corrigées tout de suite.{" "}
-            {unansweredCount > 0
-              ? `${unansweredCount} ${
-                  unansweredCount <= 1
-                    ? "question sans réponse comptera"
-                    : "questions sans réponse compteront"
-                } comme ${unansweredCount <= 1 ? "fausse" : "fausses"}.`
-              : ""}
+            {messages.quiz.stopExam.lead}{" "}
+            {unansweredCount > 0 ? messages.quiz.stopExam.unanswered(unansweredCount) : ""}
           </p>
         </Modal>
       ) : null}
@@ -1521,24 +1516,21 @@ export function QuizRunner({
       {canAbandon ? (
         <Modal
           open={confirmingQuit}
-          title="Quitter l'examen ?"
+          title={messages.quiz.quitExam.title}
           onClose={() => setConfirmingQuit(false)}
           footer={
             <>
               <Button variant="secondary" onClick={() => setConfirmingQuit(false)}>
-                Continuer l&apos;examen
+                {messages.quiz.quitExam.keepGoing}
               </Button>
               <Button variant="danger" onClick={abandonRun}>
-                Quitter
+                {messages.quiz.quitExam.confirm}
               </Button>
             </>
           }
         >
-          <p className="exam-quit-lead">
-            La série s’arrête ici et ne sera pas notée. Les réponses déjà
-            validées restent comptées dans tes révisions.
-          </p>
-          <p className="exam-quit-hint">Le chrono continue de tourner pendant ce temps.</p>
+          <p className="exam-quit-lead">{messages.quiz.quitExam.lead}</p>
+          <p className="exam-quit-hint">{messages.quiz.quitExam.hint}</p>
         </Modal>
       ) : null}
     </section>
@@ -1547,18 +1539,18 @@ export function QuizRunner({
 
 // What each chip of the word diff means, in words: its tooltip, and the
 // sentence a screen reader gets instead of the chips themselves.
-const wordDiffLabel = (entry: WordDiff): string => {
+const wordDiffLabel = (entry: WordDiff, messages: Messages): string => {
   switch (entry.kind) {
     case "match":
-      return `mot juste : ${entry.expected}`;
+      return messages.quiz.diff.match(entry.expected);
     case "misspelled":
-      return `faute d'orthographe : ${entry.user} au lieu de ${entry.expected}`;
+      return messages.quiz.diff.misspelled(entry.user, entry.expected);
     case "wrong":
-      return `mauvais mot : ${entry.user} au lieu de ${entry.expected}`;
+      return messages.quiz.diff.wrong(entry.user, entry.expected);
     case "missing":
-      return `mot manquant : ${entry.expected}`;
+      return messages.quiz.diff.missing(entry.expected);
     case "extra":
-      return `mot en trop : ${entry.user}`;
+      return messages.quiz.diff.extra(entry.user);
   }
 };
 
@@ -1569,11 +1561,13 @@ const wordDiffLabel = (entry: WordDiff): string => {
 // dir="auto" resolution: the direction comes from the words themselves, so a
 // Hebrew answer reads right to left.
 function AnswerWordDiff({ entries }: { entries: WordDiff[] }) {
+  const messages = useMessages();
+
   return (
     <p className="answer-diff" dir="auto">
       <span className="answer-diff-words" aria-hidden="true">
         {entries.map((entry, entryIndex) => {
-          const label = wordDiffLabel(entry);
+          const label = wordDiffLabel(entry, messages);
 
           switch (entry.kind) {
             case "match":
@@ -1626,7 +1620,7 @@ function AnswerWordDiff({ entries }: { entries: WordDiff[] }) {
         })}
       </span>
       <span className="sr-only" dir="ltr">
-        {`Correction mot à mot : ${entries.map(wordDiffLabel).join(", ")}.`}
+        {messages.quiz.diff.spoken(entries.map((entry) => wordDiffLabel(entry, messages)))}
       </span>
     </p>
   );
