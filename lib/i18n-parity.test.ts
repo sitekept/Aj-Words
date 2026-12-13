@@ -67,22 +67,34 @@ test("no text is empty", () => {
 // A screen whose Hebrew file only re-exports the French object is « pending »
 // (phase 2 moves the texts, phase 3 translates them): it is the only thing
 // this test skips.
+// The few texts of the Hebrew version that hold no Hebrew letter on purpose:
+// the app's name where it stands alone, and the English word of the welcome
+// scene (the Hebrew version teaches English). The test below also refuses an
+// entry of this list that has become Hebrew or has gone, so it cannot go stale.
+const NOT_HEBREW_ON_PURPOSE = new Set(["shell.brand", "welcome.brand", "shell.sceneBubbles.a"]);
+
 test("the Hebrew texts are written in Hebrew", () => {
   const pending = new Set<string>(pendingScreens(MESSAGES.he));
+  const exempted = new Set<string>();
   for (const [screen, texts] of Object.entries(MESSAGES.he)) {
     if (pending.has(screen)) {
       continue;
     }
     for (const [path, text] of strings(texts, screen)) {
+      if (NOT_HEBREW_ON_PURPOSE.has(path)) {
+        assert.doesNotMatch(text, /\p{Script=Hebrew}/u, `${path} is Hebrew now: take it off the list`);
+        exempted.add(path);
+        continue;
+      }
       assert.match(text, /\p{Script=Hebrew}/u, path);
     }
   }
+  assert.deepEqual([...exempted].sort(), [...NOT_HEBREW_ON_PURPOSE].sort());
 });
 
-test("the screens translated in phase 1 are not pending", () => {
-  const pending = pendingScreens(MESSAGES.he);
-  for (const screen of ["app", "examPicker", "language", "notFound"] as const) {
-    assert.ok(!pending.includes(screen), screen);
+test("every Hebrew screen is translated, none is pending", () => {
+  assert.deepEqual(pendingScreens(MESSAGES.he), []);
+  for (const screen of Object.keys(MESSAGES.fr) as Screen[]) {
     assert.notEqual(MESSAGES.he[screen], MESSAGES.fr[screen], screen);
   }
 });

@@ -6,6 +6,6 @@ import type { ExamPickerMessages } from "../fr/exam-picker.ts";
 export const examPicker = {
   empty: {
     title: "אין עדיין מה לתרגל",
-    body: "עדיין אין רשימות זמינות בשפה הזו. החליפו שפה בכפתור „שפה“."
+    body: "עדיין אין רשימות זמינות בשפה הזו. החליפו שפה בכפתור \"שפה\"."
   }
 } satisfies ExamPickerMessages;

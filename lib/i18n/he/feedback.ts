@@ -1,4 +1,20 @@
-// Pending: the Hebrew version shows the French texts of this screen until
-// phase 3 replaces this line with a Hebrew object that `satisfies` the French
-// type (see lib/i18n/he/app.ts). lib/i18n/index.ts `pendingScreens`.
-export { feedback } from "../fr/feedback.ts";
+// Hebrew of lib/i18n/fr/feedback.ts: the e-mail a student sends to the
+// maintainer. The subject starts with Hebrew so that a mail client lays it out
+// right to left. `satisfies` makes a missing or extra key a compile error.
+
+import type { FeedbackMessages } from "../fr/feedback.ts";
+
+export const feedback = {
+  subject: (build: string) => `משוב על גרסת הבטא של Mila (${build})`,
+  body: (build: string, browser: string) =>
+    [
+      "תארו מה קרה, ומה עשיתם רגע לפני כן:",
+      "",
+      "",
+      "---",
+      "נא להשאיר את השורות שלמטה, הן עוזרות לי לשחזר את הבעיה:",
+      `גרסה: ${build}`,
+      `דפדפן: ${browser}`
+    ].join("\n"),
+  unknownBrowser: "לא ידוע"
+} satisfies FeedbackMessages;

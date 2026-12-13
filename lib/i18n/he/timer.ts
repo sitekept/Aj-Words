@@ -1,4 +1,9 @@
-// Pending: the Hebrew version shows the French texts of this screen until
-// phase 3 replaces this line with a Hebrew object that `satisfies` the French
-// type (see lib/i18n/he/app.ts). lib/i18n/index.ts `pendingScreens`.
-export { timer } from "../fr/timer.ts";
+// Hebrew of lib/i18n/fr/timer.ts: what the screen reader says about the clock
+// of a timed run, twice at most.
+
+import type { TimerMessages } from "../fr/timer.ts";
+
+export const timer = {
+  timeUp: "הזמן נגמר.",
+  lastMinute: "נשארה פחות מדקה."
+} satisfies TimerMessages;

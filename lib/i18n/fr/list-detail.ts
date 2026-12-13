@@ -77,7 +77,7 @@ export const listDetail = {
     mixed: (options: {
       choiceOnly: boolean;
       authored: "restatement" | "traps" | null;
-    }) =>
+    }): string =>
       options.choiceOnly
         ? options.authored === "restatement"
           ? "Sur cette liste, toutes les questions sont à choix multiple : une reformulation se choisit, elle ne se tape pas."

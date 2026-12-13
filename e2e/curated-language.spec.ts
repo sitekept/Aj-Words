@@ -72,7 +72,8 @@ test("a first visit asks for the language, then welcomes without a creation path
   await expect(html).toHaveAttribute("lang", "he");
   await expect(html).toHaveAttribute("dir", "rtl");
   expect(await stored(page, LOCALE_KEY)).toBe("he");
-  await expect(welcomeHeading(page)).toBeVisible();
+  // The welcome screen again, in Hebrew: found by its heading's id.
+  await expect(page.locator("#exam-picker-title")).toBeVisible();
 });
 
 test("in Hebrew, a beta tester is offered AMIRNET and the courses, never YAEL, and cannot create or edit a list", async ({

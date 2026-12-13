@@ -200,7 +200,7 @@ test("a ?lang=he link opens in Hebrew, stores it, and leaves the URL", async ({
   // the URL from the current one. (The brand button: « Accueil » is hidden
   // below 520px.)
   await press(page, page.locator(".brand-button"));
-  await expect(page.getByRole("heading", { name: "Listes de mots" })).toBeVisible();
+  await expect(page.locator("#library-title")).toBeVisible();
   expect(await page.evaluate(() => window.location.search)).toBe("");
   await press(
     page,
@@ -275,8 +275,9 @@ test("the Langue control switches to עברית and back", async ({ page }) => {
 
   await expectDocument(page, "he");
   expect(await stored(page, LOCALE_KEY)).toBe("he");
-  // Back where it was, the control now named in Hebrew.
-  await expect(welcomeHeading(page)).toBeVisible();
+  // Back where it was (the welcome screen, found by its heading's id, which
+  // does not depend on the wording), the control now named in Hebrew.
+  await expect(page.locator("#exam-picker-title")).toBeVisible();
   const hebrewControl = page
     .locator(".app-topbar")
     .getByRole("button", { name: "שפה", exact: true });
@@ -368,7 +369,9 @@ test("changing language with a quiz in progress asks first and keeps the progres
 
   // The quiz starts over — a fresh series, not the one left at « 2 / 4 » —
   // and without the word already answered, which is not due any more.
-  await press(page, page.getByRole("button", { name: "Quiz écrit", exact: true }));
+  // (The page is in Hebrew: the written quiz is the third button of the mode
+  // grid — « Me tester », flashcards, written quiz.)
+  await press(page, page.locator(".mode-grid > button").nth(2));
   await expect(page.locator(".study-count")).toHaveText("1 / 3");
 });
 

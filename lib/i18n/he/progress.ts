@@ -1,4 +1,19 @@
-// Pending: the Hebrew version shows the French texts of this screen until
-// phase 3 replaces this line with a Hebrew object that `satisfies` the French
-// type (see lib/i18n/he/app.ts). lib/i18n/index.ts `pendingScreens`.
-export { progress } from "../fr/progress.ts";
+// Hebrew of lib/i18n/fr/progress.ts. The status keys (new / learning /
+// mastered) are stored data: only the values are translated. The badge of one
+// word is singular (« חדש »), the counter of the summary plural (« חדשים »).
+
+import type { ProgressMessages } from "../fr/progress.ts";
+
+export const progress = {
+  status: {
+    new: "חדש",
+    learning: "בלמידה",
+    mastered: "בשליטה"
+  },
+  summary: {
+    label: "התקדמות בלמידה",
+    mastered: "בשליטה",
+    learning: "בלמידה",
+    fresh: "חדשים"
+  }
+} satisfies ProgressMessages;
