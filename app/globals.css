@@ -767,20 +767,20 @@ blockquote {
 }
 
 .mila-scene-bubble-a {
-  left: 4%;
+  inset-inline-start: 4%;
   top: 14%;
   transform: rotate(-6deg);
 }
 
 .mila-scene-bubble-b {
-  right: 6%;
+  inset-inline-end: 6%;
   top: 26%;
   transform: rotate(5deg);
   background: var(--honey-soft);
 }
 
 .mila-scene-bubble-c {
-  left: 14%;
+  inset-inline-start: 14%;
   bottom: 12%;
   transform: rotate(3deg);
   background: var(--mint-soft);
@@ -1222,7 +1222,7 @@ blockquote {
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .exam-timer {
@@ -2271,11 +2271,12 @@ blockquote {
    tabbing through it on every view change. */
 .skip-link {
   position: absolute;
-  left: -9999px;
+  inset-inline-start: -9999px;
   top: 0;
   z-index: 100;
   padding: 12px 18px;
-  border-radius: 0 0 var(--radius) 0;
+  border-radius: 0;
+  border-end-end-radius: var(--radius);
   background: var(--surface);
   color: var(--primary-strong);
   font-weight: 700;
@@ -2284,7 +2285,7 @@ blockquote {
 }
 
 .skip-link:focus {
-  left: 0;
+  inset-inline-start: 0;
 }
 
 @media (min-width: 760px) {
@@ -2396,7 +2397,7 @@ blockquote {
   }
 
   .topbar-actions {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 
   .topbar-actions .button-ghost {
@@ -2534,7 +2535,7 @@ blockquote {
 
 .sync-device-intro svg {
   vertical-align: -2px;
-  margin-right: 4px;
+  margin-inline-end: 4px;
 }
 
 .sync-device-qr {
@@ -2752,13 +2753,13 @@ blockquote {
   width: 100%;
   min-height: 44px;
   border: 1px solid var(--border);
-  border-left: 5px solid var(--exam-tone);
+  border-inline-start: 5px solid var(--exam-tone);
   border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--shadow-soft);
   color: var(--text);
   padding: 18px 18px 16px;
-  text-align: left;
+  text-align: start;
   transition:
     border-color 160ms ease,
     box-shadow 160ms ease,
@@ -2878,7 +2879,9 @@ blockquote {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
-  padding: 8px 8px 8px 12px;
+  padding-block: 8px;
+  padding-inline-start: 12px;
+  padding-inline-end: 8px;
 }
 
 .exam-current p {
@@ -2967,7 +2970,7 @@ blockquote {
   content: "";
   width: 8px;
   height: 8px;
-  margin-left: auto;
+  margin-inline-start: auto;
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
   flex-shrink: 0;
@@ -3024,7 +3027,7 @@ blockquote {
   display: grid;
   gap: 8px;
   margin: 0;
-  padding-left: 1.3em;
+  padding-inline-start: 1.3em;
 }
 
 .install-guide-icon {
@@ -3134,8 +3137,10 @@ blockquote {
   display: grid;
   gap: 4px;
   margin: 0 0 8px;
-  border-left: 4px solid var(--mint);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  border-inline-start: 4px solid var(--mint);
+  border-radius: 0;
+  border-start-end-radius: var(--radius-sm);
+  border-end-end-radius: var(--radius-sm);
   background: var(--surface-soft);
   padding: 8px 12px;
 }
@@ -3565,7 +3570,9 @@ textarea:focus {
 .detail-header .header-actions {
   grid-column: 1 / -1;
   justify-content: flex-end;
-  margin: -6px -6px -8px 0;
+  margin-block: -6px -8px;
+  margin-inline-start: 0;
+  margin-inline-end: -6px;
 }
 
 .detail-header .header-actions:empty {
@@ -3604,7 +3611,7 @@ textarea:focus {
   row-gap: 2px;
   min-height: 76px;
   padding: 12px 14px;
-  text-align: left;
+  text-align: start;
   white-space: normal;
   line-height: 1.2;
 }
@@ -3788,7 +3795,7 @@ textarea:focus {
 
 .exam-choice {
   border: 2px solid var(--line);
-  border-left: 6px solid var(--exam-tone);
+  border-inline-start: 6px solid var(--exam-tone);
   border-radius: 20px;
   box-shadow: 0 4px 0 var(--line);
 }
@@ -3839,7 +3846,7 @@ textarea:focus {
   box-shadow: 0 3px 0 var(--line);
   color: var(--text);
   padding: 10px 12px;
-  text-align: left;
+  text-align: start;
   transition:
     transform 160ms ease,
     box-shadow 160ms ease;
@@ -3915,7 +3922,7 @@ textarea:focus {
   display: grid;
   gap: 8px;
   margin: 0;
-  padding-left: 20px;
+  padding-inline-start: 20px;
   color: var(--muted);
 }
 
@@ -4506,16 +4513,128 @@ html[lang="he"] .locale-only-fr {
   justify-content: start;
 }
 
-/* The skip link hides off-screen to the left: right to left, that side is the
-   scrollable one, and the page became ~10 000 px wide. Right to left it hides
-   on its start side (the right), which never scrolls, and shows there. Only
-   under dir="rtl": the French page is untouched. */
-html[dir="rtl"] .skip-link {
-  left: auto;
-  inset-inline-start: -9999px;
-  border-radius: 0 0 0 var(--radius);
+/* ==========================================================================
+   Right to left (Hebrew: <html lang="he" dir="rtl">).
+   Most rules above use logical properties, so they turn with the writing
+   direction on their own (the skip link, the accent bars, the list indents,
+   the "auto" margins). Three stay physical on purpose — .choice-option,
+   .library-course-title, .list-card-main: those elements carry or hold
+   dir="auto", so a logical keyword would follow the element's own text (a
+   Hebrew option on the French page would jump to the right); they are turned
+   here instead. What follows is those turns, what must NOT turn, and the
+   Hebrew typography. Everything is scoped under html[dir="rtl"] or
+   html[lang="he"]: the French page is untouched.
+   ========================================================================== */
+
+/* Drawings and plots stay left to right: their axis labels are anchored at
+   the start or the end of the text, which flips right to left and would put
+   them on top of the curves. The T-account is drawn at fixed coordinates
+   (חובה on the right, זכות on the left) and must never be mirrored. */
+html[dir="rtl"] .rich-figure {
+  direction: ltr;
 }
 
-html[dir="rtl"] .skip-link:focus {
-  inset-inline-start: 0;
+/* « 85 % »: the number, then the sign. */
+html[dir="rtl"] .score-ring {
+  direction: ltr;
+}
+
+/* The history bars read like a time axis: oldest on the left, newest on the
+   right, in both languages. The labels under the due-date bars keep the
+   direction of their own text. */
+html[dir="rtl"] .stats-chart-scroll,
+html[dir="rtl"] .stats-bars,
+html[dir="rtl"] .stats-due-bars {
+  direction: ltr;
+}
+
+html[dir="rtl"] .stats-due-col {
+  direction: rtl;
+}
+
+/* Flashcards keep their physical meaning: swiping right is « Acquis »,
+   swiping left « À revoir » (the gesture is physical in the code). So the
+   rail and the action row do not mirror, and neither do the decision badges
+   and the exit transforms (left:/right: and translate3d are physical). What
+   sits inside each item reads in the direction of its own text. */
+html[dir="rtl"] .flashcard-swipe-rail,
+html[dir="rtl"] .flashcard-actions {
+  direction: ltr;
+}
+
+html[dir="rtl"] .flashcard-swipe-rail > *,
+html[dir="rtl"] .flashcard-actions > * {
+  direction: rtl;
+}
+
+/* The summary screen has its own action row (Annuler, Retour, Recommencer):
+   it carries no swipe meaning, so it reads like the rest of the page. */
+html[dir="rtl"] .flashcard-summary .flashcard-actions {
+  direction: rtl;
+}
+
+/* A course heading and a list title are dir="auto" elements: a logical
+   property would follow their own text, so on the French page a title that
+   starts with a Hebrew letter would move its bar to the right. The base rules
+   stay physical (left); in Hebrew the bar and the alignment follow the page. */
+html[dir="rtl"] .library-course-title {
+  padding-left: 0;
+  border-left: 0;
+  padding-right: 10px;
+  border-right: 3px solid var(--primary);
+}
+
+html[dir="rtl"] .list-card-main {
+  text-align: start;
+}
+
+/* A choice option is dir="auto" itself: it keeps `left` in the base rule so a
+   Hebrew option on the French page aligns exactly as before. In Hebrew, the
+   option follows its own text (right for Hebrew, left for Latin). */
+html[dir="rtl"] .choice-option {
+  text-align: start;
+}
+
+/* A directional icon that already has its own class turns with the text. */
+html[dir="rtl"] .exam-choice-arrow {
+  transform: scaleX(-1);
+}
+
+/* Hebrew typography. Nunito has no Hebrew letters: Rubik (imported in
+   app/layout.tsx, with a Hebrew subset) comes first, then the usual stack. */
+html[lang="he"] body {
+  font-family:
+    "Rubik Variable", "Nunito Variable", Nunito, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* No capitals, no slant and no tracking in Hebrew: the browser would fake
+   them. The sync code is Latin, so it keeps its spacing. */
+html[lang="he"] .eyebrow,
+html[lang="he"] .library-section-title,
+html[lang="he"] .stats-block h3,
+html[lang="he"] .flashcard-side small,
+html[lang="he"] .attempt-top small,
+html[lang="he"] .exam-current-label {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+html[lang="he"] .word-example {
+  font-style: normal;
+}
+
+html[lang="he"] .diff-typed {
+  letter-spacing: 0;
+}
+
+/* The faces of a flashcard are set tight for Latin headwords; Hebrew letters
+   (and niqqud) need more room. :where() keeps the specificity of the rules it
+   loosens, so the sentence and gap-fill faces (1.5) still win over it. */
+:where(html[lang="he"]) .flashcard-side strong {
+  line-height: 1.3;
+}
+
+:where(html[lang="he"]) .flashcard-summary-card strong {
+  line-height: 1.25;
 }
