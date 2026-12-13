@@ -176,3 +176,116 @@ export const hebrewBundleTitles = () => {
     personal: titlesOf((entry) => entry.exam === null)
   };
 };
+
+// ---------------------------------------------------------------------------
+// The Hebrew version (lib/builtin-catalogue.ts): what a card says in Hebrew,
+// read from the bundle itself, so a spec never hard-codes an answer and never
+// imports app code.
+// ---------------------------------------------------------------------------
+
+export const LOCALE_KEY = "ajwords.v1.locale";
+
+/**
+ * Remembers a language before the app loads, as if the student had already
+ * chosen it on the language screen (lib/locale.ts). Only when none is stored,
+ * so a switch the test makes later survives its reloads. A spec that uses it
+ * starts from an EMPTY storage (`test.use({ storageState: … })`): the
+ * default one already holds the French choice.
+ */
+export const seedLocale = async (page: Page, locale: "fr" | "he" = "he") => {
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (!window.localStorage.getItem(key)) {
+        window.localStorage.setItem(key, value);
+      }
+    },
+    { key: LOCALE_KEY, value: locale }
+  );
+};
+
+/** A bundled card as the Hebrew version shows it (same id as in French). */
+export interface HebrewCard {
+  /** `<listId>-term-NNN`, positional, the one French uses too. */
+  id: string;
+  word: string;
+  translation: string;
+  note: string;
+  altAnswers: string[];
+  distractors: string[];
+}
+
+interface BundleTerm {
+  word: string;
+  translation: string;
+  note?: string;
+  altAnswers?: string[];
+  distractors?: string[];
+  he?: Partial<Record<"word" | "translation" | "note", string>> &
+    Partial<Record<"altAnswers" | "distractors", string[]>>;
+}
+
+interface BundleList {
+  id: string;
+  title: string;
+  he?: { title?: string };
+  terms?: BundleTerm[];
+}
+
+const readBundle = () =>
+  JSON.parse(
+    readFileSync(path.join(process.cwd(), "lib", "builtin-vocabulary-data.json"), "utf8")
+  ) as BundleList[];
+
+const bundledList = (listId: string) => {
+  const list = readBundle().find((entry) => entry.id === listId);
+  if (!list?.terms) {
+    throw new Error(`The bundle has no list "${listId}".`);
+  }
+  return list;
+};
+
+/** The Hebrew title of a bundled list. */
+export const hebrewTitleOf = (listId: string) => {
+  const title = bundledList(listId).he?.title;
+  if (!title) {
+    throw new Error(`"${listId}" has no Hebrew title.`);
+  }
+  return title;
+};
+
+/** The French title of a bundled list. */
+export const frenchTitleOf = (listId: string) => bundledList(listId).title;
+
+/**
+ * The cards of a bundled list in Hebrew, in order: the French card with the
+ * fields of its `he` block put over it (a "" or [] removes the field, an
+ * absent field keeps the French value), exactly as lib/builtin-catalogue.ts
+ * does.
+ */
+export const hebrewCards = (listId: string): HebrewCard[] =>
+  (bundledList(listId).terms ?? []).map((term, index) => {
+    const block = term.he ?? {};
+    const text = (field: "word" | "translation" | "note"): string =>
+      field in block ? (block[field] ?? "") : (term[field] ?? "");
+    const texts = (field: "altAnswers" | "distractors"): string[] =>
+      field in block ? (block[field] ?? []) : (term[field] ?? []);
+    return {
+      id: `${listId}-term-${String(index + 1).padStart(3, "0")}`,
+      word: text("word"),
+      translation: text("translation"),
+      note: text("note"),
+      altAnswers: texts("altAnswers"),
+      distractors: texts("distractors")
+    };
+  });
+
+/** A card in French (the bundle's own fields), for what a switch must keep. */
+export const frenchCards = (listId: string): Array<Pick<HebrewCard, "id" | "word" | "translation">> =>
+  (bundledList(listId).terms ?? []).map((term, index) => ({
+    id: `${listId}-term-${String(index + 1).padStart(3, "0")}`,
+    word: term.word,
+    translation: term.translation
+  }));
+
+/** Whitespace as the browser shows it: runs collapsed, edges trimmed. */
+export const squash = (text: string) => text.replace(/\s+/g, " ").trim();
