@@ -95,7 +95,30 @@ const atc = (q: number) => avc(q) + 2 / q;
 // TC and VC, same cubic on 0…1, FC = 0.25.
 const vc = (t: number) => t ** 3 - 1.2 * t * t + t;
 
+// Cumulative frequency polygon: five classes, F at each upper bound
+// (scaled to 0.9 = n). The median is read where F reaches n/2.
+const OGIVE_X = [0.04, 0.22, 0.4, 0.58, 0.76, 0.94];
+const OGIVE_F = [0, 0.1, 0.35, 0.7, 0.9, 1].map((value) => value * 0.9);
+const ogive = (t: number): [number, number] => {
+  const segment = Math.min(Math.floor(t * 5), 4);
+  const local = t * 5 - segment;
+  return [
+    OGIVE_X[segment] + (OGIVE_X[segment + 1] - OGIVE_X[segment]) * local,
+    OGIVE_F[segment] + (OGIVE_F[segment + 1] - OGIVE_F[segment]) * local
+  ];
+};
+const OGIVE_MEDIAN_X = 0.4 + 0.18 * ((0.5 - 0.35) / (0.7 - 0.35));
+
 const PLOTS: Record<string, PlotDefinition> = {
+  ogive: {
+    alt: "Graphique cumulé : polygone croissant des fréquences cumulées aux bornes supérieures des classes, de 0 à n ; la médiane se lit là où F atteint n/2",
+    axes: { x: "x", y: "F" },
+    curves: [{ label: "F", at: ogive }],
+    dots: [
+      ...OGIVE_X.map((x, index) => ({ x, y: OGIVE_F[index], label: "" })),
+      { x: OGIVE_MEDIAN_X, y: 0.45, label: "Md" }
+    ]
+  },
   fpp: {
     alt: "Frontière des possibilités de production : courbe décroissante et concave entre X et Y",
     axes: { x: "X", y: "Y" },

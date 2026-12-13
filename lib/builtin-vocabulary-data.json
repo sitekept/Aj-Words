@@ -7969,6 +7969,36 @@
     ]
   },
   {
+    "id": "perso-stats-sigma",
+    "title": "Stats — Le signe Σ",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Statistiques",
+    "terms": [
+      {
+        "word": "סימן הסכום",
+        "translation": "$\\sum_{i=1}^{n} X_i = X_1 + X_2 + \\dots + X_n$",
+        "note": "Symbole de sommation · L'indice $i$ parcourt les entiers de la borne inférieure à la borne supérieure"
+      },
+      {
+        "word": "תכונות סימן הסכום",
+        "translation": "$\\sum_{i=1}^{n} a = n \\cdot a$, $\\sum_{i=1}^{n}(X_i + Y_i) = \\sum_{i=1}^{n} X_i + \\sum_{i=1}^{n} Y_i$, $\\sum_{i=1}^{n} a X_i = a \\sum_{i=1}^{n} X_i$",
+        "note": "Propriétés de linéarité de la somme · attention : de $i = 0$ à $n$, il y a $n+1$ termes et non $n$"
+      },
+      {
+        "word": "סכום כפול",
+        "translation": "$\\sum_{i=1}^{n}\\sum_{j=1}^{m} X_{ij} = \\sum_{j=1}^{m}\\sum_{i=1}^{n} X_{ij}$",
+        "note": "Double sommation · Sommation sur les lignes et colonnes d'une matrice ou d'un tableau à double entrée"
+      },
+      {
+        "word": "האלכסון הראשי במטריצה",
+        "translation": "$\\sum_{i=1}^{n} X_{ii}$",
+        "note": "Diagonale principale d'une matrice · Éléments où l'indice de ligne égale l'indice de colonne ($i=j$) ; au-dessus de la diagonale : $i < j$"
+      }
+    ]
+  },
+  {
     "id": "perso-stats-variables-graphiques",
     "title": "Stats — Variables, tableaux & graphiques",
     "language": "Hébreu / Français",
@@ -8047,6 +8077,31 @@
       {
         "word": "מצולע השכיחויות",
         "translation": "Polygone des fréquences : relie les milieux des sommets des rectangles de l'histogramme, ou les sommets des bâtons"
+      },
+      {
+        "word": "לוח חד מימדי",
+        "translation": "Tableau décrivant la distribution d'une seule variable selon ses valeurs ou classes",
+        "note": "Tableau statistique unidimensionnel"
+      },
+      {
+        "word": "אחוז מצטבר",
+        "translation": "$\\frac{F(x)}{n} \\times 100$",
+        "note": "Pourcentage cumulé (Cumulative Percent) · Pour la valeur maximale $x_{\\max}$, l'effectif cumulé vaut $n$ et le pourcentage cumulé vaut $100\\%$"
+      },
+      {
+        "word": "אמצע הקטע / מרכז מחלקה",
+        "translation": "$c_i = \\frac{L_0 + L_1}{2}$",
+        "note": "Centre de classe · Représente l'ensemble des observations de la classe $[L_0, L_1]$"
+      },
+      {
+        "word": "שטח מלבן בהיסטוגרמה",
+        "translation": "$\\text{שטח} = d_i \\cdot (L_1 - L_0) = f_i$",
+        "note": "Aire d'un rectangle d'histogramme · Erreur à éviter : utiliser $f(x)$ sur l'axe vertical au lieu de la densité $d(x)$ lorsque les classes ont des largeurs inégales"
+      },
+      {
+        "word": "גרף מצטבר / גרף מצטבר יחסי",
+        "translation": "Ogive : la fréquence cumulée aux bornes supérieures des classes, de $0$ à $n$ (ou de $0$ à $1$) ; la médiane se lit là où $F$ atteint $\\frac{n}{2}$ [[fig:ogive]]",
+        "note": "Polygone des fréquences cumulées (ogive)"
       }
     ]
   },
@@ -8069,9 +8124,9 @@
         "note": "$Md$ / $Me$ / $Q_2$ · insensible aux valeurs extrêmes"
       },
       {
-        "word": "חציון בנתונים מקובצים",
+        "word": "חציון במחלקות",
         "translation": "$\\tilde{X} = L_1 + \\dfrac{\\frac{n}{2} - F_{1/2}}{d_{1/2}}$",
-        "note": "Médiane en classes · $L_1$ : borne inférieure de la classe médiane · $F_{1/2}$ : fréquence cumulée avant cette classe · $d_{1/2}$ : densité de cette classe"
+        "note": "Médiane en classes · $L_1$ : borne inférieure de la classe médiane · $F_{1/2}$ : fréquence cumulée avant cette classe · $d_{1/2}$ : densité de cette classe · Aussi : $Md = L_0 + \\dfrac{\\frac{n}{2} - F(x_{m-1})}{f(x_m)} \\cdot (L_1 - L_0)$, dans la première classe où $F(x) \\ge \\frac{n}{2}$ · Aussi : $Md = L_0 + \\dfrac{\\frac{n}{2} - F(x_{m-1})}{f(x_m)} \\cdot (L_1 - L_0)$, dans la première classe où $F(x) \\ge \\frac{n}{2}$"
       },
       {
         "word": "ממוצע",
@@ -8089,7 +8144,7 @@
         "note": "Moyenne d'une variable discrète"
       },
       {
-        "word": "ממוצע בנתונים מקובצים",
+        "word": "ממוצע במחלקות",
         "translation": "$\\bar{X} = \\dfrac{\\sum_{j=1}^{m} f_j c_j}{n}$",
         "note": "Moyenne en classes · $c_j$ : centre de la classe $j$"
       },
@@ -8097,6 +8152,31 @@
         "word": "טרנספורמציה לינארית",
         "translation": "Si $\\tilde{X} = a + b \\cdot X$ : $\\tilde{\\bar{X}} = a + b\\bar{X}$, $\\tilde{Mo} = a + b \\cdot Mo$, $\\tilde{Md} = a + b \\cdot Md$",
         "note": "Transformation linéaire : s'applique intégralement à la moyenne, au mode et à la médiane"
+      },
+      {
+        "word": "מחלקת השכיח / המחלקה השכיחה",
+        "translation": "Classe ayant la fréquence la plus élevée si les largeurs sont égales, ou la densité $d_i$ la plus élevée si les classes sont de largeurs inégales",
+        "note": "Classe modale"
+      },
+      {
+        "word": "תכונות השכיח",
+        "translation": "Calculable pour tout type de variable (qualitative, discrète, continue) et insensible aux valeurs extrêmes (תצפיות חריגות)",
+        "note": "Propriétés du mode · Erreur à éviter : choisir la classe de plus grande fréquence $f_i$ au lieu de la plus grande densité $d_i$ quand les largeurs de classes diffèrent"
+      },
+      {
+        "word": "הנחת הפיזור האחיד",
+        "translation": "Hypothèse selon laquelle les observations sont réparties uniformément à l'intérieur de chaque classe",
+        "note": "Hypothèse d'équirépartition dans les classes · Justifie l'utilisation du centre de classe $c_i$ pour la moyenne et l'interpolation linéaire pour la médiane et les percentiles"
+      },
+      {
+        "word": "ממוצע של מדגם מאוחד",
+        "translation": "$\\bar{X}_{\\text{מאוחד}} = \\frac{n_1 \\bar{X}_1 + n_2 \\bar{X}_2}{n_1 + n_2}$",
+        "note": "Moyenne d'un échantillon réuni (moyenne pondérée) · Se situe toujours entre $\\bar{X}_1$ et $\\bar{X}_2$"
+      },
+      {
+        "word": "תכונות הממוצע",
+        "translation": "Sensible aux valeurs aberrantes ; si toutes les valeurs valent $a$, alors $\\bar{X} = a$ ; si la distribution est symétrique autour de $t$, alors $\\bar{X} = t$ ; pour deux échantillons de même taille $n$, la moyenne des sommes $X_i + Y_i$ est la somme des moyennes",
+        "note": "Propriétés de la moyenne"
       }
     ]
   },
@@ -8166,7 +8246,7 @@
       {
         "word": "אחוזונים",
         "translation": "Quantiles : quartiles, déciles, centiles, permilles",
-        "note": "מדדי מיקום יחסי"
+        "note": "מדדי מיקום יחסי · אחוזון-p : la valeur $x_p$ sous laquelle se trouvent $p\\%$ des observations (la médiane est l'אחוזון 50)"
       },
       {
         "word": "רבעונים",
@@ -8181,7 +8261,7 @@
         "translation": "Centiles : 100 groupes"
       },
       {
-        "word": "מאיון בנתונים מקובצים",
+        "word": "אחוזון במחלקות / מאיון במחלקות",
         "translation": "$P_p = L_p + \\dfrac{n \\cdot \\frac{p}{100} - F_p}{d_p}$",
         "note": "Centile en classes"
       },
@@ -8198,6 +8278,16 @@
         "word": "תכונות ציון תקן",
         "translation": "$\\bar{Z} = 0$ ; variance et écart-type valent $1$",
         "note": "Propriétés du score Z · inchangé si on ajoute une constante ou si on multiplie par une constante positive ; multiplié par $-1$ si la constante est négative"
+      },
+      {
+        "word": "הבחנה בין רבעון למחלקה",
+        "translation": "Un histogramme comportant 4 classes n'est pas nécessairement découpé selon ses quartiles ($25\\%$ d'effectif par classe)",
+        "note": "Distinction entre quartile et classe d'histogramme · Erreur à éviter : confondre le nombre de classes d'un graphique avec la division en 4 quarts égaux de l'effectif"
+      },
+      {
+        "word": "השפעת טרנספורמציה לינארית על ציון תקן",
+        "translation": "L'ajout d'une constante ($Y = X + a$) ou la multiplication par une constante positive ($Y = bX$ avec $b > 0$) ne modifie pas les scores $Z$",
+        "note": "Invariance du score Z par transformation linéaire positive · Multiplier par une constante négative ($b < 0$) inverse le signe du score Z ($Z_Y = -Z_X$)"
       }
     ]
   },
@@ -8230,7 +8320,7 @@
         "note": "Variance d'une variable discrète"
       },
       {
-        "word": "שונות בנתונים מקובצים",
+        "word": "שונות במחלקות",
         "translation": "$s^2 = \\dfrac{\\sum (c_j - \\bar{X})^2 f_j}{n} = \\dfrac{\\sum c_j^2 f_j}{n} - \\bar{X}^2$",
         "note": "Variance en classes · $c_j$ : centre de la classe $j$"
       },
@@ -8241,8 +8331,8 @@
       },
       {
         "word": "מקדם ההשתנות",
-        "translation": "Coefficient de variation : mesure le niveau d'homogénéité d'une distribution",
-        "note": "$CV$ · מדד להומוגניות"
+        "translation": "$CV = \\dfrac{S}{\\bar{X}} \\cdot 100$",
+        "note": "Coefficient de variation : mesure le niveau d'homogénéité d'une distribution · מדד להומוגניות · $CV$ / c.v"
       },
       {
         "word": "שונות בטרנספורמציה לינארית",
@@ -8253,6 +8343,21 @@
         "word": "סטיית תקן בטרנספורמציה לינארית",
         "translation": "$sd(a + bX) = \\lvert b \\rvert \\cdot sd(X)$",
         "note": "Écart-type après transformation linéaire · Ajouter ou retirer une constante $a$ ne change rien ; seule la multiplication par $b$ compte"
+      },
+      {
+        "word": "נוסחת קיצור לשונות",
+        "translation": "$S^2 = \\frac{\\sum_{i=1}^{n} X_i^2}{n} - \\bar{X}^2$ (בערכים בדידים : $S^2 = \\frac{\\sum X_i^2 f_i}{n} - \\bar{X}^2$ ; במחלקות : $S^2 = \\frac{\\sum c_j^2 f_j}{n} - \\bar{X}^2$)",
+        "note": "Formule développée de la variance"
+      },
+      {
+        "word": "סטייה ממוצעת",
+        "translation": "$M.D = \\frac{\\sum \\lvert X_i - \\bar{X} \\rvert \\cdot f_i}{n}$",
+        "note": "Écart moyen absolu"
+      },
+      {
+        "word": "תכונות השונות וסטיית התקן",
+        "translation": "$S^2 \\ge 0$, et $S^2 = 0$ ssi toutes les observations sont égales ; sensible aux valeurs extrêmes (poids quadratique) ; l'écart-type est dans les unités d'origine alors que la variance est dans les unités au carré",
+        "note": "Propriétés de la variance et de l'écart-type · Erreur à éviter : croire que l'écart-type d'un échantillon réuni est toujours entre $S_1$ et $S_2$ : ce n'est pas garanti quand $\\bar{X}_1 \\ne \\bar{X}_2$"
       }
     ]
   },
@@ -8265,7 +8370,7 @@
     "course": "Statistiques",
     "terms": [
       {
-        "word": "עקרון הכפל",
+        "word": "עיקרון הכפל / עקרון הכפל",
         "translation": "$n_1 \\cdot n_2 \\cdots n_k$",
         "note": "Principe multiplicatif · קומבינטוריקה"
       },
@@ -8275,12 +8380,12 @@
         "note": "Avec ordre et avec remise"
       },
       {
-        "word": "עם חשיבות לסדר ובלי החזרה",
+        "word": "עם חשיבות לסדר ובלי החזרה / עם חשיבות לסדר וללא החזרה",
         "translation": "$\\dfrac{n!}{(n-k)!}$",
         "note": "Avec ordre, sans remise"
       },
       {
-        "word": "בלי חשיבות לסדר ובלי החזרה",
+        "word": "בלי חשיבות לסדר ובלי החזרה / ללא חשיבות לסדר וללא החזרה",
         "translation": "$\\dbinom{n}{k} = \\dfrac{n!}{k!\\,(n-k)!}$",
         "note": "Sans ordre, sans remise"
       },
@@ -8312,12 +8417,57 @@
       {
         "word": "הסתברות שלמה",
         "translation": "$P(B) = \\sum_{i=1}^{n} P(B \\mid A_i)\\, P(A_i)$",
-        "note": "Probabilité totale"
+        "note": "Probabilité totale · les $A_i$ forment une partition de $\\Omega$ : disjoints deux à deux, d'union $\\Omega$"
       },
       {
         "word": "נוסחת בייס",
         "translation": "$P(B \\mid A) = \\dfrac{P(A \\mid B)\\, P(B)}{P(A)}$",
         "note": "Formule de Bayes"
+      },
+      {
+        "word": "מרחב מדגם ומאורעות",
+        "translation": "$\\Omega$ est l'ensemble de toutes les issues possibles ; un événement $A$ est un sous-ensemble de $\\Omega$ ; $\\bar{A}$ (ou $A^c$) est l'événement complémentaire ; $\\emptyset$ est l'événement impossible",
+        "note": "Espace échantillonnal et événements"
+      },
+      {
+        "word": "אקסיומות ההסתברות",
+        "translation": "$0 \\le P(A) \\le 1$, $P(\\Omega) = 1$, et si $A \\cap B = \\emptyset$ alors $P(A \\cup B) = P(A) + P(B)$ ; conséquences : $P(\\bar{A}) = 1 - P(A)$ et $P(\\emptyset) = 0$",
+        "note": "Axiomes des probabilités"
+      },
+      {
+        "word": "מאורעות זרים",
+        "translation": "$A \\cap B = \\emptyset$, d'où $P(A \\cap B) = 0$ et $P(A \\cup B) = P(A) + P(B)$",
+        "note": "Événements disjoints (mutuellement exclusifs) · Erreur à éviter : confondre מאורעות זרים ($A \\cap B = \\emptyset$) et מאורעות בלתי תלויים ($P(A \\cap B) = P(A)P(B)$)"
+      },
+      {
+        "word": "הסתברות של איחוד שלושה מאורעות",
+        "translation": "$P(A \\cup B \\cup C) = P(A) + P(B) + P(C) - P(A \\cap B) - P(A \\cap C) - P(B \\cap C) + P(A \\cap B \\cap C)$",
+        "note": "Formule d'inclusion-exclusion pour 3 événements"
+      },
+      {
+        "word": "מרחב מדגם סימטרי / שווה הסתברות",
+        "translation": "$P(A) = \\frac{n(A)}{n(\\Omega)}$ lorsque toutes les issues élémentaires $\\omega_i$ ont la même probabilité $\\frac{1}{n}$",
+        "note": "Espace échantillonnal équiprobable"
+      },
+      {
+        "word": "תמורה / סידור בשורה",
+        "translation": "$n! = n \\cdot (n-1) \\cdots 1$",
+        "note": "Permutation · pour placer $k$ éléments donnés ensemble, en bloc, parmi $n$ : $(n-k+1)! \\cdot k!$ façons"
+      },
+      {
+        "word": "כלל השרשרת",
+        "translation": "$P(A \\cap B) = P(A) \\cdot P(B/A) = P(B) \\cdot P(A/B)$, et $P(A_1 \\cap \\dots \\cap A_n) = P(A_1) P(A_2/A_1) \\cdots P(A_n/A_1 \\cap \\dots \\cap A_{n-1})$",
+        "note": "Règle de la chaîne (multiplication des probabilités)"
+      },
+      {
+        "word": "תכונות אי-תלות והסתברות מותנית של משלים",
+        "translation": "Si $A$ et $B$ sont indépendants, alors $(A, \\bar{B})$, $(\\bar{A}, B)$ et $(\\bar{A}, \\bar{B})$ sont aussi indépendants ; pour tout $A, B$ avec $P(B) > 0$, $P(\\bar{A}/B) = 1 - P(A/B)$",
+        "note": "Propriétés de l'indépendance et du complémentaire"
+      },
+      {
+        "word": "הכלה בין מאורעות והסתברות מותנית",
+        "translation": "Si $A \\subset B$, alors $A \\cap B = A$, donc $P(B/A) = 1$ et $P(A/B) = \\frac{P(A)}{P(B)}$",
+        "note": "Inclusion d'événements et probabilité conditionnelle"
       }
     ]
   },
@@ -8365,17 +8515,17 @@
         "note": "Loi binomiale · $X \\sim B(n,p)$"
       },
       {
-        "word": "הסתברות בהתפלגות גאומטרית",
+        "word": "הסתברות בהתפלגות גיאומטרית",
         "translation": "$P(X = k) = (1-p)^{k-1}\\, p$",
-        "note": "Loi géométrique · $X \\sim G(p)$"
+        "note": "Loi géométrique · $X \\sim G(p)$ · $X$ = rang du premier succès, $k \\ge 1$"
       },
       {
-        "word": "תוחלת בהתפלגות גאומטרית",
+        "word": "תוחלת בהתפלגות גיאומטרית",
         "translation": "$E(X) = \\dfrac{1}{p}$",
         "note": "Loi géométrique · $X \\sim G(p)$"
       },
       {
-        "word": "שונות בהתפלגות גאומטרית",
+        "word": "שונות בהתפלגות גיאומטרית",
         "translation": "$V(X) = \\dfrac{1-p}{p^2}$",
         "note": "Loi géométrique · $X \\sim G(p)$"
       },
@@ -8393,6 +8543,46 @@
         "word": "מקדם מתאם",
         "translation": "$\\rho(X,Y) = \\dfrac{Cov(X,Y)}{\\sqrt{Var(X)\\,Var(Y)}}$",
         "note": "Coefficient de corrélation · $-1 \\le \\rho \\le 1$"
+      },
+      {
+        "word": "פונקציית הסתברות של משתנה מקרי בדיד",
+        "translation": "Ensemble des couples $(x_i, P(X=x_i))$ tels que $P(X=x_i) \\ge 0$ et $\\sum P(X=x_i) = 1$",
+        "note": "Loi de probabilité d'une variable aléatoire discrète"
+      },
+      {
+        "word": "התפלגות משותפת",
+        "translation": "Tableau à double entrée donnant $P(X=x_i, Y=y_j)$ pour tous les couples $(x_i, y_j)$ avec $\\sum_i \\sum_j P(X=x_i, Y=y_j) = 1$",
+        "note": "Loi conjointe d'un couple de variables aléatoires"
+      },
+      {
+        "word": "התפלגות שולית",
+        "translation": "$P_X(x) = \\sum_y P(X=x, Y=y)$ et $P_Y(y) = \\sum_x P(X=x, Y=y)$",
+        "note": "Loi marginale"
+      },
+      {
+        "word": "הסתברות מותנית ותוחלת מותנית",
+        "translation": "$P(X=x_i / Y=y_j) = \\frac{P(X=x_i, Y=y_j)}{P(Y=y_j)}$ et $E(X / Y=y) = \\sum_x x \\cdot P(X=x / Y=y)$",
+        "note": "Probabilité conditionnelle et espérance conditionnelle"
+      },
+      {
+        "word": "תוחלת של מכפלה",
+        "translation": "$E(X \\cdot Y) = \\sum_{x_i} \\sum_{y_j} x_i \\cdot y_j \\cdot P(X=x_i, Y=y_j)$",
+        "note": "Espérance du produit de deux variables aléatoires"
+      },
+      {
+        "word": "אי-תלות של משתנים מקריים",
+        "translation": "$X$ et $Y$ sont indépendants ssi $P(X=x_i, Y=y_j) = P_X(x_i) \\cdot P_Y(y_j)$ pour tout $(x_i, y_j)$ ; entraîne $E(XY) = E(X)E(Y)$, $Cov(X,Y) = 0$ et $Var(X \\pm Y) = Var(X) + Var(Y)$",
+        "note": "Indépendance de deux variables aléatoires · Erreur à éviter : croire que $Cov(X,Y) = 0$ suffit à prouver que $X$ et $Y$ sont indépendants (réciproque fausse)"
+      },
+      {
+        "word": "תכונות שונות משותפת",
+        "translation": "$Cov(X,Y) = E(XY) - E(X)E(Y)$ ; $Cov(aX+b, cY+d) = a \\cdot c \\cdot Cov(X,Y)$ ; $Cov(X+Y, Z) = Cov(X,Z) + Cov(Y,Z)$",
+        "note": "Propriétés de la covariance"
+      },
+      {
+        "word": "תכונות מקדם מתאם",
+        "translation": "$-1 \\le \\rho(X,Y) \\le 1$ ; $\\rho = 1$ (קשר לינארי חיובי מושלם), $\\rho = -1$ (קשר לינארי שלילי מושלם), $\\rho = 0$ (אין קשר לינארי) ; $\\rho(aX+b, cY+d) = \\rho(X,Y)$ si $a \\cdot c > 0$, $-\\rho(X,Y)$ si $a \\cdot c < 0$",
+        "note": "Propriétés du coefficient de corrélation"
       }
     ]
   }
