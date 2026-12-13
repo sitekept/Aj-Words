@@ -107,6 +107,30 @@ test("MC crosses AVC and ATC at their minimum", () => {
   }
 });
 
+test("a price line meets S and D where its dots are, below E for Pmax and P*, above for Pmin", () => {
+  const near = (points: Array<[number, number]>, x: number, y: number) =>
+    points.some(([px, py]) => Math.abs(px - x) < 0.01 && Math.abs(py - y) < 0.01);
+  for (const [name, label, below] of [
+    ["prix-max", "Pmax", true],
+    ["prix-min", "Pmin", false],
+    ["ouverture-import", "P*", true]
+  ] as const) {
+    const plot = plotGeometry(name)!;
+    const curve = (wanted: string) => plot.curves.find((entry) => entry.label === wanted)!.points;
+    const equilibrium = plot.dots.find((dot) => dot.label === "E")!;
+    assert.ok(near(curve("D"), equilibrium.x, equilibrium.y) && near(curve("S"), equilibrium.x, equilibrium.y), name);
+    const crossings = plot.dots.filter((dot) => dot !== equilibrium);
+    assert.equal(crossings.length, 2, name);
+    const price = curve(label)[0][1];
+    assert.equal(price < equilibrium.y, below, `${name}: price ${price} vs E ${equilibrium.y}`);
+    const [left, right] = [...crossings].sort((a, b) => a.x - b.x);
+    for (const dot of crossings) assert.ok(Math.abs(dot.y - price) < 1e-9, `${name}: dot on the price line`);
+    // Below E: S on the left (what is traded or produced locally), D on the right.
+    assert.ok(near(curve(below ? "S" : "D"), left.x, left.y), `${name}: left crossing`);
+    assert.ok(near(curve(below ? "D" : "S"), right.x, right.y), `${name}: right crossing`);
+  }
+});
+
 test("a plot name is a figure token too", () => {
   assert.equal(isFigureName("couts-unitaires"), true);
   assert.equal(hasFigure("Coûts [[fig:couts-unitaires]]"), true);

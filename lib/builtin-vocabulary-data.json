@@ -6006,7 +6006,7 @@
       {
         "word": "עלות (אלטרנטיבית) שולית של X",
         "translation": "$MC_X = \\lvert \\text{שיפוע} \\rvert = \\left\\lvert \\dfrac{\\Delta Y}{\\Delta X} \\right\\rvert = \\dfrac{1}{MC_Y}$",
-        "note": "Coût d'opportunité marginal de X (X en abscisse) · aussi הוצאה אלטרנטיבית שולית"
+        "note": "Coût d'opportunité marginal de X (X en abscisse) · aussi הוצאה אלטרנטיבית שולית · inverser les axes inverse la pente, donc le coût marginal"
       },
       {
         "word": "שיפוע",
@@ -6016,12 +6016,12 @@
       {
         "word": "משוואת ישר",
         "translation": "$Y - Y_1 = m \\cdot (X - X_1)$",
-        "note": "Équation d'un segment · aussi, avec l'ordonnée à l'origine : $Y = b - mX$"
+        "note": "Équation d'un segment · aussi, avec l'ordonnée à l'origine $b = Y_{\\max}$ : $Y = b - mX$ · exemples du cours : $y = 70 - x$, $y = 150 - 3x$"
       },
       {
         "word": "מחסור",
         "translation": "Rareté : des ressources limitées face à des besoins illimités",
-        "note": "Impose des choix de production"
+        "note": "Hors programme du cours · Impose des choix de production"
       },
       {
         "word": "ויתור",
@@ -6029,7 +6029,8 @@
       },
       {
         "word": "תיעדוף",
-        "translation": "Arbitrage : choisir quoi produire en priorité (trade-off)"
+        "translation": "Arbitrage : choisir quoi produire en priorité (trade-off)",
+        "note": "Hors programme du cours"
       },
       {
         "word": "עלות כלכלית / עלות אלטרנטיבית",
@@ -6047,12 +6048,47 @@
       {
         "word": "נקודת ייצור יעילה במשק פתוח למסחר",
         "translation": "$MC_X = P_{\\text{עולמי}}$",
-        "note": "Production optimale en économie ouverte · la pente en valeur absolue égale (ou encadre) le prix mondial"
+        "note": "Hors programme du cours · Production optimale en économie ouverte · la pente en valeur absolue égale (ou encadre) le prix mondial"
       },
       {
         "word": "יעילות פארטו",
         "translation": "Efficacité au sens de Pareto : impossible d'améliorer le bien-être d'un agent sans détériorer celui d'un autre",
-        "note": "aussi תוצאה יעילה פארטו"
+        "note": "Hors programme du cours · aussi תוצאה יעילה פארטו"
+      },
+      {
+        "word": "יתרון מוחלט",
+        "translation": "Avantage absolu : une unité du facteur A produit plus de X qu'une unité du facteur B",
+        "note": "Avantage absolu · Erreur à éviter : le confondre avec l'avantage comparatif (יתרון יחסי), qui décide de l'ordre de spécialisation"
+      },
+      {
+        "word": "Calculer $Y_{\\max}$ et $X_{\\max}$ → Calculer le $MC_X$ de chaque facteur (avantage comparatif) → Affecter d'abord à X le facteur au plus faible $MC_X$ : point de cassure C → Écrire l'équation de chaque segment",
+        "translation": "חישוב עקומת התמורה",
+        "note": "Construction d'une FPP linéaire par morceaux, avec deux types de facteurs",
+        "distractors": [
+          "Calculer $Y_{\\max}$ et $X_{\\max}$ → Affecter d'abord à X le facteur au plus faible $MC_X$ : point de cassure C → Calculer le $MC_X$ de chaque facteur (avantage comparatif) → Écrire l'équation de chaque segment",
+          "Calculer $Y_{\\max}$ et $X_{\\max}$ → Calculer le $MC_X$ de chaque facteur (avantage comparatif) → Écrire l'équation de chaque segment → Affecter d'abord à X le facteur au plus faible $MC_X$ : point de cassure C",
+          "Calculer le $MC_X$ de chaque facteur (avantage comparatif) → Affecter d'abord à X le facteur au plus faible $MC_X$ : point de cassure C → Écrire l'équation de chaque segment → Calculer $Y_{\\max}$ et $X_{\\max}$"
+        ]
+      },
+      {
+        "word": "Trouver le segment où se situe $X_D$ → Affecter à X tous les travailleurs qui ont l'avantage comparatif dans X → Diviser le reste de X à produire par la productivité d'un travailleur du second groupe → Affecter à Y les travailleurs restants de ce groupe",
+        "translation": "הקצאת גורמי ייצור לסל על עקומת התמורה",
+        "note": "Répartition des travailleurs entre X et Y pour produire le panier $(X_D, Y_D)$",
+        "distractors": [
+          "Trouver le segment où se situe $X_D$ → Diviser le reste de X à produire par la productivité d'un travailleur du second groupe → Affecter à X tous les travailleurs qui ont l'avantage comparatif dans X → Affecter à Y les travailleurs restants de ce groupe",
+          "Trouver le segment où se situe $X_D$ → Affecter à X tous les travailleurs qui ont l'avantage comparatif dans X → Affecter à Y les travailleurs restants de ce groupe → Diviser le reste de X à produire par la productivité d'un travailleur du second groupe",
+          "Affecter à X tous les travailleurs qui ont l'avantage comparatif dans X → Diviser le reste de X à produire par la productivité d'un travailleur du second groupe → Affecter à Y les travailleurs restants de ce groupe → Trouver le segment où se situe $X_D$"
+        ]
+      },
+      {
+        "word": "הקצאה לא יעילה",
+        "translation": "Employer 100 % des facteurs ne garantit pas d'être sur la FPP : il faut aussi les affecter selon leur avantage comparatif",
+        "note": "Plein emploi et efficacité · Erreur à éviter : penser que le plein emploi place automatiquement sur la FPP"
+      },
+      {
+        "word": "מציאת כמות מקסימלית מתוך עלות אלט' ממוצעת",
+        "translation": "$Y_{\\max} = Y_0 + ATC_X \\cdot X_0$",
+        "note": "Retrouver $Y_{\\max}$ à partir du coût d'opportunité moyen · vient de $ATC_X = \\dfrac{Y_{\\max} - Y_0}{X_0}$ · exemple du cours : $X_0 = 100$, $Y_0 = 100$, $ATC_X = 0{,}4$ Y, d'où $Y_{\\max} = 140$"
       }
     ]
   },
@@ -6076,13 +6112,13 @@
       },
       {
         "word": "תפוקה כוללת",
-        "translation": "$TP = Q = \\sum MP_L$",
-        "note": "Production totale · avec $Q = f(L, K)$"
+        "translation": "$X = AP_L \\cdot L = \\sum MP_L$",
+        "note": "Production totale · le cours la note indifféremment $X$, $Q$ ou $TP$ · avec $Q = f(L, K)$"
       },
       {
-        "word": "תפוקה שולית של הון או קרקע",
-        "translation": "Variation de la production totale quand on ajoute ou retire une unité de ce facteur, après réallocation optimale des ouvriers",
-        "note": "Productivité marginale d'un autre facteur · $MP_K$ ; הון = capital ($K$), קרקע = terre ($N$)"
+        "word": "תפוקה שולית של גורם ייצור / תפוקה שולית של שדה",
+        "translation": "Variation de la production totale quand on ajoute ou retire une unité de ce facteur après réallocation optimale des ouvriers",
+        "note": "Productivité marginale d'un facteur fixe (un champ, le capital) · $MP_K$ pour le capital (הון, $K$) ; la terre (קרקע) est notée $N$ · exemple du cours, 14 ouvriers : $MP(\\text{שדה א'}) = 110 - 100 = 10$ kg"
       },
       {
         "word": "חוק התפוקה השולית הפוחתת",
@@ -6117,12 +6153,12 @@
       {
         "word": "ערך התפוקה השולית",
         "translation": "$VMP_L = MP_L \\cdot P$",
-        "note": "Valeur de la productivité marginale · ce que rapporte le dernier travailleur embauché"
+        "note": "Hors programme du cours · Valeur de la productivité marginale · ce que rapporte le dernier travailleur embauché"
       },
       {
         "word": "שיווי משקל בשוק העבודה",
         "translation": "$VMP_L = W$",
-        "note": "Équilibre sur le marché du travail · on embauche tant que $MP_L \\cdot P \\ge W$ (salaire)"
+        "note": "Hors programme du cours · Équilibre sur le marché du travail · on embauche tant que $MP_L \\cdot P \\ge W$ (salaire)"
       },
       {
         "word": "עקומת תפוקה כוללת",
@@ -6133,6 +6169,31 @@
         "word": "עקומת תפוקה שולית ותפוקה ממוצעת",
         "translation": "Courbes de MP et AP : en U inversé, MP coupe AP à son maximum [[fig:mp-ap]]",
         "note": "$MP_L = \\dfrac{\\Delta Q}{\\Delta L}$, $AP_L = \\dfrac{TP}{L}$"
+      },
+      {
+        "word": "הקצאה בתנאי תפוקה שולית פוחתת",
+        "translation": "Chaque travailleur supplémentaire, du premier au dernier, va à l'unité où sa productivité marginale $MP_L$ est la plus haute",
+        "note": "Allocation optimale des travailleurs entre unités de production · Erreur à éviter : comparer les productions totales ou moyennes ($AP_L$) au lieu des $MP_L$"
+      },
+      {
+        "word": "Calculer la production maximale avec tous les champs → Retirer un champ et réallouer ses ouvriers là où $MP_L$ est la plus haute → Calculer la nouvelle production maximale → Soustraire la nouvelle production de l'initiale",
+        "translation": "חישוב תפוקה שולית של שדה",
+        "note": "Calcul de la productivité marginale d'un facteur fixe (un champ)",
+        "distractors": [
+          "Calculer la production maximale avec tous les champs → Calculer la nouvelle production maximale → Retirer un champ et réallouer ses ouvriers là où $MP_L$ est la plus haute → Soustraire la nouvelle production de l'initiale",
+          "Calculer la production maximale avec tous les champs → Retirer un champ et réallouer ses ouvriers là où $MP_L$ est la plus haute → Soustraire la nouvelle production de l'initiale → Calculer la nouvelle production maximale",
+          "Retirer un champ et réallouer ses ouvriers là où $MP_L$ est la plus haute → Calculer la nouvelle production maximale → Soustraire la nouvelle production de l'initiale → Calculer la production maximale avec tous les champs"
+        ]
+      },
+      {
+        "word": "הקשר בין K ו-L לבין MP_L ו-MP_K",
+        "translation": "$L \\uparrow \\Rightarrow MP_L \\downarrow$ et $MP_K \\uparrow$ ; $K \\uparrow \\Rightarrow MP_L \\uparrow$ et $MP_K \\downarrow$",
+        "note": "Effets croisés du capital et du travail · plus de capital rend chaque travailleur plus productif, mais chaque unité de capital l'est moins"
+      },
+      {
+        "word": "מקסימום תפוקה כוללת",
+        "translation": "$TP$ est maximale là où $MP = 0$",
+        "note": "Annulation de la productivité marginale · Erreur à éviter : croire que $MP = 0$ maximise le profit ; il maximise la production totale"
       }
     ]
   },
@@ -6150,9 +6211,9 @@
         "note": "Coût total · aussi סך העלות"
       },
       {
-        "word": "עלות כוללת ללא עלות קבועה",
-        "translation": "$TC(X) = \\sum_{i=1}^{X} MC(i)$",
-        "note": "Coût total sans coût fixe · avec : $TC(X) = FC + MC(1) + \\dots + MC(X)$"
+        "word": "עלות כוללת (FC + ΣMC)",
+        "translation": "$TC(x) = FC + MC(1) + MC(2) + \\dots + MC(x)$",
+        "note": "Coût total à partir des coûts marginaux · formule du cours ; sans le coût fixe, la somme des $MC$ donne $VC(x)$"
       },
       {
         "word": "עלות ממוצעת",
@@ -6170,19 +6231,19 @@
         "note": "Coût marginal · aussi $MC = \\dfrac{\\Delta TC}{\\Delta Q}$ et $MC(X) = \\dfrac{W}{MP_L}$"
       },
       {
-        "word": "עלות כוללת מתוך עלות ממוצעת",
-        "translation": "$TC(X) = AC(X) \\cdot X$",
-        "note": "Coût total à partir du coût moyen · de même $VC(X) = AVC(X) \\cdot X$"
+        "word": "עלות משתנה מתוך עלות משתנה ממוצעת",
+        "translation": "$VC(X) = AVC(X) \\cdot X$",
+        "note": "Coût variable à partir du coût variable moyen · formule encadrée dans le cours"
       },
       {
         "word": "עלות כוללת מתוך עלות שולית",
         "translation": "$TC(X) = TC(X-1) + MC(X)$",
-        "note": "Coût total à partir du coût marginal · vient de $MC(X) = TC(X) - TC(X-1)$"
+        "note": "Hors programme du cours (le cours écrit seulement $MC(X) = TC(X) - TC(X-1)$) · Coût total à partir du coût marginal"
       },
       {
         "word": "פדיון / הכנסות",
         "translation": "$TR = P \\cdot Q$",
-        "note": "Recette totale · en monopole $R(X) = X \\cdot P(X)$"
+        "note": "Recette totale"
       },
       {
         "word": "רווח",
@@ -6190,14 +6251,14 @@
         "note": "Profit · aussi $\\pi = P \\cdot X - VC(X) - FC$"
       },
       {
-        "word": "נקודת סגירה",
+        "word": "נקודת סגירה / נק' סגירה",
         "translation": "Produire seulement si $P \\ge \\min(AVC)$",
-        "note": "Seuil de production (court terme) · à long terme $P \\ge \\min(LAC)$ : נקודת האיזון"
+        "note": "Seuil de fermeture (court terme) · $MC$ coupe $AVC$ en son minimum : $\\min(AVC)$ = נק' סגירה"
       },
       {
         "word": "נקודת הייצור המיטבית (האופטימלית)",
         "translation": "$MC(X) \\le P \\le MC(X+1)$",
-        "note": "Quantité optimale (cas discret) · aussi כמה היצרן ייצר · en continu : $P = MC$ sur la partie croissante"
+        "note": "Hors programme du cours (le terme : le cours dit produire $X^*$ où $MC(X^*) = P$, voir « שיקולי היצרן התחרותי ») · Quantité optimale (cas discret) · aussi כמה היצרן ייצר · en continu : $P = MC$ sur la partie croissante"
       },
       {
         "word": "עקומת ההיצע",
@@ -6217,17 +6278,42 @@
       {
         "word": "רווח שולי",
         "translation": "$P - MC$",
-        "note": "Profit marginal · sur le marché du travail : $VMP_L - P_L$"
+        "note": "Hors programme du cours · Profit marginal · sur le marché du travail : $VMP_L - P_L$"
       },
       {
         "word": "עקומת עלות כוללת ועלות משתנה",
         "translation": "Courbes de TC et VC : croissantes, séparées par le coût fixe ; VC part de l'origine [[fig:tc-vc]]",
-        "note": "$TC(X) = FC + VC(X)$"
+        "note": "Hors programme du cours (le graphique ; la formule $TC = FC + VC$ est au cours) · $TC(X) = FC + VC(X)$"
       },
       {
         "word": "עקומות עלות שולית וממוצעת",
-        "translation": "Courbes MC, ATC et AVC : en U, MC coupe AVC (point de fermeture) puis ATC (point d'équilibre) à leur minimum [[fig:couts-unitaires]]",
-        "note": "Miroirs de MP et AP"
+        "translation": "Courbes MC, ATC et AVC : en U, MC coupe AVC à son minimum, la נק' סגירה [[fig:couts-unitaires]]",
+        "note": "Miroirs de MP et AP · MC coupe aussi ATC à son minimum : hors programme du cours"
+      },
+      {
+        "word": "הקשר בין MC ל-AVC ביחידה הראשונה",
+        "translation": "$MC(1) = AVC(1)$",
+        "note": "Égalité au premier bien · pour $X = 1$ : $MC(1) = VC(1) = AVC(1)$, alors que $TC(1) = FC + MC(1)$"
+      },
+      {
+        "word": "הקשר בין MC ל-AVC",
+        "translation": "$MC(x) < AVC(x)$ : AVC baisse ; $MC(x) = AVC(x)$ : $\\min(AVC)$ ; $MC(x) > AVC(x)$ : AVC monte",
+        "note": "Position de MC par rapport à AVC · Erreur à éviter : croire qu'AVC remonte dès que MC remonte ; tant que $MC < AVC$, AVC baisse"
+      },
+      {
+        "word": "הקשר בין עלות שולית לתפוקה שולית",
+        "translation": "$MC(x) = \\dfrac{W}{MP_L}$",
+        "note": "Coût marginal, salaire $W$ et productivité marginale · la courbe $MC$ est l'image miroir de $MP_L$ : quand $MP_L$ baisse, $MC$ monte"
+      },
+      {
+        "word": "עלות כוללת בטווח הארוך",
+        "translation": "$LTC(x) \\le TC(x)$",
+        "note": "Coût total de long terme · à long terme tous les facteurs s'ajustent : le coût total ne dépasse jamais celui du court terme"
+      },
+      {
+        "word": "שיקולי היצרן התחרותי",
+        "translation": "Si $P < \\min(AVC)$ : fermer, $X^* = 0$ ; si $P \\ge \\min(AVC)$ : produire $X^*$ où $MC(X^*) = P$, sur la branche croissante de $MC$",
+        "note": "Décision de production et seuil de fermeture à court terme · Erreur à éviter : fermer dès qu'il y a une perte ; à court terme, on produit tant que $P \\ge \\min(AVC)$"
       }
     ]
   },
@@ -6263,17 +6349,18 @@
       },
       {
         "word": "מוצר גיפן",
-        "translation": "Bien de Giffen : bien inférieur où l'effet revenu domine l'effet de substitution ($P \\downarrow \\Rightarrow X \\downarrow$)"
+        "translation": "Bien de Giffen : bien inférieur où l'effet revenu domine l'effet de substitution ($P \\downarrow \\Rightarrow X \\downarrow$)",
+        "note": "Hors programme du cours"
       },
       {
         "word": "השפעת התחלופה",
         "translation": "Effet de substitution",
-        "note": "Avec l'effet de revenu, il décompose l'effet d'une variation de prix"
+        "note": "Hors programme du cours · Avec l'effet de revenu, il décompose l'effet d'une variation de prix"
       },
       {
         "word": "השפעת ההכנסה",
         "translation": "Effet de revenu",
-        "note": "Avec l'effet de substitution, il décompose l'effet d'une variation de prix"
+        "note": "Hors programme du cours · Avec l'effet de substitution, il décompose l'effet d'une variation de prix"
       },
       {
         "word": "מוצר תחליפי",
@@ -6285,17 +6372,18 @@
       },
       {
         "word": "מוצר בלתי-תלוי",
-        "translation": "Bien indépendant : $P_Y$ monte, la demande de $X$ ne change pas"
+        "translation": "Bien indépendant : $P_Y$ monte, la demande de $X$ ne change pas ($\\eta_{X,P_y} = 0$)",
+        "note": "Le terme hébreu n'est pas dans le cours, qui écrit seulement $\\eta_{X,P_y} = 0$"
       },
       {
         "word": "ביקוש מצרפי",
         "translation": "Demande agrégée : $Q = q_1 + q_2$, somme horizontale à chaque prix",
-        "note": "En tenant compte des prix seuils"
+        "note": "Hors programme du cours · En tenant compte des prix seuils"
       },
       {
         "word": "היצע מצרפי",
         "translation": "Offre agrégée : $Q = q_1 + q_2$, somme horizontale à chaque prix",
-        "note": "En tenant compte des prix seuils"
+        "note": "Hors programme du cours · En tenant compte des prix seuils"
       }
     ]
   },
@@ -6309,33 +6397,33 @@
     "terms": [
       {
         "word": "גמישות הביקוש (ביחס למחיר)",
-        "translation": "$\\eta_{X,P_x} = \\dfrac{\\Delta X / X}{\\Delta P_x / P_x} = \\dfrac{P_x}{X \\cdot \\frac{\\Delta P_x}{\\Delta X}}$",
-        "note": "Élasticité-prix de la demande · $\\frac{\\Delta P_x}{\\Delta X} = m$, pente de la demande inverse $P = b - mX$"
+        "translation": "$E_{X,P_X} = \\dfrac{\\Delta X / X}{\\Delta P_X / P_X} = \\dfrac{P_X}{\\frac{\\Delta P_X}{\\Delta X} \\cdot X}$",
+        "note": "Élasticité-prix de la demande · notée $E_{X,P_X}$ dans le cours · $\\frac{\\Delta P_X}{\\Delta X} = m$, pente de la demande inverse $P = b - mX$"
       },
       {
         "word": "ביקוש גמיש",
-        "translation": "$\\lvert \\eta \\rvert > 1$",
-        "note": "Demande élastique · quand $P$ monte, la dépense $TE = P_x \\cdot X$ baisse"
+        "translation": "$\\lvert E \\rvert > 1$",
+        "note": "Demande élastique · quand $P$ monte, la dépense $TE = P_x \\cdot X$ baisse · nom hébreu absent du cours, qui donne seulement le tableau des 5 valeurs"
       },
       {
         "word": "ביקוש קשיח",
-        "translation": "$\\lvert \\eta \\rvert < 1$",
-        "note": "Demande inélastique · quand $P$ monte, la dépense $TE = P_x \\cdot X$ monte"
+        "translation": "$\\lvert E \\rvert < 1$",
+        "note": "Demande inélastique · quand $P$ monte, la dépense $TE = P_x \\cdot X$ monte · nom hébreu absent du cours, qui donne seulement le tableau des 5 valeurs"
       },
       {
         "word": "ביקוש יחידתי",
-        "translation": "$\\lvert \\eta \\rvert = 1$",
-        "note": "Demande unitaire · quand $P$ monte, la dépense $TE = P_x \\cdot X$ ne change pas"
+        "translation": "$\\lvert E \\rvert = 1$",
+        "note": "Demande unitaire · quand $P$ monte, la dépense $TE = P_x \\cdot X$ ne change pas · nom hébreu absent du cours, qui donne seulement le tableau des 5 valeurs"
       },
       {
         "word": "ביקוש קשיח לחלוטין",
-        "translation": "$\\lvert \\eta \\rvert = 0$",
-        "note": "Demande parfaitement inélastique · verticale"
+        "translation": "$\\lvert E \\rvert = 0$",
+        "note": "Demande parfaitement inélastique · verticale · nom hébreu absent du cours, qui donne seulement le tableau des 5 valeurs"
       },
       {
         "word": "ביקוש גמיש לחלוטין",
-        "translation": "$\\lvert \\eta \\rvert \\to \\infty$",
-        "note": "Demande parfaitement élastique · horizontale"
+        "translation": "$\\lvert E \\rvert \\to \\infty$",
+        "note": "Demande parfaitement élastique · horizontale · nom hébreu absent du cours, qui donne seulement le tableau des 5 valeurs"
       },
       {
         "word": "ביקוש יחידתי לכל אורכו",
@@ -6345,7 +6433,7 @@
       {
         "word": "גמישות ההיצע",
         "translation": "$\\varepsilon_{X,P_x} = \\dfrac{\\Delta X / X}{\\Delta P_x / P_x} = \\dfrac{P_x}{\\frac{\\Delta P_x}{\\Delta X} \\cdot X} > 0$",
-        "note": "Élasticité-prix de l'offre · toujours positive pour une offre croissante"
+        "note": "Hors programme du cours · Élasticité-prix de l'offre · toujours positive pour une offre croissante"
       },
       {
         "word": "גמישות צולבת",
@@ -6356,6 +6444,16 @@
         "word": "גמישות הכנסה",
         "translation": "$\\eta_{X,I} = \\dfrac{\\Delta X / X}{\\Delta I / I} = \\dfrac{\\Delta X}{\\Delta I} \\cdot \\dfrac{I}{X}$",
         "note": "Élasticité-revenu · positive : bien normal ; négative : bien inférieur ; nulle : bien neutre"
+      },
+      {
+        "word": "טווחי גמישות הביקוש",
+        "translation": "$\\lvert E \\rvert = 0$ : parfaitement inélastique ; entre $0$ et $1$ : inélastique ; $1$ : unitaire ; entre $1$ et $\\infty$ : élastique ; $\\infty$ : parfaitement élastique",
+        "note": "Les 5 cas du tableau du cours, en valeur absolue"
+      },
+      {
+        "word": "גמישות הכנסה / גמישות צולבת",
+        "translation": "$\\eta_{X,I} > 0$ : bien normal ; $\\eta_{X,I} = 0$ : bien neutre ; $\\eta_{X,I} < 0$ : bien inférieur ; $\\eta_{X,P_y} = 0$ : biens indépendants",
+        "note": "Le signe de l'élasticité caractérise le bien · Erreur à éviter : confondre $\\eta_{X,I}$ (revenu $I$) et $\\eta_{X,P_y}$ (prix d'un autre bien $P_y$)"
       }
     ]
   },
@@ -6374,18 +6472,18 @@
       },
       {
         "word": "תחרות משוכללת",
-        "translation": "$MR = P$",
-        "note": "Concurrence parfaite · nombreux preneurs de prix, produit homogène, information parfaite"
+        "translation": "Marché où chaque unité économique est preneuse de prix : elle ne peut pas influer sur le prix du produit",
+        "note": "Concurrence parfaite · ses 5 hypothèses : carte « הנחות תחרות משוכללת »"
       },
       {
         "word": "רווח הצרכן / עודף הצרכן",
         "translation": "$\\dfrac{(P_{\\max} - P_E) \\cdot Q_E}{2}$",
-        "note": "Surplus du consommateur · l'aire sous la demande, au-dessus du prix (indice $E$ : שיווי משקל)"
+        "note": "Surplus du consommateur · l'aire sous la demande, au-dessus du prix (indice $E$ : שיווי משקל) · formule valable pour des droites : le cours lit l'aire sur le graphique, sans formule écrite"
       },
       {
         "word": "רווח היצרן / עודף היצרן",
         "translation": "$\\dfrac{(P_E - P_{\\min}) \\cdot Q_E}{2}$",
-        "note": "Surplus du producteur · l'aire sous le prix, au-dessus de l'offre $S = MC$"
+        "note": "Surplus du producteur · l'aire sous le prix, au-dessus de l'offre $S = MC$ · formule valable pour des droites : le cours lit l'aire sur le graphique, sans formule écrite"
       },
       {
         "word": "סך הרווחה החברתית",
@@ -6394,17 +6492,18 @@
       },
       {
         "word": "אובדן רווחה חברתית / הפסד רווחה",
-        "translation": "Perte sèche : le surplus total perdu à cause d'une taxe, d'un contrôle des prix ou d'un monopole",
+        "translation": "Perte sèche : le surplus total perdu à cause d'une taxe ou d'un contrôle des prix",
         "note": "Deadweight loss"
       },
       {
         "word": "מס עקיף / מס ליחידה",
-        "translation": "$P_1 - P_2 = t$, recettes $T = t \\cdot Q$",
-        "note": "Taxe unitaire · $P_1$ : prix acheteur, $P_2$ : prix vendeur · aussi מס קניה"
+        "translation": "$P_1 = P_2 + t$, recettes fiscales $t \\cdot x$",
+        "note": "Taxe unitaire · $P_1$ : prix payé par le consommateur, $P_2$ : prix perçu par le producteur · aussi מס קניה"
       },
       {
         "word": "נטל המס",
-        "translation": "Incidence fiscale : le côté le plus inélastique paie la plus grande part, quel que soit le payeur légal"
+        "translation": "Incidence fiscale : le côté le plus inélastique paie la plus grande part, quel que soit le payeur légal",
+        "note": "Hors programme du cours"
       },
       {
         "word": "סובסידיה / מס שלילי",
@@ -6425,6 +6524,36 @@
         "word": "פתיחת שוק ליבוא / ליצוא",
         "translation": "$P_0 = P^{\\$} \\cdot E$",
         "note": "Ouverture au commerce · importation si $P^* < P_E$, exportation si $P^* > P_E$ ; le surplus total augmente"
+      },
+      {
+        "word": "הנחות תחרות משוכללת",
+        "translation": "1. Preneurs de prix · 2. Produit homogène · 3. Information parfaite sur les prix · 4. Pas d'entente · 5. Liberté d'acheter et de produire",
+        "note": "Les 5 hypothèses de la concurrence parfaite · dans le cours : כל יחידה כלכלית סבורה שהיא לא יכולה להשפיע על מחיר המוצר ; המוצר הוא הומוגני ; מידע מלא על המחירים ; אין תיאום בין היחידות הכלכליות ; החופש לקנות ולייצר"
+      },
+      {
+        "word": "פתיחת שוק ליבוא (רווח הצרכן והיצרן)",
+        "translation": "Prix mondial sous le prix d'équilibre : la quantité consommée monte et la production nationale baisse — les producteurs perdent du surplus mais les consommateurs en gagnent davantage et le surplus total augmente",
+        "note": "Effets de l'ouverture aux importations · dans le cours : trapèze rouge (perte des producteurs), trapèze vert (gain des consommateurs), triangle bleu (gain net)"
+      },
+      {
+        "word": "פתיחת שוק ליבוא (גרף)",
+        "translation": "Ouverture aux importations : au prix mondial $P^*$, l'offre locale (à gauche) et la demande totale (à droite) ; l'écart est importé [[fig:ouverture-import]]",
+        "note": "Graphique de l'ouverture aux importations · axes $X$ et $P$"
+      },
+      {
+        "word": "אובדן רווחה חברתית (מס ליחידה)",
+        "translation": "$\\dfrac{t \\cdot (X_1 - X_0)}{2}$",
+        "note": "Perte sèche d'une taxe unitaire $t$ · l'aire du triangle de base $t$, de hauteur la baisse de quantité $X_1 - X_0$ ($X_1$ avant la taxe, $X_0$ après)"
+      },
+      {
+        "word": "מחיר מקסימום (גרף)",
+        "translation": "Prix plafond $P_{\\max}$ sous l'équilibre : la quantité échangée tombe de $X_1$ à $X_3$, la demande monte à $X_2$ ; excès de demande $X_2 - X_3$ [[fig:prix-max]]",
+        "note": "Graphique du prix plafond · axes $X$ et $P$"
+      },
+      {
+        "word": "מחיר מינימום (גרף)",
+        "translation": "Prix plancher $P_{\\min}$ au-dessus de l'équilibre : la quantité échangée tombe de $X_1$ à $X_3$, l'offre monte à $X_2$ ; excès d'offre $X_2 - X_3$ [[fig:prix-min]]",
+        "note": "Graphique du prix plancher · axes $X$ et $P$"
       }
     ]
   },
@@ -6439,12 +6568,12 @@
       {
         "word": "מונופול",
         "translation": "$MR(X) = MC(X)$",
-        "note": "Monopole · produit où $MR = MC$ et vend au prix lu sur la demande $P(X)$"
+        "note": "Hors programme du cours · Monopole · produit où $MR = MC$ et vend au prix lu sur la demande $P(X)$"
       },
       {
         "word": "הכנסה שולית / פדיון שולי",
         "translation": "$MR(X) = R'(X) = P(X) + X \\cdot P'(X)$",
-        "note": "Recette marginale · pour $P(X) = b - mX$ : $MR(X) = b - 2mX$ [[fig:monopole-mr]]"
+        "note": "Hors programme du cours · Recette marginale · pour $P(X) = b - mX$ : $MR(X) = b - 2mX$ [[fig:monopole-mr]]"
       },
       {
         "word": "השפעה חיצונית שלילית",

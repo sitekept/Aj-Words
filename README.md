@@ -8,7 +8,7 @@ A premium, offline-first vocabulary learning PWA. Build word lists, drill them w
 
 ## Features
 
-- **Exam library** — a bundled library of 1037 cards in 45 lists — two exams plus personal course lists (comptabilité, Excel, micro-économie, statistiques, maths), shown in sections: **Amirnet** (English → French, with the Hebrew in the note) and **YAEL** (Hebrew → French). Vocabulary, logical connectors, verbs with prepositions, gap-fill sentences and restatement questions, all in the official exam formats (provenance in `docs/SOURCES.md`).
+- **Exam library** — a bundled library of 1059 cards in 45 lists — two exams plus personal course lists (comptabilité, Excel, micro-économie, statistiques, maths), shown in sections: **Amirnet** (English → French, with the Hebrew in the note) and **YAEL** (Hebrew → French). Vocabulary, logical connectors, verbs with prepositions, gap-fill sentences and restatement questions, all in the official exam formats (provenance in `docs/SOURCES.md`).
 - **Mock exams** — « Examens blancs »: three timed mocks per exam in the official format (no shared question), answered blind and corrected at the end, each part on its own clock as on the day, with pause and stop, plus « Examen complet » with every card at the official pace. Answers count toward each list's progress.
 - **Light & dark** — follows the system by default; a topbar button forces light or dark.
 - **Exam home** — a first-visit « Bienvenue » screen asks what you revise (AMIRNET, YAEL or « Listes personnalisées »); the choice is remembered on the device and can be changed at any time (« Changer d'examen »). The library then shows that exam's lists by kind of exercise: words, connectors, sentence completion (and restatement, once lists exist).
@@ -64,7 +64,7 @@ Everything you create stays on your device in `localStorage`. There are no accou
 
 The interface is in French.
 
-The app ships a bundled library (`lib/builtin-vocabulary-data.json`: 45 lists, 1037 cards, grouped by exam — see `lib/exams.ts`), which every install receives. Bundled lists are **content only** — no study progress travels with
+The app ships a bundled library (`lib/builtin-vocabulary-data.json`: 45 lists, 1059 cards, grouped by exam — see `lib/exams.ts`), which every install receives. Bundled lists are **content only** — no study progress travels with
 them; your own progress on them lives on your device and survives app updates. Lists without an exam — personal lists shipped in the bundle (course terms, formulas…) and your own lists — are the welcome menu's third choice, « Listes personnalisées », grouped by the optional « Cours » you give each list. When the bundle is empty, a fresh install seeds a single deletable demo list instead
 (`lib/demo-list.ts`).
 

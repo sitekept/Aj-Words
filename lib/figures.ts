@@ -109,7 +109,44 @@ const ogive = (t: number): [number, number] => {
 };
 const OGIVE_MEDIAN_X = 0.4 + 0.18 * ((0.5 - 0.35) / (0.7 - 0.35));
 
+// A horizontal price line across the equilibrium plot's D and S (D from
+// (0.05, 0.9) to (0.95, 0.1), S from (0.05, 0.1) to (0.95, 0.9), E at 0.5):
+// the dots mark where it meets S and D. Below E (price ceiling, world price
+// under the domestic one) S is met on the left, D on the right; above E (price
+// floor) the other way round.
+const demandAt = (price: number) => 0.05 + ((0.9 - price) * 0.9) / 0.8;
+const supplyAt = (price: number) => 0.05 + ((price - 0.1) * 0.9) / 0.8;
+const priceLinePlot = (alt: string, label: string, price: number): PlotDefinition => ({
+  alt,
+  axes: { x: "X", y: "P" },
+  curves: [
+    { label: "D", at: line(0.05, 0.9, 0.95, 0.1) },
+    { label: "S", at: line(0.05, 0.1, 0.95, 0.9) },
+    { label, at: line(0.04, price, 0.95, price) }
+  ],
+  dots: [
+    { x: 0.5, y: 0.5, label: "E" },
+    { x: supplyAt(price), y: price, label: "" },
+    { x: demandAt(price), y: price, label: "" }
+  ]
+});
+
 const PLOTS: Record<string, PlotDefinition> = {
+  "prix-max": priceLinePlot(
+    "Prix plafond : la droite Pmax sous l'équilibre E coupe l'offre S à gauche (quantité échangée) et la demande D à droite ; l'écart est l'excès de demande",
+    "Pmax",
+    0.3
+  ),
+  "prix-min": priceLinePlot(
+    "Prix plancher : la droite Pmin au-dessus de l'équilibre E coupe la demande D à gauche (quantité échangée) et l'offre S à droite ; l'écart est l'excès d'offre",
+    "Pmin",
+    0.7
+  ),
+  "ouverture-import": priceLinePlot(
+    "Ouverture aux importations : la droite du prix mondial P* sous l'équilibre E coupe l'offre locale S à gauche et la demande D à droite ; l'écart est importé",
+    "P*",
+    0.3
+  ),
   ogive: {
     alt: "Graphique cumulé : polygone croissant des fréquences cumulées aux bornes supérieures des classes, de 0 à n ; la médiane se lit là où F atteint n/2",
     axes: { x: "x", y: "F" },
