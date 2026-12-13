@@ -1137,7 +1137,7 @@ export function VocabularyApp() {
               </li>
               {confirmingMock.sections.length > 1 ? (
                 <li>
-                  {confirmingMock.sections.length} parties, chacune avec son
+                  {confirmingMock.sections.length}{" "}parties, chacune avec son
                   propre chrono&nbsp;:{" "}
                   {confirmingMock.sections
                     .map(
