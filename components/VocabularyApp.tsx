@@ -26,7 +26,12 @@ import { Button, IconButton, Modal, cx } from "@/components/ui";
 import { canEditLibrary } from "@/lib/app-mode";
 import { useCloudSync, type CloudSyncStatus } from "@/lib/useCloudSync";
 import { APP_BUILD_LABEL, buildFeedbackUrl } from "@/lib/app-version";
-import { readExamChoice, writeExamChoice } from "@/lib/exam-choice";
+import {
+  libraryChoiceOf,
+  readExamChoice,
+  writeExamChoice,
+  type LibraryChoice
+} from "@/lib/exam-choice";
 import { listCourses, resolveCourse } from "@/lib/courses";
 import { EXAMS, isExamId, type ExamId } from "@/lib/exams";
 import {
@@ -217,9 +222,12 @@ export function VocabularyApp() {
   const cloudSync = useCloudSync(store);
   const [syncModalOpen, setSyncModalOpen] = useState(false);
   const [selectedListId, setSelectedListId] = useState<string | null>(null);
-  // The exam chosen on the welcome screen (null until chosen), and whether the
-  // student is on the picker to change it. Read with the UI state, after mount.
-  const [exam, setExam] = useState<ExamId | null>(null);
+  // What was chosen on the welcome screen — an exam, or « Listes
+  // personnalisées » (null until chosen) — and whether the student is on the
+  // picker to change it. Read with the UI state, after mount.
+  const [exam, setExam] = useState<LibraryChoice | null>(null);
+  // The chosen exam itself, for the mock exams; null for the personal lists.
+  const examId: ExamId | null = isExamId(exam) ? exam : null;
   const [pickingExam, setPickingExam] = useState(false);
   // Choosing, changing or cancelling the exam unmounts the focused button, so
   // focus is handed to the heading of what replaces it once it has rendered.
@@ -307,12 +315,10 @@ export function VocabularyApp() {
   const inExercise =
     (Boolean(selectedList) || Boolean(mockRun)) &&
     (view === "quiz" || view === "flashcards" || view === "score");
-  // What the library shows for the chosen exam: its lists, plus the lists that
-  // belong to no exam (« Listes personnalisées »), which the choice never hides.
+  // What the library shows for the choice: the chosen exam's lists, or the
+  // lists that belong to no exam (« Listes personnalisées »).
   const libraryLists = exam
-    ? visibleLists.filter(
-        (list) => list.exam === exam || !isExamId(list.exam)
-      )
+    ? visibleLists.filter((list) => libraryChoiceOf(list) === exam)
     : visibleLists;
   // The mock exams are cut from the bundled lists only, in both builds: they
   // are the same exams for everyone, and a local copy of a bundled list keeps
@@ -332,13 +338,13 @@ export function VocabularyApp() {
   );
   const examMocks = useMemo(
     () =>
-      exam
+      examId
         ? MOCK_EXAM_RUNS.flatMap((run) => {
-            const mock = buildMockExam(exam, bundledLists, run);
+            const mock = buildMockExam(examId, bundledLists, run);
             return mock ? [mock] : [];
           })
         : [],
-    [exam, bundledLists]
+    [examId, bundledLists]
   );
   const mockCards: MockExamCard[] = examMocks.map((mock) => {
     const session = readQuizSession(mock.id, "exam");
@@ -371,15 +377,15 @@ export function VocabularyApp() {
       ? store.listMap.get(preferredListId)
       : undefined;
 
-    // Opening a list of the other exam (a `?list=` link, the remembered list)
-    // switches to that exam rather than showing a library without it.
+    // Opening a list shown under another choice (a `?list=` link, the
+    // remembered list) switches to it — its exam, or « Listes personnalisées »
+    // — rather than showing a library without it.
     if (
       preferredList &&
       (canEditLibrary || isPublicListId(preferredList.id)) &&
-      isExamId(preferredList.exam) &&
-      preferredList.exam !== chosenExam
+      libraryChoiceOf(preferredList) !== chosenExam
     ) {
-      chosenExam = preferredList.exam;
+      chosenExam = libraryChoiceOf(preferredList);
       writeExamChoice(chosenExam);
     }
     setExam(chosenExam);
@@ -486,12 +492,14 @@ export function VocabularyApp() {
     return () => window.removeEventListener("load", registerServiceWorker);
   }, []);
 
-  const showList = (listId: string) => {
-    // Same rule as on load: a list of the other exam brings its exam along.
-    const list = store.listMap.get(listId);
-    if (list && isExamId(list.exam) && list.exam !== exam) {
-      setExam(list.exam);
-      writeExamChoice(list.exam);
+  // `created`: a list just added, not yet in `store.listMap` (state updates
+  // are not applied until the next render).
+  const showList = (listId: string, created?: WordList) => {
+    // Same rule as on load: a list shown under another choice brings it along.
+    const list = created ?? store.listMap.get(listId);
+    if (list && libraryChoiceOf(list) !== exam) {
+      setExam(libraryChoiceOf(list));
+      writeExamChoice(libraryChoiceOf(list));
     }
     setPickingExam(false);
     setMockRun(null);
@@ -508,7 +516,7 @@ export function VocabularyApp() {
     writePreferredListId(null);
   };
 
-  const chooseExam = (nextExam: ExamId) => {
+  const chooseExam = (nextExam: LibraryChoice) => {
     setExam(nextExam);
     writeExamChoice(nextExam);
     goHome();
@@ -586,7 +594,7 @@ export function VocabularyApp() {
     }
 
     const nextList = store.addList(input);
-    showList(nextList.id);
+    showList(nextList.id, nextList);
     setListFormState(null);
   };
 
@@ -656,13 +664,13 @@ export function VocabularyApp() {
 
   const startMock = (run: MockExamRun) => {
     const mock = examMocks.find((candidate) => candidate.run === run);
-    if (!exam || !mock) {
+    if (!examId || !mock) {
       return;
     }
     setMockToConfirm(null);
     setSelectedListId(null);
     writePreferredListId(null);
-    setMockRun({ exam, run });
+    setMockRun({ exam: examId, run });
     const session = readQuizSession(mock.id, "exam");
     setQuizInitialSession(session);
     setScoreCelebration({

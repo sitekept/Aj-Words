@@ -27,8 +27,13 @@ let failing = false;
   }
 };
 
-const { EXAM_CHOICE_STORAGE_KEY, readExamChoice, writeExamChoice } =
-  await import("./exam-choice.ts");
+const {
+  EXAM_CHOICE_STORAGE_KEY,
+  PERSONAL_LIBRARY,
+  libraryChoiceOf,
+  readExamChoice,
+  writeExamChoice
+} = await import("./exam-choice.ts");
 
 const reset = () => {
   entries.clear();
@@ -53,6 +58,20 @@ test("round-trips each exam", () => {
   assert.equal(entries.get(EXAM_CHOICE_STORAGE_KEY), "yael");
 });
 
+test("round-trips « Listes personnalisées »", () => {
+  reset();
+  writeExamChoice(PERSONAL_LIBRARY);
+  assert.equal(entries.get(EXAM_CHOICE_STORAGE_KEY), "perso");
+  assert.equal(readExamChoice(), "perso");
+});
+
+test("a list belongs to its exam, or to « Listes personnalisées »", () => {
+  assert.equal(libraryChoiceOf({ exam: "yael" }), "yael");
+  assert.equal(libraryChoiceOf({ exam: null }), "perso");
+  assert.equal(libraryChoiceOf({}), "perso");
+  assert.equal(libraryChoiceOf({ exam: "psychometric" }), "perso");
+});
+
 test("writing null forgets the choice", () => {
   reset();
   writeExamChoice("yael");
@@ -63,7 +82,7 @@ test("writing null forgets the choice", () => {
 
 test("an unknown stored value reads as no choice", () => {
   reset();
-  for (const bad of ["psychometric", "", "AMIRNET", '"amirnet"', "null"]) {
+  for (const bad of ["psychometric", "", "AMIRNET", '"amirnet"', "null", "PERSO"]) {
     entries.set(EXAM_CHOICE_STORAGE_KEY, bad);
     assert.equal(readExamChoice(), null, bad);
   }

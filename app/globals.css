@@ -4208,6 +4208,85 @@ span.rich-math,
   overflow-wrap: anywhere;
 }
 
+/* A built-in drawing (`[[fig:…]]`, lib/figures.ts): a distribution curve on
+   its axis, sized to the text around it. Colours from the tokens, so dark
+   mode follows. */
+.rich-figure {
+  display: block;
+  width: min(100%, 13rem);
+  height: auto;
+  margin: 0.35rem auto;
+  overflow: visible;
+}
+
+.rich-figure-area {
+  fill: var(--primary);
+  fill-opacity: 0.14;
+  stroke: none;
+}
+
+.rich-figure-curve {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.rich-figure-axis {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.rich-figure-marker line {
+  stroke: var(--text);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 2;
+}
+
+.rich-figure-marker text {
+  fill: var(--text);
+  font-family: inherit;
+  font-size: 7.5px;
+  font-weight: 800;
+}
+
+/* Plots (economics graphs): several labelled curves on labelled axes. The
+   first series takes the brand colour, the others the text colour, dashed. */
+.rich-figure-plot .rich-figure-series text,
+.rich-figure-axis-label,
+.rich-figure-dot text {
+  fill: var(--text);
+  font-family: inherit;
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.rich-figure-axis-label {
+  fill: var(--muted);
+}
+
+.rich-figure-series-2 .rich-figure-curve {
+  stroke: var(--text);
+  stroke-dasharray: 5 3;
+}
+
+.rich-figure-series-3 .rich-figure-curve {
+  stroke: var(--muted);
+  stroke-dasharray: 2 3;
+}
+
+.rich-figure-dot circle {
+  fill: var(--text);
+}
+
+/* A list row is dense: a smaller drawing, aligned with its text. */
+.word-pair .rich-figure {
+  width: 10rem;
+  margin: 0.2rem 0;
+}
+
 /* A choice option is a flex row (icon, label): its label is one flex item, so
    text, maths and code inside it flow together instead of becoming items. */
 .choice-option-label {

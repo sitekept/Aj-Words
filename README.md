@@ -8,10 +8,10 @@ A premium, offline-first vocabulary learning PWA. Build word lists, drill them w
 
 ## Features
 
-- **Exam library** — a bundled library of 687 cards in 22 lists — two exams plus personal course lists (Excel, micro-économie, maths), shown in sections: **Amirnet** (English → French, with the Hebrew in the note) and **YAEL** (Hebrew → French). Vocabulary, logical connectors, verbs with prepositions, gap-fill sentences and restatement questions, all in the official exam formats (provenance in `docs/SOURCES.md`).
+- **Exam library** — a bundled library of 823 cards in 33 lists — two exams plus personal course lists (Excel, micro-économie, statistiques, maths), shown in sections: **Amirnet** (English → French, with the Hebrew in the note) and **YAEL** (Hebrew → French). Vocabulary, logical connectors, verbs with prepositions, gap-fill sentences and restatement questions, all in the official exam formats (provenance in `docs/SOURCES.md`).
 - **Mock exams** — « Examens blancs »: three timed mocks per exam in the official format (no shared question), answered blind and corrected at the end, each part on its own clock as on the day, with pause and stop, plus « Examen complet » with every card at the official pace. Answers count toward each list's progress.
 - **Light & dark** — follows the system by default; a topbar button forces light or dark.
-- **Exam home** — a first-visit « Bienvenue » screen asks which exam you prepare (AMIRNET or YAEL); the choice is remembered on the device and can be changed at any time (« Changer d'examen »). The library then shows that exam's lists by kind of exercise: words, connectors, sentence completion (and restatement, once lists exist).
+- **Exam home** — a first-visit « Bienvenue » screen asks what you revise (AMIRNET, YAEL or « Listes personnalisées »); the choice is remembered on the device and can be changed at any time (« Changer d'examen »). The library then shows that exam's lists by kind of exercise: words, connectors, sentence completion (and restatement, once lists exist).
 - **Local word lists** — create, edit, and organize your own vocabulary lists in the browser (full build), or paste tab-separated terms from Quizlet.
 - **Swipe flashcards** — tactile pointer-driven deck; swipe right to mark *mastered*, left for *learning*. Resumes where you left off, per list.
 - **Adaptive quizzes** — six modes (written, multiple choice, mixed, test, full review, and the timed **Chrono examen**), plus the mock exams. Weak, due, and recently-missed words surface first; every mode, full review included, feeds the spaced-repetition schedule. In the practice modes a missed word comes back a few questions later in the same session (practice only — it is neither scored nor recorded twice). Gap-fill sentences can be answered by multiple choice, and connectors of the same logical relation are never offered as distractors for each other.
@@ -64,8 +64,8 @@ Everything you create stays on your device in `localStorage`. There are no accou
 
 The interface is in French.
 
-The app ships a bundled library (`lib/builtin-vocabulary-data.json`: 22 lists, 687 cards, grouped by exam — see `lib/exams.ts`), which every install receives. Bundled lists are **content only** — no study progress travels with
-them; your own progress on them lives on your device and survives app updates. Lists without an exam — personal lists shipped in the bundle (course terms, formulas…) and your own lists — appear in a « Listes personnalisées » section, whatever exam you chose, grouped by the optional « Cours » you give each list. When the bundle is empty, a fresh install seeds a single deletable demo list instead
+The app ships a bundled library (`lib/builtin-vocabulary-data.json`: 33 lists, 823 cards, grouped by exam — see `lib/exams.ts`), which every install receives. Bundled lists are **content only** — no study progress travels with
+them; your own progress on them lives on your device and survives app updates. Lists without an exam — personal lists shipped in the bundle (course terms, formulas…) and your own lists — are the welcome menu's third choice, « Listes personnalisées », grouped by the optional « Cours » you give each list. When the bundle is empty, a fresh install seeds a single deletable demo list instead
 (`lib/demo-list.ts`).
 
 ### Curating the bundled lists
@@ -82,8 +82,10 @@ import or generation script. Per list: an `id`, a `title`, a `language`, an `exa
 - AMIRNET lists are English → French with the Hebrew in the note; YAEL lists are
   Hebrew → French.
 - **Formulas and code**: inside any card field, `$…$` is LaTeX math (rendered with
-  KaTeX, offline) and `` `…` `` is code; `\$` is a literal dollar. A question whose
-  answer holds a formula or code is always multiple choice. Every formula must compile
+  KaTeX, offline), `` `…` `` is code, `[[fig:<name>]]` a built-in drawing (a
+  distribution's shape or an economics graph — FPP, costs, supply and demand…,
+  `lib/figures.ts`); `\$` is a literal dollar. A question whose
+  answer holds a formula, code or a drawing is always multiple choice. Every formula must compile
   (`npm test` checks it with KaTeX).
 
 Standing rules, all guarded by `lib/builtin-vocabulary.test.ts` (run `npm test`):

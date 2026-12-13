@@ -1,7 +1,8 @@
 "use client";
 
 // Renders a card field that may carry inline markup (lib/rich-text.ts):
-// `$…$` as KaTeX math, `` `…` `` as code, everything else as plain text.
+// `$…$` as KaTeX math, `` `…` `` as code, `[[fig:<name>]]` as a built-in SVG
+// drawing (lib/figures.ts), everything else as plain text.
 //
 // A field with no markup renders as the bare string, exactly as before this
 // component existed, so ordinary cards (and every e2e selector on them) are
@@ -18,6 +19,7 @@
 import "katex/dist/katex.min.css";
 import katex from "katex";
 import { Fragment, useEffect, useRef } from "react";
+import { figureAlt, figureGeometry, plotGeometry } from "@/lib/figures";
 import { parseRichText, plainText } from "@/lib/rich-text";
 
 function MathSegment({ tex }: { tex: string }) {
@@ -46,6 +48,116 @@ function MathSegment({ tex }: { tex: string }) {
   );
 }
 
+// Drawing box (SVG user units): the curve sits on an axis near the bottom,
+// with room above it for the measure labels.
+const WIDTH = 160;
+const HEIGHT = 92;
+const LEFT = 8;
+const RIGHT = 152;
+const AXIS = 80;
+const TOP = 24;
+
+// A plot keeps room on the right for the curve labels.
+const PLOT_RIGHT = 132;
+
+function PlotSegment({ name }: { name: string }) {
+  const plot = plotGeometry(name);
+  if (!plot) {
+    return null;
+  }
+  const x = (value: number) => LEFT + 6 + value * (PLOT_RIGHT - LEFT - 6);
+  const y = (value: number) => AXIS - value * (AXIS - TOP + 14);
+  const path = (points: Array<[number, number]>) =>
+    points
+      .map(([px, py], index) => `${index ? "L" : "M"}${x(px).toFixed(1)} ${y(py).toFixed(1)}`)
+      .join(" ");
+
+  return (
+    <svg
+      className="rich-figure rich-figure-plot"
+      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+      role="img"
+      aria-label={figureAlt(name)}
+      focusable="false"
+    >
+      <path
+        className="rich-figure-axis"
+        d={`M${LEFT + 6} 4 L${LEFT + 6} ${AXIS} L${PLOT_RIGHT + 8} ${AXIS}`}
+        fill="none"
+      />
+      <text className="rich-figure-axis-label" x={LEFT + 1} y={8} textAnchor="end">
+        {plot.axes.y}
+      </text>
+      <text className="rich-figure-axis-label" x={PLOT_RIGHT + 12} y={AXIS + 3}>
+        {plot.axes.x}
+      </text>
+      {plot.curves.map((curve, index) => (
+        <g key={`${curve.label}-${index}`} className={`rich-figure-series rich-figure-series-${index + 1}`}>
+          <path className="rich-figure-curve" d={path(curve.points)} />
+          {curve.label ? (
+            <text x={x(curve.labelPoint[0]) + 4} y={y(curve.labelPoint[1]) - 3}>
+              {curve.label}
+            </text>
+          ) : null}
+        </g>
+      ))}
+      {plot.dots.map((dot) => (
+        <g key={`${dot.x}-${dot.y}`} className="rich-figure-dot">
+          <circle cx={x(dot.x)} cy={y(dot.y)} r={2.6} />
+          {dot.label ? (
+            // Far enough right to sit between the two crossing lines.
+            <text x={x(dot.x) + 12} y={y(dot.y) + 3}>
+              {dot.label}
+            </text>
+          ) : null}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function FigureSegment({ name }: { name: string }) {
+  if (plotGeometry(name)) {
+    return <PlotSegment name={name} />;
+  }
+  const geometry = figureGeometry(name);
+  if (!geometry) {
+    return null;
+  }
+  const x = (value: number) => LEFT + value * (RIGHT - LEFT);
+  const y = (value: number) => AXIS - value * (AXIS - TOP);
+  const curve = geometry.points
+    .map(([px, py], index) => `${index ? "L" : "M"}${x(px).toFixed(1)} ${y(py).toFixed(1)}`)
+    .join(" ");
+  const area = `${curve} L${x(1).toFixed(1)} ${AXIS} L${x(0).toFixed(1)} ${AXIS} Z`;
+
+  return (
+    <svg
+      className="rich-figure"
+      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+      role="img"
+      aria-label={figureAlt(name)}
+      focusable="false"
+    >
+      <path className="rich-figure-area" d={area} />
+      <path className="rich-figure-curve" d={curve} />
+      <line className="rich-figure-axis" x1={LEFT - 4} y1={AXIS} x2={RIGHT + 4} y2={AXIS} />
+      {geometry.markers.map((marker, index) => {
+        // Labels on staggered rows, so close measures never overlap.
+        const labelY = 9 + index * 7.5;
+        return (
+          <g key={marker.label} className="rich-figure-marker">
+            <line x1={x(marker.x)} y1={labelY + 2} x2={x(marker.x)} y2={AXIS} />
+            <text x={x(marker.x)} y={labelY} textAnchor="middle">
+              {marker.label}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 export function RichText({ text }: { text: string }) {
   const segments = parseRichText(text);
 
@@ -59,6 +171,8 @@ export function RichText({ text }: { text: string }) {
       {segments.map((segment) =>
         segment.kind === "math" ? (
           <MathSegment key={`${segment.start}:${segment.value}`} tex={segment.value} />
+        ) : segment.kind === "figure" ? (
+          <FigureSegment key={segment.start} name={segment.value} />
         ) : segment.kind === "code" ? (
           <code key={segment.start} className="rich-code" dir="ltr">
             {segment.value}

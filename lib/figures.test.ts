@@ -1,0 +1,114 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { FIGURE_NAMES, figureAlt, figureGeometry, isFigureName, measuresOf, plotGeometry } from "./figures.ts";
+import { hasFigure, hasRichMarkup, parseRichText, plainText, withoutRichSegments } from "./rich-text.ts";
+import { isClozeText } from "./cloze.ts";
+
+test("every registered drawing has a curve in the unit box and a description", () => {
+  assert.ok(FIGURE_NAMES.length >= 6);
+  for (const name of FIGURE_NAMES.filter((candidate) => !plotGeometry(candidate))) {
+    const geometry = figureGeometry(name);
+    assert.ok(geometry, name);
+    assert.ok(geometry.points.length > 100, name);
+    for (const [x, y] of geometry.points) {
+      assert.ok(x >= 0 && x <= 1 && y >= 0 && y <= 1, `${name}: ${x}, ${y}`);
+    }
+    assert.equal(Math.max(...geometry.points.map(([, y]) => y)), 1, `${name} reaches the top`);
+    assert.notEqual(figureAlt(name), name, `${name} has a description`);
+  }
+  assert.equal(figureGeometry("nope"), null);
+  assert.equal(isFigureName("toString"), false, "no prototype key is a drawing");
+});
+
+test("the measures fall where the course says", () => {
+  const markers = (name: string) =>
+    Object.fromEntries(figureGeometry(name)!.markers.map((marker) => [marker.label, marker.x]));
+
+  const right = markers("asym-positive-mesures");
+  assert.ok(right.Mo < right.Md && right.Md < right["X̄"], "queue à droite : Mo < Md < X̄");
+  const left = markers("asym-negative-mesures");
+  assert.ok(left["X̄"] < left.Md && left.Md < left.Mo, "queue à gauche : X̄ < Md < Mo");
+  // Far enough apart to read on a small drawing.
+  assert.ok(right.Md - right.Mo > 0.1 && right["X̄"] - right.Md > 0.06, JSON.stringify(right));
+
+  assert.deepEqual(Object.keys(markers("cloche-mesures")), ["X̄ = Md = Mo"]);
+  assert.deepEqual(figureGeometry("cloche")!.markers, []);
+});
+
+test("measuresOf: mode, median and mean of a sampled density", () => {
+  const { mode, median, mean } = measuresOf([0, 1, 4, 1, 0]);
+  assert.equal(mode, 0.5);
+  assert.equal(median, 0.5);
+  assert.equal(mean, 0.5);
+});
+
+test("[[fig:…]] is a drawing segment, an unknown name stays text", () => {
+  const source = "Queue à droite [[fig:asym-positive]] !";
+  assert.deepEqual(
+    parseRichText(source).map((segment) => [segment.kind, segment.value]),
+    [
+      ["text", "Queue à droite "],
+      ["figure", "asym-positive"],
+      ["text", " !"]
+    ]
+  );
+  const figure = parseRichText(source)[1];
+  assert.equal(source.slice(figure.start, figure.end), "[[fig:asym-positive]]");
+  assert.ok(hasFigure(source) && hasRichMarkup(source));
+  assert.equal(plainText(source), `Queue à droite ${figureAlt("asym-positive")} !`);
+  assert.equal(withoutRichSegments(source), "Queue à droite  !");
+
+  for (const text of ["[[fig:nope]]", "[[fig:cloche", "[fig:cloche]]", "[[ fig:cloche]]"]) {
+    assert.equal(hasRichMarkup(text), false, text);
+    assert.equal(plainText(text), text);
+  }
+  assert.equal(isClozeText("[[fig:cloche]] et ____"), true);
+  assert.equal(isClozeText("[[fig:cloche]]"), false);
+});
+
+test("every plot has labelled axes and curves drawn inside the box", () => {
+  const plots = FIGURE_NAMES.filter((name) => plotGeometry(name));
+  assert.ok(plots.length >= 8, plots.join(", "));
+  for (const name of plots) {
+    const plot = plotGeometry(name)!;
+    assert.ok(plot.axes.x && plot.axes.y, name);
+    assert.equal(figureGeometry(name), null, `${name} is a plot, not a density`);
+    assert.notEqual(figureAlt(name), name, `${name} has a description`);
+    for (const curve of plot.curves) {
+      assert.ok(curve.points.length > 10, `${name} ${curve.label}`);
+      for (const value of [...curve.points.flat(), ...curve.labelPoint]) {
+        assert.ok(value >= 0 && value <= 1, `${name} ${curve.label}: ${value}`);
+      }
+    }
+  }
+  assert.equal(plotGeometry("cloche"), null);
+  assert.equal(plotGeometry("nope"), null);
+});
+
+test("MC crosses AVC and ATC at their minimum", () => {
+  const plot = plotGeometry("couts-unitaires")!;
+  const curve = (label: string) => plot.curves.find((entry) => entry.label === label)!.points;
+  const lowest = (points: Array<[number, number]>) =>
+    points.reduce((best, point) => (point[1] < best[1] ? point : best));
+  const crossing = (a: Array<[number, number]>, b: Array<[number, number]>) => {
+    const byX = new Map(b.map(([x, y]) => [x, y]));
+    return a
+      .filter(([x]) => byX.has(x))
+      .reduce((best, point) =>
+        Math.abs(point[1] - byX.get(point[0])!) < Math.abs(best[1] - (byX.get(best[0]) ?? Infinity))
+          ? point
+          : best
+      );
+  };
+  for (const label of ["AVC", "ATC"]) {
+    const minimum = lowest(curve(label));
+    const meeting = crossing(curve("MC"), curve(label));
+    assert.ok(Math.abs(minimum[0] - meeting[0]) < 0.02, `${label}: min ${minimum} vs MC ${meeting}`);
+  }
+});
+
+test("a plot name is a figure token too", () => {
+  assert.equal(isFigureName("couts-unitaires"), true);
+  assert.equal(hasFigure("Coûts [[fig:couts-unitaires]]"), true);
+  assert.equal(plainText("[[fig:offre]]"), figureAlt("offre"));
+});

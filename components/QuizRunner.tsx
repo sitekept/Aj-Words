@@ -33,7 +33,7 @@ import {
   supportsChoice
 } from "@/lib/quiz-options";
 import { getClozePrompt, isClozeText } from "@/lib/cloze";
-import { hasRichMarkup, parseRichText, plainText } from "@/lib/rich-text";
+import { hasFigure, hasRichMarkup, parseRichText, plainText } from "@/lib/rich-text";
 
 /** The answer holds a formula (`$…$`), so « traduction » would be the wrong word. */
 const isFormulaText = (text: string): boolean =>
@@ -1308,9 +1308,11 @@ export function QuizRunner({
                 : current.type === "choice"
                   ? sessionDirection === "reverse"
                     ? "Choisis le mot"
-                    : isFormulaText(current.answer)
-                      ? "Choisis la formule"
-                      : "Choisis la traduction"
+                    : hasFigure(current.answer)
+                      ? "Choisis la courbe"
+                      : isFormulaText(current.answer)
+                        ? "Choisis la formule"
+                        : "Choisis la traduction"
                   : sessionDirection === "reverse"
                     ? "Tape le mot"
                     : "Tape la traduction"}

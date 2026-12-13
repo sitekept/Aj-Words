@@ -160,3 +160,70 @@ test("code renders in a monospace chip and is asked as multiple choice", async (
 
   expect(csp).toEqual([]);
 });
+
+test("a distribution's shape is drawn, and asked as « Choisis la courbe »", async ({
+  page
+}) => {
+  const csp = watchCsp(page);
+  await gotoHome(page);
+  // A bundled course list: the Hebrew term is the word, the shape its answer.
+  await page.goto("/?list=perso-stats-formes");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Stats — Formes de distribution" })
+  ).toBeVisible();
+
+  const drawings = page.locator(".word-row svg.rich-figure");
+  // Six shapes, and three « ordre des mesures » notes with Mo / Md / X̄.
+  await expect(drawings).toHaveCount(9);
+  await expect(
+    page.getByRole("img", { name: "Courbe en cloche, symétrique" })
+  ).toBeVisible();
+  await expect(
+    page.getByRole("img", { name: "Queue à droite : le mode, puis la médiane, puis la moyenne" })
+  ).toBeVisible();
+  // The token is markup, not text.
+  await expect(page.locator(".word-list")).not.toContainText("[[fig:");
+
+  await startMode(page, "Choix multiple");
+  // Questions are shuffled: answer until a shape question shows up.
+  for (let question = 0; question < 9; question += 1) {
+    await expect(options(page)).toHaveCount(4);
+    if (await page.getByText("Choisis la courbe").isVisible()) break;
+    await options(page).first().click();
+    await page.getByRole("button", { name: "Valider" }).click();
+    await page.getByRole("button", { name: "Suivant", exact: true }).click();
+    await expect(page.locator(".answer-feedback")).toBeHidden();
+  }
+  await expect(page.getByText("Choisis la courbe")).toBeVisible();
+  await expect(options(page)).toHaveCount(4);
+  // Shapes are offered among shapes.
+  await expect(options(page).locator("svg.rich-figure")).toHaveCount(4);
+
+  expect(csp).toEqual([]);
+});
+
+test("an economics graph is drawn with its axes and labelled curves", async ({ page }) => {
+  const csp = watchCsp(page);
+  await gotoHome(page);
+  await page.goto("/?list=perso-micro-couts-profit");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Micro-éco — Coûts & profit" })
+  ).toBeVisible();
+
+  // The supply curve (in a note), TC / VC and the unit costs.
+  const plots = page.locator(".word-row svg.rich-figure-plot");
+  await expect(plots).toHaveCount(3);
+  const costs = page.getByRole("img", {
+    name: "Coûts unitaires : MC, ATC et AVC en U ; MC coupe AVC puis ATC à leur minimum"
+  });
+  await expect(costs).toBeVisible();
+  // One labelled curve per cost, on labelled axes.
+  await expect(costs.locator(".rich-figure-series")).toHaveCount(3);
+  for (const label of ["MC", "ATC", "AVC", "X", "C"]) {
+    await expect(costs.getByText(label, { exact: true })).toHaveCount(1);
+  }
+  // The Hebrew term is the word to learn.
+  await expect(page.locator(".word-list")).toContainText("עלות שולית");
+  await expect(page.locator(".word-list")).not.toContainText("[[fig:");
+  expect(csp).toEqual([]);
+});

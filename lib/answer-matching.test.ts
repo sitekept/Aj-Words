@@ -373,3 +373,11 @@ test("the closest variant is a single synonym, never the whole list of synonyms"
   // The full list still counts as an exact answer.
   assert.equal(checkAnswer("impact, effet", "impact, effet").verdict, "correct");
 });
+
+test("checkAnswer treats the Hebrew maqaf and other dashes as a hyphen", () => {
+  assert.equal(foldAnswer("א־סימטרית"), foldAnswer("א-סימטרית"));
+  assert.equal(checkAnswer("חוק דה־מורגן", "חוק דה-מורגן").verdict, "correct");
+  assert.equal(checkAnswer("Jean–Paul", "Jean-Paul").verdict, "correct");
+  // Not a free pass: the hyphen still has to be there.
+  assert.equal(checkAnswer("אסימטרית", "א-סימטרית").verdict, "incorrect");
+});

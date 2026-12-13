@@ -5,6 +5,8 @@
 //
 // - `$…$`  — mathematics in LaTeX, rendered by KaTeX (components/RichText.tsx)
 // - `` `…` `` — code, shown in a monospace font
+// - `[[fig:<name>]]` — a built-in drawing (lib/figures.ts), e.g. a
+//   distribution curve; an unknown name stays plain text
 //
 // `\$` is a literal dollar sign (outside math). An opening `$` or backtick
 // with no closing partner is plain text, and a `$` pair only opens math under
@@ -16,11 +18,14 @@
 //
 // Pure and framework-free (no `@/` imports): safe to import from node tests.
 
-export type RichSegmentKind = "text" | "math" | "code";
+import { figureAlt, isFigureName } from "./figures.ts";
+
+export type RichSegmentKind = "text" | "math" | "code" | "figure";
 
 export type RichSegment = {
   kind: RichSegmentKind;
-  /** Text to show (unescaped), TeX source for math, code for code. */
+  /** Text to show (unescaped), TeX source for math, code for code, the
+   * drawing's name for a figure. */
   value: string;
   /** Offsets of the whole segment in the source string, markup included. */
   start: number;
@@ -50,7 +55,10 @@ const isMathPair = (source: string, opening: number, closing: number): boolean =
   !/\s/.test(source[closing - 1] ?? " ") &&
   !/[0-9]/.test(source[closing + 1] ?? "");
 
-/** Splits a card field into text, math and code segments. */
+const FIGURE_OPEN = "[[fig:";
+const FIGURE_CLOSE = "]]";
+
+/** Splits a card field into text, math, code and figure segments. */
 export const parseRichText = (source: string): RichSegment[] => {
   const segments: RichSegment[] = [];
   let text = "";
@@ -70,6 +78,18 @@ export const parseRichText = (source: string): RichSegment[] => {
       text += "$";
       index += 2;
       continue;
+    }
+
+    if (char === "[" && source.startsWith(FIGURE_OPEN, index)) {
+      const closing = source.indexOf(FIGURE_CLOSE, index + FIGURE_OPEN.length);
+      const name = closing === -1 ? "" : source.slice(index + FIGURE_OPEN.length, closing);
+      if (isFigureName(name)) {
+        flushText(index);
+        segments.push({ kind: "figure", value: name, start: index, end: closing + FIGURE_CLOSE.length });
+        index = closing + FIGURE_CLOSE.length;
+        textStart = index;
+        continue;
+      }
     }
 
     if (char === "$" || char === "`") {
@@ -98,17 +118,22 @@ export const parseRichText = (source: string): RichSegment[] => {
   return segments;
 };
 
-/** True when the field holds at least one math or code segment. */
+/** True when the field holds at least one math, code or figure segment. */
 export const hasRichMarkup = (source: string): boolean =>
   parseRichText(source).some((segment) => segment.kind !== "text");
 
+/** True when the field holds a drawing. */
+export const hasFigure = (source: string): boolean =>
+  parseRichText(source).some((segment) => segment.kind === "figure");
+
 /**
  * A plain-text rendering for places that cannot show markup (accessible
- * labels, search): delimiters dropped, TeX and code kept as written.
+ * labels, search): delimiters dropped, TeX and code kept as written, a
+ * drawing replaced by its description.
  */
 export const plainText = (source: string): string =>
   parseRichText(source)
-    .map((segment) => segment.value)
+    .map((segment) => (segment.kind === "figure" ? figureAlt(segment.value) : segment.value))
     .join("");
 
 /**
@@ -131,7 +156,7 @@ export const mapPlainParts = (
   return result + transform(source.slice(cursor));
 };
 
-/** The source with every math and code segment removed. */
+/** The source with every math, code and figure segment removed. */
 export const withoutRichSegments = (source: string): string => {
   let result = "";
   let cursor = 0;

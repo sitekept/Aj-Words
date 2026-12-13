@@ -85,11 +85,14 @@ const foldChars = (value: string): FoldedChar[] => {
 
     // NFD then drop combining marks: French accents and Hebrew niqqud. Hebrew
     // final letters are folded to their regular forms in the same step, so a
-    // typed answer matches whichever form the keyboard or the card used.
+    // typed answer matches whichever form the keyboard or the card used — and
+    // so is every dash (the Hebrew maqaf ־, en/em dashes) to a hyphen:
+    // « א־סימטרית » typed on a Hebrew keyboard matches « א-סימטרית ».
     const base = raw
       .normalize("NFD")
       .replace(/\p{M}/gu, "")
-      .replace(/[ךםןףץ]/gu, (letter) => HEBREW_FINAL_FOLD[letter]);
+      .replace(/[ךםןףץ]/gu, (letter) => HEBREW_FINAL_FOLD[letter])
+      .replace(/[\u05BE\u2010-\u2014]/gu, "-");
     if (!base) {
       continue;
     }

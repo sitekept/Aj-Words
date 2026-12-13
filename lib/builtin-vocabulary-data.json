@@ -5978,150 +5978,921 @@
   {
     "id": "perso-micro-fpp",
     "title": "Micro-éco — FPP & coût d'opportunité",
-    "language": "Français",
+    "language": "Hébreu / Français",
     "exam": null,
     "section": "vocabulary",
     "course": "Micro-économie",
     "terms": [
       {
-        "word": "Coût d'opportunité total de X",
+        "word": "עלות (אלטרנטיבית) כוללת של X",
         "translation": "$TC_X = Y_{\\max} - Y_0$",
-        "note": "עקומת התמורה (FPP)"
+        "note": "Coût d'opportunité total de X · aussi הוצאה אלטרנטיבית כוללת, עלות הוויתור הכוללת · noté aussi $TC(X_0) = Y_{\\max} - Y_0$"
       },
       {
-        "word": "Coût d'opportunité total de Y",
+        "word": "עלות (אלטרנטיבית) כוללת של Y",
         "translation": "$TC_Y = X_{\\max} - X_0$",
-        "note": "עקומת התמורה (FPP)"
+        "note": "Coût d'opportunité total de Y · la quantité maximale de X sacrifiée pour produire $Y_0$"
       },
       {
-        "word": "Coût d'opportunité moyen de X",
+        "word": "עלות (אלטרנטיבית) ממוצעת של X",
         "translation": "$ATC_X = \\dfrac{Y_{\\max} - Y_0}{X_0}$",
-        "note": "עקומת התמורה (FPP)"
+        "note": "Coût d'opportunité moyen de X · aussi הוצאה אלטרנטיבית ממוצעת · noté parfois $AC(X_0)$"
       },
       {
-        "word": "Coût d'opportunité moyen de Y",
+        "word": "עלות (אלטרנטיבית) ממוצעת של Y",
         "translation": "$ATC_Y = \\dfrac{X_{\\max} - X_0}{Y_0}$",
-        "note": "עקומת התמורה (FPP)"
+        "note": "Coût d'opportunité moyen de Y · le renoncement moyen en X par unité de Y"
       },
       {
-        "word": "Coût d'opportunité marginal de X",
-        "translation": "$MC_X = \\lvert \\text{pente} \\rvert = \\left\\lvert \\dfrac{\\Delta Y}{\\Delta X} \\right\\rvert = \\dfrac{1}{MC_Y}$",
-        "note": "עקומת התמורה (FPP)"
+        "word": "עלות (אלטרנטיבית) שולית של X",
+        "translation": "$MC_X = \\lvert \\text{שיפוע} \\rvert = \\left\\lvert \\dfrac{\\Delta Y}{\\Delta X} \\right\\rvert = \\dfrac{1}{MC_Y}$",
+        "note": "Coût d'opportunité marginal de X (X en abscisse) · aussi הוצאה אלטרנטיבית שולית"
       },
       {
-        "word": "Pente d'un segment",
+        "word": "שיפוע",
         "translation": "$m = \\dfrac{Y_2 - Y_1}{X_2 - X_1}$",
-        "note": "עקומת התמורה (FPP)"
+        "note": "Pente d'un segment"
       },
       {
-        "word": "Équation d'un segment",
+        "word": "משוואת ישר",
         "translation": "$Y - Y_1 = m \\cdot (X - X_1)$",
-        "note": "עקומת התמורה (FPP) · avec $m$ la pente du segment"
+        "note": "Équation d'un segment · aussi, avec l'ordonnée à l'origine : $Y = b - mX$"
+      },
+      {
+        "word": "מחסור",
+        "translation": "Rareté : des ressources limitées face à des besoins illimités",
+        "note": "Impose des choix de production"
+      },
+      {
+        "word": "ויתור",
+        "translation": "Renoncement : ce qu'on abandonne en faisant un choix"
+      },
+      {
+        "word": "תיעדוף",
+        "translation": "Arbitrage : choisir quoi produire en priorité (trade-off)"
+      },
+      {
+        "word": "עלות כלכלית / עלות אלטרנטיבית",
+        "translation": "Coût économique, coût d'opportunité : tout ce à quoi il faut renoncer pour obtenir un bien ou une action"
+      },
+      {
+        "word": "עקומת התמורה",
+        "translation": "Frontière des possibilités de production : les combinaisons maximales de X et de Y [[fig:fpp]]",
+        "note": "FPP · concave (ou brisée en segments) ; la concavité implique un $MC$ croissant et $MC > ATC$"
+      },
+      {
+        "word": "יתרון יחסי",
+        "translation": "Avantage comparatif : se spécialiser dans le bien au coût d'opportunité marginal le plus faible"
+      },
+      {
+        "word": "נקודת ייצור יעילה במשק פתוח למסחר",
+        "translation": "$MC_X = P_{\\text{עולמי}}$",
+        "note": "Production optimale en économie ouverte · la pente en valeur absolue égale (ou encadre) le prix mondial"
+      },
+      {
+        "word": "יעילות פארטו",
+        "translation": "Efficacité au sens de Pareto : impossible d'améliorer le bien-être d'un agent sans détériorer celui d'un autre",
+        "note": "aussi תוצאה יעילה פארטו"
       }
     ]
   },
   {
     "id": "perso-micro-production",
     "title": "Micro-éco — Production",
-    "language": "Français",
+    "language": "Hébreu / Français",
     "exam": null,
     "section": "vocabulary",
     "course": "Micro-économie",
     "terms": [
       {
-        "word": "Productivité marginale du travail",
-        "translation": "$MP_L = \\dfrac{\\Delta Q}{\\Delta L}$",
-        "note": "תפוקה שולית · Pour 1 ouvrier en plus : $TP(L) - TP(L-1)$"
+        "word": "תפוקה שולית",
+        "translation": "$MP_L = \\dfrac{\\Delta Q}{\\Delta L} = TP(L) - TP(L-1)$",
+        "note": "Productivité marginale du travail · avec $\\Delta L = 1$ : la différence entre deux niveaux consécutifs de $TP$"
       },
       {
-        "word": "Productivité moyenne du travail",
-        "translation": "$AP_L = \\dfrac{TP}{L}$",
-        "note": "תפוקה ממוצעת"
+        "word": "תפוקה ממוצעת",
+        "translation": "$AP = \\dfrac{TP}{L}$",
+        "note": "Productivité moyenne du travail"
       },
       {
-        "word": "Lien avec la production totale",
-        "translation": "$TP = \\sum MP_L$",
-        "note": "TP = production totale"
+        "word": "תפוקה כוללת",
+        "translation": "$TP = Q = \\sum MP_L$",
+        "note": "Production totale · avec $Q = f(L, K)$"
       },
       {
-        "word": "Productivité marginale d'un autre facteur",
-        "translation": "Variation de la production totale lors de l'ajout ou du retrait d'une unité de ce facteur, après réallocation optimale des ouvriers.",
-        "note": "תפוקה שולית"
+        "word": "תפוקה שולית של הון או קרקע",
+        "translation": "Variation de la production totale quand on ajoute ou retire une unité de ce facteur, après réallocation optimale des ouvriers",
+        "note": "Productivité marginale d'un autre facteur · $MP_K$ ; הון = capital ($K$), קרקע = terre ($N$)"
       },
       {
-        "word": "Règle de décroissance",
-        "translation": "Si $MP_L$ est décroissante, alors $MP_1 > MP_2 > MP_3 > \\dots$",
-        "note": "תפוקה שולית"
+        "word": "חוק התפוקה השולית הפוחתת",
+        "translation": "À $K$ fixe, à partir d'un certain seuil, $MP_L$ diminue : $MP_1 > MP_2 > MP_3 > \\dots$",
+        "note": "Loi des rendements marginaux décroissants"
+      },
+      {
+        "word": "פונקציית הייצור",
+        "translation": "$X = f(K, L)$",
+        "note": "Fonction de production · la quantité maximale produite avec le capital ou la terre ($K$ ou $N$) et le travail ($L$)"
+      },
+      {
+        "word": "גורם ייצור קבוע",
+        "translation": "Facteur de production fixe : $K$ (capital, machines) ou $N$ (terre) à court terme",
+        "note": "$Q = f(L, \\overline{K_0})$"
+      },
+      {
+        "word": "גורם ייצור משתנה",
+        "translation": "Facteur de production variable : le travail $L$",
+        "note": "$Q = f(L, \\overline{K_0})$"
+      },
+      {
+        "word": "טווח קצר",
+        "translation": "Court terme : il existe des coûts fixes ($FC > 0$)",
+        "note": "SR"
+      },
+      {
+        "word": "טווח ארוך",
+        "translation": "Long terme : tous les facteurs sont variables ($FC = 0$)",
+        "note": "LR · $LTC(X) \\le TC(X)$"
+      },
+      {
+        "word": "ערך התפוקה השולית",
+        "translation": "$VMP_L = MP_L \\cdot P$",
+        "note": "Valeur de la productivité marginale · ce que rapporte le dernier travailleur embauché"
+      },
+      {
+        "word": "שיווי משקל בשוק העבודה",
+        "translation": "$VMP_L = W$",
+        "note": "Équilibre sur le marché du travail · on embauche tant que $MP_L \\cdot P \\ge W$ (salaire)"
+      },
+      {
+        "word": "עקומת תפוקה כוללת",
+        "translation": "Courbe de production totale : croissante, d'abord convexe puis concave, jusqu'à un maximum [[fig:production-totale]]",
+        "note": "Au maximum, $MP_L = 0$. Avec $K$ fixe : $TP = f(L, \\overline{K_0})$"
+      },
+      {
+        "word": "עקומת תפוקה שולית ותפוקה ממוצעת",
+        "translation": "Courbes de MP et AP : en U inversé, MP coupe AP à son maximum [[fig:mp-ap]]",
+        "note": "$MP_L = \\dfrac{\\Delta Q}{\\Delta L}$, $AP_L = \\dfrac{TP}{L}$"
       }
     ]
   },
   {
     "id": "perso-micro-couts-profit",
     "title": "Micro-éco — Coûts & profit",
-    "language": "Français",
+    "language": "Hébreu / Français",
     "exam": null,
     "section": "vocabulary",
     "course": "Micro-économie",
     "terms": [
       {
-        "word": "Coût total",
-        "translation": "$TC(X) = FC + VC(X)$",
-        "note": "FC = coût fixe, VC = coût variable"
+        "word": "עלות כוללת",
+        "translation": "$TC(X) = VC(X) + FC$",
+        "note": "Coût total · aussi סך העלות"
       },
       {
-        "word": "Coût total sans coût fixe",
+        "word": "עלות כוללת ללא עלות קבועה",
         "translation": "$TC(X) = \\sum_{i=1}^{X} MC(i)$",
-        "note": "Sans coût fixe"
+        "note": "Coût total sans coût fixe · avec : $TC(X) = FC + MC(1) + \\dots + MC(X)$"
       },
       {
-        "word": "Coût moyen",
+        "word": "עלות ממוצעת",
         "translation": "$AC(X) = \\dfrac{TC(X)}{X}$",
-        "note": "AC / ATC"
+        "note": "Coût moyen · aussi עלות ממוצעת כוללת, $ATC = \\dfrac{TC}{Q}$"
       },
       {
-        "word": "Coût variable moyen",
+        "word": "עלות משתנה ממוצעת",
         "translation": "$AVC(X) = \\dfrac{VC(X)}{X}$",
-        "note": "AVC"
+        "note": "Coût variable moyen · aussi עלות ממוצעת משתנה"
       },
       {
-        "word": "Coût marginal",
+        "word": "עלות שולית",
         "translation": "$MC(X) = TC(X) - TC(X-1) = VC(X) - VC(X-1)$",
-        "note": "MC"
+        "note": "Coût marginal · aussi $MC = \\dfrac{\\Delta TC}{\\Delta Q}$ et $MC(X) = \\dfrac{W}{MP_L}$"
       },
       {
-        "word": "Coût total à partir du coût moyen",
-        "translation": "$TC(X) = AC(X) \\times X$",
-        "note": "Passage utile dans les tableaux"
+        "word": "עלות כוללת מתוך עלות ממוצעת",
+        "translation": "$TC(X) = AC(X) \\cdot X$",
+        "note": "Coût total à partir du coût moyen · de même $VC(X) = AVC(X) \\cdot X$"
       },
       {
-        "word": "Coût total à partir du coût marginal",
+        "word": "עלות כוללת מתוך עלות שולית",
         "translation": "$TC(X) = TC(X-1) + MC(X)$",
-        "note": "Passage utile dans les tableaux"
+        "note": "Coût total à partir du coût marginal · vient de $MC(X) = TC(X) - TC(X-1)$"
       },
       {
-        "word": "Recette totale",
-        "translation": "$TR = P \\cdot X$",
-        "note": "TR"
+        "word": "פדיון / הכנסות",
+        "translation": "$TR = P \\cdot Q$",
+        "note": "Recette totale · en monopole $R(X) = X \\cdot P(X)$"
       },
       {
-        "word": "Profit",
-        "translation": "$\\pi = P \\cdot X - TC(X)$",
-        "note": "π"
+        "word": "רווח",
+        "translation": "$\\pi = P \\cdot Q - TC(Q)$",
+        "note": "Profit · aussi $\\pi = P \\cdot X - VC(X) - FC$"
       },
       {
-        "word": "Seuil de production",
-        "translation": "Produire uniquement si $P \\ge \\min(AVC)$",
-        "note": "Sans coûts fixes : $\\min(AC)$"
+        "word": "נקודת סגירה",
+        "translation": "Produire seulement si $P \\ge \\min(AVC)$",
+        "note": "Seuil de production (court terme) · à long terme $P \\ge \\min(LAC)$ : נקודת האיזון"
       },
       {
-        "word": "Quantité optimale (cas discret)",
-        "translation": "Produire tant que $P \\ge MC(X)$, soit l'encadrement $MC(X) \\le P \\le MC(X+1)$",
-        "note": "Décision optimale"
+        "word": "נקודת הייצור המיטבית (האופטימלית)",
+        "translation": "$MC(X) \\le P \\le MC(X+1)$",
+        "note": "Quantité optimale (cas discret) · aussi כמה היצרן ייצר · en continu : $P = MC$ sur la partie croissante"
       },
       {
-        "word": "Courbe d'offre",
-        "translation": "$S = MC$ (partie croissante au-dessus du minimum de $AVC$)",
-        "note": "S"
+        "word": "עקומת ההיצע",
+        "translation": "$S = MC$ au-dessus de $\\min(AVC)$",
+        "note": "Courbe d'offre · à long terme : $LMC$ au-dessus de $\\min(LAC)$ [[fig:offre]]"
+      },
+      {
+        "word": "עלות קבועה",
+        "translation": "Coût fixe : payé même si $X = 0$, $FC = TC(0)$",
+        "note": "FC · court terme seulement · aussi הוצאה קבועה"
+      },
+      {
+        "word": "עלות משתנה",
+        "translation": "$VC(X) = TC(X) - FC$",
+        "note": "Coût variable · aussi הוצאה משתנה"
+      },
+      {
+        "word": "רווח שולי",
+        "translation": "$P - MC$",
+        "note": "Profit marginal · sur le marché du travail : $VMP_L - P_L$"
+      },
+      {
+        "word": "עקומת עלות כוללת ועלות משתנה",
+        "translation": "Courbes de TC et VC : croissantes, séparées par le coût fixe ; VC part de l'origine [[fig:tc-vc]]",
+        "note": "$TC(X) = FC + VC(X)$"
+      },
+      {
+        "word": "עקומות עלות שולית וממוצעת",
+        "translation": "Courbes MC, ATC et AVC : en U, MC coupe AVC (point de fermeture) puis ATC (point d'équilibre) à leur minimum [[fig:couts-unitaires]]",
+        "note": "Miroirs de MP et AP"
+      }
+    ]
+  },
+  {
+    "id": "perso-micro-demande",
+    "title": "Micro-éco — Demande & consommateur",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Micro-économie",
+    "terms": [
+      {
+        "word": "עקומת הביקוש",
+        "translation": "Courbe de demande : décroissante, $X = f(P_X)$ [[fig:demande]]",
+        "note": "D · relation inverse entre le prix et la quantité demandée"
+      },
+      {
+        "word": "עקומת אנגל",
+        "translation": "Courbe d'Engel : relie la quantité demandée au revenu [[fig:engel]]",
+        "note": "Croissante : bien normal · verticale : bien neutre · décroissante : bien inférieur"
+      },
+      {
+        "word": "מוצר נורמאלי",
+        "translation": "Bien normal : le revenu monte, la demande monte"
+      },
+      {
+        "word": "מוצר ניטראלי",
+        "translation": "Bien neutre : le revenu monte, la demande ne change pas"
+      },
+      {
+        "word": "מוצר נחות",
+        "translation": "Bien inférieur : le revenu monte, la demande baisse"
+      },
+      {
+        "word": "מוצר גיפן",
+        "translation": "Bien de Giffen : bien inférieur où l'effet revenu domine l'effet de substitution ($P \\downarrow \\Rightarrow X \\downarrow$)"
+      },
+      {
+        "word": "השפעת התחלופה",
+        "translation": "Effet de substitution",
+        "note": "Avec l'effet de revenu, il décompose l'effet d'une variation de prix"
+      },
+      {
+        "word": "השפעת ההכנסה",
+        "translation": "Effet de revenu",
+        "note": "Avec l'effet de substitution, il décompose l'effet d'une variation de prix"
+      },
+      {
+        "word": "מוצר תחליפי",
+        "translation": "Bien substitut : $P_Y$ monte, la demande de $X$ monte"
+      },
+      {
+        "word": "מוצר משלים",
+        "translation": "Bien complémentaire : $P_Y$ monte, la demande de $X$ baisse"
+      },
+      {
+        "word": "מוצר בלתי-תלוי",
+        "translation": "Bien indépendant : $P_Y$ monte, la demande de $X$ ne change pas"
+      },
+      {
+        "word": "ביקוש מצרפי",
+        "translation": "Demande agrégée : $Q = q_1 + q_2$, somme horizontale à chaque prix",
+        "note": "En tenant compte des prix seuils"
+      },
+      {
+        "word": "היצע מצרפי",
+        "translation": "Offre agrégée : $Q = q_1 + q_2$, somme horizontale à chaque prix",
+        "note": "En tenant compte des prix seuils"
+      }
+    ]
+  },
+  {
+    "id": "perso-micro-elasticites",
+    "title": "Micro-éco — Élasticités",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Micro-économie",
+    "terms": [
+      {
+        "word": "גמישות הביקוש (ביחס למחיר)",
+        "translation": "$\\eta_{X,P_x} = \\dfrac{\\Delta X / X}{\\Delta P_x / P_x} = \\dfrac{P_x}{X \\cdot \\frac{\\Delta P_x}{\\Delta X}}$",
+        "note": "Élasticité-prix de la demande · $\\frac{\\Delta P_x}{\\Delta X} = m$, pente de la demande inverse $P = b - mX$"
+      },
+      {
+        "word": "ביקוש גמיש",
+        "translation": "$\\lvert \\eta \\rvert > 1$",
+        "note": "Demande élastique · quand $P$ monte, la dépense $TE = P_x \\cdot X$ baisse"
+      },
+      {
+        "word": "ביקוש קשיח",
+        "translation": "$\\lvert \\eta \\rvert < 1$",
+        "note": "Demande inélastique · quand $P$ monte, la dépense $TE = P_x \\cdot X$ monte"
+      },
+      {
+        "word": "ביקוש יחידתי",
+        "translation": "$\\lvert \\eta \\rvert = 1$",
+        "note": "Demande unitaire · quand $P$ monte, la dépense $TE = P_x \\cdot X$ ne change pas"
+      },
+      {
+        "word": "ביקוש קשיח לחלוטין",
+        "translation": "$\\lvert \\eta \\rvert = 0$",
+        "note": "Demande parfaitement inélastique · verticale"
+      },
+      {
+        "word": "ביקוש גמיש לחלוטין",
+        "translation": "$\\lvert \\eta \\rvert \\to \\infty$",
+        "note": "Demande parfaitement élastique · horizontale"
+      },
+      {
+        "word": "ביקוש יחידתי לכל אורכו",
+        "translation": "$P \\cdot Q = K$",
+        "note": "Demande isoélastique · une hyperbole"
+      },
+      {
+        "word": "גמישות ההיצע",
+        "translation": "$\\varepsilon_{X,P_x} = \\dfrac{\\Delta X / X}{\\Delta P_x / P_x} = \\dfrac{P_x}{\\frac{\\Delta P_x}{\\Delta X} \\cdot X} > 0$",
+        "note": "Élasticité-prix de l'offre · toujours positive pour une offre croissante"
+      },
+      {
+        "word": "גמישות צולבת",
+        "translation": "$\\eta_{X,P_y} = \\dfrac{\\Delta X / X}{\\Delta P_y / P_y} = \\dfrac{\\Delta X}{\\Delta P_y} \\cdot \\dfrac{P_y}{X}$",
+        "note": "Élasticité croisée · positive : substituts ; négative : complémentaires ; nulle : indépendants"
+      },
+      {
+        "word": "גמישות הכנסה",
+        "translation": "$\\eta_{X,I} = \\dfrac{\\Delta X / X}{\\Delta I / I} = \\dfrac{\\Delta X}{\\Delta I} \\cdot \\dfrac{I}{X}$",
+        "note": "Élasticité-revenu · positive : bien normal ; négative : bien inférieur ; nulle : bien neutre"
+      }
+    ]
+  },
+  {
+    "id": "perso-micro-marche",
+    "title": "Micro-éco — Marché, surplus & interventions",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Micro-économie",
+    "terms": [
+      {
+        "word": "שיווי משקל תחרותי",
+        "translation": "$Q_D(P) = Q_S(P)$",
+        "note": "Équilibre concurrentiel (E) · l'offre et la demande se coupent [[fig:equilibre]]"
+      },
+      {
+        "word": "תחרות משוכללת",
+        "translation": "$MR = P$",
+        "note": "Concurrence parfaite · nombreux preneurs de prix, produit homogène, information parfaite"
+      },
+      {
+        "word": "רווח הצרכן / עודף הצרכן",
+        "translation": "$\\dfrac{(P_{\\max} - P_E) \\cdot Q_E}{2}$",
+        "note": "Surplus du consommateur · l'aire sous la demande, au-dessus du prix (indice $E$ : שיווי משקל)"
+      },
+      {
+        "word": "רווח היצרן / עודף היצרן",
+        "translation": "$\\dfrac{(P_E - P_{\\min}) \\cdot Q_E}{2}$",
+        "note": "Surplus du producteur · l'aire sous le prix, au-dessus de l'offre $S = MC$"
+      },
+      {
+        "word": "סך הרווחה החברתית",
+        "translation": "Bien-être social total : surplus du consommateur + surplus du producteur",
+        "note": "Plus les taxes, moins les dommages externes · aussi הרווח העודף, הרווח הכולל במשק"
+      },
+      {
+        "word": "אובדן רווחה חברתית / הפסד רווחה",
+        "translation": "Perte sèche : le surplus total perdu à cause d'une taxe, d'un contrôle des prix ou d'un monopole",
+        "note": "Deadweight loss"
+      },
+      {
+        "word": "מס עקיף / מס ליחידה",
+        "translation": "$P_1 - P_2 = t$, recettes $T = t \\cdot Q$",
+        "note": "Taxe unitaire · $P_1$ : prix acheteur, $P_2$ : prix vendeur · aussi מס קניה"
+      },
+      {
+        "word": "נטל המס",
+        "translation": "Incidence fiscale : le côté le plus inélastique paie la plus grande part, quel que soit le payeur légal"
+      },
+      {
+        "word": "סובסידיה / מס שלילי",
+        "translation": "Subvention $S = s \\cdot Q$",
+        "note": "Baisse le prix acheteur et augmente le prix vendeur"
+      },
+      {
+        "word": "מחיר מקסימום",
+        "translation": "Prix plafond $P_{\\max}$, sous l'équilibre : excès de demande (עודף ביקוש) et perte sèche",
+        "note": "aussi הגבלת מחיר"
+      },
+      {
+        "word": "מחיר מינימום",
+        "translation": "Prix plancher $P_{\\min}$, au-dessus de l'équilibre : excès d'offre (עודף היצע) ou chômage (אבטלה)",
+        "note": "aussi מחיר מזערי (רצפה), שכר מינימום"
+      },
+      {
+        "word": "פתיחת שוק ליבוא / ליצוא",
+        "translation": "$P_0 = P^{\\$} \\cdot E$",
+        "note": "Ouverture au commerce · importation si $P^* < P_E$, exportation si $P^* > P_E$ ; le surplus total augmente"
+      }
+    ]
+  },
+  {
+    "id": "perso-micro-monopole",
+    "title": "Micro-éco — Monopole & défaillances du marché",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Micro-économie",
+    "terms": [
+      {
+        "word": "מונופול",
+        "translation": "$MR(X) = MC(X)$",
+        "note": "Monopole · produit où $MR = MC$ et vend au prix lu sur la demande $P(X)$"
+      },
+      {
+        "word": "הכנסה שולית / פדיון שולי",
+        "translation": "$MR(X) = R'(X) = P(X) + X \\cdot P'(X)$",
+        "note": "Recette marginale · pour $P(X) = b - mX$ : $MR(X) = b - 2mX$ [[fig:monopole-mr]]"
+      },
+      {
+        "word": "השפעה חיצונית שלילית",
+        "translation": "Externalité négative : un coût pour des tiers que le marché ne compte pas",
+        "note": "Corrigée par une taxe pigouvienne (מתקנת / פיגוביאנית)"
+      },
+      {
+        "word": "השפעה חיצונית חיובית",
+        "translation": "Externalité positive : un gain pour des tiers que le marché ne compte pas",
+        "note": "Corrigée par une subvention pigouvienne"
+      },
+      {
+        "word": "מוצרים ציבוריים",
+        "translation": "Biens publics : non rivaux et non exclusifs, sous-produits en concurrence parfaite ($X = 0$)",
+        "note": "Financés par l'impôt"
+      },
+      {
+        "word": "אינפורמציה א-סימטרית",
+        "translation": "Asymétrie d'information : une partie connaît la qualité du bien, l'autre non",
+        "note": "Empêche l'échange des biens de qualité"
+      }
+    ]
+  },
+  {
+    "id": "perso-stats-variables-graphiques",
+    "title": "Stats — Variables, tableaux & graphiques",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Statistiques",
+    "terms": [
+      {
+        "word": "משתנה",
+        "translation": "Variable : caractéristique étudiée sur une population ou un échantillon",
+        "note": "Qualitative (איכותי) ou quantitative (כמותי)"
+      },
+      {
+        "word": "משתנה איכותי",
+        "translation": "Variable qualitative",
+        "note": "Nominale (שמי) ou ordinale (סדר)"
+      },
+      {
+        "word": "משתנה כמותי",
+        "translation": "Variable quantitative",
+        "note": "Discrète (בדיד) ou continue (רציף)"
+      },
+      {
+        "word": "שמי",
+        "translation": "Nominale",
+        "note": "משתנה איכותי"
+      },
+      {
+        "word": "סדר",
+        "translation": "Ordinale",
+        "note": "משתנה איכותי"
+      },
+      {
+        "word": "בדיד",
+        "translation": "Discrète",
+        "note": "משתנה כמותי"
+      },
+      {
+        "word": "רציף",
+        "translation": "Continue",
+        "note": "משתנה כמותי"
+      },
+      {
+        "word": "שכיחות",
+        "translation": "$f(x)$ : nombre de fois qu'une valeur $x$ apparaît, avec $\\sum f(x) = n$",
+        "note": "Fréquence"
+      },
+      {
+        "word": "שכיחות יחסית",
+        "translation": "$p(x) = \\dfrac{f(x)}{n}$",
+        "note": "Fréquence relative · la somme vaut $1$, soit $100\\%$"
+      },
+      {
+        "word": "שכיחות מצטברת",
+        "translation": "$F(x)$ : somme des fréquences jusqu'à la valeur $x$ incluse",
+        "note": "Fréquence cumulée · atteint $n$ à la valeur maximale"
+      },
+      {
+        "word": "צפיפות",
+        "translation": "$d = \\dfrac{\\text{fréquence}}{\\text{largeur de la classe}}$",
+        "note": "Densité · hauteur des rectangles de l'histogramme pour une variable continue ; la surface du rectangle représente la fréquence"
+      },
+      {
+        "word": "היסטוגרמה",
+        "translation": "Histogramme : variable continue, la hauteur des rectangles est la densité",
+        "note": "Utilise la צפיפות"
+      },
+      {
+        "word": "דיאגרמת עוגה",
+        "translation": "Diagramme circulaire : variable qualitative nominale"
+      },
+      {
+        "word": "דיאגרמת מקלות",
+        "translation": "Diagramme en bâtons : variable qualitative ordinale ou quantitative discrète"
+      },
+      {
+        "word": "מצולע השכיחויות",
+        "translation": "Polygone des fréquences : relie les milieux des sommets des rectangles de l'histogramme, ou les sommets des bâtons"
+      }
+    ]
+  },
+  {
+    "id": "perso-stats-tendance-centrale",
+    "title": "Stats — Tendance centrale",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Statistiques",
+    "terms": [
+      {
+        "word": "שכיח",
+        "translation": "Mode : la valeur la plus fréquente ; en classes de largeurs inégales, la classe de plus grande densité",
+        "note": "$Mo$ · calculable pour tout type de variable, insensible aux valeurs extrêmes"
+      },
+      {
+        "word": "חציון",
+        "translation": "Médiane : valeur centrale de la série ordonnée, $50\\%$ des observations en dessous ou égales, $50\\%$ au-dessus ou égales",
+        "note": "$Md$ / $Me$ / $Q_2$ · insensible aux valeurs extrêmes"
+      },
+      {
+        "word": "חציון בנתונים מקובצים",
+        "translation": "$\\tilde{X} = L_1 + \\dfrac{\\frac{n}{2} - F_{1/2}}{d_{1/2}}$",
+        "note": "Médiane en classes · $L_1$ : borne inférieure de la classe médiane · $F_{1/2}$ : fréquence cumulée avant cette classe · $d_{1/2}$ : densité de cette classe"
+      },
+      {
+        "word": "ממוצע",
+        "translation": "Moyenne : somme des valeurs divisée par $n$",
+        "note": "$\\bar{X}$ · sensible aux valeurs extrêmes"
+      },
+      {
+        "word": "סכום הסטיות מהממוצע",
+        "translation": "$\\sum (X_i - \\bar{X}) = 0$",
+        "note": "Somme des écarts à la moyenne : toujours zéro"
+      },
+      {
+        "word": "ממוצע של משתנה בדיד",
+        "translation": "$\\bar{X} = \\dfrac{\\sum X_i \\cdot f_i}{n} = \\sum \\left(\\dfrac{f_i}{n}\\right) X_i$",
+        "note": "Moyenne d'une variable discrète"
+      },
+      {
+        "word": "ממוצע בנתונים מקובצים",
+        "translation": "$\\bar{X} = \\dfrac{\\sum_{j=1}^{m} f_j c_j}{n}$",
+        "note": "Moyenne en classes · $c_j$ : centre de la classe $j$"
+      },
+      {
+        "word": "טרנספורמציה לינארית",
+        "translation": "Si $\\tilde{X} = a + b \\cdot X$ : $\\tilde{\\bar{X}} = a + b\\bar{X}$, $\\tilde{Mo} = a + b \\cdot Mo$, $\\tilde{Md} = a + b \\cdot Md$",
+        "note": "Transformation linéaire : s'applique intégralement à la moyenne, au mode et à la médiane"
+      }
+    ]
+  },
+  {
+    "id": "perso-stats-formes",
+    "title": "Stats — Formes de distribution",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Statistiques",
+    "terms": [
+      {
+        "word": "פעמונית / נורמלית",
+        "translation": "En cloche : symétrique, données concentrées au centre [[fig:cloche]]",
+        "note": "Distribution en cloche ou normale · סימטרית"
+      },
+      {
+        "word": "דו שיאית / עקומת U",
+        "translation": "En U : deux pics, aux valeurs basses et aux valeurs hautes [[fig:bimodale-u]]",
+        "note": "Bimodale · classée symétrique (סימטרית) dans le cours"
+      },
+      {
+        "word": "אחידה",
+        "translation": "Uniforme : répartition égale sur toutes les valeurs [[fig:uniforme]]",
+        "note": "Distribution uniforme · סימטרית"
+      },
+      {
+        "word": "א-סימטרית חיובית / זנב ימני",
+        "translation": "Queue à droite : la plupart des valeurs sont basses, des valeurs extrêmes élevées [[fig:asym-positive]]",
+        "note": "Asymétrie positive"
+      },
+      {
+        "word": "א-סימטרית שלילית / זנב שמאלי",
+        "translation": "Queue à gauche : la plupart des valeurs sont élevées, des valeurs extrêmes basses [[fig:asym-negative]]",
+        "note": "Asymétrie négative"
+      },
+      {
+        "word": "רב שיאית",
+        "translation": "Multimodale : pas de régularité, plusieurs pics [[fig:multimodale]]",
+        "note": "Distribution multimodale"
+      },
+      {
+        "word": "סדר המדדים בהתפלגות פעמונית",
+        "translation": "$\\bar{X} = Q_2 = Mo$ et $Q_3 - Q_2 = Q_2 - Q_1$",
+        "note": "Cloche · soit $Q_2 = \\dfrac{Q_1 + Q_3}{2}$ [[fig:cloche-mesures]]"
+      },
+      {
+        "word": "סדר המדדים בהתפלגות עם זנב ימני",
+        "translation": "$\\bar{X} > Md > Mo$ et $Q_3 - Q_2 > Q_2 - Q_1$",
+        "note": "Asymétrie positive · donc $Q_2 < \\dfrac{Q_1 + Q_3}{2}$ [[fig:asym-positive-mesures]]"
+      },
+      {
+        "word": "סדר המדדים בהתפלגות עם זנב שמאלי",
+        "translation": "$\\bar{X} < Md < Mo$ et $Q_3 - Q_2 < Q_2 - Q_1$",
+        "note": "Asymétrie négative · donc $Q_2 > \\dfrac{Q_1 + Q_3}{2}$ [[fig:asym-negative-mesures]]"
+      }
+    ]
+  },
+  {
+    "id": "perso-stats-position",
+    "title": "Stats — Position relative",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Statistiques",
+    "terms": [
+      {
+        "word": "אחוזונים",
+        "translation": "Quantiles : quartiles, déciles, centiles, permilles",
+        "note": "מדדי מיקום יחסי"
+      },
+      {
+        "word": "רבעונים",
+        "translation": "Quartiles : $Q_1$ à $25\\%$ (rang $\\frac{n}{4}$), $Q_2$ à $50\\%$ (la médiane), $Q_3$ à $75\\%$ (rang $\\frac{3n}{4}$)"
+      },
+      {
+        "word": "עשירונים",
+        "translation": "Déciles : 10 groupes de $10\\%$ chacun"
+      },
+      {
+        "word": "מאיונים",
+        "translation": "Centiles : 100 groupes"
+      },
+      {
+        "word": "מאיון בנתונים מקובצים",
+        "translation": "$P_p = L_p + \\dfrac{n \\cdot \\frac{p}{100} - F_p}{d_p}$",
+        "note": "Centile en classes"
+      },
+      {
+        "word": "אלפיונים",
+        "translation": "Permilles : 1000 groupes"
+      },
+      {
+        "word": "ציון תקן",
+        "translation": "$Z_X = \\dfrac{X - \\bar{X}}{s}$",
+        "note": "Score Z : à combien d'écarts-types la valeur se situe par rapport à la moyenne"
+      },
+      {
+        "word": "תכונות ציון תקן",
+        "translation": "$\\bar{Z} = 0$ ; variance et écart-type valent $1$",
+        "note": "Propriétés du score Z · inchangé si on ajoute une constante ou si on multiplie par une constante positive ; multiplié par $-1$ si la constante est négative"
+      }
+    ]
+  },
+  {
+    "id": "perso-stats-dispersion",
+    "title": "Stats — Dispersion",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Statistiques",
+    "terms": [
+      {
+        "word": "תחום / טווח",
+        "translation": "$R = X_{\\max} - X_{\\min}$",
+        "note": "Étendue (Range)"
+      },
+      {
+        "word": "תחום בין רבעוני",
+        "translation": "$IQR = Q_3 - Q_1$",
+        "note": "Écart interquartile"
+      },
+      {
+        "word": "שונות",
+        "translation": "Variance : moyenne des carrés des écarts à la moyenne",
+        "note": "$s^2$ / $\\sigma^2$ / $Var(X)$"
+      },
+      {
+        "word": "שונות של משתנה בדיד",
+        "translation": "$s^2 = \\dfrac{\\sum (X_i - \\bar{X})^2 f_i}{n} = \\dfrac{\\sum X_i^2 f_i}{n} - \\bar{X}^2$",
+        "note": "Variance d'une variable discrète"
+      },
+      {
+        "word": "שונות בנתונים מקובצים",
+        "translation": "$s^2 = \\dfrac{\\sum (c_j - \\bar{X})^2 f_j}{n} = \\dfrac{\\sum c_j^2 f_j}{n} - \\bar{X}^2$",
+        "note": "Variance en classes · $c_j$ : centre de la classe $j$"
+      },
+      {
+        "word": "סטיית תקן",
+        "translation": "$s = \\sqrt{s^2}$",
+        "note": "Écart-type · $s$ / $\\sigma$ / $sd$"
+      },
+      {
+        "word": "מקדם ההשתנות",
+        "translation": "Coefficient de variation : mesure le niveau d'homogénéité d'une distribution",
+        "note": "$CV$ · מדד להומוגניות"
+      },
+      {
+        "word": "שונות בטרנספורמציה לינארית",
+        "translation": "$Var(a + bX) = b^2 \\cdot Var(X)$",
+        "note": "Variance après transformation linéaire · Ajouter ou retirer une constante $a$ ne change rien ; seule la multiplication par $b$ compte"
+      },
+      {
+        "word": "סטיית תקן בטרנספורמציה לינארית",
+        "translation": "$sd(a + bX) = \\lvert b \\rvert \\cdot sd(X)$",
+        "note": "Écart-type après transformation linéaire · Ajouter ou retirer une constante $a$ ne change rien ; seule la multiplication par $b$ compte"
+      }
+    ]
+  },
+  {
+    "id": "perso-stats-probabilites",
+    "title": "Stats — Probabilités & combinatoire",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Statistiques",
+    "terms": [
+      {
+        "word": "עקרון הכפל",
+        "translation": "$n_1 \\cdot n_2 \\cdots n_k$",
+        "note": "Principe multiplicatif · קומבינטוריקה"
+      },
+      {
+        "word": "עם חשיבות לסדר ועם החזרה",
+        "translation": "$n^k$",
+        "note": "Avec ordre et avec remise"
+      },
+      {
+        "word": "עם חשיבות לסדר ובלי החזרה",
+        "translation": "$\\dfrac{n!}{(n-k)!}$",
+        "note": "Avec ordre, sans remise"
+      },
+      {
+        "word": "בלי חשיבות לסדר ובלי החזרה",
+        "translation": "$\\dbinom{n}{k} = \\dfrac{n!}{k!\\,(n-k)!}$",
+        "note": "Sans ordre, sans remise"
+      },
+      {
+        "word": "חוק דה-מורגן למשלים של איחוד",
+        "translation": "$\\overline{A \\cup B} = \\overline{A} \\cap \\overline{B}$",
+        "note": "De Morgan : complémentaire d'une union"
+      },
+      {
+        "word": "חוק דה-מורגן למשלים של חיתוך",
+        "translation": "$\\overline{A \\cap B} = \\overline{A} \\cup \\overline{B}$",
+        "note": "De Morgan : complémentaire d'une intersection"
+      },
+      {
+        "word": "הסתברות של איחוד",
+        "translation": "$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$",
+        "note": "Probabilité de l'union"
+      },
+      {
+        "word": "הסתברות מותנית",
+        "translation": "$P(A \\mid B) = \\dfrac{P(A \\cap B)}{P(B)}$",
+        "note": "Probabilité conditionnelle · avec $P(B) > 0$"
+      },
+      {
+        "word": "אי-תלות",
+        "translation": "$P(A \\cap B) = P(A) \\cdot P(B)$",
+        "note": "Indépendance"
+      },
+      {
+        "word": "הסתברות שלמה",
+        "translation": "$P(B) = \\sum_{i=1}^{n} P(B \\mid A_i)\\, P(A_i)$",
+        "note": "Probabilité totale"
+      },
+      {
+        "word": "נוסחת בייס",
+        "translation": "$P(B \\mid A) = \\dfrac{P(A \\mid B)\\, P(B)}{P(A)}$",
+        "note": "Formule de Bayes"
+      }
+    ]
+  },
+  {
+    "id": "perso-stats-variables-aleatoires",
+    "title": "Stats — Variables aléatoires",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Statistiques",
+    "terms": [
+      {
+        "word": "תוחלת",
+        "translation": "$E(X) = \\sum x_i \\, P(X = x_i)$",
+        "note": "Espérance · משתנה מקרי בדיד"
+      },
+      {
+        "word": "תוחלת בטרנספורמציה לינארית",
+        "translation": "$E(bX + a) = b\\,E(X) + a$",
+        "note": "Espérance d'une transformation linéaire"
+      },
+      {
+        "word": "שונות של משתנה מקרי",
+        "translation": "$V(X) = E(X^2) - \\big(E(X)\\big)^2$",
+        "note": "Variance d'une variable aléatoire"
+      },
+      {
+        "word": "שונות של משתנה מקרי בטרנספורמציה לינארית",
+        "translation": "$V(bX + a) = b^2\\, V(X)$",
+        "note": "Variance d'une transformation linéaire"
+      },
+      {
+        "word": "הסתברות בהתפלגות בינומית",
+        "translation": "$P(X = k) = \\dbinom{n}{k} p^k (1-p)^{n-k}$",
+        "note": "Loi binomiale · $X \\sim B(n,p)$"
+      },
+      {
+        "word": "תוחלת בהתפלגות בינומית",
+        "translation": "$E(X) = np$",
+        "note": "Loi binomiale · $X \\sim B(n,p)$"
+      },
+      {
+        "word": "שונות בהתפלגות בינומית",
+        "translation": "$V(X) = np(1-p)$",
+        "note": "Loi binomiale · $X \\sim B(n,p)$"
+      },
+      {
+        "word": "הסתברות בהתפלגות גאומטרית",
+        "translation": "$P(X = k) = (1-p)^{k-1}\\, p$",
+        "note": "Loi géométrique · $X \\sim G(p)$"
+      },
+      {
+        "word": "תוחלת בהתפלגות גאומטרית",
+        "translation": "$E(X) = \\dfrac{1}{p}$",
+        "note": "Loi géométrique · $X \\sim G(p)$"
+      },
+      {
+        "word": "שונות בהתפלגות גאומטרית",
+        "translation": "$V(X) = \\dfrac{1-p}{p^2}$",
+        "note": "Loi géométrique · $X \\sim G(p)$"
+      },
+      {
+        "word": "שונות משותפת",
+        "translation": "$Cov(X,Y) = E(XY) - E(X)\\,E(Y)$",
+        "note": "Covariance · התפלגות משותפת"
+      },
+      {
+        "word": "שונות של סכום או הפרש",
+        "translation": "$Var(X \\pm Y) = Var(X) + Var(Y) \\pm 2\\,Cov(X,Y)$",
+        "note": "Variance d'une somme ou d'une différence"
+      },
+      {
+        "word": "מקדם מתאם",
+        "translation": "$\\rho(X,Y) = \\dfrac{Cov(X,Y)}{\\sqrt{Var(X)\\,Var(Y)}}$",
+        "note": "Coefficient de corrélation · $-1 \\le \\rho \\le 1$"
       }
     ]
   }

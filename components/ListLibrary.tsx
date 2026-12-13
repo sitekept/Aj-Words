@@ -3,7 +3,8 @@ import { Mascot } from "@/components/Mascot";
 import { ProgressSummary } from "@/components/ProgressSummary";
 import { countDue } from "@/lib/srs";
 import { Button, IconButton, cx } from "@/components/ui";
-import { EXAMS, groupListsByExam, isExamId, type ExamId } from "@/lib/exams";
+import { PERSONAL_LIBRARY, type LibraryChoice } from "@/lib/exam-choice";
+import { EXAMS, groupListsByExam, isExamId } from "@/lib/exams";
 import { LIST_SECTION_INFO, groupListsBySection } from "@/lib/list-sections";
 import { groupListsByCourse } from "@/lib/courses";
 import { UI_LOCALE } from "@/lib/formatting";
@@ -20,12 +21,12 @@ interface ListLibraryProps {
    */
   canEdit: boolean;
   /**
-   * The exam chosen on the welcome screen (lib/exam-choice.ts). Its lists are
-   * shown by section; lists without an exam (« Listes personnalisées »:
-   * bundled personal lists and the ones created in the app) always show.
-   * `null` falls back to one group per exam.
+   * What was chosen on the welcome screen (lib/exam-choice.ts): an exam, whose
+   * lists are shown by section, or « Listes personnalisées » (lists without an
+   * exam: bundled course lists and the ones created in the app), grouped by
+   * course. `null` falls back to one group per exam, then the personal lists.
    */
-  exam: ExamId | null;
+  exam: LibraryChoice | null;
   lists: WordList[];
   selectedListId: string | null;
   onCreate: () => void;
@@ -92,12 +93,13 @@ const buildCourseSubgroups = (lists: WordList[]): CourseSubgroup[] | undefined =
 
 /**
  * With an exam: its lists by section (LIST_SECTIONS order, empty sections
- * omitted), then « Listes personnalisées ». Lists of the other exam are out of
- * sight. Without one: one group per exam, then « Listes personnalisées ».
+ * omitted); every other list is out of sight. With « Listes personnalisées »:
+ * the lists without an exam, by course. Without a choice: one group per exam,
+ * then « Listes personnalisées ».
  */
 const buildGroups = (
   lists: WordList[],
-  exam: ExamId | null
+  exam: LibraryChoice | null
 ): LibraryGroup[] => {
   // Every list without an exam: personal lists shipped in the bundle (course
   // terms, formulas…) and the ones created in the app, whatever the exam.
@@ -114,6 +116,10 @@ const buildGroups = (
         }
       ]
     : [];
+
+  if (exam === PERSONAL_LIBRARY) {
+    return personal;
+  }
 
   if (!exam) {
     return [
@@ -139,7 +145,7 @@ const buildGroups = (
       : { key: "other", title: "Autres listes", lists: group.lists }
   );
 
-  return [...sectionGroups, ...personal];
+  return sectionGroups;
 };
 
 const formatDate = (value: string) =>
@@ -289,8 +295,16 @@ export function ListLibrary({
 
       <div className="exam-current">
         <p>
-          <span className="exam-current-label">Examen</span>{" "}
-          <strong>{exam ? EXAMS[exam].label : "Aucun examen choisi"}</strong>
+          <span className="exam-current-label">
+            {exam === PERSONAL_LIBRARY ? "Révision" : "Examen"}
+          </span>{" "}
+          <strong>
+            {exam === PERSONAL_LIBRARY
+              ? "Listes personnalisées"
+              : exam
+                ? EXAMS[exam].label
+                : "Aucun examen choisi"}
+          </strong>
         </p>
         <Button
           variant="secondary"

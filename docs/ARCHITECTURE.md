@@ -115,7 +115,7 @@ through small helpers (`readPreferredListId`/`writePreferredListId`,
 
 ## 5. Builtin lists and copy-on-write
 
-> **Current state:** the bundle ships **22 lists / 687 cards**: two exams plus six personal course lists (see
+> **Current state:** the bundle ships **33 lists / 823 cards**: two exams plus seventeen personal course lists (see
 > [§5.2](#52-exams-and-the-library-sections)), so builtin lists are live. The old
 > starter list was retired (its id is among the tombstones of
 > [§5.1](#51-retired-builtin-lists)). The bundle is authored **only** by editing
@@ -204,7 +204,9 @@ round-trips unchanged.
 « Listes personnalisées » group (every list without an exam: bundled personal lists, which
 carry `"exam": null` in the data file, and lists created in the app); `ListLibrary` renders
 one section per group, and drops the headings when only « Listes personnalisées » exists and
-no list in it has a course.
+no list in it has a course. That grouping is the fallback with nothing chosen: the welcome menu
+(`components/ExamPicker.tsx`, `lib/exam-choice.ts`) offers AMIRNET, YAEL and « Listes
+personnalisées », and the library shows only the chosen one's lists.
 Inside « Listes personnalisées », lists are sub-grouped by their optional free-text `course`
 (`lib/courses.ts` `groupListsByCourse`: alphabetical, case/accent-insensitive, then « Autres
 listes »), once at least one list has a course. The exam also gates the « Chrono examen » mode
@@ -386,7 +388,9 @@ flowchart TD
   (`getAcceptedAnswers`: « caractéristique, trait » accepts « trait ») is never offered
   either: it would be a second right option.
 - **Formulas and code** — card fields may hold inline markup (`lib/rich-text.ts`):
-  `$…$` LaTeX rendered by KaTeX, `` `…` `` code, `\$` a literal dollar. Every card text
+  `$…$` LaTeX rendered by KaTeX, `` `…` `` code, `[[fig:<name>]]` a built-in SVG
+  drawing from the `lib/figures.ts` registry (distribution shapes, with Mo / Md / X̄
+  placed on the sampled density, and economics plots with labelled axes and curves), `\$` a literal dollar. Every card text
   on screen goes through `components/RichText.tsx` (`katex.render` into a ref, no
   `dangerouslySetInnerHTML`). A question whose **expected answer** has markup is
   **choice-only** in every mode, its retries and a resumed session — the written
@@ -607,7 +611,7 @@ Still present, on purpose:
 | Component | Role |
 | --- | --- |
 | `VocabularyApp.tsx` | Top-level orchestrator: view state machine, list selection, SW registration, UI persistence. |
-| `ListLibrary.tsx` | Sidebar of list cards with inline progress and edit/delete actions, sectioned by exam then « Listes personnalisées » (grouped by course); the « Examens blancs » of the chosen exam above the sections. |
+| `ListLibrary.tsx` | Sidebar of list cards with inline progress and edit/delete actions, showing only what the welcome menu chose: an exam's lists by section, with its « Examens blancs » above them, or « Listes personnalisées » grouped by course. |
 | `ListDetail.tsx` | Single-list view: words, progress summary, study launchers (« Chrono examen » on exam lists), test history. |
 | `FlashcardMode.tsx` | Swipe flashcard deck ([§9](#9-flashcards)). |
 | `QuizRunner.tsx` | Quiz engine UI and session logic ([§8](#8-quiz-engine)). |

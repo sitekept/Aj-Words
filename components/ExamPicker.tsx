@@ -1,13 +1,20 @@
 import { ArrowRight, Check } from "lucide-react";
 import { InstallAppGuide } from "@/components/InstallAppGuide";
 import { Button, cx } from "@/components/ui";
-import { EXAM_IDS, type ExamId } from "@/lib/exams";
+import { listCourses } from "@/lib/courses";
+import {
+  PERSONAL_LIBRARY,
+  libraryChoiceOf,
+  type LibraryChoice
+} from "@/lib/exam-choice";
+import { EXAM_IDS } from "@/lib/exams";
 import { LIST_SECTION_INFO, groupListsBySection } from "@/lib/list-sections";
 
-// Presentation of each exam on the welcome screen. Typed by ExamId, so adding
-// an exam to lib/exams.ts fails the build until it has a card here.
+// Presentation of each choice on the welcome screen: the exams, then the
+// lists that belong to no exam. Typed by LibraryChoice, so adding an exam to
+// lib/exams.ts fails the build until it has a card here.
 const EXAM_CHOICES: Record<
-  ExamId,
+  LibraryChoice,
   { name: string; language: string; description: string }
 > = {
   amirnet: {
@@ -21,18 +28,26 @@ const EXAM_CHOICES: Record<
     language: "Hébreu",
     description:
       "Le test d’hébreu du NITE, pour entrer à l’université quand l’hébreu n’est pas ta langue maternelle."
+  },
+  [PERSONAL_LIBRARY]: {
+    name: "Listes personnalisées",
+    language: "Tes cours",
+    description:
+      "Tes cours, tes termes, tes formules : tout ce que tu veux apprendre en plus."
   }
 };
+
+const CHOICES: LibraryChoice[] = [...EXAM_IDS, PERSONAL_LIBRARY];
 
 /** Focus target when « Changer d'examen » opens the picker (VocabularyApp). */
 export const EXAM_PICKER_HEADING_ID = "exam-picker-title";
 
 interface ExamPickerProps {
-  /** The remembered exam when the student came to change it, else null. */
-  currentExam: ExamId | null;
-  /** Lists the library would show, to describe what each exam holds. */
-  lists: ReadonlyArray<{ exam?: unknown; section?: unknown }>;
-  onChoose: (exam: ExamId) => void;
+  /** The remembered choice when the student came to change it, else null. */
+  currentExam: LibraryChoice | null;
+  /** Lists the library would show, to describe what each choice holds. */
+  lists: ReadonlyArray<{ exam?: unknown; section?: unknown; course?: unknown }>;
+  onChoose: (choice: LibraryChoice) => void;
   /** Present only when changing exam: goes back without changing anything. */
   onCancel?: () => void;
 }
@@ -59,27 +74,36 @@ export function ExamPicker({
         </h1>
         <p>
           {changing
-            ? "Choisis l’examen que tu prépares maintenant. Ta progression est conservée pour les deux."
+            ? "Choisis ce que tu révises maintenant. Ta progression est conservée partout."
             : "Révise le vocabulaire et les exercices des examens du NITE, à ton rythme. Tout reste sur ton appareil."}
         </p>
         <InstallAppGuide />
       </div>
 
       <h2 className="exam-picker-question" id="exam-picker-question">
-        Quel examen prépares-tu&nbsp;?
+        Que veux-tu réviser&nbsp;?
       </h2>
       <ul className="exam-choices" aria-labelledby="exam-picker-question">
-        {EXAM_IDS.map((exam) => {
+        {CHOICES.map((exam) => {
           const choice = EXAM_CHOICES[exam];
-          const examLists = lists.filter((list) => list.exam === exam);
+          const examLists = lists.filter((list) => libraryChoiceOf(list) === exam);
           const count = examLists.length;
-          // What the exam holds today, in section order. Sections with no list
-          // yet (restatement, for now) are simply not announced.
-          const sections = groupListsBySection(examLists)
-            .flatMap((group) =>
-              group.section ? [LIST_SECTION_INFO[group.section].label] : []
-            )
-            .join(" · ");
+          // Personal lists: no card while there is none to show (a fresh
+          // authoring install), rather than a door to an empty room.
+          if (exam === PERSONAL_LIBRARY && count === 0) {
+            return null;
+          }
+          // What the choice holds today: an exam's sections in order (sections
+          // with no list yet are simply not announced), the courses of the
+          // personal lists.
+          const sections =
+            exam === PERSONAL_LIBRARY
+              ? listCourses(examLists).join(" · ")
+              : groupListsBySection(examLists)
+                  .flatMap((group) =>
+                    group.section ? [LIST_SECTION_INFO[group.section].label] : []
+                  )
+                  .join(" · ");
           const isCurrent = exam === currentExam;
           const nameId = `exam-choice-${exam}-name`;
           const metaId = `exam-choice-${exam}-meta`;

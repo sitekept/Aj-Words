@@ -682,3 +682,19 @@ test("formulas differing only by case or by a comma are distinct options", () =>
   const withComma = buildOptions(items[4], items, "forward", (values) => values);
   assert.ok(withComma.includes("$f(x,z)$"), "a comma inside a formula is no synonym separator");
 });
+
+test("a drawing is offered among drawings before formulas or words", () => {
+  const items = [
+    makeItem("a", "פעמונית", "Symétrique [[fig:cloche]]"),
+    makeItem("b", "זנב ימני", "Queue à droite [[fig:asym-positive]]"),
+    makeItem("c", "זנב שמאלי", "Queue à gauche [[fig:asym-negative]]"),
+    makeItem("d", "אחידה", "Uniforme [[fig:uniforme]]"),
+    makeItem("e", "ממוצע", "$\\bar{X}$"),
+    makeItem("f", "חציון", "Médiane"),
+    makeItem("g", "שכיח", "Mode")
+  ];
+  assert.equal(answerRequiresChoice(items[0], "forward"), true);
+  const options = buildOptions(items[0], items, "forward", (values) => values);
+  assert.equal(options.length, 4);
+  assert.ok(options.every((option) => option.includes("[[fig:")), options.join(" | "));
+});

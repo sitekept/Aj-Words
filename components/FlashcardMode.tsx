@@ -18,7 +18,7 @@ import { getClozePrompt, isClozeText } from "@/lib/cloze";
 import { encouragementFor } from "@/lib/motivation";
 import { isRestatementItem } from "@/lib/quiz-options";
 import { canSpeak, resolveSpeechLangs, speak } from "@/lib/speech";
-import { hasRichMarkup, parseRichText } from "@/lib/rich-text";
+import { hasFigure, hasRichMarkup, parseRichText } from "@/lib/rich-text";
 import { RichText } from "@/components/RichText";
 import { useSpeechVoices } from "@/lib/useSpeechVoices";
 import { Mascot } from "@/components/Mascot";
@@ -185,6 +185,8 @@ export function FlashcardMode({
     !sentenceFirst &&
     current !== undefined &&
     parseRichText(current.translation).some((segment) => segment.kind === "math");
+  // A drawing (a distribution's shape) on the back: « Notion » / « Courbe ».
+  const isCurve = !sentenceFirst && current !== undefined && hasFigure(current.translation);
   const isCourseCard =
     !sentenceFirst &&
     current !== undefined &&
@@ -193,16 +195,18 @@ export function FlashcardMode({
     ? "Complète la phrase"
     : isRestatement
       ? "Phrase"
-      : isFormula
+      : isFormula || isCurve
         ? "Notion"
         : "Mot";
   const backLabel = isCloze
     ? "Réponse"
     : isRestatement
       ? "Même sens"
-      : isFormula
-        ? "Formule"
-        : "Traduction";
+      : isCurve
+        ? "Courbe"
+        : isFormula
+          ? "Formule"
+          : "Traduction";
   const faceLang = flipped && !sentenceFirst ? speechLangs.translation : speechLangs.word;
   const faceText = flipped ? backText : frontText;
 

@@ -55,7 +55,7 @@
 // Type-only imports are erased before Node sees them, so they may still use "@/".
 import { foldAnswer, getAcceptedAnswers, levenshtein } from "./answer-matching.ts";
 import { isClozeText } from "./cloze.ts";
-import { hasRichMarkup } from "./rich-text.ts";
+import { hasFigure, hasRichMarkup } from "./rich-text.ts";
 import { sharesRelationTag } from "./relation-tags.ts";
 import type { QuizDirection, VocabularyItem } from "@/types/vocabulary";
 
@@ -200,6 +200,10 @@ export const savedOptionsMatchCard = (
   const allowed = new Set([item.word, ...authoredDistractors(item)]);
   return options.every((option) => allowed.has(option));
 };
+
+/** What an option looks like: a drawing, a formula or code, or plain words. */
+const markupKind = (value: string): "figure" | "rich" | "plain" =>
+  hasFigure(value) ? "figure" : hasRichMarkup(value) ? "rich" : "plain";
 
 /**
  * The key two options are compared by. Plain answers fold (case, accents,
@@ -368,6 +372,7 @@ export const buildOptions = (
   const correct = gradedAnswerFor(item, direction);
   const correctKey = optionKey(correct);
   const correctIsRich = hasRichMarkup(correct);
+  const correctKind = markupKind(correct);
   // Every synonym the answer accepts ("caractéristique, trait" accepts
   // "caractéristique"): a candidate sharing one would be a second right option.
   // Not for formulas or code, where `,` `;` `/` are part of the answer
@@ -405,12 +410,12 @@ export const buildOptions = (
     }
 
     // 0: preferred. +1: a plain word offered for a gap-fill sentence.
-    // +2: markup on one side only (a formula among words, or a word among
-    // formulas: the odd one out at a glance). +4: same logical relation, i.e.
-    // probably also correct.
+    // +2: another kind of content (a formula among words, a word among
+    // formulas, a formula among drawings: the odd one out at a glance).
+    // +4: same logical relation, i.e. probably also correct.
     const tier =
       (sharesRelationTag(item, candidate) ? 4 : 0) +
-      (hasRichMarkup(value) !== correctIsRich ? 2 : 0) +
+      (markupKind(value) !== correctKind ? 2 : 0) +
       (cloze && !candidateIsCloze ? 1 : 0);
     const previous = best.get(key);
     if (!previous || tier < previous.tier) {
