@@ -89,11 +89,8 @@ export const listDetail = {
             : "Alterne choix multiple et réponse à taper d’une question à l’autre.",
     fullReview:
       "Passe toute la liste dans un ordre aléatoire, sans tenir compte des échéances.",
-    // No space between the count and « questions »: the shipped French version
-    // renders it that way (JSX drops a space that opens a text after an
-    // expression), kept byte for byte.
     exam: (seriesLength: number, secondsPerQuestion: number) =>
-      `Une série de ${seriesLength}questions au rythme de l’examen (${secondsPerQuestion}\u00a0s par question), en choix multiple dès que possible. À la fin du temps, la série s’arrête et les questions sans réponse ne comptent pas dans ta progression.`,
+      `Une série de ${seriesLength} questions au rythme de l’examen (${secondsPerQuestion}\u00a0s par question), en choix multiple dès que possible. À la fin du temps, la série s’arrête et les questions sans réponse ne comptent pas dans ta progression.`,
     /** Under the list of modes when every card is a restatement. */
     restatementNote:
       "Ici, chaque question montre une phrase et propose quatre reformulations : une seule garde le sens de la phrase.",

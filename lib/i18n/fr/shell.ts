@@ -118,12 +118,10 @@ export const shell = {
     /** The banner once done. */
     done: (title: string) => `Progression réinitialisée pour « ${title} ».`,
     /**
-     * `<1/>` is the list's title, in bold. No space between `<1/>` and
-     * « repassent »: the shipped French version renders it that way (JSX drops
-     * a space that opens a text after an element), kept byte for byte.
+     * `<1/>` is the list's title, in bold.
      */
     body: (wordCount: number) =>
-      `Toutes les cartes de <1/>repassent à l’état « nouveau » : tentatives, séries, planification des révisions et historique des tests sont effacés. ${
+      `Toutes les cartes de <1/> repassent à l’état « nouveau » : tentatives, séries, planification des révisions et historique des tests sont effacés. ${
         wordCount <= 1
           ? "Le mot lui-même est conservé"
           : `Les ${wordCount} mots eux-mêmes sont conservés`
