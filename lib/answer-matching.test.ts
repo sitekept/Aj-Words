@@ -6,6 +6,7 @@ import {
   diffWords,
   foldAnswer,
   getAcceptedAnswers,
+  synonymSegments,
   levenshtein
 } from "./answer-matching.ts";
 
@@ -380,4 +381,52 @@ test("checkAnswer treats the Hebrew maqaf and other dashes as a hyphen", () => {
   assert.equal(checkAnswer("Jean–Paul", "Jean-Paul").verdict, "correct");
   // Not a free pass: the hyphen still has to be there.
   assert.equal(checkAnswer("אסימטרית", "א-סימטרית").verdict, "incorrect");
+});
+
+test("a definition with commas is one answer, never a list of fragments", () => {
+  const target = "Bien normal : le revenu monte, la demande monte";
+  assert.equal(checkAnswer("Bien normal", target).verdict, "incorrect");
+  assert.equal(checkAnswer("la demande monte", target).verdict, "incorrect");
+  assert.equal(checkAnswer("bien normal : le revenu monte, la demande monte", target).verdict, "correct");
+  const sentence =
+    "Enregistrement comptable distinct établi pour chaque opération commerciale, composé d'un côté Débit et d'un côté Crédit";
+  assert.equal(checkAnswer("composé d'un côté Débit et d'un côté Crédit", sentence).verdict, "incorrect");
+  assert.deepEqual(synonymSegments(sentence), [sentence]);
+});
+
+test("short synonyms and term variants are still split", () => {
+  assert.deepEqual(synonymSegments("capacité, aptitude"), ["capacité", " aptitude"]);
+  assert.equal(checkAnswer("à la différence de", "contrairement à, à la différence de").verdict, "correct");
+  assert.equal(checkAnswer("עקרון הכפל", "עיקרון הכפל / עקרון הכפל").verdict, "correct");
+  assert.equal(
+    checkAnswer("SAB", 'פרסום חשבונאי של סגל הרשות לניירות ערך בארה"ב / SAB').verdict,
+    "correct"
+  );
+});
+
+test("separators inside parentheses or a date never split", () => {
+  const target = "Compte toutes les cellules non vides (nombres, textes, symboles).";
+  assert.equal(checkAnswer("textes", target).verdict, "incorrect");
+  assert.equal(checkAnswer("Compte toutes les cellules non vides", target).verdict, "correct");
+  const dated = "Normes publiées par l'organisme indépendant créé en 4/97 par accord";
+  assert.deepEqual(synonymSegments(dated), [dated]);
+});
+
+test("separators inside math, code or a drawing never split", () => {
+  assert.deepEqual(synonymSegments("$Cov(X,Y)$"), ["$Cov(X,Y)$"]);
+  assert.deepEqual(synonymSegments("`=SUMIF(plage; critère)`"), ["`=SUMIF(plage; critère)`"]);
+  assert.deepEqual(synonymSegments("[[T:מלאי|4,000|—|4,000 (חובה)]]"), ["[[T:מלאי|4,000|—|4,000 (חובה)]]"]);
+});
+
+test("a parenthetical's commas never become synonyms, even unwrapped", () => {
+  const target = "réaliser (un rêve, un objectif)";
+  assert.equal(checkAnswer("un objectif", target).verdict, "incorrect");
+  assert.equal(checkAnswer("réaliser", target).verdict, "correct");
+  assert.equal(checkAnswer("réaliser un rêve, un objectif", target).verdict, "correct");
+  assert.equal(checkAnswer("pourtant", "bien que ; pourtant (en fin de phrase)").verdict, "correct");
+});
+
+test("empty pieces and a lone dollar do not block a short synonym list", () => {
+  assert.equal(checkAnswer("impact", "impact, effet,").verdict, "correct");
+  assert.equal(checkAnswer("coût", "prix 10 $, coût").verdict, "correct");
 });

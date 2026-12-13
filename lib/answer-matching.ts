@@ -5,6 +5,8 @@
 // a one-letter typo included, is incorrect, and diffWords explains the miss
 // word by word.
 
+import { parseRichText } from "./rich-text.ts";
+
 export type AnswerVerdict = "correct" | "incorrect";
 
 export interface AnswerCheckResult {
@@ -60,8 +62,69 @@ const HEBREW_FINAL_FOLD: Record<string, string> = {
 // Terminal punctuation is only stripped at the edges of the folded string.
 const TERMINAL_PUNCTUATION = new Set([".", "!", "?", "…", ",", ";", ":"]);
 
-const SEGMENT_SEPARATORS = /[,;\/]/;
 const PARENTHETICAL = /\([^()]*\)/g;
+
+// A list of synonyms ("capacité, aptitude", "contrairement à, à la différence
+// de") has short pieces; a definition ("Bien normal : le revenu monte, la
+// demande monte") has a long one, and splitting it would accept any fragment
+// of the sentence. So `,` and `;` separate synonyms only when every piece has
+// at most this many words, and no top-level `:` makes the text a definition.
+const MAX_SYNONYM_WORDS = 4;
+// `/` separates written variants of a term ("עיקרון הכפל / עקרון הכפל", a
+// name and its acronym), which run longer; a date inside a sentence ("créé
+// en 4/97") leaves a long piece and is not split.
+const MAX_VARIANT_WORDS = 8;
+
+const wordCount = (text: string): number =>
+  text.replace(PARENTHETICAL, " ").trim().split(/\s+/).filter(Boolean).length;
+
+// Splits on the separators outside parentheses and outside markup only —
+// math, code, drawings and T-accounts as `parseRichText` reads them, so a lone
+// « 10 $ » stays prose —, so "(nombres, textes)" never yields "textes" on its
+// own and "$Cov(X,Y)$" stays whole; a `/` between two digits is a date or a
+// fraction ("4/97", "1/2"), not a separator. Empty pieces are dropped.
+const DIGIT = /\d/;
+const splitTopLevel = (text: string, separators: string): string[] => {
+  const markup = parseRichText(text).filter((segment) => segment.kind !== "text");
+  const inMarkup = (index: number) =>
+    markup.some((segment) => index >= segment.start && index < segment.end);
+  const pieces: string[] = [];
+  let depth = 0;
+  let current = "";
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index];
+    if (inMarkup(index)) {
+      current += char;
+      continue;
+    }
+    if (char === "(") depth += 1;
+    if (char === ")") depth = Math.max(0, depth - 1);
+    const numeric =
+      char === "/" && DIGIT.test(text[index - 1] ?? "") && DIGIT.test(text[index + 1] ?? "");
+    if (depth === 0 && separators.includes(char) && !numeric) {
+      pieces.push(current);
+      current = "";
+    } else {
+      current += char;
+    }
+  }
+  pieces.push(current);
+  return pieces.filter((piece) => piece.trim());
+};
+
+const splitWhenShort = (text: string, separators: string, maxWords: number): string[] => {
+  const pieces = splitTopLevel(text, separators);
+  if (pieces.length < 2) return [text];
+  return pieces.every((piece) => wordCount(piece) <= maxWords) ? pieces : [text];
+};
+
+const hasTopLevelColon = (text: string): boolean => splitTopLevel(text, ":").length > 1;
+
+/** The synonyms or variants a target lists, or the target alone when it is one answer (a sentence). */
+export const synonymSegments = (text: string): string[] =>
+  splitWhenShort(text, "/", MAX_VARIANT_WORDS).flatMap((variant) =>
+    hasTopLevelColon(variant) ? [variant] : splitWhenShort(variant, ",;", MAX_SYNONYM_WORDS)
+  );
 
 interface FoldedChar {
   folded: string;
@@ -130,20 +193,24 @@ export const foldAnswer = (value: string): string =>
     .join("");
 
 // Accepted variants for a target translation: the full target, each synonym
-// segment (split on , ; /), the forms without the parenthetical, the forms
+// segment (`synonymSegments`: , ; / between short pieces), the forms without the parenthetical, the forms
 // keeping its content without the brackets ("(se) rendre compte" accepts both
 // "rendre compte" and "se rendre compte"), and any extra alternatives
 // (altAnswers). Deduped by folded form, empties out.
 export const getAcceptedAnswers = (target: string, extra: string[] = []): string[] => {
-  const withoutParens = target.replace(PARENTHETICAL, " ");
-  const unwrapped = target.replace(/[()]/g, "");
+  // The split is decided on the target as written, then each synonym loses or
+  // unwraps its parenthetical: unwrapping first would bring the commas of
+  // "réaliser (un rêve, un objectif)" to the top level and accept "un objectif".
+  const segments = synonymSegments(target);
+  const withoutParens = (text: string) => text.replace(PARENTHETICAL, " ");
+  const unwrapped = (text: string) => text.replace(/[()]/g, "");
   const candidates = [
     target,
-    ...target.split(SEGMENT_SEPARATORS),
-    withoutParens,
-    ...withoutParens.split(SEGMENT_SEPARATORS),
-    unwrapped,
-    ...unwrapped.split(SEGMENT_SEPARATORS),
+    ...segments,
+    withoutParens(target),
+    ...segments.map(withoutParens),
+    unwrapped(target),
+    ...segments.map(unwrapped),
     ...extra
   ];
 
@@ -420,7 +487,7 @@ export const checkAnswer = (
     // A variant that still lists several synonyms ("impact, effet") is only
     // there for an exact match; as the feedback's reference it would show the
     // separators and the other synonyms as expected words.
-    if (variants.length > 1 && SEGMENT_SEPARATORS.test(variant)) {
+    if (variants.length > 1 && synonymSegments(variant).length > 1) {
       continue;
     }
 
