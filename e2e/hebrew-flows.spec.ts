@@ -556,6 +556,47 @@ const faceOf = (card: HebrewCard) =>
     ? { front: card.translation, back: card.word }
     : { front: card.word, back: card.translation };
 
+/**
+ * Where the buttons of the action row are. The gesture is physical in both
+ * languages (right masters, left sends to review), so the row is not mirrored
+ * with the page: « mastered », its last button, ends it — on the right half,
+ * every button of its own line on its left, nothing below it and nothing to
+ * its right. A mirrored row would put it first, on the left of its line.
+ *
+ * Only that much holds on every machine. On a phone the row wraps, and how it
+ * wraps depends on the « listen » button, which exists only where a voice can
+ * read the card's language (a Mac has a Hebrew voice, a CI runner has none):
+ * with it « to review » is on the line above and left of « mastered »;
+ * without it, right above « mastered », in the same column. So « to review »
+ * is left of « mastered » only where the row is a single line.
+ */
+const expectPhysicalActionRow = async (page: Page) => {
+  const actions = page.locator(".flashcard-actions > button");
+  const count = await actions.count();
+  const mastered = await centreOf(actions.last());
+  let besideMastered = 0;
+  for (let position = 0; position < count - 1; position += 1) {
+    const other = await centreOf(actions.nth(position));
+    const place = `button ${position + 1} of ${count}`;
+    if (Math.abs(other.y - mastered.y) < 8) {
+      besideMastered += 1;
+      expect(other.x, `${place}, on the line of « mastered », is on its left`).toBeLessThan(mastered.x);
+    } else {
+      expect(other.y, `${place} is on a line above « mastered »`).toBeLessThan(mastered.y);
+      expect(other.x, `${place} is not to the right of « mastered »`).toBeLessThan(mastered.x + 0.5);
+    }
+  }
+  expect(besideMastered, "« mastered » ends a line it shares").toBeGreaterThan(0);
+  const stageX = (await centreOf(page.locator(".flashcard-stage"))).x;
+  expect(mastered.x).toBeGreaterThan(stageX);
+  // On a wide screen the row is a single line, « to review » left of the
+  // card's centre.
+  if ((page.viewportSize()?.width ?? 0) >= 760) {
+    expect(besideMastered).toBe(count - 1);
+    expect((await centreOf(actions.nth(1))).x).toBeLessThan(stageX);
+  }
+};
+
 test("flashcards in Hebrew on a course list: the Hebrew term, then its definition; right masters (button and swipe), left sends to review", async ({
   page
 }) => {
@@ -579,27 +620,12 @@ test("flashcards in Hebrew on a course list: the Hebrew term, then its definitio
   await page.locator(".flashcard").click();
   await expect(page.locator(".flashcard")).not.toHaveClass(/is-flipped/);
 
-  // Where the buttons are: « to review » on the left, « mastered » on the
-  // right — the gesture is physical in both languages, the page is mirrored
-  // around it.
+  // Where the buttons are, with the voices of this machine (both cases are
+  // pinned in the two tests below).
   const actions = page.locator(".flashcard-actions > button");
   const reviewButton = actions.nth(1);
   const masteredButton = actions.last();
-  const reviewX = (await centreOf(reviewButton)).x;
-  const masteredX = (await centreOf(masteredButton)).x;
-  expect(masteredX).toBeGreaterThan(reviewX);
-  const buttonCount = await actions.count();
-  for (let position = 0; position < buttonCount - 1; position += 1) {
-    expect((await centreOf(actions.nth(position))).x).toBeLessThan(masteredX);
-  }
-  const stageX = (await centreOf(page.locator(".flashcard-stage"))).x;
-  expect(masteredX).toBeGreaterThan(stageX);
-  // On a wide screen the row is a single line, « to review » left of the
-  // card's centre; on a phone the buttons wrap in columns, so only their
-  // order is fixed.
-  if ((page.viewportSize()?.width ?? 0) >= 760) {
-    expect(reviewX).toBeLessThan(stageX);
-  }
+  await expectPhysicalActionRow(page);
 
   // Card 1: the button on the right masters it (one box up: a correct review).
   await masteredButton.click();
@@ -635,6 +661,38 @@ test("flashcards in Hebrew on a course list: the Hebrew term, then its definitio
   // Nothing but those four cards was touched.
   expect((await storedItems(page, COURSE_FLASHCARD_LIST)).size).toBe(4);
 });
+
+// The test above sees the row as this machine lays it out, and that depends on
+// its voices: it passed on a Mac and failed on the CI runner, where the phone
+// row wraps another way. Both layouts are pinned here, with a speech engine of
+// the test's own, so a run on one machine says what the other will see.
+for (const withVoice of [false, true]) {
+  test(`flashcards in Hebrew: « mastered » ends the action row ${withVoice ? "with" : "without"} a voice to read the card`, async ({
+    page
+  }) => {
+    await page.addInitScript((hasVoice) => {
+      const voices = hasVoice
+        ? [{ lang: "he-IL", name: "e2e", voiceURI: "e2e", localService: true, default: true }]
+        : [];
+      Object.defineProperty(window, "speechSynthesis", {
+        configurable: true,
+        value: {
+          getVoices: () => voices,
+          addEventListener: () => {},
+          removeEventListener: () => {},
+          cancel: () => {},
+          speak: () => {}
+        }
+      });
+    }, withVoice);
+    await openList(page, COURSE_FLASHCARD_LIST, "perso");
+    await startMode(page, MODE.flashcards);
+    await expect(page.locator(".flashcard-stage")).toBeVisible();
+    // Undo, to review, flip, (listen,) mastered.
+    await expect(page.locator(".flashcard-actions > button")).toHaveCount(withVoice ? 5 : 4);
+    await expectPhysicalActionRow(page);
+  });
+}
 
 // ---------------------------------------------------------------------------
 // 5. Hand-written options
