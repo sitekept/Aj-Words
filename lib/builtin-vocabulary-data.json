@@ -7635,279 +7635,509 @@
     },
     "terms": [
       {
-        "word": "SUM",
-        "translation": "`=SUM(nombre1, [nombre2], ...)`",
+        "word": "`=SUM(nombre1, [nombre2], ...)`",
+        "translation": "`SUM`",
         "note": "Additionne toutes les valeurs ou plages de cellules sélectionnées.",
         "tags": [
           "fonction"
         ],
+        "distractors": [
+          "`=SUM(plage, critère)`",
+          "`=SUM(plage_somme, plage, critère)`",
+          "`=SUM(texte1, texte2, ...)`"
+        ],
         "he": {
-          "translation": "`=SUM(number1, [number2], ...)`",
-          "note": "מחברת את כל הערכים או טווחי התאים שנבחרו."
+          "word": "`=SUM(number1, [number2], ...)`",
+          "note": "מחברת את כל הערכים או טווחי התאים שנבחרו.",
+          "distractors": [
+            "`=SUM(range, criteria)`",
+            "`=SUM(sum_range, range, criteria)`",
+            "`=SUM(text1, text2, ...)`"
+          ]
         }
       },
       {
-        "word": "AVERAGE",
-        "translation": "`=AVERAGE(nombre1, [nombre2], ...)`",
+        "word": "`=AVERAGE(nombre1, [nombre2], ...)`",
+        "translation": "`AVERAGE`",
         "note": "Calcule la moyenne arithmétique des arguments ou d'une plage.",
         "tags": [
           "fonction"
         ],
+        "distractors": [
+          "`=AVERAGE(plage, critère)`",
+          "`=AVERAGE(somme, nombre_de_valeurs)`",
+          "`=AVERAGE(texte1, texte2, ...)`"
+        ],
         "he": {
-          "translation": "`=AVERAGE(number1, [number2], ...)`",
-          "note": "מחשבת את הממוצע החשבוני של הארגומנטים או של טווח."
+          "word": "`=AVERAGE(number1, [number2], ...)`",
+          "note": "מחשבת את הממוצע החשבוני של הארגומנטים או של טווח.",
+          "distractors": [
+            "`=AVERAGE(range, criteria)`",
+            "`=AVERAGE(sum, count)`",
+            "`=AVERAGE(text1, text2, ...)`"
+          ]
         }
       },
       {
-        "word": "MAX",
-        "translation": "`=MAX(plage)`",
+        "word": "`=MAX(plage)`",
+        "translation": "`MAX`",
         "note": "Renvoie la valeur numérique la plus élevée d'une plage de données.",
         "tags": [
           "fonction"
         ],
+        "distractors": [
+          "`=MAX(plage, critère)`",
+          "`=MAX(texte)`",
+          "`=MAX(plage, k)`"
+        ],
         "he": {
-          "translation": "`=MAX(range)`",
-          "note": "מחזירה את הערך המספרי הגבוה ביותר בטווח נתונים."
+          "word": "`=MAX(range)`",
+          "note": "מחזירה את הערך המספרי הגבוה ביותר בטווח נתונים.",
+          "distractors": [
+            "`=MAX(range, criteria)`",
+            "`=MAX(text)`",
+            "`=MAX(range, k)`"
+          ]
         }
       },
       {
-        "word": "MIN",
-        "translation": "`=MIN(plage)`",
+        "word": "`=MIN(plage)`",
+        "translation": "`MIN`",
         "note": "Renvoie la valeur numérique la plus petite d'une plage de données.",
         "tags": [
           "fonction"
         ],
+        "distractors": [
+          "`=MIN(plage, critère)`",
+          "`=MIN(texte)`",
+          "`=MIN(plage, k)`"
+        ],
         "he": {
-          "translation": "`=MIN(range)`",
-          "note": "מחזירה את הערך המספרי הנמוך ביותר בטווח נתונים."
+          "word": "`=MIN(range)`",
+          "note": "מחזירה את הערך המספרי הנמוך ביותר בטווח נתונים.",
+          "distractors": [
+            "`=MIN(range, criteria)`",
+            "`=MIN(text)`",
+            "`=MIN(range, k)`"
+          ]
         }
       },
       {
-        "word": "MOD",
-        "translation": "`=MOD(nombre, diviseur)`",
+        "word": "`=MOD(nombre, diviseur)`",
+        "translation": "`MOD`",
         "note": "Renvoie le reste d'une division (souvent combiné avec `ROW()` pour cibler des lignes paires/impaires).",
         "tags": [
           "fonction"
         ],
+        "distractors": [
+          "`=MOD(diviseur, nombre)`",
+          "`=MOD(nombre)`",
+          "`=MOD(nombre, diviseur, [reste])`"
+        ],
         "he": {
-          "translation": "`=MOD(number, divisor)`",
-          "note": "מחזירה את שארית החלוקה (לרוב בשילוב עם `ROW()` כדי לבחור שורות זוגיות או אי-זוגיות)."
+          "word": "`=MOD(number, divisor)`",
+          "note": "מחזירה את שארית החלוקה (לרוב בשילוב עם `ROW()` כדי לבחור שורות זוגיות או אי-זוגיות).",
+          "distractors": [
+            "`=MOD(divisor, number)`",
+            "`=MOD(number)`",
+            "`=MOD(number, divisor, [remainder])`"
+          ]
         }
       },
       {
-        "word": "COUNT",
-        "translation": "`=COUNT(plage)`",
+        "word": "`=COUNT(plage)`",
+        "translation": "`COUNT`",
         "note": "Compte uniquement le nombre de cellules contenant des nombres.",
         "tags": [
           "fonction"
         ],
+        "distractors": [
+          "`=COUNT(plage, critère)`",
+          "`=COUNT(critère, plage)`",
+          "`=COUNT(critère)`"
+        ],
         "he": {
-          "translation": "`=COUNT(range)`",
-          "note": "סופרת רק את מספר התאים שמכילים מספרים."
+          "word": "`=COUNT(range)`",
+          "note": "סופרת רק את מספר התאים שמכילים מספרים.",
+          "distractors": [
+            "`=COUNT(range, criteria)`",
+            "`=COUNT(criteria, range)`",
+            "`=COUNT(criteria)`"
+          ]
         }
       },
       {
-        "word": "COUNTA",
-        "translation": "`=COUNTA(plage)`",
+        "word": "`=COUNTA(plage)`",
+        "translation": "`COUNTA`",
         "note": "Compte toutes les cellules non vides (nombres, textes, symboles).",
         "tags": [
           "fonction"
         ],
+        "distractors": [
+          "`=COUNTA(plage, critère)`",
+          "`=COUNTA(critère, plage)`",
+          "`=COUNTA(critère)`"
+        ],
         "he": {
-          "translation": "`=COUNTA(range)`",
-          "note": "סופרת את כל התאים שאינם ריקים (מספרים, טקסט, סמלים)."
+          "word": "`=COUNTA(range)`",
+          "note": "סופרת את כל התאים שאינם ריקים (מספרים, טקסט, סמלים).",
+          "distractors": [
+            "`=COUNTA(range, criteria)`",
+            "`=COUNTA(criteria, range)`",
+            "`=COUNTA(criteria)`"
+          ]
         }
       },
       {
-        "word": "COUNTBLANK",
-        "translation": "`=COUNTBLANK(plage)`",
+        "word": "`=COUNTBLANK(plage)`",
+        "translation": "`COUNTBLANK`",
         "note": "Compte uniquement le nombre de cellules vides dans une plage.",
         "tags": [
           "fonction"
         ],
+        "distractors": [
+          "`=COUNTBLANK(plage, critère)`",
+          "`=COUNTBLANK(plage1, [plage2], ...)`",
+          "`=COUNTBLANK(critère)`"
+        ],
         "he": {
-          "translation": "`=COUNTBLANK(range)`",
-          "note": "סופרת רק את מספר התאים הריקים בטווח."
+          "word": "`=COUNTBLANK(range)`",
+          "note": "סופרת רק את מספר התאים הריקים בטווח.",
+          "distractors": [
+            "`=COUNTBLANK(range, criteria)`",
+            "`=COUNTBLANK(range1, [range2], ...)`",
+            "`=COUNTBLANK(criteria)`"
+          ]
         }
       },
       {
-        "word": "AND",
-        "translation": "`=AND(logique1, [logique2], ...)`",
+        "word": "`=AND(logique1, [logique2], ...)`",
+        "translation": "`AND`",
         "note": "Vérifie si toutes les conditions sont vraies. Renvoie `TRUE` si tout est vrai, sinon `FALSE`.",
         "tags": [
           "fonction"
         ],
+        "distractors": [
+          "`=AND(test_logique, valeur_si_vrai, valeur_si_faux)`",
+          "`=AND(plage, critère)`",
+          "`=AND(valeur_si_vrai, valeur_si_faux)`"
+        ],
         "he": {
-          "translation": "`=AND(logical1, [logical2], ...)`",
-          "note": "בודקת אם כל התנאים מתקיימים. מחזירה `TRUE` אם כולם מתקיימים ואחרת `FALSE`."
+          "word": "`=AND(logical1, [logical2], ...)`",
+          "note": "בודקת אם כל התנאים מתקיימים. מחזירה `TRUE` אם כולם מתקיימים ואחרת `FALSE`.",
+          "distractors": [
+            "`=AND(logical_test, value_if_true, value_if_false)`",
+            "`=AND(range, criteria)`",
+            "`=AND(value_if_true, value_if_false)`"
+          ]
         }
       },
       {
-        "word": "OR",
-        "translation": "`=OR(logique1, [logique2], ...)`",
+        "word": "`=OR(logique1, [logique2], ...)`",
+        "translation": "`OR`",
         "note": "Vérifie si au moins une des conditions est vraie. Renvoie `TRUE` ou `FALSE`.",
         "tags": [
           "fonction"
         ],
+        "distractors": [
+          "`=OR(test_logique, valeur_si_vrai, valeur_si_faux)`",
+          "`=OR(plage, critère)`",
+          "`=OR(valeur_si_vrai, valeur_si_faux)`"
+        ],
         "he": {
-          "translation": "`=OR(logical1, [logical2], ...)`",
-          "note": "בודקת אם לפחות אחד מהתנאים מתקיים. מחזירה `TRUE` או `FALSE`."
+          "word": "`=OR(logical1, [logical2], ...)`",
+          "note": "בודקת אם לפחות אחד מהתנאים מתקיים. מחזירה `TRUE` או `FALSE`.",
+          "distractors": [
+            "`=OR(logical_test, value_if_true, value_if_false)`",
+            "`=OR(range, criteria)`",
+            "`=OR(value_if_true, value_if_false)`"
+          ]
         }
       },
       {
-        "word": "IF",
-        "translation": "`=IF(test_logique, valeur_si_vrai, valeur_si_faux)`",
+        "word": "`=IF(test_logique, valeur_si_vrai, valeur_si_faux)`",
+        "translation": "`IF`",
         "note": "Effectue un test conditionnel et renvoie un résultat différent selon que le test est vrai ou faux.",
         "tags": [
           "fonction"
         ],
+        "distractors": [
+          "`=IF(test_logique, valeur_si_faux, valeur_si_vrai)`",
+          "`=IF(valeur_si_vrai, valeur_si_faux, test_logique)`",
+          "`=IF(valeur_si_vrai, test_logique, valeur_si_faux)`"
+        ],
         "he": {
-          "translation": "`=IF(logical_test, value_if_true, value_if_false)`",
-          "note": "מבצעת בדיקת תנאי ומחזירה תוצאה שונה בהתאם לתוצאת הבדיקה: אמת או שקר."
+          "word": "`=IF(logical_test, value_if_true, value_if_false)`",
+          "note": "מבצעת בדיקת תנאי ומחזירה תוצאה שונה בהתאם לתוצאת הבדיקה: אמת או שקר.",
+          "distractors": [
+            "`=IF(logical_test, value_if_false, value_if_true)`",
+            "`=IF(value_if_true, value_if_false, logical_test)`",
+            "`=IF(value_if_true, logical_test, value_if_false)`"
+          ]
         }
       },
       {
-        "word": "SUMIF",
-        "translation": "`=SUMIF(plage, critère, [plage_somme])`",
+        "word": "`=SUMIF(plage, critère, [plage_somme])`",
+        "translation": "`SUMIF`",
         "note": "Additionne les cellules d'une plage qui répondent à un critère précis.",
         "tags": [
           "fonction"
         ],
+        "distractors": [
+          "`=SUMIF(critère, plage, [plage_somme])`",
+          "`=SUMIF(plage_somme, plage, critère)`",
+          "`=SUMIF(plage, plage_somme, [critère])`"
+        ],
         "he": {
-          "translation": "`=SUMIF(range, criteria, [sum_range])`",
-          "note": "מחברת את התאים בטווח שעומדים בקריטריון מסוים."
+          "word": "`=SUMIF(range, criteria, [sum_range])`",
+          "note": "מחברת את התאים בטווח שעומדים בקריטריון מסוים.",
+          "distractors": [
+            "`=SUMIF(criteria, range, [sum_range])`",
+            "`=SUMIF(sum_range, range, criteria)`",
+            "`=SUMIF(range, sum_range, [criteria])`"
+          ]
         }
       },
       {
-        "word": "AVERAGEIF",
-        "translation": "`=AVERAGEIF(plage, critère, [plage_moyenne])`",
+        "word": "`=AVERAGEIF(plage, critère, [plage_moyenne])`",
+        "translation": "`AVERAGEIF`",
         "note": "Calcule la moyenne des cellules qui respectent un critère donné.",
         "tags": [
           "fonction"
         ],
+        "distractors": [
+          "`=AVERAGEIF(critère, plage, [plage_moyenne])`",
+          "`=AVERAGEIF(plage_moyenne, plage, critère)`",
+          "`=AVERAGEIF(plage, plage_moyenne, [critère])`"
+        ],
         "he": {
-          "translation": "`=AVERAGEIF(range, criteria, [average_range])`",
-          "note": "מחשבת את הממוצע של התאים שעומדים בקריטריון נתון."
+          "word": "`=AVERAGEIF(range, criteria, [average_range])`",
+          "note": "מחשבת את הממוצע של התאים שעומדים בקריטריון נתון.",
+          "distractors": [
+            "`=AVERAGEIF(criteria, range, [average_range])`",
+            "`=AVERAGEIF(average_range, range, criteria)`",
+            "`=AVERAGEIF(range, average_range, [criteria])`"
+          ]
         }
       },
       {
-        "word": "COUNTIF",
-        "translation": "`=COUNTIF(plage, critère)`",
+        "word": "`=COUNTIF(plage, critère)`",
+        "translation": "`COUNTIF`",
         "note": "Compte le nombre de cellules d'une plage qui correspondent à un critère.",
         "tags": [
           "fonction"
         ],
+        "distractors": [
+          "`=COUNTIF(critère, plage)`",
+          "`=COUNTIF(plage, critère, [plage_somme])`",
+          "`=COUNTIF(plage)`"
+        ],
         "he": {
-          "translation": "`=COUNTIF(range, criteria)`",
-          "note": "סופרת את מספר התאים בטווח שעונים על קריטריון."
+          "word": "`=COUNTIF(range, criteria)`",
+          "note": "סופרת את מספר התאים בטווח שעונים על קריטריון.",
+          "distractors": [
+            "`=COUNTIF(criteria, range)`",
+            "`=COUNTIF(range, criteria, [sum_range])`",
+            "`=COUNTIF(range)`"
+          ]
         }
       },
       {
-        "word": "CONCATENATE",
-        "translation": "`=CONCATENATE(texte1, texte2, ...)`",
+        "word": "`=CONCATENATE(texte1, texte2, ...)`",
+        "translation": "`CONCATENATE`",
         "note": "Assemble plusieurs chaînes de texte ou cellules en une seule chaîne.",
         "tags": [
           "fonction"
         ],
+        "distractors": [
+          "`=CONCATENATE(séparateur, texte1, texte2, ...)`",
+          "`=CONCATENATE(texte, [no_car])`",
+          "`=CONCATENATE(plage)`"
+        ],
         "he": {
-          "translation": "`=CONCATENATE(text1, text2, ...)`",
-          "note": "מצרפת כמה מחרוזות טקסט או תאים למחרוזת אחת."
+          "word": "`=CONCATENATE(text1, text2, ...)`",
+          "note": "מצרפת כמה מחרוזות טקסט או תאים למחרוזת אחת.",
+          "distractors": [
+            "`=CONCATENATE(delimiter, text1, text2, ...)`",
+            "`=CONCATENATE(text, [num_chars])`",
+            "`=CONCATENATE(range)`"
+          ]
         }
       },
       {
-        "word": "LEFT",
-        "translation": "`=LEFT(texte, [no_car])`",
+        "word": "`=LEFT(texte, [no_car])`",
+        "translation": "`LEFT`",
         "note": "Extrait un nombre donné de caractères depuis le début (gauche) d'un texte (1 par défaut).",
         "tags": [
           "fonction"
         ],
+        "distractors": [
+          "`=LEFT(no_car, texte)`",
+          "`=LEFT(texte, no_départ, no_car)`",
+          "`=LEFT(texte, [no_départ])`"
+        ],
         "he": {
-          "translation": "`=LEFT(text, [num_chars])`",
-          "note": "מחלצת מספר נתון של תווים מתחילת הטקסט (ברירת מחדל: תו אחד)."
+          "word": "`=LEFT(text, [num_chars])`",
+          "note": "מחלצת מספר נתון של תווים מתחילת הטקסט (ברירת מחדל: תו אחד).",
+          "distractors": [
+            "`=LEFT(num_chars, text)`",
+            "`=LEFT(text, start_num, num_chars)`",
+            "`=LEFT(text, [start_num])`"
+          ]
         }
       },
       {
-        "word": "RIGHT",
-        "translation": "`=RIGHT(texte, [no_car])`",
+        "word": "`=RIGHT(texte, [no_car])`",
+        "translation": "`RIGHT`",
         "note": "Extrait un nombre donné de caractères depuis la fin (droite) d'un texte.",
         "tags": [
           "fonction"
         ],
+        "distractors": [
+          "`=RIGHT(no_car, texte)`",
+          "`=RIGHT(texte, no_départ, no_car)`",
+          "`=RIGHT(texte, séparateur)`"
+        ],
         "he": {
-          "translation": "`=RIGHT(text, [num_chars])`",
-          "note": "מחלצת מספר נתון של תווים מסוף הטקסט."
+          "word": "`=RIGHT(text, [num_chars])`",
+          "note": "מחלצת מספר נתון של תווים מסוף הטקסט.",
+          "distractors": [
+            "`=RIGHT(num_chars, text)`",
+            "`=RIGHT(text, start_num, num_chars)`",
+            "`=RIGHT(text, delimiter)`"
+          ]
         }
       },
       {
-        "word": "MID",
-        "translation": "`=MID(texte, no_départ, no_car)`",
+        "word": "`=MID(texte, no_départ, no_car)`",
+        "translation": "`MID`",
         "note": "Extrait des caractères au milieu d'un texte à partir d'une position donnée (MID = Middle).",
         "tags": [
           "fonction"
         ],
+        "distractors": [
+          "`=MID(texte, no_car, no_départ)`",
+          "`=MID(texte, [no_car])`",
+          "`=MID(texte, no_départ, no_fin)`"
+        ],
         "he": {
-          "translation": "`=MID(text, start_num, num_chars)`",
-          "note": "מחלצת תווים מאמצע הטקסט החל ממיקום נתון (MID = Middle)."
+          "word": "`=MID(text, start_num, num_chars)`",
+          "note": "מחלצת תווים מאמצע הטקסט החל ממיקום נתון (MID = Middle).",
+          "distractors": [
+            "`=MID(text, num_chars, start_num)`",
+            "`=MID(text, [num_chars])`",
+            "`=MID(text, start_num, end_num)`"
+          ]
         }
       },
       {
-        "word": "TRIM",
-        "translation": "`=TRIM(texte)`",
+        "word": "`=TRIM(texte)`",
+        "translation": "`TRIM`",
         "note": "Supprime tous les espaces superflus en début, en fin et entre les mots (conserve un espace simple).",
         "tags": [
           "fonction"
         ],
+        "distractors": [
+          "`=TRIM()`",
+          "`=TRIM(texte, caractère)`",
+          "`=TRIM(texte1, texte2, ...)`"
+        ],
         "he": {
-          "translation": "`=TRIM(text)`",
-          "note": "מסירה את כל הרווחים המיותרים בתחילת הטקסט, בסופו ובין המילים (משאירה רווח יחיד)."
+          "word": "`=TRIM(text)`",
+          "note": "מסירה את כל הרווחים המיותרים בתחילת הטקסט, בסופו ובין המילים (משאירה רווח יחיד).",
+          "distractors": [
+            "`=TRIM()`",
+            "`=TRIM(text, character)`",
+            "`=TRIM(text1, text2, ...)`"
+          ]
         }
       },
       {
-        "word": "CLEAN",
-        "translation": "`=CLEAN(texte)`",
+        "word": "`=CLEAN(texte)`",
+        "translation": "`CLEAN`",
         "note": "Supprime tous les caractères non imprimables (retours à la ligne, carrés/rectangles parasites).",
         "tags": [
           "fonction"
         ],
+        "distractors": [
+          "`=CLEAN()`",
+          "`=CLEAN(texte, caractère)`",
+          "`=CLEAN(texte1, texte2, ...)`"
+        ],
         "he": {
-          "translation": "`=CLEAN(text)`",
-          "note": "מסירה את כל התווים שאינם ניתנים להדפסה (מעברי שורה, ריבועים ומלבנים מיותרים)."
+          "word": "`=CLEAN(text)`",
+          "note": "מסירה את כל התווים שאינם ניתנים להדפסה (מעברי שורה, ריבועים ומלבנים מיותרים).",
+          "distractors": [
+            "`=CLEAN()`",
+            "`=CLEAN(text, character)`",
+            "`=CLEAN(text1, text2, ...)`"
+          ]
         }
       },
       {
-        "word": "UPPER",
-        "translation": "`=UPPER(texte)`",
+        "word": "`=UPPER(texte)`",
+        "translation": "`UPPER`",
         "note": "Convertit toutes les lettres d'un texte en majuscules.",
         "tags": [
           "fonction"
         ],
+        "distractors": [
+          "`=UPPER()`",
+          "`=UPPER(texte, [no_car])`",
+          "`=UPPER(texte1, texte2, ...)`"
+        ],
         "he": {
-          "translation": "`=UPPER(text)`",
-          "note": "ממירה את כל האותיות בטקסט לאותיות גדולות."
+          "word": "`=UPPER(text)`",
+          "note": "ממירה את כל האותיות בטקסט לאותיות גדולות.",
+          "distractors": [
+            "`=UPPER()`",
+            "`=UPPER(text, [num_chars])`",
+            "`=UPPER(text1, text2, ...)`"
+          ]
         }
       },
       {
-        "word": "LOWER",
-        "translation": "`=LOWER(texte)`",
+        "word": "`=LOWER(texte)`",
+        "translation": "`LOWER`",
         "note": "Convertit toutes les lettres d'un texte en minuscules.",
         "tags": [
           "fonction"
         ],
+        "distractors": [
+          "`=LOWER()`",
+          "`=LOWER(texte, [no_car])`",
+          "`=LOWER(texte1, texte2, ...)`"
+        ],
         "he": {
-          "translation": "`=LOWER(text)`",
-          "note": "ממירה את כל האותיות בטקסט לאותיות קטנות."
+          "word": "`=LOWER(text)`",
+          "note": "ממירה את כל האותיות בטקסט לאותיות קטנות.",
+          "distractors": [
+            "`=LOWER()`",
+            "`=LOWER(text, [num_chars])`",
+            "`=LOWER(text1, text2, ...)`"
+          ]
         }
       },
       {
-        "word": "PROPER",
-        "translation": "`=PROPER(texte)`",
+        "word": "`=PROPER(texte)`",
+        "translation": "`PROPER`",
         "note": "Met en majuscule la première lettre de chaque mot.",
         "tags": [
           "fonction"
         ],
+        "distractors": [
+          "`=PROPER()`",
+          "`=PROPER(texte, [no_car])`",
+          "`=PROPER(texte1, texte2, ...)`"
+        ],
         "he": {
-          "translation": "`=PROPER(text)`",
-          "note": "הופכת את האות הראשונה של כל מילה לאות גדולה."
+          "word": "`=PROPER(text)`",
+          "note": "הופכת את האות הראשונה של כל מילה לאות גדולה.",
+          "distractors": [
+            "`=PROPER()`",
+            "`=PROPER(text, [num_chars])`",
+            "`=PROPER(text1, text2, ...)`"
+          ]
         }
       }
     ]
