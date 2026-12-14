@@ -18,6 +18,8 @@ const eslintConfig = [
       ".next*/**",
       // Agent worktrees (gitignored) carry their own builds and node_modules.
       ".claude/**",
+      // Local usage data and the generated page script (gitignored).
+      ".usage/**",
       "node_modules/**",
       "test-results/**",
       "playwright-report/**",

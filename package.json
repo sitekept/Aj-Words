@@ -16,7 +16,10 @@
     "test": "node --test lib/*.test.ts",
     "e2e": "playwright test && E2E_CURATED=1 playwright test",
     "stats": "node scripts/stats.mjs",
-    "usage": "node scripts/usage.mjs"
+    "usage": "node scripts/usage.mjs",
+    "usage:data": "node --disable-warning=ExperimentalWarning scripts/usage-dashboard.mjs data",
+    "usage:devices": "node --disable-warning=ExperimentalWarning scripts/usage-dashboard.mjs devices",
+    "usage:page": "node --disable-warning=ExperimentalWarning scripts/usage-dashboard.mjs page"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.1",

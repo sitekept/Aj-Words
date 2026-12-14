@@ -27,10 +27,19 @@ export interface UsageSummary {
   finishedShare: number;
 }
 
-const DAY_MS = 86_400_000;
+/** What the report reads of an event: `build` is not needed. */
+export type UsageReportEvent = Pick<
+  UsageEvent,
+  "device" | "kind" | "format" | "locale" | "family" | "list_id" | "ended" | "at"
+>;
 
-const dayIndex = (iso: string): number => Math.floor(Date.parse(iso) / DAY_MS);
-const dayLabel = (index: number): string =>
+export const DAY_MS = 86_400_000;
+
+/** How far back `npm run usage` and `npm run usage:data` read the table. */
+export const USAGE_FETCH_DAYS = 120;
+
+export const dayIndex = (iso: string): number => Math.floor(Date.parse(iso) / DAY_MS);
+export const dayLabel = (index: number): string =>
   new Date(index * DAY_MS).toISOString().slice(0, 10);
 
 const bump = (record: Record<string, number>, key: string | null) => {
@@ -41,7 +50,7 @@ const bump = (record: Record<string, number>, key: string | null) => {
 
 // The same event can reach the table twice (a batch re-sent after an answer
 // that never arrived): a row identical on these fields is counted once.
-const dedupe = (events: UsageEvent[]): UsageEvent[] => {
+export const dedupeUsageEvents = <T extends UsageReportEvent>(events: T[]): T[] => {
   const seen = new Set<string>();
   return events.filter((event) => {
     const key = JSON.stringify([
@@ -61,11 +70,11 @@ const dedupe = (events: UsageEvent[]): UsageEvent[] => {
 };
 
 export const summarizeUsage = (
-  allEvents: UsageEvent[],
+  allEvents: UsageReportEvent[],
   now: Date,
   days: number
 ): UsageSummary => {
-  const events = dedupe(allEvents);
+  const events = dedupeUsageEvents(allEvents);
   const today = Math.floor(now.getTime() / DAY_MS);
   const first = today - days + 1;
 
@@ -86,7 +95,7 @@ export const summarizeUsage = (
     firstDay.set(device, Math.min(...set));
   }
 
-  const inWindow = (event: UsageEvent) => {
+  const inWindow = (event: UsageReportEvent) => {
     const day = dayIndex(event.at);
     return day >= first && day <= today;
   };

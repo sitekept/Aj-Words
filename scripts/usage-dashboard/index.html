@@ -1,0 +1,168 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<link rel="stylesheet" href="style.css">
+<div class="mu">
+  <header class="mu-head">
+    <h1 class="mu-title" id="titre">Mila — usage</h1>
+    <p class="mu-updated" id="mise-a-jour">
+      <span class="mu-updated-label">Dernière mise à jour</span>
+      <b class="mu-updated-value dash-skeleton" data-draw="maj" data-source="etat" data-field="genere_le" data-row="0">—</b>
+    </p>
+    <p class="mu-lede" id="resume">
+      <span id="resume-top" hidden>Liste la plus utilisée sur la période : <b data-draw="chiffre" data-fmt="texte" data-source="chiffres" data-field="liste_top" data-row="0">—</b> (exercices lancés : <b data-draw="chiffre" data-fmt="n" data-source="chiffres" data-field="liste_top_exercices" data-row="0">—</b>).</span>
+      <span id="resume-vide" hidden>Aucun exercice lancé sur cette période avec ces filtres.</span>
+    </p>
+  </header>
+
+  <section class="mu-filters" id="filtres" aria-label="Filtres">
+    <label class="mu-filter"><span>Période</span>
+      <select class="dash-select" data-param="periode" aria-label="Période">
+        <option value="7">7 derniers jours</option>
+        <option value="30">30 derniers jours</option>
+        <option value="90">90 derniers jours</option>
+      </select>
+    </label>
+    <label class="mu-filter"><span>Langue</span>
+      <select class="dash-select" data-param="langue" aria-label="Langue">
+        <option value="">Toutes</option>
+        <option value="fr">Français</option>
+        <option value="he">Hébreu</option>
+      </select>
+    </label>
+    <label class="mu-filter"><span>Famille</span>
+      <select class="dash-select" data-param="famille" aria-label="Famille">
+        <option value="">Toutes</option>
+        <option value="amirnet">AMIRNET</option>
+        <option value="yael">YAEL</option>
+        <option value="perso">Cours</option>
+      </select>
+    </label>
+  </section>
+
+  <section id="chiffres-cles" aria-labelledby="chiffres-titre">
+    <h2 class="mu-h2" id="chiffres-titre">Chiffres clés <span class="mu-window" data-draw="fenetre" data-source="etat"></span></h2>
+    <div class="mu-cards">
+      <div class="mu-card" id="carte-appareils" data-embeddable>
+        <div class="mu-card-label">Appareils actifs</div>
+        <div class="mu-big dash-skeleton" data-draw="chiffre" data-fmt="n" data-source="chiffres" data-field="appareils" data-row="0">—</div>
+        <div class="mu-card-note">Un appareil = un navigateur, pas une personne.</div>
+      </div>
+      <div class="mu-card" id="carte-nouveaux" data-embeddable>
+        <div class="mu-card-label">Nouveaux appareils</div>
+        <div class="mu-big dash-skeleton" data-draw="chiffre" data-fmt="n" data-source="chiffres" data-field="nouveaux" data-row="0">—</div>
+        <div class="mu-card-note">Vus pour la première fois pendant la période.</div>
+      </div>
+      <div class="mu-card" id="carte-exercices" data-embeddable>
+        <div class="mu-card-label">Exercices lancés</div>
+        <div class="mu-big dash-skeleton" data-draw="chiffre" data-fmt="n" data-source="chiffres" data-field="exercices" data-row="0">—</div>
+        <div class="mu-card-note">Quiz, cartes mémo, chronos et examens blancs.</div>
+      </div>
+      <div class="mu-card" id="carte-termines" data-embeddable>
+        <div class="mu-card-label">Part terminée</div>
+        <div class="mu-big dash-skeleton" data-draw="chiffre" data-fmt="pct" data-source="chiffres" data-field="part_terminee" data-row="0">—</div>
+        <div class="mu-card-note">Exercices menés jusqu’au score, sur ceux lancés.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mu-card mu-block" id="actifs-par-jour" data-embeddable aria-labelledby="jours-titre">
+    <h2 class="mu-h2" id="jours-titre">Appareils actifs par jour</h2>
+    <div class="mu-chart" data-draw="jours" data-source="par_jour"></div>
+  </section>
+
+  <section class="mu-card mu-block" id="retours" data-embeddable aria-labelledby="retours-titre">
+    <h2 class="mu-h2" id="retours-titre">Est-ce qu’on revient ?</h2>
+    <div class="mu-stats">
+      <div class="mu-stat">
+        <div class="mu-stat-value dash-skeleton" data-draw="chiffre" data-fmt="pct" data-source="chiffres" data-field="retour_1j" data-row="0">—</div>
+        <div class="mu-stat-label">revenus après 1 jour</div>
+      </div>
+      <div class="mu-stat">
+        <div class="mu-stat-value dash-skeleton" data-draw="chiffre" data-fmt="pct" data-source="chiffres" data-field="retour_7j" data-row="0">—</div>
+        <div class="mu-stat-label">revenus après 7 jours</div>
+      </div>
+      <div class="mu-stat">
+        <div class="mu-stat-value dash-skeleton" data-draw="chiffre" data-fmt="pct" data-source="chiffres" data-field="retour_30j" data-row="0">—</div>
+        <div class="mu-stat-label">revenus après 30 jours</div>
+      </div>
+      <div class="mu-stat">
+        <div class="mu-stat-value dash-skeleton" data-draw="chiffre" data-fmt="jours" data-source="chiffres" data-field="intervalle_jours" data-row="0">—</div>
+        <div class="mu-stat-label">entre deux visites, en moyenne</div>
+      </div>
+    </div>
+    <p class="mu-note">Retours : parmi les appareils vus pour la première fois il y a au moins 1, 7 ou 30 jours, la part de ceux qui ont été actifs de nouveau 1, 7 ou 30 jours plus tard ou après. Ils sont calculés sur tout l’historique lu, pas seulement sur la période choisie. L’intervalle est le nombre moyen de jours entre deux jours actifs d’un même appareil pendant la période ; un tiret veut dire qu’aucun appareil n’est encore venu deux jours différents.</p>
+  </section>
+
+  <section class="mu-card mu-block" id="formats" data-embeddable aria-labelledby="formats-titre" data-source="par_format">
+    <h2 class="mu-h2" id="formats-titre">Répartition par format</h2>
+    <div class="mu-bars">
+      <div class="mu-bar-row" data-format="flashcards"><span class="mu-bar-label">Cartes mémo</span><span class="mu-bar-track"><i class="mu-bar-fill"></i></span><b class="mu-bar-n" data-draw="format" data-source="par_format" data-field="exercices" data-where="format=flashcards">—</b></div>
+      <div class="mu-bar-row" data-format="test"><span class="mu-bar-label">Réviser / Me tester</span><span class="mu-bar-track"><i class="mu-bar-fill"></i></span><b class="mu-bar-n" data-draw="format" data-source="par_format" data-field="exercices" data-where="format=test">—</b></div>
+      <div class="mu-bar-row" data-format="written"><span class="mu-bar-label">Quiz écrit</span><span class="mu-bar-track"><i class="mu-bar-fill"></i></span><b class="mu-bar-n" data-draw="format" data-source="par_format" data-field="exercices" data-where="format=written">—</b></div>
+      <div class="mu-bar-row" data-format="choice"><span class="mu-bar-label">Choix multiple</span><span class="mu-bar-track"><i class="mu-bar-fill"></i></span><b class="mu-bar-n" data-draw="format" data-source="par_format" data-field="exercices" data-where="format=choice">—</b></div>
+      <div class="mu-bar-row" data-format="mixed"><span class="mu-bar-label">Test mixte</span><span class="mu-bar-track"><i class="mu-bar-fill"></i></span><b class="mu-bar-n" data-draw="format" data-source="par_format" data-field="exercices" data-where="format=mixed">—</b></div>
+      <div class="mu-bar-row" data-format="full-review"><span class="mu-bar-label">Révision complète</span><span class="mu-bar-track"><i class="mu-bar-fill"></i></span><b class="mu-bar-n" data-draw="format" data-source="par_format" data-field="exercices" data-where="format=full-review">—</b></div>
+      <div class="mu-bar-row" data-format="exam"><span class="mu-bar-label">Chrono examen</span><span class="mu-bar-track"><i class="mu-bar-fill"></i></span><b class="mu-bar-n" data-draw="format" data-source="par_format" data-field="exercices" data-where="format=exam">—</b></div>
+      <div class="mu-bar-row" data-format="mock"><span class="mu-bar-label">Examen blanc</span><span class="mu-bar-track"><i class="mu-bar-fill"></i></span><b class="mu-bar-n" data-draw="format" data-source="par_format" data-field="exercices" data-where="format=mock">—</b></div>
+    </div>
+    <p class="mu-note">Nombre d’exercices lancés dans chaque format pendant la période.</p>
+  </section>
+
+  <section class="mu-card mu-block" id="listes" aria-labelledby="listes-titre">
+    <h2 class="mu-h2" id="listes-titre">Classement des listes</h2>
+    <p class="mu-note">Toutes les listes, même celles à zéro. Touche une liste pour voir son détail.</p>
+
+    <div class="mu-detail" id="detail" hidden>
+      <div class="mu-detail-head">
+        <h3 class="mu-h3" id="detail-titre" data-draw="detail" data-fmt="texte" data-source="detail_liste" data-field="titre" data-row="0">—</h3>
+        <button type="button" class="mu-close" id="detail-fermer">Fermer</button>
+      </div>
+      <div class="mu-stats">
+        <div class="mu-stat">
+          <div class="mu-stat-value" data-draw="detail" data-fmt="n" data-source="detail_liste" data-field="exercices" data-row="0">—</div>
+          <div class="mu-stat-label">exercices lancés</div>
+        </div>
+        <div class="mu-stat">
+          <div class="mu-stat-value" data-draw="detail" data-fmt="n" data-source="detail_liste" data-field="appareils" data-row="0">—</div>
+          <div class="mu-stat-label">appareils</div>
+        </div>
+        <div class="mu-stat">
+          <div class="mu-stat-value" data-draw="detail" data-fmt="pct" data-source="detail_liste" data-field="part_terminee" data-row="0">—</div>
+          <div class="mu-stat-label">part terminée</div>
+        </div>
+      </div>
+      <dl class="mu-dl">
+        <dt>Formats</dt>
+        <dd data-draw="detail" data-fmt="texte" data-source="detail_liste" data-field="formats" data-row="0">—</dd>
+        <dt>Langue</dt>
+        <dd data-draw="detail" data-fmt="texte" data-source="detail_liste" data-field="langues" data-row="0">—</dd>
+      </dl>
+      <h4 class="mu-h4">Exercices lancés par jour</h4>
+      <div class="mu-chart mu-chart-small" data-draw="detail-jours" data-source="detail_jours"></div>
+    </div>
+
+    <div class="mu-table-wrap">
+      <table class="mu-table" data-source="par_liste" data-row-key="id">
+        <thead>
+          <tr>
+            <th scope="col" data-field="titre">Liste</th>
+            <th scope="col" data-field="famille">Famille</th>
+            <th scope="col" class="mu-num" data-field="exercices">Exercices</th>
+            <th scope="col" class="mu-num" data-field="appareils">Appareils</th>
+          </tr>
+        </thead>
+        <tbody data-draw="listes"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="mu-foot" id="definitions">
+    <summary>Comment lire ces chiffres</summary>
+    <p>Les données sont anonymes : aucun nom, aucun score, aucune réponse. Chaque appareil est un simple numéro, et tes propres appareils sont retirés avant l’envoi.</p>
+    <p>Les jours sont comptés en temps universel (UTC), et la période se termine le jour de la dernière mise à jour. Deux lignes identiques reçues deux fois comptent une seule fois.</p>
+    <p>Avec le filtre « Famille », seuls les exercices de cette famille comptent : un appareil qui a ouvert l’app sans lancer d’exercice n’apparaît pas. Avec le filtre « Langue », seule l’activité dans cette langue compte.</p>
+    <p>La page ne se met pas à jour toute seule : demande « rafraîchis les stats » à Claude Code, dans le dossier de Mila.</p>
+  </details>
+</div>
+<script src="calcul.js"></script>
+<script src="page.js"></script>

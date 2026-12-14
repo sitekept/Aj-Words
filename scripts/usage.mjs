@@ -2,108 +2,35 @@
 // supabase/usage-events.sql and lib/usage-events.ts): devices, new vs returning,
 // who comes back, which exercises and lists. Days are UTC.
 //
+// The devices listed in .usage/appareils-ignores.txt (the maintainer's own, see
+// `npm run usage:devices`) are left out.
+//
 // Needs, in .env.local:
 //   NEXT_PUBLIC_USAGE_URL   the Supabase project URL (https://<ref>.supabase.co)
 //   USAGE_SERVICE_KEY       Supabase → Settings → API Keys → the secret /
 //                           service_role key. Local only, never NEXT_PUBLIC_.
 
-import { existsSync } from "node:fs";
 import process from "node:process";
+import { fetchEvents, readIgnoredDevices, requireUsageConfig } from "./usage-source.mjs";
 
-const ENV_FILE = new URL("../.env.local", import.meta.url);
-if (existsSync(ENV_FILE)) {
-  process.loadEnvFile(ENV_FILE);
-}
+requireUsageConfig();
 
-const baseUrl = process.env.NEXT_PUBLIC_USAGE_URL?.replace(/\/+$/, "");
-const serviceKey = process.env.USAGE_SERVICE_KEY;
-
-const missing = [
-  !baseUrl && "  NEXT_PUBLIC_USAGE_URL=…   (l'URL du projet Supabase, https://<ref>.supabase.co)",
-  !serviceKey && "  USAGE_SERVICE_KEY=…       (Supabase → Settings → API Keys → clé secrète / service_role ; jamais NEXT_PUBLIC_)"
-].filter(Boolean);
-
-if (missing.length > 0) {
-  console.error(
-    [
-      "Il manque la configuration pour lire l'usage.",
-      "Ajoute dans .env.local :",
-      ...missing,
-      "Et crée la table : colle supabase/usage-events.sql dans l'éditeur SQL de Supabase."
-    ].join("\n")
-  );
-  process.exit(1);
-}
-
-const { summarizeUsage } = await import("../lib/usage-report.ts");
+const { summarizeUsage, USAGE_FETCH_DAYS } = await import("../lib/usage-report.ts");
+const { dropIgnoredDevices, mockLabel, LOCAL_LIST_ID, LOCAL_LIST_TITLE } = await import(
+  "../lib/usage-export.ts"
+);
 const { getBuiltinList } = await import("../lib/builtin-vocabulary.ts");
-const { EXAMS } = await import("../lib/exams.ts");
+const { EXAM_IDS } = await import("../lib/exams.ts");
 
-const DAY_MS = 86_400_000;
-const PAGE = 1000;
-const FETCH_DAYS = 60;
 const WINDOWS = [7, 30];
-
-const ERRORS = {
-  401: "Clé refusée (401) : vérifie USAGE_SERVICE_KEY.",
-  403: "Accès refusé (403) : USAGE_SERVICE_KEY doit être la clé secrète (service_role), pas la clé publique.",
-  404: "Introuvable (404) : la table usage_events n'existe pas, ou NEXT_PUBLIC_USAGE_URL est faux."
-};
-
-const fetchEvents = async (now) => {
-  const since = new Date(now - FETCH_DAYS * DAY_MS).toISOString();
-  const query = new URLSearchParams({
-    select: "device,kind,format,locale,family,list_id,ended,build,at",
-    at: `gte.${since}`,
-    order: "at.asc,id.asc"
-  });
-  const events = [];
-
-  for (let from = 0; ; ) {
-    const response = await fetch(`${baseUrl}/rest/v1/usage_events?${query}`, {
-      headers: {
-        apikey: serviceKey,
-        Authorization: `Bearer ${serviceKey}`,
-        Range: `${from}-${from + PAGE - 1}`
-      }
-    });
-    // 416: the range starts past the last row, i.e. the end of the data.
-    if (response.status === 416) {
-      return events;
-    }
-    if (!response.ok) {
-      const detail = await response.text().catch(() => "");
-      throw new Error(
-        ERRORS[response.status] ??
-          `Erreur Supabase ${response.status}${detail ? ` : ${detail.slice(0, 300)}` : ""}`
-      );
-    }
-    const page = await response.json();
-    if (page.length === 0) {
-      return events;
-    }
-    events.push(...page);
-    from += page.length;
-  }
-};
 
 const pct = (share) => `${Math.round(share * 100)} %`;
 const num = (n) => n.toLocaleString("fr-FR");
 const one = (n) => n.toLocaleString("fr-FR", { maximumFractionDigits: 1 });
 
-// `mock:<exam>:<run>` (lib/mock-exams.ts) → « Examen blanc 1 (AMIRNET) »,
-// « Examen complet (AMIRNET) », so each mock is its own row.
-const mockLabel = (listId) => {
-  const [, exam = "?", run = "?"] = listId.split(":");
-  const examName = EXAMS[exam] ? exam.toUpperCase() : exam;
-  const blanc = /^blanc-(\d+)$/.exec(run);
-  const title = run === "complet" ? "Examen complet" : blanc ? `Examen blanc ${blanc[1]}` : `Examen blanc ${run}`;
-  return `${title} (${examName})`;
-};
-
 const listLabel = (listId) => {
-  if (listId === "local") return "Liste créée dans l'app";
-  if (listId.startsWith("mock:")) return mockLabel(listId);
+  if (listId === LOCAL_LIST_ID) return LOCAL_LIST_TITLE;
+  if (listId.startsWith("mock:")) return mockLabel(listId, EXAM_IDS);
   try {
     return getBuiltinList(listId, "fr")?.title ?? listId;
   } catch {
@@ -157,8 +84,15 @@ const print = (summary, days) => {
 
 try {
   const now = Date.now();
-  const events = await fetchEvents(now);
-  console.log(`Usage de Mila (${num(events.length)} événements anonymes sur ${FETCH_DAYS} jours)`);
+  const all = await fetchEvents(now);
+  // The maintainer's own devices (.usage/appareils-ignores.txt) are left out.
+  const ignored = readIgnoredDevices();
+  const events = dropIgnoredDevices(all, ignored);
+  console.log(`Usage de Mila (${num(events.length)} événements anonymes sur ${USAGE_FETCH_DAYS} jours)`);
+  if (events.length < all.length) {
+    const devices = new Set(all.map((event) => event.device)).size - new Set(events.map((event) => event.device)).size;
+    console.log(`Tes appareils ignorés : ${num(devices)} (${num(all.length - events.length)} événements écartés)`);
+  }
   for (const days of WINDOWS) {
     print(summarizeUsage(events, new Date(now), days), days);
   }
