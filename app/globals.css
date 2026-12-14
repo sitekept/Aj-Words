@@ -1975,9 +1975,12 @@ blockquote {
   gap: 8px;
 }
 
+/* A fixed radius, not 999px: it is the radius a one-line pill already had
+   (half of its 44px), and it does not grow with the lines of a sentence —
+   a full pill of three lines cuts its corners through the text. */
 .review-chips > span {
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius-lg);
   background: var(--surface);
   padding: 8px 10px;
   font-weight: 780;
@@ -2355,8 +2358,11 @@ blockquote {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  /* Beside a prompt of several lines the badge keeps its own height: a grid
+     item stretches to its row unless told otherwise. */
   .attempt-result {
     justify-self: end;
+    align-self: start;
   }
 
   .choice-grid,

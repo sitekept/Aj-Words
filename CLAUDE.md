@@ -48,6 +48,9 @@ quiz/flashcards/score, « Quitter l'exercice » — `exercise-view.spec.ts`),
 rewards (the toast after the 10th word in a practice quiz, none in « Me
 tester », confetti on the score and flashcards summary, none under reduced
 motion, an encouragement and no confetti below 50 % — `rewards.spec.ts`),
+the score screen with a long sentence (the verdict badge keeps its own height
+beside a prompt of several lines, a « Mots à revoir » pill of several lines
+keeps its text inside its outline — `score-layout.spec.ts`),
 « Quitter l'examen » in the Chrono examen (cancel keeps the question, confirm
 drops the series, time-up with the dialog open —
 `exam-quit.spec.ts`), the in-session retry of missed cards
@@ -338,7 +341,7 @@ A list is read in Hebrew as its French self with the fields of its `he` block pu
 
 ## App mode (`lib/app-mode.ts`)
 
-`CURATED_LIBRARY` / `canEditLibrary`, from `NEXT_PUBLIC_CURATED_LIBRARY` (inlined by Next at build time). Absent ⇒ **authoring**: the full app, and what `npm run dev`, `npm test` and 25 of the 27 spec files use (all but the two `curated-*.spec.ts`). `=1` ⇒ **curated library**: the bundled lists are the only lists — `VocabularyApp` filters the library (and `selectedList`) to `isPublicListId`, so local lists left in storage by an earlier build (the old demo list) stay stored but out of sight, since a tester could neither edit nor delete them.
+`CURATED_LIBRARY` / `canEditLibrary`, from `NEXT_PUBLIC_CURATED_LIBRARY` (inlined by Next at build time). Absent ⇒ **authoring**: the full app, and what `npm run dev`, `npm test` and 26 of the 28 spec files use (all but the two `curated-*.spec.ts`). `=1` ⇒ **curated library**: the bundled lists are the only lists — `VocabularyApp` filters the library (and `selectedList`) to `isPublicListId`, so local lists left in storage by an earlier build (the old demo list) stay stored but out of sight, since a tester could neither edit nor delete them.
 
 `VocabularyApp` reads the constant once and threads a `canEdit` prop into `ListLibrary` and `ListDetail`, so those components stay pure. What it hides: the topbar's « Nouvelle liste », per-list edit/delete, per-word edit/delete, « Ajouter un mot », « Modifier/Supprimer la liste », and the welcome panel's « Créer une liste ». Both empty states lose their call to action, and so does the welcome copy (plus `APP_DESCRIPTION` in `app/layout.tsx`, which is the page description and the share card's subtitle). In Hebrew the curated build shows the bundled lists **that have a Hebrew version** (`isListShown` = `canEditLibrary || isPublicListId`, and visible in the language), never a creation path (`curated-language.spec.ts`). Import, export and share are gone from **both** builds, so they are no longer part of what the flag hides. The exam welcome screen is the same in both builds and offers no creation path (asserted by `curated-library.spec.ts`).
 
@@ -348,7 +351,7 @@ A list is read in Hebrew as its French self with the fields of its `he` block pu
 
 Deliberately kept: « Réinitialiser la progression » (progress, not content) and every study mode, « Chrono examen » included. The error page's download is « Enregistrer un diagnostic » in both modes, and the storage-full messages carry no "exportez vos listes" advice — pointing at a button that is not there is the hollow offer that code was written to fix.
 
-Two reasons it is a flag and not a deletion: the maintainer needs the editing UI to author the bundled lists, and 16 of the 27 spec files build their fixtures through « Nouvelle liste » (`createListWithTerms`, which pastes Quizlet-style terms). It is also **not a permission** — client-side app, no server, no accounts: it closes the path, not the door.
+Two reasons it is a flag and not a deletion: the maintainer needs the editing UI to author the bundled lists, and 17 of the 28 spec files build their fixtures through « Nouvelle liste » (`createListWithTerms`, which pastes Quizlet-style terms). It is also **not a permission** — client-side app, no server, no accounts: it closes the path, not the door.
 
 ## PWA & the dev service-worker gotcha
 
