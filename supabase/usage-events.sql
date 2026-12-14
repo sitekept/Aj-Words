@@ -53,7 +53,10 @@ create policy "usage_events_insert" on public.usage_events
   for insert to anon
   with check (true);
 
-grant insert on public.usage_events to anon;
+-- Column-level grant: received_at stays owned by the server (its default).
+revoke insert on public.usage_events from anon;
+grant insert (device, kind, format, locale, family, list_id, ended, build, at)
+  on public.usage_events to anon;
 revoke select, update, delete on public.usage_events from anon, authenticated;
 
 create index if not exists usage_events_at_idx on public.usage_events (at);

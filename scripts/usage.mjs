@@ -54,11 +54,11 @@ const fetchEvents = async (now) => {
   const query = new URLSearchParams({
     select: "device,kind,format,locale,family,list_id,ended,build,at",
     at: `gte.${since}`,
-    order: "at.asc"
+    order: "at.asc,id.asc"
   });
   const events = [];
 
-  for (let from = 0; ; from += PAGE) {
+  for (let from = 0; ; ) {
     const response = await fetch(`${baseUrl}/rest/v1/usage_events?${query}`, {
       headers: {
         apikey: serviceKey,
@@ -74,10 +74,11 @@ const fetchEvents = async (now) => {
       );
     }
     const page = await response.json();
-    events.push(...page);
-    if (page.length < PAGE) {
+    if (page.length === 0) {
       return events;
     }
+    events.push(...page);
+    from += page.length;
   }
 };
 

@@ -127,3 +127,18 @@ test("events outside the window are ignored, except to make a device returning",
   assert.equal(s.exercises, 0);
   assert.deepEqual(s.byList, []);
 });
+
+test("the window starts on its first day; earlier and future events are ignored", () => {
+  const s = summarizeUsage(
+    [
+      start({ list_id: "in", at: "2026-12-08T00:00:00Z" }),
+      start({ list_id: "before", at: "2026-12-07T23:59:59Z" }),
+      start({ list_id: "future", at: "2026-12-15T00:00:00Z" })
+    ],
+    NOW,
+    7
+  );
+  assert.equal(s.exercises, 1);
+  assert.deepEqual(s.byList, [{ listId: "in", starts: 1 }]);
+  assert.equal(s.devices, 1);
+});
