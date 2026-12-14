@@ -27,6 +27,7 @@ and the PWA layer. For a quick start and feature overview see the
 14. [Testing](#14-testing)
 15. [Language and the dictionary](#15-language-and-the-dictionary)
 16. [Right to left](#16-right-to-left)
+17. [Anonymous usage events](#17-anonymous-usage-events)
 
 ---
 
@@ -1156,3 +1157,68 @@ English word or a formula cannot reorder with its neighbour or drag the separato
 A change here is checked in Hebrew on desktop and mobile in a real browser, and with the
 French reference captures ([§14](#14-testing)): a stray rule shows up as a pixel difference on the
 French page.
+
+## 17. Anonymous usage events
+
+How often Mila is opened and which exercise is started and ended — not who, not how well. The
+design is `docs/superpowers/specs/2026-12-14-usage-events-design.md`; the maintainer's setup is
+in the README (« Usage statistics »). The change is invisible: no text, element or style, so the
+French page and its reference captures do not move.
+
+```mermaid
+flowchart LR
+  A["VocabularyApp<br/>start / end points"] --> B["useUsageTracking<br/>run tracker + queue"]
+  B -->|"mila.usage.queue, 200 events max"| C[("localStorage")]
+  B -->|"POST batch, anon key, insert only"| D[("usage_events")]
+  E["npm run usage<br/>service-role key"] -->|"read, last 60 days"| D
+```
+
+**Event model** (`lib/usage-events.ts`, pure, no `@/` imports, unit-tested). One row per event:
+`device` (random UUID, `mila.usage.device`), `kind` (`open` | `exercise_start` | `exercise_end`),
+`format` (a `QuizMode`, `flashcards` or `mock`), `locale`, `family` (`amirnet` | `yael` | `perso`),
+`list_id`, `ended` (`finished` | `left`), `build` (`lib/app-version.ts`) and `at` (the device's
+clock, since an event can be sent later). `list_id` is the id of a bundled list,
+`mock:<exam>:<run>` for a mock exam, and the literal `local` for a list created in the app
+(`usageListId`). No score, answer or card content ever leaves the device.
+
+**Runs** (`createRunTracker`). One run at a time. `start(exercise, resumed)` emits an
+`exercise_start` unless the session was resumed, and closes a run still open as `left`;
+`end(ended)` emits nothing when no run is open, so a run never ends without being open. Hence a
+sitting ends once: leaving with ✕ then resuming gives **one** start and **two** ends. The call
+sites are `startQuiz`, `startMock` and `startFlashcards` in `VocabularyApp` (plus the restart
+paths of the score and summary screens) and its finish handlers: `finished` at the score or the
+flashcards summary, `left` on ✕, « Quitter l'examen » and « Arrêter l'examen » (a stopped mock
+exam is `left`). `open` is sent once when the app is ready with a language, and again when the
+page becomes visible after at least 30 minutes hidden (`shouldReopen`).
+
+**When it is on** (`lib/usage-config.ts`): `NEXT_PUBLIC_ANALYTICS === "1"` (the Vercel
+production deployment, set in `next.config.ts`) **and** `NEXT_PUBLIC_USAGE_URL` (https) **and**
+`NEXT_PUBLIC_USAGE_KEY`; otherwise `USAGE_ENDPOINT` is null and the hook is inert (no listener,
+no storage read or write). It does not depend on `canEditLibrary` or `isCloudEnabled()`. The vars
+are dedicated: `NEXT_PUBLIC_SUPABASE_*` would switch cloud sync on. Trying the real path locally
+needs `VERCEL_ENV=production` at build time besides the two vars. `next.config.ts` adds the
+origin of `NEXT_PUBLIC_USAGE_URL` to `connect-src`.
+
+**Queue and flush** (`lib/useUsageTracking.ts`). An event is appended to `mila.usage.queue`
+(capped at 200, oldest dropped first; a corrupted value reads as empty; with storage blocked the
+queue lives in memory) and the whole queue is sent as one batch: plain `fetch`, `keepalive`,
+`Prefer: return=minimal`, no supabase-js and no auth call, so no Supabase user is created. Flush
+triggers: a new event, `online`, `pagehide`, the page becoming visible. On success, or on a 4xx
+other than 408/429 (never accepted: dropping it keeps one bad row from blocking the queue), the
+sent events leave the queue; any other failure leaves it intact. Everything is swallowed — nothing
+is logged or shown. The storage keys are outside the `ajwords.v1.` / `worddeck.v1.` prefixes, or
+`lib/locale.ts` would take a new visitor for a French tester and skip the language screen.
+
+**Table** (`supabase/usage-events.sql`, idempotent). Check constraints on every column; RLS on
+with a single `insert` policy for `anon`; the insert grant is **column-level** (`id` and
+`received_at` are server-owned), and select/update/delete are revoked, so the public key can only
+add rows. Indexes on `(at)` and `(device, at)`.
+
+**Reading** (`scripts/usage.mjs` → `lib/usage-report.ts`, `summarizeUsage`). With
+`USAGE_SERVICE_KEY` (service role, `.env.local`), it pages through the last 60 days and prints
+the 7- and 30-day blocks (UTC days, French output): active devices, new vs returning, return after
+1 / 7 / 30 days, active days per device per week, exercises by format / language / family / list,
+share finished. The return shares are computed over everything fetched, so they are the same in
+both blocks, and a device older than 60 days looks first seen 60 days ago. A device is a browser
+profile, not a person: a phone and a computer count twice, cleared data makes a new device. No
+notice is shown in the app (maintainer's decision, 2026-12-14).

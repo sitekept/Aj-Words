@@ -71,7 +71,7 @@ It must pass with nothing updated; never pass `--update-snapshots`. See [CLAUDE.
 
 ## Data & privacy
 
-Everything you create stays on your device in `localStorage`. There are no accounts or servers. The only telemetry is anonymous page-view counting by Vercel Web Analytics on the production deployment (no cookie, no list content or progress, URL reduced to its path) — see [Usage statistics](#usage-statistics). There is no import, export or share-by-link: the app keeps rotating local backups internally, and the bundled library is maintained by editing the repository. If the app crashes, the error page offers « Enregistrer un diagnostic », a file to attach to a bug report (not a restorable backup).
+Everything you create stays on your device in `localStorage`. There are no accounts or servers. The only telemetry is anonymous page-view counting by Vercel Web Analytics on the production deployment (no cookie, no list content or progress, URL reduced to its path) — see [Usage statistics](#usage-statistics). The production deployment can also send anonymous usage events (no score, no answer, no card content), off until the maintainer sets it up — see [Anonymous usage events](#anonymous-usage-events-opt-in-per-deployment). There is no import, export or share-by-link: the app keeps rotating local backups internally, and the bundled library is maintained by editing the repository. If the app crashes, the error page offers « Enregistrer un diagnostic », a file to attach to a bug report (not a restorable backup).
 
 The interface is in French or in Hebrew, at the learner's choice (see **Two languages** in the feature list). The language is stored on the device (`ajwords.v1.locale`) like the rest; page metadata (title, share card, manifest) stays French.
 
@@ -199,6 +199,20 @@ To read the figures:
    ```
 
 Limits: Vercel identifies a visitor by a request hash discarded after 24 h, so a student who comes back on several days may count more than once — the figures are an estimate. Offline use of the installed PWA is not counted. The Hobby plan keeps one month of data (30 days fits; more needs Pro).
+
+### Anonymous usage events (opt-in per deployment)
+
+Page views cannot say whether a student *comes back* or *what they practise*. For that, the production deployment can also send tiny anonymous events — the app opened, an exercise started, an exercise ended (finished or left) — each with a random device id, the format, the language, the exam family and the list id (the literal `local` for a list created in the app). **Never a score, an answer or any card content.** A device is a browser profile, not a person. Nothing changes on screen and no notice is shown (maintainer's decision, 2026-12-14). Design: [`docs/superpowers/specs/2026-12-14-usage-events-design.md`](docs/superpowers/specs/2026-12-14-usage-events-design.md).
+
+It is off everywhere until you do these three steps:
+
+1. In the Supabase SQL editor, run [`supabase/usage-events.sql`](supabase/usage-events.sql). The table is write-only for the app: the public key can insert rows, never read them.
+2. On Vercel, set `NEXT_PUBLIC_USAGE_URL` (the project URL) and `NEXT_PUBLIC_USAGE_KEY` (the public anon key) for **Production only**, then redeploy.
+3. Put `USAGE_SERVICE_KEY` (the service-role key, never `NEXT_PUBLIC_`) in `.env.local`.
+
+**Do not set `NEXT_PUBLIC_SUPABASE_*` on the production deployment for this**: those two variables switch cloud sync on, which gives every tester an anonymous identity and uploads their lists.
+
+Then `npm run usage` prints the last 7 and 30 days: active devices, new vs returning, who comes back after 1 / 7 / 30 days, exercises by format, language, family and list. It fetches the last 60 days; the « return after N days » shares are computed over everything fetched (so they read the same in both blocks), and a device older than 60 days looks first seen 60 days ago. To try the real path on your machine, build with `VERCEL_ENV=production` as well as the two `NEXT_PUBLIC_USAGE_*` variables: the tracking is only on when `NEXT_PUBLIC_ANALYTICS` is set, which `next.config.ts` does only for that value.
 
 ## Deployment
 
