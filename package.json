@@ -15,7 +15,8 @@
     "lint": "eslint .",
     "test": "node --test lib/*.test.ts",
     "e2e": "playwright test && E2E_CURATED=1 playwright test",
-    "stats": "node scripts/stats.mjs"
+    "stats": "node scripts/stats.mjs",
+    "usage": "node scripts/usage.mjs"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.1",
