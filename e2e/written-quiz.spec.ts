@@ -6,6 +6,7 @@ import {
   gotoHome,
   nextQuestion,
   readPrompt,
+  seedExamChoice,
   startMode,
   submitWrittenAnswer,
   type WordPair
@@ -176,4 +177,42 @@ test("« Réviser » / « Me tester »: « J'avais raison » counts the answer a
       total: 3,
       allAttemptsCorrect: true
     });
+});
+
+// The timed exam is the one mode without the override (allowsSelfCorrection):
+// it simulates the real exam, where nobody corrects the paper for you.
+test("Chrono examen: a typed miss gets no « J'avais raison »", async ({ page }) => {
+  // An exam list of three cards: fewer than four distinct answers, so the
+  // series cannot be multiple choice and its questions are typed.
+  const LIST = { id: "e2e-exam-typed", title: "E2E Chrono typed" };
+  await seedExamChoice(page);
+  await page.addInitScript(
+    (list) => {
+      if (!window.localStorage.getItem("worddeck.v1.lists")) {
+        window.localStorage.setItem("worddeck.v1.lists", JSON.stringify([list]));
+      }
+    },
+    {
+      ...LIST,
+      language: "Français / Anglais",
+      exam: "amirnet",
+      items: WORDS.slice(0, 3).map((pair, index) => ({ id: `exam-typed-${index}`, ...pair })),
+      testHistory: []
+    }
+  );
+
+  await page.goto(`/?list=${LIST.id}`);
+  await expect(page.getByRole("heading", { level: 1, name: LIST.title })).toBeVisible();
+  await startMode(page, "Chrono examen");
+
+  await expect(page.locator(".study-count")).toHaveText("1 / 3");
+  await readPrompt(page);
+  await expect(page.locator(".choice-option")).toHaveCount(0);
+
+  await submitWrittenAnswer(page, "completely wrong");
+  await expect(feedback(page)).toContainText("Réponse :");
+  await expect(page.locator(".answer-diff")).toBeVisible();
+  // The miss is shown and corrected word by word, but it stays a miss.
+  await expect(page.getByRole("button", { name: "Suivant" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "J'avais raison" })).toHaveCount(0);
 });

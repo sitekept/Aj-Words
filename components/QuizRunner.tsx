@@ -24,7 +24,7 @@ import { RichText } from "@/components/RichText";
 import { TaggedText } from "@/components/TaggedText";
 import { Button, IconButton, Modal, cx } from "@/components/ui";
 import { MotivationToast, useMotivationToast } from "@/components/MotivationToast";
-import { checkAnswer, diffWords, type WordDiff } from "@/lib/answer-matching";
+import { checkAnswer, diffTypedAnswer, type WordDiff } from "@/lib/answer-matching";
 import {
   answerRequiresChoice,
   buildOptions,
@@ -560,6 +560,13 @@ export function QuizRunner({
       ? question.item.altAnswers
       : undefined;
 
+  // The card's tags tell the checker which leading word a typed answer may
+  // carry (« la capacité » on a « nom », « to achieve » on a « verbe »). Never
+  // on a gap-fill: there the answer fills a blank inside a sentence, where an
+  // added article would be a different sentence.
+  const checkOptionsFor = (question: BuiltQuestion) =>
+    question.isCloze ? undefined : { tags: question.item.tags };
+
   // The run these props describe. The useState initializer already built it,
   // so the effect below rebuilds only when one of them really changes — not
   // on mount, and not on React's development-mode effect replay either, which
@@ -695,8 +702,12 @@ export function QuizRunner({
       isCorrect:
         current.type === "choice"
           ? userAnswer === current.answer
-          : checkAnswer(userAnswer, current.answer, altAnswersFor(current)).verdict ===
-            "correct",
+          : checkAnswer(
+              userAnswer,
+              current.answer,
+              altAnswersFor(current),
+              checkOptionsFor(current)
+            ).verdict === "correct",
       options: current.options
     };
 
@@ -1131,14 +1142,18 @@ export function QuizRunner({
 
   // Recomputed at render (pure and deterministic), so the QuizAttempt schema
   // and saved sessions stay unchanged. A « je ne sais pas » has nothing to
-  // compare, so it gets no diff.
-  const feedbackCheck =
-    feedback && feedback.questionType === "written" && !feedback.dontKnow
-      ? checkAnswer(feedback.userAnswer, feedback.correctAnswer, altAnswersFor(current))
-      : null;
+  // compare, so it gets no diff. Same alternatives and options as the
+  // verdict, so the two never disagree: a leading word the checker allows is
+  // not shown as a mistake, and each piece of a typed list is compared with
+  // its own synonym.
   const wordDiff =
-    feedback && !feedback.isCorrect && feedbackCheck
-      ? diffWords(feedback.userAnswer, feedbackCheck.matchedAnswer)
+    feedback && !feedback.isCorrect && feedback.questionType === "written" && !feedback.dontKnow
+      ? diffTypedAnswer(
+          feedback.userAnswer,
+          feedback.correctAnswer,
+          altAnswersFor(current),
+          checkOptionsFor(current)
+        )
       : null;
   const dontKnowNote = feedback?.dontKnow
     ? // A retry is never recorded, so it does not reset anything; nor is

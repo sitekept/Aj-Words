@@ -541,23 +541,98 @@ flowchart TD
   `authoredDistractors`.
 - **Grading ([`lib/answer-matching.ts`](../lib/answer-matching.ts), pure) — strict
   spelling, per word.** Folding forgives only what is not spelling: case, diacritics and
-  Hebrew niqqud, quotes (also mid-word, for Hebrew abbreviations), whitespace, edge
-  punctuation (also at each word's edges) and Hebrew final letters (ך→כ, ם→מ, ן→נ, ף→פ,
-  ץ→צ). Accepted variants (`getAcceptedAnswers`): synonyms split on `,` `;` `/`, optional
+  Hebrew niqqud, quotes and guillemets (also mid-word, for Hebrew abbreviations),
+  whitespace, edge punctuation (also at each word's edges, `·` and `•` included), the
+  ligatures (œ → oe, æ → ae), the degree sign, invisible format characters (Unicode Cf:
+  bidi marks, zero-width characters, soft hyphen) and Hebrew final letters (ך→כ, ם→מ,
+  ן→נ, ף→פ, ץ→צ). Accepted variants (`getAcceptedAnswers`): synonyms split on `,` `;` `/`, optional
   parentheticals (« (se) rendre compte » accepts « rendre compte » and « se rendre
   compte »), and `altAnswers`. `checkAnswer` is `correct` only on an exact folded match
   with one of them — **no typo tolerance** since Dec 2026 (the former length-based
   allowance accepted « ce rendre compte » for « se rendre compte »). `matchedAnswer` is
   the closest single variant (by word distance, then letter distance), never the whole
   synonym list. Choice answers are exact string equality.
-- **Word diff (`diffWords`)** — on a written miss, a Levenshtein alignment **over words**
-  of the typed answer against `matchedAnswer`. Each word is `match`, `misspelled` (paired
+- **What is accepted beyond one variant — never a spelling allowance.** An audit of the
+  2 542 typed questions of the bundle (Dec 2026, both languages, both directions) found
+  three kinds of right answers refused, and `checkAnswer` now accepts them:
+  1. **Several accepted answers at once.** The typed answer may be a list of the card's
+     accepted variants and nothing else: pieces split on a top-level `,` `;` `/`, or
+     variants in a row with at most one connector (`ou`, `or`, `או`, `et`, `and`)
+     *between* two of them, in any order. « capacité, aptitude » accepts « aptitude,
+     capacité », « capacité / aptitude », « capacité ou aptitude »; « capacité,
+     compétence », « ou capacité » and « capacité ou » stay misses. A definition is one
+     answer (`synonymSegments` does not split it), so none of its fragments counts.
+     466 questions had refused such an answer.
+  2. **A typed space for the card's hyphen.** The word tokenizer shared by `checkAnswer`
+     and `diffWords` splits on dashes (hyphen, maqaf, en and em dashes; a standalone dash
+     is not a word; a dash before a digit with no word before it is a minus sign), so
+     « c'est à dire » matches « c'est-à-dire » and « משולש ישר זווית » matches « משולש
+     ישר-זווית ». **One way only**: a hyphen typed where the card has a space
+     (« rendre-compte ») and the glued form (« sousentendre », « אסימטרית » for
+     « א-סימטרית ») stay misses — they are spellings the card does not have.
+     `foldAnswer`, which also keys the choice options, still keeps dashes.
+  3. **One leading word the card's tags allow.** `checkAnswer(typed, target, extra,
+     { tags })`: on a card tagged « nom », one article may open the typed answer (`le la
+     les un une des`, the elided `l'`, `the a an`); on a « verbe », `to`. Typed side
+     only, only before another word, at most one, and at the start of each answer of a
+     list. `QuizRunner` passes the card's tags (`checkOptionsFor`) except on a gap-fill,
+     where the answer fills a blank inside a sentence. Without tags nothing changes, and
+     that gate is the point: « un peu » must not pass for « peu », nor « a few » for
+     « few ». The lead words are compared with their accents, so « à », « dès » and
+     « où » are never taken for « a », « des » and « ou ».
+
+  What the audit found and the checker **cannot** fix: a long definition (some 250
+  forward questions need six words or more, on the course lists) typed in the learner's
+  own words. A paraphrase is right and shares few words with the card; accepting on
+  shared keywords would take MAX's definition for MIN's. That case is what « J'avais
+  raison » is for.
+- **Word diff (`diffTypedAnswer`, `diffWords`)** — on a written miss `QuizRunner` shows
+  `diffTypedAnswer(typed, target, altAnswers, { tags })`, called with the same
+  alternatives and tags as the verdict so the two never disagree (all `match` exactly
+  when `checkAnswer` says correct). It reads the typed answer as one answer, or as a list
+  cut on the top-level `,` `;` `/`, then also at a connector, then once at a separator, a
+  connector or a space, and keeps the reading with the fewest errors; at equal count the
+  one that pins the mistake as a misspelling rather than an extra, wrong or missing word
+  (« aptitude, capacitée » is a right synonym and a misspelled one, not a right word and
+  an extra one), and on a full tie the single answer, so a definition typed with commas
+  is not cut up. One rule comes before that comparison: the single-answer reading is out
+  when it shows as an error a word of a piece the best list reading found right — it
+  would call a right synonym an extra word (« déjouer, faire face à, affronter » for
+  « déjouer, faire échouer » shows « déjouer » right and the four other words extra, not
+  « déjouer » extra and « affronter » wrong for « échouer »). Past 30 typed words (`MAX_LIST_READING_WORDS`) the answer is read as
+  one: a list of synonyms is short, and the readings of a long text would cost time at
+  every render. A list reading is a candidate only when the card has **several accepted
+  answers** and **at least one typed piece is right**: on a one-answer card the result is
+  exactly `diffWords(typed, matchedAnswer)`, so « middlx et encore » for « middle » still
+  reads « et » and « encore » as extra words — cutting at « et » had turned it into a
+  right word and a wrong one, which the French reference captures caught. In a list each piece is compared with **its own** closest variant and is one of four
+  things: right; a misspelling of an answer (only `match` and `misspelled` words); a
+  right answer typed with other words before or after it (« de même que, également »
+  for « de même, également »: « de même » and « également » right, « que » extra); or
+  not an answer — then its words are `extra`, never `wrong` or `missing`, so nothing is
+  explained against an answer the learner did not try. The cut at every `,` `;` `/` is
+  the anchor: an accepted answer typed between two separators is shown right in every
+  case, and a reading that would show one of its words as an error is discarded. The diff
+  stays a diff of **words**, not of meaning: a short answer standing first or last in a
+  phrase that means something else (« sans précédent » on a card that accepts « sans »)
+  is shown as a right word and an extra one — the verdict is a miss either way:
+  « question, problème, enjex » for « question, problème, enjeu » shows two right
+  synonyms and one misspelling — not one match and two « extra » words — and a synonym
+  the learner left out is never « missing ». A leading word the card's tags allow
+  (« la », « to », the elided « l' ») is a match, never an error. Each piece goes through
+  `diffWords`: a Levenshtein alignment **over words** of the typed piece against one
+  variant (`matchedAnswer` for a single answer). Each word is `match`, `misspelled` (paired
   with a close word, letter distance ≤ max(1, ⌊len/3⌋); its letters go through
   `diffAnswer`), `wrong` (another word entirely), `missing` or `extra`. `QuizRunner`
   renders one chip per word (`.diff-word-*`: a misspelled chip shows the typed letters,
   then the right spelling) with an sr-only sentence spelling the same diff out.
-  « J'avais raison » (practice modes, written questions) turns the miss into a correct
-  answer, which also removes the diff.
+  « J'avais raison » (written questions, **every mode but `exam`** —
+  `allowsSelfCorrection` in [`lib/quiz-modes.ts`](../lib/quiz-modes.ts)) turns the miss
+  into a correct answer, which also removes the diff. Until Dec 2026 it was hidden in
+  `test` as well, the mode behind the list's main button (« Réviser » / « Me tester »):
+  a right answer the checker refused could not be corrected there, and it lowered the
+  score and the card's box. The override is recorded exactly as an answer typed right
+  (attempt, score, `testHistory`, SRS).
 - **« Je ne sais pas »** — a `type="button"` next to « Valider », in every mode
   (`test` and `exam` included) except the mock exams (`examPlan`: answered blind), for written and choice questions alike. It
   records `{ userAnswer: "", isCorrect: false, dontKnow: true }` under the same
@@ -637,7 +712,7 @@ questions really resume, otherwise a fresh run gets the full budget. An answer s
 after the deadline is refused even between two ticks. At time-up the run ends once:
 **unanswered questions are not recorded to the SRS** (they have no attempt) **but count in
 the score** (`total`, plus the optional `TestHistoryEntry.unanswered`, displayed by
-`ScoreScreen`). As in `test`, the « J'avais raison » override is hidden. The countdown
+`ScoreScreen`). It is the one mode where the « J'avais raison » override is hidden. The countdown
 turns urgent in the last minute; the polite live region announces only that and time-up.
 
 **« Quitter l'examen ».** A per-list Chrono examen (`exam` without an `examPlan`) shows an outline button
@@ -839,7 +914,9 @@ Three independent layers:
   sections.
 
   Spec files: `creation` (list + word CRUD, reload persistence), `written-quiz`
-  (strict verdicts, word diff, manual override, score), `strict-spelling` (a typo or a
+  (strict verdicts, word diff, manual override — in « Réviser » / « Me tester » too, where
+  it counts as an answer typed right in the score and in storage, and never on a typed
+  miss of the Chrono examen —, score), `strict-spelling` (a typo or a
   missing word is a miss with its `.diff-word-*` chip, accents/case/synonyms accepted,
   « J'avais raison »), `dont-know` (« Je ne sais pas » in written, choice and Chrono
   examen: feedback, no override, reload before « Suivant », box 0 in storage, retry,

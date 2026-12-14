@@ -125,7 +125,7 @@ export const quiz = {
   actions: {
     dontKnow: "Je ne sais pas",
     validate: "Valider",
-    /** Practice modes, written miss: turns it into a correct answer. */
+    /** Written miss, every mode but the timed exam: turns it into a correct answer. */
     iWasRight: "J'avais raison",
     next: "Suivant",
     finish: "Terminer"
