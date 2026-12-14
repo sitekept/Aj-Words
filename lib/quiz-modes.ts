@@ -20,3 +20,14 @@ export const normalizeQuizMode = (
   value: unknown,
   fallback: QuizMode = "test"
 ): QuizMode => (isQuizMode(value) ? value : fallback);
+
+/**
+ * Whether a mode offers « J'avais raison » after a missed typed answer: the
+ * learner's way out when the strict checker refuses an answer that was right
+ * (a definition put in their own words). Every mode but the timed `exam`
+ * does — « Réviser » / « Me tester » included, since that is what the list's
+ * main button starts. The Chrono examen and the mock exams stay graded like
+ * the real exam, which has no such button. The override itself only ever
+ * applies to a typed question that was answered (never « Je ne sais pas »).
+ */
+export const allowsSelfCorrection = (mode: QuizMode): boolean => mode !== "exam";

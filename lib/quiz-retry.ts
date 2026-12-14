@@ -19,8 +19,9 @@ export const MAX_RETRIES_PER_ITEM = 2;
 
 /**
  * Practice modes retry missed cards. « Me tester » and « Chrono examen » (the
- * mock exams included) are graded like the real thing (no « J'avais raison »
- * either), and the exams have a fixed length and time budget.
+ * mock exams included) are graded like the real thing and never send a card
+ * back (« Me tester » does offer « J'avais raison », see `allowsSelfCorrection`
+ * in lib/quiz-modes.ts), and the exams have a fixed length and time budget.
  */
 export const retriesMissedCards = (mode: QuizMode): boolean =>
   mode !== "test" && mode !== "exam";

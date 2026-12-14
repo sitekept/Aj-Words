@@ -63,6 +63,7 @@ import { useLocale, useMessages } from "@/lib/i18n/context";
 import { arrowKeyStep } from "@/lib/text-direction";
 import { useCardDir, useFieldDir } from "@/lib/useCardDir";
 import type { Messages } from "@/lib/i18n";
+import { allowsSelfCorrection } from "@/lib/quiz-modes";
 import { insertRetry, shouldQueueRetry } from "@/lib/quiz-retry";
 import { canSpeak, resolveSpeechLangs, speak } from "@/lib/speech";
 import { useSpeechVoices } from "@/lib/useSpeechVoices";
@@ -158,8 +159,10 @@ const shuffleWithinSections = (items: VocabularyItem[], sections: ExamSection[])
 };
 
 /**
- * Graded like the real thing: « Me tester » and « Chrono examen » (mock exams
- * included) offer no « J'avais raison » (and no retry, lib/quiz-retry.ts).
+ * Graded without interruption: « Me tester » and « Chrono examen » (mock exams
+ * included) get no in-session retry (lib/quiz-retry.ts) and no every-ten-words
+ * toast. Whether « J'avais raison » is offered is a separate question
+ * (`allowsSelfCorrection`, lib/quiz-modes.ts): only the exam modes lack it.
  */
 const isAssessment = (mode: QuizMode): boolean => mode === "test" || mode === "exam";
 
@@ -1005,7 +1008,7 @@ export function QuizRunner({
       // Nothing was answered, so there is nothing to have been right about.
       feedback.dontKnow ||
       feedback.questionType !== "written" ||
-      isAssessment(mode)
+      !allowsSelfCorrection(mode)
     ) {
       return;
     }
@@ -1121,8 +1124,8 @@ export function QuizRunner({
     !feedback?.isCorrect &&
     !feedback?.dontKnow &&
     feedback?.questionType === "written" &&
-    // Graded like the real thing: no self-correction in the assessments.
-    !isAssessment(mode);
+    // Not in the exam modes (graded like the real exam); « Me tester » has it.
+    allowsSelfCorrection(mode);
   const canSubmit =
     current.type === "choice" ? Boolean(selectedAnswer) : Boolean(typedAnswer.trim());
 

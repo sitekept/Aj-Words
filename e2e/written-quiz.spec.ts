@@ -78,3 +78,102 @@ test("written quiz: strict verdicts, word diff, manual override, and final score
     "100 pour cent de bonnes réponses"
   );
 });
+
+// « Me tester » / « Réviser » is what the list's big button starts, and a
+// definition put in the learner's own words is refused by the strict checker:
+// « J'avais raison » must be there too, and count exactly as a right answer.
+test("« Réviser » / « Me tester »: « J'avais raison » counts the answer as typed right", async ({
+  page
+}) => {
+  // Three cards: fewer than four distinct answers, so multiple choice is
+  // unavailable (canUseChoice) and every question of the run is typed.
+  const THREE: WordPair[] = WORDS.slice(0, 3);
+  const TITLE = "E2E Self-correction Test";
+
+  await gotoHome(page);
+  await createListWithTerms(page, TITLE, THREE);
+  // A fresh list has every card due, so the button reads « Réviser (3) ».
+  await startMode(page, /^(Réviser|Me tester)/);
+
+  await expect(page.locator(".study-count")).toHaveText("1 / 3");
+  const answers = answerMapFor(THREE);
+  const markRight = page.getByRole("button", { name: "J'avais raison" });
+
+  for (let index = 0; index < THREE.length; index += 1) {
+    const prompt = await readPrompt(page);
+    // No choice question: the typed field is always there.
+    await expect(page.locator(".choice-option")).toHaveCount(0);
+
+    if (index < 2) {
+      // The first two cards are missed on purpose, the second one to prove
+      // the override is not a one-off.
+      await submitWrittenAnswer(page, "completely wrong");
+      await expect(feedback(page)).toContainText(`Réponse : ${answers.get(prompt)}`);
+      await expect(page.locator(".answer-diff")).toBeVisible();
+      await expect(markRight).toBeVisible();
+
+      await markRight.click();
+      await expect(feedback(page)).toContainText("Correct");
+      await expect(feedback(page)).not.toContainText("Réponse :");
+      await expect(page.locator(".answer-diff")).toBeHidden();
+      await expect(markRight).toBeHidden();
+    } else {
+      await submitWrittenAnswer(page, answers.get(prompt) ?? "");
+      await expect(feedback(page)).toContainText("Correct");
+      // Already right: nothing to correct.
+      await expect(markRight).toBeHidden();
+    }
+
+    await nextQuestion(page, index === THREE.length - 1);
+  }
+
+  // « Me tester » never retries: three questions, three answers, all right.
+  await expect(page.getByRole("heading", { name: "Résultat" })).toBeAttached();
+  await expect(page.getByText("3 bonnes réponses sur 3")).toBeVisible();
+  await expect(page.locator(".score-ring")).toHaveAttribute(
+    "aria-label",
+    "100 pour cent de bonnes réponses"
+  );
+
+  // Stored exactly as if typed right: each card has one correct attempt and
+  // no miss, and the history entry holds three correct attempts.
+  await expect
+    .poll(() =>
+      page.evaluate((title) => {
+        const raw = window.localStorage.getItem("worddeck.v1.lists");
+        const lists = (raw ? JSON.parse(raw) : []) as Array<{
+          title: string;
+          items: Array<{ attempts: number; correctCount: number; wrongCount: number }>;
+          testHistory: Array<{
+            mode: string;
+            correctCount: number;
+            total: number;
+            attempts: Array<{ isCorrect: boolean; dontKnow?: boolean }>;
+          }>;
+        }>;
+        const list = lists.find((entry) => entry.title === title);
+        if (!list) {
+          return null;
+        }
+        const [entry] = list.testHistory;
+        return {
+          cards: list.items.map(
+            (item) => `${item.attempts}/${item.correctCount}/${item.wrongCount}`
+          ),
+          mode: entry?.mode,
+          correct: entry?.correctCount,
+          total: entry?.total,
+          allAttemptsCorrect: entry?.attempts.every(
+            (attempt) => attempt.isCorrect && !attempt.dontKnow
+          )
+        };
+      }, TITLE)
+    )
+    .toEqual({
+      cards: ["1/1/0", "1/1/0", "1/1/0"],
+      mode: "test",
+      correct: 3,
+      total: 3,
+      allAttemptsCorrect: true
+    });
+});
