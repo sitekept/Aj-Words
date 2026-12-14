@@ -34,8 +34,11 @@ and the PWA layer. For a quick start and feature overview see the
 ## 1. Overview and principles
 
 Mila is a **fully client-side** vocabulary-learning PWA built on Next.js 16 (App
-Router), React 19, and TypeScript (strict). There is **no backend, no database, and no
-API routes** — every byte of user data lives in the browser's `localStorage`. It comes in
+Router), React 19, and TypeScript (strict). There are **no API routes and no server data
+logic** — every byte of user data lives in the browser's `localStorage`. The only backends are
+an **optional, opt-in** Supabase cloud-sync layer, dormant unless its env vars are set, and a
+**write-only** table of anonymous usage events, production deployment only
+([§17](#17-anonymous-usage-events)). It comes in
 **two languages, French and Hebrew**, in the same app at the same address
 ([§15](#15-language-and-the-dictionary), [§16](#16-right-to-left)).
 
@@ -1183,8 +1186,12 @@ clock, since an event can be sent later). `list_id` is the id of a bundled list,
 
 **Runs** (`createRunTracker`). One run at a time. `start(exercise, resumed)` emits an
 `exercise_start` unless the session was resumed, and closes a run still open as `left`;
-`end(ended)` emits nothing when no run is open, so a run never ends without being open. Hence a
-sitting ends once: leaving with ✕ then resuming gives **one** start and **two** ends. The call
+`end(ended)` emits nothing when no run is open, so a run never ends without being open. A
+resumed sitting emits no start, for a quiz and a mock exam (a saved session) as for a flashcards
+deck (reopened at a saved card, position > 0; a finished deck saves its position back to 0, so
+reopening it is a new run). Each sitting ends once, so leaving with ✕ then resuming gives **one**
+start and **two** ends for that run. Closing the tab in the middle of an exercise emits no
+`exercise_end` (accepted: it only lowers the finished share). The call
 sites are `startQuiz`, `startMock` and `startFlashcards` in `VocabularyApp` (plus the restart
 paths of the score and summary screens) and its finish handlers: `finished` at the score or the
 flashcards summary, `left` on ✕, « Quitter l'examen » and « Arrêter l'examen » (a stopped mock
@@ -1200,25 +1207,31 @@ needs `VERCEL_ENV=production` at build time besides the two vars. `next.config.t
 origin of `NEXT_PUBLIC_USAGE_URL` to `connect-src`.
 
 **Queue and flush** (`lib/useUsageTracking.ts`). An event is appended to `mila.usage.queue`
-(capped at 200, oldest dropped first; a corrupted value reads as empty; with storage blocked the
-queue lives in memory) and the whole queue is sent as one batch: plain `fetch`, `keepalive`,
-`Prefer: return=minimal`, no supabase-js and no auth call, so no Supabase user is created. Flush
-triggers: a new event, `online`, `pagehide`, the page becoming visible. On success, or on a 4xx
-other than 408/429 (never accepted: dropping it keeps one bad row from blocking the queue), the
-sent events leave the queue; any other failure leaves it intact. Everything is swallowed — nothing
+(capped at 200, oldest dropped first; a corrupted value reads as empty). With no storage, or
+from the first time the stored queue cannot be rewritten (`writeQueue` returns false: full,
+blocked), the queue lives in memory for the rest of the visit and the stale stored copy is no
+longer read, so sent events are never posted again. Each POST carries the oldest 100 events at
+most (`takeBatch`, each reduced to the nine columns by `toRow`): plain `fetch`, `keepalive`,
+`Prefer: return=minimal`, no supabase-js and no auth call, so no Supabase user is created; one
+flush in flight at a time. Flush triggers: a new event, `online`, `pagehide`, the page becoming
+visible. On success, or on a 4xx other than 408/429 (never accepted: dropping it keeps one bad row
+from blocking the queue), exactly the sent events leave the queue (`flushResult`, `withoutSent`),
+and the rest is flushed right away — only if the queue really got shorter and is not empty
+(`shouldFlushAgain`); any other failure leaves it intact. Everything is swallowed — nothing
 is logged or shown. The storage keys are outside the `ajwords.v1.` / `worddeck.v1.` prefixes, or
 `lib/locale.ts` would take a new visitor for a French tester and skip the language screen.
 
 **Table** (`supabase/usage-events.sql`, idempotent). Check constraints on every column; RLS on
-with a single `insert` policy for `anon`; the insert grant is **column-level** (`id` and
-`received_at` are server-owned), and select/update/delete are revoked, so the public key can only
-add rows. Indexes on `(at)` and `(device, at)`.
+with a single `insert` policy for `anon`; every privilege is revoked from `anon` and
+`authenticated`, then `anon` gets back a **column-level** insert on the nine event columns (`id`
+and `received_at` are server-owned), so the public key can only add rows. Indexes on `(at)` and `(device, at)`.
 
 **Reading** (`scripts/usage.mjs` → `lib/usage-report.ts`, `summarizeUsage`). With
 `USAGE_SERVICE_KEY` (service role, `.env.local`), it pages through the last 60 days and prints
 the 7- and 30-day blocks (UTC days, French output): active devices, new vs returning, return after
 1 / 7 / 30 days, active days per device per week, exercises by format / language / family / list,
-share finished. The return shares are computed over everything fetched, so they are the same in
+share finished (at most 100 %). Identical rows (same device, kind, `at`, format, list and end)
+are counted once, in case a batch reached the table twice. The return shares are computed over everything fetched, so they are the same in
 both blocks, and a device older than 60 days looks first seen 60 days ago. A device is a browser
 profile, not a person: a phone and a computer count twice, cleared data makes a new device. No
 notice is shown in the app (maintainer's decision, 2026-12-14).

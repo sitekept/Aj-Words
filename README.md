@@ -206,13 +206,14 @@ Page views cannot say whether a student *comes back* or *what they practise*. Fo
 
 It is off everywhere until you do these three steps:
 
-1. In the Supabase SQL editor, run [`supabase/usage-events.sql`](supabase/usage-events.sql). The table is write-only for the app: the public key can insert rows, never read them.
+1. In the Supabase SQL editor, run [`supabase/usage-events.sql`](supabase/usage-events.sql). The table is write-only for the app: the public anon key can insert rows, never read them.
 2. On Vercel, set `NEXT_PUBLIC_USAGE_URL` (the project URL) and `NEXT_PUBLIC_USAGE_KEY` (the public anon key) for **Production only**, then redeploy.
 3. Put `USAGE_SERVICE_KEY` (the service-role key, never `NEXT_PUBLIC_`) in `.env.local`.
+4. After the first production deploy, do one exercise on the live site in Chrome and in Safari, then run `npm run usage` and check that the rows arrived. The real path (CORS preflight, `keepalive`, row level security) has only been checked against a stand-in so far.
 
 **Do not set `NEXT_PUBLIC_SUPABASE_*` on the production deployment for this**: those two variables switch cloud sync on, which gives every tester an anonymous identity and uploads their lists.
 
-Then `npm run usage` prints the last 7 and 30 days: active devices, new vs returning, who comes back after 1 / 7 / 30 days, exercises by format, language, family and list. It fetches the last 60 days; the « return after N days » shares are computed over everything fetched (so they read the same in both blocks), and a device older than 60 days looks first seen 60 days ago. To try the real path on your machine, build with `VERCEL_ENV=production` as well as the two `NEXT_PUBLIC_USAGE_*` variables: the tracking is only on when `NEXT_PUBLIC_ANALYTICS` is set, which `next.config.ts` does only for that value.
+Then `npm run usage` prints the last 7 and 30 days: active devices, new vs returning, who comes back after 1 / 7 / 30 days, exercises by format, language, family and list. Identical rows (a batch that reached the table twice) are counted once. It fetches the last 60 days; the « return after N days » shares are computed over everything fetched (so they read the same in both blocks), and a device older than 60 days looks first seen 60 days ago. To try the real path on your machine, build with `VERCEL_ENV=production` as well as the two `NEXT_PUBLIC_USAGE_*` variables: the tracking is only on when `NEXT_PUBLIC_ANALYTICS` is set, which `next.config.ts` does only for that value.
 
 ## Deployment
 
