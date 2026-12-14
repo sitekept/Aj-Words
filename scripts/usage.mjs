@@ -37,6 +37,7 @@ if (missing.length > 0) {
 
 const { summarizeUsage } = await import("../lib/usage-report.ts");
 const { getBuiltinList } = await import("../lib/builtin-vocabulary.ts");
+const { EXAMS } = await import("../lib/exams.ts");
 
 const DAY_MS = 86_400_000;
 const PAGE = 1000;
@@ -66,6 +67,10 @@ const fetchEvents = async (now) => {
         Range: `${from}-${from + PAGE - 1}`
       }
     });
+    // 416: the range starts past the last row, i.e. the end of the data.
+    if (response.status === 416) {
+      return events;
+    }
     if (!response.ok) {
       const detail = await response.text().catch(() => "");
       throw new Error(
@@ -86,9 +91,19 @@ const pct = (share) => `${Math.round(share * 100)} %`;
 const num = (n) => n.toLocaleString("fr-FR");
 const one = (n) => n.toLocaleString("fr-FR", { maximumFractionDigits: 1 });
 
+// `mock:<exam>:<run>` (lib/mock-exams.ts) → « Examen blanc 1 (AMIRNET) »,
+// « Examen complet (AMIRNET) », so each mock is its own row.
+const mockLabel = (listId) => {
+  const [, exam = "?", run = "?"] = listId.split(":");
+  const examName = EXAMS[exam] ? exam.toUpperCase() : exam;
+  const blanc = /^blanc-(\d+)$/.exec(run);
+  const title = run === "complet" ? "Examen complet" : blanc ? `Examen blanc ${blanc[1]}` : `Examen blanc ${run}`;
+  return `${title} (${examName})`;
+};
+
 const listLabel = (listId) => {
   if (listId === "local") return "Liste créée dans l'app";
-  if (listId.startsWith("mock:")) return `Examen blanc (${listId.split(":")[1] ?? "?"})`;
+  if (listId.startsWith("mock:")) return mockLabel(listId);
   try {
     return getBuiltinList(listId, "fr")?.title ?? listId;
   } catch {

@@ -15,7 +15,11 @@ export const USAGE_DEVICE_KEY = "mila.usage.device";
 export const USAGE_QUEUE_KEY = "mila.usage.queue";
 export const USAGE_QUEUE_CAP = 200;
 export const USAGE_REOPEN_MS = 30 * 60 * 1000;
+/** The most events one POST carries; the next flush drains the rest. */
+export const USAGE_BATCH_SIZE = 100;
 
+// The table's own check (supabase/usage-events.sql): 8 to 64 characters.
+const MIN_DEVICE_LENGTH = 8;
 const MAX_DEVICE_LENGTH = 64;
 const MAX_LIST_ID_LENGTH = 80;
 
@@ -49,9 +53,17 @@ const KINDS = ["open", "exercise_start", "exercise_end"];
 const isUsageFormat = (value: unknown): value is UsageFormat =>
   value === "flashcards" || value === "mock" || isQuizMode(value);
 
-/** A bundled list keeps its id, a mock keeps `mock:<exam>:<run>`, anything else is "local". */
+/**
+ * A bundled list keeps its id, anything else is "local". A mock exam never
+ * comes through here: its caller passes its own `mock:<exam>:<run>`.
+ */
 export const usageListId = (listId: string, isBundled: boolean): string =>
-  isBundled || listId.startsWith("mock:") ? listId : "local";
+  isBundled ? listId : "local";
+
+const isDeviceId = (value: unknown): value is string =>
+  typeof value === "string" &&
+  value.length >= MIN_DEVICE_LENGTH &&
+  value.length <= MAX_DEVICE_LENGTH;
 
 /** Stored id, else a fresh one written back; storage failure ⇒ the fresh one, unsaved. */
 export const readDeviceId = (
@@ -60,11 +72,7 @@ export const readDeviceId = (
 ): string => {
   try {
     const stored = store?.getItem(USAGE_DEVICE_KEY);
-    if (
-      typeof stored === "string" &&
-      stored.length > 0 &&
-      stored.length <= MAX_DEVICE_LENGTH
-    ) {
+    if (isDeviceId(stored)) {
       return stored;
     }
   } catch {
@@ -87,9 +95,7 @@ export const isUsageEvent = (value: unknown): value is UsageEvent => {
   const v = value as Record<string, unknown>;
 
   return (
-    typeof v.device === "string" &&
-    v.device.length > 0 &&
-    v.device.length <= MAX_DEVICE_LENGTH &&
+    isDeviceId(v.device) &&
     typeof v.kind === "string" &&
     KINDS.includes(v.kind) &&
     (v.format === null || isUsageFormat(v.format)) &&
@@ -104,7 +110,23 @@ export const isUsageEvent = (value: unknown): value is UsageEvent => {
   );
 };
 
-/** Never throws; anything that is not an array of valid events reads as empty. */
+/** A new object holding exactly the table's nine columns, any other key dropped. */
+export const toRow = (event: UsageEvent): UsageEvent => ({
+  device: event.device,
+  kind: event.kind,
+  format: event.format,
+  locale: event.locale,
+  family: event.family,
+  list_id: event.list_id,
+  ended: event.ended,
+  build: event.build,
+  at: event.at,
+});
+
+/**
+ * Never throws; anything that is not an array of valid events reads as empty.
+ * Each event comes back as a row (`toRow`).
+ */
 export const readQueue = (store: KeyValueStore | null): UsageEvent[] => {
   try {
     const raw = store?.getItem(USAGE_QUEUE_KEY);
@@ -112,7 +134,7 @@ export const readQueue = (store: KeyValueStore | null): UsageEvent[] => {
       return [];
     }
     const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.filter(isUsageEvent) : [];
+    return Array.isArray(parsed) ? parsed.filter(isUsageEvent).map(toRow) : [];
   } catch {
     return [];
   }
@@ -124,16 +146,65 @@ export const appendToQueue = (
   event: UsageEvent,
 ): UsageEvent[] => [...queue, event].slice(-USAGE_QUEUE_CAP);
 
+/** True once stored; false with no store or when `setItem` threw. */
 export const writeQueue = (
   store: KeyValueStore | null,
   queue: UsageEvent[],
-): void => {
+): boolean => {
+  if (!store) {
+    return false;
+  }
   try {
-    store?.setItem(USAGE_QUEUE_KEY, JSON.stringify(queue));
+    store.setItem(USAGE_QUEUE_KEY, JSON.stringify(queue));
+    return true;
   } catch {
-    // Non-critical: the events are sent from memory or lost.
+    // The caller then keeps the queue in memory for the rest of the visit.
+    return false;
   }
 };
+
+/** The next POST: the oldest `USAGE_BATCH_SIZE` events, as rows. */
+export const takeBatch = (queue: UsageEvent[]): UsageEvent[] =>
+  queue.slice(0, USAGE_BATCH_SIZE).map(toRow);
+
+/** `queue` without the events of `sent`, each removed once, compared as rows. */
+export const withoutSent = (
+  queue: UsageEvent[],
+  sent: UsageEvent[],
+): UsageEvent[] => {
+  const key = (event: UsageEvent) => JSON.stringify(toRow(event));
+  const pending = new Map<string, number>();
+  for (const event of sent) {
+    pending.set(key(event), (pending.get(key(event)) ?? 0) + 1);
+  }
+  return queue.filter((event) => {
+    const count = pending.get(key(event)) ?? 0;
+    if (count > 0) {
+      pending.set(key(event), count - 1);
+      return false;
+    }
+    return true;
+  });
+};
+
+/**
+ * What a POST's answer means for its batch: `sent` (2xx), `dropped` (a 4xx
+ * other than 408 timeout and 429 rate limit will never be accepted — one bad
+ * row must not block the queue forever), else `kept` for a later flush.
+ */
+export const flushResult = (status: number): "sent" | "dropped" | "kept" => {
+  if (status >= 200 && status < 300) {
+    return "sent";
+  }
+  if (status >= 400 && status < 500 && status !== 408 && status !== 429) {
+    return "dropped";
+  }
+  return "kept";
+};
+
+/** Flush again right away only when the batch really left the queue and more waits. */
+export const shouldFlushAgain = (before: number, after: number): boolean =>
+  after > 0 && after < before;
 
 /** True when the page was hidden for at least `USAGE_REOPEN_MS`. */
 export const shouldReopen = (hiddenAt: number | null, now: number): boolean =>

@@ -15,9 +15,13 @@ import { USAGE_ENDPOINT } from "@/lib/usage-config";
 import {
   appendToQueue,
   createRunTracker,
+  flushResult,
   readDeviceId,
   readQueue,
+  shouldFlushAgain,
   shouldReopen,
+  takeBatch,
+  withoutSent,
   writeQueue,
   type KeyValueStore,
   type UsageEnded,
@@ -56,29 +60,6 @@ const newDeviceId = (): string => {
   return `${Date.now().toString(16)}-${Math.random().toString(16).slice(2)}`;
 };
 
-// A 4xx other than 408 (timeout) and 429 (rate limit) will never be accepted:
-// the batch is dropped, or one bad row would block the queue forever.
-const isRejected = (status: number): boolean =>
-  status >= 400 && status < 500 && status !== 408 && status !== 429;
-
-/** `queue` without the events of `sent` (each removed once, by content). */
-const withoutSent = (queue: UsageEvent[], sent: UsageEvent[]): UsageEvent[] => {
-  const pending = new Map<string, number>();
-  for (const event of sent) {
-    const key = JSON.stringify(event);
-    pending.set(key, (pending.get(key) ?? 0) + 1);
-  }
-  return queue.filter((event) => {
-    const key = JSON.stringify(event);
-    const count = pending.get(key) ?? 0;
-    if (count > 0) {
-      pending.set(key, count - 1);
-      return false;
-    }
-    return true;
-  });
-};
-
 export const useUsageTracking = (
   locale: Locale | null,
   ready: boolean
@@ -86,8 +67,12 @@ export const useUsageTracking = (
   const localeRef = useRef<Locale | null>(locale);
   const trackerRef = useRef<ReturnType<typeof createRunTracker> | null>(null);
   const deviceRef = useRef<string | null>(null);
-  // The queue when storage is unavailable (blocked, private mode).
+  // The queue when storage is unavailable (blocked, private mode, full).
   const memoryQueueRef = useRef<UsageEvent[]>([]);
+  // Once a write of the stored queue fails, the queue lives in memory for the
+  // rest of the visit: the stale stored copy is never read again, or the
+  // events it still holds would be posted over and over.
+  const memoryOnlyRef = useRef(false);
   const inFlightRef = useRef(false);
   const openedRef = useRef(false);
   const hiddenAtRef = useRef<number | null>(null);
@@ -102,30 +87,35 @@ export const useUsageTracking = (
       return { ...NO_TRACKING, open: () => undefined, flush: () => undefined };
     }
 
+    const storeInUse = (): KeyValueStore | null =>
+      memoryOnlyRef.current ? null : getStore();
+
     const load = (): UsageEvent[] => {
-      const store = getStore();
+      const store = storeInUse();
       return store ? readQueue(store) : memoryQueueRef.current;
     };
 
     const save = (queue: UsageEvent[]) => {
-      const store = getStore();
-      if (store) {
-        writeQueue(store, queue);
-      } else {
-        memoryQueueRef.current = queue;
+      const store = storeInUse();
+      if (store && writeQueue(store, queue)) {
+        return;
       }
+      if (store) {
+        memoryOnlyRef.current = true;
+      }
+      memoryQueueRef.current = queue;
     };
 
     const flush = () => {
       if (typeof window === "undefined" || inFlightRef.current) {
         return;
       }
-      const batch = load();
+      const batch = takeBatch(load());
       if (batch.length === 0) {
         return;
       }
       inFlightRef.current = true;
-      let sent = false;
+      let again = false;
       try {
         fetch(endpoint.url, {
           method: "POST",
@@ -139,16 +129,20 @@ export const useUsageTracking = (
           body: JSON.stringify(batch)
         })
           .then((response) => {
-            if (response.ok || isRejected(response.status)) {
-              save(withoutSent(load(), batch));
-              sent = response.ok;
+            if (flushResult(response.status) === "kept") {
+              return;
             }
+            // Sent, or dropped for good: only those events leave the queue.
+            const before = load();
+            save(withoutSent(before, batch));
+            again = shouldFlushAgain(before.length, load().length);
           })
           .catch(() => undefined)
           .finally(() => {
             inFlightRef.current = false;
-            // Events queued while this batch was in flight go next.
-            if (sent && load().length > 0) {
+            // The rest of a long queue, and events queued while this batch
+            // was in flight, go next — never an unchanged queue again.
+            if (again) {
               flush();
             }
           });

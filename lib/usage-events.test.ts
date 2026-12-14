@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 import { APP_STORAGE_PREFIXES } from "./locale.ts";
 import {
+  USAGE_BATCH_SIZE,
   USAGE_DEVICE_KEY,
   USAGE_QUEUE_CAP,
   USAGE_QUEUE_KEY,
@@ -11,8 +12,13 @@ import {
   isUsageEvent,
   readDeviceId,
   readQueue,
+  flushResult,
+  shouldFlushAgain,
   shouldReopen,
+  takeBatch,
+  toRow,
   usageListId,
+  withoutSent,
   writeQueue,
   type KeyValueStore,
   type UsageEvent,
@@ -64,8 +70,8 @@ test("usageListId keeps a bundled list id", () => {
   assert.equal(usageListId("amirnet-mots-1-v2", true), "amirnet-mots-1-v2");
 });
 
-test("usageListId keeps a mock id", () => {
-  assert.equal(usageListId("mock:amirnet:1", false), "mock:amirnet:1");
+test("usageListId has no mock exemption: an unbundled id is local", () => {
+  assert.equal(usageListId("mock:amirnet:blanc-1", false), "local");
 });
 
 test("usageListId hides the id of a list made in the app", () => {
@@ -73,8 +79,8 @@ test("usageListId hides the id of a list made in the app", () => {
 });
 
 test("readDeviceId reuses a stored id", () => {
-  const { store } = makeStore({ [USAGE_DEVICE_KEY]: "abc" });
-  assert.equal(readDeviceId(store, () => "fresh"), "abc");
+  const { store } = makeStore({ [USAGE_DEVICE_KEY]: "abcdefgh" });
+  assert.equal(readDeviceId(store, () => "fresh-id-1"), "abcdefgh");
 });
 
 test("readDeviceId writes a fresh id when absent", () => {
@@ -92,11 +98,42 @@ test("readDeviceId survives a throwing store", () => {
 });
 
 test("readDeviceId replaces a bad stored value", () => {
-  for (const bad of ["", "x".repeat(65)]) {
+  for (const bad of ["", "abc", "x".repeat(7), "x".repeat(65)]) {
     const { store, entries } = makeStore({ [USAGE_DEVICE_KEY]: bad });
     assert.equal(readDeviceId(store, () => "fresh"), "fresh");
     assert.equal(entries.get(USAGE_DEVICE_KEY), "fresh");
   }
+});
+
+test("readDeviceId accepts the bounds 8 and 64", () => {
+  for (const ok of ["x".repeat(8), "y".repeat(64)]) {
+    const { store } = makeStore({ [USAGE_DEVICE_KEY]: ok });
+    assert.equal(readDeviceId(store, () => "fresh-id-1"), ok);
+  }
+});
+
+test("readDeviceId replaces a stored value that is not a valid id", () => {
+  const { store, entries } = makeStore();
+  const odd: KeyValueStore = {
+    getItem: () => 42 as unknown as string,
+    setItem: store.setItem,
+  };
+  assert.equal(readDeviceId(odd, () => "fresh-id-1"), "fresh-id-1");
+  assert.equal(entries.get(USAGE_DEVICE_KEY), "fresh-id-1");
+});
+
+test("readDeviceId writes a fresh id when getItem throws but setItem works", () => {
+  const { entries } = makeStore();
+  const store: KeyValueStore = {
+    getItem: () => {
+      throw new Error("blocked");
+    },
+    setItem: (key, value) => {
+      entries.set(key, value);
+    },
+  };
+  assert.equal(readDeviceId(store, () => "fresh-id-1"), "fresh-id-1");
+  assert.equal(entries.get(USAGE_DEVICE_KEY), "fresh-id-1");
 });
 
 test("readQueue is empty without a store, a key, or on a throwing store", () => {
@@ -130,9 +167,13 @@ test("appendToQueue caps at 200, dropping the oldest, without mutating", () => {
   assert.equal(queue[0].device, "d0");
 });
 
-test("writeQueue does not throw when storage does", () => {
-  assert.doesNotThrow(() => writeQueue(throwingStore, [event()]));
-  assert.doesNotThrow(() => writeQueue(null, [event()]));
+test("writeQueue does not throw when storage does, and says it did not store", () => {
+  assert.equal(writeQueue(throwingStore, [event()]), false);
+  assert.equal(writeQueue(null, [event()]), false);
+});
+
+test("writeQueue returns true once stored", () => {
+  assert.equal(writeQueue(makeStore().store, [event()]), true);
 });
 
 test("writeQueue round-trips through readQueue", () => {
@@ -162,6 +203,10 @@ test("isUsageEvent accepts a valid event and rejects bad fields", () => {
   assert.equal(bad({ family: "toefl" }), false);
   assert.equal(bad({ list_id: "x".repeat(81) }), false);
   assert.equal(bad({ at: "not a date" }), false);
+  assert.equal(bad({ device: "x".repeat(7) }), false);
+  assert.equal(bad({ device: "x".repeat(65) }), false);
+  assert.equal(bad({ device: "x".repeat(8) }), true);
+  assert.equal(bad({ device: "x".repeat(64) }), true);
   assert.equal(isUsageEvent(null), false);
   assert.equal(isUsageEvent("x"), false);
 });
@@ -206,4 +251,63 @@ test("RunTracker: a new start ends the open run as left", () => {
     { kind: "exercise_end", format: "written", family: "amirnet", list_id: "list-a", ended: "left" },
     { kind: "exercise_start", format: "flashcards", family: "perso", list_id: "local", ended: null },
   ]);
+});
+
+test("toRow keeps exactly the nine columns, dropping any other key", () => {
+  const withExtra = { ...event(), id: 7, received_at: "2026-12-14T10:00:01Z" } as UsageEvent;
+  const row = toRow(withExtra);
+  assert.deepEqual(Object.keys(row).sort(), [
+    "at", "build", "device", "ended", "family", "format", "kind", "list_id", "locale",
+  ]);
+  assert.deepEqual(row, event());
+  assert.notEqual(row, withExtra);
+});
+
+test("readQueue returns rows without foreign keys", () => {
+  const raw = JSON.stringify([{ ...event(), extra: true }]);
+  assert.deepEqual(readQueue(makeStore({ [USAGE_QUEUE_KEY]: raw }).store), [event()]);
+});
+
+test("takeBatch sends at most 100 events, oldest first, as rows", () => {
+  const queue = Array.from({ length: 150 }, (_, i) =>
+    ({ ...event({ device: `device-${String(i).padStart(3, "0")}` }), extra: i }) as UsageEvent,
+  );
+  const batch = takeBatch(queue);
+  assert.equal(USAGE_BATCH_SIZE, 100);
+  assert.equal(batch.length, 100);
+  assert.equal(batch[0].device, "device-000");
+  assert.equal(batch[99].device, "device-099");
+  assert.ok(batch.every((row) => !("extra" in row)));
+  assert.equal(takeBatch(queue.slice(100)).length, 50);
+  assert.deepEqual(takeBatch([]), []);
+});
+
+test("withoutSent removes each sent event once, by content", () => {
+  const a = event({ device: "device-a1" });
+  const b = event({ device: "device-b1" });
+  assert.deepEqual(withoutSent([a, a, b], [a]), [a, b]);
+  assert.deepEqual(withoutSent([a, b], [a, b]), []);
+  assert.deepEqual(withoutSent([b], [a]), [b]);
+  // A stored event with a foreign key still matches its row.
+  assert.deepEqual(withoutSent([{ ...a, extra: 1 } as UsageEvent], [a]), []);
+});
+
+test("flushResult: 2xx sent, a permanent 4xx dropped, anything else kept", () => {
+  assert.equal(flushResult(201), "sent");
+  assert.equal(flushResult(204), "sent");
+  assert.equal(flushResult(400), "dropped");
+  assert.equal(flushResult(401), "dropped");
+  assert.equal(flushResult(409), "dropped");
+  assert.equal(flushResult(408), "kept");
+  assert.equal(flushResult(429), "kept");
+  assert.equal(flushResult(500), "kept");
+  assert.equal(flushResult(503), "kept");
+  assert.equal(flushResult(301), "kept");
+});
+
+test("shouldFlushAgain only when the queue got shorter and is not empty", () => {
+  assert.equal(shouldFlushAgain(150, 50), true);
+  assert.equal(shouldFlushAgain(3, 0), false);
+  assert.equal(shouldFlushAgain(3, 3), false);
+  assert.equal(shouldFlushAgain(3, 4), false);
 });

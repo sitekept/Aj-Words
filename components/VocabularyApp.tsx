@@ -894,9 +894,12 @@ export function VocabularyApp() {
   };
 
   const startFlashcards = (list: WordList) => {
-    setFlashcardInitialIndex(readFlashcardPosition(list.id, list.items.length));
+    const position = readFlashcardPosition(list.id, list.items.length);
+    setFlashcardInitialIndex(position);
     setView("flashcards");
-    usage.startExercise(exerciseOf(list, "flashcards"), false);
+    // A deck reopened at its saved card carries on the same run, like a
+    // resumed quiz. A finished deck saved its position back to 0: a new run.
+    usage.startExercise(exerciseOf(list, "flashcards"), position > 0);
   };
 
   const reviewTest = (entry: TestHistoryEntry) => {

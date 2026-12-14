@@ -23,7 +23,7 @@ export interface UsageSummary {
   byFamily: Record<string, number>;
   /** Most used first, then by id. */
   byList: Array<{ listId: string; starts: number }>;
-  /** exercise_end finished / exercise_start; 0 when there is no start. */
+  /** exercise_end finished / exercise_start, at most 1; 0 when there is no start. */
   finishedShare: number;
 }
 
@@ -39,11 +39,33 @@ const bump = (record: Record<string, number>, key: string | null) => {
   }
 };
 
+// The same event can reach the table twice (a batch re-sent after an answer
+// that never arrived): a row identical on these fields is counted once.
+const dedupe = (events: UsageEvent[]): UsageEvent[] => {
+  const seen = new Set<string>();
+  return events.filter((event) => {
+    const key = JSON.stringify([
+      event.device,
+      event.kind,
+      event.at,
+      event.format,
+      event.list_id,
+      event.ended
+    ]);
+    if (seen.has(key)) {
+      return false;
+    }
+    seen.add(key);
+    return true;
+  });
+};
+
 export const summarizeUsage = (
-  events: UsageEvent[],
+  allEvents: UsageEvent[],
   now: Date,
   days: number
 ): UsageSummary => {
+  const events = dedupe(allEvents);
   const today = Math.floor(now.getTime() / DAY_MS);
   const first = today - days + 1;
 
@@ -152,6 +174,7 @@ export const summarizeUsage = (
     byLocale,
     byFamily,
     byList,
-    finishedShare: exercises === 0 ? 0 : finished / exercises
+    // An end whose start fell before the window would push it past 1.
+    finishedShare: exercises === 0 ? 0 : Math.min(1, finished / exercises)
   };
 };

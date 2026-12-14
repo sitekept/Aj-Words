@@ -78,7 +78,7 @@ test("byList is sorted by starts then listId; only exercise_start counts in by*"
       start({ list_id: "b", format: "choice", family: "yael", locale: "he" }),
       start({ list_id: "a", format: "choice", family: "yael", locale: "he" }),
       start({ list_id: "c" }),
-      start({ list_id: "c" }),
+      start({ list_id: "c", at: "2026-12-14T08:05:00Z" }),
       event({ kind: "exercise_end", format: "written", family: "amirnet", list_id: "z", ended: "finished" }),
       event({ kind: "open" })
     ],
@@ -100,7 +100,7 @@ test("finishedShare is finished ends over starts", () => {
   const s = summarizeUsage(
     [
       start({}),
-      start({}),
+      start({ at: "2026-12-14T08:05:00Z" }),
       event({ kind: "exercise_end", ended: "finished", format: "written" }),
       event({ kind: "exercise_end", ended: "left", format: "written" })
     ],
@@ -141,4 +141,41 @@ test("the window starts on its first day; earlier and future events are ignored"
   assert.equal(s.exercises, 1);
   assert.deepEqual(s.byList, [{ listId: "in", starts: 1 }]);
   assert.equal(s.devices, 1);
+});
+
+test("duplicate rows count once; different kinds at the same instant both count", () => {
+  const at = "2026-12-14T09:00:00Z";
+  const s = summarizeUsage(
+    [
+      start({ at }),
+      start({ at }),
+      event({ kind: "exercise_end", format: "written", family: "amirnet", list_id: "l1", ended: "finished", at }),
+      event({ kind: "exercise_end", format: "written", family: "amirnet", list_id: "l1", ended: "finished", at })
+    ],
+    NOW,
+    7
+  );
+  assert.equal(s.exercises, 1);
+  assert.equal(s.finishedShare, 1);
+  assert.deepEqual(s.byList, [{ listId: "l1", starts: 1 }]);
+});
+
+test("rows differing only by format or list are not duplicates", () => {
+  const at = "2026-12-14T09:00:00Z";
+  const s = summarizeUsage([start({ at }), start({ at, format: "choice" }), start({ at, list_id: "l2" })], NOW, 7);
+  assert.equal(s.exercises, 3);
+});
+
+test("finishedShare never exceeds 1", () => {
+  // Ends whose start fell before the window (or was never sent).
+  const s = summarizeUsage(
+    [
+      start({ at: "2026-12-14T09:00:00Z" }),
+      event({ kind: "exercise_end", format: "written", family: "amirnet", list_id: "l1", ended: "finished", at: "2026-12-14T09:10:00Z" }),
+      event({ kind: "exercise_end", format: "choice", family: "amirnet", list_id: "l1", ended: "finished", at: "2026-12-14T09:20:00Z" })
+    ],
+    NOW,
+    7
+  );
+  assert.equal(s.finishedShare, 1);
 });

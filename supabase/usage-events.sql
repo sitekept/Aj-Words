@@ -9,9 +9,12 @@
 -- Anonymous by design: a random device id, no score, no answer, no card content,
 -- and the literal 'local' for a list created in the app.
 --
--- The app (anon / publishable key) can only INSERT. Nobody can read, update or
--- delete through the API with that key; `npm run usage` reads with the
--- service-role key, which bypasses row level security.
+-- The app (the public anon key) can only INSERT, and only the nine event
+-- columns: every table privilege is revoked from anon and authenticated, then
+-- anon gets back a column-level INSERT (so id and received_at stay the
+-- server's). Nobody can read, update or delete through the API with that key;
+-- `npm run usage` reads with the service-role key, which bypasses row level
+-- security.
 
 create table if not exists public.usage_events (
   id          bigint generated always as identity primary key,
@@ -53,11 +56,11 @@ create policy "usage_events_insert" on public.usage_events
   for insert to anon
   with check (true);
 
--- Column-level grant: received_at stays owned by the server (its default).
-revoke insert on public.usage_events from anon;
+-- Nothing for anon or authenticated but a column-level INSERT: received_at and
+-- id stay owned by the server (their defaults).
+revoke all on public.usage_events from anon, authenticated;
 grant insert (device, kind, format, locale, family, list_id, ended, build, at)
   on public.usage_events to anon;
-revoke select, update, delete on public.usage_events from anon, authenticated;
 
 create index if not exists usage_events_at_idx on public.usage_events (at);
 create index if not exists usage_events_device_at_idx on public.usage_events (device, at);
