@@ -9393,7 +9393,7 @@
       },
       {
         "word": "הון עצמי",
-        "translation": "$\\text{הון עצמי} = \\text{נכסים} - \\text{התחייבויות}$",
+        "translation": "$= \\text{נכסים} - \\text{התחייבויות}$",
         "note": "Capitaux propres · Égal à la différence entre le total des actifs et le total des dettes ; comprend le capital social et les réserves.",
         "he": {
           "note": "ההפרש בין סך הנכסים לסך ההתחייבויות · כולל את הון המניות ואת העודפים."
@@ -9437,7 +9437,7 @@
       },
       {
         "word": "עלות המכירות / עלות המכר",
-        "translation": "$\\text{עלות המכירות} = \\text{מלאי פתיחה} + \\text{קניות} - \\text{מלאי סגירה}$",
+        "translation": "$= \\text{מלאי פתיחה} + \\text{קניות} - \\text{מלאי סגירה}$",
         "note": "Coût des ventes · Coût des marchandises effectivement vendues au cours de la période.",
         "he": {
           "note": "עלות הסחורה שנמכרה בפועל במהלך התקופה."
@@ -9445,7 +9445,7 @@
       },
       {
         "word": "רווח גולמי",
-        "translation": "$\\text{רווח גולמי} = \\text{מכירות} - \\text{עלות המכירות}$",
+        "translation": "$= \\text{מכירות} - \\text{עלות המכירות}$",
         "note": "Marge brute · Différence entre le chiffre d'affaires des ventes et le coût des ventes.",
         "he": {
           "note": "ההפרש בין הכנסות המכירות לבין עלות המכירות."
@@ -9453,7 +9453,7 @@
       },
       {
         "word": "רווח נקי / הפסד נקי",
-        "translation": "$\\text{רווח נקי} = \\text{מכירות} - \\text{עלות המכירות} - \\text{הוצאות}$",
+        "translation": "$= \\text{מכירות} - \\text{עלות המכירות} - \\text{הוצאות}$",
         "note": "Résultat net (bénéfice ou perte) · Résultat final de la période après déduction de toutes les charges et des impôts.",
         "he": {
           "note": "רווח או הפסד · התוצאה הסופית של התקופה לאחר ניכוי כל ההוצאות והמסים."
@@ -9548,7 +9548,7 @@
       },
       {
         "word": "פחת / הוצאות פחת",
-        "translation": "$\\text{הוצאות פחת} = \\text{עלות מקורית} \\times \\dfrac{1}{\\text{אורך חיים}} \\times \\dfrac{\\text{חודשים}}{12}$",
+        "translation": "$= \\text{עלות מקורית} \\times \\dfrac{1}{\\text{אורך חיים}} \\times \\dfrac{\\text{חודשים}}{12}$",
         "note": "Amortissement / Dotation aux amortissements · Répartition systématique du coût d'une immobilisation sur sa durée d'utilité.",
         "he": {
           "note": "הקצאה שיטתית של עלות הרכוש הקבוע על פני אורך חייו השימושיים."
@@ -9565,7 +9565,7 @@
       },
       {
         "word": "עלות מופחתת",
-        "translation": "$\\text{עלות מופחתת} = \\text{עלות מקורית} - \\text{פחת שנצבר}$",
+        "translation": "$= \\text{עלות מקורית} - \\text{פחת שנצבר}$",
         "note": "Valeur nette comptable · Valeur nette de l'immobilisation présentée à l'actif du bilan.",
         "he": {
           "note": "השווי נטו של הרכוש הקבוע כפי שהוא מוצג בנכסי המאזן."
@@ -9582,7 +9582,7 @@
       },
       {
         "word": "רווח הון / הפסד הון",
-        "translation": "$\\text{רווח או הפסד הון} = \\text{תמורה} - \\text{עלות מופחתת}$",
+        "translation": "$= \\text{תמורה} - \\text{עלות מופחתת}$",
         "note": "Plus-value ou moins-value de cession · Écart entre le prix de cession d'une immobilisation et sa valeur nette comptable à la date de vente.",
         "he": {
           "note": "ההפרש בין התמורה ממכירת הרכוש הקבוע לבין עלותו המופחתת ביום המכירה."
@@ -11106,7 +11106,7 @@
       },
       {
         "word": "חישוב מלאי סגירה מתוך עלות המכר",
-        "translation": "$\\text{מלאי סגירה} = \\text{מלאי פתיחה} + \\text{קניות} - \\text{עלות המכר}$",
+        "translation": "$= \\text{מלאי פתיחה} + \\text{קניות} - \\text{עלות המכר}$",
         "note": "Formule inverse du stock de clôture · Utilisée lorsque le coût des ventes est donné dans l'énoncé",
         "he": {
           "note": "משמשת כאשר עלות המכר נתונה בשאלה"
@@ -11132,7 +11132,7 @@
       },
       {
         "word": "נוסחת חישוב מלאי סגירה ביחידות",
-        "translation": "$\\text{מלאי סגירה (ביחידות)} = \\text{מלאי פתיחה (ביחידות)} + \\text{קניות (ביחידות)} - \\text{מכירות (ביחידות)}$",
+        "translation": "$= \\text{מלאי פתיחה (ביחידות)} + \\text{קניות (ביחידות)} - \\text{מכירות (ביחידות)}$",
         "note": "Calcul du stock de clôture en unités · Multiplié ensuite par עלות ליחידה pour obtenir la valeur en shekels",
         "he": {
           "note": "לאחר מכן מכפילים בעלות ליחידה כדי לקבל את השווי בשקלים"
@@ -11788,7 +11788,7 @@
       },
       {
         "word": "שטח מלבן בהיסטוגרמה",
-        "translation": "$\\text{שטח} = d_i \\cdot (L_1 - L_0) = f_i$",
+        "translation": "$d_i \\cdot (L_1 - L_0) = f_i$",
         "note": "Aire d'un rectangle d'histogramme · Erreur à éviter : utiliser $f(x)$ sur l'axe vertical au lieu de la densité $d(x)$ lorsque les classes ont des largeurs inégales",
         "he": {
           "note": "טעות שיש להימנע ממנה: להציג $f(x)$ על הציר האנכי במקום הצפיפות $d(x)$ כאשר רוחבי המחלקות אינם שווים"
@@ -11915,7 +11915,7 @@
       },
       {
         "word": "ממוצע של מדגם מאוחד",
-        "translation": "$\\bar{X}_{\\text{מאוחד}} = \\frac{n_1 \\bar{X}_1 + n_2 \\bar{X}_2}{n_1 + n_2}$",
+        "translation": "$\\frac{n_1 \\bar{X}_1 + n_2 \\bar{X}_2}{n_1 + n_2}$",
         "note": "Moyenne d'un échantillon réuni (moyenne pondérée) · Se situe toujours entre $\\bar{X}_1$ et $\\bar{X}_2$",
         "he": {
           "note": "ממוצע משוקלל · נמצא תמיד בין $\\bar{X}_1$ ל-$\\bar{X}_2$"

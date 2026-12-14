@@ -316,11 +316,45 @@ export const RESOLVED_CONTENT_CHECKS = [
   "dollars",
   "katex",
   "distinct-answers",
-  "markup-min-cards"
+  "markup-min-cards",
+  "formula-names-term"
 ] as const;
 
 const BLANK_RUN = /_{2,}/g;
 const blankRuns = (text: string) => text.match(BLANK_RUN)?.length ?? 0;
+
+const LEFT_HAND_TEXT = /\\text\{([^{}]*)\}/g;
+const wordsOf = (text: string): string[] =>
+  text.normalize("NFC").toLowerCase().match(/\p{L}{3,}/gu) ?? [];
+
+/**
+ * The `\text{…}` on the left of a formula's first `=` that repeats a word of
+ * the card's other side, or null. « הון עצמי » → « $\text{הון עצמי} =
+ * \text{נכסים} - \text{התחייבויות}$ » gives its answer away twice: among
+ * four formulas the right one is the one that opens with the question, and
+ * the reverse question shows the term it asks for. Such a formula is written
+ * without its left-hand side (« $= \text{נכסים} - \text{התחייבויות}$ »; the
+ * `=` stays on a formula of Hebrew words, which KaTeX lays out left to right,
+ * so that a difference is not read backwards). Symbols are not looked at:
+ * « $MC(1) = AVC(1)$ » is a relation between two things the question names.
+ */
+export const termNamedByFormula = (word: string, translation: string): string | null => {
+  const math = parseRichText(translation).find((segment) => segment.kind === "math");
+  if (!math) {
+    return null;
+  }
+  const equals = math.value.indexOf("=");
+  if (equals <= 0) {
+    return null;
+  }
+  const asked = new Set(wordsOf(withoutRichSegments(word)));
+  for (const match of math.value.slice(0, equals).matchAll(LEFT_HAND_TEXT)) {
+    if (wordsOf(match[1]).some((part) => asked.has(part))) {
+      return match[1];
+    }
+  }
+  return null;
+};
 
 /**
  * Every check the bundle tests apply to the French entries, applied to the
@@ -385,6 +419,16 @@ export const checkResolvedContent = (
 
       if (!card.word.trim() || !card.translation.trim()) {
         fail("empty", where, "word and translation must not be empty");
+      }
+
+      // A formula never opens with the term it is the answer to.
+      const named = termNamedByFormula(card.word, card.translation);
+      if (named) {
+        fail(
+          "formula-names-term",
+          where,
+          `the formula opens with « ${named} », which the other side of the card already says: write it without its left-hand side`
+        );
       }
 
       // Hand-written distractors: 3 or more, distinct, never the answer.

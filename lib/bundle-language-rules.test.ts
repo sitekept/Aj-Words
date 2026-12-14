@@ -287,7 +287,12 @@ const CONTENT_CASES: Array<[string, Mutation]> = [
   ["question-type", (b) => {
     he(b, "fx-amirnet-a", 3).distractors = ["לשבת", "לישון", "לאכול"];
   }],
-  ["min-terms", (b) => { find(b, "fx-yael").terms?.splice(3); }]
+  ["min-terms", (b) => { find(b, "fx-yael").terms?.splice(3); }],
+  // A formula that opens with the term it answers: the option that repeats
+  // the question is the right one, and the reverse question shows its answer.
+  ["formula-names-term", (b) => {
+    he(b, "fx-course", 1).translation = "$\\text{הון עצמי} = A - L$";
+  }]
 ];
 
 for (const [check, mutate] of CONTENT_CASES) {
