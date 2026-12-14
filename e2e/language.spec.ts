@@ -296,6 +296,41 @@ test("the Langue control switches to עברית and back", async ({ page }) => {
   ).toBeVisible();
 });
 
+test("both home screens carry a labelled Langue button", async ({ page }) => {
+  await seedKey(page, LOCALE_KEY, "fr");
+  await page.goto("/");
+  await expect(welcomeHeading(page)).toBeVisible();
+
+  // The welcome screen: at the top of the card, above the question, so a
+  // phone shows it without scrolling.
+  const onWelcome = page
+    .locator(".exam-picker")
+    .getByRole("button", { name: "Langue", exact: true });
+  await expect(onWelcome).toBeInViewport();
+  const question = page.getByRole("heading", { name: "Que veux-tu réviser ?" });
+  expect((await onWelcome.boundingBox())!.y).toBeLessThan((await question.boundingBox())!.y);
+
+  // The library — « Accueil » once something is chosen: beside « Changer
+  // d'examen », a button with its name, where the topbar has only an icon.
+  await page.locator(".exam-choice-amirnet").click();
+  await expect(page.getByRole("heading", { name: "Listes de mots" })).toBeVisible();
+  const current = page.locator(".exam-current");
+  await expect(current.getByRole("button", { name: "Changer d’examen" })).toBeVisible();
+  await current.getByRole("button", { name: "Langue", exact: true }).click();
+  await expect(languageHeading(page)).toBeVisible();
+  await languageCard(page, "עברית").click();
+  await expectDocument(page, "he");
+  expect(await stored(page, LOCALE_KEY)).toBe("he");
+
+  // In Hebrew the same button, found by its place and never by its wording,
+  // leads back.
+  await press(page, page.locator(".exam-current .language-button"));
+  await languageCard(page, "Français").click();
+  await expectDocument(page, "fr");
+  expect(await stored(page, LOCALE_KEY)).toBe("fr");
+  await expect(current.getByRole("button", { name: "Langue", exact: true })).toBeVisible();
+});
+
 const WORDS: WordPair[] = [
   { word: "nord", translation: "north" },
   { word: "sud", translation: "south" },

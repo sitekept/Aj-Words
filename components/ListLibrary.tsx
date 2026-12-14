@@ -1,4 +1,5 @@
 import { ArrowLeftRight, ArrowRight, BookOpen, Pencil, Plus, Timer, Trash2 } from "lucide-react";
+import { LanguageButton } from "@/components/LanguageButton";
 import { Mascot } from "@/components/Mascot";
 import { TaggedText } from "@/components/TaggedText";
 import { ProgressSummary } from "@/components/ProgressSummary";
@@ -39,6 +40,8 @@ interface ListLibraryProps {
   onEdit: (list: WordList) => void;
   onSelect: (listId: string) => void;
   onChangeExam: () => void;
+  /** The « Langue » control, beside « Changer d'examen » (LanguageButton). */
+  onChangeLanguage?: () => void;
   /** The chosen exam's mock exams (lib/mock-exams.ts), shown first. */
   mockExams?: MockExamCard[];
   onStartMock?: (run: MockExamRun) => void;
@@ -177,6 +180,7 @@ export function ListLibrary({
   onEdit,
   onSelect,
   onChangeExam,
+  onChangeLanguage,
   mockExams = [],
   onStartMock
 }: ListLibraryProps) {
@@ -324,14 +328,17 @@ export function ListLibrary({
                 : t.current.none}
           </strong>
         </p>
-        <Button
-          variant="secondary"
-          size="sm"
-          icon={<ArrowLeftRight size={16} />}
-          onClick={onChangeExam}
-        >
-          {exam ? t.current.change : t.current.choose}
-        </Button>
+        <div className="exam-current-actions">
+          <Button
+            variant="secondary"
+            size="sm"
+            icon={<ArrowLeftRight size={16} />}
+            onClick={onChangeExam}
+          >
+            {exam ? t.current.change : t.current.choose}
+          </Button>
+          {onChangeLanguage ? <LanguageButton onClick={onChangeLanguage} /> : null}
+        </div>
       </div>
 
       {mockExams.length && onStartMock ? (

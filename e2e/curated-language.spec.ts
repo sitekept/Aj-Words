@@ -143,7 +143,8 @@ test("in Hebrew, a beta tester is offered AMIRNET and the courses, never YAEL, a
 
   // The courses: the 28 lists in Hebrew; the local list of the earlier build
   // and the list Hebrew hides stay out of sight.
-  await press(page, page.locator(".exam-current button"));
+  // « Changer d'examen »: the box's other button is « Langue ».
+  await press(page, page.locator(".exam-current button:not(.language-button)"));
   await press(page, examChoice(page, "perso"));
   const personal = hebrewBundleTitles().personal;
   expect(personal).toHaveLength(28);

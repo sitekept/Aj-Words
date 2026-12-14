@@ -2907,6 +2907,13 @@ blockquote {
   min-height: 44px;
 }
 
+/* « Changer d'examen » and « Langue », side by side while they fit. */
+.exam-current-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .library-section-description {
   margin: -6px 0 10px;
   color: var(--muted);
@@ -4508,15 +4515,23 @@ html[lang="he"] .locale-only-fr {
   }
 }
 
-/* The « Langue » control: in the topbar, next to the theme button… */
+/* The « Langue » control: an icon in the topbar, next to the theme button… */
 .language-toggle {
   color: var(--text);
 }
 
-/* …and at the foot of the exam welcome screen. */
-.exam-picker-language {
+/* …and a labelled button (LanguageButton) on the two home screens: beside
+   « Changer d'examen » in the library (.exam-current-actions), and at the top
+   of the exam welcome screen, opposite the brand — seen at once on a phone. */
+.exam-picker-head {
   display: flex;
-  justify-content: start;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.exam-picker-language {
+  flex: none;
 }
 
 /* ==========================================================================

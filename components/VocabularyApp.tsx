@@ -1068,6 +1068,7 @@ export function VocabularyApp() {
               lists={libraryLists}
               selectedListId={selectedListId}
               onChangeExam={changeExam}
+              onChangeLanguage={openLanguagePicker}
               onCreate={() => setListFormState({ mode: "create" })}
               onDelete={deleteList}
               onEdit={(list) => setListFormState({ mode: "edit", list })}

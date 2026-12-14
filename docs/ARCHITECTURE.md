@@ -733,6 +733,7 @@ Still present, on purpose:
 | --- | --- |
 | `VocabularyApp.tsx` | Top-level orchestrator: view state machine, list selection, SW registration, UI persistence, and the language (resolves it, provides the dictionary, applies a change). |
 | `LanguagePicker.tsx` | The language screen (« Choisis ta langue · בחרו שפה »): replaces everything until a language is known, and again from the « Langue » control. Bilingual by nature: each card is written in its own language. |
+| `LanguageButton.tsx` | The labelled « Langue » button of the two home screens (top of the exam welcome screen; beside « Changer d'examen » in the library): reopens the language screen. The topbar has its icon-only twin. |
 | `LoadingScreen.tsx` | The loading screen, which is also the server render: its text is in the markup in every language, CSS shows the one of `<html lang>`. |
 | `TaggedText.tsx` | Renders a dictionary sentence holding numbered tags (`<1>…</1>`, `<2/>`) without a wrapper element. |
 | `Isolate.tsx` | Keeps one card text whole inside a line that joins several, as a bidi isolate in Hebrew; renders its children bare in French. |

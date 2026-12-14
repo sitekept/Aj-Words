@@ -1,5 +1,6 @@
-import { ArrowRight, Check, Languages } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { InstallAppGuide } from "@/components/InstallAppGuide";
+import { LanguageButton } from "@/components/LanguageButton";
 import { Button, cx } from "@/components/ui";
 import { listCourses } from "@/lib/courses";
 import {
@@ -24,7 +25,7 @@ interface ExamPickerProps {
   onChoose: (choice: LibraryChoice) => void;
   /** Present only when changing exam: goes back without changing anything. */
   onCancel?: () => void;
-  /** The « Langue » control: reopens the language screen. */
+  /** The « Langue » control, at the top of the card (LanguageButton). */
   onChangeLanguage?: () => void;
 }
 
@@ -54,7 +55,14 @@ export function ExamPicker({
   return (
     <section className="exam-picker" aria-labelledby={EXAM_PICKER_HEADING_ID}>
       <div className="exam-picker-intro">
-        <p className="eyebrow">{messages.welcome.brand}</p>
+        <div className="exam-picker-head">
+          <p className="eyebrow">{messages.welcome.brand}</p>
+          {onChangeLanguage ? (
+            <div className="exam-picker-language">
+              <LanguageButton onClick={onChangeLanguage} />
+            </div>
+          ) : null}
+        </div>
         <h1 id={EXAM_PICKER_HEADING_ID} tabIndex={-1}>
           {changing ? messages.welcome.changeTitle : messages.welcome.title}
         </h1>
@@ -156,18 +164,6 @@ export function ExamPicker({
         </p>
       ) : null}
 
-      {onChangeLanguage ? (
-        <div className="exam-picker-language">
-          <Button
-            variant="ghost"
-            size="sm"
-            icon={<Languages size={17} aria-hidden="true" />}
-            onClick={onChangeLanguage}
-          >
-            {messages.app.languageControl}
-          </Button>
-        </div>
-      ) : null}
     </section>
   );
 }
