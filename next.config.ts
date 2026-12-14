@@ -21,17 +21,21 @@ import packageJson from "./package.json" with { type: "json" };
 // When cloud sync is configured, its Supabase origin must be reachable by the
 // browser (auth, REST). We read the same public env var the client uses and add
 // ONLY that exact origin to connect-src — the strict default (connect-src
-// 'self') is kept whenever sync is off.
-const supabaseOrigin = (() => {
-  const raw = process.env.NEXT_PUBLIC_SUPABASE_URL;
+// 'self') is kept whenever sync is off. The anonymous usage events
+// (lib/useUsageTracking.ts) get the same treatment: the origin of
+// NEXT_PUBLIC_USAGE_URL, and nothing when it is unset.
+const originOf = (raw: string | undefined) => {
   try {
     return raw ? new URL(raw).origin : null;
   } catch {
     return null;
   }
-})();
+};
 
-const connectSrc = ["'self'", supabaseOrigin].filter(Boolean).join(" ");
+const supabaseOrigin = originOf(process.env.NEXT_PUBLIC_SUPABASE_URL);
+const usageOrigin = originOf(process.env.NEXT_PUBLIC_USAGE_URL);
+
+const connectSrc = [...new Set(["'self'", supabaseOrigin, usageOrigin].filter(Boolean))].join(" ");
 
 // `next dev` compiles modules through React Refresh, whose runtime evaluates
 // code as a string — so a CSP without 'unsafe-eval' kills hot reloading AND

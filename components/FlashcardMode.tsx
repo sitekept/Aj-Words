@@ -39,6 +39,10 @@ interface FlashcardModeProps {
   onBack: () => void;
   onPositionChange: (nextIndex: number) => void;
   onUndo: (snapshot: VocabularyItem) => void;
+  /** Called once each time the summary opens (the last card assessed). */
+  onComplete?: () => void;
+  /** Called when the summary's « Recommencer » starts a new pass. */
+  onRestart?: () => void;
 }
 
 interface LastAction {
@@ -117,7 +121,9 @@ export function FlashcardMode({
   onAssess,
   onBack,
   onPositionChange,
-  onUndo
+  onUndo,
+  onComplete,
+  onRestart
 }: FlashcardModeProps) {
   const messages = useMessages();
   const dirOf = useCardDir();
@@ -281,6 +287,7 @@ export function FlashcardMode({
 
       if (isLastCard) {
         setComplete(true);
+        onComplete?.();
         return;
       }
 
@@ -504,7 +511,13 @@ export function FlashcardMode({
             <Button variant="secondary" icon={<ArrowLeft size={18} className="icon-mirror" />} onClick={onBack}>
               {messages.flashcards.summary.backToList}
             </Button>
-            <Button icon={<RotateCcw size={18} />} onClick={restart}>
+            <Button
+              icon={<RotateCcw size={18} />}
+              onClick={() => {
+                restart();
+                onRestart?.();
+              }}
+            >
               {messages.flashcards.summary.repeat}
             </Button>
           </div>

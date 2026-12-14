@@ -30,6 +30,8 @@ import { WordFormModal } from "@/components/WordFormModal";
 import { Button, IconButton, Modal, cx } from "@/components/ui";
 import { canEditLibrary } from "@/lib/app-mode";
 import { useCloudSync } from "@/lib/useCloudSync";
+import { useUsageTracking } from "@/lib/useUsageTracking";
+import { usageListId, type UsageExercise, type UsageFormat } from "@/lib/usage-events";
 import { APP_BUILD_LABEL, buildFeedbackUrl } from "@/lib/app-version";
 import {
   libraryChoiceOf,
@@ -250,6 +252,14 @@ const removeListParamFromUrl = () => {
   url.searchParams.delete("list");
   window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
 };
+
+// What the anonymous usage events say about an exercise on a list: never its
+// title, and a list created in the app is only « local » (lib/usage-events.ts).
+const exerciseOf = (list: WordList, format: UsageFormat): UsageExercise => ({
+  format,
+  family: libraryChoiceOf(list),
+  listId: usageListId(list.id, isPublicListId(list.id))
+});
 
 export function VocabularyApp() {
   // The app's language (lib/locale.ts): resolved after mount, null while the
@@ -608,6 +618,19 @@ export function VocabularyApp() {
   };
 
   const appReady = store.hydrated && uiHydrated;
+  // Anonymous usage events (lib/useUsageTracking.ts): inert unless the
+  // production build has its endpoint. Nothing is shown.
+  const usage = useUsageTracking(locale, appReady);
+
+  // Leaving an exercise view, whatever the path (✕, « Quitter l'examen »,
+  // « Retour à la liste », the logo-less home, a hidden list), ends the run as
+  // « left » — a no-op once it has `finished`, or when none is open.
+  const { endExercise } = usage;
+  useEffect(() => {
+    if (!inExercise) {
+      endExercise("left");
+    }
+  }, [inExercise, endExercise]);
 
   useEffect(() => {
     if (!pendingFocusId) {
@@ -844,6 +867,7 @@ export function VocabularyApp() {
     setQuizAttempts([]);
     setQuizOutcome({ unanswered: 0, timedOut: false });
     setView("quiz");
+    usage.startExercise(exerciseOf(selectedList, mode), Boolean(session));
   };
 
   const startMock = (run: MockExamRun) => {
@@ -866,11 +890,13 @@ export function VocabularyApp() {
     setQuizOutcome({ unanswered: 0, timedOut: false });
     setView("quiz");
     window.scrollTo({ top: 0 });
+    usage.startExercise({ format: "mock", family: examId, listId: mock.id }, Boolean(session));
   };
 
   const startFlashcards = (list: WordList) => {
     setFlashcardInitialIndex(readFlashcardPosition(list.id, list.items.length));
     setView("flashcards");
+    usage.startExercise(exerciseOf(list, "flashcards"), false);
   };
 
   const reviewTest = (entry: TestHistoryEntry) => {
@@ -1171,6 +1197,10 @@ export function VocabularyApp() {
                   store.recordFlashcardProgress(selectedList.id, itemId, outcome);
                 }}
                 onBack={() => setView("list")}
+                onComplete={() => usage.endExercise("finished")}
+                onRestart={() =>
+                  usage.startExercise(exerciseOf(selectedList, "flashcards"), false)
+                }
                 onPositionChange={(nextIndex) =>
                   writeFlashcardPosition(selectedList.id, nextIndex)
                 }
@@ -1200,6 +1230,7 @@ export function VocabularyApp() {
                   setView("list");
                 }}
                 onFinish={(attempts, outcome) => {
+                  usage.endExercise("finished");
                   clearQuizSession(selectedList.id, quizMode);
                   // A timed run abandoned with « Retour » and reopened after its
                   // deadline has no answer at all: it is not a result, so it is
@@ -1240,6 +1271,9 @@ export function VocabularyApp() {
                 }}
                 onBack={goHome}
                 onFinish={(attempts, outcome) => {
+                  // « Arrêter l’examen » reaches the score too, but the student
+                  // quit: it ends as « left » (spec), like ✕ and « Quitter ».
+                  usage.endExercise(outcome.stopped ? "left" : "finished");
                   clearQuizSession(activeMock.id, "exam");
                   if (attempts.length > 0) {
                     const result = {
@@ -1285,6 +1319,10 @@ export function VocabularyApp() {
                     masteredAtStart: masteredIds(activeMock.list)
                   });
                   setView("quiz");
+                  usage.startExercise(
+                    { format: "mock", family: activeMock.exam, listId: activeMock.id },
+                    false
+                  );
                 }}
               />
             ) : null}
@@ -1309,6 +1347,7 @@ export function VocabularyApp() {
                     masteredAtStart: masteredIds(selectedList)
                   });
                   setView("quiz");
+                  usage.startExercise(exerciseOf(selectedList, quizMode), false);
                 }}
               />
             ) : null}
