@@ -39,6 +39,7 @@ export const library = {
     last: (correct: number, total: number) => `תוצאה אחרונה: ${correct}/${total}`
   },
   otherLists: "רשימות נוספות",
+  courseCount: (count: number) => (count === 1 ? "רשימה אחת" : `${count} רשימות`),
   personalDescription: "הקורסים, המונחים והנוסחאות שלכם: כל מה שעוד רוצים ללמוד.",
   card: {
     wordCount: (count: number) => (count === 1 ? "מונח אחד" : `${count} מונחים`),

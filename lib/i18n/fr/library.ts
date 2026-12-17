@@ -43,6 +43,8 @@ export const library = {
   },
   /** Heading of the lists that belong to no course, or to no section. */
   otherLists: "Autres listes",
+  /** Beside a course: « 18 listes ». */
+  courseCount: (count: number) => `${count} ${count <= 1 ? "liste" : "listes"}`,
   /** Description under the « Listes personnalisées » heading. */
   personalDescription:
     "Tes cours, tes termes, tes formules : tout ce que tu veux apprendre en plus.",

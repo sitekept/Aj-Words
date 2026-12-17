@@ -1,5 +1,10 @@
 import { expect, test } from "@playwright/test";
-import { gotoHome, quizPrompt, startMode } from "./helpers";
+import {
+  gotoHome,
+  openAllCourses,
+  quizPrompt,
+  startMode
+} from "./helpers";
 
 // The curated-library build (NEXT_PUBLIC_CURATED_LIBRARY=1) is what beta testers
 // actually get: the lists ship in the bundle and every path that would add,
@@ -122,6 +127,9 @@ test("the library ships its lists and nothing can change them", async ({
     "Oulpan",
     "Statistiques"
   ]);
+  // Closed until opened: the subjects come first, not their lists.
+  await expect(page.locator(".list-card")).toHaveCount(0);
+  await openAllCourses(page);
   await expect(
     page.getByRole("button", { name: /^Mots ilan Berenstein/ })
   ).toBeVisible();
@@ -293,6 +301,7 @@ test("local lists left by an earlier build stay stored but out of sight", async 
   // leftover local one.
   await page.getByRole("button", { name: "Changer d’examen" }).click();
   await page.getByRole("button", { name: /^Listes personnalisées\b/ }).click();
+  await openAllCourses(page);
   await expect(
     page.getByRole("button", { name: /^Mots ilan Berenstein/ })
   ).toBeVisible();

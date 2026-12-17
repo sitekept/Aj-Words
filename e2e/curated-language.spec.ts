@@ -1,5 +1,8 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { hebrewBundleTitles } from "./helpers";
+import {
+  hebrewBundleTitles,
+  openAllCourses
+} from "./helpers";
 
 // The language (lib/locale.ts) in the curated-library build, what beta testers
 // get: e2e/language.spec.ts covers the authoring build, this one runs in the
@@ -146,6 +149,7 @@ test("in Hebrew, a beta tester is offered AMIRNET and the courses, never YAEL, a
   // « Changer d'examen »: the box's other button is « Langue ».
   await press(page, page.locator(".exam-current button:not(.language-button)"));
   await press(page, examChoice(page, "perso"));
+  await openAllCourses(page);
   const personal = hebrewBundleTitles().personal;
   expect(personal).toHaveLength(28);
   await expectLibraryTitles(page, personal);

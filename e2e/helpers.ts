@@ -289,3 +289,19 @@ export const frenchCards = (listId: string): Array<Pick<HebrewCard, "id" | "word
 
 /** Whitespace as the browser shows it: runs collapsed, edges trimmed. */
 export const squash = (text: string) => text.replace(/\s+/g, " ").trim();
+
+/**
+ * « Listes personnalisées » shows one block per course, closed until it is
+ * opened: opens them all, so every list card is on the page.
+ */
+export const openAllCourses = async (page: Page) => {
+  const toggles = page.locator(".library-course-toggle");
+  await expect(toggles.first()).toBeVisible();
+  const closed = page.locator('.library-course-toggle[aria-expanded="false"]');
+  while ((await closed.count()) > 0) {
+    const left = await closed.count();
+    await closed.first().focus();
+    await page.keyboard.press("Enter");
+    await expect(closed).toHaveCount(left - 1);
+  }
+};

@@ -1,4 +1,14 @@
-import { ArrowLeftRight, ArrowRight, BookOpen, Pencil, Plus, Timer, Trash2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import {
+  ArrowLeftRight,
+  ArrowRight,
+  BookOpen,
+  ChevronDown,
+  Pencil,
+  Plus,
+  Timer,
+  Trash2
+} from "lucide-react";
 import { LanguageButton } from "@/components/LanguageButton";
 import { Mascot } from "@/components/Mascot";
 import { TaggedText } from "@/components/TaggedText";
@@ -209,6 +219,22 @@ export function ListLibrary({
     list,
     due: countDue(list.items, now)
   }));
+  // A course is closed until it is opened, so the panel first shows the
+  // subjects and not every list. The open list's course opens by itself (the
+  // student finds their place on the way back); a lone course starts open.
+  // Keyed by title: a new course must not shift the others.
+  const courses = groups.flatMap((group) => group.courses ?? []);
+  const [courseOpen, setCourseOpen] = useState<Record<string, boolean>>({});
+  const selectedCourse = courses.find((course) =>
+    course.lists.some((list) => list.id === selectedListId)
+  )?.title;
+  useEffect(() => {
+    if (selectedCourse !== undefined) {
+      setCourseOpen((open) => ({ ...open, [selectedCourse]: true }));
+    }
+  }, [selectedListId, selectedCourse]);
+  const isCourseOpen = (title: string) => courseOpen[title] ?? courses.length === 1;
+
   const totalDue = dueByList.reduce((sum, entry) => sum + entry.due, 0);
   const nextList = dueByList.find((entry) => entry.due > 0)?.list ?? null;
 
@@ -387,22 +413,49 @@ export function ListLibrary({
               <div className="library-courses">
                 {group.courses.map((course) => {
                   const courseHeadingId = `library-${key}-${course.key}`;
+                  const open = isCourseOpen(course.title);
+                  const due = course.lists.reduce(
+                    (sum, list) => sum + countDue(list.items, now),
+                    0
+                  );
                   return (
                     <section
                       className="library-course"
                       aria-labelledby={courseHeadingId}
                       key={course.key}
                     >
-                      <h4
-                        className="library-course-title"
-                        id={courseHeadingId}
-                        dir={locale === "he" ? "rtl" : "auto"}
-                      >
-                        {course.title}
+                      <h4 className="library-course-heading">
+                        <button
+                          type="button"
+                          className="library-course-toggle"
+                          aria-expanded={open}
+                          onClick={() =>
+                            setCourseOpen((state) => ({ ...state, [course.title]: !open }))
+                          }
+                        >
+                          <span
+                            className="library-course-title"
+                            id={courseHeadingId}
+                            dir={locale === "he" ? "rtl" : "auto"}
+                          >
+                            {course.title}
+                          </span>{" "}
+                          <span className="library-course-count">
+                            {t.courseCount(course.lists.length)}
+                          </span>{" "}
+                          {due > 0 ? (
+                            <span className="due-badge">{t.card.due(due)}</span>
+                          ) : null}
+                          <ChevronDown
+                            size={20}
+                            className="library-course-chevron"
+                            aria-hidden="true"
+                          />
+                        </button>
                       </h4>
-                      <div className="list-grid">
-                        {course.lists.map(renderCard)}
-                      </div>
+                      {open ? (
+                        <div className="list-grid">{course.lists.map(renderCard)}</div>
+                      ) : null}
                     </section>
                   );
                 })}

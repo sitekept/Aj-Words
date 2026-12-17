@@ -831,7 +831,7 @@ Still present, on purpose:
 | `LoadingScreen.tsx` | The loading screen, which is also the server render: its text is in the markup in every language, CSS shows the one of `<html lang>`. |
 | `TaggedText.tsx` | Renders a dictionary sentence holding numbered tags (`<1>…</1>`, `<2/>`) without a wrapper element. |
 | `Isolate.tsx` | Keeps one card text whole inside a line that joins several, as a bidi isolate in Hebrew; renders its children bare in French. |
-| `ListLibrary.tsx` | Sidebar of list cards with inline progress and edit/delete actions, showing only what the welcome menu chose: an exam's lists by section, with its « Examens blancs » above them, or « Listes personnalisées » grouped by course. |
+| `ListLibrary.tsx` | Sidebar of list cards with inline progress and edit/delete actions, showing only what the welcome menu chose: an exam's lists by section, with its « Examens blancs » above them, or « Listes personnalisées » grouped by course (one block per course, closed until opened). |
 | `ListDetail.tsx` | Single-list view: words, progress summary, study launchers (« Chrono examen » on exam lists), test history. |
 | `FlashcardMode.tsx` | Swipe flashcard deck ([§9](#9-flashcards)). |
 | `QuizRunner.tsx` | Quiz engine UI and session logic ([§8](#8-quiz-engine)). |
@@ -1150,7 +1150,7 @@ move.**
   Hebrew: add it there, scoped; never edit a base rule to serve Hebrew (its physical value is what the
   French page shows); `:where(html[lang="he"])` loosens a rule without raising its specificity.
   An element that is, or holds, `dir="auto"` keeps its **physical** base rule (`.choice-option`,
-  `.library-course-title`, `.list-card-main`) and is turned in the block: a logical keyword
+  `.list-card-main`) and is turned in the block: a logical keyword
   would follow the element's own text, and a Hebrew option on the French page would jump to the
   right. Hebrew typography is there too: Rubik first, no `text-transform`, letter-spacing or
   simulated italics, looser line heights on card faces.

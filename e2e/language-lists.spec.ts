@@ -1,5 +1,11 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { gotoHome, hebrewBundleTitles, startMode, type WordPair } from "./helpers";
+import {
+  gotoHome,
+  hebrewBundleTitles,
+  openAllCourses,
+  startMode,
+  type WordPair
+} from "./helpers";
 
 // The bundled lists in two languages (lib/builtin-catalogue.ts), authoring
 // build. Hebrew shows the nine AMIRNET lists and the course lists (cards under
@@ -351,6 +357,7 @@ test("in Hebrew, a list made in the app is shown among the course lists", async 
   await expect(examChoice(page, "amirnet")).toBeVisible();
   await expect(examChoice(page, "yael")).toHaveCount(0);
   await press(page, examChoice(page, "perso"));
+  await openAllCourses(page);
 
   // The 28 course lists in Hebrew and the list made in the app: nothing else
   // — no French title, none of the lists Hebrew hides.

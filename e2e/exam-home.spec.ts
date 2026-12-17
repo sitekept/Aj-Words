@@ -1,8 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
 import {
-  EXAM_CHOICE_KEY,
   createListWithTerms,
+  EXAM_CHOICE_KEY,
   gotoHome,
+  openAllCourses,
   seedExamChoice
 } from "./helpers";
 
@@ -233,6 +234,7 @@ test("a local list lives in « Listes personnalisées », not under an exam", as
 
   await page.getByRole("button", { name: "Changer d’examen" }).click();
   await examCard(page, "Listes personnalisées").click();
+  await openAllCourses(page);
   await expect(listCard(page, "Ma liste perso")).toBeVisible();
   expect(await storedExam(page)).toBe("perso");
 });
@@ -275,15 +277,18 @@ test("« Listes personnalisées » is split by course", async ({ page }) => {
     "Autres listes"
   ]);
   const course = (title: string) =>
-    personal.locator(".library-course", {
-      has: page.getByRole("heading", { level: 4, name: title, exact: true })
-    });
+    personal.getByRole("region", { name: title, exact: true });
   await expect(
     course("Physique").getByRole("button", { name: /^Formules de physique/ })
   ).toBeVisible();
   await expect(
     course("Autres listes").getByRole("button", { name: /^Sans cours/ })
   ).toBeVisible();
+  // The courses of the lists just opened are open; the others are closed.
+  await expect(
+    course("Maths — mechina Bar-Ilan").locator(".list-card")
+  ).toHaveCount(0);
+  await openAllCourses(page);
   await expect(
     course("Maths — mechina Bar-Ilan").getByRole("button", {
       name: /^Mots ilan Berenstein/
@@ -322,6 +327,43 @@ test("« Listes personnalisées » is split by course", async ({ page }) => {
     "Physique",
     "Statistiques"
   ]);
+});
+
+test("a course opens and closes, and stays open on the way back from a list", async ({
+  page
+}) => {
+  await seedExamChoice(page, "perso");
+  await page.goto("/");
+  const toggle = (title: string) =>
+    page.locator(".library-course-toggle", { hasText: title });
+  const cards = page.locator(".library .list-card");
+
+  // Six subjects, every one closed, each with its number of lists.
+  await expect(page.locator(".library-course-toggle")).toHaveCount(6);
+  await expect(cards).toHaveCount(0);
+  await expect(toggle("Oulpan")).toHaveAttribute("aria-expanded", "false");
+  await expect(toggle("Oulpan")).toContainText("18 listes");
+
+  await toggle("Oulpan").click();
+  await expect(toggle("Oulpan")).toHaveAttribute("aria-expanded", "true");
+  await expect(cards).toHaveCount(18);
+  await toggle("Oulpan").click();
+  await expect(cards).toHaveCount(0);
+
+  // Back from a list, its course is still open.
+  await toggle("Excel").click();
+  await cards.first().locator(".list-card-main").click();
+  await expect(page.locator("#detail-title")).toBeVisible();
+  await goHome(page);
+  await expect(toggle("Excel")).toHaveAttribute("aria-expanded", "true");
+  await expect(cards).toHaveCount(2);
+
+  // A list opened by its link opens its course.
+  await page.goto("/?list=perso-oulpan-verbes");
+  await expect(page.locator("#detail-title")).toBeVisible();
+  await goHome(page);
+  await expect(toggle("Oulpan")).toHaveAttribute("aria-expanded", "true");
+  await expect(toggle("Excel")).toHaveAttribute("aria-expanded", "false");
 });
 
 test("the welcome screen explains how to install the app on a phone", async ({
@@ -367,6 +409,7 @@ test("« Mots ilan Berenstein » is a personal list, under neither exam", async 
 
   await page.getByRole("button", { name: "Changer d’examen" }).click();
   await examCard(page, "Listes personnalisées").click();
+  await openAllCourses(page);
   const personal = page.locator(".library-section", {
     has: sectionHeading(page, "Listes personnalisées")
   });
