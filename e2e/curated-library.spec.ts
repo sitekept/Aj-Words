@@ -119,6 +119,7 @@ test("the library ships its lists and nothing can change them", async ({
     "Excel",
     "Maths — mechina Bar-Ilan",
     "Micro-économie",
+    "Oulpan",
     "Statistiques"
   ]);
   await expect(

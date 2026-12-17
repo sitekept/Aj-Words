@@ -12610,5 +12610,5688 @@
         }
       }
     ]
+  },
+  {
+    "id": "perso-oulpan-saluer",
+    "title": "Oulpan — Saluer et se présenter",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Oulpan",
+    "terms": [
+      {
+        "word": "שלום",
+        "translation": "bonjour, salut, au revoir",
+        "note": "shalom · sens premier : la paix"
+      },
+      {
+        "word": "בוקר טוב",
+        "translation": "bonjour (le matin)",
+        "note": "boker tov · on répond souvent בוקר אור (boker or)"
+      },
+      {
+        "word": "ערב טוב",
+        "translation": "bonsoir",
+        "note": "erev tov"
+      },
+      {
+        "word": "לילה טוב",
+        "translation": "bonne nuit",
+        "note": "laïla tov"
+      },
+      {
+        "word": "להתראות",
+        "translation": "au revoir, à bientôt",
+        "note": "lehitraot · mot à mot « à se revoir »"
+      },
+      {
+        "word": "תודה",
+        "translation": "merci",
+        "note": "toda · תודה רבה (toda raba) = merci beaucoup"
+      },
+      {
+        "word": "בבקשה",
+        "translation": "s'il te plaît",
+        "note": "bevakasha · se dit aussi pour « de rien » et « je t'en prie »",
+        "altAnswers": [
+          "de rien",
+          "je t'en prie",
+          "s'il vous plaît"
+        ]
+      },
+      {
+        "word": "סליחה",
+        "translation": "pardon",
+        "note": "sliḥa · ḥ = ח, un son raclé au fond de la gorge · pour s'excuser ou pour aborder quelqu'un",
+        "altAnswers": [
+          "excuse-moi",
+          "excusez-moi"
+        ]
+      },
+      {
+        "word": "נעים מאוד",
+        "translation": "enchanté(e)",
+        "note": "naïm meod · mot à mot « très agréable » · la même forme pour tout le monde"
+      },
+      {
+        "word": "מה נשמע?",
+        "translation": "quoi de neuf ?",
+        "note": "ma nishma · mot à mot « qu'est-ce qu'on entend ? » · la même forme pour tout le monde",
+        "altAnswers": [
+          "ça va ?",
+          "comment ça va ?"
+        ]
+      },
+      {
+        "word": "מה שלומך?",
+        "translation": "comment vas-tu ?",
+        "note": "à un homme : ma shlomkha · à une femme : ma shlomekh · les deux s'écrivent pareil",
+        "altAnswers": [
+          "comment ça va ?",
+          "ça va ?"
+        ]
+      },
+      {
+        "word": "בסדר",
+        "translation": "d'accord, ça va",
+        "note": "beseder · mot à mot « en ordre » · בסדר גמור (beseder gamour) = parfait, tout à fait d'accord"
+      },
+      {
+        "word": "מצוין",
+        "translation": "excellent",
+        "note": "metsouyan"
+      },
+      {
+        "word": "טוב מאוד",
+        "translation": "très bien",
+        "note": "tov meod"
+      },
+      {
+        "word": "ככה ככה",
+        "translation": "comme ci comme ça",
+        "note": "kakha kakha",
+        "altAnswers": [
+          "couci-couça",
+          "bof"
+        ]
+      },
+      {
+        "word": "איך קוראים לך? / מה שמך?",
+        "translation": "comment t'appelles-tu ?",
+        "note": "eikh korim lekha (à un homme) / lakh (à une femme) · mot à mot « comment t'appelle-t-on ? » · מה שמך? (ma shimkha, ma shmekh) = quel est ton nom ?",
+        "altAnswers": [
+          "quel est ton nom ?",
+          "comment tu t'appelles ?"
+        ]
+      },
+      {
+        "word": "קוראים לי",
+        "translation": "je m'appelle",
+        "note": "korim li · suivi du prénom · mot à mot « on m'appelle »"
+      },
+      {
+        "word": "מי אתה?",
+        "translation": "qui es-tu ? (à un homme)",
+        "note": "mi ata · à une femme : מי את? (mi at)"
+      },
+      {
+        "word": "מאיפה אתה?",
+        "translation": "d'où viens-tu ? (à un homme)",
+        "note": "meéfo ata · à une femme : מאיפה את? · plus soutenu : מאין",
+        "altAnswers": [
+          "d'où es-tu ?",
+          "tu viens d'où ?"
+        ]
+      },
+      {
+        "word": "אני מצרפת",
+        "translation": "je viens de France",
+        "note": "ani mitsarfat · מ־ (de) se colle au mot qui suit",
+        "altAnswers": [
+          "je suis de France"
+        ]
+      },
+      {
+        "word": "איפה אתה גר?",
+        "translation": "où habites-tu ? (à un homme)",
+        "note": "éfo ata gar · à une femme : איפה את גרה? (éfo at gara)",
+        "altAnswers": [
+          "tu habites où ?"
+        ]
+      },
+      {
+        "word": "אני גר בישראל",
+        "translation": "j'habite en Israël (dit par un homme)",
+        "note": "ani gar beIsraël · une femme dit : אני גרה (ani gara) · ב־ (en, à, dans) se colle au mot qui suit"
+      },
+      {
+        "word": "אני לומד עברית",
+        "translation": "j'apprends l'hébreu (dit par un homme)",
+        "note": "ani lomed ivrit · une femme dit : אני לומדת (ani lomedet)"
+      },
+      {
+        "word": "אני לא מבין",
+        "translation": "je ne comprends pas (dit par un homme)",
+        "note": "ani lo mevin · une femme dit : אני לא מבינה (ani lo mevina)"
+      },
+      {
+        "word": "עולה חדש",
+        "translation": "nouvel immigrant",
+        "note": "olé ḥadash · f. עולה חדשה (ola ḥadasha) · pl. עולים חדשים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "תלמיד",
+        "translation": "élève",
+        "note": "talmid · f. תלמידה (talmida) · pl. תלמידים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מורה",
+        "translation": "professeur",
+        "note": "moré pour un homme, mora pour une femme : les deux s'écrivent pareil · pl. מורים",
+        "altAnswers": [
+          "enseignant",
+          "prof"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "חבר",
+        "translation": "ami",
+        "note": "ḥaver · f. חברה (ḥavera) · pl. חברים · veut aussi dire « petit ami » et « membre »",
+        "altAnswers": [
+          "copain"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "ברוך הבא",
+        "translation": "bienvenue (à un homme)",
+        "note": "baroukh haba · à une femme : ברוכה הבאה (broukha habaa) · à plusieurs : ברוכים הבאים"
+      },
+      {
+        "word": "בהצלחה",
+        "translation": "bonne chance",
+        "note": "behatslaḥa · mot à mot « avec réussite »"
+      },
+      {
+        "word": "שבוע טוב",
+        "translation": "bonne semaine",
+        "note": "shavoua tov · se dit le samedi soir et le dimanche, quand la semaine commence"
+      },
+      {
+        "word": "שבת שלום",
+        "translation": "bon shabbat",
+        "note": "shabbat shalom · se dit le vendredi et le samedi",
+        "altAnswers": [
+          "bon chabbat",
+          "shabbat shalom"
+        ]
+      },
+      {
+        "word": "אין בעיה",
+        "translation": "pas de problème",
+        "note": "eyn beaya · mot à mot « il n'y a pas de problème »",
+        "altAnswers": [
+          "aucun problème"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perso-oulpan-petits-mots",
+    "title": "Oulpan — Petits mots et questions",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Oulpan",
+    "terms": [
+      {
+        "word": "מי",
+        "translation": "qui",
+        "note": "mi"
+      },
+      {
+        "word": "מה",
+        "translation": "quoi",
+        "note": "ma · aussi « que » et « qu'est-ce que » : מה זה? = qu'est-ce que c'est ?",
+        "altAnswers": [
+          "que",
+          "qu'est-ce que"
+        ]
+      },
+      {
+        "word": "איפה",
+        "translation": "où (lieu)",
+        "note": "éfo · pour un endroit où l'on se trouve : איפה אתה? · avec un déplacement, on dit לאן"
+      },
+      {
+        "word": "לאן",
+        "translation": "vers où",
+        "note": "léan · pour une direction : לאן אתה הולך? = où vas-tu ?",
+        "altAnswers": [
+          "où"
+        ]
+      },
+      {
+        "word": "מאיפה",
+        "translation": "d'où",
+        "note": "meéfo · מ־ (de) + איפה · plus soutenu : מאין (meayin)"
+      },
+      {
+        "word": "מתי",
+        "translation": "quand",
+        "note": "mataï"
+      },
+      {
+        "word": "כמה",
+        "translation": "combien",
+        "note": "kama · כמה זה עולה? = combien ça coûte ?"
+      },
+      {
+        "word": "למה",
+        "translation": "pourquoi",
+        "note": "lama · plus soutenu : מדוע (madoua)"
+      },
+      {
+        "word": "איך",
+        "translation": "comment",
+        "note": "eikh"
+      },
+      {
+        "word": "איזה",
+        "translation": "quel",
+        "note": "éizé · f. איזו (éizo) · pl. אילו (élou)",
+        "altAnswers": [
+          "lequel"
+        ]
+      },
+      {
+        "word": "כי",
+        "translation": "parce que",
+        "note": "ki · répond à למה · plus soutenu : מפני ש־",
+        "altAnswers": [
+          "car"
+        ]
+      },
+      {
+        "word": "אז",
+        "translation": "alors",
+        "note": "az",
+        "altAnswers": [
+          "donc"
+        ]
+      },
+      {
+        "word": "גם",
+        "translation": "aussi",
+        "note": "gam · se place avant le mot concerné : גם אני = moi aussi",
+        "altAnswers": [
+          "également"
+        ]
+      },
+      {
+        "word": "או",
+        "translation": "ou (choix)",
+        "note": "o · קפה או תה? = café ou thé ?",
+        "altAnswers": [
+          "ou bien"
+        ]
+      },
+      {
+        "word": "אבל",
+        "translation": "mais",
+        "note": "aval"
+      },
+      {
+        "word": "רק",
+        "translation": "seulement",
+        "note": "rak",
+        "altAnswers": [
+          "juste",
+          "ne… que",
+          "uniquement"
+        ]
+      },
+      {
+        "word": "עם",
+        "translation": "avec",
+        "note": "im (le m s'entend) · ne pas confondre avec אם (si), qui se prononce pareil"
+      },
+      {
+        "word": "בלי",
+        "translation": "sans",
+        "note": "bli"
+      },
+      {
+        "word": "אם",
+        "translation": "si",
+        "note": "im (le m s'entend) · la condition : אם אתה רוצה = si tu veux · ne pas confondre avec עם (avec)"
+      },
+      {
+        "word": "עכשיו",
+        "translation": "maintenant",
+        "note": "akhshav"
+      },
+      {
+        "word": "היום",
+        "translation": "aujourd'hui",
+        "note": "hayom · mot à mot « le jour »"
+      },
+      {
+        "word": "מחר",
+        "translation": "demain",
+        "note": "maḥar"
+      },
+      {
+        "word": "אתמול",
+        "translation": "hier",
+        "note": "etmol"
+      },
+      {
+        "word": "כבר",
+        "translation": "déjà",
+        "note": "kvar"
+      },
+      {
+        "word": "עוד",
+        "translation": "encore",
+        "note": "od · עוד קפה = encore un café · עוד לא = pas encore"
+      },
+      {
+        "word": "אחר כך",
+        "translation": "ensuite",
+        "note": "aḥar kakh",
+        "altAnswers": [
+          "après",
+          "plus tard",
+          "puis"
+        ]
+      },
+      {
+        "word": "תמיד",
+        "translation": "toujours",
+        "note": "tamid"
+      },
+      {
+        "word": "לפעמים",
+        "translation": "parfois",
+        "note": "lif'amim · de פעם (paam), une fois",
+        "altAnswers": [
+          "quelquefois",
+          "des fois"
+        ]
+      },
+      {
+        "word": "אף פעם",
+        "translation": "jamais",
+        "note": "af paam · dans une phrase, avec לא ou אין : אני אף פעם לא שותה קפה = je ne bois jamais de café"
+      },
+      {
+        "word": "כאן / פה",
+        "translation": "ici",
+        "note": "kan (le n s'entend) · po"
+      },
+      {
+        "word": "שם",
+        "translation": "là-bas",
+        "note": "sham · s'écrit comme שם (shem), le nom",
+        "altAnswers": [
+          "là"
+        ]
+      },
+      {
+        "word": "על",
+        "translation": "sur",
+        "note": "al"
+      },
+      {
+        "word": "מתחת (ל-)",
+        "translation": "sous",
+        "note": "mitaḥat le- · ל־ se colle au mot qui suit : מתחת לשולחן = sous la table",
+        "altAnswers": [
+          "en dessous de",
+          "au-dessous de"
+        ]
+      },
+      {
+        "word": "ליד / על-יד",
+        "translation": "à côté de",
+        "note": "leyad · al yad",
+        "altAnswers": [
+          "près de"
+        ]
+      },
+      {
+        "word": "בין",
+        "translation": "entre",
+        "note": "beyn"
+      },
+      {
+        "word": "מול",
+        "translation": "en face de",
+        "note": "moul",
+        "altAnswers": [
+          "face à"
+        ]
+      },
+      {
+        "word": "הרבה",
+        "translation": "beaucoup",
+        "note": "harbé · avant le nom : הרבה ספרים = beaucoup de livres"
+      },
+      {
+        "word": "קצת",
+        "translation": "un peu",
+        "note": "ktsat"
+      },
+      {
+        "word": "מאוד",
+        "translation": "très",
+        "note": "meod · se place après l'adjectif : טוב מאוד = très bien"
+      },
+      {
+        "word": "כולם",
+        "translation": "tout le monde",
+        "note": "koulam · le verbe se met au pluriel : כולם יודעים = tout le monde sait",
+        "altAnswers": [
+          "tous"
+        ]
+      },
+      {
+        "word": "מישהו",
+        "translation": "quelqu'un",
+        "note": "mishéhou · de מי (qui)"
+      },
+      {
+        "word": "משהו",
+        "translation": "quelque chose",
+        "note": "mashéhou · de מה (quoi)"
+      },
+      {
+        "word": "שום דבר",
+        "translation": "rien",
+        "note": "shoum davar · dans une phrase, avec לא ou אין : אני לא רוצה שום דבר = je ne veux rien"
+      },
+      {
+        "word": "אף אחד",
+        "translation": "personne",
+        "note": "af eḥad · dans une phrase, avec לא ou אין : אף אחד לא יודע = personne ne sait"
+      },
+      {
+        "word": "אולי",
+        "translation": "peut-être",
+        "note": "oulaï"
+      },
+      {
+        "word": "ביחד / יחד",
+        "translation": "ensemble",
+        "note": "beyaḥad · yaḥad"
+      },
+      {
+        "word": "של",
+        "translation": "de (appartenance)",
+        "note": "shel · הספר של דני = le livre de Dani · שלי (sheli) = à moi, mon"
+      },
+      {
+        "word": "כן",
+        "translation": "oui",
+        "note": "ken"
+      },
+      {
+        "word": "לא",
+        "translation": "non",
+        "note": "lo · c'est aussi la négation, placée avant le verbe : אני לא יודע = je ne sais pas",
+        "altAnswers": [
+          "ne pas",
+          "ne… pas",
+          "pas"
+        ]
+      },
+      {
+        "word": "יש",
+        "translation": "il y a",
+        "note": "yesh · יש לי (yesh li) = j'ai"
+      },
+      {
+        "word": "אין",
+        "translation": "il n'y a pas",
+        "note": "eyn · אין לי (eyn li) = je n'ai pas"
+      }
+    ]
+  },
+  {
+    "id": "perso-oulpan-classe",
+    "title": "Oulpan — En classe",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Oulpan",
+    "terms": [
+      {
+        "word": "כיתה",
+        "translation": "classe",
+        "note": "kita · f. · pl. כיתות",
+        "altAnswers": [
+          "salle de classe"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "לוח",
+        "translation": "tableau (de la classe)",
+        "note": "louaḥ · m. · pl. לוחות, en ־ות bien que masculin",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "ספר",
+        "translation": "livre",
+        "note": "séfer · m. · pl. ספרים (sfarim)",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מחברת",
+        "translation": "cahier",
+        "note": "maḥberet · f. · pl. מחברות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "עט",
+        "translation": "stylo",
+        "note": "ett · m. · pl. עטים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "עיפרון",
+        "translation": "crayon",
+        "note": "iparon · m. · pl. עפרונות (efronot), en ־ות bien que masculin",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "דף",
+        "translation": "feuille (de papier)",
+        "note": "daf · m. · pl. דפים (dapim)",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "עמוד",
+        "translation": "page",
+        "note": "amoud · m. · pl. עמודים · עמוד שש = page six",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מילה",
+        "translation": "mot",
+        "note": "mila · f. · pl. מילים (milim), en ־ים bien que féminin",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "משפט",
+        "translation": "phrase",
+        "note": "mishpat · m. · pl. משפטים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "אות",
+        "translation": "lettre (de l'alphabet)",
+        "note": "ot · f. · pl. אותיות (otiyot) · la lettre qu'on envoie se dit מכתב",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מכתב",
+        "translation": "lettre (qu'on envoie)",
+        "note": "mikhtav · m. · pl. מכתבים · la lettre de l'alphabet se dit אות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "שאלה",
+        "translation": "question",
+        "note": "shééla · f. · pl. שאלות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "תשובה",
+        "translation": "réponse",
+        "note": "tshouva · f. · pl. תשובות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "תרגיל",
+        "translation": "exercice",
+        "note": "targuil · m. · pl. תרגילים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "שיעור",
+        "translation": "cours, leçon",
+        "note": "shiour · m. · pl. שיעורים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "שיעורי בית",
+        "translation": "devoirs",
+        "note": "shiouré bayit · mot à mot « leçons de maison » · toujours au pluriel",
+        "altAnswers": [
+          "les devoirs"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "הפסקה",
+        "translation": "pause",
+        "note": "hafsaka · f. · pl. הפסקות",
+        "altAnswers": [
+          "récréation"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מבחן",
+        "translation": "examen",
+        "note": "mivḥan · m. · pl. מבחנים · se dit aussi בחינה (beḥina)",
+        "altAnswers": [
+          "contrôle",
+          "test"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "דוגמה",
+        "translation": "exemple",
+        "note": "dougma · f. · pl. דוגמאות (dougmaot) · לדוגמה = par exemple",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "שפה",
+        "translation": "langue",
+        "note": "safa · f. · pl. שפות · veut aussi dire « lèvre »",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "פועל",
+        "translation": "verbe",
+        "note": "poal · m. · pl. פעלים (pealim)",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מספר",
+        "translation": "nombre, numéro",
+        "note": "mispar · m. · pl. מספרים · un chiffre (0 à 9) se dit ספרה (sifra)",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מילון",
+        "translation": "dictionnaire",
+        "note": "milon · m. · pl. מילונים · de מילה (mot)",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "סיפור",
+        "translation": "histoire (récit)",
+        "note": "sipour · m. · pl. סיפורים",
+        "altAnswers": [
+          "récit",
+          "conte"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "עיתון",
+        "translation": "journal",
+        "note": "iton · m. · pl. עיתונים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "תיק",
+        "translation": "sac, cartable",
+        "note": "tik · m. · pl. תיקים · veut aussi dire « dossier »",
+        "altAnswers": [
+          "dossier"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "סטודנט",
+        "translation": "étudiant",
+        "note": "stoudent · f. סטודנטית · pl. סטודנטים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "בית ספר",
+        "translation": "école",
+        "note": "beit séfer · m. · pl. בתי ספר · mot à mot « maison du livre »",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "אוניברסיטה",
+        "translation": "université",
+        "note": "ouniversita · f. · pl. אוניברסיטאות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "טעות",
+        "translation": "erreur",
+        "note": "taout · f. · pl. טעויות",
+        "altAnswers": [
+          "faute"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "סבלנות",
+        "translation": "patience",
+        "note": "savlanout · f. · sans pluriel",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "זכר",
+        "translation": "masculin",
+        "note": "zakhar · veut aussi dire « mâle »",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "נקבה",
+        "translation": "féminin",
+        "note": "nekeva · veut aussi dire « femelle »",
+        "tags": [
+          "nom"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perso-oulpan-papiers-metiers",
+    "title": "Oulpan — Papiers et métiers",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Oulpan",
+    "terms": [
+      {
+        "word": "שם פרטי",
+        "translation": "prénom",
+        "note": "shem prati · m. · mot à mot « nom privé »",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "שם משפחה",
+        "translation": "nom de famille",
+        "note": "shem mishpaḥa · m.",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "כתובת",
+        "translation": "adresse",
+        "note": "ktovet · f. · pl. כתובות · de la même racine que לכתוב (écrire)",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מיקוד",
+        "translation": "code postal",
+        "note": "mikoud · m.",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "ארץ לידה",
+        "translation": "pays de naissance",
+        "note": "erets leda · f.",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "תאריך לידה",
+        "translation": "date de naissance",
+        "note": "taarikh leda · m.",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "תעודת זהות",
+        "translation": "carte d'identité",
+        "note": "téoudat zéhout · f. · pl. תעודות זהות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "תעודת עולה",
+        "translation": "carte d'immigrant",
+        "note": "téoudat olé · f. · elle est remise aux nouveaux immigrants",
+        "altAnswers": [
+          "livret d'immigrant"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "דרכון",
+        "translation": "passeport",
+        "note": "darkon · m. · pl. דרכונים · de דרך (chemin)",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "טלפון",
+        "translation": "téléphone",
+        "note": "télefon · m. · pl. טלפונים · מספר טלפון = numéro de téléphone",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "טופס",
+        "translation": "formulaire",
+        "note": "tofes · m. · pl. טפסים (tfasim)",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "שאלון",
+        "translation": "questionnaire",
+        "note": "shéélon · m. · pl. שאלונים · de שאלה (question)",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "חתימה",
+        "translation": "signature",
+        "note": "ḥatima · f. · pl. חתימות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מצב משפחתי",
+        "translation": "situation familiale",
+        "note": "matsav mishpaḥti · m.",
+        "altAnswers": [
+          "état civil",
+          "situation de famille"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "כרטיס אשראי",
+        "translation": "carte de crédit",
+        "note": "kartis ashraï · m. · pl. כרטיסי אשראי",
+        "altAnswers": [
+          "carte bancaire",
+          "carte bleue"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "קופת חולים",
+        "translation": "caisse de santé",
+        "note": "koupat ḥolim · f. · mot à mot « caisse des malades »",
+        "altAnswers": [
+          "caisse d'assurance maladie",
+          "caisse maladie"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "תור",
+        "translation": "rendez-vous (chez le médecin), file d'attente",
+        "note": "tor · m. · pl. תורים · תור לרופא = un rendez-vous chez le médecin",
+        "altAnswers": [
+          "tour",
+          "queue",
+          "file"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "פגישה",
+        "translation": "rendez-vous, réunion",
+        "note": "pguisha · f. · pl. פגישות",
+        "altAnswers": [
+          "rencontre"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מקצוע",
+        "translation": "métier",
+        "note": "miktsoa · m. · pl. מקצועות (miktsoot), en ־ות bien que masculin",
+        "altAnswers": [
+          "profession"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "עבודה",
+        "translation": "travail",
+        "note": "avoda · f. · pl. עבודות",
+        "altAnswers": [
+          "emploi"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "רופא",
+        "translation": "médecin",
+        "note": "rofé · f. רופאה (rofa) · pl. רופאים",
+        "altAnswers": [
+          "docteur"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "עורך דין",
+        "translation": "avocat",
+        "note": "orekh din · f. עורכת דין · pl. עורכי דין",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מהנדס",
+        "translation": "ingénieur",
+        "note": "mehandes · f. מהנדסת · pl. מהנדסים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "אדריכל",
+        "translation": "architecte",
+        "note": "adrikhal · f. אדריכלית · pl. אדריכלים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "נגר",
+        "translation": "menuisier",
+        "note": "nagar · f. נגרית · pl. נגרים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מנהל",
+        "translation": "directeur",
+        "note": "menahel · f. מנהלת · pl. מנהלים",
+        "altAnswers": [
+          "patron",
+          "responsable",
+          "gérant"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מזכירה",
+        "translation": "secrétaire",
+        "note": "mazkira · m. מזכיר · pl. מזכירות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "פקיד",
+        "translation": "employé de bureau",
+        "note": "pakid · f. פקידה · pl. פקידים",
+        "altAnswers": [
+          "employé"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "חייל",
+        "translation": "soldat",
+        "note": "ḥayal · f. חיילת · pl. חיילים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מוכר",
+        "translation": "vendeur",
+        "note": "mokher · f. מוכרת · pl. מוכרים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "נהג",
+        "translation": "chauffeur, conducteur",
+        "note": "nahag · f. נהגת · pl. נהגים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "טבח",
+        "translation": "cuisinier",
+        "note": "tabaḥ · f. טבחית · pl. טבחים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "יועץ",
+        "translation": "conseiller",
+        "note": "yoets · f. יועצת · pl. יועצים",
+        "altAnswers": [
+          "consultant"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "פסיכולוג",
+        "translation": "psychologue",
+        "note": "psikholog · f. פסיכולוגית · pl. פסיכולוגים",
+        "altAnswers": [
+          "psy"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "פנסיונר",
+        "translation": "retraité",
+        "note": "pensyoner · f. פנסיונרית · pl. פנסיונרים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מובטל",
+        "translation": "sans emploi",
+        "note": "mouvtal · f. מובטלת · pl. מובטלים",
+        "altAnswers": [
+          "chômeur",
+          "au chômage"
+        ],
+        "tags": [
+          "nom"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perso-oulpan-famille",
+    "title": "Oulpan — La famille",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Oulpan",
+    "terms": [
+      {
+        "word": "משפחה",
+        "translation": "famille",
+        "note": "mishpaḥa · f. · pl. משפחות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "הורים",
+        "translation": "parents (le père et la mère)",
+        "note": "horim · au singulier הורה (horé)",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "אבא",
+        "translation": "papa, père",
+        "note": "aba · sans article : אבא שלי = mon père",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "אימא",
+        "translation": "maman, mère",
+        "note": "ima · sans article : אימא שלי = ma mère",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "בן",
+        "translation": "fils",
+        "note": "ben · pl. בנים (banim)",
+        "altAnswers": [
+          "garçon"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "בת",
+        "translation": "fille (de ses parents)",
+        "note": "bat · pl. בנות (banot)",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "אח",
+        "translation": "frère",
+        "note": "aḥ · pl. אחים (aḥim), qui veut aussi dire « frères et sœurs »",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "אחות",
+        "translation": "sœur",
+        "note": "aḥot · pl. אחיות (aḥayot) · veut aussi dire « infirmière »",
+        "altAnswers": [
+          "infirmière"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "ילד",
+        "translation": "enfant, garçon",
+        "note": "yéled · pl. ילדים (yéladim)",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "ילדה",
+        "translation": "fille, fillette",
+        "note": "yalda · pl. ילדות (yéladot)",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "תינוק",
+        "translation": "bébé",
+        "note": "tinok · f. תינוקת · pl. תינוקות, en ־ות bien que masculin",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "נער",
+        "translation": "adolescent",
+        "note": "naar · f. נערה · pl. נערים",
+        "altAnswers": [
+          "ado"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "בחור",
+        "translation": "jeune homme",
+        "note": "baḥour · f. בחורה · pl. בחורים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "איש",
+        "translation": "homme",
+        "note": "ish · pl. אנשים (anashim), qui veut aussi dire « des gens »",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "אישה",
+        "translation": "femme",
+        "note": "isha · pl. נשים (nashim) · האישה שלי ou אשתי (ishti) = ma femme",
+        "altAnswers": [
+          "épouse"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "בעל",
+        "translation": "mari",
+        "note": "baal · pl. בעלים · בעלי (baali) = mon mari",
+        "altAnswers": [
+          "époux"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "זוג",
+        "translation": "couple",
+        "note": "zoug · m. · pl. זוגות · veut aussi dire « paire »",
+        "altAnswers": [
+          "paire"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "בן זוג",
+        "translation": "conjoint",
+        "note": "ben zoug · f. בת זוג · pl. בני זוג",
+        "altAnswers": [
+          "compagnon",
+          "partenaire"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "סבא",
+        "translation": "grand-père",
+        "note": "saba · pl. סבים",
+        "altAnswers": [
+          "papi",
+          "papy"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "סבתא",
+        "translation": "grand-mère",
+        "note": "savta · pl. סבתות",
+        "altAnswers": [
+          "mamie",
+          "mamy"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "נכד",
+        "translation": "petit-fils",
+        "note": "nékhed · pl. נכדים (nekhadim)",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "נכדה",
+        "translation": "petite-fille",
+        "note": "nekhda · pl. נכדות (nekhadot)",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "דוד",
+        "translation": "oncle",
+        "note": "dod · pl. דודים",
+        "altAnswers": [
+          "tonton"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "דודה",
+        "translation": "tante",
+        "note": "doda · pl. דודות",
+        "altAnswers": [
+          "tata",
+          "tatie"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "בן דוד",
+        "translation": "cousin",
+        "note": "ben dod · f. בת דודה (bat doda) · pl. בני דודים · mot à mot « fils d'oncle »",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "אחיין",
+        "translation": "neveu",
+        "note": "aḥyan · pl. אחיינים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "אחיינית",
+        "translation": "nièce",
+        "note": "aḥyanit · pl. אחייניות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "חם",
+        "translation": "beau-père (père du conjoint)",
+        "note": "ḥam · חמי (ḥami) = mon beau-père · s'écrit comme חם (chaud)",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "חמות",
+        "translation": "belle-mère (mère du conjoint)",
+        "note": "ḥamot · חמותי (ḥamoti) = ma belle-mère",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "גיס",
+        "translation": "beau-frère",
+        "note": "guis · pl. גיסים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "גיסה",
+        "translation": "belle-sœur",
+        "note": "guisa · pl. גיסות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "חתן",
+        "translation": "marié (le jour du mariage), gendre",
+        "note": "ḥatan · pl. חתנים",
+        "altAnswers": [
+          "beau-fils"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "כלה",
+        "translation": "mariée (le jour du mariage), belle-fille",
+        "note": "kala · pl. כלות",
+        "altAnswers": [
+          "bru"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "תאומים",
+        "translation": "jumeaux",
+        "note": "teomim · f. תאומות · au singulier : תאום, תאומה",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "בכור",
+        "translation": "aîné",
+        "note": "bekhor · f. בכורה",
+        "altAnswers": [
+          "premier-né"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "נשוי",
+        "translation": "marié (état civil)",
+        "note": "nassouï · f. נשואה (nessoua) · pl. נשואים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "רווק",
+        "translation": "célibataire",
+        "note": "ravak · f. רווקה · pl. רווקים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "גרוש",
+        "translation": "divorcé",
+        "note": "garoush · f. גרושה · pl. גרושים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "אלמן",
+        "translation": "veuf",
+        "note": "alman · f. אלמנה · pl. אלמנים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "גיל",
+        "translation": "âge",
+        "note": "guil · m. · pl. גילים · בן כמה אתה? = quel âge as-tu ?",
+        "tags": [
+          "nom"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perso-oulpan-maison",
+    "title": "Oulpan — La maison et les objets",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Oulpan",
+    "terms": [
+      {
+        "word": "בית",
+        "translation": "maison",
+        "note": "bayit · m. · pl. בתים (batim)",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "דירה",
+        "translation": "appartement",
+        "note": "dira · f. · pl. דירות",
+        "altAnswers": [
+          "appart"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "חדר",
+        "translation": "pièce, chambre",
+        "note": "ḥéder · m. · pl. חדרים (ḥadarim)",
+        "altAnswers": [
+          "salle"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "חדר שינה",
+        "translation": "chambre à coucher",
+        "note": "ḥadar sheina · m. · mot à mot « pièce de sommeil »",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מטבח",
+        "translation": "cuisine",
+        "note": "mitbaḥ · m. · pl. מטבחים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "סלון",
+        "translation": "salon",
+        "note": "salon · m. · pl. סלונים",
+        "altAnswers": [
+          "séjour"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "שירותים",
+        "translation": "toilettes",
+        "note": "sheroutim · toujours au pluriel · veut aussi dire « services »",
+        "altAnswers": [
+          "WC"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מקלחת",
+        "translation": "douche",
+        "note": "miklaḥat · f. · pl. מקלחות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "דלת",
+        "translation": "porte",
+        "note": "delet · f. · pl. דלתות (dlatot)",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "חלון",
+        "translation": "fenêtre",
+        "note": "ḥalon · m. · pl. חלונות, en ־ות bien que masculin",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "קיר",
+        "translation": "mur",
+        "note": "kir · m. · pl. קירות, en ־ות bien que masculin",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "תקרה",
+        "translation": "plafond",
+        "note": "tikra · f. · pl. תקרות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "רצפה",
+        "translation": "sol",
+        "note": "ritspa · f. · pl. רצפות",
+        "altAnswers": [
+          "plancher"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "שולחן",
+        "translation": "table",
+        "note": "shoulḥan · m. · pl. שולחנות, en ־ות bien que masculin",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "כיסא",
+        "translation": "chaise",
+        "note": "kissé · m. · pl. כיסאות, en ־ות bien que masculin",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מיטה",
+        "translation": "lit",
+        "note": "mita · f. · pl. מיטות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "ארון",
+        "translation": "armoire, placard",
+        "note": "aron · m. · pl. ארונות, en ־ות bien que masculin",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "ספה",
+        "translation": "canapé",
+        "note": "sapa · f. · pl. ספות",
+        "altAnswers": [
+          "sofa",
+          "divan"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "כורסה",
+        "translation": "fauteuil",
+        "note": "koursa · f. · pl. כורסאות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מנורה",
+        "translation": "lampe",
+        "note": "menora · f. · pl. מנורות · c'est aussi le chandelier",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "שטיח",
+        "translation": "tapis",
+        "note": "shatiaḥ · m. · pl. שטיחים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "וילון",
+        "translation": "rideau",
+        "note": "vilon · m. · pl. וילונות, en ־ות bien que masculin",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מקרר",
+        "translation": "réfrigérateur, frigo",
+        "note": "mekarer · m. · pl. מקררים · de קר (froid)",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מזגן",
+        "translation": "climatiseur",
+        "note": "mazgan · m. · pl. מזגנים",
+        "altAnswers": [
+          "climatisation",
+          "clim"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "טלוויזיה",
+        "translation": "télévision",
+        "note": "télévizya · f. · pl. טלוויזיות",
+        "altAnswers": [
+          "télé"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מחשב",
+        "translation": "ordinateur",
+        "note": "maḥshev · m. · pl. מחשבים",
+        "altAnswers": [
+          "ordi"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מפתח",
+        "translation": "clé",
+        "note": "mafteaḥ · m. · pl. מפתחות, en ־ות bien que masculin",
+        "altAnswers": [
+          "clef"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "כוס",
+        "translation": "verre",
+        "note": "kos · f. · pl. כוסות · féminin sans en avoir l'air",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "צלחת",
+        "translation": "assiette",
+        "note": "tsalaḥat · f. · pl. צלחות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "בקבוק",
+        "translation": "bouteille",
+        "note": "bakbouk · m. · pl. בקבוקים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "שעון",
+        "translation": "montre, horloge",
+        "note": "shaon · m. · pl. שעונים · un réveil se dit שעון מעורר",
+        "altAnswers": [
+          "pendule"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "תמונה",
+        "translation": "image, photo",
+        "note": "tmouna · f. · pl. תמונות",
+        "altAnswers": [
+          "tableau",
+          "photographie"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מתנה",
+        "translation": "cadeau",
+        "note": "matana · f. · pl. מתנות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "צעצוע",
+        "translation": "jouet",
+        "note": "tsaatsoua · m. · pl. צעצועים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "כדור",
+        "translation": "ballon, balle",
+        "note": "kadour · m. · pl. כדורים · veut aussi dire « cachet, pilule »",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "משקפיים",
+        "translation": "lunettes",
+        "note": "mishkafaïm · toujours au pluriel",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "נעל",
+        "translation": "chaussure",
+        "note": "naal · f. · pl. נעליים (naalaïm) · féminin sans en avoir l'air",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "פרח",
+        "translation": "fleur",
+        "note": "péraḥ · m. · pl. פרחים (praḥim)",
+        "tags": [
+          "nom"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perso-oulpan-ville",
+    "title": "Oulpan — La ville et les transports",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Oulpan",
+    "terms": [
+      {
+        "word": "עיר",
+        "translation": "ville",
+        "note": "ir · f. · pl. ערים (arim), en ־ים bien que féminin"
+      },
+      {
+        "word": "מרכז העיר",
+        "translation": "centre-ville",
+        "note": "merkaz haïr · m. · מרכז = centre"
+      },
+      {
+        "word": "רחוב",
+        "translation": "rue",
+        "note": "reḥov · m. · pl. רחובות, en ־ות bien que masculin"
+      },
+      {
+        "word": "פינה",
+        "translation": "coin",
+        "note": "pina · f. · pl. פינות · בפינה של = au coin de",
+        "altAnswers": [
+          "angle"
+        ]
+      },
+      {
+        "word": "מקום",
+        "translation": "endroit, place",
+        "note": "makom · m. · pl. מקומות, en ־ות bien que masculin",
+        "altAnswers": [
+          "lieu"
+        ]
+      },
+      {
+        "word": "תחנה",
+        "translation": "arrêt, station",
+        "note": "taḥana · f. · pl. תחנות",
+        "altAnswers": [
+          "gare"
+        ]
+      },
+      {
+        "word": "תחנה מרכזית",
+        "translation": "gare routière",
+        "note": "taḥana merkazit · f. · mot à mot « station centrale »",
+        "altAnswers": [
+          "gare centrale",
+          "station centrale"
+        ]
+      },
+      {
+        "word": "אוטובוס",
+        "translation": "bus",
+        "note": "otobous · m. · pl. אוטובוסים",
+        "altAnswers": [
+          "autobus",
+          "autocar"
+        ]
+      },
+      {
+        "word": "רכבת",
+        "translation": "train",
+        "note": "rakevet · f. · pl. רכבות · רכבת קלה = tramway"
+      },
+      {
+        "word": "מונית",
+        "translation": "taxi",
+        "note": "monit · f. · pl. מוניות"
+      },
+      {
+        "word": "מכונית / אוטו",
+        "translation": "voiture",
+        "note": "mekhonit, f., pl. מכוניות · oto, m., plus familier",
+        "altAnswers": [
+          "auto"
+        ]
+      },
+      {
+        "word": "אופניים",
+        "translation": "vélo",
+        "note": "ofanaïm · toujours au pluriel · mot à mot « deux roues »",
+        "altAnswers": [
+          "bicyclette"
+        ]
+      },
+      {
+        "word": "קורקינט",
+        "translation": "trottinette",
+        "note": "korkinet · m. · pl. קורקינטים"
+      },
+      {
+        "word": "מטוס",
+        "translation": "avion",
+        "note": "matos · m. · pl. מטוסים"
+      },
+      {
+        "word": "ברגל",
+        "translation": "à pied",
+        "note": "baréguel · mot à mot « par le pied » · ללכת ברגל = aller à pied"
+      },
+      {
+        "word": "כרטיס",
+        "translation": "billet, ticket",
+        "note": "kartis · m. · pl. כרטיסים · veut aussi dire « carte »",
+        "altAnswers": [
+          "carte"
+        ]
+      },
+      {
+        "word": "בנק",
+        "translation": "banque",
+        "note": "bank · m. · pl. בנקים"
+      },
+      {
+        "word": "דואר",
+        "translation": "poste",
+        "note": "doar · m. · veut aussi dire « courrier »",
+        "altAnswers": [
+          "courrier"
+        ]
+      },
+      {
+        "word": "חנות",
+        "translation": "magasin",
+        "note": "ḥanout · f. · pl. חנויות (ḥanouyot)",
+        "altAnswers": [
+          "boutique"
+        ]
+      },
+      {
+        "word": "סופרמרקט",
+        "translation": "supermarché",
+        "note": "soupermarket · m. · à l'oral, on dit souvent סופר (souper)"
+      },
+      {
+        "word": "שוק",
+        "translation": "marché",
+        "note": "shouk · m. · pl. שווקים (shvakim)"
+      },
+      {
+        "word": "קניון",
+        "translation": "centre commercial",
+        "note": "kanyon · m. · pl. קניונים · de לקנות (acheter) · on entend souvent kényon"
+      },
+      {
+        "word": "ספרייה",
+        "translation": "bibliothèque",
+        "note": "sifriya · f. · pl. ספריות · de ספר (livre)"
+      },
+      {
+        "word": "עירייה",
+        "translation": "mairie",
+        "note": "iriya · f. · pl. עיריות · de עיר (ville)",
+        "altAnswers": [
+          "municipalité",
+          "hôtel de ville"
+        ]
+      },
+      {
+        "word": "מוזיאון",
+        "translation": "musée",
+        "note": "mouzéon · m. · pl. מוזיאונים"
+      },
+      {
+        "word": "תיאטרון",
+        "translation": "théâtre",
+        "note": "téatron · m. · pl. תיאטראות"
+      },
+      {
+        "word": "מרפאה",
+        "translation": "dispensaire, cabinet médical",
+        "note": "mirpaa · f. · pl. מרפאות · de רופא (médecin)",
+        "altAnswers": [
+          "centre médical",
+          "clinique",
+          "centre de santé"
+        ]
+      },
+      {
+        "word": "משטרה",
+        "translation": "police",
+        "note": "mishtara · f. · תחנת משטרה = commissariat"
+      },
+      {
+        "word": "מפעל",
+        "translation": "usine",
+        "note": "mifal · m. · pl. מפעלים"
+      },
+      {
+        "word": "בניין",
+        "translation": "immeuble, bâtiment",
+        "note": "binyan · m. · pl. בניינים",
+        "altAnswers": [
+          "édifice"
+        ]
+      },
+      {
+        "word": "גן ציבורי",
+        "translation": "jardin public",
+        "note": "gan tsibouri · m. · pl. גנים ציבוריים · גן ילדים = jardin d'enfants",
+        "altAnswers": [
+          "parc"
+        ]
+      },
+      {
+        "word": "ים",
+        "translation": "mer",
+        "note": "yam · m. · pl. ימים · ללכת לים = aller à la plage"
+      },
+      {
+        "word": "ימינה",
+        "translation": "à droite (direction)",
+        "note": "yamina · de ימין (droite)",
+        "altAnswers": [
+          "vers la droite",
+          "droite"
+        ]
+      },
+      {
+        "word": "שמאלה",
+        "translation": "à gauche (direction)",
+        "note": "smola · de שמאל (gauche)",
+        "altAnswers": [
+          "vers la gauche",
+          "gauche"
+        ]
+      },
+      {
+        "word": "ישר",
+        "translation": "tout droit",
+        "note": "yashar",
+        "altAnswers": [
+          "droit"
+        ]
+      },
+      {
+        "word": "צפון",
+        "translation": "nord",
+        "note": "tsafon · m."
+      },
+      {
+        "word": "דרום",
+        "translation": "sud",
+        "note": "darom · m."
+      },
+      {
+        "word": "מזרח",
+        "translation": "est (point cardinal)",
+        "note": "mizraḥ · m. · מזרח veut aussi dire « orient »"
+      },
+      {
+        "word": "מערב",
+        "translation": "ouest",
+        "note": "maarav · m. · veut aussi dire « occident »"
+      }
+    ]
+  },
+  {
+    "id": "perso-oulpan-table",
+    "title": "Oulpan — À table et au café",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Oulpan",
+    "terms": [
+      {
+        "word": "אוכל",
+        "translation": "nourriture",
+        "note": "okhel, accent sur « o » · m. · avec l'accent sur « khel », אוכל veut dire « mange »",
+        "altAnswers": [
+          "à manger"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "לחם",
+        "translation": "pain",
+        "note": "léḥem · m. · pl. לחמים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "גבינה",
+        "translation": "fromage",
+        "note": "gvina · f. · pl. גבינות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "ביצה",
+        "translation": "œuf",
+        "note": "beitsa · f. · pl. ביצים, en ־ים bien que féminin",
+        "altAnswers": [
+          "oeuf"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "ירק",
+        "translation": "légume",
+        "note": "yarak · m. · pl. ירקות (yerakot), en ־ות bien que masculin",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "פרי",
+        "translation": "fruit",
+        "note": "pri · m. · pl. פירות (peirot), en ־ות bien que masculin",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "סלט",
+        "translation": "salade",
+        "note": "salat · m. · pl. סלטים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "עוף",
+        "translation": "poulet",
+        "note": "of · m. · veut aussi dire « volaille »",
+        "altAnswers": [
+          "volaille"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "בשר",
+        "translation": "viande",
+        "note": "bassar · m.",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "דג",
+        "translation": "poisson",
+        "note": "dag · m. · pl. דגים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "אורז",
+        "translation": "riz",
+        "note": "orez · m.",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "עגבנייה",
+        "translation": "tomate",
+        "note": "agvaniya · f. · pl. עגבניות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מלפפון",
+        "translation": "concombre",
+        "note": "melafefon · m. · pl. מלפפונים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "תפוח",
+        "translation": "pomme",
+        "note": "tapouaḥ · m. · pl. תפוחים · תפוח אדמה = pomme de terre",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "אבטיח",
+        "translation": "pastèque",
+        "note": "avatiaḥ · m. · pl. אבטיחים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "עוגה",
+        "translation": "gâteau",
+        "note": "ouga · f. · pl. עוגות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "גלידה",
+        "translation": "glace (dessert)",
+        "note": "glida · f. · pl. גלידות",
+        "altAnswers": [
+          "crème glacée"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "סופגנייה",
+        "translation": "beignet",
+        "note": "soufganiya · f. · pl. סופגניות · on en mange à Hanoucca",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "סוכר",
+        "translation": "sucre",
+        "note": "soukar · m. · בלי סוכר = sans sucre",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מלח",
+        "translation": "sel",
+        "note": "mélaḥ · m.",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "קפה",
+        "translation": "café (la boisson)",
+        "note": "kafé · m. · קפה שחור = café noir",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "בית קפה",
+        "translation": "café (l'endroit)",
+        "note": "beit kafé · m. · pl. בתי קפה · mot à mot « maison du café »",
+        "altAnswers": [
+          "bistrot"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "תה",
+        "translation": "thé",
+        "note": "té · m.",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מים",
+        "translation": "eau",
+        "note": "maïm · toujours au pluriel : מים קרים = de l'eau froide",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "חלב",
+        "translation": "lait",
+        "note": "ḥalav · m.",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מיץ",
+        "translation": "jus",
+        "note": "mits · m. · pl. מיצים · מיץ תפוזים = jus d'orange",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "יין",
+        "translation": "vin",
+        "note": "yaïn · m. · pl. יינות, en ־ות bien que masculin",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "ארוחה",
+        "translation": "repas",
+        "note": "arouḥa · f. · pl. ארוחות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "ארוחת בוקר",
+        "translation": "petit-déjeuner",
+        "note": "arouḥat boker · f. · mot à mot « repas du matin »",
+        "altAnswers": [
+          "petit déjeuner",
+          "repas du matin"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "ארוחת צהריים",
+        "translation": "déjeuner",
+        "note": "arouḥat tsohoraïm · f. · mot à mot « repas de midi »",
+        "altAnswers": [
+          "repas de midi"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "ארוחת ערב",
+        "translation": "dîner",
+        "note": "arouḥat erev · f. · mot à mot « repas du soir »",
+        "altAnswers": [
+          "souper",
+          "repas du soir"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מסעדה",
+        "translation": "restaurant",
+        "note": "misada · f. · pl. מסעדות",
+        "altAnswers": [
+          "resto"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "תפריט",
+        "translation": "menu",
+        "note": "tafrit · m. · pl. תפריטים",
+        "altAnswers": [
+          "carte"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מלצר",
+        "translation": "serveur",
+        "note": "meltsar · f. מלצרית · pl. מלצרים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "חשבון",
+        "translation": "addition",
+        "note": "ḥeshbon · m. · pl. חשבונות · veut aussi dire « compte » et « calcul »",
+        "altAnswers": [
+          "facture",
+          "note",
+          "compte",
+          "calcul"
+        ],
+        "tags": [
+          "nom"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perso-oulpan-temps",
+    "title": "Oulpan — Jours, moments, saisons",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Oulpan",
+    "terms": [
+      {
+        "word": "יום",
+        "translation": "jour",
+        "note": "yom · m. · pl. ימים (yamim)",
+        "altAnswers": [
+          "journée"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "שבוע",
+        "translation": "semaine",
+        "note": "shavoua · m. · pl. שבועות, en ־ות bien que masculin · שבועיים = deux semaines",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "חודש",
+        "translation": "mois",
+        "note": "ḥodesh · m. · pl. חודשים · חודשיים = deux mois",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "שנה",
+        "translation": "année, an",
+        "note": "shana · f. · pl. שנים, en ־ים bien que féminin · שנתיים = deux ans",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "יום ראשון",
+        "translation": "dimanche",
+        "note": "yom rishon · mot à mot « premier jour » : la semaine commence le dimanche",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "יום שני",
+        "translation": "lundi",
+        "note": "yom sheni · mot à mot « deuxième jour »",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "יום שלישי",
+        "translation": "mardi",
+        "note": "yom shlishi · mot à mot « troisième jour »",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "יום רביעי",
+        "translation": "mercredi",
+        "note": "yom revi'i · mot à mot « quatrième jour »",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "יום חמישי",
+        "translation": "jeudi",
+        "note": "yom ḥamishi · mot à mot « cinquième jour »",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "יום שישי",
+        "translation": "vendredi",
+        "note": "yom shishi · mot à mot « sixième jour »",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "שבת",
+        "translation": "samedi, shabbat",
+        "note": "shabbat · f. · pl. שבתות · le seul jour qui a un nom et pas un numéro",
+        "altAnswers": [
+          "chabbat",
+          "sabbat"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "סוף שבוע",
+        "translation": "week-end",
+        "note": "sof shavoua · m. · mot à mot « fin de semaine »",
+        "altAnswers": [
+          "fin de semaine",
+          "weekend"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "בוקר",
+        "translation": "matin",
+        "note": "boker · m. · pl. בקרים · בבוקר = le matin",
+        "altAnswers": [
+          "matinée"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "צהריים",
+        "translation": "midi",
+        "note": "tsohoraïm · toujours au pluriel · בצהריים = à midi",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "אחר הצהריים / אחרי הצהריים",
+        "translation": "après-midi",
+        "note": "aḥar hatsohoraïm · aḥaré hatsohoraïm · s'emploie tel quel pour dire « l'après-midi »",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "ערב",
+        "translation": "soir",
+        "note": "erev · m. · pl. ערבים · בערב = le soir",
+        "altAnswers": [
+          "soirée"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "לילה",
+        "translation": "nuit",
+        "note": "laïla · m. malgré son ה · pl. לילות · בלילה = la nuit",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "שעה",
+        "translation": "heure",
+        "note": "shaa · f. · pl. שעות · מה השעה = quelle heure est-il ?",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "דקה",
+        "translation": "minute",
+        "note": "daka · f. · pl. דקות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "רגע",
+        "translation": "instant, moment",
+        "note": "réga · m. · pl. רגעים · רגע = attends une seconde !",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "זמן",
+        "translation": "temps (qui passe)",
+        "note": "zman · m. · pl. זמנים · אין לי זמן = je n'ai pas le temps",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "תאריך",
+        "translation": "date",
+        "note": "taarikh · m. · pl. תאריכים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "יום הולדת",
+        "translation": "anniversaire",
+        "note": "yom houlédet · m. · pl. ימי הולדת · mot à mot « jour de naissance »",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "חג",
+        "translation": "fête (du calendrier)",
+        "note": "ḥag · m. · pl. חגים · חג שמח = bonne fête !",
+        "altAnswers": [
+          "jour férié"
+        ],
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "עונה",
+        "translation": "saison",
+        "note": "ona · f. · pl. עונות",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "חורף",
+        "translation": "hiver",
+        "note": "ḥoref · m. · בחורף = en hiver",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "אביב",
+        "translation": "printemps",
+        "note": "aviv · m. · תל אביב = la colline du printemps",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "קיץ",
+        "translation": "été",
+        "note": "kaïts · m. · בקיץ = en été",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "סתיו",
+        "translation": "automne",
+        "note": "stav · m. · בסתיו = en automne",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "מזג אוויר",
+        "translation": "météo, temps (qu'il fait)",
+        "note": "mézeg avir · m. · מזג האוויר יפה = il fait beau",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "שמש",
+        "translation": "soleil",
+        "note": "shémesh · f. · féminin sans en avoir l'air",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "ירח",
+        "translation": "lune",
+        "note": "yaréaḥ · m.",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "כוכב",
+        "translation": "étoile",
+        "note": "kokhav · m. · pl. כוכבים",
+        "tags": [
+          "nom"
+        ]
+      },
+      {
+        "word": "גשם",
+        "translation": "pluie",
+        "note": "guéshem · m. · pl. גשמים · יורד גשם = il pleut",
+        "tags": [
+          "nom"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perso-oulpan-adjectifs",
+    "title": "Oulpan — Les adjectifs",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Oulpan",
+    "terms": [
+      {
+        "word": "גדול",
+        "translation": "grand, gros",
+        "note": "gadol · גדולה, גדולים, גדולות · l'adjectif se place après le nom : בית גדול",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "קטן",
+        "translation": "petit",
+        "note": "katan · קטנה, קטנים, קטנות",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "חדש",
+        "translation": "nouveau, neuf",
+        "note": "ḥadash · חדשה, חדשים, חדשות",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "ישן",
+        "translation": "vieux (pour un objet)",
+        "note": "yashan · ישנה, ישנים, ישנות · une personne âgée se dit זקן",
+        "altAnswers": [
+          "ancien"
+        ],
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "זקן",
+        "translation": "vieux, âgé (pour une personne)",
+        "note": "zaken · זקנה, זקנים, זקנות · plus poli : מבוגר (mevougar)",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "עתיק",
+        "translation": "antique, très ancien",
+        "note": "atik · עתיקה, עתיקים, עתיקות · pour un objet de valeur ou une ville",
+        "altAnswers": [
+          "ancien"
+        ],
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "צעיר",
+        "translation": "jeune",
+        "note": "tsaïr · צעירה, צעירים, צעירות",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "טוב",
+        "translation": "bon, bien",
+        "note": "tov · טובה, טובים, טובות",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "רע",
+        "translation": "mauvais, méchant",
+        "note": "ra · רעה, רעים, רעות",
+        "altAnswers": [
+          "mal"
+        ],
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "יפה",
+        "translation": "beau, joli",
+        "note": "yafé · f. יפה (yafa), écrit pareil · יפים, יפות",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "נחמד",
+        "translation": "gentil, sympathique",
+        "note": "neḥmad · נחמדה, נחמדים, נחמדות",
+        "altAnswers": [
+          "sympa"
+        ],
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "נעים",
+        "translation": "agréable",
+        "note": "naïm · נעימה, נעימים, נעימות",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "קל",
+        "translation": "facile, léger",
+        "note": "kal · קלה, קלים, קלות · contraire : קשה (difficile) ou כבד (lourd)",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "קשה",
+        "translation": "difficile, dur",
+        "note": "kashé · f. קשה (kasha), écrit pareil · קשים, קשות",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "כבד",
+        "translation": "lourd",
+        "note": "kaved · כבדה, כבדים, כבדות",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "חזק",
+        "translation": "fort",
+        "note": "ḥazak · חזקה, חזקים, חזקות · קפה חזק = un café fort",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "חם",
+        "translation": "chaud",
+        "note": "ḥam · חמה, חמים, חמות · חם לי = j'ai chaud",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "קר",
+        "translation": "froid",
+        "note": "kar · קרה, קרים, קרות · קר לי = j'ai froid",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "עייף",
+        "translation": "fatigué",
+        "note": "ayef · עייפה, עייפים, עייפות",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "רעב",
+        "translation": "affamé",
+        "note": "ra'ev · רעבה, רעבים, רעבות · אני רעב = j'ai faim",
+        "altAnswers": [
+          "qui a faim"
+        ],
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "צמא",
+        "translation": "assoiffé",
+        "note": "tsamé · צמאה, צמאים, צמאות · אני צמא = j'ai soif",
+        "altAnswers": [
+          "qui a soif"
+        ],
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "חולה",
+        "translation": "malade",
+        "note": "ḥolé · f. חולה (ḥola), écrit pareil · חולים, חולות",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "בריא",
+        "translation": "en bonne santé, sain",
+        "note": "bari · בריאה, בריאים, בריאות",
+        "altAnswers": [
+          "bien portant"
+        ],
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "חשוב",
+        "translation": "important",
+        "note": "ḥashouv · חשובה, חשובים, חשובות",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "מעניין",
+        "translation": "intéressant",
+        "note": "meanyen · מעניינת, מעניינים, מעניינות",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "משעמם",
+        "translation": "ennuyeux",
+        "note": "mesha'amem · משעממת, משעממים, משעממות",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "מיוחד",
+        "translation": "spécial",
+        "note": "meyouḥad · מיוחדת, מיוחדים, מיוחדות",
+        "altAnswers": [
+          "particulier"
+        ],
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "חכם",
+        "translation": "intelligent, sage",
+        "note": "ḥakham · חכמה, חכמים, חכמות · טלפון חכם = smartphone",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "מצחיק",
+        "translation": "drôle",
+        "note": "matsḥik · מצחיקה, מצחיקים, מצחיקות",
+        "altAnswers": [
+          "amusant",
+          "marrant",
+          "rigolo"
+        ],
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "שמח",
+        "translation": "content, joyeux",
+        "note": "saméaḥ · שמחה, שמחים, שמחות",
+        "altAnswers": [
+          "heureux"
+        ],
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "עצוב",
+        "translation": "triste",
+        "note": "atsouv · עצובה, עצובים, עצובות",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "שקט",
+        "translation": "calme, silencieux",
+        "note": "shaket · שקטה, שקטים, שקטות · comme nom, שקט (shéket) = le silence",
+        "altAnswers": [
+          "tranquille"
+        ],
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "ארוך",
+        "translation": "long",
+        "note": "arokh · ארוכה, ארוכים, ארוכות · le « o » devient « ou » : arouka",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "קצר",
+        "translation": "court",
+        "note": "katsar · קצרה, קצרים, קצרות",
+        "altAnswers": [
+          "bref"
+        ],
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "גבוה",
+        "translation": "haut, grand (de taille)",
+        "note": "gavoa · f. גבוהה (gvoha), גבוהים, גבוהות",
+        "altAnswers": [
+          "élevé"
+        ],
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "נמוך",
+        "translation": "bas, petit (de taille)",
+        "note": "namoukh · נמוכה, נמוכים, נמוכות",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "יקר",
+        "translation": "cher",
+        "note": "yakar · יקרה, יקרים, יקרות · pour un prix comme pour une personne",
+        "altAnswers": [
+          "coûteux"
+        ],
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "זול",
+        "translation": "bon marché",
+        "note": "zol · זולה, זולים, זולות",
+        "altAnswers": [
+          "pas cher",
+          "peu cher"
+        ],
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "טרי",
+        "translation": "frais (pour un aliment)",
+        "note": "tari · טרייה, טריים, טריות",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "אדום",
+        "translation": "rouge",
+        "note": "adom · אדומה, אדומים, אדומות · le « o » devient « ou » : adouma",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "כחול",
+        "translation": "bleu",
+        "note": "kaḥol · כחולה, כחולים, כחולות · le « o » devient « ou » : keḥoula",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "ירוק",
+        "translation": "vert",
+        "note": "yarok · ירוקה, ירוקים, ירוקות · le « o » devient « ou » : yerouka",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "צהוב",
+        "translation": "jaune",
+        "note": "tsahov · צהובה, צהובים, צהובות · le « o » devient « ou » : tsehouba",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "לבן",
+        "translation": "blanc",
+        "note": "lavan · לבנה, לבנים, לבנות",
+        "tags": [
+          "adjectif"
+        ]
+      },
+      {
+        "word": "שחור",
+        "translation": "noir",
+        "note": "shaḥor · שחורה, שחורים, שחורות · ici le « o » reste : shḥora",
+        "tags": [
+          "adjectif"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perso-oulpan-verbes",
+    "title": "Oulpan — Les verbes du quotidien",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Oulpan",
+    "terms": [
+      {
+        "word": "לגור",
+        "translation": "habiter",
+        "note": "lagour · présent : גר, גרה, גרים, גרות · לגור ב־ = habiter à",
+        "altAnswers": [
+          "vivre"
+        ],
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "ללמוד",
+        "translation": "étudier, apprendre",
+        "note": "lilmod · présent : לומד, לומדת, לומדים, לומדות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לעבוד",
+        "translation": "travailler",
+        "note": "laavod · présent : עובד, עובדת, עובדים, עובדות · לעבוד ב־ = travailler dans",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לדבר",
+        "translation": "parler",
+        "note": "ledaber · présent : מדבר, מדברת, מדברים, מדברות · לדבר עם = parler avec",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "להבין",
+        "translation": "comprendre",
+        "note": "lehavin · présent : מבין, מבינה, מבינים, מבינות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לדעת",
+        "translation": "savoir",
+        "note": "ladaat · présent : יודע, יודעת, יודעים, יודעות · pour une personne ou un lieu, on dit להכיר",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "להכיר",
+        "translation": "connaître",
+        "note": "lehakir · présent : מכיר, מכירה, מכירים, מכירות · pour une personne ou un lieu",
+        "altAnswers": [
+          "faire la connaissance de"
+        ],
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לכתוב",
+        "translation": "écrire",
+        "note": "likhtov · présent : כותב, כותבת, כותבים, כותבות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לקרוא",
+        "translation": "lire",
+        "note": "likro · présent : קורא, קוראת, קוראים, קוראות · veut aussi dire « appeler »",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לומר / להגיד",
+        "translation": "dire",
+        "note": "lomar · lehagid, le plus courant à l'oral · présent : אומר, אומרת, אומרים, אומרות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לשאול",
+        "translation": "demander (poser une question)",
+        "note": "lish'ol · présent : שואל, שואלת, שואלים, שואלות · לשאול את דני = demander à Dani",
+        "altAnswers": [
+          "poser une question"
+        ],
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לענות",
+        "translation": "répondre",
+        "note": "laanot · présent : עונה, עונה, עונים, עונות (oné au masculin, ona au féminin) · לענות על שאלה = répondre à une question",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לשמוע",
+        "translation": "entendre, écouter",
+        "note": "lishmoa · présent : שומע, שומעת, שומעים, שומעות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לראות",
+        "translation": "voir",
+        "note": "lir'ot · présent : רואה, רואה, רואים, רואות (ro'é au masculin, ro'a au féminin)",
+        "altAnswers": [
+          "regarder"
+        ],
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לחשוב",
+        "translation": "penser",
+        "note": "laḥshov · présent : חושב, חושבת, חושבים, חושבות · לחשוב על = penser à",
+        "altAnswers": [
+          "réfléchir"
+        ],
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לזכור",
+        "translation": "se souvenir",
+        "note": "lizkor · présent : זוכר, זוכרת, זוכרים, זוכרות",
+        "altAnswers": [
+          "se rappeler",
+          "retenir"
+        ],
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לשכוח",
+        "translation": "oublier",
+        "note": "lishkoaḥ · présent : שוכח, שוכחת, שוכחים, שוכחות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "ללכת",
+        "translation": "aller (à pied), marcher",
+        "note": "lalékhet · présent : הולך, הולכת, הולכים, הולכות · en véhicule, on dit לנסוע",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לנסוע",
+        "translation": "aller (en véhicule), voyager",
+        "note": "linsoa · présent : נוסע, נוסעת, נוסעים, נוסעות · לנסוע באוטובוס = aller en bus",
+        "altAnswers": [
+          "rouler"
+        ],
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לבוא",
+        "translation": "venir",
+        "note": "lavo · présent : בא, באה, באים, באות · לבוא ל־ = venir à",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לחזור",
+        "translation": "revenir, rentrer",
+        "note": "laḥzor · présent : חוזר, חוזרת, חוזרים, חוזרות · לחזור הביתה = rentrer à la maison",
+        "altAnswers": [
+          "retourner"
+        ],
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "להיכנס",
+        "translation": "entrer",
+        "note": "lehikanes · présent : נכנס, נכנסת, נכנסים, נכנסות · להיכנס ל־ = entrer dans",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לצאת",
+        "translation": "sortir",
+        "note": "latset · présent : יוצא, יוצאת, יוצאים, יוצאות · לצאת מ־ = sortir de",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לעלות",
+        "translation": "monter, coûter",
+        "note": "laalot · présent : עולה, עולה, עולים, עולות (olé au masculin, ola au féminin) · veut aussi dire « immigrer en Israël »",
+        "altAnswers": [
+          "immigrer en Israël",
+          "faire son alya"
+        ],
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לטייל",
+        "translation": "se promener",
+        "note": "letayel · présent : מטייל, מטיילת, מטיילים, מטיילות",
+        "altAnswers": [
+          "se balader",
+          "faire une excursion"
+        ],
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לבקר",
+        "translation": "visiter, rendre visite",
+        "note": "levaker · présent : מבקר, מבקרת, מבקרים, מבקרות · לבקר את סבתא = rendre visite à grand-mère",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לעמוד",
+        "translation": "être debout",
+        "note": "laamod · présent : עומד, עומדת, עומדים, עומדות · veut aussi dire « s'arrêter »",
+        "altAnswers": [
+          "se tenir debout"
+        ],
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לשבת",
+        "translation": "être assis, s'asseoir",
+        "note": "lashévet · présent : יושב, יושבת, יושבים, יושבות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לקום",
+        "translation": "se lever",
+        "note": "lakoum · présent : קם, קמה, קמים, קמות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לישון",
+        "translation": "dormir",
+        "note": "lishon · présent : ישן, ישנה, ישנים, ישנות · ישן se lit ici yashen : yashan = vieux",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לנוח",
+        "translation": "se reposer",
+        "note": "lanouaḥ · présent : נח, נחה, נחים, נחות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לאכול",
+        "translation": "manger",
+        "note": "léékhol · présent : אוכל, אוכלת, אוכלים, אוכלות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לשתות",
+        "translation": "boire",
+        "note": "lishtot · présent : שותה, שותה, שותים, שותות (shoté au masculin, shota au féminin)",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לבשל",
+        "translation": "cuisiner",
+        "note": "levashel · présent : מבשל, מבשלת, מבשלים, מבשלות",
+        "altAnswers": [
+          "faire la cuisine",
+          "faire cuire"
+        ],
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לקנות",
+        "translation": "acheter",
+        "note": "liknot · présent : קונה, קונה, קונים, קונות (koné au masculin, kona au féminin)",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "למכור",
+        "translation": "vendre",
+        "note": "limkor · présent : מוכר, מוכרת, מוכרים, מוכרות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לשלם",
+        "translation": "payer",
+        "note": "leshalem · présent : משלם, משלמת, משלמים, משלמות · לשלם על = payer pour",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לתת",
+        "translation": "donner",
+        "note": "latet · présent : נותן, נותנת, נותנים, נותנות · לתת ל־ = donner à",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לקחת",
+        "translation": "prendre",
+        "note": "lakaḥat · présent : לוקח, לוקחת, לוקחים, לוקחות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לקבל",
+        "translation": "recevoir",
+        "note": "lekabel · présent : מקבל, מקבלת, מקבלים, מקבלות",
+        "altAnswers": [
+          "obtenir",
+          "accepter"
+        ],
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לשלוח",
+        "translation": "envoyer",
+        "note": "lishloaḥ · présent : שולח, שולחת, שולחים, שולחות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לחפש",
+        "translation": "chercher",
+        "note": "leḥapes · présent : מחפש, מחפשת, מחפשים, מחפשות · לחפש עבודה = chercher du travail",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "למצוא",
+        "translation": "trouver",
+        "note": "limtso · présent : מוצא, מוצאת, מוצאים, מוצאות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לפתוח",
+        "translation": "ouvrir",
+        "note": "liftoaḥ · présent : פותח, פותחת, פותחים, פותחות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לסגור",
+        "translation": "fermer",
+        "note": "lisgor · présent : סוגר, סוגרת, סוגרים, סוגרות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "להתחיל",
+        "translation": "commencer",
+        "note": "lehatḥil · présent : מתחיל, מתחילה, מתחילים, מתחילות",
+        "altAnswers": [
+          "débuter"
+        ],
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לסיים",
+        "translation": "finir, terminer",
+        "note": "lessayem · présent : מסיים, מסיימת, מסיימים, מסיימות",
+        "altAnswers": [
+          "achever"
+        ],
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לעשות",
+        "translation": "faire",
+        "note": "laassot · présent : עושה, עושה, עושים, עושות (ossé au masculin, ossa au féminin)",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לרצות",
+        "translation": "vouloir",
+        "note": "lirtsot · présent : רוצה, רוצה, רוצים, רוצות (rotsé au masculin, rotsa au féminin) · suivi d'un infinitif : אני רוצה לישון",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לאהוב",
+        "translation": "aimer",
+        "note": "léehov · présent : אוהב, אוהבת, אוהבים, אוהבות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לעזור",
+        "translation": "aider",
+        "note": "laazor · présent : עוזר, עוזרת, עוזרים, עוזרות · לעזור ל־ = aider quelqu'un",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לפגוש",
+        "translation": "rencontrer",
+        "note": "lifgosh · présent : פוגש, פוגשת, פוגשים, פוגשות · לפגוש חברים = rencontrer des amis",
+        "altAnswers": [
+          "retrouver"
+        ],
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "להתקשר",
+        "translation": "téléphoner, appeler",
+        "note": "lehitkasher · présent : מתקשר, מתקשרת, מתקשרים, מתקשרות · להתקשר ל־ = appeler quelqu'un",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לחכות",
+        "translation": "attendre",
+        "note": "leḥakot · présent : מחכה, מחכה, מחכים, מחכות (meḥaké au masculin, meḥaka au féminin) · לחכות ל־ = attendre quelqu'un",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לשחק",
+        "translation": "jouer",
+        "note": "lessaḥek · présent : משחק, משחקת, משחקים, משחקות · לשחק ב־ = jouer à · pour un instrument, on dit לנגן",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "לשיר",
+        "translation": "chanter",
+        "note": "lashir · présent : שר, שרה, שרים, שרות",
+        "tags": [
+          "verbe"
+        ]
+      },
+      {
+        "word": "להרגיש",
+        "translation": "sentir, se sentir",
+        "note": "lehargish · présent : מרגיש, מרגישה, מרגישים, מרגישות · אני מרגיש טוב = je me sens bien · sentir une odeur se dit להריח",
+        "altAnswers": [
+          "ressentir"
+        ],
+        "tags": [
+          "verbe"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perso-oulpan-present",
+    "title": "Oulpan — Phrases à compléter : le présent",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "completion",
+    "course": "Oulpan",
+    "terms": [
+      {
+        "word": "גרה",
+        "translation": "היא ____ בחיפה. (לגור)",
+        "note": "Elle habite à Haïfa. · gara · היא (elle) : féminin singulier",
+        "distractors": [
+          "גר",
+          "גרים",
+          "גרות"
+        ]
+      },
+      {
+        "word": "לומדים",
+        "translation": "התלמידים ____ עברית בבוקר. (ללמוד)",
+        "note": "Les élèves apprennent l'hébreu le matin. · lomdim · התלמידים : masculin pluriel",
+        "distractors": [
+          "לומד",
+          "לומדת",
+          "לומדות"
+        ]
+      },
+      {
+        "word": "עובדת",
+        "translation": "דנה ____ בבנק. (לעבוד)",
+        "note": "Dana travaille à la banque. · ovedet · Dana est une femme : féminin singulier",
+        "distractors": [
+          "עובד",
+          "עובדים",
+          "עובדות"
+        ]
+      },
+      {
+        "word": "כותבת",
+        "translation": "המורה החדשה ____ על הלוח. (לכתוב)",
+        "note": "La nouvelle professeure écrit au tableau. · kotevet · החדשה montre que מורה est ici une femme : féminin singulier",
+        "distractors": [
+          "כותב",
+          "כותבים",
+          "כותבות"
+        ]
+      },
+      {
+        "word": "שואל",
+        "translation": "אתה ____ שאלה טובה. (לשאול)",
+        "note": "Tu poses une bonne question. · shoel · אתה (tu, à un homme) : masculin singulier",
+        "distractors": [
+          "שואלת",
+          "שואלים",
+          "שואלות"
+        ]
+      },
+      {
+        "word": "יודע",
+        "translation": "דני ____ איפה התחנה. (לדעת)",
+        "note": "Dani sait où est la station. · yodéa · Dani est un homme : masculin singulier",
+        "distractors": [
+          "יודעת",
+          "יודעים",
+          "יודעות"
+        ]
+      },
+      {
+        "word": "שומעות",
+        "translation": "הבנות ____ מוזיקה בערב. (לשמוע)",
+        "note": "Les filles écoutent de la musique le soir. · shom'ot · הבנות : féminin pluriel",
+        "distractors": [
+          "שומע",
+          "שומעת",
+          "שומעים"
+        ]
+      },
+      {
+        "word": "קורא",
+        "translation": "סבא ____ עיתון. (לקרוא)",
+        "note": "Grand-père lit un journal. · koré · סבא : masculin singulier",
+        "distractors": [
+          "קוראת",
+          "קוראים",
+          "קוראות"
+        ]
+      },
+      {
+        "word": "אומרים",
+        "translation": "הם ____ שלום לשכנים. (לומר)",
+        "note": "Ils disent bonjour aux voisins. · omrim · הם (ils) : masculin pluriel · à l'infinitif on dit aussi להגיד",
+        "distractors": [
+          "אומר",
+          "אומרת",
+          "אומרות"
+        ]
+      },
+      {
+        "word": "רוצה",
+        "translation": "יעל ____ קפה. (לרצות)",
+        "note": "Yaël veut un café. · rotsa · Yaël est une femme : féminin singulier · au masculin רוצה s'écrit pareil et se lit rotsé",
+        "distractors": [
+          "רוצים",
+          "רוצות",
+          "לרצות"
+        ]
+      },
+      {
+        "word": "עונים",
+        "translation": "הילדים ____ על השאלות. (לענות)",
+        "note": "Les enfants répondent aux questions. · onim · הילדים : masculin pluriel · on répond « sur » : לענות על",
+        "distractors": [
+          "עונה",
+          "עונות",
+          "לענות"
+        ]
+      },
+      {
+        "word": "עולות",
+        "translation": "הן ____ לאוטובוס. (לעלות)",
+        "note": "Elles montent dans le bus. · olot · הן (elles) : féminin pluriel · on monte « vers » : לעלות ל־",
+        "distractors": [
+          "עולה",
+          "עולים",
+          "לעלות"
+        ]
+      },
+      {
+        "word": "מדברות",
+        "translation": "אתן ____ עברית יפה מאוד. (לדבר)",
+        "note": "Vous parlez un très bel hébreu. · medabrot · אתן (vous, à des femmes) : féminin pluriel",
+        "distractors": [
+          "מדבר",
+          "מדברת",
+          "מדברים"
+        ]
+      },
+      {
+        "word": "מבין",
+        "translation": "הוא לא ____ את המילה. (להבין)",
+        "note": "Il ne comprend pas le mot. · mevin · הוא (il) : masculin singulier",
+        "distractors": [
+          "מבינה",
+          "מבינים",
+          "מבינות"
+        ]
+      },
+      {
+        "word": "מרגישה",
+        "translation": "אימא ____ טוב היום. (להרגיש)",
+        "note": "Maman se sent bien aujourd'hui. · marguisha · אימא : féminin singulier",
+        "distractors": [
+          "מרגיש",
+          "מרגישים",
+          "מרגישות"
+        ]
+      },
+      {
+        "word": "באים",
+        "translation": "החברים שלי ____ בשבת. (לבוא)",
+        "note": "Mes amis viennent samedi. · baïm · החברים : masculin pluriel",
+        "distractors": [
+          "בא",
+          "באה",
+          "באות"
+        ]
+      },
+      {
+        "word": "עומדת",
+        "translation": "האישה ____ ליד הדלת. (לעמוד)",
+        "note": "La femme est debout près de la porte. · omedet · האישה : féminin singulier",
+        "distractors": [
+          "עומד",
+          "עומדים",
+          "עומדות"
+        ]
+      },
+      {
+        "word": "הולכים",
+        "translation": "אתם ____ ברגל לעבודה. (ללכת)",
+        "note": "Vous allez au travail à pied. · holkhim · אתם (vous, à des hommes ou à un groupe mixte) : masculin pluriel · ללכת = aller, marcher · ברגל = à pied",
+        "distractors": [
+          "הולך",
+          "הולכת",
+          "הולכות"
+        ]
+      },
+      {
+        "word": "נוסעת",
+        "translation": "רותי ____ לתל אביב ברכבת. (לנסוע)",
+        "note": "Routi va à Tel-Aviv en train. · nosaat · Routi est une femme : féminin singulier · לנסוע = aller en véhicule",
+        "distractors": [
+          "נוסע",
+          "נוסעים",
+          "נוסעות"
+        ]
+      },
+      {
+        "word": "יושבות",
+        "translation": "הסטודנטיות ____ בכיתה. (לשבת)",
+        "note": "Les étudiantes sont assises dans la classe. · yoshvot · הסטודנטיות : féminin pluriel",
+        "distractors": [
+          "יושב",
+          "יושבת",
+          "יושבים"
+        ]
+      },
+      {
+        "word": "שולח",
+        "translation": "אבא ____ מכתב לסבתא. (לשלוח)",
+        "note": "Papa envoie une lettre à grand-mère. · sholéaḥ · אבא : masculin singulier",
+        "distractors": [
+          "שולחת",
+          "שולחים",
+          "שולחות"
+        ]
+      },
+      {
+        "word": "יוצאות",
+        "translation": "האחיות שלי ____ מהבית בשמונה. (לצאת)",
+        "note": "Mes sœurs sortent de la maison à huit heures. · yots'ot · האחיות : féminin pluriel",
+        "distractors": [
+          "יוצא",
+          "יוצאת",
+          "יוצאים"
+        ]
+      },
+      {
+        "word": "עושה",
+        "translation": "מה אתה ____ היום? (לעשות)",
+        "note": "Que fais-tu aujourd'hui ? · ossé · אתה (tu, à un homme) : masculin singulier · au féminin עושה s'écrit pareil et se lit ossa",
+        "distractors": [
+          "עושים",
+          "עושות",
+          "לעשות"
+        ]
+      },
+      {
+        "word": "מטיילים",
+        "translation": "התיירים ____ בירושלים. (לטייל)",
+        "note": "Les touristes se promènent à Jérusalem. · metaylim · התיירים : masculin pluriel",
+        "distractors": [
+          "מטייל",
+          "מטיילת",
+          "מטיילות"
+        ]
+      },
+      {
+        "word": "שותה",
+        "translation": "הילדה ____ מים. (לשתות)",
+        "note": "La fillette boit de l'eau. · shota · הילדה : féminin singulier · au masculin שותה s'écrit pareil et se lit shoté",
+        "distractors": [
+          "שותים",
+          "שותות",
+          "לשתות"
+        ]
+      },
+      {
+        "word": "אוהב",
+        "translation": "הוא ____ גלידה. (לאהוב)",
+        "note": "Il aime la glace. · ohev · הוא (il) : masculin singulier",
+        "distractors": [
+          "אוהבת",
+          "אוהבים",
+          "אוהבות"
+        ]
+      },
+      {
+        "word": "עוזרת",
+        "translation": "שרה ____ לסבא שלה. (לעזור)",
+        "note": "Sarah aide son grand-père. · ozeret · Sarah est une femme : féminin singulier · on aide « à » quelqu'un : לעזור ל־",
+        "distractors": [
+          "עוזר",
+          "עוזרים",
+          "עוזרות"
+        ]
+      },
+      {
+        "word": "קונים",
+        "translation": "ההורים ____ לחם בשוק. (לקנות)",
+        "note": "Les parents achètent du pain au marché. · konim · ההורים : masculin pluriel",
+        "distractors": [
+          "קונה",
+          "קונות",
+          "לקנות"
+        ]
+      },
+      {
+        "word": "מכירות",
+        "translation": "הן לא ____ את העיר. (להכיר)",
+        "note": "Elles ne connaissent pas la ville. · makirot · הן (elles) : féminin pluriel · להכיר = connaître un lieu ou une personne",
+        "distractors": [
+          "מכיר",
+          "מכירה",
+          "מכירים"
+        ]
+      },
+      {
+        "word": "משחקים",
+        "translation": "הנערים ____ כדורגל. (לשחק)",
+        "note": "Les garçons jouent au football. · messaḥakim · הנערים : masculin pluriel",
+        "distractors": [
+          "משחק",
+          "משחקת",
+          "משחקות"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perso-oulpan-pluriels",
+    "title": "Oulpan — Phrases à compléter : masculin, féminin, pluriel",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "completion",
+    "course": "Oulpan",
+    "terms": [
+      {
+        "word": "שולחנות",
+        "translation": "בכיתה יש עשרה ____. (שולחן)",
+        "note": "Dans la classe, il y a dix tables. · shoulḥanot · שולחן est masculin, mais son pluriel finit en ־ות",
+        "distractors": [
+          "שולחנים",
+          "שולחן",
+          "שולחניות"
+        ]
+      },
+      {
+        "word": "כיסאות",
+        "translation": "בסלון יש ארבעה ____. (כיסא)",
+        "note": "Dans le salon, il y a quatre chaises. · kis'ot · כיסא est masculin, mais son pluriel finit en ־ות",
+        "distractors": [
+          "כיסאים",
+          "כיסא",
+          "כיסאיות"
+        ]
+      },
+      {
+        "word": "חלונות",
+        "translation": "בחדר הזה יש שלושה ____. (חלון)",
+        "note": "Dans cette chambre, il y a trois fenêtres. · ḥalonot · חלון est masculin, mais son pluriel finit en ־ות",
+        "distractors": [
+          "חלונים",
+          "חלון",
+          "חלוניות"
+        ]
+      },
+      {
+        "word": "ארונות",
+        "translation": "הם קונים שני ____ לחדר השינה. (ארון)",
+        "note": "Ils achètent deux armoires pour la chambre. · aronot · ארון est masculin, mais son pluriel finit en ־ות",
+        "distractors": [
+          "ארונים",
+          "ארון",
+          "ארוניות"
+        ]
+      },
+      {
+        "word": "רחובות",
+        "translation": "ליד הים יש שני ____ ארוכים. (רחוב)",
+        "note": "Près de la mer, il y a deux longues rues. · reḥovot · רחוב est masculin : l'adjectif reste en ־ים, ארוכים",
+        "distractors": [
+          "רחובים",
+          "רחוב",
+          "רחוביות"
+        ]
+      },
+      {
+        "word": "מקומות",
+        "translation": "אני מכיר הרבה ____ יפים בעיר. (מקום)",
+        "note": "Je connais beaucoup de beaux endroits en ville. · mekomot · מקום est masculin : l'adjectif reste en ־ים, יפים",
+        "distractors": [
+          "מקומים",
+          "מקום",
+          "מקומיות"
+        ]
+      },
+      {
+        "word": "מפתחות",
+        "translation": "בתיק שלה יש שלושה ____. (מפתח)",
+        "note": "Dans son sac, il y a trois clés. · mafteḥot · מפתח est masculin, mais son pluriel finit en ־ות",
+        "distractors": [
+          "מפתחים",
+          "מפתח",
+          "מפתחיות"
+        ]
+      },
+      {
+        "word": "שבועות",
+        "translation": "בחודש יש ארבעה ____. (שבוע)",
+        "note": "Dans un mois, il y a quatre semaines. · shavouot · שבוע est masculin, mais son pluriel finit en ־ות · שבועיים = deux semaines exactement",
+        "distractors": [
+          "שבועים",
+          "שבוע",
+          "שבועיים"
+        ]
+      },
+      {
+        "word": "פירות",
+        "translation": "בסל יש הרבה ____ טובים. (פרי)",
+        "note": "Dans le panier, il y a beaucoup de bons fruits. · peirot · פרי est masculin, mais son pluriel est en ־ות",
+        "distractors": [
+          "פריים",
+          "פרי",
+          "פריות"
+        ]
+      },
+      {
+        "word": "מילים",
+        "translation": "היא כותבת עשר ____ במחברת. (מילה)",
+        "note": "Elle écrit dix mots dans le cahier. · milim · מילה est féminin, mais son pluriel finit en ־ים",
+        "distractors": [
+          "מילות",
+          "מילה",
+          "מיליות"
+        ]
+      },
+      {
+        "word": "שנים",
+        "translation": "היא גרה כאן חמש ____. (שנה)",
+        "note": "Elle habite ici depuis cinq ans. · shanim · שנה est féminin, mais son pluriel finit en ־ים · שנתיים = deux ans exactement",
+        "distractors": [
+          "שנות",
+          "שנה",
+          "שנתיים"
+        ]
+      },
+      {
+        "word": "נשים",
+        "translation": "שלוש ____ עובדות במשרד. (אישה)",
+        "note": "Trois femmes travaillent au bureau. · nashim · le mot change complètement au pluriel · אנשים = des gens",
+        "distractors": [
+          "אישות",
+          "אישה",
+          "אנשים"
+        ]
+      },
+      {
+        "word": "ערים",
+        "translation": "יש כאן הרבה ____ עתיקות. (עיר)",
+        "note": "Il y a ici beaucoup de villes antiques. · arim · עיר est féminin : l'adjectif reste en ־ות, עתיקות",
+        "distractors": [
+          "עירות",
+          "עיר",
+          "עירים"
+        ]
+      },
+      {
+        "word": "ביצים",
+        "translation": "אימא קונה שש ____. (ביצה)",
+        "note": "Maman achète six œufs. · beitsim · ביצה est féminin, mais son pluriel finit en ־ים",
+        "distractors": [
+          "ביצות",
+          "ביצה",
+          "ביצי"
+        ]
+      },
+      {
+        "word": "אחיות",
+        "translation": "לדני יש שתי ____. (אחות)",
+        "note": "Dani a deux sœurs. · aḥayot · pluriel irrégulier · אחים = des frères",
+        "distractors": [
+          "אחותות",
+          "אחות",
+          "אחים"
+        ]
+      },
+      {
+        "word": "בנות",
+        "translation": "להורים שלי יש שלוש ____ ובן אחד. (בת)",
+        "note": "Mes parents ont trois filles et un fils. · banot · pluriel irrégulier · בנים = des fils",
+        "distractors": [
+          "בתות",
+          "בת",
+          "בנים"
+        ]
+      },
+      {
+        "word": "אנשים",
+        "translation": "הרבה ____ עומדים בתור. (איש)",
+        "note": "Beaucoup de gens font la queue. · anashim · pluriel irrégulier · נשים = des femmes, et le verbe serait עומדות",
+        "distractors": [
+          "אישות",
+          "איש",
+          "נשים"
+        ]
+      },
+      {
+        "word": "בתים",
+        "translation": "ברחוב שלנו יש עשרה ____. (בית)",
+        "note": "Dans notre rue, il y a dix maisons. · batim · בית est masculin, malgré son ת final",
+        "distractors": [
+          "ביתים",
+          "בית",
+          "בנות"
+        ]
+      },
+      {
+        "word": "חנויות",
+        "translation": "בקניון יש מאה ____. (חנות)",
+        "note": "Dans le centre commercial, il y a cent magasins. · ḥanouyot · un mot féminin en ־ות fait en général son pluriel en ־ויות",
+        "distractors": [
+          "חנותים",
+          "חנות",
+          "חנותות"
+        ]
+      },
+      {
+        "word": "מכוניות",
+        "translation": "ליד הבניין יש שתי ____. (מכונית)",
+        "note": "À côté de l'immeuble, il y a deux voitures. · mekhoniyot · un mot féminin en ־ית fait son pluriel en ־יות",
+        "distractors": [
+          "מכוניתים",
+          "מכונית",
+          "מכוניתות"
+        ]
+      },
+      {
+        "word": "ימים",
+        "translation": "בשבוע יש שבעה ____. (יום)",
+        "note": "Dans une semaine, il y a sept jours. · yamim · יום est masculin",
+        "distractors": [
+          "יומות",
+          "יום",
+          "ימות"
+        ]
+      },
+      {
+        "word": "קלה",
+        "translation": "זאת שאלה ____. (קל)",
+        "note": "C'est une question facile. · kala · שאלה : féminin singulier",
+        "distractors": [
+          "קל",
+          "קלים",
+          "קלות"
+        ]
+      },
+      {
+        "word": "נחמדים",
+        "translation": "השכנים שלנו ____ מאוד. (נחמד)",
+        "note": "Nos voisins sont très gentils. · neḥmadim · השכנים : masculin pluriel",
+        "distractors": [
+          "נחמד",
+          "נחמדה",
+          "נחמדות"
+        ]
+      },
+      {
+        "word": "חדשים",
+        "translation": "אנחנו קונים שולחנות ____. (חדש)",
+        "note": "Nous achetons des tables neuves. · ḥadashim · שולחנות finit en ־ות mais reste masculin : l'adjectif suit le genre du nom, pas sa terminaison",
+        "distractors": [
+          "חדשות",
+          "חדש",
+          "חדשה"
+        ]
+      },
+      {
+        "word": "גדולות",
+        "translation": "תל אביב וחיפה הן ערים ____. (גדול)",
+        "note": "Tel-Aviv et Haïfa sont de grandes villes. · guedolot · ערים finit en ־ים mais reste féminin : l'adjectif suit le genre du nom, pas sa terminaison",
+        "distractors": [
+          "גדולים",
+          "גדול",
+          "גדולה"
+        ]
+      },
+      {
+        "word": "קרים",
+        "translation": "המים ____. (קר)",
+        "note": "L'eau est froide. · karim · מים est toujours au pluriel, au masculin",
+        "distractors": [
+          "קר",
+          "קרה",
+          "קרות"
+        ]
+      },
+      {
+        "word": "מעניינים",
+        "translation": "הסיפורים האלה ____. (מעניין)",
+        "note": "Ces histoires sont intéressantes. · meanyenim · הסיפורים : masculin pluriel",
+        "distractors": [
+          "מעניין",
+          "מעניינת",
+          "מעניינות"
+        ]
+      },
+      {
+        "word": "עייפה",
+        "translation": "דנה ____ היום. (עייף)",
+        "note": "Dana est fatiguée aujourd'hui. · ayefa · Dana est une femme : féminin singulier",
+        "distractors": [
+          "עייף",
+          "עייפים",
+          "עייפות"
+        ]
+      },
+      {
+        "word": "גבוהות",
+        "translation": "הבנות של רותי ____. (גבוה)",
+        "note": "Les filles de Routi sont grandes. · gvohot · הבנות : féminin pluriel",
+        "distractors": [
+          "גבוה",
+          "גבוהה",
+          "גבוהים"
+        ]
+      },
+      {
+        "word": "יפות",
+        "translation": "התמונות בסלון ____. (יפה)",
+        "note": "Les photos du salon sont belles. · yafot · התמונות : féminin pluriel",
+        "distractors": [
+          "יפה",
+          "יפים",
+          "יפיות"
+        ]
+      },
+      {
+        "word": "אדומה",
+        "translation": "הדלת של הבית ____. (אדום)",
+        "note": "La porte de la maison est rouge. · adouma · הדלת : féminin singulier · la couleur s'accorde avec la porte, pas avec la maison",
+        "distractors": [
+          "אדום",
+          "אדומים",
+          "אדומות"
+        ]
+      },
+      {
+        "word": "קצרים",
+        "translation": "בקיץ הלילות ____. (קצר)",
+        "note": "En été, les nuits sont courtes. · ktsarim · לילה est masculin malgré son ה, et לילות aussi",
+        "distractors": [
+          "קצר",
+          "קצרה",
+          "קצרות"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perso-oulpan-determinants",
+    "title": "Oulpan — Phrases à compléter : ce, cette, le, la",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "completion",
+    "course": "Oulpan",
+    "terms": [
+      {
+        "word": "הספר הזה",
+        "translation": "____ מעניין מאוד. (ce livre)",
+        "note": "Ce livre est très intéressant. · haséfer hazé · « ce » se place après le nom, et les deux prennent ה־",
+        "distractors": [
+          "הספר הזאת",
+          "זה הספר",
+          "ספר הזה"
+        ]
+      },
+      {
+        "word": "התמונה הזאת",
+        "translation": "____ יפה. (cette photo)",
+        "note": "Cette photo est belle. · hatmouna hazot · תמונה est féminin : הזאת",
+        "distractors": [
+          "התמונה הזה",
+          "זאת התמונה",
+          "תמונה הזאת"
+        ]
+      },
+      {
+        "word": "הילדים האלה",
+        "translation": "____ לומדים אנגלית. (ces enfants)",
+        "note": "Ces enfants apprennent l'anglais. · hayeladim haélé · au pluriel, האלה pour le masculin comme pour le féminin",
+        "distractors": [
+          "הילדים הזה",
+          "אלה הילדים",
+          "ילדים האלה"
+        ]
+      },
+      {
+        "word": "זה",
+        "translation": "____ ספר חדש. (c'est)",
+        "note": "C'est un livre neuf. · zé · ספר est masculin · זה seul = « c'est »",
+        "distractors": [
+          "זאת",
+          "אלה",
+          "הזה"
+        ]
+      },
+      {
+        "word": "זאת",
+        "translation": "____ שאלה טובה. (c'est)",
+        "note": "C'est une bonne question. · zot · שאלה est féminin · on entend aussi זו (zo), et souvent זה partout à l'oral",
+        "distractors": [
+          "האלה",
+          "אלה",
+          "הזאת"
+        ]
+      },
+      {
+        "word": "אלה",
+        "translation": "____ החברים שלי. (ce sont)",
+        "note": "Ce sont mes amis. · élé · devant un pluriel · on dit aussi אלו, et souvent זה partout à l'oral",
+        "distractors": [
+          "הזה",
+          "זאת",
+          "האלה"
+        ]
+      },
+      {
+        "word": "איזה",
+        "translation": "____ ספר זה? (quel)",
+        "note": "C'est quel livre ? · éizé · ספר est masculin",
+        "distractors": [
+          "איזו",
+          "אילו",
+          "מי"
+        ]
+      },
+      {
+        "word": "איזו",
+        "translation": "____ מכונית זאת? (quelle)",
+        "note": "C'est quelle voiture ? · éizo · מכונית est féminin · à l'oral, on entend souvent איזה partout",
+        "distractors": [
+          "איזה",
+          "אילו",
+          "מי"
+        ]
+      },
+      {
+        "word": "אילו",
+        "translation": "____ ספרים אתם קוראים? (quels)",
+        "note": "Quels livres lisez-vous ? · élou · devant un pluriel · à l'oral, on entend souvent איזה partout",
+        "distractors": [
+          "איזה",
+          "איזו",
+          "מי"
+        ]
+      },
+      {
+        "word": "שוקולד",
+        "translation": "דני אוהב ____. (le chocolat, en général)",
+        "note": "Dani aime le chocolat. · shokolad · en général : ni ה־ ni את",
+        "distractors": [
+          "את שוקולד",
+          "השוקולד",
+          "לשוקולד"
+        ]
+      },
+      {
+        "word": "את הירח",
+        "translation": "הילדה אוהבת ____. (la lune)",
+        "note": "La fillette aime la lune. · ét hayaréaḥ · le complément est précis (ה־) : il faut את",
+        "distractors": [
+          "הירח",
+          "את ירח",
+          "לירח"
+        ]
+      },
+      {
+        "word": "את הלחם",
+        "translation": "דנה קונה ____ בשוק. (le pain, un pain précis)",
+        "note": "Dana achète le pain au marché. · ét haléḥem · « le pain » est précis : את + ה־ · « du pain » se dit לחם",
+        "distractors": [
+          "הלחם",
+          "את לחם",
+          "לחם"
+        ]
+      },
+      {
+        "word": "חלב",
+        "translation": "הוא שותה ____. (du lait)",
+        "note": "Il boit du lait. · ḥalav · pas précis : ni ה־ ni את",
+        "distractors": [
+          "את חלב",
+          "את החלב",
+          "החלב"
+        ]
+      },
+      {
+        "word": "את דנה",
+        "translation": "אתם מכירים ____? (Dana)",
+        "note": "Vous connaissez Dana ? · ét Dana · un prénom est toujours précis : את, mais jamais ה־",
+        "distractors": [
+          "דנה",
+          "את הדנה",
+          "לדנה"
+        ]
+      },
+      {
+        "word": "את העיתון הזה",
+        "translation": "סבא קורא ____. (ce journal)",
+        "note": "Grand-père lit ce journal. · ét ha'iton hazé · complément précis : את, puis ה־ devant le nom et devant זה",
+        "distractors": [
+          "העיתון הזה",
+          "את עיתון הזה",
+          "את הזה עיתון"
+        ]
+      },
+      {
+        "word": "את העיר הזאת",
+        "translation": "היא לא מכירה ____. (cette ville)",
+        "note": "Elle ne connaît pas cette ville. · ét ha'ir hazot · עיר est féminin : הזאת",
+        "distractors": [
+          "את העיר הזה",
+          "העיר הזאת",
+          "את עיר הזאת"
+        ]
+      },
+      {
+        "word": "הגן",
+        "translation": "____ גדול. (le jardin)",
+        "note": "Le jardin est grand. · hagan · sujet de la phrase : ה־, mais pas את",
+        "distractors": [
+          "גן",
+          "את הגן",
+          "זה גן"
+        ]
+      },
+      {
+        "word": "גן גדול",
+        "translation": "ליד הבית יש ____. (un grand jardin)",
+        "note": "À côté de la maison, il y a un grand jardin. · gan gadol · « un » ne se dit pas : il suffit de ne pas mettre ה־",
+        "distractors": [
+          "הגן הגדול",
+          "גן הגדול",
+          "הגן גדול"
+        ]
+      },
+      {
+        "word": "החנות החדשה",
+        "translation": "____ ליד הבנק. (le nouveau magasin)",
+        "note": "Le nouveau magasin est à côté de la banque. · haḥanout haḥadasha · ה־ devant le nom et devant l'adjectif",
+        "distractors": [
+          "החנות חדשה",
+          "חנות החדשה",
+          "חנות חדשה"
+        ]
+      },
+      {
+        "word": "את העוגה הקטנה",
+        "translation": "אני רוצה ____. (le petit gâteau)",
+        "note": "Je veux le petit gâteau. · ét ha'ouga haktana · את, puis ה־ devant le nom et devant l'adjectif",
+        "distractors": [
+          "את העוגה קטנה",
+          "העוגה הקטנה",
+          "את עוגה הקטנה"
+        ]
+      },
+      {
+        "word": "התלמידה החדשה",
+        "translation": "____ יושבת ליד הדלת. (la nouvelle élève)",
+        "note": "La nouvelle élève est assise près de la porte. · hatalmida haḥadasha · ה־ devant le nom et devant l'adjectif",
+        "distractors": [
+          "התלמידה חדשה",
+          "תלמידה החדשה",
+          "התלמיד החדש"
+        ]
+      },
+      {
+        "word": "בבית הגדול",
+        "translation": "סבתא גרה ____. (dans la grande maison)",
+        "note": "Grand-mère habite dans la grande maison. · babayit hagadol · ב־ et ה־ fusionnent : on n'écrit plus le ה־, sauf devant l'adjectif",
+        "distractors": [
+          "בהבית הגדול",
+          "בבית גדול",
+          "בית הגדול"
+        ]
+      },
+      {
+        "word": "את הים",
+        "translation": "הילדים אוהבים ____. (la mer)",
+        "note": "Les enfants aiment la mer. · ét hayam · complément précis : את + ה־",
+        "distractors": [
+          "הים",
+          "את ים",
+          "לים"
+        ]
+      },
+      {
+        "word": "עברית",
+        "translation": "אנחנו לומדים ____. (l'hébreu)",
+        "note": "Nous apprenons l'hébreu. · ivrit · après « apprendre » ou « parler », une langue se dit sans ה־ et sans את",
+        "distractors": [
+          "את עברית",
+          "העברית",
+          "לעברית"
+        ]
+      },
+      {
+        "word": "הספרים האלה",
+        "translation": "____ חדשים. (ces livres)",
+        "note": "Ces livres sont neufs. · hasfarim haélé · au pluriel : האלה",
+        "distractors": [
+          "הספרים הזה",
+          "אלה הספרים",
+          "ספרים האלה"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perso-oulpan-avoir",
+    "title": "Oulpan — Phrases à compléter : dire « j'ai »",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "completion",
+    "course": "Oulpan",
+    "terms": [
+      {
+        "word": "יש לי",
+        "translation": "____ כלב קטן. (יש + אני)",
+        "note": "J'ai un petit chien. · yesh li · mot à mot « il y a à moi » : ל־ + אני = לי",
+        "distractors": [
+          "יש אני",
+          "יש לו",
+          "יש לך"
+        ]
+      },
+      {
+        "word": "אין לי",
+        "translation": "____ זמן היום. (אין + אני)",
+        "note": "Je n'ai pas le temps aujourd'hui. · eyn li · la négation de יש est אין, jamais לא יש",
+        "distractors": [
+          "אין אני",
+          "לא יש לי",
+          "אין לו"
+        ]
+      },
+      {
+        "word": "יש לך",
+        "translation": "____ עט? (יש + אתה)",
+        "note": "Tu as un stylo ? · yesh lekha, à un homme · à une femme, on écrit pareil et on dit yesh lakh",
+        "distractors": [
+          "יש אתה",
+          "יש לכם",
+          "יש לו"
+        ]
+      },
+      {
+        "word": "אין לך",
+        "translation": "____ שאלות? (אין + אתה)",
+        "note": "Tu n'as pas de questions ? · eyn lekha, à un homme · à une femme, on écrit pareil et on dit eyn lakh",
+        "distractors": [
+          "אין אתה",
+          "לא יש לך",
+          "אין לכם"
+        ]
+      },
+      {
+        "word": "יש לו",
+        "translation": "____ אח גדול. (יש + הוא)",
+        "note": "Il a un grand frère. · yesh lo · ל־ + הוא = לו · ne pas confondre avec לא (non), qui se prononce pareil",
+        "distractors": [
+          "יש הוא",
+          "יש לה",
+          "יש לי"
+        ]
+      },
+      {
+        "word": "יש לה",
+        "translation": "____ אחות קטנה. (יש + היא)",
+        "note": "Elle a une petite sœur. · yesh la · ל־ + היא = לה",
+        "distractors": [
+          "יש היא",
+          "יש לו",
+          "יש להן"
+        ]
+      },
+      {
+        "word": "אין לו",
+        "translation": "____ מכונית חדשה. (אין + הוא)",
+        "note": "Il n'a pas de voiture neuve. · eyn lo · אין + לו",
+        "distractors": [
+          "אין הוא",
+          "לא יש לו",
+          "אין לה"
+        ]
+      },
+      {
+        "word": "אין לה",
+        "translation": "____ חלב בבית. (אין + היא)",
+        "note": "Elle n'a pas de lait à la maison. · eyn la · אין + לה",
+        "distractors": [
+          "אין היא",
+          "לא יש לה",
+          "אין לו"
+        ]
+      },
+      {
+        "word": "יש לנו",
+        "translation": "____ שיעור בבוקר. (יש + אנחנו)",
+        "note": "Nous avons cours le matin. · yesh lanou · ל־ + אנחנו = לנו",
+        "distractors": [
+          "יש אנחנו",
+          "יש לי",
+          "יש להם"
+        ]
+      },
+      {
+        "word": "אין לנו",
+        "translation": "____ שיעורי בית היום. (אין + אנחנו)",
+        "note": "Nous n'avons pas de devoirs aujourd'hui. · eyn lanou · אין + לנו",
+        "distractors": [
+          "אין אנחנו",
+          "לא יש לנו",
+          "אין להם"
+        ]
+      },
+      {
+        "word": "יש לכם",
+        "translation": "____ ילדים? (יש + אתם)",
+        "note": "Vous avez des enfants ? · yesh lakhem · à des hommes ou à un groupe mixte · כ pour « vous », ה pour « eux »",
+        "distractors": [
+          "יש אתם",
+          "יש להם",
+          "יש לך"
+        ]
+      },
+      {
+        "word": "אין לכם",
+        "translation": "____ חדר לשני לילות? (אין + אתם)",
+        "note": "Vous n'avez pas une chambre pour deux nuits ? · eyn lakhem · אין + לכם",
+        "distractors": [
+          "אין אתם",
+          "לא יש לכם",
+          "אין להם"
+        ]
+      },
+      {
+        "word": "יש להם",
+        "translation": "____ דירה יפה. (יש + הם)",
+        "note": "Ils ont un bel appartement. · yesh lahem · ם final pour des hommes ou un groupe mixte",
+        "distractors": [
+          "יש הם",
+          "יש לכם",
+          "יש להן"
+        ]
+      },
+      {
+        "word": "אין להם",
+        "translation": "____ כסף. (אין + הם)",
+        "note": "Ils n'ont pas d'argent. · eyn lahem · אין + להם",
+        "distractors": [
+          "אין הם",
+          "לא יש להם",
+          "אין להן"
+        ]
+      },
+      {
+        "word": "יש לכן",
+        "translation": "____ כרטיסים לתיאטרון? (יש + אתן)",
+        "note": "Vous avez des billets pour le théâtre ? · yesh lakhen · ן final : on parle à des femmes",
+        "distractors": [
+          "יש אתן",
+          "יש להן",
+          "יש לכם"
+        ]
+      },
+      {
+        "word": "יש להן",
+        "translation": "____ הורים בצרפת. (יש + הן)",
+        "note": "Elles ont leurs parents en France. · yesh lahen · ן final : il n'y a que des femmes",
+        "distractors": [
+          "יש הן",
+          "יש לכן",
+          "יש להם"
+        ]
+      },
+      {
+        "word": "לדני",
+        "translation": "____ יש כלב. (דני)",
+        "note": "Dani a un chien. · leDani · mot à mot « à Dani il y a un chien » : le nom prend ל־",
+        "distractors": [
+          "דני",
+          "של דני",
+          "את דני"
+        ]
+      },
+      {
+        "word": "למי",
+        "translation": "____ יש מכונית? לאבא. (מי)",
+        "note": "Qui a une voiture ? Papa. · lemi · mot à mot « à qui y a-t-il une voiture ? » · la réponse garde aussi ל־",
+        "distractors": [
+          "מי",
+          "של מי",
+          "את מי"
+        ]
+      },
+      {
+        "word": "למורה",
+        "translation": "____ אין זמן. (המורה)",
+        "note": "Le professeur n'a pas le temps. · lamoré · ל־ + ה־ = ל־ : le ה־ disparaît",
+        "distractors": [
+          "המורה",
+          "להמורה",
+          "של המורה"
+        ]
+      },
+      {
+        "word": "לתלמידה",
+        "translation": "____ יש בקבוק מים. (התלמידה)",
+        "note": "L'élève a une bouteille d'eau. · latalmida · ל־ + ה־ = ל־ : le ה־ disparaît",
+        "distractors": [
+          "התלמידה",
+          "להתלמידה",
+          "את התלמידה"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perso-oulpan-lieux",
+    "title": "Oulpan — Phrases à compléter : où, vers où, d'où",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "completion",
+    "course": "Oulpan",
+    "terms": [
+      {
+        "word": "לתל אביב",
+        "translation": "אני נוסע ____ מחר. (לאן? תל אביב)",
+        "note": "Je vais à Tel-Aviv demain. · letel aviv · mouvement vers un lieu : ל־ · pas de ה־ devant un nom de ville ou de pays",
+        "distractors": [
+          "בתל אביב",
+          "מתל אביב",
+          "להתל אביב"
+        ]
+      },
+      {
+        "word": "בחיפה",
+        "translation": "היא גרה ____. (איפה? חיפה)",
+        "note": "Elle habite à Haïfa. · beḥeifa · on y est : ב־, même si le français dit « à » comme pour « aller à »",
+        "distractors": [
+          "לחיפה",
+          "מחיפה",
+          "חיפה"
+        ]
+      },
+      {
+        "word": "מצרפת",
+        "translation": "הם באים ____. (מאיפה? צרפת)",
+        "note": "Ils viennent de France. · mitsarfat · on vient de : מ־ · pas de ה־ devant un nom de ville ou de pays",
+        "distractors": [
+          "לצרפת",
+          "בצרפת",
+          "מהצרפת"
+        ]
+      },
+      {
+        "word": "לים",
+        "translation": "אנחנו הולכים ____. (לאן? הים)",
+        "note": "Nous allons à la mer. · layam · ל־ + ה־ fusionnent : לים",
+        "distractors": [
+          "בים",
+          "להים",
+          "מהים"
+        ]
+      },
+      {
+        "word": "באולפן",
+        "translation": "המורה עובדת ____. (איפה? האולפן)",
+        "note": "La professeure travaille à l'oulpan. · baoulpan · ב־ + ה־ fusionnent : באולפן",
+        "distractors": [
+          "לאולפן",
+          "בהאולפן",
+          "מהאולפן"
+        ]
+      },
+      {
+        "word": "מהבית",
+        "translation": "דני יוצא ____ בשבע. (מאיפה? הבית)",
+        "note": "Dani sort de la maison à sept heures. · méhabayit · מ־ ne fusionne pas avec ה־ : מהבית",
+        "distractors": [
+          "בבית",
+          "לבית",
+          "בהבית"
+        ]
+      },
+      {
+        "word": "מהעבודה",
+        "translation": "אני חוזר ____ בערב. (מאיפה? העבודה)",
+        "note": "Je rentre du travail le soir. · méha'avoda · מ־ + ה־ : on garde les deux",
+        "distractors": [
+          "לעבודה",
+          "בעבודה",
+          "להעבודה"
+        ]
+      },
+      {
+        "word": "לכיתה",
+        "translation": "הילדים נכנסים ____. (לאן? הכיתה)",
+        "note": "Les enfants entrent dans la classe. · lakita · on entre « vers » un lieu : להיכנס ל־",
+        "distractors": [
+          "בכיתה",
+          "להכיתה",
+          "מהכיתה"
+        ]
+      },
+      {
+        "word": "בסלון",
+        "translation": "אבא יושב ____. (איפה? הסלון)",
+        "note": "Papa est assis dans le salon. · basalon · on y est : ב־ · ב־ + ה־ = ב־",
+        "distractors": [
+          "לסלון",
+          "מהסלון",
+          "בהסלון"
+        ]
+      },
+      {
+        "word": "לירושלים",
+        "translation": "היא נוסעת ____ באוטובוס. (לאן? ירושלים)",
+        "note": "Elle va à Jérusalem en bus. · liroushalaïm · mouvement vers un lieu : ל־",
+        "distractors": [
+          "בירושלים",
+          "מירושלים",
+          "להירושלים"
+        ]
+      },
+      {
+        "word": "מהבנק",
+        "translation": "אתה בא ____? (מאיפה? הבנק)",
+        "note": "Tu viens de la banque ? · méhabank · מ־ + ה־ : on garde les deux",
+        "distractors": [
+          "בבנק",
+          "לבנק",
+          "בהבנק"
+        ]
+      },
+      {
+        "word": "לאוטובוס",
+        "translation": "סבתא עולה ____. (לאן? האוטובוס)",
+        "note": "Grand-mère monte dans le bus. · laotobous · on monte « vers » : לעלות ל־",
+        "distractors": [
+          "באוטובוס",
+          "להאוטובוס",
+          "מהאוטובוס"
+        ]
+      },
+      {
+        "word": "הביתה",
+        "translation": "אחרי השיעור אני חוזר ____. (לאן? הבית)",
+        "note": "Après le cours, je rentre à la maison. · habayta · une forme à part, qui veut déjà dire « vers la maison » : jamais de ל־ devant",
+        "distractors": [
+          "בבית",
+          "להביתה",
+          "מהבית"
+        ]
+      },
+      {
+        "word": "בתיק",
+        "translation": "המחברת נמצאת ____. (איפה? התיק)",
+        "note": "Le cahier se trouve dans le sac. · batik · on y est : ב־ · ב־ + ה־ = ב־",
+        "distractors": [
+          "לתיק",
+          "מהתיק",
+          "בהתיק"
+        ]
+      },
+      {
+        "word": "בספרייה",
+        "translation": "הסטודנטים לומדים ____. (איפה? הספרייה)",
+        "note": "Les étudiants étudient à la bibliothèque. · basifriya · on y est : ב־",
+        "distractors": [
+          "לספרייה",
+          "מהספרייה",
+          "בהספרייה"
+        ]
+      },
+      {
+        "word": "לישראל",
+        "translation": "המשפחה עולה ____. (לאן? ישראל)",
+        "note": "La famille immigre en Israël. · leIsraël · לעלות לישראל : « monter » vers Israël",
+        "distractors": [
+          "בישראל",
+          "מישראל",
+          "להישראל"
+        ]
+      },
+      {
+        "word": "מאילת",
+        "translation": "האוטובוס הזה בא ____. (מאיפה? אילת)",
+        "note": "Ce bus vient d'Eilat. · mé'eilat · מ־ se lit « mé » devant א, ה, ח, ע et ר · pas de ה־ devant un nom de ville ou de pays",
+        "distractors": [
+          "לאילת",
+          "באילת",
+          "מהאילת"
+        ]
+      },
+      {
+        "word": "לאן",
+        "translation": "____ אתה נוסע? לחיפה.",
+        "note": "Où vas-tu ? À Haïfa. · léan · la réponse en ל־ montre qu'on demande une direction",
+        "distractors": [
+          "איפה",
+          "מאיפה",
+          "ממי"
+        ]
+      },
+      {
+        "word": "איפה",
+        "translation": "____ אתם גרים? בירושלים.",
+        "note": "Où habitez-vous ? À Jérusalem. · éfo · la réponse en ב־ montre qu'on demande où l'on se trouve",
+        "distractors": [
+          "לאן",
+          "מאיפה",
+          "ממי"
+        ]
+      },
+      {
+        "word": "מאיפה",
+        "translation": "____ הם באים? מהשוק.",
+        "note": "D'où viennent-ils ? Du marché. · meéfo · la réponse en מ־ montre qu'on demande d'où l'on vient · plus soutenu : מאין",
+        "distractors": [
+          "לאן",
+          "איפה",
+          "למי"
+        ]
+      },
+      {
+        "word": "לדואר",
+        "translation": "אני גר קרוב ____. (הדואר)",
+        "note": "J'habite près de la poste. · ladoar · en hébreu, on est proche « à » : קרוב ל־",
+        "distractors": [
+          "מהדואר",
+          "בדואר",
+          "הדואר"
+        ]
+      },
+      {
+        "word": "מהים",
+        "translation": "היא גרה רחוק ____. (הים)",
+        "note": "Elle habite loin de la mer. · méhayam · on est loin « de », comme en français : רחוק מ־",
+        "distractors": [
+          "לים",
+          "בים",
+          "הים"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perso-oulpan-confusions",
+    "title": "Oulpan — Phrases à compléter : à ne pas confondre",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "completion",
+    "course": "Oulpan",
+    "terms": [
+      {
+        "word": "זקן",
+        "translation": "סבא שלי ____ מאוד. (âgé)",
+        "note": "Mon grand-père est très âgé. · zaken · זקן pour une personne, ישן pour un objet",
+        "distractors": [
+          "ישן",
+          "עתיק",
+          "זקנה"
+        ]
+      },
+      {
+        "word": "ישן",
+        "translation": "המחשב שלי ____. (vieux)",
+        "note": "Mon ordinateur est vieux. · yashan · ישן pour un objet, זקן pour une personne",
+        "distractors": [
+          "זקן",
+          "צעיר",
+          "ישנה"
+        ]
+      },
+      {
+        "word": "עתיק",
+        "translation": "יש כאן בית כנסת ____. (antique)",
+        "note": "Il y a ici une synagogue antique. · atik · עתיק pour un objet ou un lieu très ancien",
+        "distractors": [
+          "זקן",
+          "חדש",
+          "עתיקה"
+        ]
+      },
+      {
+        "word": "ותיק",
+        "translation": "יוסי הוא עולה ____. (installé depuis longtemps)",
+        "note": "Yossi est un immigrant de longue date. · vatik · ותיק pour une personne ou une institution qui est là depuis longtemps · contraire : עולה חדש",
+        "distractors": [
+          "עתיק",
+          "ישן",
+          "חדש"
+        ]
+      },
+      {
+        "word": "מכירה",
+        "translation": "היא ____ את דנה. (connaître)",
+        "note": "Elle connaît Dana. · makira · להכיר pour une personne ou un lieu, לדעת pour un fait ou une langue",
+        "distractors": [
+          "יודעת",
+          "מכיר",
+          "יודע"
+        ]
+      },
+      {
+        "word": "יודעת",
+        "translation": "היא ____ איפה הבנק. (savoir)",
+        "note": "Elle sait où est la banque. · yoda'at · לדעת pour un fait, להכיר pour une personne ou un lieu",
+        "distractors": [
+          "מכירה",
+          "מכיר",
+          "יודע"
+        ]
+      },
+      {
+        "word": "הולך",
+        "translation": "דני ____ לעבודה ברגל. (aller à pied)",
+        "note": "Dani va au travail à pied. · holekh · ללכת à pied, לנסוע en véhicule",
+        "distractors": [
+          "נוסע",
+          "הולכת",
+          "נוסעת"
+        ]
+      },
+      {
+        "word": "נוסע",
+        "translation": "דני ____ לעבודה ברכבת. (aller en véhicule)",
+        "note": "Dani va au travail en train. · noséa · לנסוע en véhicule, ללכת à pied",
+        "distractors": [
+          "הולך",
+          "נוסעת",
+          "הולכת"
+        ]
+      },
+      {
+        "word": "עם",
+        "translation": "הוא מדבר ____ החברים שלו. (avec)",
+        "note": "Il parle avec ses amis. · im · עם (avec) et אם (si) se prononcent pareil",
+        "distractors": [
+          "אם",
+          "של",
+          "את"
+        ]
+      },
+      {
+        "word": "אם",
+        "translation": "____ אתה עייף, אתה יכול לנוח. (si)",
+        "note": "Si tu es fatigué, tu peux te reposer. · im · אם (si) et עם (avec) se prononcent pareil",
+        "distractors": [
+          "עם",
+          "או",
+          "אבל"
+        ]
+      },
+      {
+        "word": "הוא",
+        "translation": "____ גר בקומה שלי. (il)",
+        "note": "Il habite à mon étage. · hou · les faux amis des pronoms : הוא (hou) = il, היא (hi) = elle, מי (mi) = qui",
+        "distractors": [
+          "היא",
+          "הם",
+          "אני"
+        ]
+      },
+      {
+        "word": "היא",
+        "translation": "____ גרה בקומה שלי. (elle)",
+        "note": "Elle habite à mon étage. · hi · היא (hi) = elle, הוא (hou) = il",
+        "distractors": [
+          "הוא",
+          "הם",
+          "הן"
+        ]
+      },
+      {
+        "word": "שלי",
+        "translation": "הספר הזה ____. (à moi)",
+        "note": "Ce livre est à moi. · sheli · שלי = « à moi » pour dire à qui est l'objet, לי après יש ou après donner",
+        "distractors": [
+          "לי",
+          "של",
+          "אני"
+        ]
+      },
+      {
+        "word": "לי",
+        "translation": "אבא נותן ____ מתנה. (à moi)",
+        "note": "Papa me donne un cadeau. · li · donner « à » quelqu'un : לתת ל־, donc לי",
+        "distractors": [
+          "שלי",
+          "אני",
+          "את"
+        ]
+      },
+      {
+        "word": "הרבה",
+        "translation": "יש ברחוב ____ אנשים. (beaucoup)",
+        "note": "Il y a beaucoup de gens dans la rue. · harbé · הרבה avant un nom, מאוד après un adjectif",
+        "distractors": [
+          "מאוד",
+          "גם",
+          "מאה"
+        ]
+      },
+      {
+        "word": "מאוד",
+        "translation": "הסרט טוב ____. (très)",
+        "note": "Le film est très bon. · meod · מאוד après l'adjectif, הרבה avant un nom",
+        "distractors": [
+          "הרבה",
+          "גם",
+          "רק"
+        ]
+      },
+      {
+        "word": "מכתב",
+        "translation": "סבתא שולחת ____ בדואר. (une lettre à envoyer)",
+        "note": "Grand-mère envoie une lettre par la poste. · mikhtav · מכתב = la lettre qu'on envoie, אות = la lettre de l'alphabet",
+        "distractors": [
+          "אות",
+          "מילה",
+          "משפט"
+        ]
+      },
+      {
+        "word": "אות",
+        "translation": "המורה כותבת ____ אחת על הלוח. (une lettre de l'alphabet)",
+        "note": "La professeure écrit une lettre au tableau. · ot · אות = la lettre de l'alphabet, מכתב = la lettre qu'on envoie",
+        "distractors": [
+          "מכתב",
+          "מילה",
+          "משפט"
+        ]
+      },
+      {
+        "word": "מישהו",
+        "translation": "____ עומד ליד הדלת. (quelqu'un)",
+        "note": "Quelqu'un est debout près de la porte. · mishéhou · de מי (qui) · משהו, de מה (quoi) = quelque chose",
+        "distractors": [
+          "משהו",
+          "אף אחד",
+          "מי"
+        ]
+      },
+      {
+        "word": "משהו",
+        "translation": "הילד רוצה לשתות ____. (quelque chose)",
+        "note": "L'enfant veut boire quelque chose. · mashéhou · de מה (quoi) · מישהו, de מי (qui) = quelqu'un",
+        "distractors": [
+          "מישהו",
+          "אף אחד",
+          "מי"
+        ]
+      },
+      {
+        "word": "אז",
+        "translation": "אני רעב, ____ אני אוכל. (donc)",
+        "note": "J'ai faim, donc je mange. · az · אז donne la conséquence, כי donne la cause",
+        "distractors": [
+          "כי",
+          "אבל",
+          "למה"
+        ]
+      },
+      {
+        "word": "כי",
+        "translation": "אני אוכל ____ אני רעב. (parce que)",
+        "note": "Je mange parce que j'ai faim. · ki · כי donne la cause et répond à למה · אז donne la conséquence",
+        "distractors": [
+          "אז",
+          "אבל",
+          "למה"
+        ]
+      },
+      {
+        "word": "למה",
+        "translation": "____ אתה לומד עברית? כי אני גר בישראל.",
+        "note": "Pourquoi apprends-tu l'hébreu ? Parce que j'habite en Israël. · lama · למה pose la question, כי donne la réponse",
+        "distractors": [
+          "כי",
+          "מתי",
+          "איפה"
+        ]
+      },
+      {
+        "word": "מזג האוויר",
+        "translation": "היום ____ יפה. (le temps qu'il fait)",
+        "note": "Aujourd'hui, il fait beau. · mézeg ha'avir · מזג אוויר = le temps qu'il fait, זמן = le temps qui passe",
+        "distractors": [
+          "הזמן",
+          "השעה",
+          "העונה"
+        ]
+      },
+      {
+        "word": "זמן",
+        "translation": "היום אין לי ____. (le temps de faire)",
+        "note": "Aujourd'hui, je n'ai pas le temps. · zman · זמן = le temps qui passe, מזג אוויר = le temps qu'il fait",
+        "distractors": [
+          "מזג אוויר",
+          "שעון",
+          "תאריך"
+        ]
+      },
+      {
+        "word": "גבוה",
+        "translation": "האח שלי ____, שני מטרים. (grand de taille)",
+        "note": "Mon frère est grand, deux mètres. · gavoa · גבוה pour la taille d'une personne, אח גדול = grand frère (l'aîné)",
+        "distractors": [
+          "גדול",
+          "ארוך",
+          "נמוך"
+        ]
+      },
+      {
+        "word": "ארוך",
+        "translation": "הרחוב הזה ____. (long)",
+        "note": "Cette rue est longue. · arokh · ארוך pour la longueur, גבוה pour la hauteur",
+        "distractors": [
+          "גבוה",
+          "גדול",
+          "קצר"
+        ]
+      },
+      {
+        "word": "כבד",
+        "translation": "התיק שלי מלא ספרים, הוא ____. (lourd)",
+        "note": "Mon sac est plein de livres, il est lourd. · kaved · כבד pour le poids, קשה pour la difficulté",
+        "distractors": [
+          "קשה",
+          "חזק",
+          "קל"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perso-oulpan-nombres",
+    "title": "Oulpan — Phrases à compléter : les nombres",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "completion",
+    "course": "Oulpan",
+    "terms": [
+      {
+        "word": "אחד",
+        "translation": "בכיתה יש לוח ____. (1)",
+        "note": "Dans la classe, il y a un tableau. · eḥad · לוח est masculin · 1 est le seul nombre qui se place après le nom",
+        "distractors": [
+          "אחת",
+          "שניים",
+          "ראשון"
+        ]
+      },
+      {
+        "word": "אחת",
+        "translation": "דנה אוכלת עוגה ____. (1)",
+        "note": "Dana mange un gâteau. · aḥat · עוגה est féminin · 1 est le seul nombre qui se place après le nom",
+        "distractors": [
+          "אחד",
+          "שתיים",
+          "ראשון"
+        ]
+      },
+      {
+        "word": "שני",
+        "translation": "לרותי יש ____ ילדים. (2)",
+        "note": "Routi a deux enfants. · shnei · ילדים est masculin · שניים devient שני devant un nom",
+        "distractors": [
+          "שתי",
+          "שניים",
+          "שנים"
+        ]
+      },
+      {
+        "word": "שתי",
+        "translation": "על הקיר יש ____ תמונות. (2)",
+        "note": "Au mur, il y a deux photos. · shtei · תמונות est féminin · שתיים devient שתי devant un nom",
+        "distractors": [
+          "שני",
+          "שתיים",
+          "שנתיים"
+        ]
+      },
+      {
+        "word": "שלושה",
+        "translation": "בסלון יש ____ כיסאות. (3)",
+        "note": "Dans le salon, il y a trois chaises. · shlosha · כיסא est masculin : de 3 à 10, le nombre qui va avec un nom masculin finit par ה",
+        "distractors": [
+          "שלוש",
+          "שלושים",
+          "שלישי"
+        ]
+      },
+      {
+        "word": "שלוש",
+        "translation": "בבית הזה יש ____ דלתות. (3)",
+        "note": "Dans cette maison, il y a trois portes. · shalosh · דלת est féminin : le nombre est court",
+        "distractors": [
+          "שלושה",
+          "שלושים",
+          "שלישית"
+        ]
+      },
+      {
+        "word": "ארבעה",
+        "translation": "בדירה יש ____ חלונות. (4)",
+        "note": "Dans l'appartement, il y a quatre fenêtres. · arba'a · חלון est masculin : de 3 à 10, le nombre qui va avec un nom masculin finit par ה",
+        "distractors": [
+          "ארבע",
+          "ארבעים",
+          "רביעי"
+        ]
+      },
+      {
+        "word": "ארבע",
+        "translation": "התלמיד קונה ____ מחברות. (4)",
+        "note": "L'élève achète quatre cahiers. · arba · מחברת est féminin : le nombre est court",
+        "distractors": [
+          "ארבעה",
+          "ארבעים",
+          "רביעית"
+        ]
+      },
+      {
+        "word": "חמישה",
+        "translation": "במקרר יש ____ בקבוקים. (5)",
+        "note": "Dans le réfrigérateur, il y a cinq bouteilles. · ḥamisha · בקבוק est masculin : de 3 à 10, le nombre qui va avec un nom masculin finit par ה",
+        "distractors": [
+          "חמש",
+          "חמישים",
+          "חמישי"
+        ]
+      },
+      {
+        "word": "חמש",
+        "translation": "____ נשים עובדות כאן. (5)",
+        "note": "Cinq femmes travaillent ici. · ḥamesh · נשים finit en ־ים mais reste féminin : le nombre est court",
+        "distractors": [
+          "חמישה",
+          "חמישים",
+          "חמישית"
+        ]
+      },
+      {
+        "word": "שישה",
+        "translation": "על השולחן יש ____ ספרים. (6)",
+        "note": "Sur la table, il y a six livres. · shisha · ספר est masculin : de 3 à 10, le nombre qui va avec un nom masculin finit par ה",
+        "distractors": [
+          "שש",
+          "שישים",
+          "שישי"
+        ]
+      },
+      {
+        "word": "שש",
+        "translation": "אנחנו מכירים ____ ערים בישראל. (6)",
+        "note": "Nous connaissons six villes en Israël. · shesh · ערים finit en ־ים mais reste féminin : le nombre est court",
+        "distractors": [
+          "שישה",
+          "שישים",
+          "שישית"
+        ]
+      },
+      {
+        "word": "שבעה",
+        "translation": "____ ילדים משחקים בגן. (7)",
+        "note": "Sept enfants jouent au jardin. · shiv'a · ילדים est masculin : de 3 à 10, le nombre qui va avec un nom masculin finit par ה",
+        "distractors": [
+          "שבע",
+          "שבעים",
+          "שביעי"
+        ]
+      },
+      {
+        "word": "שבע",
+        "translation": "____ תלמידות יושבות בכיתה. (7)",
+        "note": "Sept élèves (des filles) sont assises dans la classe. · sheva · תלמידות est féminin : le nombre est court",
+        "distractors": [
+          "שבעה",
+          "שבעים",
+          "שביעית"
+        ]
+      },
+      {
+        "word": "שמונה",
+        "translation": "לסבתא יש ____ נכדים. (8)",
+        "note": "Grand-mère a huit petits-enfants. · shmona avec un nom masculin · avec un nom féminin, on écrit pareil et on dit shmoné",
+        "distractors": [
+          "שמונים",
+          "שמיני",
+          "שמינית"
+        ]
+      },
+      {
+        "word": "תשעה",
+        "translation": "במלון יש ____ חדרים. (9)",
+        "note": "Dans l'hôtel, il y a neuf chambres. · tish'a · חדר est masculin : de 3 à 10, le nombre qui va avec un nom masculin finit par ה",
+        "distractors": [
+          "תשע",
+          "תשעים",
+          "תשיעי"
+        ]
+      },
+      {
+        "word": "תשע",
+        "translation": "הוא גר בחיפה ____ שנים. (9)",
+        "note": "Il habite à Haïfa depuis neuf ans. · tésha · שנים finit en ־ים mais reste féminin : le nombre est court",
+        "distractors": [
+          "תשעה",
+          "תשעים",
+          "תשיעית"
+        ]
+      },
+      {
+        "word": "עשרה",
+        "translation": "____ חברים באים לארוחה. (10)",
+        "note": "Dix amis viennent au repas. · assara · חברים est masculin : de 3 à 10, le nombre qui va avec un nom masculin finit par ה",
+        "distractors": [
+          "עשר",
+          "עשרים",
+          "עשירי"
+        ]
+      },
+      {
+        "word": "עשר",
+        "translation": "אימא קונה ____ ביצים. (10)",
+        "note": "Maman achète dix œufs. · esser · ביצים finit en ־ים mais reste féminin : le nombre est court",
+        "distractors": [
+          "עשרה",
+          "עשרים",
+          "עשירית"
+        ]
+      },
+      {
+        "word": "אחת עשרה",
+        "translation": "הילד בן ____. (11)",
+        "note": "Le garçon a onze ans. · aḥat esré · l'âge se dit toujours au féminin : on compte des שנים",
+        "distractors": [
+          "אחד עשר",
+          "אחת עשר",
+          "עשרים ואחת"
+        ]
+      },
+      {
+        "word": "שנים עשר",
+        "translation": "בשנה יש ____ חודשים. (12)",
+        "note": "Dans une année, il y a douze mois. · shneim assar · s'écrit aussi שניים עשר · חודש est masculin : de 11 à 19, c'est עשר avec un nom masculin, עשרה avec un nom féminin",
+        "distractors": [
+          "שתים עשרה",
+          "שני עשר",
+          "עשרים"
+        ]
+      },
+      {
+        "word": "חמש עשרה",
+        "translation": "הנערה בת ____. (15)",
+        "note": "L'adolescente a quinze ans. · ḥamesh esré · l'âge se dit toujours au féminin : on compte des שנים",
+        "distractors": [
+          "חמישה עשר",
+          "חמש עשר",
+          "חמישים"
+        ]
+      },
+      {
+        "word": "עשרים",
+        "translation": "הסטודנטית בת ____. (20)",
+        "note": "L'étudiante a vingt ans. · esrim · de 20 à 90, les dizaines ne changent pas selon le genre",
+        "distractors": [
+          "עשר",
+          "עשרה",
+          "שתיים"
+        ]
+      },
+      {
+        "word": "עשרים ושלושה",
+        "translation": "בכיתה יש ____ תלמידים. (23)",
+        "note": "Dans la classe, il y a vingt-trois élèves. · esrim oushlosha · ו־ (et) relie la dizaine et l'unité, et l'unité s'accorde avec תלמידים",
+        "distractors": [
+          "עשרים ושלוש",
+          "שלושים ושניים",
+          "עשרים שלושה"
+        ]
+      },
+      {
+        "word": "שלושים",
+        "translation": "בחודש הזה יש ____ ימים. (30)",
+        "note": "Ce mois-ci, il y a trente jours. · shloshim · les dizaines, à partir de 30, sont le nombre + ־ים",
+        "distractors": [
+          "שלוש",
+          "שלושה",
+          "שלוש עשרה"
+        ]
+      },
+      {
+        "word": "חמישים",
+        "translation": "הספר עולה ____ שקלים. (50)",
+        "note": "Le livre coûte cinquante shekels. · ḥamishim · de 20 à 90, les dizaines ne changent pas selon le genre",
+        "distractors": [
+          "חמש",
+          "חמישה",
+          "חמש עשרה"
+        ]
+      },
+      {
+        "word": "מאה",
+        "translation": "המתנה עולה ____ שקלים. (100)",
+        "note": "Le cadeau coûte cent shekels. · mé'a · מאתיים = deux cents, אלף = mille",
+        "distractors": [
+          "מאתיים",
+          "אלף",
+          "עשר"
+        ]
+      }
+    ]
   }
 ]

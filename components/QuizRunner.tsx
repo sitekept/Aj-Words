@@ -24,6 +24,7 @@ import { RichText } from "@/components/RichText";
 import { TaggedText } from "@/components/TaggedText";
 import { Button, IconButton, Modal, cx } from "@/components/ui";
 import { MotivationToast, useMotivationToast } from "@/components/MotivationToast";
+import { NiqqudToggle } from "@/components/NiqqudToggle";
 import { checkAnswer, diffTypedAnswer, type WordDiff } from "@/lib/answer-matching";
 import {
   answerRequiresChoice,
@@ -61,7 +62,7 @@ import {
 import { formatExamDuration } from "@/lib/mock-exams";
 import { useLocale, useMessages } from "@/lib/i18n/context";
 import { arrowKeyStep } from "@/lib/text-direction";
-import { useCardDir, useFieldDir } from "@/lib/useCardDir";
+import { useCardDir, useExplanationDir, useFieldDir } from "@/lib/useCardDir";
 import type { Messages } from "@/lib/i18n";
 import { allowsSelfCorrection } from "@/lib/quiz-modes";
 import { insertRetry, shouldQueueRetry } from "@/lib/quiz-retry";
@@ -519,6 +520,7 @@ export function QuizRunner({
 }: QuizRunnerProps) {
   const messages = useMessages();
   const dirOf = useCardDir();
+  const explanationDirOf = useExplanationDir();
   const fieldDirOf = useFieldDir();
   const [sessionState, setSessionState] = useState(() =>
     createInitialState(list, mode, initialSession, direction, examPlan)
@@ -1155,6 +1157,14 @@ export function QuizRunner({
           checkOptionsFor(current)
         )
       : null;
+  // What the card says beyond its answer, once the question is answered. Not in
+  // a timed run (mock exams included): the clock would pay for the reading.
+  const explanation =
+    feedback && !isTimedExam(mode)
+      ? [current.item.note, current.item.example].filter((text): text is string =>
+          Boolean(text?.trim())
+        )
+      : [];
   const dontKnowNote = feedback?.dontKnow
     ? // A retry is never recorded, so it does not reset anything; nor is
       // anything of a mock exam.
@@ -1223,6 +1233,7 @@ export function QuizRunner({
           ) : null}
         </div>
         <div className="study-meta">
+          <NiqqudToggle items={list.items} compact />
           {timeLeft !== null ? (
             // role="timer" is implicitly aria-live="off": the per-second text
             // is not read out. The polite region below speaks twice instead.
@@ -1472,6 +1483,16 @@ export function QuizRunner({
           ) : null}
 
           {wordDiff && !blind ? <AnswerWordDiff entries={wordDiff} /> : null}
+
+          {explanation.length ? (
+            <div className="answer-explanation">
+              {explanation.map((text, position) => (
+                <p key={position} dir={explanationDirOf(text)}>
+                  <RichText text={text} />
+                </p>
+              ))}
+            </div>
+          ) : null}
 
           <div className="quiz-actions">
             {!answered ? (

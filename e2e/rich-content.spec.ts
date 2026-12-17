@@ -223,7 +223,10 @@ test("an economics graph is drawn with its axes and labelled curves", async ({ p
     await expect(costs.getByText(label, { exact: true })).toHaveCount(1);
   }
   // The Hebrew term is the word to learn.
-  await expect(page.locator(".word-list")).toContainText("עלות שולית");
+  // Shown with its vowels (lib/niqqud.ts): the letters are what is checked.
+  await expect
+    .poll(async () => (await page.locator(".word-list").innerText()).replace(/[\u0591-\u05BD\u05BF\u05C1\u05C2]/g, ""))
+    .toContain("עלות שולית");
   await expect(page.locator(".word-list")).not.toContainText("[[fig:");
   expect(csp).toEqual([]);
 });

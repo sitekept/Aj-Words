@@ -22,6 +22,7 @@ import katex from "katex";
 import { Fragment, useEffect, useRef } from "react";
 import { figureAlt, figureGeometry, plotGeometry } from "@/lib/figures";
 import { useMessages } from "@/lib/i18n/context";
+import { useNiqqudText } from "@/lib/niqqud-context";
 import { parseRichText, parseTAccount, plainText, tAccountAlt } from "@/lib/rich-text";
 
 function MathSegment({ tex }: { tex: string }) {
@@ -217,8 +218,10 @@ function TAccountSegment({ body }: { body: string }) {
   );
 }
 
-export function RichText({ text }: { text: string }) {
+export function RichText({ text: source }: { text: string }) {
   const messages = useMessages();
+  // The Hebrew vowels are added here and nowhere else (lib/niqqud.ts).
+  const text = useNiqqudText(source);
   const segments = parseRichText(text);
 
   if (segments.every((segment) => segment.kind === "text")) {

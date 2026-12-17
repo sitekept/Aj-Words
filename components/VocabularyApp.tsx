@@ -42,6 +42,8 @@ import {
 import { listCourses, resolveCourse } from "@/lib/courses";
 import { messagesFor } from "@/lib/i18n";
 import { MessagesProvider } from "@/lib/i18n/context";
+import { hasBuiltinCards } from "@/lib/builtin-niqqud";
+import { NiqqudProvider } from "@/lib/niqqud-context";
 import {
   DEFAULT_LOCALE,
   applyDocumentLocale,
@@ -1496,7 +1498,9 @@ export function VocabularyApp() {
 
   return (
     <MessagesProvider locale={locale ?? DEFAULT_LOCALE} messages={messages}>
-      {appShell}
+      <NiqqudProvider enabled={!selectedList || hasBuiltinCards(selectedList.items)}>
+        {appShell}
+      </NiqqudProvider>
     </MessagesProvider>
   );
 }

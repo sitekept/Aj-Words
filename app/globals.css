@@ -1215,6 +1215,29 @@ blockquote {
   }
 }
 
+/* « Voyelles »: an alef with its vowel, dimmed while the vowels are hidden.
+   Line height 1 and a nudge up leave room for the point under the letter. */
+.niqqud-glyph {
+  display: inline-block;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+  transform: translateY(-0.08em);
+}
+
+.niqqud-toggle[aria-pressed="true"] .niqqud-glyph {
+  color: var(--primary-strong);
+}
+
+.niqqud-toggle[aria-pressed="false"] .niqqud-glyph {
+  opacity: 0.5;
+}
+
+.section-heading > .niqqud-toggle {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+}
+
 /* Timed exam mode: countdown next to the question counter. */
 .study-meta {
   display: inline-flex;
@@ -1733,6 +1756,23 @@ blockquote {
   color: var(--text);
   font-size: 0.92rem;
   font-weight: 650;
+}
+
+/* The card's note and example, once the question is answered. */
+.answer-explanation {
+  display: grid;
+  gap: 6px;
+  max-width: 640px;
+  border-inline-start: 4px solid var(--honey);
+  padding: 4px 14px;
+}
+
+.answer-explanation p {
+  margin: 0;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: break-word;
 }
 
 /* Word-by-word correction of a written miss: one chip per word, wrapping on

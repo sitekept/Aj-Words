@@ -261,14 +261,15 @@ test("« Listes personnalisées » is split by course", async ({ page }) => {
   });
   const courseTitles = personal.locator(".library-course-title");
   // Courses alphabetically, French collation (the bundled personal lists
-  // carry « Comptabilité », « Excel », « Maths — mechina Bar-Ilan », « Micro-économie » and
-  // « Statistiques »),
+  // carry « Comptabilité », « Excel », « Maths — mechina Bar-Ilan », « Micro-économie »,
+  // « Oulpan » and « Statistiques »),
   // then the rest.
   await expect(courseTitles).toHaveText([
     "Comptabilité",
     "Excel",
     "Maths — mechina Bar-Ilan",
     "Micro-économie",
+    "Oulpan",
     "Physique",
     "Statistiques",
     "Autres listes"
@@ -302,6 +303,7 @@ test("« Listes personnalisées » is split by course", async ({ page }) => {
     "Excel",
     "Maths — mechina Bar-Ilan",
     "Micro-économie",
+    "Oulpan",
     "Physique",
     "Statistiques"
   ]);
@@ -316,6 +318,7 @@ test("« Listes personnalisées » is split by course", async ({ page }) => {
     "Excel",
     "Maths — mechina Bar-Ilan",
     "Micro-économie",
+    "Oulpan",
     "Physique",
     "Statistiques"
   ]);

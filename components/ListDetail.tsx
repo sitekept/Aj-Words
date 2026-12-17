@@ -17,6 +17,7 @@ import {
   Volume2
 } from "lucide-react";
 import { Mascot } from "@/components/Mascot";
+import { NiqqudToggle } from "@/components/NiqqudToggle";
 import { ProgressSummary } from "@/components/ProgressSummary";
 import { StatusBadge } from "@/components/StatusBadge";
 import { TestHistory } from "@/components/TestHistory";
@@ -394,6 +395,7 @@ export function ListDetail({
             <p className="eyebrow">{t.words.eyebrow}</p>
             <h2 id="words-heading">{t.words.title}</h2>
           </div>
+          <NiqqudToggle items={list.items} />
           {canEdit ? (
             <Button size="sm" icon={<Plus size={17} />} onClick={onAddWord}>
               {t.words.add}

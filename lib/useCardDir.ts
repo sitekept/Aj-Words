@@ -4,7 +4,7 @@
 
 import { useCallback } from "react";
 import { useLocale } from "./i18n/context.ts";
-import { cardDir, fieldDir } from "./text-direction.ts";
+import { cardDir, explanationDir, fieldDir } from "./text-direction.ts";
 
 /**
  * `const dirOf = useCardDir();  <p dir={dirOf(item.note)}>` — "rtl" for a text
@@ -20,4 +20,10 @@ export const useCardDir = (): ((text: string | null | undefined) => "auto" | "rt
 export const useFieldDir = (): ((value: string) => "auto" | "rtl") => {
   const locale = useLocale();
   return useCallback((value) => fieldDir(value, locale), [locale]);
+};
+
+/** `<p dir={explanationDirOf(item.note)} />`: see `explanationDir`. */
+export const useExplanationDir = (): ((text: string) => "auto" | "rtl" | "ltr") => {
+  const locale = useLocale();
+  return useCallback((text) => explanationDir(text, locale), [locale]);
 };

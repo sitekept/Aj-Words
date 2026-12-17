@@ -30,6 +30,23 @@ export const cardDir = (
 ): "auto" | "rtl" => (locale === "he" && hasHebrew(text) ? "rtl" : "auto");
 
 /**
+ * `dir` of an explanation (a card's note or example). On the French page
+ * "auto" would lay a French remark out right to left as soon as it opens with
+ * the Hebrew word it comments (« אף ש- = למרות ש- ; … »), scrambling it: a text
+ * with at least as many Latin letters as Hebrew ones reads left to right.
+ * Formulas and code do not count. Otherwise, like any card text.
+ */
+export const explanationDir = (
+  text: string,
+  locale: Locale
+): "auto" | "rtl" | "ltr" => {
+  const prose = text.replace(/\$[^$]*\$|`[^`]*`/g, "");
+  const latin = prose.match(/\p{Script=Latin}/gu)?.length ?? 0;
+  const hebrew = prose.match(/\p{Script=Hebrew}/gu)?.length ?? 0;
+  return locale === "fr" && hebrew > 0 && latin >= hebrew ? "ltr" : cardDir(text, locale);
+};
+
+/**
  * Step of the arrow keys in a two-column grid read in the page's direction:
  * left and right swap when the page is right to left (the columns are
  * mirrored), up and down never do. `0` for any other key.

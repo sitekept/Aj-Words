@@ -274,8 +274,8 @@ test("a malformed data file degrades to no lists, never a crash", () => {
 });
 
 test("the real bundle: every list in both languages, French by default", () => {
-  assert.equal(builtinLists.length, 45);
-  assert.equal(builtinListsFor().length, 45);
+  assert.equal(builtinLists.length, 63);
+  assert.equal(builtinListsFor().length, 63);
   assert.equal(builtinListsFor("fr"), builtinLists);
   assert.deepEqual(
     builtinListsFor("he").map((list) => list.id),
@@ -308,6 +308,25 @@ test("the real bundle: the Hebrew library is AMIRNET and the courses", () => {
   assert.deepEqual(
     hidden.map((list) => list.id).sort(),
     [
+      // The ulpan lists teach Hebrew to French speakers, like YAEL.
+      "perso-oulpan-adjectifs",
+      "perso-oulpan-avoir",
+      "perso-oulpan-classe",
+      "perso-oulpan-confusions",
+      "perso-oulpan-determinants",
+      "perso-oulpan-famille",
+      "perso-oulpan-lieux",
+      "perso-oulpan-maison",
+      "perso-oulpan-nombres",
+      "perso-oulpan-papiers-metiers",
+      "perso-oulpan-petits-mots",
+      "perso-oulpan-pluriels",
+      "perso-oulpan-present",
+      "perso-oulpan-saluer",
+      "perso-oulpan-table",
+      "perso-oulpan-temps",
+      "perso-oulpan-verbes",
+      "perso-oulpan-ville",
       "yael-completion-01-v2",
       "yael-completion-02-v2",
       "yael-milot-kishur-v2",

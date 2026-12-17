@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { arrowKeyStep, cardDir, fieldDir, hasHebrew } from "./text-direction.ts";
+import { arrowKeyStep, cardDir, fieldDir, hasHebrew, explanationDir } from "./text-direction.ts";
 
 test("hasHebrew sees Hebrew letters, niqqud and presentation forms only", () => {
   assert.equal(hasHebrew("שלום"), true);
@@ -55,4 +55,16 @@ test("fieldDir never changes the French page", () => {
   assert.equal(fieldDir("", "fr"), "auto");
   assert.equal(fieldDir("שלום", "fr"), "auto");
   assert.equal(fieldDir("bonjour", "fr"), "auto");
+});
+
+test("explanationDir: a French remark opening with Hebrew reads left to right", () => {
+  assert.equal(explanationDir("אף ש- = bien que, malgré le fait que", "fr"), "ltr");
+  assert.equal(explanationDir("השולחן ליד החלון.", "fr"), "auto");
+  assert.equal(explanationDir("shalom · la paix", "fr"), "auto");
+  assert.equal(explanationDir("$\\text{abcdef}$ הון עצמי", "fr"), "auto");
+});
+
+test("explanationDir: in Hebrew, like any card text", () => {
+  assert.equal(explanationDir("Unless X = אלא אם", "he"), "rtl");
+  assert.equal(explanationDir("shalom", "he"), "auto");
 });

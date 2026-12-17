@@ -20,3 +20,6 @@ Aucune question officielle n’est reproduite : le matériel du NITE l’interdi
 - [Exercices sur les connecteurs (מילות קישור)](https://meyda.education.gov.il/files/Pop/0files/ivrit_habaah_lashon/chativat_elyona/olim-hadashim/targilim-milot-kishur.pdf)
 - [Connecteurs et relations logiques (קישוריות וקשרים לוגיים)](https://meyda.education.gov.il/files/Pop/0files/ivrit_habaah_lashon/chativat_elyona/olim-hadashim/Conversion-decomposition.pdf)
 
+## Oulpan
+
+Les mots et les règles viennent des fiches de cinq semaines d’un cours d’oulpan (niveau débutant). Aucune phrase du cours ni du manuel n’est reproduite : les phrases sont écrites pour l’app. L’hébreu reste à relire par un locuteur natif.

@@ -445,10 +445,10 @@ test("French stays the default of every entry point", () => {
   saveLists(lists, undefined, catalogue);
   assert.equal(stored().length, 1);
   assert.deepEqual(loadLists(undefined, catalogue), load("fr"));
-  // With no catalogue given, the real bundle (45 lists, in French).
+  // With no catalogue given, the real bundle (63 lists, in French).
   storage.clear();
   const real = loadLists();
-  assert.equal(real.length, 45);
+  assert.equal(real.length, 63);
   assert.equal(real[0].title, "Amirnet — Mots 1");
   assert.deepEqual(mergeStoredLists([]), real);
 });

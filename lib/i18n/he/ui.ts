@@ -5,5 +5,6 @@ import type { UiMessages } from "../fr/ui.ts";
 
 export const ui = {
   close: "סגירה",
-  logo: (title: string) => `הלוגו של ${title}`
+  logo: (title: string) => `הלוגו של ${title}`,
+  niqqud: "ניקוד"
 } satisfies UiMessages;

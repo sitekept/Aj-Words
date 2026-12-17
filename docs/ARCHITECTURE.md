@@ -120,6 +120,7 @@ catalogue ([§5.3](#53-the-bundle-in-two-languages)); a `WordList` never carries
 | `ajwords.v1.flashcards` | `{ [listId]: { nextIndex, updatedAt } }` — per-list flashcard resume position | `VocabularyApp` |
 | `ajwords.v1.quizSessions` | `{ [listId:mode]: QuizSessionState }` — in-progress quiz, resumed after reload; exam runs also store their absolute `deadline` | `lib/quiz-session-storage.ts` |
 | `ajwords.v1.quizPrefs` | `{ [listId]: { direction } }` — per-list quiz direction | `lib/quiz-preferences.ts` |
+| `ajwords.v1.niqqud` | `"off"` when the Hebrew vowels are hidden; absent ⇒ shown ([§5.4](#54-hebrew-vowels)) | `lib/niqqud.ts` |
 | `ajwords.v1.locale` | `"fr"` \| `"he"` — the language; absent ⇒ inferred or asked ([§15](#15-language-and-the-dictionary)). Written only on an explicit choice or a `?lang=` link, never by inference | `lib/locale.ts` |
 | `ajwords.v1.exam` | what the welcome screen chose: an `ExamId` or `"perso"` | `lib/exam-choice.ts` |
 | `ajwords.v1.mockResults` | the last result of each mock exam | `lib/mock-exam-results.ts` |
@@ -156,7 +157,7 @@ through small helpers (`readPreferredListId`/`writePreferredListId`,
 
 ## 5. Builtin lists and copy-on-write
 
-> **Current state:** the bundle ships **45 lists / 1059 cards**: two exams plus twenty-nine personal course lists (see
+> **Current state:** the bundle ships **63 lists / 1685 cards**: two exams plus forty-seven personal course lists (see
 > [§5.2](#52-exams-and-the-library-sections)), so builtin lists are live; 37 of them also have a
 > Hebrew version ([§5.3](#53-the-bundle-in-two-languages)). The old
 > starter list was retired (its id is among the tombstones of
@@ -293,7 +294,7 @@ flowchart LR
 
 Two questions are kept apart, and mixing them is the bug to avoid:
 
-- **Existence — `listsFor(locale)` always returns all 45 lists.** A list with no `he` block
+- **Existence — `listsFor(locale)` always returns all 63 lists.** A list with no `he` block
   comes with its French content. `mergeStoredLists` keeps only the lists of the catalogue
   and `saveLists` rewrites the progress overlays from memory, so a list absent from the
   Hebrew catalogue would lose its stored progress at the first save. `has(id)` /
@@ -304,9 +305,9 @@ Two questions are kept apart, and mixing them is the bug to avoid:
   rule and is the single predicate for every place a list can surface (library, welcome
   counts, the open list, the remembered list and `?list=` links, the mock-exam pool).
 
-Today 37 of the 45 lists have a Hebrew version (770 cards): the nine AMIRNET lists
-(English → Hebrew) and 28 course lists (Hebrew term → Hebrew definition). The seven YAEL lists
-and `yael-mots-ilan-berenstein` teach Hebrew to those who do not speak it: no `he` block, hidden
+Today 37 of the 63 lists have a Hebrew version (770 cards): the nine AMIRNET lists
+(English → Hebrew) and 28 course lists (Hebrew term → Hebrew definition). The seven YAEL lists,
+`yael-mots-ilan-berenstein` and the `perso-oulpan-*` lists teach Hebrew to those who do not speak it: no `he` block, hidden
 in Hebrew, their progress kept like any other list's.
 
 **Progress re-attaches by card id, in both languages.** `mergeBuiltinListWithLocalState(stored,
@@ -334,6 +335,19 @@ proved on fixtures by `lib/bundle-language-rules.test.ts`):
 A card appended to a list that has a Hebrew version needs its `he` fields in the same change.
 How a Hebrew card is written: `docs/hebrew-version/content-guide.md`.
 
+### 5.4 Hebrew vowels
+
+The bundle holds no niqqud. `lib/niqqud-data.json` holds it apart — `words` (the usual pointing of a
+word) and `texts` (exceptions by exact card text and word rank) — and `lib/builtin-niqqud.ts` applies
+it to the texts of the **French** catalogue only. `components/RichText.tsx` is the single place that
+shows the pointed text, through `lib/niqqud-context.ts` (off in Hebrew, on by default in French,
+switched by `components/NiqqudToggle.tsx`). Nothing pointed is ever stored, graded, searched or read
+aloud; a list made in the app is shown as typed (`hasBuiltinCards`, by card id). `lib/builtin-niqqud.test.ts` checks that every
+Hebrew word has an entry, that the letters are unchanged and that no entry is stale.
+
+Alternatives set aside: vowels inside the cards (they would reach the checker, search and saved
+sessions) and pointing on the fly (too many errors for a learning tool).
+
 ## 6. List load and progress merge
 
 Word **content** for builtin lists always comes from the bundled JSON — in the language
@@ -344,7 +358,7 @@ of language). `loadLists(locale)` reconciles the two:
 flowchart TD
   S[("localStorage: worddeck.v1.lists")] --> PA["parse + normalize"]
   LC["language known (lib/locale.ts)"] --> B
-  B["builtin lists in that language: catalogue.listsFor(locale), all 45"] --> MAP{"for each builtin id"}
+  B["builtin lists in that language: catalogue.listsFor(locale), all 63"] --> MAP{"for each builtin id"}
   PA --> MAP
   MAP -- "stored exists" --> MG["mergeBuiltinListWithLocalState: JSON words + stored progress"]
   MAP -- "no stored" --> KEEP["use builtin as-is"]
@@ -749,6 +763,7 @@ swipe deck:
   when the mode is entered, so a long deck can be studied across sessions.
 - A **gap-fill** card is shown the other way round, like its quiz question: the sentence with its blank on the front, the word and its meaning (`note`) on the back.
 - A **restatement** card turns the same way: the original sentence (`translation`) on the front, the restatement (`word`) and its `note` on the back. Its distractors are not shown.
+- **Every** card with a `note` or an `example` shows them on the back, under the answer (`backNotes`), and then grows with its text (`.flashcard-sentences`). The quiz shows the same two after a question is answered (`.answer-explanation`), except in `exam` mode, where the clock would pay for the reading.
 - Sentence cards (gap-fill, restatement) grow with their text: with `.flashcard-sentences` both faces share the card's single grid cell instead of being absolutely positioned in a fixed 360px box.
 - Honors `prefers-reduced-motion` (skips the exit animation delay).
 - An exercise view like the quiz (✕ « Quitter l'exercice », no top bar or library). Every

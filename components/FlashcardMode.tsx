@@ -13,10 +13,11 @@ import {
 } from "lucide-react";
 import { Confetti } from "@/components/Confetti";
 import { MotivationToast, useMotivationToast } from "@/components/MotivationToast";
+import { NiqqudToggle } from "@/components/NiqqudToggle";
 import { StatusBadge } from "@/components/StatusBadge";
 import { getClozePrompt, isClozeText } from "@/lib/cloze";
 import { useMessages } from "@/lib/i18n/context";
-import { useCardDir } from "@/lib/useCardDir";
+import { useCardDir, useExplanationDir } from "@/lib/useCardDir";
 import type { Messages } from "@/lib/i18n/index";
 import { encouragementFor } from "@/lib/motivation";
 import { authoredChoiceFaces, authoredChoiceKind, isRestatementItem } from "@/lib/quiz-options";
@@ -127,6 +128,7 @@ export function FlashcardMode({
 }: FlashcardModeProps) {
   const messages = useMessages();
   const dirOf = useCardDir();
+  const explanationDirOf = useExplanationDir();
   // Stable shuffled ID order so per-swipe store updates never reshuffle
   // mid-session; null means the list's own order.
   const [orderedIds, setOrderedIds] = useState<string[] | null>(null);
@@ -193,19 +195,18 @@ export function FlashcardMode({
       ? current.word
       : current.translation
     : "";
-  // A course card (lib/rich-text.ts markup: a formula, a function's syntax) is
-  // a notion and its formula, not a word and its translation, and its note
-  // (Hebrew term, syntax and examples) belongs on the back with it.
+  // A card holding a formula (lib/rich-text.ts markup) is a notion and its
+  // formula, not a word and its translation.
   const isFormula =
     !sentenceFirst &&
     current !== undefined &&
     parseRichText(current.translation).some((segment) => segment.kind === "math");
   // A drawing (a distribution's shape) on the back: « Notion » / « Courbe ».
   const isCurve = !sentenceFirst && current !== undefined && hasFigure(current.translation);
-  const isCourseCard =
-    !sentenceFirst &&
-    current !== undefined &&
-    (hasRichMarkup(current.translation) || hasRichMarkup(current.note ?? ""));
+  // What the card says beyond its answer goes on the back, under it.
+  const backNotes = [current?.note, current?.example].filter((text): text is string =>
+    Boolean(text?.trim())
+  );
   const frontLabel = isCloze
     ? messages.flashcards.faces.fillTheSentence
     : authoredFaces
@@ -552,6 +553,7 @@ export function FlashcardMode({
           <h1 id="flashcard-title">{messages.flashcards.title}</h1>
         </div>
         <div className="study-meta">
+          <NiqqudToggle items={list.items} compact />
           <IconButton
             label={orderedIds ? messages.flashcards.unshuffle : messages.flashcards.shuffle}
             aria-pressed={Boolean(orderedIds)}
@@ -623,12 +625,12 @@ export function FlashcardMode({
           </span>
           <button
             type="button"
-            // Sentence cards (gap-fill, restatement) grow with their text
-            // instead of overflowing a fixed-height face.
+            // Sentence cards (gap-fill, restatement) and cards with a note grow
+            // with their text instead of overflowing a fixed-height face.
             className={cx(
               "flashcard",
               flipped && "is-flipped",
-              sentenceFirst && "flashcard-sentences"
+              (sentenceFirst || backNotes.length > 0) && "flashcard-sentences"
             )}
             aria-label={
               sentenceFirst
@@ -671,11 +673,11 @@ export function FlashcardMode({
               >
                 <RichText text={backText} />
               </strong>
-              {(sentenceFirst || isCourseCard) && current.note ? (
-                <span className="flashcard-note" dir={dirOf(current.note)}>
-                  <RichText text={current.note} />
+              {backNotes.map((text, position) => (
+                <span key={position} className="flashcard-note" dir={explanationDirOf(text)}>
+                  <RichText text={text} />
                 </span>
-              ) : null}
+              ))}
             </span>
           </button>
         </div>
