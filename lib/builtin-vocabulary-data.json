@@ -8149,6 +8149,7 @@
     "exam": null,
     "section": "vocabulary",
     "course": "Micro-économie",
+    "termFirst": true,
     "he": {
       "title": "מיקרו — עקומת התמורה ועלות אלטרנטיבית",
       "course": "מבוא לכלכלה מיקרו",
@@ -8156,62 +8157,105 @@
     },
     "terms": [
       {
-        "word": "עלות (אלטרנטיבית) כוללת של X",
-        "translation": "$TC_X = Y_{\\max} - Y_0$",
-        "note": "Coût d'opportunité total de X · aussi הוצאה אלטרנטיבית כוללת, עלות הוויתור הכוללת · noté aussi $TC(X_0) = Y_{\\max} - Y_0$",
+        "word": "$TC_X = Y_{\\max} - Y_C$",
+        "translation": "Formule : עלות אלטרנטיבית כוללת בייצור X, au point C",
+        "note": "Coût d'opportunité total de X · Produire X se paie en Y : on compare le maximum de Y à ce qu'il en reste en C · Erreur classique : mesurer le coût de X en X",
+        "distractors": [
+          "$TC_X = X_{\\max} - X_C$",
+          "$TC_X = Y_{\\max} - X_C$",
+          "$TC_X = X_{\\max} - Y_C$"
+        ],
         "he": {
-          "note": "נקראת גם הוצאה אלטרנטיבית כוללת או עלות הוויתור הכוללת · מסומנת גם $TC(X_0) = Y_{\\max} - Y_0$"
+          "translation": "נוסחה: עלות אלטרנטיבית כוללת בייצור X בנקודה C",
+          "note": "על ייצור X משלמים ב-Y: משווים את הכמות המקסימלית של Y למה שנשאר ממנה בנקודה C · טעות נפוצה: למדוד את העלות של X ביחידות X"
         }
       },
       {
-        "word": "עלות (אלטרנטיבית) כוללת של Y",
-        "translation": "$TC_Y = X_{\\max} - X_0$",
-        "note": "Coût d'opportunité total de Y · la quantité maximale de X sacrifiée pour produire $Y_0$",
+        "word": "$TC_Y = X_{\\max} - X_C$",
+        "translation": "Formule : עלות אלטרנטיבית כוללת בייצור Y, au point C",
+        "note": "Coût d'opportunité total de Y · Produire Y se paie en X : ce sont les X abandonnés · Au point où $Y = 0$, ce coût est nul",
+        "distractors": [
+          "$TC_Y = Y_{\\max} - Y_C$",
+          "$TC_Y = X_{\\max} - Y_C$",
+          "$TC_Y = Y_{\\max} - X_C$"
+        ],
         "he": {
-          "note": "הכמות המרבית של X שמוותרים עליה כדי לייצר $Y_0$"
+          "translation": "נוסחה: עלות אלטרנטיבית כוללת בייצור Y בנקודה C",
+          "note": "על ייצור Y משלמים ב-X: אלה יחידות X שוויתרו עליהן · בנקודה שבה $Y = 0$ העלות הזאת היא אפס"
         }
       },
       {
-        "word": "עלות (אלטרנטיבית) ממוצעת של X",
-        "translation": "$ATC_X = \\dfrac{Y_{\\max} - Y_0}{X_0}$",
-        "note": "Coût d'opportunité moyen de X · aussi הוצאה אלטרנטיבית ממוצעת · noté parfois $AC(X_0)$",
+        "word": "$AC_X = \\dfrac{Y_{\\max} - Y_C}{X_C}$",
+        "translation": "Formule : עלות אלטרנטיבית ממוצעת בייצור X, au point C",
+        "note": "Coût d'opportunité moyen de X · Le coût total, en Y, divisé par le nombre de X produits · Erreur classique : diviser par la quantité de l'autre bien",
+        "distractors": [
+          "$AC_X = \\dfrac{Y_{\\max} - Y_C}{Y_C}$",
+          "$AC_X = \\dfrac{X_{\\max} - X_C}{X_C}$",
+          "$AC_X = \\dfrac{X_{\\max} - X_C}{Y_C}$"
+        ],
         "he": {
-          "note": "נקראת גם הוצאה אלטרנטיבית ממוצעת · מסומנת לעיתים $AC(X_0)$"
+          "translation": "נוסחה: עלות אלטרנטיבית ממוצעת בייצור X בנקודה C",
+          "note": "העלות הכוללת ביחידות Y חלקי מספר יחידות X שיוצרו · טעות נפוצה: לחלק בכמות של המוצר האחר"
         }
       },
       {
-        "word": "עלות (אלטרנטיבית) ממוצעת של Y",
-        "translation": "$ATC_Y = \\dfrac{X_{\\max} - X_0}{Y_0}$",
-        "note": "Coût d'opportunité moyen de Y · le renoncement moyen en X par unité de Y",
+        "word": "$AC_Y = \\dfrac{X_{\\max} - X_C}{Y_C}$",
+        "translation": "Formule : עלות אלטרנטיבית ממוצעת בייצור Y, au point C",
+        "note": "Coût d'opportunité moyen de Y · En haut, les X abandonnés ; en bas, les Y produits · Sur une courbe coudée, ce n'est pas l'inverse du coût moyen de X",
+        "distractors": [
+          "$AC_Y = \\dfrac{X_{\\max} - X_C}{X_C}$",
+          "$AC_Y = \\dfrac{Y_{\\max} - Y_C}{X_C}$",
+          "$AC_Y = \\dfrac{Y_{\\max} - Y_C}{Y_C}$"
+        ],
         "he": {
-          "note": "הוויתור הממוצע ב-X ליחידת Y"
+          "translation": "נוסחה: עלות אלטרנטיבית ממוצעת בייצור Y בנקודה C",
+          "note": "במונה: יחידות X שוויתרו עליהן · במכנה: יחידות Y שיוצרו · בעקומה שבורה זה לא ההופכי של העלות הממוצעת של X"
         }
       },
       {
-        "word": "עלות (אלטרנטיבית) שולית של X",
-        "translation": "$MC_X = \\lvert \\text{שיפוע} \\rvert = \\left\\lvert \\dfrac{\\Delta Y}{\\Delta X} \\right\\rvert = \\dfrac{1}{MC_Y}$",
-        "note": "Coût d'opportunité marginal de X (X en abscisse) · aussi הוצאה אלטרנטיבית שולית · inverser les axes inverse la pente, donc le coût marginal",
+        "word": "$MC_X = \\left\\lvert \\dfrac{\\Delta Y}{\\Delta X} \\right\\rvert$",
+        "translation": "Formule : עלות אלטרנטיבית שולית בייצור X",
+        "note": "Coût d'opportunité marginal de X · C'est la pente de la courbe sans son signe · Pour Y, on prend l'inverse : $MC_Y = \\left\\lvert \\dfrac{\\Delta X}{\\Delta Y} \\right\\rvert = \\dfrac{1}{MC_X}$",
+        "distractors": [
+          "$MC_X = \\left\\lvert \\dfrac{\\Delta X}{\\Delta Y} \\right\\rvert$",
+          "$MC_X = \\left\\lvert \\dfrac{\\Delta Y}{X_C} \\right\\rvert$",
+          "$MC_X = \\left\\lvert \\dfrac{Y_C}{\\Delta X} \\right\\rvert$"
+        ],
         "he": {
-          "note": "כאשר X על הציר האופקי · נקראת גם הוצאה אלטרנטיבית שולית · החלפת הצירים נותנת את השיפוע ההופכי, ולכן את העלות השולית ההופכית"
+          "translation": "נוסחה: עלות אלטרנטיבית שולית בייצור X",
+          "note": "זה השיפוע של העקומה בלי הסימן · עבור Y לוקחים את ההופכי: $MC_Y = \\left\\lvert \\dfrac{\\Delta X}{\\Delta Y} \\right\\rvert = \\dfrac{1}{MC_X}$"
         }
       },
       {
-        "word": "שיפוע",
-        "translation": "$m = \\dfrac{Y_2 - Y_1}{X_2 - X_1}$",
-        "note": "Pente d'un segment",
+        "word": "$m = -2$",
+        "translation": "Un segment de la עקומת התמורה relie $A(0;90)$ et $C(30;30)$. Quel est son שיפוע ?",
+        "note": "Pente d'un segment : $m = \\dfrac{y_A - y_C}{x_A - x_C} = \\dfrac{90 - 30}{0 - 30}$ · Elle est négative, car plus de X veut dire moins de Y · Sans le signe, c'est le coût marginal de X : 2 Y",
+        "distractors": [
+          "$m = 2$",
+          "$m = -\\dfrac{1}{2}$",
+          "$m = -1$"
+        ],
         "he": {
-          "note": "השיפוע של קטע ישר בין שתי נקודות"
+          "translation": "קטע של עקומת התמורה מחבר את $A(0;90)$ ואת $C(30;30)$. מה השיפוע שלו?",
+          "note": "שיפוע של קטע: $m = \\dfrac{y_A - y_C}{x_A - x_C} = \\dfrac{90 - 30}{0 - 30}$ · השיפוע שלילי כי יותר X פירושו פחות Y · בלי הסימן, העלות השולית של X היא 2 יחידות Y"
         }
       },
       {
-        "word": "משוואת ישר",
-        "translation": "$Y - Y_1 = m \\cdot (X - X_1)$",
-        "note": "Équation d'un segment · aussi, avec l'ordonnée à l'origine $b = Y_{\\max}$ : $Y = b - mX$ · exemples du cours : $y = 70 - x$, $y = 150 - 3x$",
+        "word": "$y = 200 - 5x$",
+        "translation": "Un segment de la עקומת התמורה a la pente $-5$ et passe par $B(40;0)$. Quelle est sa משוואה ?",
+        "note": "Équation d'un segment : $y - y_B = m(x - x_B)$, donc $y = -5(x - 40)$ · Erreur classique : prendre 40 comme ordonnée à l'origine, alors que c'est la valeur de X quand $y = 0$",
+        "distractors": [
+          "$y = 40 - 5x$",
+          "$y = 200 + 5x$",
+          "$y = 8 - \\dfrac{1}{5}x$"
+        ],
         "he": {
-          "note": "משוואה של קטע ישר · ובאמצעות נקודת החיתוך עם הציר האנכי $b = Y_{\\max}$: $Y = b - mX$ · דוגמאות מהקורס: $y = 70 - x$, $y = 150 - 3x$"
+          "translation": "לקטע של עקומת התמורה יש שיפוע $-5$ והוא עובר בנקודה $B(40;0)$. מהי המשוואה שלו?",
+          "note": "משוואה של קטע: $y - y_B = m(x - x_B)$ ולכן $y = -5(x - 40)$ · טעות נפוצה: לקחת את 40 כנקודת החיתוך עם ציר Y, אבל זה הערך של X כאשר $y = 0$"
         }
       },
       {
+        "retired": true,
         "word": "מחסור",
         "translation": "Rareté : des ressources limitées face à des besoins illimités",
         "note": "Hors programme du cours · Impose des choix de production",
@@ -8221,14 +8265,26 @@
         }
       },
       {
-        "word": "ויתור",
-        "translation": "Renoncement : ce qu'on abandonne en faisant un choix",
+        "word": "Ce qu'on abandonne d'un bien, divisé par la quantité produite de l'autre bien",
+        "translation": "עלות אלטרנטיבית ממוצעת",
+        "note": "Coût d'opportunité moyen · Le renoncement (ויתור) réparti sur toutes les unités produites · À ne pas confondre avec le coût marginal, qui ne regarde que la dernière unité",
+        "distractors": [
+          "Tout ce qu'on abandonne d'un bien pour produire une quantité donnée de l'autre",
+          "Ce qu'on abandonne d'un bien pour produire la dernière unité de l'autre bien",
+          "Tout ce qu'on produit encore d'un bien avec une quantité donnée de l'autre"
+        ],
         "he": {
-          "translation": "הכרח לוותר על סיפוק צורך או מוצר אחד כדי לספק צורך או מוצר אחר, הנובע מתופעת המחסור",
-          "note": "מכונה בקורס גם תופעת הוויתור"
+          "word": "מה שמוותרים עליו ממוצר אחד חלקי הכמות המיוצרת מהמוצר האחר",
+          "distractors": [
+            "כל מה שמוותרים עליו ממוצר אחד כדי לייצר כמות נתונה מהמוצר האחר",
+            "מה שמוותרים עליו ממוצר אחד כדי לייצר את היחידה האחרונה מהמוצר האחר",
+            "כל מה שעדיין מייצרים ממוצר אחד לצד כמות נתונה מהמוצר האחר"
+          ],
+          "note": "הוויתור מתחלק על כל היחידות שיוצרו · לא לבלבל עם העלות השולית, שמסתכלת רק על היחידה האחרונה"
         }
       },
       {
+        "retired": true,
         "word": "תיעדוף",
         "translation": "Arbitrage : choisir quoi produire en priorité (trade-off)",
         "note": "Hors programme du cours",
@@ -8238,31 +8294,64 @@
         }
       },
       {
-        "word": "עלות כלכלית / עלות אלטרנטיבית",
-        "translation": "Coût économique, coût d'opportunité : tout ce à quoi il faut renoncer pour obtenir un bien ou une action",
+        "word": "Tout ce qu'on abandonne d'un bien pour produire une quantité donnée de l'autre",
+        "translation": "עלות אלטרנטיבית כוללת",
+        "note": "Coût d'opportunité total · C'est la somme des renoncements (ויתור), pas ce qui reste · On le mesure en unités de l'autre bien",
+        "distractors": [
+          "Ce qu'on abandonne d'un bien pour produire la dernière unité de l'autre bien",
+          "Ce qu'on abandonne d'un bien, divisé par la quantité produite de l'autre bien",
+          "Tout ce qu'on produit encore d'un bien avec une quantité donnée de l'autre"
+        ],
         "he": {
-          "translation": "סך הדברים שעליהם יש לוותר כדי להשיג מוצר או פעולה מסוימים",
-          "note": "מכונה בקורס גם עלות אלטרנטיבית, הוצאה אלטרנטיבית או עלות הוויתור"
+          "word": "כל מה שמוותרים עליו ממוצר אחד כדי לייצר כמות נתונה מהמוצר האחר",
+          "distractors": [
+            "מה שמוותרים עליו ממוצר אחד כדי לייצר את היחידה האחרונה מהמוצר האחר",
+            "מה שמוותרים עליו ממוצר אחד חלקי הכמות המיוצרת מהמוצר האחר",
+            "כל מה שעדיין מייצרים ממוצר אחד לצד כמות נתונה מהמוצר האחר"
+          ],
+          "note": "זה סך הוויתור ולא מה שנשאר · מודדים אותו ביחידות של המוצר האחר"
         }
       },
       {
-        "word": "עקומת התמורה",
-        "translation": "Frontière des possibilités de production : les combinaisons maximales de X et de Y [[fig:fpp]]",
-        "note": "FPP · concave (ou brisée en segments) ; la concavité implique un $MC$ croissant et $MC > ATC$",
+        "word": "Les combinaisons maximales de X et de Y que l'économie peut produire",
+        "translation": "עקומת התמורה",
+        "note": "Frontière des possibilités de production (FPP) · Sur la courbe, tout est utilisé au mieux : pour avoir plus de X, il faut céder du Y",
+        "distractors": [
+          "Les combinaisons de X et de Y que les consommateurs veulent acheter",
+          "Les combinaisons de X et de Y qui donnent le plus grand profit",
+          "Les combinaisons de X et de Y produites avec une partie des facteurs"
+        ],
         "he": {
-          "translation": "גרף המציג את כל צירופי המוצרים האפשריים המרביים שניתן לייצר במשק בזמן נתון [[fig:fpp]]",
-          "note": "נקראת גם גבול אפשרויות הייצור · בדרך כלל קעורה או ליניארית למקוטעין · הקעירות גוררת $MC$ עולה ו-$MC > ATC$"
+          "word": "צירופי הכמויות המקסימליים של X ושל Y שהמשק יכול לייצר",
+          "distractors": [
+            "צירופי הכמויות של X ושל Y שהצרכנים רוצים לקנות בשוק",
+            "צירופי הכמויות של X ושל Y שנותנים את הרווח הגדול ביותר",
+            "צירופי הכמויות של X ושל Y שמייצרים בחלק מגורמי הייצור"
+          ],
+          "note": "על העקומה הכול מנוצל בצורה הטובה ביותר: כדי לקבל יותר X חייבים לוותר על Y"
         }
       },
       {
-        "word": "יתרון יחסי",
-        "translation": "Avantage comparatif : se spécialiser dans le bien au coût d'opportunité marginal le plus faible",
+        "word": "Ce facteur renonce à moins de Y que l'autre facteur pour une unité de X en plus",
+        "translation": "יתרון יחסי בייצור X",
+        "note": "Avantage relatif (ou comparatif) · On compare les coûts marginaux : le plus petit $MC_X$ se spécialise en X · Produire plus de X par personne, c'est l'avantage absolu",
+        "distractors": [
+          "Ce facteur renonce à plus de Y que l'autre facteur pour une unité de X en plus",
+          "Une unité de ce facteur produit plus de X qu'une unité de l'autre facteur",
+          "Une unité de ce facteur produit plus d'unités de X que d'unités de Y"
+        ],
         "he": {
-          "translation": "יתרון בייצור מוצר שעבורו העלות האלטרנטיבית השולית (הוויתור) היא הנמוכה ביותר, ולכן כדאי להתמחות בו",
-          "note": "המשק מתמחה ומייצא את המוצר שבו יש לו יתרון יחסי ביחס לעולם"
+          "word": "גורם הייצור הזה מוותר על פחות Y מהגורם האחר עבור יחידה נוספת של X",
+          "distractors": [
+            "גורם הייצור הזה מוותר על יותר Y מהגורם האחר עבור יחידה נוספת של X",
+            "יחידה אחת מגורם הייצור הזה מייצרת יותר X מיחידה אחת מהגורם האחר",
+            "יחידה אחת מגורם הייצור הזה מייצרת יותר יחידות של X מיחידות של Y"
+          ],
+          "note": "משווים עלויות שוליות: מי שה-$MC_X$ שלו קטן יותר מתמחה ב-X · לייצר יותר X לעובד זה יתרון מוחלט"
         }
       },
       {
+        "retired": true,
         "word": "נקודת ייצור יעילה במשק פתוח למסחר",
         "translation": "$MC_X = P_{\\text{עולמי}}$",
         "note": "Hors programme du cours · Production optimale en économie ouverte · la pente en valeur absolue égale (ou encadre) le prix mondial",
@@ -8271,6 +8360,7 @@
         }
       },
       {
+        "retired": true,
         "word": "יעילות פארטו",
         "translation": "Efficacité au sens de Pareto : impossible d'améliorer le bien-être d'un agent sans détériorer celui d'un autre",
         "note": "Hors programme du cours · aussi תוצאה יעילה פארטו",
@@ -8280,67 +8370,283 @@
         }
       },
       {
-        "word": "יתרון מוחלט",
-        "translation": "Avantage absolu : une unité du facteur A produit plus de X qu'une unité du facteur B",
-        "note": "Avantage absolu · Erreur à éviter : le confondre avec l'avantage comparatif (יתרון יחסי), qui décide de l'ordre de spécialisation",
-        "he": {
-          "translation": "יחידה של גורם ייצור A מייצרת יותר X מאשר יחידה של גורם ייצור B",
-          "note": "מלכודת: לבלבל אותו עם היתרון היחסי, שהוא הקובע את סדר ההתמחות"
-        }
-      },
-      {
-        "word": "Calculer $Y_{\\max}$ et $X_{\\max}$ → Calculer le $MC_X$ de chaque facteur (avantage comparatif) → Affecter d'abord à X le facteur au plus faible $MC_X$ : point de cassure C → Écrire l'équation de chaque segment",
-        "translation": "חישוב עקומת התמורה",
-        "note": "Construction d'une FPP linéaire par morceaux, avec deux types de facteurs",
+        "word": "Une unité de ce facteur produit plus de X qu'une unité de l'autre facteur",
+        "translation": "יתרון מוחלט בייצור X",
+        "note": "Avantage absolu · On compare ce que produit une seule unité de chaque facteur · Ce n'est pas lui qui décide de la spécialisation, c'est l'avantage relatif (יתרון יחסי)",
         "distractors": [
-          "Calculer $Y_{\\max}$ et $X_{\\max}$ → Affecter d'abord à X le facteur au plus faible $MC_X$ : point de cassure C → Calculer le $MC_X$ de chaque facteur (avantage comparatif) → Écrire l'équation de chaque segment",
-          "Calculer $Y_{\\max}$ et $X_{\\max}$ → Calculer le $MC_X$ de chaque facteur (avantage comparatif) → Écrire l'équation de chaque segment → Affecter d'abord à X le facteur au plus faible $MC_X$ : point de cassure C",
-          "Calculer le $MC_X$ de chaque facteur (avantage comparatif) → Affecter d'abord à X le facteur au plus faible $MC_X$ : point de cassure C → Écrire l'équation de chaque segment → Calculer $Y_{\\max}$ et $X_{\\max}$"
+          "Une unité de ce facteur produit plus d'unités de X que d'unités de Y",
+          "Ce facteur renonce à moins de Y que l'autre facteur pour une unité de X en plus",
+          "Ce facteur fournit plus de X au total, car il compte plus de travailleurs"
         ],
         "he": {
-          "word": "מחשבים את $Y_{\\max}$ ואת $X_{\\max}$ → מחשבים את $MC_X$ של כל סוג גורם ייצור (יתרון יחסי) → מעבירים תחילה לייצור X את הגורם בעל ה-$MC_X$ הקטן ביותר: קודקוד השבירה C → כותבים את משוואת הישר של כל קטע",
-          "note": "בניית עקומת תמורה ליניארית למקוטעין עם שני סוגי גורמי ייצור",
+          "word": "יחידה אחת מגורם הייצור הזה מייצרת יותר X מיחידה אחת מהגורם האחר",
           "distractors": [
-            "מחשבים את $Y_{\\max}$ ואת $X_{\\max}$ → מעבירים תחילה לייצור X את הגורם בעל ה-$MC_X$ הקטן ביותר: קודקוד השבירה C → מחשבים את $MC_X$ של כל סוג גורם ייצור (יתרון יחסי) → כותבים את משוואת הישר של כל קטע",
-            "מחשבים את $Y_{\\max}$ ואת $X_{\\max}$ → מחשבים את $MC_X$ של כל סוג גורם ייצור (יתרון יחסי) → כותבים את משוואת הישר של כל קטע → מעבירים תחילה לייצור X את הגורם בעל ה-$MC_X$ הקטן ביותר: קודקוד השבירה C",
-            "מחשבים את $MC_X$ של כל סוג גורם ייצור (יתרון יחסי) → מעבירים תחילה לייצור X את הגורם בעל ה-$MC_X$ הקטן ביותר: קודקוד השבירה C → כותבים את משוואת הישר של כל קטע → מחשבים את $Y_{\\max}$ ואת $X_{\\max}$"
-          ]
+            "יחידה אחת מגורם הייצור הזה מייצרת יותר יחידות של X מיחידות של Y",
+            "גורם הייצור הזה מוותר על פחות Y מהגורם האחר עבור יחידה נוספת של X",
+            "גורם הייצור הזה מספק יותר X בסך הכול כי יש בו יותר עובדים"
+          ],
+          "note": "משווים את מה שמייצרת יחידה אחת מכל גורם ייצור · לא הוא קובע את ההתמחות אלא היתרון היחסי"
         }
       },
       {
-        "word": "Trouver le segment où se situe $X_D$ → Affecter à X tous les travailleurs qui ont l'avantage comparatif dans X → Diviser le reste de X à produire par la productivité d'un travailleur du second groupe → Affecter à Y les travailleurs restants de ce groupe",
-        "translation": "הקצאת גורמי ייצור לסל על עקומת התמורה",
-        "note": "Répartition des travailleurs entre X et Y pour produire le panier $(X_D, Y_D)$",
+        "word": "Calculer le $MC_X$ de chaque type → Voir quel type a l'avantage relatif en X → Écrire l'équation de chaque segment → Chercher C, l'intersection des deux droites",
+        "translation": "Calcul de la courbe (חישוב עקומת התמורה) avec deux types de travailleurs : $X_{\\max}$ et $Y_{\\max}$ sont déjà trouvés. Dans quel ordre continuer ?",
+        "note": "Tracer une FPP coudée · Le plus petit $MC_X$, avec un signe moins, est la pente du premier segment, celui qui part de $Y_{\\max}$ · Sans l'avantage relatif, on ne sait pas quelle pente va avec quel segment",
         "distractors": [
-          "Trouver le segment où se situe $X_D$ → Diviser le reste de X à produire par la productivité d'un travailleur du second groupe → Affecter à X tous les travailleurs qui ont l'avantage comparatif dans X → Affecter à Y les travailleurs restants de ce groupe",
-          "Trouver le segment où se situe $X_D$ → Affecter à X tous les travailleurs qui ont l'avantage comparatif dans X → Affecter à Y les travailleurs restants de ce groupe → Diviser le reste de X à produire par la productivité d'un travailleur du second groupe",
-          "Affecter à X tous les travailleurs qui ont l'avantage comparatif dans X → Diviser le reste de X à produire par la productivité d'un travailleur du second groupe → Affecter à Y les travailleurs restants de ce groupe → Trouver le segment où se situe $X_D$"
+          "Voir quel type a l'avantage relatif en X → Calculer le $MC_X$ de chaque type → Écrire l'équation de chaque segment → Chercher C, l'intersection des deux droites",
+          "Calculer le $MC_X$ de chaque type → Écrire l'équation de chaque segment → Voir quel type a l'avantage relatif en X → Chercher C, l'intersection des deux droites",
+          "Calculer le $MC_X$ de chaque type → Voir quel type a l'avantage relatif en X → Chercher C, l'intersection des deux droites → Écrire l'équation de chaque segment"
         ],
         "he": {
-          "word": "מזהים באיזה קטע של עקומת התמורה נמצאת $X_D$ → מקצים לייצור X את כל הפועלים בעלי היתרון היחסי בייצור X → מחלקים את יתרת X שנותרה לייצר בתפוקה של פועל בודד מהקבוצה השנייה → מקצים לייצור Y את הפועלים הנותרים מאותה קבוצה",
-          "note": "חלוקת הפועלים בין X ל-Y לייצור הסל $(X_D, Y_D)$",
+          "translation": "חישוב עקומת התמורה עם שני סוגי עובדים: את $X_{\\max}$ ואת $Y_{\\max}$ כבר מצאנו. באיזה סדר ממשיכים?",
+          "word": "מחשבים את $MC_X$ של כל סוג ← קובעים למי יש יתרון יחסי ב-X ← כותבים את המשוואה של כל קטע ← מוצאים את C בחיתוך של שני הישרים",
           "distractors": [
-            "מזהים באיזה קטע של עקומת התמורה נמצאת $X_D$ → מחלקים את יתרת X שנותרה לייצר בתפוקה של פועל בודד מהקבוצה השנייה → מקצים לייצור X את כל הפועלים בעלי היתרון היחסי בייצור X → מקצים לייצור Y את הפועלים הנותרים מאותה קבוצה",
-            "מזהים באיזה קטע של עקומת התמורה נמצאת $X_D$ → מקצים לייצור X את כל הפועלים בעלי היתרון היחסי בייצור X → מקצים לייצור Y את הפועלים הנותרים מאותה קבוצה → מחלקים את יתרת X שנותרה לייצר בתפוקה של פועל בודד מהקבוצה השנייה",
-            "מקצים לייצור X את כל הפועלים בעלי היתרון היחסי בייצור X → מחלקים את יתרת X שנותרה לייצר בתפוקה של פועל בודד מהקבוצה השנייה → מקצים לייצור Y את הפועלים הנותרים מאותה קבוצה → מזהים באיזה קטע של עקומת התמורה נמצאת $X_D$"
-          ]
+            "קובעים למי יש יתרון יחסי ב-X ← מחשבים את $MC_X$ של כל סוג ← כותבים את המשוואה של כל קטע ← מוצאים את C בחיתוך של שני הישרים",
+            "מחשבים את $MC_X$ של כל סוג ← כותבים את המשוואה של כל קטע ← קובעים למי יש יתרון יחסי ב-X ← מוצאים את C בחיתוך של שני הישרים",
+            "מחשבים את $MC_X$ של כל סוג ← קובעים למי יש יתרון יחסי ב-X ← מוצאים את C בחיתוך של שני הישרים ← כותבים את המשוואה של כל קטע"
+          ],
+          "note": "ה-$MC_X$ הקטן יותר עם סימן מינוס הוא השיפוע של הקטע הראשון, זה שיוצא מ-$Y_{\\max}$ · בלי היתרון היחסי אי אפשר לדעת איזה שיפוע שייך לאיזה קטע"
         }
       },
       {
-        "word": "הקצאה לא יעילה",
-        "translation": "Employer 100 % des facteurs ne garantit pas d'être sur la FPP : il faut aussi les affecter selon leur avantage comparatif",
-        "note": "Plein emploi et efficacité · Erreur à éviter : penser que le plein emploi place automatiquement sur la FPP",
+        "word": "3 travailleurs א et 10 travailleurs ב",
+        "translation": "6 travailleurs de type א font chacun 2 X ou 8 Y. 10 travailleurs de type ב font chacun 3 X ou 6 Y. Pour produire 36 X efficacement (הקצאה יעילה), qui travaille en X ?",
+        "note": "Répartition des travailleurs · ב a l'avantage relatif en X (2 Y par X, contre 4 pour א) : ses 10 travailleurs font 30 X · Il manque 6 X, soit 3 travailleurs א · Avec 6 א et 8 ב, on a aussi 36 X, mais moins de Y",
+        "distractors": [
+          "6 travailleurs א et 8 travailleurs ב",
+          "2 travailleurs א et 10 travailleurs ב",
+          "6 travailleurs א et 10 travailleurs ב"
+        ],
         "he": {
-          "translation": "מצב מתחת לעקומת התמורה שבו למרות תעסוקה מלאה של גורמי הייצור, הם אינם מוקצים לפי היתרון היחסי",
-          "note": "מלכודת במבחן: תעסוקה מלאה אינה מבטיחה ייצור יעיל על עקומת התמורה ללא הקצאה לפי היתרון היחסי"
+          "translation": "6 עובדים מסוג א: כל אחד 2 X או 8 Y. ועוד 10 עובדים מסוג ב: כל אחד 3 X או 6 Y. כדי לייצר 36 X בהקצאה יעילה, מי עובד בייצור X?",
+          "word": "3 עובדים מסוג א ועוד 10 עובדים מסוג ב",
+          "distractors": [
+            "6 עובדים מסוג א ועוד 8 עובדים מסוג ב",
+            "2 עובדים מסוג א ועוד 10 עובדים מסוג ב",
+            "6 עובדים מסוג א ועוד 10 עובדים מסוג ב"
+          ],
+          "note": "לסוג ב יש יתרון יחסי ב-X (ויתור של 2 Y לכל X לעומת 4 אצל סוג א): 10 העובדים שלו מייצרים 30 X · חסרים 6 X ולכן צריך 3 עובדים מסוג א · גם 6 מסוג א ו-8 מסוג ב מייצרים 36 X אבל אז יש פחות Y"
         }
       },
       {
-        "word": "מציאת כמות מקסימלית מתוך עלות אלט' ממוצעת",
-        "translation": "$Y_{\\max} = Y_0 + ATC_X \\cdot X_0$",
-        "note": "Retrouver $Y_{\\max}$ à partir du coût d'opportunité moyen · vient de $ATC_X = \\dfrac{Y_{\\max} - Y_0}{X_0}$ · exemple du cours : $X_0 = 100$, $Y_0 = 100$, $ATC_X = 0{,}4$ Y, d'où $Y_{\\max} = 140$",
+        "word": "[[fig:fpp-point-dedans]]",
+        "translation": "Tous les travailleurs ont un emploi, mais chaque type fabrique le bien où c'est l'autre type qui a le יתרון יחסי. Où est le point A ?",
+        "note": "Répartition inefficace (הקצאה לא יעילה) · Le plein emploi ne suffit pas : mal répartis, les travailleurs produisent moins que le maximum · On pourrait avoir plus de X et plus de Y",
+        "distractors": [
+          "[[fig:fpp-point-dessus]]",
+          "[[fig:fpp-point-segment]]",
+          "[[fig:fpp-point-dehors]]"
+        ],
         "he": {
-          "note": "מציאת $Y_{\\max}$ מתוך העלות האלטרנטיבית הממוצעת · נובע מ-$ATC_X = \\dfrac{Y_{\\max} - Y_0}{X_0}$ · דוגמה מהקורס: $X_0 = 100$, $Y_0 = 100$, $ATC_X = 0{,}4$ יחידות Y, ולכן $Y_{\\max} = 140$"
+          "translation": "כל העובדים מועסקים, אבל כל סוג מייצר את המוצר שבו דווקא לסוג האחר יש יתרון יחסי. איפה נמצאת הנקודה A?",
+          "note": "הקצאה לא יעילה · תעסוקה מלאה לא מספיקה: כשהעובדים לא מוקצים נכון מייצרים פחות מהמקסימום · אפשר היה לקבל גם יותר X וגם יותר Y"
+        }
+      },
+      {
+        "word": "$Y_{\\max} = 190$",
+        "translation": "Sur la עקומת התמורה, l'économie produit 50 X et 90 Y. La עלות אלטרנטיבית ממוצעת de X est de 2 Y. Combien vaut $Y_{\\max}$ ?",
+        "note": "Retrouver le maximum de Y : $Y_{\\max} = Y_C + AC_X \\cdot X_C = 90 + 2 \\cdot 50$ · Les 50 X ont coûté 100 Y, à ajouter aux 90 qui restent · Erreur classique : multiplier le coût moyen par Y",
+        "distractors": [
+          "$Y_{\\max} = 230$",
+          "$Y_{\\max} = 180$",
+          "$Y_{\\max} = 92$"
+        ],
+        "he": {
+          "translation": "על עקומת התמורה המשק מייצר 50 X ו-90 Y. העלות האלטרנטיבית הממוצעת של X היא 2 Y. כמה שווה $Y_{\\max}$?",
+          "note": "מוצאים את הכמות המקסימלית של Y: $Y_{\\max} = Y_C + AC_X \\cdot X_C = 90 + 2 \\cdot 50$ · על 50 יחידות X ויתרו על 100 Y, ומוסיפים אותן ל-90 שנשארו · טעות נפוצה: לכפול את העלות הממוצעת ב-Y"
+        }
+      },
+      {
+        "word": "Ce qu'on abandonne d'un bien pour produire la dernière unité de l'autre bien",
+        "translation": "עלות אלטרנטיבית שולית",
+        "note": "Coût d'opportunité marginal · Le prix, en unités de l'autre bien, de la dernière unité produite · Sur un segment droit, il est le même pour chaque unité ; après la cassure, il change",
+        "distractors": [
+          "Ce qu'on abandonne d'un bien pour produire la première unité de l'autre bien",
+          "Ce qu'on abandonne d'un bien, divisé par la quantité produite de l'autre bien",
+          "Tout ce qu'on abandonne d'un bien pour produire une quantité donnée de l'autre"
+        ],
+        "he": {
+          "word": "מה שמוותרים עליו ממוצר אחד כדי לייצר את היחידה האחרונה מהמוצר האחר",
+          "distractors": [
+            "מה שמוותרים עליו ממוצר אחד כדי לייצר את היחידה הראשונה מהמוצר האחר",
+            "מה שמוותרים עליו ממוצר אחד חלקי הכמות המיוצרת מהמוצר האחר",
+            "כל מה שמוותרים עליו ממוצר אחד כדי לייצר כמות נתונה מהמוצר האחר"
+          ],
+          "note": "המחיר של היחידה האחרונה שיוצרה ביחידות של המוצר האחר · על קטע ישר הוא זהה לכל יחידה ואחרי נקודת השבירה הוא משתנה"
+        }
+      },
+      {
+        "word": "[[fig:fpp-ymax-yc]]",
+        "translation": "L'économie est au point C. Quel trait en gras mesure la עלות אלטרנטיבית כוללת בייצור X ?",
+        "note": "Coût total de X · Il se lit sur l'axe de l'autre bien : de $Y_C$ jusqu'à $Y_{\\max}$ · De 0 à $Y_C$, c'est le Y encore produit, pas le Y abandonné",
+        "distractors": [
+          "[[fig:fpp-yc]]",
+          "[[fig:fpp-xmax-xc]]",
+          "[[fig:fpp-xc]]"
+        ],
+        "he": {
+          "translation": "המשק נמצא בנקודה C. איזה קטע מודגש מודד את העלות האלטרנטיבית הכוללת בייצור X?",
+          "note": "קוראים אותה על הציר של המוצר האחר: מ-$Y_C$ עד $Y_{\\max}$ · מ-0 עד $Y_C$ זה ה-Y שעדיין מייצרים ולא ה-Y שוויתרו עליו"
+        }
+      },
+      {
+        "word": "[[fig:fpp-xmax-xc]]",
+        "translation": "L'économie est au point C. Quel trait en gras mesure la עלות אלטרנטיבית כוללת בייצור Y ?",
+        "note": "Coût total de Y · Il se lit sur l'axe X : de $X_C$ jusqu'à $X_{\\max}$, les X abandonnés · Erreur classique : le lire sur l'axe Y",
+        "distractors": [
+          "[[fig:fpp-ymax-yc]]",
+          "[[fig:fpp-yc]]",
+          "[[fig:fpp-xc]]"
+        ],
+        "he": {
+          "translation": "המשק נמצא בנקודה C. איזה קטע מודגש מודד את העלות האלטרנטיבית הכוללת בייצור Y?",
+          "note": "קוראים אותה על ציר X: מ-$X_C$ עד $X_{\\max}$ אלה יחידות X שוויתרו עליהן · טעות נפוצה: לקרוא אותה על ציר Y"
+        }
+      },
+      {
+        "word": "[[fig:fpp-lineaire]]",
+        "translation": "Tous les travailleurs sont identiques et chacun produit un nombre fixe de X ou de Y. Quelle est la עקומת התמורה ?",
+        "note": "FPP linéaire (ליניארית) · Chaque X de plus coûte toujours le même nombre de Y : la pente ne change jamais",
+        "distractors": [
+          "[[fig:fpp-coudee]]",
+          "[[fig:fpp]]",
+          "[[fig:fpp-convexe]]"
+        ],
+        "he": {
+          "translation": "כל העובדים זהים וכל אחד מייצר מספר קבוע של X או של Y. מהי עקומת התמורה?",
+          "note": "עקומה ליניארית · כל X נוסף עולה תמיד אותו מספר של Y ולכן השיפוע לא משתנה"
+        }
+      },
+      {
+        "word": "[[fig:fpp-coudee]]",
+        "translation": "Deux types de travailleurs, à productivité fixe, ont des $MC_X$ différents. Quelle est la עקומת התמורה ?",
+        "note": "FPP coudée, à deux segments · On place d'abord en X le type au plus petit $MC_X$ : la pente est douce, puis forte · La courbe lisse demanderait beaucoup de types différents",
+        "distractors": [
+          "[[fig:fpp-coudee-inverse]]",
+          "[[fig:fpp-lineaire]]",
+          "[[fig:fpp]]"
+        ],
+        "he": {
+          "translation": "לשני סוגי עובדים עם תפוקה קבועה יש $MC_X$ שונה. מהי עקומת התמורה?",
+          "note": "עקומה שבורה עם שני קטעים · קודם מעבירים לייצור X את הסוג עם ה-$MC_X$ הקטן יותר: השיפוע מתון ואחר כך תלול · עקומה חלקה דורשת הרבה סוגים שונים"
+        }
+      },
+      {
+        "word": "[[fig:fpp-point-dehors]]",
+        "translation": "Même en utilisant tous ses facteurs au mieux, l'économie ne peut pas atteindre le סל A. Quel est le bon graphique ?",
+        "note": "Point impossible · Au-delà de la courbe, il faudrait plus de facteurs ou des facteurs plus productifs · Sous la courbe, le point est possible, mais on gaspille",
+        "distractors": [
+          "[[fig:fpp-point-dedans]]",
+          "[[fig:fpp-point-dessus]]",
+          "[[fig:fpp-point-segment]]"
+        ],
+        "he": {
+          "translation": "גם אם המשק מנצל את כל גורמי הייצור בצורה הטובה ביותר הוא לא יכול להגיע לסל A. מהו הגרף הנכון?",
+          "note": "נקודה בלתי אפשרית · מעבר לעקומה צריך יותר גורמי ייצור או גורמים יעילים יותר · מתחת לעקומה הנקודה אפשרית אבל יש בזבוז"
+        }
+      },
+      {
+        "word": "[[fig:fpp-point-dessus]]",
+        "translation": "Deux types de travailleurs : chacun ne fabrique que le bien où il a un יתרון יחסי, et tous travaillent. Où est le point A ?",
+        "note": "Point efficace, à la cassure · Un type fait tout le X, l'autre tout le Y · Les autres points de la courbe sont efficaces aussi, mais un des deux types y partage son travail entre X et Y, ou bien tous font le même bien",
+        "distractors": [
+          "[[fig:fpp-point-segment]]",
+          "[[fig:fpp-point-dedans]]",
+          "[[fig:fpp-point-dehors]]"
+        ],
+        "he": {
+          "translation": "שני סוגי עובדים: כל סוג מייצר רק את המוצר שבו יש לו יתרון יחסי, וכולם עובדים. איפה נמצאת הנקודה A?",
+          "note": "נקודה יעילה בשבירה של העקומה · סוג אחד מייצר את כל ה-X והסוג האחר את כל ה-Y · גם שאר הנקודות על העקומה יעילות, אבל שם אחד הסוגים מתחלק בין X ל-Y או שכולם מייצרים אותו מוצר"
+        }
+      },
+      {
+        "word": "Total : 80 Y · par unité : 4 Y",
+        "translation": "Sur la עקומת התמורה, l'économie produit 20 X et 40 Y, et $Y_{\\max} = 120$. Quelles sont la עלות אלטרנטיבית כוללת et la עלות אלטרנטיבית ממוצעת de X ?",
+        "note": "Coût total : $120 - 40 = 80$ · Coût moyen : $\\dfrac{80}{20} = 4$, on divise par les X produits · Erreurs classiques : prendre le Y qui reste, ou diviser par 40",
+        "distractors": [
+          "Total : 40 Y · par unité : 2 Y",
+          "Total : 80 Y · par unité : 2 Y",
+          "Total : 120 Y · par unité : 6 Y"
+        ],
+        "he": {
+          "translation": "על עקומת התמורה המשק מייצר 20 X ו-40 Y, ו-$Y_{\\max} = 120$. מהן העלות האלטרנטיבית הכוללת והממוצעת של X?",
+          "word": "סך הכול 80 Y · ליחידה 4 Y",
+          "distractors": [
+            "סך הכול 40 Y · ליחידה 2 Y",
+            "סך הכול 80 Y · ליחידה 2 Y",
+            "סך הכול 120 Y · ליחידה 6 Y"
+          ],
+          "note": "עלות כוללת: $120 - 40 = 80$ · עלות ממוצעת: $\\dfrac{80}{20} = 4$, מחלקים ביחידות X שיוצרו · טעויות נפוצות: לקחת את ה-Y שנשאר או לחלק ב-40"
+        }
+      },
+      {
+        "word": "$MC_Y = \\dfrac{1}{4}$",
+        "translation": "Un travailleur produit 3 X ou 12 Y. Quelle est sa עלות אלטרנטיבית שולית בייצור Y, en unités de X ?",
+        "note": "Coût marginal de Y · 12 Y coûtent 3 X, donc un Y coûte $\\dfrac{3}{12}$ de X · C'est l'inverse du coût marginal de X : $MC_X = \\dfrac{12}{3} = 4$ et $MC_Y = \\dfrac{1}{MC_X}$",
+        "distractors": [
+          "$MC_Y = 4$",
+          "$MC_Y = \\dfrac{1}{12}$",
+          "$MC_Y = 3$"
+        ],
+        "he": {
+          "translation": "עובד מייצר 3 X או 12 Y. מהי העלות האלטרנטיבית השולית שלו בייצור Y, ביחידות של X?",
+          "note": "12 Y עולים 3 X ולכן יחידת Y אחת עולה $\\dfrac{3}{12}$ של X · זה ההופכי של העלות השולית של X: $MC_X = \\dfrac{12}{3} = 4$ ו-$MC_Y = \\dfrac{1}{MC_X}$"
+        }
+      },
+      {
+        "word": "$X_{\\max} = 36$",
+        "translation": "8 travailleurs de type א font chacun 2 X ou 5 Y. 5 travailleurs de type ב font chacun 4 X ou 3 Y. Combien vaut $X_{\\max}$ ?",
+        "note": "Quantité maximale de X : tous les travailleurs font du X, donc $8 \\cdot 2 + 5 \\cdot 4 = 36$ · Avec les Y, on trouve $Y_{\\max} = 8 \\cdot 5 + 5 \\cdot 3 = 55$ · Erreur classique : ne compter que le type qui a l'avantage relatif en X",
+        "distractors": [
+          "$X_{\\max} = 55$",
+          "$X_{\\max} = 78$",
+          "$X_{\\max} = 20$"
+        ],
+        "he": {
+          "translation": "8 עובדים מסוג א: כל אחד 2 X או 5 Y. ועוד 5 עובדים מסוג ב: כל אחד 4 X או 3 Y. כמה שווה $X_{\\max}$?",
+          "note": "הכמות המקסימלית של X: כל העובדים מייצרים X ולכן $8 \\cdot 2 + 5 \\cdot 4 = 36$ · עבור Y מקבלים $Y_{\\max} = 8 \\cdot 5 + 5 \\cdot 3 = 55$ · טעות נפוצה: לספור רק את הסוג שיש לו יתרון יחסי ב-X"
+        }
+      },
+      {
+        "word": "$MC_X = 4$",
+        "translation": "10 travailleurs de type א font chacun 1 X ou 4 Y. 8 travailleurs de type ב font chacun 5 X ou 5 Y. L'économie produit 48 X efficacement. Quelle est la עלות אלטרנטיבית שולית de X ?",
+        "note": "Coût marginal en un point : les 8 ב donnent 40 X, le dernier X vient donc d'un א, qui renonce à 4 Y · $\\dfrac{3}{2}$ est le coût moyen, $\\dfrac{72}{48}$ · Sur le premier segment, marginal et moyen sont égaux ; après la cassure, le marginal est plus grand",
+        "distractors": [
+          "$MC_X = 1$",
+          "$MC_X = \\dfrac{3}{2}$",
+          "$MC_X = \\dfrac{1}{4}$"
+        ],
+        "he": {
+          "translation": "10 עובדים מסוג א: כל אחד 1 X או 4 Y. ועוד 8 עובדים מסוג ב: כל אחד 5 X או 5 Y. המשק מייצר 48 X ביעילות. מהי העלות האלטרנטיבית השולית של X?",
+          "note": "8 העובדים מסוג ב מייצרים 40 X ולכן ה-X האחרון מגיע מעובד מסוג א שמוותר על 4 Y · $\\dfrac{3}{2}$ היא העלות הממוצעת, $\\dfrac{72}{48}$ · בקטע הראשון העלות השולית שווה לממוצעת ואחרי נקודת השבירה השולית גדולה יותר"
+        }
+      },
+      {
+        "word": "$C(20;60)$",
+        "translation": "Les deux segments de la עקומת התמורה sont $y = 100 - 2x$ et $y = 160 - 5x$. Quel est le point de cassure C ?",
+        "note": "Point de cassure : C est sur les deux droites, donc $100 - 2x = 160 - 5x$ · On trouve $x = 20$, puis $y = 100 - 2 \\cdot 20 = 60$ · Erreur classique : écrire Y avant X",
+        "distractors": [
+          "$C(60;20)$",
+          "$C(50;0)$",
+          "$C(32;36)$"
+        ],
+        "he": {
+          "translation": "שני הקטעים של עקומת התמורה הם $y = 100 - 2x$ ו-$y = 160 - 5x$. מהי נקודת השבירה C?",
+          "note": "C נמצאת על שני הישרים ולכן $100 - 2x = 160 - 5x$ · מקבלים $x = 20$ ואז $y = 100 - 2 \\cdot 20 = 60$ · טעות נפוצה: לכתוב את Y לפני X"
+        }
+      },
+      {
+        "word": "$Y = 40$",
+        "translation": "12 travailleurs de type א font chacun 1 X ou 5 Y. 6 travailleurs de type ב font chacun 4 X ou 4 Y. L'économie produit 28 X efficacement. Combien de Y produit-elle ?",
+        "note": "Trouver Y quand X est donné : les 6 ב, qui ont l'avantage relatif en X, font 24 X, puis 4 א font les 4 X qui manquent · Il reste 8 א en Y : $8 \\cdot 5 = 40$ · 44 est le Y abandonné, $84 - 40$",
+        "distractors": [
+          "$Y = 56$",
+          "$Y = 44$",
+          "$Y = 8$"
+        ],
+        "he": {
+          "translation": "12 עובדים מסוג א: כל אחד 1 X או 5 Y. ועוד 6 עובדים מסוג ב: כל אחד 4 X או 4 Y. המשק מייצר 28 X ביעילות. כמה יחידות Y הוא מייצר?",
+          "note": "6 העובדים מסוג ב, שיש להם יתרון יחסי ב-X, מייצרים 24 X ואז 4 עובדים מסוג א מייצרים את 4 ה-X החסרים · נשארים 8 עובדים מסוג א בייצור Y: $8 \\cdot 5 = 40$ · המספר 44 הוא ה-Y שוויתרו עליו, $84 - 40$"
         }
       }
     ]
@@ -8352,6 +8658,7 @@
     "exam": null,
     "section": "vocabulary",
     "course": "Micro-économie",
+    "termFirst": true,
     "he": {
       "title": "מיקרו — ייצור ותפוקה",
       "course": "מבוא לכלכלה מיקרו",
@@ -8359,56 +8666,109 @@
     },
     "terms": [
       {
-        "word": "תפוקה שולית",
-        "translation": "$MP_L = \\dfrac{\\Delta Q}{\\Delta L} = TP(L) - TP(L-1)$",
-        "note": "Productivité marginale du travail · avec $\\Delta L = 1$ : la différence entre deux niveaux consécutifs de $TP$",
+        "word": "Ce que la dernière unité d'un facteur ajoute à la production, les autres facteurs restant fixes",
+        "translation": "תפוקה שולית",
+        "note": "Productivité marginale · pour un ouvrier : $MP_L(L) = X(L) - X(L-1)$ · ne la confonds pas avec la moyenne $AP_L$, qui partage toute la production.",
+        "distractors": [
+          "Ce que chaque unité d'un facteur produit en moyenne, les autres facteurs restant fixes",
+          "Ce que la dernière unité d'un facteur ajoute à la production, les autres facteurs augmentant aussi",
+          "Ce que toutes les unités d'un facteur produisent ensemble, les autres facteurs restant fixes"
+        ],
         "he": {
-          "note": "התפוקה השולית של העבודה · כאשר $\\Delta L = 1$: ההפרש בין שתי רמות עוקבות של $TP$"
+          "word": "מה שהיחידה האחרונה של גורם ייצור מוסיפה לייצור כאשר שאר הגורמים קבועים",
+          "distractors": [
+            "מה שכל יחידה של גורם ייצור מייצרת בממוצע כאשר שאר הגורמים קבועים",
+            "מה שהיחידה האחרונה של גורם ייצור מוסיפה לייצור כאשר גם שאר הגורמים גדלים",
+            "מה שכל היחידות של גורם ייצור מייצרות יחד כאשר שאר הגורמים קבועים"
+          ],
+          "note": "עבור פועל: $MP_L(L) = X(L) - X(L-1)$ · לא לבלבל עם התפוקה הממוצעת $AP_L$ שמחלקת את כל התפוקה בין הפועלים."
         }
       },
       {
-        "word": "תפוקה ממוצעת",
-        "translation": "$AP = \\dfrac{TP}{L}$",
-        "note": "Productivité moyenne du travail",
+        "word": "$AP_L = \\dfrac{X}{L}$",
+        "translation": "תפוקה ממוצעת",
+        "note": "Productivité moyenne : la production totale partagée entre tous les ouvriers · la différence $X(L) - X(L-1)$ est la productivité marginale $MP_L$.",
+        "distractors": [
+          "$AP_L = \\dfrac{L}{X}$",
+          "$AP_L = X(L) - X(L-1)$",
+          "$AP_L = X \\cdot L$"
+        ],
         "he": {
-          "note": "התפוקה הממוצעת של העבודה"
+          "note": "התפוקה הכוללת מחולקת בין כל הפועלים · ההפרש $X(L) - X(L-1)$ הוא התפוקה השולית $MP_L$."
         }
       },
       {
-        "word": "תפוקה כוללת",
-        "translation": "$X = AP_L \\cdot L = \\sum MP_L$",
-        "note": "Production totale · le cours la note indifféremment $X$, $Q$ ou $TP$ · avec $Q = f(L, K)$",
+        "word": "$X = AP_L \\cdot L$",
+        "translation": "תפוקה כוללת",
+        "note": "Production totale · on peut aussi additionner les productivités marginales, du premier au dernier ouvrier · $MP_L \\cdot L$ est faux en général : le dernier ouvrier n'ajoute pas autant que les premiers.",
+        "distractors": [
+          "$X = MP_L \\cdot L$",
+          "$X = \\dfrac{AP_L}{L}$",
+          "$X = AP_L + MP_L$"
+        ],
         "he": {
-          "note": "בקורס מסומנת $X$, $Q$ או $TP$ ללא הבדל · כאשר $Q = f(L, K)$"
+          "note": "אפשר גם לחבר את התפוקות השוליות מהפועל הראשון ועד האחרון · $MP_L \\cdot L$ אינו נכון באופן כללי: הפועל האחרון לא מוסיף כמו הראשונים."
         }
       },
       {
-        "word": "תפוקה שולית של גורם ייצור / תפוקה שולית של שדה",
-        "translation": "Variation de la production totale quand on ajoute ou retire une unité de ce facteur après réallocation optimale des ouvriers",
-        "note": "Productivité marginale d'un facteur fixe (un champ, le capital) · $MP_K$ pour le capital (הון, $K$) ; la terre (קרקע) est notée $N$ · exemple du cours, 14 ouvriers : $MP(\\text{שדה א'}) = 110 - 100 = 10$ kg",
+        "word": "La production maximale avec lui, moins celle qu'on atteint sans lui en replaçant ses ouvriers ailleurs",
+        "translation": "תפוקה שולית של שדה או של מכונה",
+        "note": "Productivité marginale d'un champ ou d'une machine · le nombre d'ouvriers ne change pas : on les replace là où ils ajoutent le plus · l'erreur classique est de compter toute la production du champ retiré.",
+        "distractors": [
+          "La production maximale avec lui, moins celle qu'on atteint sans lui en renvoyant tous ses ouvriers",
+          "La production qu'il donne avec tous ses ouvriers, moins celle qu'il donne avec un ouvrier de moins",
+          "La production maximale avec lui, divisée par le nombre de champs ou de machines qu'on utilise en tout"
+        ],
         "he": {
-          "translation": "הפער בתפוקה הכוללת המקסימלית של המשק כאשר מוסיפים או גורעים יחידה אחת מאותו גורם ייצור (כגון שדה) ומשבצים מחדש את הפועלים ביעילות",
-          "note": "מדובר בגורם ייצור קבוע (שדה, הון) · $MP_K$ עבור ההון ($K$) · הקרקע מסומנת $N$ · דוגמה מהקורס, 14 פועלים: $MP(\\text{שדה א'}) = 110 - 100 = 10$ ק\"ג · בשיווי משקל של תחרות משוכללת, התפוקה השולית של שדה או מטע שווה לרווח של בעליו"
+          "word": "התפוקה המקסימלית איתו פחות התפוקה שמשיגים בלעדיו כשמעבירים את הפועלים שלו למקום אחר",
+          "distractors": [
+            "התפוקה המקסימלית איתו פחות התפוקה שמשיגים בלעדיו כשמוותרים על כל הפועלים שלו",
+            "התפוקה שהוא נותן עם כל הפועלים שלו פחות התפוקה שהוא נותן עם פועל אחד פחות",
+            "התפוקה המקסימלית איתו מחולקת במספר השדות או המכונות שבהם משתמשים בסך הכול"
+          ],
+          "note": "מספר הפועלים לא משתנה: מעבירים אותם למקום שבו הם מוסיפים הכי הרבה · הטעות הנפוצה היא לספור את כל התפוקה של השדה שהורד."
         }
       },
       {
-        "word": "חוק התפוקה השולית הפוחתת",
-        "translation": "À $K$ fixe, à partir d'un certain seuil, $MP_L$ diminue : $MP_1 > MP_2 > MP_3 > \\dots$",
-        "note": "Loi des rendements marginaux décroissants",
+        "word": "À partir d'une certaine quantité d'un facteur, chaque unité de plus ajoute moins que la précédente",
+        "translation": "חוק התפוקה השולית הפוחתת",
+        "note": "Loi des rendements marginaux décroissants · c'est l'ajout qui diminue, pas la production totale · les premières unités peuvent encore ajouter de plus en plus · c'est cette loi qui fait monter le coût marginal.",
+        "distractors": [
+          "À partir d'une certaine quantité d'un facteur, chaque unité de plus fait baisser la production totale",
+          "Toujours dès la première unité d'un facteur, chaque unité de plus ajoute moins que la précédente",
+          "Toujours dès la première unité d'un facteur, chaque unité de plus fait baisser la production totale"
+        ],
         "he": {
-          "translation": "כאשר כמות ההון $K$ קבועה, החל משלב מסוים התפוקה השולית של העבודה $MP_L$ פוחתת: $MP_1 > MP_2 > MP_3 > \\dots$",
-          "note": "בקורס מופיע כמונח תפוקה שולית פוחתת (כגון הוספת פועלים למטע נתון)"
+          "word": "החל מכמות מסוימת של גורם ייצור כל יחידה נוספת מוסיפה פחות מהקודמת",
+          "distractors": [
+            "החל מכמות מסוימת של גורם ייצור כל יחידה נוספת מקטינה את סך הייצור",
+            "תמיד כבר מהיחידה הראשונה של גורם ייצור כל יחידה נוספת מוסיפה פחות מהקודמת",
+            "תמיד כבר מהיחידה הראשונה של גורם ייצור כל יחידה נוספת מקטינה את סך הייצור"
+          ],
+          "note": "התוספת היא שקטנה ולא התפוקה הכוללת · היחידות הראשונות עדיין יכולות להוסיף יותר ויותר · בגלל חוק זה העלות השולית עולה."
         }
       },
       {
-        "word": "פונקציית הייצור",
-        "translation": "$X = f(K, L)$",
-        "note": "Fonction de production · la quantité maximale produite avec le capital ou la terre ($K$ ou $N$) et le travail ($L$)",
+        "word": "La quantité de produit obtenue pour chaque combinaison de champs et d'ouvriers",
+        "translation": "פונקציית ייצור",
+        "note": "Fonction de production · on la lit souvent dans un tableau : nombre d'ouvriers, puis production totale du champ · chaque type de champ ou de machine a la sienne.",
+        "distractors": [
+          "La quantité de produit ajoutée par le dernier ouvrier placé dans chaque champ",
+          "Le coût total à payer pour chaque combinaison de champs et d'ouvriers",
+          "Les quantités de deux produits qu'on peut obtenir avec tous les ouvriers"
+        ],
         "he": {
-          "note": "הכמות המרבית שניתן לייצר באמצעות הון או קרקע ($K$ או $N$) ועבודה ($L$)"
+          "word": "כמות המוצר המתקבלת מכל צירוף של שדות ופועלים",
+          "distractors": [
+            "כמות המוצר שמוסיף הפועל האחרון שהוקצה לכל שדה",
+            "העלות הכוללת שמשלמים על כל צירוף של שדות ופועלים",
+            "הכמויות של שני מוצרים שאפשר לקבל עם כל הפועלים"
+          ],
+          "note": "בדרך כלל קוראים אותה בטבלה: מספר הפועלים ואחריו התפוקה הכוללת של השדה · לכל סוג של שדה או מכונה יש פונקציה משלו."
         }
       },
       {
+        "retired": true,
         "word": "גורם ייצור קבוע",
         "translation": "Facteur de production fixe : $K$ (capital, machines) ou $N$ (terre) à court terme",
         "note": "$Q = f(L, \\overline{K_0})$",
@@ -8418,6 +8778,7 @@
         }
       },
       {
+        "retired": true,
         "word": "גורם ייצור משתנה",
         "translation": "Facteur de production variable : le travail $L$",
         "note": "$Q = f(L, \\overline{K_0})$",
@@ -8427,6 +8788,7 @@
         }
       },
       {
+        "retired": true,
         "word": "טווח קצר",
         "translation": "Court terme : il existe des coûts fixes ($FC > 0$)",
         "note": "SR",
@@ -8436,6 +8798,7 @@
         }
       },
       {
+        "retired": true,
         "word": "טווח ארוך",
         "translation": "Long terme : tous les facteurs sont variables ($FC = 0$)",
         "note": "LR · $LTC(X) \\le TC(X)$",
@@ -8445,6 +8808,7 @@
         }
       },
       {
+        "retired": true,
         "word": "ערך התפוקה השולית",
         "translation": "$VMP_L = MP_L \\cdot P$",
         "note": "Hors programme du cours · Valeur de la productivité marginale · ce que rapporte le dernier travailleur embauché",
@@ -8453,6 +8817,7 @@
         }
       },
       {
+        "retired": true,
         "word": "שיווי משקל בשוק העבודה",
         "translation": "$VMP_L = W$",
         "note": "Hors programme du cours · Équilibre sur le marché du travail · on embauche tant que $MP_L \\cdot P \\ge W$ (salaire)",
@@ -8461,6 +8826,7 @@
         }
       },
       {
+        "retired": true,
         "word": "עקומת תפוקה כוללת",
         "translation": "Courbe de production totale : croissante, d'abord convexe puis concave, jusqu'à un maximum [[fig:production-totale]]",
         "note": "Au maximum, $MP_L = 0$. Avec $K$ fixe : $TP = f(L, \\overline{K_0})$",
@@ -8470,6 +8836,7 @@
         }
       },
       {
+        "retired": true,
         "word": "עקומת תפוקה שולית ותפוקה ממוצעת",
         "translation": "Courbes de MP et AP : en U inversé, MP coupe AP à son maximum [[fig:mp-ap]]",
         "note": "$MP_L = \\dfrac{\\Delta Q}{\\Delta L}$, $AP_L = \\dfrac{TP}{L}$",
@@ -8479,34 +8846,46 @@
         }
       },
       {
-        "word": "הקצאה בתנאי תפוקה שולית פוחתת",
-        "translation": "Chaque travailleur supplémentaire, du premier au dernier, va à l'unité où sa productivité marginale $MP_L$ est la plus haute",
-        "note": "Allocation optimale des travailleurs entre unités de production · Erreur à éviter : comparer les productions totales ou moyennes ($AP_L$) au lieu des $MP_L$",
-        "he": {
-          "translation": "להשגת תפוקה מקסימלית, מקצים כל פועל נוסף, מהראשון ועד האחרון, ליחידת הייצור שבה תפוקתו השולית $MP_L$ היא הגבוהה ביותר",
-          "note": "מלכודת: להשוות את התפוקות הכוללות או הממוצעות ($AP_L$) במקום את $MP_L$ · אם התפוקה השולית זהה בשתי יחידות ייצור, אין חשיבות לאיזו מהן יוקצה הפועל · שכר שיווי המשקל שווה לתפוקה השולית של הפועל האחרון"
-        }
-      },
-      {
-        "word": "Calculer la production maximale avec tous les champs → Retirer un champ et réallouer ses ouvriers là où $MP_L$ est la plus haute → Calculer la nouvelle production maximale → Soustraire la nouvelle production de l'initiale",
-        "translation": "חישוב תפוקה שולית של שדה",
-        "note": "Calcul de la productivité marginale d'un facteur fixe (un champ)",
+        "word": "Placer chaque ouvrier, du premier au dernier, là où la productivité marginale est la plus haute",
+        "translation": "Comment répartir les ouvriers entre les champs (הקצאת פועלים) pour que la production soit maximale ?",
+        "note": "On compare ce que l'ouvrier ajoute dans chaque champ ($MP_L$) · la moyenne et le total parlent des ouvriers déjà placés, pas de celui qu'on ajoute · en cas d'égalité, le choix du champ ne change rien.",
         "distractors": [
-          "Calculer la production maximale avec tous les champs → Calculer la nouvelle production maximale → Retirer un champ et réallouer ses ouvriers là où $MP_L$ est la plus haute → Soustraire la nouvelle production de l'initiale",
-          "Calculer la production maximale avec tous les champs → Retirer un champ et réallouer ses ouvriers là où $MP_L$ est la plus haute → Soustraire la nouvelle production de l'initiale → Calculer la nouvelle production maximale",
-          "Retirer un champ et réallouer ses ouvriers là où $MP_L$ est la plus haute → Calculer la nouvelle production maximale → Soustraire la nouvelle production de l'initiale → Calculer la production maximale avec tous les champs"
+          "Placer chaque ouvrier, du premier au dernier, là où la productivité moyenne est la plus haute",
+          "Placer chaque ouvrier, du premier au dernier, là où la production totale est déjà la plus haute",
+          "Placer chaque ouvrier, du premier au dernier, là où les ouvriers sont encore les moins nombreux"
         ],
         "he": {
-          "word": "מחשבים את התפוקה הכוללת המקסימלית עם כל השדות → גורעים שדה אחד ומקצים מחדש את פועליו לשדות שבהם $MP_L$ היא הגבוהה ביותר → מחשבים את התפוקה הכוללת המקסימלית החדשה → מחסרים את התפוקה המקסימלית החדשה מהתפוקה ההתחלתית",
-          "note": "חישוב התפוקה השולית של גורם ייצור קבוע (שדה)",
+          "translation": "איך מקצים את הפועלים בין השדות כך שהתפוקה תהיה מקסימלית?",
+          "word": "מקצים כל פועל מהראשון ועד האחרון היכן שהתפוקה השולית היא הגבוהה ביותר",
           "distractors": [
-            "מחשבים את התפוקה הכוללת המקסימלית עם כל השדות → מחשבים את התפוקה הכוללת המקסימלית החדשה → גורעים שדה אחד ומקצים מחדש את פועליו לשדות שבהם $MP_L$ היא הגבוהה ביותר → מחסרים את התפוקה המקסימלית החדשה מהתפוקה ההתחלתית",
-            "מחשבים את התפוקה הכוללת המקסימלית עם כל השדות → גורעים שדה אחד ומקצים מחדש את פועליו לשדות שבהם $MP_L$ היא הגבוהה ביותר → מחסרים את התפוקה המקסימלית החדשה מהתפוקה ההתחלתית → מחשבים את התפוקה הכוללת המקסימלית החדשה",
-            "גורעים שדה אחד ומקצים מחדש את פועליו לשדות שבהם $MP_L$ היא הגבוהה ביותר → מחשבים את התפוקה הכוללת המקסימלית החדשה → מחסרים את התפוקה המקסימלית החדשה מהתפוקה ההתחלתית → מחשבים את התפוקה הכוללת המקסימלית עם כל השדות"
-          ]
+            "מקצים כל פועל מהראשון ועד האחרון היכן שהתפוקה הממוצעת היא הגבוהה ביותר",
+            "מקצים כל פועל מהראשון ועד האחרון היכן שהתפוקה הכוללת היא כבר הגבוהה ביותר",
+            "מקצים כל פועל מהראשון ועד האחרון היכן שמספר הפועלים הוא עדיין הנמוך ביותר"
+          ],
+          "note": "משווים מה הפועל מוסיף בכל שדה ($MP_L$) · הממוצע והסך הכול מתארים את הפועלים שכבר הוקצו ולא את הפועל הנוסף · אם יש שוויון אין חשיבות לבחירת השדה."
         }
       },
       {
+        "word": "Calculer la production maximale avec tous les champs → Retirer un champ et replacer ses ouvriers dans les autres → Calculer la production maximale sans ce champ → Soustraire la seconde production de la première",
+        "translation": "חישוב תפוקה שולית של שדה",
+        "note": "Calcul de la productivité marginale d'un champ · on ne peut calculer la production sans le champ qu'une fois ses ouvriers replacés · la différence est ce que ce champ apporte.",
+        "distractors": [
+          "Calculer la production maximale avec tous les champs → Calculer la production maximale sans ce champ → Retirer un champ et replacer ses ouvriers dans les autres → Soustraire la seconde production de la première",
+          "Calculer la production maximale avec tous les champs → Retirer un champ et replacer ses ouvriers dans les autres → Soustraire la seconde production de la première → Calculer la production maximale sans ce champ",
+          "Retirer un champ et replacer ses ouvriers dans les autres → Calculer la production maximale avec tous les champs → Soustraire la seconde production de la première → Calculer la production maximale sans ce champ"
+        ],
+        "he": {
+          "word": "מחשבים את התפוקה המקסימלית עם כל השדות ← מורידים שדה אחד ומעבירים את פועליו לשדות האחרים ← מחשבים את התפוקה המקסימלית בלי השדה הזה ← מחסרים את התפוקה השנייה מהראשונה",
+          "distractors": [
+            "מחשבים את התפוקה המקסימלית עם כל השדות ← מחשבים את התפוקה המקסימלית בלי השדה הזה ← מורידים שדה אחד ומעבירים את פועליו לשדות האחרים ← מחסרים את התפוקה השנייה מהראשונה",
+            "מחשבים את התפוקה המקסימלית עם כל השדות ← מורידים שדה אחד ומעבירים את פועליו לשדות האחרים ← מחסרים את התפוקה השנייה מהראשונה ← מחשבים את התפוקה המקסימלית בלי השדה הזה",
+            "מורידים שדה אחד ומעבירים את פועליו לשדות האחרים ← מחשבים את התפוקה המקסימלית עם כל השדות ← מחסרים את התפוקה השנייה מהראשונה ← מחשבים את התפוקה המקסימלית בלי השדה הזה"
+          ],
+          "note": "אפשר לחשב את התפוקה בלי השדה רק אחרי שמעבירים את פועליו · ההפרש הוא מה שהשדה מוסיף."
+        }
+      },
+      {
+        "retired": true,
         "word": "הקשר בין K ו-L לבין MP_L ו-MP_K",
         "translation": "$L \\uparrow \\Rightarrow MP_L \\downarrow$ et $MP_K \\uparrow$ ; $K \\uparrow \\Rightarrow MP_L \\uparrow$ et $MP_K \\downarrow$",
         "note": "Effets croisés du capital et du travail · plus de capital rend chaque travailleur plus productif, mais chaque unité de capital l'est moins",
@@ -8516,54 +8895,276 @@
         }
       },
       {
-        "word": "מקסימום תפוקה כוללת",
-        "translation": "$TP$ est maximale là où $MP = 0$",
-        "note": "Annulation de la productivité marginale · Erreur à éviter : croire que $MP = 0$ maximise le profit ; il maximise la production totale",
+        "word": "Elle monte, de moins en moins vite",
+        "translation": "La productivité marginale (תפוקה שולית) reste positive mais baisse à chaque ouvrier ajouté. Que fait la production totale ?",
+        "note": "Chaque ouvrier ajoute encore quelque chose ($MP_L > 0$), donc le total monte · il ajoute moins que le précédent, donc la hausse ralentit · l'erreur classique : croire que « marginale qui baisse » veut dire « production qui baisse ».",
+        "distractors": [
+          "Elle monte, de plus en plus vite",
+          "Elle baisse, de moins en moins vite",
+          "Elle baisse, de plus en plus vite"
+        ],
         "he": {
-          "translation": "התפוקה הכוללת $TP$ מגיעה לנקודת המקסימום שלה כאשר התפוקה השולית מתאפסת, כלומר מתקיים $MP = 0$",
-          "note": "מלכודת: לחשוב ש-$MP = 0$ ממקסם את הרווח · נקודה זו ממקסמת את התפוקה הכוללת, ואילו את הרווח ממקסמים היכן שערך התפוקה השולית שווה לשכר"
+          "translation": "התפוקה השולית נשארת חיובית אך קטנה עם כל פועל נוסף. מה קורה לתפוקה הכוללת?",
+          "word": "היא עולה בקצב הולך וקטן",
+          "distractors": [
+            "היא עולה בקצב הולך וגדל",
+            "היא יורדת בקצב הולך וקטן",
+            "היא יורדת בקצב הולך וגדל"
+          ],
+          "note": "כל פועל עדיין מוסיף משהו ($MP_L > 0$) ולכן הסך הכול עולה · הוא מוסיף פחות מהקודם ולכן העלייה מאטה · הטעות הנפוצה: לחשוב שתפוקה שולית יורדת פירושה תפוקה יורדת."
+        }
+      },
+      {
+        "word": "[[fig:mp-monte-baisse]]",
+        "translation": "Dans un champ, les premiers ouvriers s'entraident de mieux en mieux, puis la loi des rendements décroissants (חוק התפוקה השולית הפוחתת) commence à jouer. Quel graphique de $MP_L$ ?",
+        "note": "Tant que l'entraide s'améliore, chaque ouvrier ajoute plus que le précédent : $MP_L$ monte · à partir d'une certaine quantité d'ouvriers, chacun ajoute moins : $MP_L$ descend.",
+        "distractors": [
+          "[[fig:mp-croissante]]",
+          "[[fig:mp-constante]]",
+          "[[fig:mp-baisse-monte]]"
+        ],
+        "he": {
+          "translation": "בשדה אחד הפועלים הראשונים עוזרים זה לזה יותר ויותר, ואז מתחיל לפעול חוק התפוקה השולית הפוחתת. איזה גרף מתאר את $MP_L$?",
+          "note": "כל עוד שיתוף הפעולה משתפר כל פועל מוסיף יותר מהקודם: $MP_L$ עולה · החל מכמות מסוימת של פועלים כל אחד מוסיף פחות: $MP_L$ יורדת."
+        }
+      },
+      {
+        "word": "8 kg",
+        "translation": "Un champ donne 12 kg avec 1 ouvrier, 22 kg avec 2, 30 kg avec 3 et 36 kg avec 4. Quelle est la productivité marginale (תפוקה שולית) du 3ᵉ ouvrier ?",
+        "note": "$MP_L(3) = 30 - 22 = 8$ · 10 kg est la moyenne avec 3 ouvriers · 6 kg est l'ajout du 4ᵉ ouvrier · 30 kg est la production totale.",
+        "distractors": [
+          "10 kg",
+          "6 kg",
+          "30 kg"
+        ],
+        "he": {
+          "translation": "שדה נותן 12 ק\"ג עם פועל אחד, 22 ק\"ג עם 2 פועלים, 30 ק\"ג עם 3 ו-36 ק\"ג עם 4. מהי התפוקה השולית של הפועל השלישי?",
+          "word": "8 ק\"ג",
+          "distractors": [
+            "10 ק\"ג",
+            "6 ק\"ג",
+            "30 ק\"ג"
+          ],
+          "note": "$MP_L(3) = 30 - 22 = 8$ · 10 ק\"ג הוא הממוצע עם 3 פועלים · 6 ק\"ג הוא התוספת של הפועל הרביעי · 30 ק\"ג הוא התפוקה הכוללת."
+        }
+      },
+      {
+        "word": "14 kg",
+        "translation": "3 ouvriers produisent ensemble 45 kg. Un 4ᵉ arrive et ajoute 11 kg. Quelle est maintenant la productivité moyenne (תפוקה ממוצעת) ?",
+        "note": "$AP_L = \\dfrac{45 + 11}{4} = 14$ · 15 kg était la moyenne à 3 ouvriers · 11 kg est la marginale du 4ᵉ · faire la moyenne de 15 et 11 donne 13, ce qui oublie que 3 ouvriers comptent pour 15.",
+        "distractors": [
+          "15 kg",
+          "13 kg",
+          "11 kg"
+        ],
+        "he": {
+          "translation": "3 פועלים מייצרים יחד 45 ק\"ג. פועל רביעי מצטרף ומוסיף 11 ק\"ג. מהי עכשיו התפוקה הממוצעת?",
+          "word": "14 ק\"ג",
+          "distractors": [
+            "15 ק\"ג",
+            "13 ק\"ג",
+            "11 ק\"ג"
+          ],
+          "note": "$AP_L = \\dfrac{45 + 11}{4} = 14$ · 15 ק\"ג היה הממוצע עם 3 פועלים · 11 ק\"ג היא התפוקה השולית של הרביעי · ממוצע של 15 ושל 11 נותן 13 ושוכח ש-15 מייצג 3 פועלים."
+        }
+      },
+      {
+        "word": "33 kg",
+        "translation": "Dans un champ, les productivités marginales (תפוקה שולית) des ouvriers sont, dans l'ordre : 14, 11, 8 et 5 kg. Combien produit le champ avec 3 ouvriers ?",
+        "note": "La production totale est la somme des marginales : $X = 14 + 11 + 8 = 33$ · 24 multiplie la dernière marginale par 3 · 42 multiplie la première par 3 · 38 compte aussi le 4ᵉ ouvrier.",
+        "distractors": [
+          "24 kg",
+          "38 kg",
+          "42 kg"
+        ],
+        "he": {
+          "translation": "בשדה אחד התפוקות השוליות של הפועלים הן לפי הסדר 14, 11, 8 ו-5 ק\"ג. כמה מייצר השדה עם 3 פועלים?",
+          "word": "33 ק\"ג",
+          "distractors": [
+            "24 ק\"ג",
+            "38 ק\"ג",
+            "42 ק\"ג"
+          ],
+          "note": "התפוקה הכוללת היא סכום התפוקות השוליות: $X = 14 + 11 + 8 = 33$ · 24 הוא התפוקה השולית האחרונה כפול 3 · 42 הוא הראשונה כפול 3 · 38 סופר גם את הפועל הרביעי."
+        }
+      },
+      {
+        "word": "Champ ב, à cause de la comparaison 7 kg contre 4 kg",
+        "translation": "Dans le champ א, les 3 ouvriers font 36 kg et un 4ᵉ porterait le total à 40 kg. Dans le champ ב, les 2 ouvriers font 16 kg et un 3ᵉ porterait le total à 23 kg. Où placer l'ouvrier de plus (פועל נוסף), et pourquoi ?",
+        "note": "On compare les marginales : $23 - 16 = 7$ dans le champ ב et $40 - 36 = 4$ dans le champ א · les nombres 12 et 8 sont les moyennes, 40 et 23 les totaux : ils ne disent pas ce que l'ouvrier ajoute · le nombre d'ouvriers déjà là ne décide pas non plus.",
+        "distractors": [
+          "Champ א, à cause de la comparaison 12 kg contre 8 kg",
+          "Champ א, à cause de la comparaison 40 kg contre 23 kg",
+          "Champ ב, à cause de la comparaison 2 ouvriers contre 3"
+        ],
+        "he": {
+          "translation": "שדה א': 3 פועלים מייצרים 36 ק\"ג ופועל רביעי יעלה את הסך הכול ל-40 ק\"ג. שדה ב': 2 פועלים מייצרים 16 ק\"ג ופועל שלישי יעלה את הסך הכול ל-23 ק\"ג. לאן מקצים את הפועל הנוסף ולמה?",
+          "word": "לשדה ב' בגלל ההשוואה 7 ק\"ג מול 4 ק\"ג",
+          "distractors": [
+            "לשדה א' בגלל ההשוואה 12 ק\"ג מול 8 ק\"ג",
+            "לשדה א' בגלל ההשוואה 40 ק\"ג מול 23 ק\"ג",
+            "לשדה ב' בגלל ההשוואה 2 פועלים מול 3"
+          ],
+          "note": "משווים תפוקות שוליות: $23 - 16 = 7$ בשדה ב' ו-$40 - 36 = 4$ בשדה א' · 12 ו-8 הם הממוצעים · 40 ו-23 הם הסכומים: הם לא אומרים מה הפועל מוסיף · גם מספר הפועלים שכבר בשדה לא קובע."
+        }
+      },
+      {
+        "word": "43 kg",
+        "translation": "Avec 1, 2, 3 puis 4 ouvriers, un champ א donne 10, 17, 21 puis 23 kg et un champ ב donne 9, 14, 17 puis 18 kg. Il y a 2 champs א, un seul champ ב et 5 ouvriers. Quelle est la production maximale (תפוקה מקסימלית) ?",
+        "note": "Les marginales sont 10, 7, 4, 2 dans chaque champ א et valent 9, 5, 3, 1 dans le champ ב · celles du champ א comptent deux fois : $10 + 10 + 9 + 7 + 7 = 43$ · 35 ne compte qu'un seul champ א, tandis que 38 oublie le champ ב et que 48 utilise 6 ouvriers.",
+        "distractors": [
+          "35 kg",
+          "38 kg",
+          "48 kg"
+        ],
+        "he": {
+          "translation": "עם 1, 2, 3 ו-4 פועלים שדה א' נותן 10, 17, 21 ו-23 ק\"ג ושדה ב' נותן 9, 14, 17 ו-18 ק\"ג. יש 2 שדות א', שדה ב' אחד ו-5 פועלים. מהי התפוקה המקסימלית?",
+          "word": "43 ק\"ג",
+          "distractors": [
+            "35 ק\"ג",
+            "38 ק\"ג",
+            "48 ק\"ג"
+          ],
+          "note": "התפוקות השוליות הן 10, 7, 4, 2 בכל שדה א' ו-9, 5, 3, 1 בשדה ב' · אלה של שדה א' נספרות פעמיים: $10 + 10 + 9 + 7 + 7 = 43$ · 35 סופר רק שדה א' אחד · 38 שוכח את שדה ב' · 48 משתמש ב-6 פועלים."
+        }
+      },
+      {
+        "word": "6 kg",
+        "translation": "Avec 1, 2 puis 3 ouvriers, le champ א donne 13, 21 puis 26 kg et le champ ב donne 9, 15 puis 18 kg. On répartit au mieux 4 ouvriers entre ces deux champs. Quelle est la productivité marginale des ouvriers (תפוקה שולית של הפועלים) ?",
+        "note": "On place dans l'ordre 13, 9, 8, puis 6 : le dernier ouvrier placé ajoute 6 kg · 5 kg serait l'ajout d'un 5ᵉ ouvrier · 8 kg est l'ajout du 3ᵉ · 9 kg est la moyenne : $\\dfrac{36}{4} = 9$.",
+        "distractors": [
+          "5 kg",
+          "8 kg",
+          "9 kg"
+        ],
+        "he": {
+          "translation": "עם 1, 2 ו-3 פועלים שדה א' נותן 13, 21 ו-26 ק\"ג ושדה ב' נותן 9, 15 ו-18 ק\"ג. מקצים 4 פועלים בין שני השדות בצורה הטובה ביותר. מהי התפוקה השולית של הפועלים?",
+          "word": "6 ק\"ג",
+          "distractors": [
+            "5 ק\"ג",
+            "8 ק\"ג",
+            "9 ק\"ג"
+          ],
+          "note": "מקצים לפי הסדר 13, 9, 8 ואז 6: הפועל האחרון שהוקצה מוסיף 6 ק\"ג · 5 ק\"ג היה מוסיף פועל חמישי · 8 ק\"ג הוסיף השלישי · 9 ק\"ג הוא הממוצע: $\\dfrac{36}{4} = 9$."
+        }
+      },
+      {
+        "word": "8 kg",
+        "translation": "Deux champs identiques donnent chacun 9, 16, 21 puis 24 kg avec 1, 2, 3 puis 4 ouvriers. Il y a 4 ouvriers en tout. Quelle est la productivité marginale d'un champ (תפוקה שולית של שדה) ?",
+        "note": "Avec 2 champs : $16 + 16 = 32$ · avec un seul champ et les 4 ouvriers : 24 · le champ apporte donc $32 - 24 = 8$ · 16 kg oublie de replacer les 2 ouvriers du champ retiré · 7 kg est la marginale d'un ouvrier.",
+        "distractors": [
+          "7 kg",
+          "16 kg",
+          "24 kg"
+        ],
+        "he": {
+          "translation": "שני שדות זהים נותנים כל אחד 9, 16, 21 ו-24 ק\"ג עם 1, 2, 3 ו-4 פועלים. יש 4 פועלים בסך הכול. מהי התפוקה השולית של שדה?",
+          "word": "8 ק\"ג",
+          "distractors": [
+            "7 ק\"ג",
+            "16 ק\"ג",
+            "24 ק\"ג"
+          ],
+          "note": "עם 2 שדות: $16 + 16 = 32$ · עם שדה אחד וכל 4 הפועלים: 24 · לכן השדה מוסיף $32 - 24 = 8$ · 16 ק\"ג שוכח להעביר את 2 הפועלים של השדה שהורד · 7 ק\"ג היא התפוקה השולית של פועל."
+        }
+      },
+      {
+        "word": "Entre 60 et 68 kg",
+        "translation": "5 ouvriers produisent 60 kg et le 5ᵉ en a ajouté 8. La productivité marginale (תפוקה שולית) baisse à chaque ouvrier mais reste positive. Combien peuvent produire 6 ouvriers ?",
+        "note": "Le 6ᵉ ouvrier ajoute plus que 0 et moins que 8, donc $60 < X < 68$ · une marginale qui baisse n'enlève rien au total · ajouter la moyenne (12 kg) mènerait à 72, ce qui est impossible ici.",
+        "distractors": [
+          "Entre 52 et 60 kg",
+          "Entre 68 et 72 kg",
+          "Entre 72 et 80 kg"
+        ],
+        "he": {
+          "translation": "5 פועלים מייצרים 60 ק\"ג והחמישי הוסיף 8. התפוקה השולית קטנה עם כל פועל אך נשארת חיובית. כמה יכולים לייצר 6 פועלים?",
+          "word": "בין 60 ל-68 ק\"ג",
+          "distractors": [
+            "בין 52 ל-60 ק\"ג",
+            "בין 68 ל-72 ק\"ג",
+            "בין 72 ל-80 ק\"ג"
+          ],
+          "note": "הפועל השישי מוסיף יותר מ-0 ופחות מ-8 ולכן $60 < X < 68$ · תפוקה שולית יורדת לא מורידה מהסך הכול · הוספת הממוצע (12 ק\"ג) הייתה מביאה ל-72 וזה בלתי אפשרי כאן."
+        }
+      },
+      {
+        "word": "18 kg",
+        "translation": "Un champ ב produit 30 kg avec ses 3 ouvriers. Si on le retire, chacun de ces ouvriers est replacé dans un autre champ et y ajoute 4 kg. Quelle est la productivité marginale de ce champ (תפוקה שולית של שדה) ?",
+        "note": "Productivité marginale d'un champ : on perd ses 30 kg, mais ses ouvriers en rapportent ailleurs, $30 - 3 \\cdot 4 = 18$ · 30 kg oublie de replacer les ouvriers · 26 kg n'en replace qu'un seul · 12 kg est ce que les ouvriers ajoutent ailleurs.",
+        "distractors": [
+          "30 kg",
+          "26 kg",
+          "12 kg"
+        ],
+        "he": {
+          "translation": "שדה ב' מייצר 30 ק\"ג עם 3 הפועלים שלו. אם מורידים אותו, כל אחד מהפועלים האלה עובר לשדה אחר ומוסיף שם 4 ק\"ג. מהי התפוקה השולית של השדה הזה?",
+          "word": "18 ק\"ג",
+          "distractors": [
+            "30 ק\"ג",
+            "26 ק\"ג",
+            "12 ק\"ג"
+          ],
+          "note": "מאבדים את 30 הק\"ג של השדה אבל הפועלים שלו מוסיפים במקום אחר: $30 - 3 \\cdot 4 = 18$ · 30 ק\"ג שוכח להעביר את הפועלים · 26 ק\"ג מעביר רק פועל אחד · 12 ק\"ג הוא מה שהפועלים מוסיפים במקום אחר."
         }
       }
     ]
   },
   {
     "id": "perso-micro-couts-profit",
-    "title": "Micro-éco — Coûts & profit",
+    "title": "Micro-éco — Producteur : coûts, profit & offre",
     "language": "Hébreu / Français",
     "exam": null,
     "section": "vocabulary",
     "course": "Micro-économie",
+    "termFirst": true,
     "he": {
-      "title": "מיקרו — מבנה עלויות היצרן ורווח",
+      "title": "מיקרו — היצרן: עלויות, רווח והיצע",
       "course": "מבוא לכלכלה מיקרו",
       "language": "עברית / עברית"
     },
     "terms": [
       {
-        "word": "עלות כוללת",
-        "translation": "$TC(X) = VC(X) + FC$",
-        "note": "Coût total · aussi סך העלות",
+        "word": "$TC(x) = AC(x) \\cdot X$",
+        "translation": "עלות כוללת מתוך עלות ממוצעת",
+        "note": "Coût total à partir du coût moyen · Si une unité coûte 15 ₪ en moyenne, 4 unités coûtent 60 ₪ · Erreur classique : diviser encore au lieu de multiplier.",
+        "distractors": [
+          "$TC(x) = AC(x) + MC(x)$",
+          "$TC(x) = AC(x) \\cdot (X - 1)$",
+          "$TC(x) = \\dfrac{AC(x)}{X}$"
+        ],
         "he": {
-          "note": "נקראת גם סך העלות"
+          "note": "אם יחידה עולה בממוצע 15 ₪ אז 4 יחידות עולות 60 ₪ · טעות נפוצה: לחלק שוב במקום להכפיל."
         }
       },
       {
-        "word": "עלות כוללת (FC + ΣMC)",
-        "translation": "$TC(x) = FC + MC(1) + MC(2) + \\dots + MC(x)$",
-        "note": "Coût total à partir des coûts marginaux · formule du cours ; sans le coût fixe, la somme des $MC$ donne $VC(x)$",
+        "word": "$TC(x) = MC(1) + MC(2) + \\dots + MC(x)$",
+        "translation": "עלות כוללת מתוך עלות שולית",
+        "note": "Coût total = somme des coûts marginaux, de la première à la dernière unité · Diviser cette somme par $X$ donne le coût moyen $AC(x)$.",
+        "distractors": [
+          "$TC(x) = MC(1) + MC(2) + \\dots + MC(x-1)$",
+          "$TC(x) = MC(2) + MC(3) + \\dots + MC(x)$",
+          "$TC(x) = \\dfrac{MC(1) + MC(2) + \\dots + MC(x)}{X}$"
+        ],
         "he": {
-          "note": "נוסחה מהקורס · ללא העלות הקבועה, סכום ה-$MC$ נותן את $VC(x)$"
+          "note": "סכום העלויות השוליות מהיחידה הראשונה ועד האחרונה · אם מחלקים את הסכום ב-$X$ מקבלים את העלות הממוצעת $AC(x)$."
         }
       },
       {
-        "word": "עלות ממוצעת",
-        "translation": "$AC(X) = \\dfrac{TC(X)}{X}$",
-        "note": "Coût moyen · aussi עלות ממוצעת כוללת, $ATC = \\dfrac{TC}{Q}$",
+        "word": "$AC(x) = \\dfrac{TC(x)}{X}$",
+        "translation": "עלות ממוצעת ליחידה (AC)",
+        "note": "Coût moyen par unité · On répartit tout le coût sur toutes les unités · Ne le confonds pas avec le coût de la dernière unité, $MC(x)$.",
+        "distractors": [
+          "$AC(x) = \\dfrac{MC(x)}{X}$",
+          "$AC(x) = \\dfrac{TC(x)}{P(x)}$",
+          "$AC(x) = \\dfrac{TC(x)}{MC(x)}$"
+        ],
         "he": {
-          "note": "נקראת גם עלות ממוצעת כוללת: $ATC = \\dfrac{TC}{Q}$"
+          "note": "מחלקים את כל העלות בכל היחידות · לא לבלבל עם עלות היחידה האחרונה: $MC(x)$."
         }
       },
       {
+        "retired": true,
         "word": "עלות משתנה ממוצעת",
         "translation": "$AVC(X) = \\dfrac{VC(X)}{X}$",
         "note": "Coût variable moyen · aussi עלות ממוצעת משתנה",
@@ -8572,14 +9173,20 @@
         }
       },
       {
-        "word": "עלות שולית",
-        "translation": "$MC(X) = TC(X) - TC(X-1) = VC(X) - VC(X-1)$",
-        "note": "Coût marginal · aussi $MC = \\dfrac{\\Delta TC}{\\Delta Q}$ et $MC(X) = \\dfrac{W}{MP_L}$",
+        "word": "$MC(x) = TC(x) - TC(x-1)$",
+        "translation": "הנוסחה של עלות שולית",
+        "note": "Coût marginal · On compare avec une unité de MOINS · $TC(x+1) - TC(x)$ est le coût de l'unité suivante, $MC(x+1)$.",
+        "distractors": [
+          "$MC(x) = TC(x+1) - TC(x)$",
+          "$MC(x) = AC(x) - AC(x-1)$",
+          "$MC(x) = TC(x) - AC(x)$"
+        ],
         "he": {
-          "note": "נכתבת גם $MC = \\dfrac{\\Delta TC}{\\Delta Q}$ ו-$MC(X) = \\dfrac{W}{MP_L}$"
+          "note": "משווים לייצור של יחידה אחת פחות · $TC(x+1) - TC(x)$ היא העלות של היחידה הבאה: $MC(x+1)$."
         }
       },
       {
+        "retired": true,
         "word": "עלות משתנה מתוך עלות משתנה ממוצעת",
         "translation": "$VC(X) = AVC(X) \\cdot X$",
         "note": "Coût variable à partir du coût variable moyen · formule encadrée dans le cours",
@@ -8588,30 +9195,47 @@
         }
       },
       {
-        "word": "עלות כוללת מתוך עלות שולית",
-        "translation": "$TC(X) = TC(X-1) + MC(X)$",
-        "note": "Hors programme du cours (le cours écrit seulement $MC(X) = TC(X) - TC(X-1)$) · Coût total à partir du coût marginal",
+        "word": "208 ₪",
+        "translation": "La עלות ממוצעת de 12 unités est 15 ₪. La עלות שולית de la 13e unité est 28 ₪. Quelle est la עלות כוללת de 13 unités ?",
+        "note": "$TC(12) = 15 \\cdot 12 = 180$, puis $TC(13) = 180 + 28 = 208$ · Le coût moyen de 15 ₪ vaut pour 12 unités, pas pour 13 : $15 \\cdot 13 = 195$ est faux.",
+        "distractors": [
+          "195 ₪",
+          "223 ₪",
+          "364 ₪"
+        ],
         "he": {
-          "note": "מחוץ לחומר הקורס (הקורס כותב רק $MC(X) = TC(X) - TC(X-1)$)"
+          "translation": "העלות הממוצעת של 12 יחידות היא 15 ₪. העלות השולית של היחידה ה-13 היא 28 ₪. מהי העלות הכוללת של 13 יחידות?",
+          "note": "$TC(12) = 15 \\cdot 12 = 180$ ואז $TC(13) = 180 + 28 = 208$ · העלות הממוצעת 15 ₪ נכונה ל-12 יחידות ולא ל-13: החישוב $15 \\cdot 13 = 195$ שגוי."
         }
       },
       {
-        "word": "פדיון / הכנסות",
-        "translation": "$TR = P \\cdot Q$",
-        "note": "Recette totale",
+        "word": "$P(x) \\cdot X$",
+        "translation": "פדיון היצרן",
+        "note": "Recette du producteur : prix d'une unité fois nombre d'unités · Ce n'est pas encore le profit, il reste à enlever le coût total.",
+        "distractors": [
+          "$AC(x) \\cdot X$",
+          "$P(x) \\cdot X - TC(x)$",
+          "$P(x) - TC(x)$"
+        ],
         "he": {
-          "note": ""
+          "note": "מחיר ליחידה כפול מספר היחידות · זה עדיין לא הרווח: צריך להחסיר את העלות הכוללת."
         }
       },
       {
-        "word": "רווח",
-        "translation": "$\\pi = P \\cdot Q - TC(Q)$",
-        "note": "Profit · aussi $\\pi = P \\cdot X - VC(X) - FC$",
+        "word": "$\\pi(x) = P(x) \\cdot X - TC(x)$",
+        "translation": "פונקציית הרווח",
+        "note": "Profit = recette moins coût total · $MC(x)$ est le coût de la dernière unité seulement, $AC(x)$ celui d'une unité en moyenne.",
+        "distractors": [
+          "$\\pi(x) = P(x) \\cdot X - MC(x)$",
+          "$\\pi(x) = P(x) \\cdot X - AC(x)$",
+          "$\\pi(x) = (P(x) - MC(x)) \\cdot X$"
+        ],
         "he": {
-          "note": "נכתב גם $\\pi = P \\cdot X - VC(X) - FC$"
+          "note": "פדיון פחות עלות כוללת · $MC(x)$ היא העלות של היחידה האחרונה בלבד ואילו $AC(x)$ היא העלות של יחידה בממוצע."
         }
       },
       {
+        "retired": true,
         "word": "נקודת סגירה / נק' סגירה",
         "translation": "Produire seulement si $P \\ge \\min(AVC)$",
         "note": "Seuil de fermeture (court terme) · $MC$ coupe $AVC$ en son minimum : $\\min(AVC)$ = נק' סגירה",
@@ -8621,23 +9245,46 @@
         }
       },
       {
-        "word": "נקודת הייצור המיטבית (האופטימלית)",
-        "translation": "$MC(X) \\le P \\le MC(X+1)$",
-        "note": "Hors programme du cours (le terme : le cours dit produire $X^*$ où $MC(X^*) = P$, voir « שיקולי היצרן התחרותי ») · Quantité optimale (cas discret) · aussi כמה היצרן ייצר · en continu : $P = MC$ sur la partie croissante",
+        "word": "Entre 23 et 30 ₪",
+        "translation": "Les עלויות כוללות de 1, 2, 3, 4 et 5 unités sont 8, 20, 37, 60 et 90 ₪. Le profit est maximal avec 4 unités. Dans quelle fourchette est le prix ?",
+        "note": "$MC(4) = 60 - 37 = 23$ et $MC(5) = 90 - 60 = 30$ · La 4e unité vaut la peine et la 5e non : $MC(4) \\le P \\le MC(5)$ · 60 et 90 sont des coûts totaux, 15 et 18 des coûts moyens.",
+        "distractors": [
+          "Entre 17 et 23 ₪",
+          "Entre 15 et 18 ₪",
+          "Entre 60 et 90 ₪"
+        ],
         "he": {
-          "note": "מחוץ לחומר הקורס (המונח: הקורס אומר לייצר כמות $X^*$ שבה $MC(X^*) = P$, ראו הכרטיס \"שיקולי היצרן התחרותי\") · הכמות המיטבית במקרה הבדיד · נקראת גם \"כמה היצרן ייצר\" · במקרה הרציף: $P = MC$ בחלק העולה"
+          "translation": "העלויות הכוללות של 1, 2, 3, 4 ו-5 יחידות הן 8, 20, 37, 60 ו-90 ₪. הרווח מקסימלי בייצור 4 יחידות. באיזה טווח נמצא המחיר?",
+          "word": "בין 23 ל-30 ₪",
+          "distractors": [
+            "בין 17 ל-23 ₪",
+            "בין 15 ל-18 ₪",
+            "בין 60 ל-90 ₪"
+          ],
+          "note": "$MC(4) = 60 - 37 = 23$ וגם $MC(5) = 90 - 60 = 30$ · היחידה ה-4 כדאית והיחידה ה-5 לא: $MC(4) \\le P \\le MC(5)$ · 60 ו-90 הן עלויות כוללות ואילו 15 ו-18 הן עלויות ממוצעות."
         }
       },
       {
-        "word": "עקומת ההיצע",
-        "translation": "$S = MC$ au-dessus de $\\min(AVC)$",
-        "note": "Courbe d'offre · à long terme : $LMC$ au-dessus de $\\min(LAC)$ [[fig:offre]]",
+        "word": "La courbe de $MC$ : à chaque prix, la quantité où $P = MC$",
+        "translation": "עקומת ההיצע של היצרן (S)",
+        "note": "Courbe d'offre du producteur : la quantité qu'il offre à chaque prix quand son profit est maximal · Il produit jusqu'à ce que la dernière unité coûte autant que le prix, donc il suit $MC$.",
+        "distractors": [
+          "La courbe de $AC$ : à chaque prix, la quantité où $P = AC$",
+          "La courbe de $TC$ : à chaque prix, la quantité où $P = TC$",
+          "La courbe de $MP_L$ : à chaque prix, la quantité où $P = MP_L$"
+        ],
         "he": {
-          "translation": "עקומת ההיצע של יצרן תחרותי בטווח הקצר מתלכדת עם החלק העולה של $S = MC$ מעל $\\min(AVC)$",
-          "note": "בטווח הארוך היא החלק העולה של $LMC$ מעל נקודת האיזון $\\min(LAC)$ [[fig:offre]]"
+          "word": "עקומת $MC$: בכל מחיר הכמות שבה $P = MC$",
+          "distractors": [
+            "עקומת $AC$: בכל מחיר הכמות שבה $P = AC$",
+            "עקומת $TC$: בכל מחיר הכמות שבה $P = TC$",
+            "עקומת $MP_L$: בכל מחיר הכמות שבה $P = MP_L$"
+          ],
+          "note": "ההיצע מתאר את הכמות המוצעת בכל מחיר כאשר הרווח מקסימלי · היצרן מייצר עד שהעלות של היחידה האחרונה שווה למחיר ולכן הוא נע על פני $MC$."
         }
       },
       {
+        "retired": true,
         "word": "עלות קבועה",
         "translation": "Coût fixe : payé même si $X = 0$, $FC = TC(0)$",
         "note": "FC · court terme seulement · aussi הוצאה קבועה",
@@ -8647,6 +9294,7 @@
         }
       },
       {
+        "retired": true,
         "word": "עלות משתנה",
         "translation": "$VC(X) = TC(X) - FC$",
         "note": "Coût variable · aussi הוצאה משתנה",
@@ -8655,14 +9303,20 @@
         }
       },
       {
-        "word": "רווח שולי",
-        "translation": "$P - MC$",
-        "note": "Hors programme du cours · Profit marginal · sur le marché du travail : $VMP_L - P_L$",
+        "word": "$P(x) - MC(x)$",
+        "translation": "רווח שולי",
+        "note": "Profit marginal : ce que la dernière unité ajoute au profit · S'il est négatif, cette unité fait baisser le profit · $P(x) - AC(x)$ est le profit moyen par unité.",
+        "distractors": [
+          "$P(x) - AC(x)$",
+          "$P(x) - TC(x)$",
+          "$MC(x) - P(x)$"
+        ],
         "he": {
-          "note": "מחוץ לחומר הקורס · בשוק העבודה: $VMP_L - P_L$"
+          "note": "התוספת של היחידה האחרונה לרווח · אם הוא שלילי היחידה הזאת מקטינה את הרווח · $P(x) - AC(x)$ הוא הרווח הממוצע ליחידה."
         }
       },
       {
+        "retired": true,
         "word": "עקומת עלות כוללת ועלות משתנה",
         "translation": "Courbes de TC et VC : croissantes, séparées par le coût fixe ; VC part de l'origine [[fig:tc-vc]]",
         "note": "Hors programme du cours (le graphique ; la formule $TC = FC + VC$ est au cours) · $TC(X) = FC + VC(X)$",
@@ -8672,6 +9326,7 @@
         }
       },
       {
+        "retired": true,
         "word": "עקומות עלות שולית וממוצעת",
         "translation": "Courbes MC, ATC et AVC : en U, MC coupe AVC à son minimum, la נק' סגירה [[fig:couts-unitaires]]",
         "note": "Miroirs de MP et AP · MC coupe aussi ATC à son minimum : hors programme du cours",
@@ -8681,6 +9336,7 @@
         }
       },
       {
+        "retired": true,
         "word": "הקשר בין MC ל-AVC ביחידה הראשונה",
         "translation": "$MC(1) = AVC(1)$",
         "note": "Égalité au premier bien · pour $X = 1$ : $MC(1) = VC(1) = AVC(1)$, alors que $TC(1) = FC + MC(1)$",
@@ -8689,6 +9345,7 @@
         }
       },
       {
+        "retired": true,
         "word": "הקשר בין MC ל-AVC",
         "translation": "$MC(x) < AVC(x)$ : AVC baisse ; $MC(x) = AVC(x)$ : $\\min(AVC)$ ; $MC(x) > AVC(x)$ : AVC monte",
         "note": "Position de MC par rapport à AVC · Erreur à éviter : croire qu'AVC remonte dès que MC remonte ; tant que $MC < AVC$, AVC baisse",
@@ -8698,14 +9355,21 @@
         }
       },
       {
-        "word": "הקשר בין עלות שולית לתפוקה שולית",
-        "translation": "$MC(x) = \\dfrac{W}{MP_L}$",
-        "note": "Coût marginal, salaire $W$ et productivité marginale · la courbe $MC$ est l'image miroir de $MP_L$ : quand $MP_L$ baisse, $MC$ monte",
+        "word": "[[fig:mc-croissante]]",
+        "translation": "La תפוקה שולית des facteurs de production diminue quand la production augmente. Quelle est la courbe de עלות שולית ?",
+        "note": "Coût marginal croissant · Chaque facteur ajouté apporte moins de produit, donc chaque unité de plus demande plus de facteurs et coûte plus cher · $MC$ va dans le sens inverse de $MP_L$.",
+        "distractors": [
+          "[[fig:mc-decroissante]]",
+          "[[fig:mc-constante]]",
+          "[[fig:mc-monte-baisse]]"
+        ],
         "he": {
-          "note": "$W$ הוא השכר · עקומת $MC$ היא תמונת מראה של $MP_L$: כאשר $MP_L$ יורדת, $MC$ עולה"
+          "translation": "התפוקה השולית של גורמי הייצור פוחתת כאשר הייצור גדל. מהי עקומת העלות השולית?",
+          "note": "כל גורם ייצור נוסף מוסיף פחות תפוקה ולכן כל יחידה נוספת דורשת יותר גורמי ייצור ועולה יותר · $MC$ נעה בכיוון ההפוך ל-$MP_L$."
         }
       },
       {
+        "retired": true,
         "word": "עלות כוללת בטווח הארוך",
         "translation": "$LTC(x) \\le TC(x)$",
         "note": "Coût total de long terme · à long terme tous les facteurs s'ajustent : le coût total ne dépasse jamais celui du court terme",
@@ -8714,12 +9378,345 @@
         }
       },
       {
-        "word": "שיקולי היצרן התחרותי",
-        "translation": "Si $P < \\min(AVC)$ : fermer, $X^* = 0$ ; si $P \\ge \\min(AVC)$ : produire $X^*$ où $MC(X^*) = P$, sur la branche croissante de $MC$",
-        "note": "Décision de production et seuil de fermeture à court terme · Erreur à éviter : fermer dès qu'il y a une perte ; à court terme, on produit tant que $P \\ge \\min(AVC)$",
+        "word": "Il produit tant que $P \\ge MC$ et s'arrête juste avant la première unité où $P < MC$",
+        "translation": "כמה ייצר היצרן התחרותי?",
+        "note": "Règle du profit maximal · Tant que $P \\ge MC$, l'unité ne fait pas baisser le profit · Un profit encore positif ne suffit pas : il a pu déjà commencer à baisser.",
+        "distractors": [
+          "Il produit tant que $P \\ge MC$ et s'arrête juste après la première unité où $P < MC$",
+          "Il produit tant que $P \\ge AC$ et s'arrête juste avant la première unité où $P < AC$",
+          "Il produit tant que $P \\le MC$ et s'arrête juste avant la première unité où $P > MC$"
+        ],
         "he": {
-          "translation": "אם $P < \\min(AVC)$ היצרן יסגור וייצר $X^* = 0$ · אם $P \\ge \\min(AVC)$ ייצר כמות $X^*$ שבה $MC(X^*) = P$ בחלק העולה של $MC$",
-          "note": "מלכודת: לסגור ברגע שיש הפסד · בטווח הקצר מייצרים כל עוד $P \\ge \\min(AVC)$ · במקרה בדיד מייצרים עד היחידה האחרונה שעלותה השולית קטנה או שווה למחיר"
+          "word": "מייצרים כל עוד $P \\ge MC$ ועוצרים ביחידה שלפני היחידה הראשונה שבה $P < MC$",
+          "distractors": [
+            "מייצרים כל עוד $P \\ge MC$ ועוצרים ביחידה שאחרי היחידה הראשונה שבה $P < MC$",
+            "מייצרים כל עוד $P \\ge AC$ ועוצרים ביחידה שלפני היחידה הראשונה שבה $P < AC$",
+            "מייצרים כל עוד $P \\le MC$ ועוצרים ביחידה שלפני היחידה הראשונה שבה $P > MC$"
+          ],
+          "note": "הכלל לרווח מקסימלי · כל עוד $P \\ge MC$ היחידה אינה מקטינה את הרווח · רווח חיובי אינו מספיק: ייתכן שהוא כבר התחיל לרדת."
+        }
+      },
+      {
+        "word": "Choisir la quantité qui rend le profit maximal, au prix du marché",
+        "translation": "מטרת היצרן בתחרות משוכללת",
+        "note": "But du producteur : le profit maximal · En concurrence parfaite, le prix est donné : il ne décide que de la quantité · Une recette maximale ne garantit pas un profit maximal, car le coût total peut être très élevé.",
+        "distractors": [
+          "Choisir le prix qui rend le profit maximal, pour sa quantité",
+          "Choisir la quantité qui rend la recette maximale, au prix du marché",
+          "Choisir la quantité qui rend le coût moyen minimal, au prix du marché"
+        ],
+        "he": {
+          "word": "לבחור את הכמות שמביאה לרווח מקסימלי במחיר השוק",
+          "distractors": [
+            "לבחור את המחיר שמביא לרווח מקסימלי בכמות שלו",
+            "לבחור את הכמות שמביאה לפדיון מקסימלי במחיר השוק",
+            "לבחור את הכמות שמביאה לעלות ממוצעת מינימלית במחיר השוק"
+          ],
+          "note": "בתחרות משוכללת המחיר נתון ליצרן והוא מחליט רק על הכמות · פדיון מקסימלי אינו מבטיח רווח מקסימלי כי ייתכן שגם העלות הכוללת גבוהה מאוד."
+        }
+      },
+      {
+        "word": "Le coût total de production pour chaque quantité de X",
+        "translation": "הפונקציה $TC(x)$",
+        "note": "Fonction de coût (פונקציית העלות) : $TC$ veut dire Total Cost · Elle dépend de la quantité produite, pas du prix de vente.",
+        "distractors": [
+          "Le coût total de production pour chaque prix du bien X",
+          "Le coût de la dernière unité pour chaque quantité de X",
+          "Le coût moyen d'une unité pour chaque quantité de X"
+        ],
+        "he": {
+          "word": "העלות הכוללת של הייצור בכל כמות של X",
+          "distractors": [
+            "העלות הכוללת של הייצור בכל מחיר של X",
+            "העלות של היחידה האחרונה בכל כמות של X",
+            "העלות הממוצעת של יחידה בכל כמות של X"
+          ],
+          "note": "זו פונקציית העלות: $TC$ פירושו Total Cost · היא תלויה בכמות המיוצרת ולא במחיר המכירה.",
+          "translation": "הפונקציה $TC(x)$"
+        }
+      },
+      {
+        "word": "Ce que la dernière unité produite ajoute au coût total",
+        "translation": "עלות שולית (MC)",
+        "note": "Coût marginal : le coût de la DERNIÈRE unité seulement · Si 3 unités coûtent 30 ₪ et 4 unités 44 ₪, la 4e coûte 14 ₪, alors que le coût moyen est de 11 ₪.",
+        "distractors": [
+          "Ce que la dernière unité produite ajoute au coût moyen",
+          "Ce que chaque unité produite coûte en moyenne",
+          "Ce que la dernière unité vendue ajoute à la recette totale"
+        ],
+        "he": {
+          "word": "התוספת של היחידה האחרונה לעלות הכוללת",
+          "distractors": [
+            "התוספת של היחידה האחרונה לעלות הממוצעת",
+            "העלות של כל יחידה מיוצרת בממוצע",
+            "התוספת של היחידה האחרונה לפדיון הכולל"
+          ],
+          "note": "העלות של היחידה האחרונה בלבד · אם 3 יחידות עולות 30 ₪ ו-4 יחידות עולות 44 ₪ אז היחידה ה-4 עולה 14 ₪ ואילו העלות הממוצעת היא 11 ₪."
+        }
+      },
+      {
+        "word": "[[fig:marches-croissantes]]",
+        "translation": "Un producteur ne fabrique que des unités entières. Les עלויות כוללות de 1, 2, 3 et 4 unités sont 5, 15, 30 et 50 ₪. Quelle est sa courbe d'offre (עקומת היצע) ?",
+        "note": "Offre en escalier : une marche par unité, à la hauteur de son $MC$ · Ici les coûts marginaux sont 5, 10, 15 et 20 ₪ : chaque marche est plus haute que la précédente.",
+        "distractors": [
+          "[[fig:marches-decroissantes]]",
+          "[[fig:marches-plates]]",
+          "[[fig:marches-desordre]]"
+        ],
+        "he": {
+          "translation": "יצרן מייצר רק יחידות שלמות. העלויות הכוללות של 1, 2, 3 ו-4 יחידות הן 5, 15, 30 ו-50 ₪. מהי עקומת ההיצע שלו?",
+          "note": "ההיצע בנוי מדרגות: מדרגה לכל יחידה בגובה ה-$MC$ שלה · כאן העלויות השוליות הן 5, 10, 15 ו-20 ₪ ולכן כל מדרגה גבוהה מהקודמת."
+        }
+      },
+      {
+        "word": "[[fig:offre]]",
+        "translation": "Un exercice ne donne aucun tableau de coûts. Quelle forme donnes-tu à l'offre (היצע) du producteur ?",
+        "note": "Sans tableau, on suppose une offre croissante et continue, sans marches · Plus le prix est haut, plus il est rentable de produire des unités dont le $MC$ est élevé.",
+        "distractors": [
+          "[[fig:offre-decroissante]]",
+          "[[fig:offre-verticale]]",
+          "[[fig:offre-horizontale]]"
+        ],
+        "he": {
+          "translation": "בתרגיל אין טבלת עלויות. איזו צורה נותנים לעקומת ההיצע של היצרן?",
+          "note": "בלי טבלה מניחים היצע עולה ורציף ללא מדרגות · ככל שהמחיר גבוה יותר כדאי לייצר גם יחידות שה-$MC$ שלהן גבוה."
+        }
+      },
+      {
+        "word": "[[fig:aire-rectangle]]",
+        "translation": "Au prix $P$, un producteur choisit la quantité de profit maximal. Quelle aire représente son פדיון ?",
+        "note": "Recette : un rectangle de hauteur $P$ et de largeur $X$, donc $P \\cdot X$ · Il contient à la fois le coût total (sous $S$) et le profit (au-dessus de $S$).",
+        "distractors": [
+          "[[fig:aire-sous-s]]",
+          "[[fig:aire-entre-p-s]]",
+          "[[fig:aire-apres-x]]"
+        ],
+        "he": {
+          "translation": "במחיר $P$ היצרן בוחר את הכמות שבה הרווח מקסימלי. איזה שטח מייצג את הפדיון?",
+          "note": "מלבן שגובהו $P$ ורוחבו $X$ ולכן $P \\cdot X$ · הוא כולל גם את העלות הכוללת (מתחת ל-$S$) וגם את הרווח (מעל $S$)."
+        }
+      },
+      {
+        "word": "[[fig:aire-sous-s]]",
+        "translation": "Au prix $P$, un producteur choisit la quantité de profit maximal. Quelle aire représente sa עלות כוללת ?",
+        "note": "Coût total : l'aire sous $S$ jusqu'à la quantité produite · $S$ est la courbe de $MC$, et additionner les $MC$ de toutes les unités donne $TC$.",
+        "distractors": [
+          "[[fig:aire-rectangle]]",
+          "[[fig:aire-entre-p-s]]",
+          "[[fig:aire-apres-x]]"
+        ],
+        "he": {
+          "translation": "במחיר $P$ היצרן בוחר את הכמות שבה הרווח מקסימלי. איזה שטח מייצג את העלות הכוללת?",
+          "note": "השטח שמתחת ל-$S$ עד הכמות המיוצרת · $S$ היא עקומת $MC$ וסכום ה-$MC$ של כל היחידות הוא $TC$."
+        }
+      },
+      {
+        "word": "[[fig:aire-entre-p-s]]",
+        "translation": "Au prix $P$, un producteur choisit la quantité de profit maximal. Quelle aire représente son רווח ?",
+        "note": "Profit : l'aire entre la ligne du prix et $S$ · C'est la recette (le rectangle) moins le coût total (l'aire sous $S$) · Après le croisement, chaque unité de plus ferait baisser le profit.",
+        "distractors": [
+          "[[fig:aire-rectangle]]",
+          "[[fig:aire-sous-s]]",
+          "[[fig:aire-apres-x]]"
+        ],
+        "he": {
+          "translation": "במחיר $P$ היצרן בוחר את הכמות שבה הרווח מקסימלי. איזה שטח מייצג את הרווח?",
+          "note": "השטח שבין קו המחיר לעקומת $S$ · זהו הפדיון (המלבן) פחות העלות הכוללת (השטח מתחת ל-$S$) · אחרי נקודת החיתוך כל יחידה נוספת מקטינה את הרווח."
+        }
+      },
+      {
+        "word": "[[fig:s-le-long]]",
+        "translation": "שינוי בכמות המוצעת",
+        "note": "Changement de la quantité offerte : seul le prix du bien a changé, on se déplace SUR la courbe $S$, de A à B · Si toute la courbe bouge, c'est un changement de l'offre (שינוי בהיצע).",
+        "distractors": [
+          "[[fig:s-deplacee]]",
+          "[[fig:d-le-long]]",
+          "[[fig:d-deplacee]]"
+        ],
+        "he": {
+          "note": "רק מחיר המוצר השתנה ולכן נעים על פני עקומת $S$ מ-A ל-B · אם כל העקומה זזה זהו שינוי בהיצע."
+        }
+      },
+      {
+        "word": "[[fig:s-deplacee]]",
+        "translation": "Le prix d'un גורם ייצור baisse et le prix du bien X ne change pas. Quel graphique montre l'effet sur ce que le producteur offre de X ?",
+        "note": "Changement de l'offre (שינוי בהיצע) : produire coûte moins cher, donc à chaque prix le producteur offre plus et toute la courbe $S$ va à droite · Si une machine devient plus chère, $S$ va à gauche.",
+        "distractors": [
+          "[[fig:s-le-long]]",
+          "[[fig:d-le-long]]",
+          "[[fig:d-deplacee]]"
+        ],
+        "he": {
+          "translation": "מחיר של גורם ייצור יורד ומחיר המוצר X לא משתנה. איזה גרף מראה את ההשפעה על מה שהיצרן מציע מ-X?",
+          "note": "זהו שינוי בהיצע: הייצור זול יותר ולכן בכל מחיר היצרן מציע יותר וכל עקומת $S$ זזה ימינה · אם מחיר המכונה עולה $S$ זזה שמאלה."
+        }
+      },
+      {
+        "word": "Il offre plus à chaque prix : toute la courbe $S$ va à droite",
+        "translation": "Un producteur améliore sa technologie (שיפור טכנולוגי). Que devient son offre ?",
+        "note": "L'offre augmente · Une meilleure technologie fait baisser le coût de chaque unité, donc $MC$, qui est la courbe d'offre · Un recul technologique déplace $S$ à gauche.",
+        "distractors": [
+          "Il offre moins à chaque prix : toute la courbe $S$ va à gauche",
+          "Il offre plus car le prix monte : il avance sur la courbe $S$",
+          "Il offre autant à chaque prix : la courbe $S$ reste en place"
+        ],
+        "he": {
+          "translation": "אצל יצרן חל שיפור טכנולוגי. מה קורה להיצע שלו?",
+          "word": "הוא מציע יותר בכל מחיר: כל עקומת $S$ זזה ימינה",
+          "distractors": [
+            "הוא מציע פחות בכל מחיר: כל עקומת $S$ זזה שמאלה",
+            "הוא מציע יותר כי המחיר עולה: הוא נע על פני עקומת $S$",
+            "הוא מציע אותה כמות בכל מחיר: עקומת $S$ נשארת במקומה"
+          ],
+          "note": "ההיצע גדל · טכנולוגיה טובה יותר מוזילה כל יחידה ולכן מורידה את $MC$ שהיא עקומת ההיצע · נסיגה טכנולוגית מזיזה את $S$ שמאלה."
+        }
+      },
+      {
+        "word": "De plus de 60 ₪",
+        "translation": "L'offre est croissante et continue. À 50 ₪, un producteur fabrique 20 unités. Le prix monte de 3 ₪ et il adapte sa quantité. De combien monte son רווח ?",
+        "note": "Sur les 20 unités de départ, il gagne déjà $3 \\cdot 20 = 60$ de plus · En plus, il produit de nouvelles unités dont le $MC$ est sous le nouveau prix : elles ajoutent du profit.",
+        "distractors": [
+          "De moins de 60 ₪",
+          "De 60 ₪ exactement",
+          "De 3 ₪ exactement"
+        ],
+        "he": {
+          "translation": "ההיצע עולה ורציף. במחיר 50 ₪ יצרן מייצר 20 יחידות. המחיר עולה ב-3 ₪ והוא מתאים את הכמות. בכמה עולה הרווח שלו?",
+          "word": "ביותר מ-60 ₪",
+          "distractors": [
+            "בפחות מ-60 ₪",
+            "ב-60 ₪ בדיוק",
+            "ב-3 ₪ בדיוק"
+          ],
+          "note": "על 20 היחידות המקוריות הוא מרוויח עוד $3 \\cdot 20 = 60$ · בנוסף הוא מייצר יחידות חדשות שה-$MC$ שלהן נמוך מהמחיר החדש והן מוסיפות רווח."
+        }
+      },
+      {
+        "word": "3 unités",
+        "translation": "Les עלויות שוליות des unités 1 à 5 sont 12, 18, 25, 33 et 42 ₪. Le prix est 30 ₪. Combien d'unités faut-il produire ?",
+        "note": "$MC(3) = 25 \\le 30$ mais $MC(4) = 33 > 30$ : la 4e unité ferait baisser le profit de 3 ₪ · Comparer le prix au coût moyen mènerait à tort à 5 unités, car $AC(5) = 26$.",
+        "distractors": [
+          "4 unités",
+          "5 unités",
+          "2 unités"
+        ],
+        "he": {
+          "translation": "העלויות השוליות של היחידות 1 עד 5 הן 12, 18, 25, 33 ו-42 ₪. המחיר הוא 30 ₪. כמה יחידות כדאי לייצר?",
+          "word": "3 יחידות",
+          "distractors": [
+            "4 יחידות",
+            "5 יחידות",
+            "2 יחידות"
+          ],
+          "note": "$MC(3) = 25 \\le 30$ אבל $MC(4) = 33 > 30$: היחידה ה-4 תקטין את הרווח ב-3 ₪ · השוואה של המחיר לעלות הממוצעת תוביל בטעות ל-5 יחידות כי $AC(5) = 26$."
+        }
+      },
+      {
+        "word": "24 ₪",
+        "translation": "Les עלויות שוליות des unités 1 à 5 sont 6, 10, 14, 22 et 30 ₪. Le profit maximal est 44 ₪, avec 4 unités. Quel est le prix ?",
+        "note": "$TC(4) = 6 + 10 + 14 + 22 = 52$ · $44 = 4P - 52$, donc $P = 24$ · Vérifie : 24 est bien entre $MC(4) = 22$ et $MC(5) = 30$ · 13 ₪ est seulement le coût moyen.",
+        "distractors": [
+          "22 ₪",
+          "33 ₪",
+          "13 ₪"
+        ],
+        "he": {
+          "translation": "העלויות השוליות של היחידות 1 עד 5 הן 6, 10, 14, 22 ו-30 ₪. הרווח המקסימלי הוא 44 ₪ בייצור 4 יחידות. מהו המחיר?",
+          "note": "$TC(4) = 6 + 10 + 14 + 22 = 52$ · $44 = 4P - 52$ ולכן $P = 24$ · בדיקה: 24 נמצא בין $MC(4) = 22$ ל-$MC(5) = 30$ · 13 ₪ היא רק העלות הממוצעת."
+        }
+      },
+      {
+        "word": "40 ₪",
+        "translation": "La עלות ממוצעת de 9 unités est 20 ₪. Celle de 10 unités est 22 ₪. Quelle est la עלות שולית de la 10e unité ?",
+        "note": "$TC(9) = 20 \\cdot 9 = 180$ et $TC(10) = 22 \\cdot 10 = 220$, donc $MC(10) = 220 - 180 = 40$ · Passe toujours par les coûts totaux : on ne soustrait pas des moyennes.",
+        "distractors": [
+          "20 ₪",
+          "22 ₪",
+          "42 ₪"
+        ],
+        "he": {
+          "translation": "העלות הממוצעת של 9 יחידות היא 20 ₪. העלות הממוצעת של 10 יחידות היא 22 ₪. מהי העלות השולית של היחידה ה-10?",
+          "note": "$TC(9) = 20 \\cdot 9 = 180$ וגם $TC(10) = 22 \\cdot 10 = 220$ ולכן $MC(10) = 220 - 180 = 40$ · תמיד עוברים דרך העלויות הכוללות ולא מחסרים ממוצעים."
+        }
+      },
+      {
+        "word": "Elle est de plus de 40 ₪",
+        "translation": "L'offre (היצע) d'un producteur est croissante. Le point de 8 unités et 40 ₪ se trouve SOUS la courbe. Que sait-on de la עלות שולית de la 8e unité ?",
+        "note": "La courbe d'offre est la courbe de $MC$ · Pour 8 unités, elle passe au-dessus du point, donc $MC(8) > 40$ · À 40 ₪, le producteur fabrique moins de 8 unités.",
+        "distractors": [
+          "Elle est de moins de 40 ₪",
+          "Elle est de 40 ₪ exactement",
+          "On ne peut pas la comparer à 40 ₪"
+        ],
+        "he": {
+          "translation": "עקומת ההיצע של יצרן עולה. הנקודה של 8 יחידות ו-40 ₪ נמצאת מתחת לעקומה. מה ידוע על העלות השולית של היחידה ה-8?",
+          "word": "היא גבוהה מ-40 ₪",
+          "distractors": [
+            "היא נמוכה מ-40 ₪",
+            "היא שווה בדיוק ל-40 ₪",
+            "אי אפשר להשוות אותה ל-40 ₪"
+          ],
+          "note": "עקומת ההיצע היא עקומת $MC$ · בכמות של 8 יחידות העקומה עוברת מעל הנקודה ולכן $MC(8) > 40$ · במחיר 40 ₪ היצרן מייצר פחות מ-8 יחידות."
+        }
+      },
+      {
+        "word": "Il monte de 8 ₪",
+        "translation": "Le prix est 70 ₪. La עלות שולית de la 31e unité est 78 ₪. Le producteur passe de 31 à 30 unités. Que devient son רווח ?",
+        "note": "La 31e unité avait un profit marginal de $70 - 78 = -8$ · En y renonçant, il perd 70 ₪ de recette mais économise 78 ₪ de coût.",
+        "distractors": [
+          "Il baisse de 8 ₪",
+          "Il baisse de 70 ₪",
+          "Il monte de 78 ₪"
+        ],
+        "he": {
+          "translation": "המחיר הוא 70 ₪. העלות השולית של היחידה ה-31 היא 78 ₪. היצרן עובר מ-31 ל-30 יחידות. מה קורה לרווח שלו?",
+          "word": "הוא עולה ב-8 ₪",
+          "distractors": [
+            "הוא יורד ב-8 ₪",
+            "הוא יורד ב-70 ₪",
+            "הוא עולה ב-78 ₪"
+          ],
+          "note": "הרווח השולי של היחידה ה-31 היה $70 - 78 = -8$ · כשמוותרים עליה מפסידים 70 ₪ פדיון אבל חוסכים 78 ₪ עלות."
+        }
+      },
+      {
+        "word": "De moins de 90 ₪",
+        "translation": "L'offre est croissante et continue. À 80 ₪, un producteur fabrique 15 unités. Le prix baisse de 6 ₪ et il adapte sa quantité. De combien baisse son רווח ?",
+        "note": "S'il gardait 15 unités, il perdrait $6 \\cdot 15 = 90$ · Il fait mieux : il arrête les unités dont le $MC$ dépasse le nouveau prix, donc il perd moins.",
+        "distractors": [
+          "De plus de 90 ₪",
+          "De 90 ₪ exactement",
+          "De 480 ₪ exactement"
+        ],
+        "he": {
+          "translation": "ההיצע עולה ורציף. במחיר 80 ₪ יצרן מייצר 15 יחידות. המחיר יורד ב-6 ₪ והוא מתאים את הכמות. בכמה יורד הרווח שלו?",
+          "word": "בפחות מ-90 ₪",
+          "distractors": [
+            "ביותר מ-90 ₪",
+            "ב-90 ₪ בדיוק",
+            "ב-480 ₪ בדיוק"
+          ],
+          "note": "אם היה נשאר ב-15 יחידות היה מפסיד $6 \\cdot 15 = 90$ · הוא מוותר על היחידות שה-$MC$ שלהן גבוה מהמחיר החדש ולכן מפסיד פחות."
+        }
+      },
+      {
+        "word": "3 et 4 unités, à égalité",
+        "translation": "Les עלויות שוליות des unités 1 à 5 sont 9, 14, 20, 26 et 35 ₪. Le prix est 26 ₪. Quelles quantités donnent le profit le plus haut ?",
+        "note": "$MC(4) = 26$ est égal au prix : la 4e unité n'ajoute rien et n'enlève rien · Profit avec 3 unités : $26 \\cdot 3 - 43 = 35$, avec 4 unités : $26 \\cdot 4 - 69 = 35$.",
+        "distractors": [
+          "4 et 5 unités, à égalité",
+          "2 et 3 unités, à égalité",
+          "1 et 2 unités, à égalité"
+        ],
+        "he": {
+          "translation": "העלויות השוליות של היחידות 1 עד 5 הן 9, 14, 20, 26 ו-35 ₪. המחיר הוא 26 ₪. אילו כמויות נותנות את הרווח הגבוה ביותר?",
+          "word": "3 ו-4 יחידות במידה שווה",
+          "distractors": [
+            "4 ו-5 יחידות במידה שווה",
+            "2 ו-3 יחידות במידה שווה",
+            "1 ו-2 יחידות במידה שווה"
+          ],
+          "note": "$MC(4) = 26$ שווה למחיר: היחידה ה-4 לא מוסיפה לרווח ולא מקטינה אותו · הרווח ב-3 יחידות: $26 \\cdot 3 - 43 = 35$ וב-4 יחידות: $26 \\cdot 4 - 69 = 35$."
         }
       }
     ]
@@ -8731,22 +9728,34 @@
     "exam": null,
     "section": "vocabulary",
     "course": "Micro-économie",
+    "termFirst": true,
     "he": {
-      "title": "מיקרו — עקומת הביקוש והצרכן",
+      "title": "מיקרו — הצרכן והביקוש",
       "course": "מבוא לכלכלה מיקרו",
       "language": "עברית / עברית"
     },
     "terms": [
       {
-        "word": "עקומת הביקוש",
-        "translation": "Courbe de demande : décroissante, $X = f(P_X)$ [[fig:demande]]",
-        "note": "D · relation inverse entre le prix et la quantité demandée",
+        "word": "La quantité de produit que le consommateur demande, à chaque prix",
+        "translation": "עקומת הביקוש",
+        "note": "La courbe de demande, notée $D$ · On fait varier le prix du produit et on garde le reste fixe : revenu, goûts, prix des autres biens",
+        "distractors": [
+          "La quantité de produit que le consommateur demande, à chaque revenu",
+          "La quantité de produit que le producteur propose, à chaque prix",
+          "La part du revenu que le consommateur dépense, à chaque quantité"
+        ],
         "he": {
-          "translation": "עקומה היורדת משמאל לימין ומתארת את הקשר ההפוך בין הכמות המבוקשת ממוצר לבין מחירו, $X = f(P_X)$ [[fig:demande]]",
-          "note": "מסומנת באות D · שינוי במחיר המוצר גורם לתנועה על העקומה"
+          "word": "הכמות שהצרכן מבקש מהמוצר בכל מחיר",
+          "distractors": [
+            "הכמות שהצרכן מבקש מהמוצר בכל רמת הכנסה",
+            "הכמות שהיצרן מציע מהמוצר בכל מחיר",
+            "חלק ההכנסה שהצרכן מוציא בכל כמות"
+          ],
+          "note": "מסומנת באות $D$ · משנים את מחיר המוצר ומשאירים קבועים את כל השאר: הכנסה, טעמים ומחירי מוצרים אחרים"
         }
       },
       {
+        "retired": true,
         "word": "עקומת אנגל",
         "translation": "Courbe d'Engel : relie la quantité demandée au revenu [[fig:engel]]",
         "note": "Croissante : bien normal · verticale : bien neutre · décroissante : bien inférieur",
@@ -8756,30 +9765,64 @@
         }
       },
       {
-        "word": "מוצר נורמאלי",
-        "translation": "Bien normal : le revenu monte, la demande monte",
+        "word": "Quand le revenu monte, sa demande monte",
+        "translation": "מוצר נורמלי",
+        "note": "Bien normal · Le revenu et la demande vont dans le même sens : si le revenu baisse, la demande baisse aussi",
+        "distractors": [
+          "Quand le revenu monte, sa demande baisse",
+          "Quand le revenu monte, sa demande ne change pas",
+          "Quand son prix monte, sa demande monte"
+        ],
         "he": {
-          "translation": "מוצר שככל שהכנסת הצרכן עולה הביקוש אליו עולה, וגמישות ההכנסה שלו חיובית",
-          "note": "דוגמה מהקורס: חצילים, בגדים או תותים"
+          "word": "כשההכנסה עולה הביקוש אליו עולה",
+          "distractors": [
+            "כשההכנסה עולה הביקוש אליו יורד",
+            "כשההכנסה עולה הביקוש אליו לא משתנה",
+            "כשמחירו עולה הביקוש אליו עולה"
+          ],
+          "note": "כיוון השינוי בביקוש זהה לכיוון השינוי בהכנסה · אם ההכנסה יורדת גם הביקוש יורד"
         }
       },
       {
-        "word": "מוצר ניטראלי",
-        "translation": "Bien neutre : le revenu monte, la demande ne change pas",
+        "word": "Quand le revenu change, sa demande ne bouge pas",
+        "translation": "מוצר ניטרלי",
+        "note": "Bien neutre · Neutre par rapport au revenu, pas au prix : si son prix change, la quantité demandée change",
+        "distractors": [
+          "Quand son prix change, la quantité demandée ne bouge pas",
+          "Quand le revenu change, sa demande change en sens inverse",
+          "Quand le revenu change, sa demande change dans le même sens"
+        ],
         "he": {
-          "translation": "מוצר שהביקוש אליו אינו מושפע משינוי בהכנסת הצרכן, וגמישות ההכנסה שלו שווה לאפס",
-          "note": "עקומת אנגל שלו היא קו ישר אנכי"
+          "word": "כשההכנסה משתנה הביקוש אליו לא משתנה",
+          "distractors": [
+            "כשמחירו משתנה הכמות המבוקשת לא משתנה",
+            "כשההכנסה משתנה הביקוש אליו משתנה בכיוון ההפוך",
+            "כשההכנסה משתנה הביקוש אליו משתנה באותו כיוון"
+          ],
+          "note": "ניטרלי ביחס להכנסה ולא ביחס למחיר · אם מחירו משתנה הכמות המבוקשת משתנה"
         }
       },
       {
-        "word": "מוצר נחות",
-        "translation": "Bien inférieur : le revenu monte, la demande baisse",
+        "word": "Quand le revenu baisse, sa demande monte",
+        "translation": "מוצר נחות",
+        "note": "Bien inférieur · Le revenu et la demande vont en sens inverse : avec plus de revenu, on en demande moins · « Inférieur » ne veut pas dire de mauvaise qualité",
+        "distractors": [
+          "Quand le revenu baisse, sa demande baisse",
+          "Quand le revenu baisse, sa demande ne change pas",
+          "Quand son prix baisse, sa demande baisse"
+        ],
         "he": {
-          "translation": "מוצר שככל שהכנסת הצרכן גדלה הביקוש אליו קטן, וגמישות ההכנסה שלו שלילית",
-          "note": "מקרה קיצון נדיר של מוצר נחות הוא מוצר גיפן"
+          "word": "כשההכנסה יורדת הביקוש אליו עולה",
+          "distractors": [
+            "כשההכנסה יורדת הביקוש אליו יורד",
+            "כשההכנסה יורדת הביקוש אליו לא משתנה",
+            "כשמחירו יורד הביקוש אליו יורד"
+          ],
+          "note": "ההכנסה והביקוש משתנים בכיוונים הפוכים: כשההכנסה עולה מבקשים ממנו פחות · נחות לא אומר שהמוצר באיכות ירודה"
         }
       },
       {
+        "retired": true,
         "word": "מוצר גיפן",
         "translation": "Bien de Giffen : bien inférieur où l'effet revenu domine l'effet de substitution ($P \\downarrow \\Rightarrow X \\downarrow$)",
         "note": "Hors programme du cours",
@@ -8789,6 +9832,7 @@
         }
       },
       {
+        "retired": true,
         "word": "השפעת התחלופה",
         "translation": "Effet de substitution",
         "note": "Hors programme du cours · Avec l'effet de revenu, il décompose l'effet d'une variation de prix",
@@ -8798,6 +9842,7 @@
         }
       },
       {
+        "retired": true,
         "word": "השפעת ההכנסה",
         "translation": "Effet de revenu",
         "note": "Hors programme du cours · Avec l'effet de substitution, il décompose l'effet d'une variation de prix",
@@ -8807,22 +9852,45 @@
         }
       },
       {
-        "word": "מוצר תחליפי",
-        "translation": "Bien substitut : $P_Y$ monte, la demande de $X$ monte",
+        "word": "Quand $P_Y$ monte, la demande de $X$ monte",
+        "translation": "מוצרים תחליפיים",
+        "note": "Biens substituts : l'un remplace l'autre · $Y$ devient plus cher, on en achète moins et on se tourne vers $X$ · La courbe de $X$ se déplace à droite",
+        "distractors": [
+          "Quand $P_Y$ monte, la demande de $X$ baisse",
+          "Quand $P_Y$ monte, la demande de $X$ ne change pas",
+          "Quand $P_X$ monte, la demande de $X$ monte"
+        ],
         "he": {
-          "translation": "מוצר שכאשר מחיר המוצר האחר $P_Y$ עולה, הביקוש והצריכה ממוצר $X$ גדלים",
-          "note": "הגמישות הצולבת חיובית · דוגמה מהקורס: תפוחים ואגסים או קפה ותה"
+          "word": "כש-$P_Y$ עולה הביקוש ל-$X$ עולה",
+          "distractors": [
+            "כש-$P_Y$ עולה הביקוש ל-$X$ יורד",
+            "כש-$P_Y$ עולה הביקוש ל-$X$ לא משתנה",
+            "כש-$P_X$ עולה הביקוש ל-$X$ עולה"
+          ],
+          "note": "מוצר אחד בא במקום האחר · $Y$ מתייקר ולכן קונים ממנו פחות ועוברים ל-$X$ · עקומת הביקוש ל-$X$ זזה ימינה"
         }
       },
       {
-        "word": "מוצר משלים",
-        "translation": "Bien complémentaire : $P_Y$ monte, la demande de $X$ baisse",
+        "word": "Quand $P_Y$ baisse, la demande de $X$ monte",
+        "translation": "מוצרים משלימים",
+        "note": "Biens complémentaires : on les consomme ensemble · $Y$ devient moins cher, on en achète plus, et il faut plus de $X$ avec · Si $P_Y$ monte, c'est l'inverse",
+        "distractors": [
+          "Quand $P_Y$ baisse, la demande de $X$ baisse",
+          "Quand $P_Y$ baisse, la demande de $X$ ne change pas",
+          "Quand $P_X$ baisse, la demande de $X$ baisse"
+        ],
         "he": {
-          "translation": "מוצר שכאשר מחיר המוצר האחר $P_Y$ עולה, הביקוש והצריכה ממוצר $X$ קטנים",
-          "note": "הגמישות הצולבת שלילית · דוגמה מהקורס: קפה וחלב או אבטיח וגבינה בולגרית"
+          "word": "כש-$P_Y$ יורד הביקוש ל-$X$ עולה",
+          "distractors": [
+            "כש-$P_Y$ יורד הביקוש ל-$X$ יורד",
+            "כש-$P_Y$ יורד הביקוש ל-$X$ לא משתנה",
+            "כש-$P_X$ יורד הביקוש ל-$X$ יורד"
+          ],
+          "note": "צורכים אותם יחד · $Y$ מוזל ולכן קונים ממנו יותר וצריך איתו יותר $X$ · אם $P_Y$ עולה קורה ההפך"
         }
       },
       {
+        "retired": true,
         "word": "מוצר בלתי-תלוי",
         "translation": "Bien indépendant : $P_Y$ monte, la demande de $X$ ne change pas ($\\eta_{X,P_y} = 0$)",
         "note": "Le terme hébreu n'est pas dans le cours, qui écrit seulement $\\eta_{X,P_y} = 0$",
@@ -8832,71 +9900,351 @@
         }
       },
       {
-        "word": "ביקוש מצרפי",
-        "translation": "Demande agrégée : $Q = q_1 + q_2$, somme horizontale à chaque prix",
-        "note": "Hors programme du cours · En tenant compte des prix seuils",
+        "word": "La quantité demandée par tous les consommateurs du marché, à chaque prix",
+        "translation": "ביקוש מצרפי",
+        "note": "Demande agrégée · À un même prix, on additionne les quantités : $X = X_1 + X_2$ · On n'additionne jamais les prix",
+        "distractors": [
+          "La quantité demandée par un consommateur moyen du marché, à chaque prix",
+          "La quantité offerte par tous les producteurs du marché, à chaque prix",
+          "La somme des prix payés par les consommateurs du marché, à chaque quantité"
+        ],
         "he": {
-          "translation": "סכום אופקי של הכמויות המבוקשות בכל מחיר: $Q = q_1 + q_2$",
-          "note": "מחוץ לחומר הקורס · תוך התחשבות במחירי הסף"
+          "word": "הכמות שמבקשים כלל הצרכנים בשוק בכל מחיר",
+          "distractors": [
+            "הכמות שמבקש צרכן ממוצע בשוק בכל מחיר",
+            "הכמות שמציעים כלל היצרנים בשוק בכל מחיר",
+            "סכום המחירים שמשלמים הצרכנים בשוק בכל כמות"
+          ],
+          "note": "באותו מחיר מחברים את הכמויות: $X = X_1 + X_2$ · אף פעם לא מחברים את המחירים"
         }
       },
       {
-        "word": "היצע מצרפי",
-        "translation": "Offre agrégée : $Q = q_1 + q_2$, somme horizontale à chaque prix",
-        "note": "Hors programme du cours · En tenant compte des prix seuils",
+        "word": "La quantité offerte par tous les producteurs du marché, à chaque prix",
+        "translation": "היצע מצרפי",
+        "note": "Offre agrégée · À un même prix, on additionne les quantités de chaque producteur · Même méthode que pour la demande agrégée (ביקוש מצרפי)",
+        "distractors": [
+          "La quantité offerte par le plus gros producteur du marché, à chaque prix",
+          "La quantité demandée par tous les consommateurs du marché, à chaque prix",
+          "La somme des prix reçus par les producteurs du marché, à chaque quantité"
+        ],
         "he": {
-          "translation": "סכום אופקי של הכמויות המוצעות בכל מחיר: $Q = q_1 + q_2$",
-          "note": "מחוץ לחומר הקורס · תוך התחשבות במחירי הסף"
+          "word": "הכמות שמציעים כלל היצרנים בשוק בכל מחיר",
+          "distractors": [
+            "הכמות שמציע היצרן הגדול בשוק בכל מחיר",
+            "הכמות שמבקשים כלל הצרכנים בשוק בכל מחיר",
+            "סכום המחירים שמקבלים היצרנים בשוק בכל כמות"
+          ],
+          "note": "באותו מחיר מחברים את הכמויות של כל היצרנים · אותה שיטה כמו בביקוש מצרפי"
+        }
+      },
+      {
+        "word": "[[fig:demande]]",
+        "translation": "Quelle est la forme habituelle de la courbe de demande (עקומת הביקוש) ?",
+        "note": "Elle descend de gauche à droite · Quand le prix baisse, la quantité demandée augmente · La courbe qui monte est celle de l'offre (היצע)",
+        "distractors": [
+          "[[fig:demande-croissante]]",
+          "[[fig:demande-verticale]]",
+          "[[fig:demande-horizontale]]"
+        ],
+        "he": {
+          "translation": "מהי הצורה הרגילה של עקומת הביקוש?",
+          "note": "היא יורדת משמאל לימין · כשהמחיר יורד הכמות המבוקשת עולה · העקומה שעולה היא עקומת ההיצע"
+        }
+      },
+      {
+        "word": "Il négocie le prix des produits",
+        "translation": "Laquelle de ces phrases n'est PAS une hypothèse (הנחה) sur le consommateur en concurrence parfaite (תחרות משוכללת) ?",
+        "note": "Les prix sont donnés : le consommateur ne peut pas les changer · Les 3 autres phrases sont bien des hypothèses · Il choisit seulement les quantités",
+        "distractors": [
+          "Il dépense un revenu donné",
+          "Il achète plusieurs produits",
+          "Il a ses propres préférences"
+        ],
+        "he": {
+          "translation": "איזה משפט אינו הנחה לגבי הצרכן בתחרות משוכללת?",
+          "word": "הוא מתמקח על מחירי המוצרים",
+          "distractors": [
+            "הוא מוציא הכנסה נתונה על מוצרים",
+            "הוא קונה מספר מוצרים שונים",
+            "יש לו טעמים והעדפות משלו"
+          ],
+          "note": "מחירי המוצרים נתונים לצרכן והוא לא יכול לשנות אותם · 3 המשפטים האחרים הם אכן הנחות · הוא בוחר רק את הכמויות"
+        }
+      },
+      {
+        "word": "[[fig:d-le-long]]",
+        "translation": "Le prix $P_X$ baisse et rien d'autre ne change. Quel graphique montre la réaction du consommateur (צרכן) ?",
+        "note": "On passe de A à B sur la même courbe $D$ : la quantité demandée augmente · Le prix du produit lui-même ne déplace jamais sa courbe de demande",
+        "distractors": [
+          "[[fig:d-deplacee]]",
+          "[[fig:s-le-long]]",
+          "[[fig:s-deplacee]]"
+        ],
+        "he": {
+          "translation": "המחיר $P_X$ יורד ושום דבר אחר לא משתנה. איזה גרף מראה את תגובת הצרכן?",
+          "note": "עוברים מ-A ל-B על פני אותה עקומה $D$: הכמות המבוקשת עולה · מחיר המוצר עצמו אף פעם לא מזיז את עקומת הביקוש שלו"
+        }
+      },
+      {
+        "word": "[[fig:d-deplacee]]",
+        "translation": "Le prix ne change pas, mais le consommateur (צרכן) demande maintenant plus de $X$ à chaque prix. Quel graphique le montre ?",
+        "note": "Hausse de la demande (עלייה בביקוש) : toute la courbe passe de $D$ à $D'$, à droite · Glisser de A à B sur $D$ demanderait une baisse du prix",
+        "distractors": [
+          "[[fig:d-le-long]]",
+          "[[fig:s-deplacee]]",
+          "[[fig:s-le-long]]"
+        ],
+        "he": {
+          "translation": "המחיר לא משתנה אבל עכשיו הצרכן מבקש יותר מ-$X$ בכל מחיר. איזה גרף מראה זאת?",
+          "note": "עלייה בביקוש: כל העקומה זזה ימינה מ-$D$ ל-$D'$ · תנועה מ-A ל-B על פני $D$ הייתה דורשת ירידה במחיר"
+        }
+      },
+      {
+        "word": "On bouge sur la courbe, car le prix du produit a changé",
+        "translation": "שינוי בכמות המבוקשת",
+        "note": "Changement de la quantité demandée · À distinguer du changement de la demande (שינוי בביקוש), où toute la courbe se déplace à cause d'autre chose que le prix du produit",
+        "distractors": [
+          "On bouge sur la courbe, car le revenu a changé",
+          "La courbe se déplace, car le prix du produit a changé",
+          "La courbe se déplace, car le revenu a changé"
+        ],
+        "he": {
+          "word": "תנועה על פני העקומה בגלל שינוי במחיר המוצר",
+          "distractors": [
+            "תנועה על פני העקומה בגלל שינוי בהכנסה",
+            "תזוזה של כל העקומה בגלל שינוי במחיר המוצר",
+            "תזוזה של כל העקומה בגלל שינוי בהכנסה"
+          ],
+          "note": "להבדיל משינוי בביקוש: שם כל העקומה זזה בגלל גורם אחר ולא בגלל מחיר המוצר"
+        }
+      },
+      {
+        "word": "À chaque prix, le consommateur demande moins",
+        "translation": "עקומת הביקוש זזה שמאלה",
+        "note": "La courbe de demande se déplace à gauche : la demande baisse (ירידה בביקוש) · À droite, elle monte · Si c'est le prix qui change, la courbe reste en place",
+        "distractors": [
+          "À chaque prix, le consommateur demande plus",
+          "Le prix monte, donc le consommateur demande moins",
+          "Le prix baisse, donc le consommateur demande plus"
+        ],
+        "he": {
+          "word": "בכל מחיר הצרכן מבקש פחות מהמוצר",
+          "distractors": [
+            "בכל מחיר הצרכן מבקש יותר מהמוצר",
+            "המחיר עולה ולכן הצרכן מבקש פחות",
+            "המחיר יורד ולכן הצרכן מבקש יותר"
+          ],
+          "note": "זו ירידה בביקוש · תזוזה ימינה היא עלייה בביקוש · אם המחיר הוא שמשתנה העקומה נשארת במקומה"
+        }
+      },
+      {
+        "word": "Le nombre de consommateurs",
+        "translation": "Quel facteur déplace la demande agrégée (ביקוש מצרפי), mais pas la demande d'un consommateur seul (צרכן בודד) ?",
+        "note": "Plus de consommateurs : la courbe agrégée va à droite et le prix du marché monte · Moins de consommateurs : elle va à gauche et le prix baisse · Revenu, goûts et prix d'un autre bien agissent déjà sur un consommateur seul",
+        "distractors": [
+          "Les goûts des consommateurs",
+          "Le revenu des consommateurs",
+          "Le prix d'un autre produit"
+        ],
+        "he": {
+          "translation": "איזה גורם מזיז את הביקוש המצרפי אבל לא את הביקוש של צרכן בודד?",
+          "word": "שינוי במספר הצרכנים",
+          "distractors": [
+            "שינוי בטעמי הצרכנים",
+            "שינוי בהכנסת הצרכנים",
+            "שינוי במחיר מוצר אחר"
+          ],
+          "note": "יותר צרכנים: העקומה המצרפית זזה ימינה ומחיר השוק עולה · פחות צרכנים: היא זזה שמאלה והמחיר יורד · הכנסה, טעמים ומחיר מוצר אחר משפיעים כבר על צרכן בודד"
+        }
+      },
+      {
+        "word": "De 7 unités",
+        "translation": "Au prix de 10 ₪, Dana demande 3 unités et Yoav 5. Au prix de 6 ₪, Dana en demande 6 et Yoav 9. Ils sont les seuls consommateurs. Le prix passe de 10 à 6 ₪ : de combien augmente la quantité demandée sur le marché ?",
+        "note": "À 10 ₪ : $3 + 5 = 8$ · À 6 ₪ : $6 + 9 = 15$ · Hausse : $15 - 8 = 7$ · 15 est le nouveau total, pas la hausse",
+        "distractors": [
+          "De 4 unités",
+          "De 3 unités",
+          "De 15 unités"
+        ],
+        "he": {
+          "translation": "במחיר 10 ₪ דנה מבקשת 3 יחידות ויואב 5. במחיר 6 ₪ דנה מבקשת 6 ויואב 9. הם הצרכנים היחידים. המחיר יורד מ-10 ל-6 ₪: בכמה עולה הכמות המבוקשת בשוק?",
+          "word": "ב-7 יחידות",
+          "distractors": [
+            "ב-4 יחידות",
+            "ב-3 יחידות",
+            "ב-15 יחידות"
+          ],
+          "note": "במחיר 10 ₪: $3 + 5 = 8$ · במחיר 6 ₪: $6 + 9 = 15$ · העלייה: $15 - 8 = 7$ · 15 הוא הסך החדש ולא העלייה"
+        }
+      },
+      {
+        "word": "Toute la courbe se déplace vers la droite",
+        "translation": "Une étude vante les noix. Leur prix et les revenus n'ont pas changé. Que devient la demande de noix ?",
+        "note": "Un changement de goûts (שינוי בטעמים) : à chaque prix, on demande plus de noix · Bouger le long de la courbe demanderait un changement du prix des noix",
+        "distractors": [
+          "Toute la courbe se déplace vers la gauche",
+          "On descend le long de la même courbe",
+          "On remonte le long de la même courbe"
+        ],
+        "he": {
+          "translation": "מחקר משבח את האגוזים. מחירם וההכנסות לא השתנו. מה קורה לביקוש לאגוזים?",
+          "word": "כל העקומה זזה ימינה",
+          "distractors": [
+            "כל העקומה זזה שמאלה",
+            "יורדים על פני אותה עקומה",
+            "עולים על פני אותה עקומה"
+          ],
+          "note": "שינוי בטעמים: בכל מחיר מבקשים יותר אגוזים · תנועה על פני העקומה הייתה דורשת שינוי במחיר האגוזים"
+        }
+      },
+      {
+        "word": "Sa courbe se déplace vers la gauche",
+        "translation": "Le beurre et la margarine sont substituts (תחליפיים). Le prix du beurre baisse, celui de la margarine reste le même. Que devient la demande de margarine ?",
+        "note": "Le beurre moins cher remplace la margarine : à chaque prix, on demande moins de margarine · Le mouvement le long de la courbe a lieu pour le beurre, dont le prix a changé",
+        "distractors": [
+          "Sa courbe se déplace vers la droite",
+          "On descend le long de sa courbe",
+          "On remonte le long de sa courbe"
+        ],
+        "he": {
+          "translation": "חמאה ומרגרינה הן מוצרים תחליפיים. מחיר החמאה יורד ומחיר המרגרינה לא משתנה. מה קורה לביקוש למרגרינה?",
+          "word": "העקומה שלה זזה שמאלה",
+          "distractors": [
+            "העקומה שלה זזה ימינה",
+            "יורדים על פני העקומה שלה",
+            "עולים על פני העקומה שלה"
+          ],
+          "note": "החמאה הזולה באה במקום המרגרינה: בכל מחיר מבקשים פחות מרגרינה · התנועה על פני העקומה מתרחשת בחמאה שמחירה השתנה"
+        }
+      },
+      {
+        "word": "Un changement du prix de $X$",
+        "translation": "Quel changement ne peut jamais déplacer la courbe de demande (עקומת הביקוש) de $X$ ?",
+        "note": "Le prix de $X$ fait bouger le long de la courbe : c'est un changement de la quantité demandée (שינוי בכמות המבוקשת) · Revenu, prix d'un autre bien et goûts peuvent déplacer toute la courbe : c'est un changement de la demande (שינוי בביקוש)",
+        "distractors": [
+          "Un changement du prix de $Y$",
+          "Un changement du revenu",
+          "Un changement des goûts"
+        ],
+        "he": {
+          "translation": "איזה שינוי אף פעם לא יכול להזיז את עקומת הביקוש ל-$X$?",
+          "word": "שינוי במחיר של $X$",
+          "distractors": [
+            "שינוי במחיר של $Y$",
+            "שינוי בהכנסה",
+            "שינוי בטעמים"
+          ],
+          "note": "המחיר של $X$ גורם לתנועה על פני העקומה: זה שינוי בכמות המבוקשת · הכנסה, מחיר מוצר אחר וטעמים יכולים להזיז את כל העקומה: זה שינוי בביקוש"
+        }
+      },
+      {
+        "word": "La courbe va à gauche et on descend le long de la nouvelle courbe",
+        "translation": "Pour Tamar, les pâtes sont un bien inférieur (מוצר נחות). Son revenu monte et le prix des pâtes baisse. Que se passe-t-il sur le graphique ?",
+        "note": "Bien inférieur : le revenu monte, donc la demande baisse et la courbe va à gauche · Le prix des pâtes baisse : on descend le long de la courbe · Deux causes, deux effets à séparer",
+        "distractors": [
+          "La courbe va à droite et on descend le long de la nouvelle courbe",
+          "La courbe va à gauche et on remonte le long de la nouvelle courbe",
+          "La courbe reste en place et on descend le long de cette courbe"
+        ],
+        "he": {
+          "translation": "עבור תמר פסטה היא מוצר נחות. ההכנסה שלה עולה ומחיר הפסטה יורד. מה קורה בגרף?",
+          "word": "העקומה זזה שמאלה ויורדים על פני העקומה החדשה",
+          "distractors": [
+            "העקומה זזה ימינה ויורדים על פני העקומה החדשה",
+            "העקומה זזה שמאלה ועולים על פני העקומה החדשה",
+            "העקומה נשארת במקומה ויורדים על פני אותה עקומה"
+          ],
+          "note": "מוצר נחות: ההכנסה עולה ולכן הביקוש יורד והעקומה זזה שמאלה · מחיר הפסטה יורד: יורדים על פני העקומה · 2 סיבות ו-2 השפעות שצריך להפריד"
         }
       }
     ]
   },
   {
     "id": "perso-micro-elasticites",
-    "title": "Micro-éco — Élasticités",
+    "title": "Micro-éco — Élasticité de la demande",
     "language": "Hébreu / Français",
     "exam": null,
     "section": "vocabulary",
     "course": "Micro-économie",
+    "termFirst": true,
     "he": {
-      "title": "מיקרו — סוגי גמישות",
+      "title": "מיקרו — גמישות הביקוש",
       "course": "מבוא לכלכלה מיקרו",
       "language": "עברית / עברית"
     },
     "terms": [
       {
-        "word": "גמישות הביקוש (ביחס למחיר)",
-        "translation": "$E_{X,P_X} = \\dfrac{\\Delta X / X}{\\Delta P_X / P_X} = \\dfrac{P_X}{\\frac{\\Delta P_X}{\\Delta X} \\cdot X}$",
-        "note": "Élasticité-prix de la demande · notée $E_{X,P_X}$ dans le cours · $\\frac{\\Delta P_X}{\\Delta X} = m$, pente de la demande inverse $P = b - mX$",
+        "word": "$E = \\left\\lvert \\dfrac{\\% \\Delta X}{\\% \\Delta P} \\right\\rvert$",
+        "translation": "גמישות הביקוש ביחס למחיר",
+        "note": "Élasticité-prix de la demande, en valeur absolue : la variation en % de la quantité demandée, divisée par la variation en % du prix · exemple : prix +10 %, quantité −25 %, donc 25 divisé par 10, soit 2,5 · l'erreur classique : comparer des unités et des shekels au lieu de %",
+        "distractors": [
+          "$E = \\left\\lvert \\dfrac{\\% \\Delta P}{\\% \\Delta X} \\right\\rvert$",
+          "$E = \\left\\lvert \\dfrac{\\Delta X}{\\Delta P} \\right\\rvert$",
+          "$E = \\left\\lvert \\dfrac{\\Delta P}{\\Delta X} \\right\\rvert$"
+        ],
         "he": {
-          "note": "מסומנת בקורס $E_{X,P_X}$ · $\\frac{\\Delta P_X}{\\Delta X} = m$ הוא השיפוע של פונקציית הביקוש ההפוכה $P = b - mX$"
+          "note": "השינוי באחוזים בכמות המבוקשת חלקי השינוי באחוזים במחיר, בערך מוחלט · דוגמה: המחיר עולה ב-10% והכמות יורדת ב-25% ולכן 25 חלקי 10 הם 2.5 · הטעות הנפוצה: להשוות יחידות ושקלים במקום אחוזים"
         }
       },
       {
-        "word": "ביקוש גמיש",
-        "translation": "$\\lvert E \\rvert > 1$",
-        "note": "Demande élastique · quand $P$ monte, la dépense $TE = P_x \\cdot X$ baisse · nom hébreu absent du cours, qui donne seulement le tableau des 5 valeurs",
+        "word": "En %, la quantité varie plus que le prix",
+        "translation": "ביקוש גמיש",
+        "note": "Demande élastique : $\\lvert E \\rvert > 1$ · les acheteurs réagissent fort au prix · on compare toujours des %, jamais des unités et des shekels",
+        "distractors": [
+          "En %, la quantité varie moins que le prix",
+          "En %, la quantité varie autant que le prix",
+          "En unités, la quantité varie plus que le prix en ₪"
+        ],
         "he": {
-          "note": "כאשר $P$ עולה, ההוצאה $TE = P_x \\cdot X$ יורדת"
+          "word": "באחוזים הכמות משתנה יותר מהמחיר",
+          "distractors": [
+            "באחוזים הכמות משתנה פחות מהמחיר",
+            "באחוזים הכמות משתנה בדיוק כמו המחיר",
+            "ביחידות הכמות משתנה יותר מהמחיר ב-₪"
+          ],
+          "note": "$\\lvert E \\rvert > 1$ · הקונים מגיבים חזק למחיר · תמיד משווים אחוזים ולא יחידות מול שקלים"
         }
       },
       {
-        "word": "ביקוש קשיח",
-        "translation": "$\\lvert E \\rvert < 1$",
-        "note": "Demande inélastique · quand $P$ monte, la dépense $TE = P_x \\cdot X$ monte · nom hébreu absent du cours, qui donne seulement le tableau des 5 valeurs",
+        "word": "En %, la quantité varie moins que le prix",
+        "translation": "ביקוש קשיח",
+        "note": "Demande inélastique : $\\lvert E \\rvert < 1$ · les acheteurs réagissent peu au prix · la quantité bouge quand même, mais moins que le prix",
+        "distractors": [
+          "En %, la quantité varie plus que le prix",
+          "En %, la quantité varie autant que le prix",
+          "En unités, la quantité varie moins que le prix en ₪"
+        ],
         "he": {
-          "note": "כאשר $P$ עולה, ההוצאה $TE = P_x \\cdot X$ עולה"
+          "word": "באחוזים הכמות משתנה פחות מהמחיר",
+          "distractors": [
+            "באחוזים הכמות משתנה יותר מהמחיר",
+            "באחוזים הכמות משתנה בדיוק כמו המחיר",
+            "ביחידות הכמות משתנה פחות מהמחיר ב-₪"
+          ],
+          "note": "$\\lvert E \\rvert < 1$ · הקונים מגיבים מעט למחיר · הכמות עדיין משתנה אבל פחות מהמחיר"
         }
       },
       {
-        "word": "ביקוש יחידתי",
-        "translation": "$\\lvert E \\rvert = 1$",
-        "note": "Demande unitaire · quand $P$ monte, la dépense $TE = P_x \\cdot X$ ne change pas · nom hébreu absent du cours, qui donne seulement le tableau des 5 valeurs",
+        "word": "En %, la quantité varie autant que le prix",
+        "translation": "ביקוש יחידתי",
+        "note": "Demande unitaire : $\\lvert E \\rvert = 1$ · les deux effets se compensent, donc la dépense $P \\cdot X$ ne change pas · unitaire ne veut pas dire « une unité de moins par shekel de plus »",
+        "distractors": [
+          "En %, la quantité varie plus que le prix",
+          "En %, la quantité varie moins que le prix",
+          "En unités, la quantité varie autant que le prix en ₪"
+        ],
         "he": {
-          "note": "כאשר $P$ עולה, ההוצאה $TE = P_x \\cdot X$ אינה משתנה"
+          "word": "באחוזים הכמות משתנה בדיוק כמו המחיר",
+          "distractors": [
+            "באחוזים הכמות משתנה יותר מהמחיר",
+            "באחוזים הכמות משתנה פחות מהמחיר",
+            "ביחידות הכמות משתנה בדיוק כמו המחיר ב-₪"
+          ],
+          "note": "$\\lvert E \\rvert = 1$ · שתי ההשפעות מתקזזות ולכן ההוצאה $P \\cdot X$ לא משתנה · יחידתי אין פירושו יחידה אחת פחות על כל שקל נוסף"
         }
       },
       {
+        "retired": true,
         "word": "ביקוש קשיח לחלוטין",
         "translation": "$\\lvert E \\rvert = 0$",
         "note": "Demande parfaitement inélastique · verticale · nom hébreu absent du cours, qui donne seulement le tableau des 5 valeurs",
@@ -8905,6 +10253,7 @@
         }
       },
       {
+        "retired": true,
         "word": "ביקוש גמיש לחלוטין",
         "translation": "$\\lvert E \\rvert \\to \\infty$",
         "note": "Demande parfaitement élastique · horizontale · nom hébreu absent du cours, qui donne seulement le tableau des 5 valeurs",
@@ -8913,6 +10262,7 @@
         }
       },
       {
+        "retired": true,
         "word": "ביקוש יחידתי לכל אורכו",
         "translation": "$P \\cdot Q = K$",
         "note": "Demande isoélastique · une hyperbole",
@@ -8921,6 +10271,7 @@
         }
       },
       {
+        "retired": true,
         "word": "גמישות ההיצע",
         "translation": "$\\varepsilon_{X,P_x} = \\dfrac{\\Delta X / X}{\\Delta P_x / P_x} = \\dfrac{P_x}{\\frac{\\Delta P_x}{\\Delta X} \\cdot X} > 0$",
         "note": "Hors programme du cours · Élasticité-prix de l'offre · toujours positive pour une offre croissante",
@@ -8929,6 +10280,7 @@
         }
       },
       {
+        "retired": true,
         "word": "גמישות צולבת",
         "translation": "$\\eta_{X,P_y} = \\dfrac{\\Delta X / X}{\\Delta P_y / P_y} = \\dfrac{\\Delta X}{\\Delta P_y} \\cdot \\dfrac{P_y}{X}$",
         "note": "Élasticité croisée · positive : substituts ; négative : complémentaires ; nulle : indépendants",
@@ -8937,6 +10289,7 @@
         }
       },
       {
+        "retired": true,
         "word": "גמישות הכנסה",
         "translation": "$\\eta_{X,I} = \\dfrac{\\Delta X / X}{\\Delta I / I} = \\dfrac{\\Delta X}{\\Delta I} \\cdot \\dfrac{I}{X}$",
         "note": "Élasticité-revenu · positive : bien normal ; négative : bien inférieur ; nulle : bien neutre",
@@ -8945,6 +10298,7 @@
         }
       },
       {
+        "retired": true,
         "word": "טווחי גמישות הביקוש",
         "translation": "$\\lvert E \\rvert = 0$ : parfaitement inélastique ; entre $0$ et $1$ : inélastique ; $1$ : unitaire ; entre $1$ et $\\infty$ : élastique ; $\\infty$ : parfaitement élastique",
         "note": "Les 5 cas du tableau du cours, en valeur absolue",
@@ -8954,6 +10308,7 @@
         }
       },
       {
+        "retired": true,
         "word": "גמישות הכנסה / גמישות צולבת",
         "translation": "$\\eta_{X,I} > 0$ : bien normal ; $\\eta_{X,I} = 0$ : bien neutre ; $\\eta_{X,I} < 0$ : bien inférieur ; $\\eta_{X,P_y} = 0$ : biens indépendants",
         "note": "Le signe de l'élasticité caractérise le bien · Erreur à éviter : confondre $\\eta_{X,I}$ (revenu $I$) et $\\eta_{X,P_y}$ (prix d'un autre bien $P_y$)",
@@ -8961,40 +10316,183 @@
           "translation": "$\\eta_{X,I} > 0$ מוצר נורמאלי · $\\eta_{X,I} = 0$ מוצר ניטראלי · $\\eta_{X,I} < 0$ מוצר נחות · $\\eta_{X,P_y} = 0$ מוצרים בלתי תלויים",
           "note": "סימן הגמישות מאפיין את המוצר · מלכודת: לבלבל בין $\\eta_{X,I}$ (הכנסה $I$) לבין $\\eta_{X,P_y}$ (מחיר של מוצר אחר $P_y$) · בגמישות צולבת, גמישות חיובית מציינת מוצרים תחליפיים וגמישות שלילית מציינת מוצרים משלימים"
         }
+      },
+      {
+        "word": "Élastique : baisse · inélastique : monte · unitaire : stable",
+        "translation": "Le prix monte le long de la même demande. Que devient la dépense $P \\cdot X$ (הוצאה) selon l'élasticité ?",
+        "note": "Hausse du prix : si la demande est élastique, la quantité baisse plus que le prix ne monte, en %, et la dépense baisse · inélastique : le prix l'emporte et la dépense monte · unitaire : les deux se compensent",
+        "distractors": [
+          "Élastique : monte · inélastique : baisse · unitaire : stable",
+          "Élastique : monte · inélastique : monte · unitaire : monte",
+          "Élastique : baisse · inélastique : baisse · unitaire : baisse"
+        ],
+        "he": {
+          "translation": "המחיר עולה על פני אותה עקומת ביקוש. מה קורה להוצאה $P \\cdot X$ לפי הגמישות?",
+          "word": "גמיש: יורדת · קשיח: עולה · יחידתי: לא משתנה",
+          "distractors": [
+            "גמיש: עולה · קשיח: יורדת · יחידתי: לא משתנה",
+            "גמיש: עולה · קשיח: עולה · יחידתי: עולה",
+            "גמיש: יורדת · קשיח: יורדת · יחידתי: יורדת"
+          ],
+          "note": "בביקוש גמיש הכמות יורדת באחוזים יותר משהמחיר עולה וההוצאה יורדת · בביקוש קשיח המחיר חזק יותר וההוצאה עולה · בביקוש יחידתי שתי ההשפעות מתקזזות"
+        }
+      },
+      {
+        "word": "Élastique : monte · inélastique : baisse · unitaire : stable",
+        "translation": "Le prix baisse le long de la même demande. Que devient la dépense $P \\cdot X$ (הוצאה) selon l'élasticité ?",
+        "note": "Baisse du prix : demande élastique, la quantité monte plus que le prix ne baisse, en %, et la dépense monte · inélastique : la dépense suit le prix et baisse · repère : inélastique, la dépense va dans le sens du prix ; élastique, dans le sens contraire",
+        "distractors": [
+          "Élastique : baisse · inélastique : monte · unitaire : stable",
+          "Élastique : baisse · inélastique : baisse · unitaire : baisse",
+          "Élastique : monte · inélastique : monte · unitaire : monte"
+        ],
+        "he": {
+          "translation": "המחיר יורד על פני אותה עקומת ביקוש. מה קורה להוצאה $P \\cdot X$ לפי הגמישות?",
+          "word": "גמיש: עולה · קשיח: יורדת · יחידתי: לא משתנה",
+          "distractors": [
+            "גמיש: יורדת · קשיח: עולה · יחידתי: לא משתנה",
+            "גמיש: יורדת · קשיח: יורדת · יחידתי: יורדת",
+            "גמיש: עולה · קשיח: עולה · יחידתי: עולה"
+          ],
+          "note": "בביקוש גמיש הכמות עולה באחוזים יותר משהמחיר יורד וההוצאה עולה · בביקוש קשיח ההוצאה יורדת יחד עם המחיר · כלל: בקשיח ההוצאה הולכת בכיוון המחיר ובגמיש בכיוון ההפוך"
+        }
+      },
+      {
+        "word": "Demande élastique",
+        "translation": "Le long d'une même demande d'élasticité constante, le prix passe de 20 à 15 ₪ et la dépense (הוצאה) de 600 à 690 ₪. Comment est cette demande ?",
+        "note": "Prix en baisse et dépense en hausse : sens contraires, donc demande élastique (גמיש) · vérification : la quantité passe de 30 à 46, soit +53 %, pour un prix à −25 % · pas besoin qu'on donne les quantités : la dépense suffit",
+        "distractors": [
+          "Demande inélastique",
+          "Demande unitaire",
+          "Impossible à savoir"
+        ],
+        "he": {
+          "translation": "על פני אותה עקומת ביקוש שהגמישות שלה קבועה, המחיר יורד מ-20 ל-15 ₪ וההוצאה עולה מ-600 ל-690 ₪. מהו סוג הביקוש?",
+          "word": "ביקוש גמיש",
+          "distractors": [
+            "ביקוש קשיח",
+            "ביקוש יחידתי",
+            "לא ניתן לדעת"
+          ],
+          "note": "המחיר יורד וההוצאה עולה: כיוונים הפוכים ולכן הביקוש גמיש · בדיקה: הכמות עולה מ-30 ל-46 כלומר ב-53% והמחיר יורד ב-25% · אין צורך בכמויות: ההוצאה מספיקה"
+        }
+      },
+      {
+        "word": "Inélastique",
+        "translation": "Pour Noa, le thé est un bien normal (נורמלי). Son revenu monte, le prix du thé baisse, et elle y dépense toujours 80 ₪. Comment était sa demande de départ (élasticité constante) ?",
+        "note": "Le revenu monte, donc sa demande monte et pousse la dépense vers le haut · le total n'a pas bougé : la baisse du prix seule aurait donc fait baisser la dépense, ce qui est le cas d'une demande inélastique (קשיח) · pour un bien inférieur (נחות), tout s'inverse : la demande serait élastique",
+        "distractors": [
+          "Unitaire",
+          "Élastique",
+          "Unitaire ou élastique"
+        ],
+        "he": {
+          "translation": "התה הוא מוצר נורמלי עבור נועה. הכנסתה עולה, מחיר התה יורד וההוצאה שלה על תה נשארת 80 ₪. מה היה הביקוש המקורי שלה (גמישות קבועה)?",
+          "word": "קשיח",
+          "distractors": [
+            "יחידתי",
+            "גמיש",
+            "גמיש או יחידתי"
+          ],
+          "note": "ההכנסה עולה ולכן הביקוש עולה ומגדיל את ההוצאה · הסכום לא השתנה: ירידת המחיר לבדה הייתה מקטינה את ההוצאה וזה המצב בביקוש קשיח · במוצר נחות הכול מתהפך: הביקוש היה גמיש"
+        }
+      },
+      {
+        "word": "Elle monte : la quantité monte plus que le prix ne baisse, en %",
+        "translation": "La demande de lunettes est élastique (גמיש). Les verres coûtent moins cher à produire. Que devient la recette (פדיון) des producteurs de lunettes ?",
+        "note": "Un facteur moins cher : l'offre monte, S va à droite et le prix baisse · demande élastique, donc la dépense des consommateurs monte, et c'est aussi la recette des producteurs · avec une demande inélastique, la recette baisserait",
+        "distractors": [
+          "Elle baisse : la quantité monte moins que le prix ne baisse, en %",
+          "Elle est stable : la quantité monte autant que le prix baisse, en %",
+          "Elle monte : le prix monte en même temps que la quantité vendue"
+        ],
+        "he": {
+          "translation": "הביקוש למשקפיים גמיש. עלות הייצור של העדשות יורדת. מה קורה לפדיון של יצרני המשקפיים?",
+          "word": "הוא עולה: הכמות עולה באחוזים יותר משהמחיר יורד",
+          "distractors": [
+            "הוא יורד: הכמות עולה באחוזים פחות משהמחיר יורד",
+            "הוא לא משתנה: הכמות עולה באחוזים כמו שהמחיר יורד",
+            "הוא עולה: המחיר עולה יחד עם הכמות שנמכרת"
+          ],
+          "note": "גורם ייצור זול יותר: ההיצע עולה, S זזה ימינה והמחיר יורד · הביקוש גמיש ולכן הוצאות הצרכנים עולות והן גם פדיון היצרנים · בביקוש קשיח הפדיון היה יורד"
+        }
+      },
+      {
+        "word": "Elle baisse, car la demande est inélastique",
+        "translation": "L'élasticité de la demande de parapluies est constante et vaut 0,4 en valeur absolue. Une amélioration technologique (שיפור טכנולוגי) a lieu dans leur production. Que devient la dépense des consommateurs (הוצאות הצרכנים) ?",
+        "note": "0,4 est plus petit que 1 : demande inélastique (קשיח) · l'amélioration technologique fait monter l'offre, donc le prix baisse · la quantité monte moins que le prix ne baisse, en %, et la dépense baisse · avec une élasticité de 3, elle monterait",
+        "distractors": [
+          "Elle monte, car la demande est inélastique",
+          "Elle monte, car la demande est élastique",
+          "Elle baisse, car la demande est élastique"
+        ],
+        "he": {
+          "translation": "גמישות הביקוש למטריות קבועה ושווה ל-0.4 בערכה המוחלט. בייצור המטריות חל שיפור טכנולוגי. מה קורה להוצאות הצרכנים?",
+          "word": "הן יורדות כי הביקוש קשיח",
+          "distractors": [
+            "הן עולות כי הביקוש קשיח",
+            "הן עולות כי הביקוש גמיש",
+            "הן יורדות כי הביקוש גמיש"
+          ],
+          "note": "0.4 קטן מ-1 ולכן הביקוש קשיח · השיפור הטכנולוגי מעלה את ההיצע והמחיר יורד · הכמות עולה באחוזים פחות משהמחיר יורד וההוצאה יורדת · אם הגמישות הייתה 3 ההוצאה הייתה עולה"
+        }
       }
     ]
   },
   {
     "id": "perso-micro-marche",
-    "title": "Micro-éco — Marché, surplus & interventions",
+    "title": "Micro-éco — Équilibre du marché",
     "language": "Hébreu / Français",
     "exam": null,
     "section": "vocabulary",
     "course": "Micro-économie",
+    "termFirst": true,
     "he": {
-      "title": "מיקרו — שיווי משקל תחרותי והתערבות ממשלתית",
+      "title": "מיקרו — שיווי משקל בתחרות משוכללת",
       "course": "מבוא לכלכלה מיקרו",
       "language": "עברית / עברית"
     },
     "terms": [
       {
-        "word": "שיווי משקל תחרותי",
-        "translation": "$Q_D(P) = Q_S(P)$",
-        "note": "Équilibre concurrentiel (E) · l'offre et la demande se coupent [[fig:equilibre]]",
+        "word": "Au prix du marché, la quantité demandée est égale à la quantité offerte",
+        "translation": "שיווי משקל תחרותי",
+        "note": "Équilibre concurrentiel · c'est le croisement de D et de S, qui donne à la fois le prix et la quantité d'équilibre · on compare des quantités, pas des nombres de personnes",
+        "distractors": [
+          "Au prix du marché, le nombre d'acheteurs est égal au nombre de vendeurs",
+          "Au prix du marché, la quantité offerte atteint son niveau le plus élevé",
+          "Au prix du marché, les acheteurs dépensent tout leur revenu pour ce bien"
+        ],
         "he": {
-          "note": "מסומן E · נקודת החיתוך של ההיצע והביקוש [[fig:equilibre]]"
+          "word": "במחיר השוק הכמות המבוקשת שווה לכמות המוצעת",
+          "distractors": [
+            "במחיר השוק מספר הקונים שווה למספר המוכרים",
+            "במחיר השוק הכמות המוצעת מגיעה לרמה הגבוהה ביותר",
+            "במחיר השוק הקונים מוציאים את כל הכנסתם על המוצר"
+          ],
+          "note": "נקודת החיתוך בין D ל-S · היא קובעת גם את מחיר שיווי המשקל וגם את כמות שיווי המשקל · משווים כמויות ולא מספר אנשים"
         }
       },
       {
-        "word": "תחרות משוכללת",
-        "translation": "Marché où chaque unité économique est preneuse de prix : elle ne peut pas influer sur le prix du produit",
-        "note": "Concurrence parfaite · ses 5 hypothèses : carte « הנחות תחרות משוכללת »",
+        "word": "Un marché où chaque unité économique pense ne pas pouvoir influer sur le prix",
+        "translation": "תחרות משוכללת",
+        "note": "Concurrence parfaite · producteurs et consommateurs prennent le prix comme une donnée · le prix vient de la rencontre de toute la demande et de toute l'offre",
+        "distractors": [
+          "Un marché où chaque producteur choisit librement le prix de son propre produit",
+          "Un marché où les producteurs se mettent d'accord ensemble sur le prix à fixer",
+          "Un marché où un seul grand producteur décide du prix que paient les acheteurs"
+        ],
         "he": {
-          "translation": "מבנה שוק שבו כל יחידה כלכלית היא מקבלת מחיר ואינה יכולה להשפיע על מחיר השוק",
-          "note": "חמש ההנחות שלה: ראו הכרטיס \"הנחות תחרות משוכללת\" · היצרן התחרותי רואה מחיר נתון ולכן הפדיון השולי שלו שווה למחיר"
+          "word": "שוק שבו כל יחידה כלכלית סבורה שאינה יכולה להשפיע על המחיר",
+          "distractors": [
+            "שוק שבו כל יצרן בוחר באופן חופשי את המחיר של המוצר שלו",
+            "שוק שבו היצרנים מתאמים ביניהם את המחיר שייקבע לכל המוצרים",
+            "שוק שבו יצרן אחד גדול קובע את המחיר שכל הקונים ישלמו"
+          ],
+          "note": "גם היצרן וגם הצרכן מקבלים את המחיר כנתון · המחיר נקבע במפגש בין כלל הביקוש לכלל ההיצע"
         }
       },
       {
+        "retired": true,
         "word": "רווח הצרכן / עודף הצרכן",
         "translation": "$\\dfrac{(P_{\\max} - P_E) \\cdot Q_E}{2}$",
         "note": "Surplus du consommateur · l'aire sous la demande, au-dessus du prix (indice $E$ : שיווי משקל) · formule valable pour des droites : le cours lit l'aire sur le graphique, sans formule écrite",
@@ -9003,6 +10501,7 @@
         }
       },
       {
+        "retired": true,
         "word": "רווח היצרן / עודף היצרן",
         "translation": "$\\dfrac{(P_E - P_{\\min}) \\cdot Q_E}{2}$",
         "note": "Surplus du producteur · l'aire sous le prix, au-dessus de l'offre $S = MC$ · formule valable pour des droites : le cours lit l'aire sur le graphique, sans formule écrite",
@@ -9011,6 +10510,7 @@
         }
       },
       {
+        "retired": true,
         "word": "סך הרווחה החברתית",
         "translation": "Bien-être social total : surplus du consommateur + surplus du producteur",
         "note": "Plus les taxes, moins les dommages externes · aussi הרווח העודף, הרווח הכולל במשק",
@@ -9020,6 +10520,7 @@
         }
       },
       {
+        "retired": true,
         "word": "אובדן רווחה חברתית / הפסד רווחה",
         "translation": "Perte sèche : le surplus total perdu à cause d'une taxe ou d'un contrôle des prix",
         "note": "Deadweight loss",
@@ -9029,6 +10530,7 @@
         }
       },
       {
+        "retired": true,
         "word": "מס עקיף / מס ליחידה",
         "translation": "$P_1 = P_2 + t$, recettes fiscales $t \\cdot x$",
         "note": "Taxe unitaire · $P_1$ : prix payé par le consommateur, $P_2$ : prix perçu par le producteur · aussi מס קניה",
@@ -9038,6 +10540,7 @@
         }
       },
       {
+        "retired": true,
         "word": "נטל המס",
         "translation": "Incidence fiscale : le côté le plus inélastique paie la plus grande part, quel que soit le payeur légal",
         "note": "Hors programme du cours",
@@ -9047,6 +10550,7 @@
         }
       },
       {
+        "retired": true,
         "word": "סובסידיה / מס שלילי",
         "translation": "Subvention $S = s \\cdot Q$",
         "note": "Baisse le prix acheteur et augmente le prix vendeur",
@@ -9056,6 +10560,7 @@
         }
       },
       {
+        "retired": true,
         "word": "מחיר מקסימום",
         "translation": "Prix plafond $P_{\\max}$, sous l'équilibre : excès de demande (עודף ביקוש) et perte sèche",
         "note": "aussi הגבלת מחיר",
@@ -9065,6 +10570,7 @@
         }
       },
       {
+        "retired": true,
         "word": "מחיר מינימום",
         "translation": "Prix plancher $P_{\\min}$, au-dessus de l'équilibre : excès d'offre (עודף היצע) ou chômage (אבטלה)",
         "note": "aussi מחיר מזערי (רצפה), שכר מינימום",
@@ -9074,6 +10580,7 @@
         }
       },
       {
+        "retired": true,
         "word": "פתיחת שוק ליבוא / ליצוא",
         "translation": "$P_0 = P^{\\$} \\cdot E$",
         "note": "Ouverture au commerce · importation si $P^* < P_E$, exportation si $P^* > P_E$ ; le surplus total augmente",
@@ -9082,15 +10589,26 @@
         }
       },
       {
-        "word": "הנחות תחרות משוכללת",
-        "translation": "1. Preneurs de prix · 2. Produit homogène · 3. Information parfaite sur les prix · 4. Pas d'entente · 5. Liberté d'acheter et de produire",
-        "note": "Les 5 hypothèses de la concurrence parfaite · dans le cours : כל יחידה כלכלית סבורה שהיא לא יכולה להשפיע על מחיר המוצר ; המוצר הוא הומוגני ; מידע מלא על המחירים ; אין תיאום בין היחידות הכלכליות ; החופש לקנות ולייצר",
+        "word": "Aucun effet sur le prix · produit homogène · information complète · aucune entente · liberté de produire",
+        "translation": "הנחות התחרות המשוכללת",
+        "note": "Les 5 hypothèses de la concurrence parfaite · l'information porte sur les prix, et la liberté vaut pour acheter comme pour produire · comme tout le monde vend le même produit à un prix connu, personne ne peut vendre plus cher",
+        "distractors": [
+          "Aucun effet sur le prix · produit homogène · information partielle · ententes possibles · accord requis pour produire",
+          "Chacun fixe son prix · produits différents · information complète · aucune entente · accord requis pour produire",
+          "Chacun fixe son prix · produits différents · information partielle · ententes possibles · liberté de produire"
+        ],
         "he": {
-          "translation": "1. מקבלי מחיר · 2. מוצר הומוגני · 3. מידע מלא על מחירים ואיכויות · 4. ללא תיאום · 5. חופש לקנות ולייצר",
-          "note": "בניסוח הקורס: כל יחידה כלכלית סבורה שהיא לא יכולה להשפיע על מחיר המוצר · המוצר הוא הומוגני · מידע מלא על המחירים · אין תיאום בין היחידות הכלכליות · החופש לקנות ולייצר · כאשר כל ההנחות מתקיימות, שיווי המשקל התחרותי הוא יעיל פארטו והפדיון השולי שווה למחיר"
+          "word": "אין השפעה על המחיר · מוצר הומוגני · מידע מלא · אין תיאום · חופש לייצר",
+          "distractors": [
+            "אין השפעה על המחיר · מוצר הומוגני · מידע חלקי · יש תיאום · נדרש אישור לייצר",
+            "כל אחד קובע מחיר · מוצרים שונים · מידע מלא · אין תיאום · נדרש אישור לייצר",
+            "כל אחד קובע מחיר · מוצרים שונים · מידע חלקי · יש תיאום · חופש לייצר"
+          ],
+          "note": "5 הנחות התחרות המשוכללת · המידע המלא הוא על המחירים והחופש הוא גם לקנות וגם לייצר · כולם מוכרים אותו מוצר במחיר ידוע ולכן אף אחד לא יכול למכור במחיר גבוה יותר"
         }
       },
       {
+        "retired": true,
         "word": "פתיחת שוק ליבוא (רווח הצרכן והיצרן)",
         "translation": "Prix mondial sous le prix d'équilibre : la quantité consommée monte et la production nationale baisse — les producteurs perdent du surplus mais les consommateurs en gagnent davantage et le surplus total augmente",
         "note": "Effets de l'ouverture aux importations · dans le cours : trapèze rouge (perte des producteurs), trapèze vert (gain des consommateurs), triangle bleu (gain net)",
@@ -9100,6 +10618,7 @@
         }
       },
       {
+        "retired": true,
         "word": "פתיחת שוק ליבוא (גרף)",
         "translation": "Ouverture aux importations : au prix mondial $P^*$, l'offre locale (à gauche) et la demande totale (à droite) ; l'écart est importé [[fig:ouverture-import]]",
         "note": "Graphique de l'ouverture aux importations · axes $X$ et $P$",
@@ -9109,6 +10628,7 @@
         }
       },
       {
+        "retired": true,
         "word": "אובדן רווחה חברתית (מס ליחידה)",
         "translation": "$\\dfrac{t \\cdot (X_1 - X_0)}{2}$",
         "note": "Perte sèche d'une taxe unitaire $t$ · l'aire du triangle de base $t$, de hauteur la baisse de quantité $X_1 - X_0$ ($X_1$ avant la taxe, $X_0$ après)",
@@ -9117,6 +10637,7 @@
         }
       },
       {
+        "retired": true,
         "word": "מחיר מקסימום (גרף)",
         "translation": "Prix plafond $P_{\\max}$ sous l'équilibre : la quantité échangée tombe de $X_1$ à $X_3$, la demande monte à $X_2$ ; excès de demande $X_2 - X_3$ [[fig:prix-max]]",
         "note": "Graphique du prix plafond · axes $X$ et $P$",
@@ -9126,6 +10647,7 @@
         }
       },
       {
+        "retired": true,
         "word": "מחיר מינימום (גרף)",
         "translation": "Prix plancher $P_{\\min}$ au-dessus de l'équilibre : la quantité échangée tombe de $X_1$ à $X_3$, l'offre monte à $X_2$ ; excès d'offre $X_2 - X_3$ [[fig:prix-min]]",
         "note": "Graphique du prix plancher · axes $X$ et $P$",
@@ -9133,11 +10655,301 @@
           "translation": "במחיר מינימום $P_{\\min}$ מעל שיווי המשקל, הכמות הנמכרת יורדת מ-$X_1$ ל-$X_3$ וההיצע עולה ל-$X_2$ · עודף ההיצע הוא $X_2 - X_3$ [[fig:prix-min]]",
           "note": "צירים $X$ ו-$P$ · ללא רכישת עודפים ממשלתית, הכמות הנסחרת נקבעת לפי הביקוש"
         }
+      },
+      {
+        "word": "[[fig:equilibre]]",
+        "translation": "Sur quel graphique E est-il le point d'équilibre (שיווי משקל) ?",
+        "note": "Équilibre : E doit être à la fois sur D et sur S · un point sur une seule courbe ne satisfait que les acheteurs, ou que les vendeurs",
+        "distractors": [
+          "[[fig:equilibre-offre-haut]]",
+          "[[fig:equilibre-demande-haut]]",
+          "[[fig:equilibre-demande-bas]]"
+        ],
+        "he": {
+          "translation": "באיזה גרף הנקודה E היא נקודת שיווי המשקל?",
+          "note": "הנקודה E חייבת להיות גם על D וגם על S · נקודה שנמצאת רק על עקומה אחת מתאימה רק לקונים או רק למוכרים"
+        }
+      },
+      {
+        "word": "7 ₪ et 60 unités",
+        "translation": "Quantités demandées (מבוקשת) puis offertes (מוצעת) : à 4 ₪, 90 et 30 · à 6 ₪, 70 et 50 · à 7 ₪, 60 et 60 · à 9 ₪, 40 et 80. Quel est l'équilibre ?",
+        "note": "On cherche le prix où les deux quantités sont égales : 60 et 60, à 7 ₪ · à 6 ₪ on demande 20 unités de plus qu'on n'en offre : 60 n'y est que la moyenne des deux · à 9 ₪ on en offre 40 de trop",
+        "distractors": [
+          "6 ₪ et 60 unités",
+          "9 ₪ et 80 unités",
+          "4 ₪ et 90 unités"
+        ],
+        "he": {
+          "translation": "לפניכם הכמות המבוקשת ואחריה הכמות המוצעת בכל מחיר. במחיר 4 ₪: 90 ו-30 · במחיר 6 ₪: 70 ו-50 · במחיר 7 ₪: 60 ו-60 · במחיר 9 ₪: 40 ו-80. מהו שיווי המשקל?",
+          "word": "7 ₪ ו-60 יחידות",
+          "distractors": [
+            "6 ₪ ו-60 יחידות",
+            "9 ₪ ו-80 יחידות",
+            "4 ₪ ו-90 יחידות"
+          ],
+          "note": "מחפשים את המחיר שבו שתי הכמויות שוות: 60 ו-60 ב-7 ₪ · ב-6 ₪ מבקשים 20 יחידות יותר מהמוצע ו-60 הוא רק הממוצע של השתיים · ב-9 ₪ מציעים 40 יחידות יותר מדי"
+        }
+      },
+      {
+        "word": "Prix au-dessus de l'équilibre : on offre plus qu'on ne demande",
+        "translation": "עודף היצע",
+        "note": "Excès d'offre · un prix élevé pousse à produire plus et à acheter moins · à ne pas confondre avec une hausse de l'offre, qui déplace la courbe S",
+        "distractors": [
+          "Prix au-dessous de l'équilibre : on offre plus qu'on ne demande",
+          "Prix au-dessus de l'équilibre : on demande plus qu'on n'offre",
+          "Prix au-dessous de l'équilibre : on demande plus qu'on n'offre"
+        ],
+        "he": {
+          "word": "מחיר מעל שיווי המשקל: הכמות המוצעת גדולה מהמבוקשת",
+          "distractors": [
+            "מחיר מתחת לשיווי המשקל: הכמות המוצעת גדולה מהמבוקשת",
+            "מחיר מעל שיווי המשקל: הכמות המבוקשת גדולה מהמוצעת",
+            "מחיר מתחת לשיווי המשקל: הכמות המבוקשת גדולה מהמוצעת"
+          ],
+          "note": "מחיר גבוה גורם ליצרנים להציע יותר ולצרכנים לבקש פחות · לא להתבלבל עם עלייה בהיצע שמזיזה את העקומה S"
+        }
+      },
+      {
+        "word": "[[fig:prix-bas-ecart]]",
+        "translation": "Sur quel graphique le segment en gras montre-t-il l'excès de demande (עודף ביקוש) au prix $P_1$ ?",
+        "note": "Excès de demande : quantité demandée moins quantité offerte, donc l'écart de S à D, à un prix sous l'équilibre · le segment qui part de 0 montre une quantité entière · au-dessus de l'équilibre, l'écart est un excès d'offre",
+        "distractors": [
+          "[[fig:prix-bas-offert]]",
+          "[[fig:prix-bas-demande]]",
+          "[[fig:prix-haut-ecart]]"
+        ],
+        "he": {
+          "translation": "באיזה גרף הקטע המודגש מראה את עודף הביקוש במחיר $P_1$?",
+          "note": "הכמות המבוקשת פחות הכמות המוצעת: המרחק מ-S ל-D במחיר שמתחת לשיווי המשקל · קטע שמתחיל ב-0 מראה כמות שלמה · מעל שיווי המשקל הפער הוא עודף היצע"
+        }
+      },
+      {
+        "word": "Au-dessus : entre les producteurs · au-dessous : entre les consommateurs",
+        "translation": "Le prix n'est pas celui de l'équilibre. Quelle concurrence (תחרות) l'y ramène, au-dessus puis au-dessous ?",
+        "note": "Prix trop haut : excès d'offre, les producteurs se disputent les acheteurs et le prix baisse · prix trop bas : excès de demande, les consommateurs se disputent le produit et le prix monte · c'est le côté en trop qui se bat",
+        "distractors": [
+          "Au-dessus : entre les consommateurs · au-dessous : entre les producteurs",
+          "Au-dessus : entre les producteurs · au-dessous : entre les producteurs",
+          "Au-dessus : entre les consommateurs · au-dessous : entre les consommateurs"
+        ],
+        "he": {
+          "translation": "המחיר שונה ממחיר שיווי המשקל. תחרות בין מי מחזירה אותו לשם, מעל שיווי המשקל ומתחתיו?",
+          "word": "מעל: בין היצרנים · מתחת: בין הצרכנים",
+          "distractors": [
+            "מעל: בין הצרכנים · מתחת: בין היצרנים",
+            "מעל: בין היצרנים · מתחת: בין היצרנים",
+            "מעל: בין הצרכנים · מתחת: בין הצרכנים"
+          ],
+          "note": "מחיר גבוה מדי: עודף היצע, היצרנים מתחרים על הקונים והמחיר יורד · מחיר נמוך מדי: עודף ביקוש, הצרכנים מתחרים על המוצר והמחיר עולה · מתחרה הצד שיש בו עודף"
+        }
+      },
+      {
+        "word": "Revenu · goûts · prix d'un autre bien · nombre de consommateurs",
+        "translation": "גורמים לשינוי בביקוש המצרפי",
+        "note": "Ce qui déplace la courbe D de toute la branche · le prix du bien lui-même fait seulement glisser le long de D · technologie, prix des facteurs et nombre de producteurs agissent sur S",
+        "distractors": [
+          "Revenu · technologie · prix du bien lui-même · nombre de producteurs",
+          "Prix des facteurs · goûts · prix d'un autre bien · nombre de producteurs",
+          "Prix des facteurs · technologie · prix du bien lui-même · nombre de consommateurs"
+        ],
+        "he": {
+          "word": "הכנסה · טעמים · מחיר מוצר אחר · מספר הצרכנים",
+          "distractors": [
+            "הכנסה · טכנולוגיה · מחיר המוצר · מספר היצרנים",
+            "מחיר גורם ייצור · טעמים · מחיר מוצר אחר · מספר היצרנים",
+            "מחיר גורם ייצור · טכנולוגיה · מחיר המוצר · מספר הצרכנים"
+          ],
+          "note": "אלה הגורמים שמזיזים את העקומה D של כל הענף · שינוי במחיר המוצר עצמו הוא רק תנועה על פני D · טכנולוגיה, מחיר גורמי הייצור ומספר היצרנים פועלים על S",
+          "translation": "גורמים לשינוי בביקוש המצרפי"
+        }
+      },
+      {
+        "word": "Prix des facteurs · technologie · nombre de producteurs",
+        "translation": "גורמים לשינוי בהיצע המצרפי",
+        "note": "Ce qui déplace la courbe S de toute la branche · revenu et goûts agissent sur D · le prix du bien lui-même fait seulement glisser le long de S",
+        "distractors": [
+          "Prix des facteurs · goûts · prix du bien lui-même",
+          "Revenu des acheteurs · technologie · prix du bien lui-même",
+          "Revenu des acheteurs · goûts · nombre de producteurs"
+        ],
+        "he": {
+          "word": "מחיר גורמי הייצור · טכנולוגיה · מספר היצרנים",
+          "distractors": [
+            "מחיר גורמי הייצור · טעמים · מחיר המוצר עצמו",
+            "הכנסת הצרכנים · טכנולוגיה · מחיר המוצר עצמו",
+            "הכנסת הצרכנים · טעמים · מספר היצרנים"
+          ],
+          "note": "אלה הגורמים שמזיזים את העקומה S של כל הענף · הכנסה וטעמים פועלים על D · שינוי במחיר המוצר עצמו הוא רק תנועה על פני S",
+          "translation": "גורמים לשינוי בהיצע המצרפי"
+        }
+      },
+      {
+        "word": "Le prix monte · la quantité monte · la dépense monte",
+        "translation": "Effet d'une hausse de la demande (עלייה בביקוש) sur l'équilibre, si S ne bouge pas",
+        "note": "Hausse de la demande : D va à droite et l'équilibre monte le long de S · dépense $P \\cdot X$ : les deux facteurs montent, donc elle monte à coup sûr, sans connaître l'élasticité · le profit des producteurs monte aussi",
+        "distractors": [
+          "Le prix monte · la quantité monte · la dépense est incertaine",
+          "Le prix monte · la quantité baisse · la dépense est incertaine",
+          "Le prix baisse · la quantité monte · la dépense monte"
+        ],
+        "he": {
+          "translation": "עלייה בביקוש: ההשפעה על שיווי המשקל כאשר S לא זזה",
+          "word": "המחיר עולה · הכמות עולה · ההוצאה עולה",
+          "distractors": [
+            "המחיר עולה · הכמות עולה · ההוצאה יכולה לעלות או לרדת",
+            "המחיר עולה · הכמות יורדת · ההוצאה יכולה לעלות או לרדת",
+            "המחיר יורד · הכמות עולה · ההוצאה עולה"
+          ],
+          "note": "D זזה ימינה ושיווי המשקל עולה על פני S · ההוצאה $P \\cdot X$ עולה בוודאות כי שני הגורמים עולים, גם בלי לדעת את הגמישות · גם רווח היצרנים עולה"
+        }
+      },
+      {
+        "word": "Le prix baisse · la quantité monte · la dépense est incertaine",
+        "translation": "Après une hausse de l'offre (עלייה בהיצע), que sait-on du nouvel équilibre, si D ne bouge pas ?",
+        "note": "Hausse de l'offre : S va à droite et l'équilibre descend le long de D · dépense $P \\cdot X$ : un facteur baisse, l'autre monte, donc tout dépend de l'élasticité · demande élastique : la dépense monte",
+        "distractors": [
+          "Le prix baisse · la quantité monte · la dépense baisse",
+          "Le prix baisse · la quantité baisse · la dépense baisse",
+          "Le prix monte · la quantité monte · la dépense est incertaine"
+        ],
+        "he": {
+          "translation": "עלייה בהיצע: מה ידוע על שיווי המשקל החדש כאשר D לא זזה?",
+          "word": "המחיר יורד · הכמות עולה · ההוצאה יכולה לעלות או לרדת",
+          "distractors": [
+            "המחיר יורד · הכמות עולה · ההוצאה יורדת בוודאות",
+            "המחיר יורד · הכמות יורדת · ההוצאה יורדת בוודאות",
+            "המחיר עולה · הכמות עולה · ההוצאה יכולה לעלות או לרדת"
+          ],
+          "note": "S זזה ימינה ושיווי המשקל יורד על פני D · בהוצאה $P \\cdot X$ גורם אחד יורד והשני עולה ולכן הכול תלוי בגמישות · בביקוש גמיש ההוצאה עולה"
+        }
+      },
+      {
+        "word": "[[fig:s-gauche]]",
+        "translation": "La farine devient plus chère. Quel graphique montre ce qui arrive sur le marché du pain ?",
+        "note": "Baisse de l'offre (ירידה בהיצע) : la farine est un facteur de production du pain, donc S va à gauche et D ne bouge pas · le prix monte et la quantité baisse · la dépense peut monter ou baisser : tout dépend de l'élasticité",
+        "distractors": [
+          "[[fig:s-droite]]",
+          "[[fig:d-gauche]]",
+          "[[fig:d-droite]]"
+        ],
+        "he": {
+          "translation": "הקמח מתייקר. איזה גרף מראה מה קורה בשוק הלחם?",
+          "note": "ירידה בהיצע: הקמח הוא גורם ייצור של הלחם ולכן S זזה שמאלה ו-D לא זזה · המחיר עולה והכמות יורדת · ההוצאה יכולה לעלות או לרדת: הכול תלוי בגמישות"
+        }
+      },
+      {
+        "word": "[[fig:d-gauche]]",
+        "translation": "Raquettes et balles de tennis sont complémentaires (משלימים). Les balles coûtent plus cher à produire. Quel graphique montre le marché des raquettes ?",
+        "note": "Le prix des balles monte, on en achète moins, donc on veut moins de raquettes à chaque prix : D va à gauche · prix, quantité, dépense et profit baissent pour les raquettes · S va à gauche seulement sur le marché des balles",
+        "distractors": [
+          "[[fig:d-droite]]",
+          "[[fig:s-gauche]]",
+          "[[fig:s-droite]]"
+        ],
+        "he": {
+          "translation": "מחבטי טניס וכדורי טניס הם מוצרים משלימים. עלות הייצור של הכדורים עולה. איזה גרף מראה את שוק המחבטים?",
+          "note": "הכדורים מתייקרים וקונים פחות מהם ולכן מבקשים פחות מחבטים בכל מחיר: D זזה שמאלה · המחיר, הכמות, ההוצאה והרווח יורדים בשוק המחבטים · S זזה שמאלה רק בשוק הכדורים"
+        }
+      },
+      {
+        "word": "Le prix baisse · la quantité baisse · la dépense baisse",
+        "translation": "Riz et pâtes sont substituts (תחליפיים). Le blé des pâtes devient moins cher. Que se passe-t-il sur le marché du riz ?",
+        "note": "Les pâtes deviennent moins chères et une partie des acheteurs quitte le riz : la demande de riz baisse, D va à gauche · prix et quantité baissent, donc la dépense baisse à coup sûr · c'est l'offre de pâtes qui augmente, pas celle de riz",
+        "distractors": [
+          "Le prix baisse · la quantité baisse · la dépense est incertaine",
+          "Le prix baisse · la quantité monte · la dépense est incertaine",
+          "Le prix monte · la quantité monte · la dépense monte"
+        ],
+        "he": {
+          "translation": "אורז ופסטה הם מוצרים תחליפיים. מחיר החיטה שממנה מייצרים פסטה יורד. מה קורה בשוק האורז?",
+          "word": "המחיר יורד · הכמות יורדת · ההוצאה יורדת",
+          "distractors": [
+            "המחיר יורד · הכמות יורדת · ההוצאה יכולה לעלות או לרדת",
+            "המחיר יורד · הכמות עולה · ההוצאה יכולה לעלות או לרדת",
+            "המחיר עולה · הכמות עולה · ההוצאה עולה"
+          ],
+          "note": "מחיר הפסטה יורד וחלק מהקונים עוזבים את האורז: הביקוש לאורז יורד ו-D זזה שמאלה · המחיר והכמות יורדים ולכן ההוצאה יורדת בוודאות · ההיצע שעולה הוא של פסטה ולא של אורז"
+        }
+      },
+      {
+        "word": "[[fig:d-droite]]",
+        "translation": "Les nouilles instantanées sont un bien inférieur (מוצר נחות). Le revenu des consommateurs baisse. Quel graphique montre leur marché ?",
+        "note": "Bien inférieur : quand le revenu baisse, la demande monte, donc D va à droite · prix et quantité montent · pour un bien normal, D irait à gauche",
+        "distractors": [
+          "[[fig:d-gauche]]",
+          "[[fig:s-gauche]]",
+          "[[fig:s-droite]]"
+        ],
+        "he": {
+          "translation": "אטריות מהירות הן מוצר נחות. הכנסת הצרכנים יורדת. איזה גרף מראה את השוק שלהן?",
+          "note": "במוצר נחות ירידה בהכנסה מעלה את הביקוש ולכן D זזה ימינה · המחיר והכמות עולים · במוצר נורמלי D הייתה זזה שמאלה"
+        }
+      },
+      {
+        "word": "Plus de 40 mais moins de 80 vélos",
+        "translation": "On échange 40 vélos à l'équilibre. Puis, à chaque prix, les consommateurs en veulent 2 fois plus. D et S ont leur forme habituelle. Nouvelle quantité d'équilibre ?",
+        "note": "À l'ancien prix, on en voudrait 80 mais on n'en offre que 40 : le prix monte · cette hausse fait produire plus de 40, et fait renoncer une partie des acheteurs, donc moins de 80 · 80 supposerait un prix inchangé",
+        "distractors": [
+          "Plus de 80 mais moins de 120 vélos",
+          "Exactement 80 vélos, soit le double",
+          "Exactement 40 vélos, comme avant"
+        ],
+        "he": {
+          "translation": "בשיווי משקל נסחרים 40 זוגות אופניים. כעת הצרכנים מבקשים בכל מחיר כמות גדולה פי 2 מהכמות שביקשו קודם. העקומות D ו-S רגילות. מהי כמות שיווי המשקל החדשה?",
+          "word": "יותר מ-40 אבל פחות מ-80",
+          "distractors": [
+            "יותר מ-80 אבל פחות מ-120",
+            "בדיוק 80 שהם פי 2 מקודם",
+            "בדיוק 40 כמו בהתחלה"
+          ],
+          "note": "במחיר הישן היו מבקשים 80 אבל מציעים רק 40 ולכן המחיר עולה · עליית המחיר מגדילה את הייצור מעל 40 וגורמת לחלק מהקונים לוותר ולכן פחות מ-80 · 80 היה מתקיים רק אם המחיר לא היה משתנה"
+        }
+      },
+      {
+        "word": "La quantité monte · le prix peut monter ou baisser",
+        "translation": "La demande et l'offre montent en même temps (עלייה בביקוש ובהיצע). Que sait-on du nouvel équilibre ?",
+        "note": "Les deux déplacements poussent la quantité vers le haut, mais le prix en sens contraires : il dépend du plus fort des deux · si la demande monte et que l'offre baisse, c'est l'inverse : le prix monte à coup sûr et la quantité est incertaine",
+        "distractors": [
+          "La quantité monte · le prix monte lui aussi",
+          "La quantité peut monter ou baisser · le prix monte",
+          "La quantité peut monter ou baisser · le prix baisse"
+        ],
+        "he": {
+          "translation": "הביקוש וההיצע עולים בו זמנית. מה ידוע על שיווי המשקל החדש?",
+          "word": "הכמות עולה · המחיר יכול לעלות או לרדת",
+          "distractors": [
+            "הכמות עולה · גם המחיר עולה בוודאות",
+            "הכמות יכולה לעלות או לרדת · המחיר עולה",
+            "הכמות יכולה לעלות או לרדת · המחיר יורד"
+          ],
+          "note": "שני השינויים מעלים את הכמות אבל פועלים על המחיר בכיוונים הפוכים: הוא תלוי בשינוי החזק יותר · אם הביקוש עולה וההיצע יורד המצב הפוך: המחיר עולה בוודאות והכמות אינה ידועה"
+        }
+      },
+      {
+        "word": "Sa quantité : au prix du marché, il vend tout ce qu'il veut produire",
+        "translation": "Que décide un producteur en concurrence parfaite (יצרן בתחרות משוכללת) pour maximiser son profit ?",
+        "note": "Il est preneur de prix · publicité inutile : le produit est homogène, et il vend déjà autant qu'il veut · s'il baisse son prix, il gagne moins sur chaque unité, sans rien obtenir en échange",
+        "distractors": [
+          "Sa publicité : elle fait préférer son produit à celui des concurrents",
+          "Son prix : un peu plus bas que les autres, il attire leurs acheteurs",
+          "Son prix puis sa quantité : il fixe d'abord le prix qui rapporte le plus"
+        ],
+        "he": {
+          "translation": "מה קובע יצרן בתחרות משוכללת כדי להגיע לרווח מקסימלי?",
+          "word": "את הכמות: במחיר השוק הוא מוכר כל מה שירצה לייצר",
+          "distractors": [
+            "את הפרסום: הוא גורם לקונים להעדיף את המוצר שלו",
+            "את המחיר: קצת נמוך מהאחרים כדי למשוך את הקונים שלהם",
+            "את המחיר ואז את הכמות: קודם הוא קובע את המחיר הרווחי ביותר"
+          ],
+          "note": "היצרן מקבל את המחיר כנתון · פרסום מיותר: המוצר הומוגני והוא כבר מוכר כמה שהוא רוצה · אם יוריד את המחיר הוא ירוויח פחות על כל יחידה בלי שום תועלת"
+        }
       }
     ]
   },
   {
     "id": "perso-micro-monopole",
+    "retired": true,
     "title": "Micro-éco — Monopole & défaillances du marché",
     "language": "Hébreu / Français",
     "exam": null,

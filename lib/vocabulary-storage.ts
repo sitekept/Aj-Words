@@ -331,6 +331,7 @@ export const normalizeList = (
     ...(exam ? { exam } : {}),
     ...(section ? { section } : {}),
     ...(course ? { course } : {}),
+    ...(list.termFirst === true ? { termFirst: true as const } : {}),
     items: Array.isArray(list.items) ? list.items.map(normalizeItem) : [],
     testHistory: Array.isArray(list.testHistory)
       ? list.testHistory.map(normalizeTestHistoryEntry)

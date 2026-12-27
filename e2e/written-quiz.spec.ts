@@ -93,7 +93,7 @@ test("« Réviser » / « Me tester »: « J'avais raison » counts the answer a
 
   await gotoHome(page);
   await createListWithTerms(page, TITLE, THREE);
-  // A fresh list has every card due, so the button reads « Réviser (3) ».
+  // A fresh list has nothing to review yet, so the button reads « Me tester ».
   await startMode(page, /^(Réviser|Me tester)/);
 
   await expect(page.locator(".study-count")).toHaveText("1 / 3");

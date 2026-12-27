@@ -36,6 +36,12 @@ export interface VocabularyItem {
    * form does not edit them and `updateWord` keeps them as they are.
    */
   distractors?: string[];
+  /**
+   * A bundled card no longer shown (lib/builtin-catalogue.ts): kept in memory
+   * only so that its stored progress survives a save. Never reaches a screen
+   * (`withoutRetiredItems`).
+   */
+  retired?: true;
   status: LearningStatus;
   attempts: number;
   correctCount: number;
@@ -70,6 +76,8 @@ export interface WordList {
    * sub-group per course. Omitted when absent.
    */
   course?: string;
+  /** Every card is a question and its answer: show the question first. */
+  termFirst?: true;
   items: VocabularyItem[];
   testHistory: TestHistoryEntry[];
   createdAt: string;

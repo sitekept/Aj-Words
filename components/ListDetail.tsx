@@ -21,7 +21,7 @@ import { NiqqudToggle } from "@/components/NiqqudToggle";
 import { ProgressSummary } from "@/components/ProgressSummary";
 import { StatusBadge } from "@/components/StatusBadge";
 import { TestHistory } from "@/components/TestHistory";
-import { countDue } from "@/lib/srs";
+import { countToReview } from "@/lib/srs";
 import { getProgress } from "@/lib/vocabulary-storage";
 import { examPaceFor } from "@/lib/exams";
 import { authoredChoiceKind, isRestatementItem, listSupportsChoice } from "@/lib/quiz-options";
@@ -30,7 +30,7 @@ import { useLocale, useMessages } from "@/lib/i18n/context";
 import { useCardDir, useFieldDir } from "@/lib/useCardDir";
 import { tagLabel } from "@/lib/tag-labels";
 import { RichText } from "@/components/RichText";
-import { canSpeak, resolveSpeechLangs, speak } from "@/lib/speech";
+import { canSpeak, resolveSpeechLangs, speak, speechLangOf } from "@/lib/speech";
 import { useSpeechVoices } from "@/lib/useSpeechVoices";
 import { Button, IconButton } from "@/components/ui";
 import type {
@@ -99,6 +99,15 @@ export function ListDetail({
   const speechVersion = useSpeechVoices();
   const speechLangs = resolveSpeechLangs(list.language);
 
+  // The two sides of a row, in reading order. A `termFirst` list is written
+  // answer first (`word`), question second: turned here, and its `language`
+  // (« Hébreu / Français ») names the question's language, then the answer's.
+  const wordSide = (item: VocabularyItem) => item.word;
+  const translationSide = (item: VocabularyItem) => item.translation;
+  const [first, second] = list.termFirst
+    ? [translationSide, wordSide]
+    : [wordSide, translationSide];
+
   // Maths and code are never read aloud: TeX source is no speech.
   const speakButton = (text: string, lang: string | undefined) =>
     speechVersion > 0 && lang && canSpeak(lang) && !hasRichMarkup(text) ? (
@@ -147,7 +156,7 @@ export function ListDetail({
   // The timed mode simulates a real exam, so only exam lists offer it, at the
   // official pace of the list's section.
   const examInfo = list.exam ? examPaceFor(list.exam, list.section) : null;
-  const dueCount = countDue(list.items, new Date().toISOString());
+  const dueCount = countToReview(list.items, new Date().toISOString());
 
   const normalizedQuery = query.trim().toLowerCase();
   const isFiltering = normalizedQuery.length > 0 || statusFilter !== "all";
@@ -226,7 +235,7 @@ export function ListDetail({
 
       <ProgressSummary items={list.items} />
 
-      {hasWords && dueCount === 0 ? (
+      {dueCount === 0 && list.items.some((item) => item.attempts > 0) ? (
         <p className="muted">{t.upToDate}</p>
       ) : null}
 
@@ -303,15 +312,19 @@ export function ListDetail({
           {t.modes.choice}
           <ModeHint>{t.modes.choiceHint}</ModeHint>
         </Button>
-        <Button
-          variant="secondary"
-          icon={<Shuffle size={18} />}
-          onClick={() => onStartQuiz("mixed")}
-          disabled={!hasChoiceSet}
-        >
-          {t.modes.mixed}
-          <ModeHint>{t.modes.mixedHint}</ModeHint>
-        </Button>
+        {/* A question list has no typed question at all: « Test mixte » would
+            be « Choix multiple » again, announced as « Écrit et choix ». */}
+        {list.termFirst ? null : (
+          <Button
+            variant="secondary"
+            icon={<Shuffle size={18} />}
+            onClick={() => onStartQuiz("mixed")}
+            disabled={!hasChoiceSet}
+          >
+            {t.modes.mixed}
+            <ModeHint>{t.modes.mixedHint}</ModeHint>
+          </Button>
+        )}
         <Button
           variant="secondary"
           icon={<BookOpen size={18} />}
@@ -364,13 +377,17 @@ export function ListDetail({
           )}
           <dt>{t.modes.choice}</dt>
           <dd>{t.help.choice}</dd>
-          <dt>{t.modes.mixed}</dt>
-          <dd>
-            {t.help.mixed({
-              choiceOnly,
-              authored: choiceOnly || hasRestatements ? authoredKind : null
-            })}
-          </dd>
+          {list.termFirst ? null : (
+            <>
+              <dt>{t.modes.mixed}</dt>
+              <dd>
+                {t.help.mixed({
+                  choiceOnly,
+                  authored: choiceOnly || hasRestatements ? authoredKind : null
+                })}
+              </dd>
+            </>
+          )}
           <dt>{t.modes.fullReview}</dt>
           <dd>{t.help.fullReview}</dd>
           {examInfo ? (
@@ -380,14 +397,19 @@ export function ListDetail({
             </>
           ) : null}
         </dl>
-        {choiceOnly ? (
+        {list.termFirst ? null : choiceOnly ? (
           <p className="muted">{t.help.restatementNote}</p>
         ) : (
           <p className="muted">{t.help.directionNote}</p>
         )}
       </details>
 
-      <TestHistory entries={list.testHistory} items={list.items} onReview={onReviewTest} />
+      <TestHistory
+        entries={list.testHistory}
+        items={list.items}
+        questionFirst={list.termFirst}
+        onReview={onReviewTest}
+      />
 
       <section className="word-section" aria-labelledby="words-heading">
         <div className="section-heading">
@@ -443,16 +465,16 @@ export function ListDetail({
                       <div className="word-copy">
                         <div className="word-pair">
                           <div className="word-side">
-                            <strong dir={dirOf(item.word)}>
-                              <RichText text={item.word} />
+                            <strong dir={dirOf(first(item))}>
+                              <RichText text={first(item)} />
                             </strong>
-                            {speakButton(item.word, speechLangs.word)}
+                            {speakButton(first(item), speechLangOf(list, first(item), speechLangs.word))}
                           </div>
                           <div className="word-side">
-                            <span dir={dirOf(item.translation)}>
-                              <RichText text={item.translation} />
+                            <span dir={dirOf(second(item))}>
+                              <RichText text={second(item)} />
                             </span>
-                            {speakButton(item.translation, speechLangs.translation)}
+                            {speakButton(second(item), speechLangOf(list, second(item), speechLangs.translation))}
                           </div>
                         </div>
                         {item.note ? (

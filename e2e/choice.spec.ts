@@ -61,8 +61,8 @@ test("a 3-word list cannot use choice mode and falls back to written questions",
 
   // The "test" mode alternates choice/written but falls back to all-written
   // here. Its button is a single entry point whose label depends on whether
-  // anything is due — a freshly created list has every card due at once, so it
-  // reads "Réviser (n)" rather than "Me tester".
+  // anything is to review — a freshly created list has nothing yet, so it
+  // reads "Me tester" rather than "Réviser (n)".
   await startMode(page, /^(Réviser|Me tester)/);
   await expect(page.getByLabel("Réponse", { exact: true })).toBeVisible();
   await expect(page.locator(".choice-grid")).toHaveCount(0);

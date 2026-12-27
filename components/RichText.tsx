@@ -89,6 +89,9 @@ function PlotSegment({ name }: { name: string }) {
         d={`M${LEFT + 6} 4 L${LEFT + 6} ${AXIS} L${PLOT_RIGHT + 8} ${AXIS}`}
         fill="none"
       />
+      {plot.areas.map((area, index) => (
+        <path key={index} className="rich-figure-area" d={`${path(area)} Z`} />
+      ))}
       <text className="rich-figure-axis-label" x={LEFT + 1} y={8} textAnchor="end">
         {plot.axes.y}
       </text>
@@ -99,11 +102,17 @@ function PlotSegment({ name }: { name: string }) {
         <g key={`${curve.label}-${index}`} className={`rich-figure-series rich-figure-series-${index + 1}`}>
           <path className="rich-figure-curve" d={path(curve.points)} />
           {curve.label ? (
-            <text x={x(curve.labelPoint[0]) + 4} y={y(curve.labelPoint[1]) - 3}>
+            <text
+              x={x(curve.labelPoint[0]) + (curve.labelBelow ? -6 : 4)}
+              y={y(curve.labelPoint[1]) + (curve.labelBelow ? 10 : -3)}
+            >
               {curve.label}
             </text>
           ) : null}
         </g>
+      ))}
+      {plot.marks.map((mark, index) => (
+        <path key={index} className="rich-figure-mark" d={path([mark.from, mark.to])} />
       ))}
       {plot.dots.map((dot) => (
         <g key={`${dot.x}-${dot.y}`} className="rich-figure-dot">

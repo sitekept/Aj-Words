@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { resolveSpeechLangs } from "./speech.ts";
+import { resolveSpeechLangs, speechLangOf } from "./speech.ts";
 
 test("maps simple language names to word-side codes", () => {
   assert.deepEqual(resolveSpeechLangs("English"), { word: "en" });
@@ -56,4 +56,14 @@ test("tolerates case, whitespace, and diacritics", () => {
     word: "en",
     translation: "he"
   });
+});
+
+test("a question-first list is read in the language each text opens in", () => {
+  const list = { language: "Hébreu / Français", termFirst: true };
+  assert.equal(speechLangOf(list, "עלות שולית", "fr"), "he");
+  assert.equal(speechLangOf(list, "Le coût de la dernière unité (עלות שולית)", "he"), "fr");
+  assert.equal(speechLangOf({ ...list, language: "עברית / עברית" }, "X נמדד", "fr"), "he");
+  // Every other list: the side decides, as it always has.
+  assert.equal(speechLangOf({ language: "Hébreu / Français" }, "עלות", "fr"), "fr");
+  assert.equal(speechLangOf({ language: "Hébreu / Français" }, "עלות", undefined), undefined);
 });

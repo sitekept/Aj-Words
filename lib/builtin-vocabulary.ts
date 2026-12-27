@@ -42,7 +42,8 @@ export const isBuiltinListId = (listId: string) => builtinCatalogue.has(listId);
 
 /**
  * Is `list` shown in `locale`? Every list in French; in Hebrew a bundled list
- * only when it has a `he` block. A list created in the app always is.
+ * only when it has a `he` block; a retired one nowhere. A list created in the
+ * app always is.
  */
 export const isListVisibleIn = (list: { id: string }, locale: Locale): boolean =>
   isListVisibleWith(builtinCatalogue, list, locale);

@@ -6,11 +6,13 @@ import {
   MAX_BOX,
   clampBox,
   countDue,
+  countToReview,
   deriveStatusFromBox,
   getDueItems,
   inferSrsFromLegacy,
   initialSrs,
   isDue,
+  isToReview,
   scheduleNext,
   scheduleOutcome
 } from "./srs.ts";
@@ -160,4 +162,17 @@ test("scheduleOutcome 'correct'/'wrong' match scheduleNext", () => {
     assert.deepEqual(scheduleOutcome(box, "wrong", NOW), scheduleNext(box, false, NOW));
   }
   assert.equal(scheduleOutcome(6, "wrong", NOW).box, 5);
+});
+
+test("« à revoir » is about cards already studied: a list nobody started has none", () => {
+  const fresh = { attempts: 0, dueAt: "2026-04-30T00:00:00.000Z" };
+  const studiedDue = { attempts: 2, dueAt: plusDays(NOW, -1) };
+  const studiedLater = { attempts: 2, dueAt: plusDays(NOW, 3) };
+  assert.equal(isDue(fresh, NOW), true, "a new card is available to study");
+  assert.equal(isToReview(fresh, NOW), false);
+  assert.equal(isToReview(studiedDue, NOW), true);
+  assert.equal(isToReview(studiedLater, NOW), false);
+  const items = (...cards: object[]) => cards as Parameters<typeof countToReview>[0];
+  assert.equal(countToReview(items(fresh, fresh, fresh), NOW), 0);
+  assert.equal(countToReview(items(fresh, studiedDue, fresh, studiedLater), NOW), 1);
 });

@@ -20,6 +20,7 @@
 //
 // Pure and framework-free (no `@/` imports): safe to import from node tests.
 
+import { MICRO_PLOTS } from "./figures-micro.ts";
 import { MESSAGES, type Messages } from "./i18n/index.ts";
 
 export type FigureMarker = {
@@ -59,24 +60,35 @@ type PlotCurveDefinition = {
   at: (t: number) => [number, number] | null;
   /** Where on the path (0…1) the label sits; the last drawn point by default. */
   labelAt?: number;
+  /** The label goes under the line instead of over it: a parallel curve is just above. */
+  labelBelow?: boolean;
 };
 
-type PlotDefinition = {
+export type PlotDefinition = {
   axes: { x: string; y: string };
   curves: PlotCurveDefinition[];
   dots?: Array<{ x: number; y: number; label: string }>;
+  /** Shaded polygons, under the curves. */
+  areas?: Array<Array<[number, number]>>;
+  /** Straight stretches drawn in bold, over the curves. */
+  marks?: PlotMark[];
 };
+
+export type PlotMark = { from: [number, number]; to: [number, number] };
 
 export type PlotCurve = {
   label: string;
   points: Array<[number, number]>;
   labelPoint: [number, number];
+  labelBelow: boolean;
 };
 
 export type PlotGeometry = {
   axes: { x: string; y: string };
   curves: PlotCurve[];
   dots: Array<{ x: number; y: number; label: string }>;
+  areas: Array<Array<[number, number]>>;
+  marks: PlotMark[];
 };
 
 const line =
@@ -212,7 +224,8 @@ const PLOTS: Record<string, PlotDefinition> = {
       { label: "D", at: line(0.05, 0.9, 0.9, 0.08) },
       { label: "MR", at: line(0.05, 0.9, 0.475, 0.08) }
     ]
-  }
+  },
+  ...MICRO_PLOTS
 };
 
 const FIGURES: Record<string, FigureDefinition> = {
@@ -301,9 +314,15 @@ export const plotGeometry = (name: string): PlotGeometry | null => {
     const labelPoint: [number, number] = inBox(labelled)
       ? [round(labelled[0]), round(labelled[1])]
       : points[points.length - 1];
-    return { label: curve.label, points, labelPoint };
+    return { label: curve.label, points, labelPoint, labelBelow: curve.labelBelow ?? false };
   });
-  return { axes: plot.axes, curves, dots: plot.dots ?? [] };
+  return {
+    axes: plot.axes,
+    curves,
+    dots: plot.dots ?? [],
+    areas: plot.areas ?? [],
+    marks: plot.marks ?? []
+  };
 };
 
 /** The density drawing for a registered name, or null (unknown, or a plot). */

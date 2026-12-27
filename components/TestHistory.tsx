@@ -11,6 +11,8 @@ import type { TestHistoryEntry, VocabularyItem } from "@/types/vocabulary";
 interface TestHistoryProps {
   entries: TestHistoryEntry[];
   items?: VocabularyItem[];
+  /** A `termFirst` list: name a card by its question, not by its answer. */
+  questionFirst?: boolean;
   onReview: (entry: TestHistoryEntry) => void;
 }
 
@@ -22,7 +24,7 @@ const formatDate = (value: string, locale: Locale) =>
     minute: "2-digit"
   }).format(new Date(value));
 
-export function TestHistory({ entries, items, onReview }: TestHistoryProps) {
+export function TestHistory({ entries, items, questionFirst, onReview }: TestHistoryProps) {
   const messages = useMessages();
   const t = messages.history;
   const locale = useLocale();
@@ -33,7 +35,13 @@ export function TestHistory({ entries, items, onReview }: TestHistoryProps) {
   // helpers live in lib/stats.ts). Each block only renders when it has data.
   const sessions = sessionSuccessSeries(entries);
   const hardest = items ? hardestWords(items) : [];
-  const dueBuckets = items ? dueByDay(items, new Date().toISOString(), 7, messages) : [];
+  const dueBuckets = items ? dueByDay(
+        // « À revoir » is about cards already studied (lib/srs.ts `isToReview`).
+        items.filter((item) => item.attempts > 0),
+        new Date().toISOString(),
+        7,
+        messages
+      ) : [];
   const dueTotal = dueBuckets.reduce((sum, bucket) => sum + bucket.count, 0);
   const maxDue = Math.max(...dueBuckets.map((bucket) => bucket.count), 1);
   const hasStats = sessions.length > 0 || hardest.length > 0 || dueTotal > 0;
@@ -86,8 +94,8 @@ export function TestHistory({ entries, items, onReview }: TestHistoryProps) {
               <ul className="stats-chip-list" aria-label={t.hardestList}>
                 {hardest.map(({ item, wrongCount }) => (
                   <li className="stats-chip" key={item.id}>
-                    <span dir={dirOf(item.word)}>
-                      <RichText text={item.word} />
+                    <span dir={dirOf(questionFirst ? item.translation : item.word)}>
+                      <RichText text={questionFirst ? item.translation : item.word} />
                     </span>
                     <span
                       className="stats-chip-count"

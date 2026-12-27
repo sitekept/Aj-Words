@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { createListWithTerms, gotoHome, startMode, type WordPair } from "./helpers";
+import { createListWithTerms, frenchTitleOf, gotoHome, startMode, type WordPair } from "./helpers";
 
 // Course cards carry inline markup in their fields (lib/rich-text.ts): `$…$`
 // is maths rendered by KaTeX, `` `…` `` is code. A question whose answer is
@@ -205,28 +205,22 @@ test("a distribution's shape is drawn, and asked as « Choisis la courbe »", as
 test("an economics graph is drawn with its axes and labelled curves", async ({ page }) => {
   const csp = watchCsp(page);
   await gotoHome(page);
-  await page.goto("/?list=perso-micro-couts-profit");
+  await page.goto("/?list=perso-micro-marche");
   await expect(
-    page.getByRole("heading", { level: 1, name: "Micro-éco — Coûts & profit" })
+    page.getByRole("heading", { level: 1, name: frenchTitleOf("perso-micro-marche") })
   ).toBeVisible();
 
-  // The supply curve (in a note), TC / VC and the unit costs.
-  const plots = page.locator(".word-row svg.rich-figure-plot");
-  await expect(plots).toHaveCount(3);
-  const costs = page.getByRole("img", {
-    name: "Coûts unitaires : MC, ATC et AVC en U ; MC coupe AVC puis ATC à leur minimum"
-  });
-  await expect(costs).toBeVisible();
-  // One labelled curve per cost, on labelled axes.
-  await expect(costs.locator(".rich-figure-series")).toHaveCount(3);
-  for (const label of ["MC", "ATC", "AVC", "X", "C"]) {
-    await expect(costs.getByText(label, { exact: true })).toHaveCount(1);
+  const equilibrium = page.locator(".word-row svg.rich-figure-plot").first();
+  await expect(equilibrium).toBeVisible();
+  await expect(equilibrium.locator(".rich-figure-series")).toHaveCount(2);
+  for (const label of ["D", "S", "E"]) {
+    await expect(equilibrium.getByText(label, { exact: true })).toHaveCount(1);
   }
-  // The Hebrew term is the word to learn.
-  // Shown with its vowels (lib/niqqud.ts): the letters are what is checked.
+  // The Hebrew term is the question. Shown with its vowels (lib/niqqud.ts):
+  // the letters are what is checked.
   await expect
     .poll(async () => (await page.locator(".word-list").innerText()).replace(/[\u0591-\u05BD\u05BF\u05C1\u05C2]/g, ""))
-    .toContain("עלות שולית");
+    .toContain("שיווי משקל תחרותי");
   await expect(page.locator(".word-list")).not.toContainText("[[fig:");
   expect(csp).toEqual([]);
 });

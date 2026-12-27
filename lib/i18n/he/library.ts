@@ -14,6 +14,7 @@ export const library = {
       count === 1 ? "מונח אחד מחכה לכם היום." : `${count} מונחים מחכים לכם היום.`,
     /** `<1/>` is the title of the list to start with, in bold. */
     next: "כדי להתחיל: <1/>",
+    nothingDue: "אין כרגע מונחים לחזרה. התקדמו בקצב שלכם!",
     start: "התחלה",
     allDone: "הכול מעודכן להיום. חזרו מחר!"
   },

@@ -19,3 +19,8 @@ tsconfig.tsbuildinfo
 .ruv-swarm
 .claude
 .usage/
+
+# The maintainer's own course PDFs (micro-economics): the source of the
+# perso-micro-* lists, never published. Nor shipped: nothing imports them.
+/Exo-Micro/
+/exo-micro/

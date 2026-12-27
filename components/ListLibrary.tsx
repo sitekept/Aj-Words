@@ -13,7 +13,7 @@ import { LanguageButton } from "@/components/LanguageButton";
 import { Mascot } from "@/components/Mascot";
 import { TaggedText } from "@/components/TaggedText";
 import { ProgressSummary } from "@/components/ProgressSummary";
-import { countDue } from "@/lib/srs";
+import { countToReview } from "@/lib/srs";
 import { Button, IconButton, cx } from "@/components/ui";
 import { PERSONAL_LIBRARY, type LibraryChoice } from "@/lib/exam-choice";
 import { examLabel, groupListsByExam, isExamId } from "@/lib/exams";
@@ -210,14 +210,15 @@ export function ListLibrary({
     !groups[0].courses
   );
 
-  // The greeting counts what the cards' « à revoir » badges count (countDue),
+  // The greeting counts what the cards' « à revoir » badges count (cards already
+  // studied and due, never a list nobody has started),
   // over the lists on screen, and points at the first of them, in display
   // order, that has something due — so it starts with « Mots » rather than
   // with whichever list happens to be biggest.
   const shownLists = groups.flatMap((group) => group.lists);
   const dueByList = shownLists.map((list) => ({
     list,
-    due: countDue(list.items, now)
+    due: countToReview(list.items, now)
   }));
   // A course is closed until it is opened, so the panel first shows the
   // subjects and not every list. The open list's course opens by itself (the
@@ -236,7 +237,11 @@ export function ListLibrary({
   const isCourseOpen = (title: string) => courseOpen[title] ?? courses.length === 1;
 
   const totalDue = dueByList.reduce((sum, entry) => sum + entry.due, 0);
-  const nextList = dueByList.find((entry) => entry.due > 0)?.list ?? null;
+  // Nothing to review: the first list with cards never seen, to move on.
+  const nextList =
+    dueByList.find((entry) => entry.due > 0)?.list ??
+    shownLists.find((list) => list.items.some((item) => item.attempts === 0)) ??
+    null;
 
   const renderCard = (list: WordList) => (
     <article
@@ -264,11 +269,11 @@ export function ListLibrary({
       <div className="list-card-footer">
         <span>
           {t.card.modified(formatDate(list.updatedAt, locale))}
-          {countDue(list.items, now) > 0 ? (
+          {countToReview(list.items, now) > 0 ? (
             <>
               {" "}
               <span className="due-badge">
-                {t.card.due(countDue(list.items, now))}
+                {t.card.due(countToReview(list.items, now))}
               </span>
             </>
           ) : null}
@@ -318,7 +323,7 @@ export function ListLibrary({
             {nextList ? (
               <>
                 <p>
-                  {t.greeting.due(totalDue)}
+                  {totalDue ? t.greeting.due(totalDue) : t.greeting.nothingDue}
                 </p>
                 <p className="library-greeting-next">
                   <TaggedText
@@ -415,7 +420,7 @@ export function ListLibrary({
                   const courseHeadingId = `library-${key}-${course.key}`;
                   const open = isCourseOpen(course.title);
                   const due = course.lists.reduce(
-                    (sum, list) => sum + countDue(list.items, now),
+                    (sum, list) => sum + countToReview(list.items, now),
                     0
                   );
                   return (

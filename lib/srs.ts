@@ -76,6 +76,21 @@ export const getDueItems = (items: VocabularyItem[], now: string) =>
 export const countDue = (items: VocabularyItem[], now: string) =>
   getDueItems(items, now).length;
 
+/**
+ * « À revoir »: a card already studied whose review date has come. A card
+ * never seen is not a review — it is simply new — so a list nobody has started
+ * has nothing to review, whatever its size. This is what the counts and badges
+ * show, and what « Réviser (n) » asks; `isDue` stays the scheduler's own
+ * question, for which a new card is available right away.
+ */
+export const isToReview = (
+  item: Pick<VocabularyItem, "attempts" | "dueAt">,
+  now: string
+) => item.attempts > 0 && isDue(item, now);
+
+export const countToReview = (items: VocabularyItem[], now: string) =>
+  items.filter((item) => isToReview(item, now)).length;
+
 export const deriveStatusFromBox = (
   item: Pick<VocabularyItem, "box" | "attempts">
 ): LearningStatus => {

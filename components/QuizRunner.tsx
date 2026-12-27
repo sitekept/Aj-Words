@@ -66,9 +66,9 @@ import { useCardDir, useExplanationDir, useFieldDir } from "@/lib/useCardDir";
 import type { Messages } from "@/lib/i18n";
 import { allowsSelfCorrection } from "@/lib/quiz-modes";
 import { insertRetry, shouldQueueRetry } from "@/lib/quiz-retry";
-import { canSpeak, resolveSpeechLangs, speak } from "@/lib/speech";
+import { canSpeak, resolveSpeechLangs, speak, speechLangOf } from "@/lib/speech";
 import { useSpeechVoices } from "@/lib/useSpeechVoices";
-import { isDue } from "@/lib/srs";
+import { isDue, isToReview } from "@/lib/srs";
 import type {
   QuizAttempt,
   QuizDirection,
@@ -283,7 +283,19 @@ const getSessionItems = (
       ? activeItems
       : items;
 
-  return shuffle(pool).sort((first, second) => {
+  return mostOverdueFirst(pool);
+};
+
+/**
+ * « Réviser (n) » (the `test` mode while something is to review): exactly the
+ * n cards the button counts, those already studied and due. Never the cards
+ * not seen yet, which every other mode brings in.
+ */
+const getReviewItems = (items: VocabularyItem[], now: string) =>
+  mostOverdueFirst(items.filter((item) => isToReview(item, now)));
+
+const mostOverdueFirst = (items: VocabularyItem[]) =>
+  shuffle(items).sort((first, second) => {
     const firstDue = first.dueAt ? new Date(first.dueAt).getTime() : 0;
     const secondDue = second.dueAt ? new Date(second.dueAt).getTime() : 0;
     if (firstDue !== secondDue) {
@@ -291,7 +303,6 @@ const getSessionItems = (
     }
     return getAdaptivePriority(second) - getAdaptivePriority(first);
   });
-};
 
 const getQuestionType = (
   mode: QuizMode,
@@ -335,6 +346,7 @@ const buildQuestions = (
 ): BuiltQuestion[] => {
   const now = new Date().toISOString();
   const examPace = examPaceForRun(list, mode);
+  const reviewItems = mode === "test" ? getReviewItems(list.items, now) : [];
   // A mock exam's list is already the exam, in official order
   // (lib/mock-exams.ts): asked as is, never reordered by the SRS.
   const items = examPlan
@@ -343,7 +355,9 @@ const buildQuestions = (
       : shuffleWithinSections(list.items, examPlan.sections)
     : examPace
       ? getExamSeries(list.items, examPace.seriesLength, now)
-      : getSessionItems(list.items, mode, now);
+      : reviewItems.length
+        ? reviewItems
+        : getSessionItems(list.items, mode, now);
 
   return items.map((item, index) => {
     const promptAnswer = describePromptAnswer(item, direction);
@@ -446,9 +460,17 @@ const createInitialState = (
     session?.feedback && validQuestionIds.has(session.feedback.itemId)
       ? session.feedback
       : null;
+  // Questions whose card left the list since (deleted, or retired from the
+  // bundle) are gone from `questions`: the place in the run moves up with them.
+  const listIds = new Set(list.items.map((item) => item.id));
+  const goneBefore = savedQuestions.length
+    ? (session?.questions ?? [])
+        .slice(0, session?.index ?? 0)
+        .filter((question) => !listIds.has(question.itemId)).length
+    : 0;
   const safeIndex =
     session && questions.length
-      ? Math.min(Math.max(0, session.index), questions.length - 1)
+      ? Math.min(Math.max(0, session.index - goneBefore), questions.length - 1)
       : 0;
   // Exam mode: a run resuming its saved questions keeps its absolute deadline
   // (the clock kept running while away); a fresh or rebuilt series gets the
@@ -548,9 +570,13 @@ export function QuizRunner({
   // cloze sentences are English in the "English / Hebrew" lists). So do
   // restatement prompts: the sentence and its restatements are one language.
   const promptLang = current
-    ? current.isCloze || current.isRestatement || sessionDirection !== "reverse"
-      ? speechLangs.word
-      : speechLangs.translation
+    ? speechLangOf(
+        list,
+        current.prompt,
+        current.isCloze || current.isRestatement || sessionDirection !== "reverse"
+          ? speechLangs.word
+          : speechLangs.translation
+      )
     : undefined;
 
   // altAnswers are alternatives for the translation side, so they apply only

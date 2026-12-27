@@ -748,7 +748,7 @@ test("a question with hand-written options in Hebrew: four options, the Hebrew a
 // 6. Formulas
 // ---------------------------------------------------------------------------
 
-for (const listId of ["perso-micro-couts-profit", "perso-stats-probabilites"]) {
+for (const listId of ["perso-stats-dispersion", "perso-stats-probabilites"]) {
   test(`a formula answer in Hebrew is always multiple choice, rendered by KaTeX (${listId})`, async ({
     page
   }) => {

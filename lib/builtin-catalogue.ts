@@ -116,6 +116,12 @@ export interface BuiltinTerm {
   altAnswers?: string[];
   tags?: string[];
   distractors?: string[];
+  /**
+   * No longer shown, asked or counted, in any language. The card stays in the
+   * file, in its place: ids are positional, and the progress a learner has on
+   * it stays stored under its id (removing the flag brings both back).
+   */
+  retired?: boolean;
   he?: BuiltinTermTranslation;
 }
 
@@ -133,6 +139,17 @@ export interface BuiltinVocabularyEntry {
   section?: string;
   /** Course of a personal list, normalized with `normalizeCourse`. */
   course?: string;
+  /**
+   * The whole list is no longer shown, in any language. Not a tombstone
+   * (lib/retired-lists.ts), which would delete the stored progress: the list
+   * stays in the catalogue, like one hidden in Hebrew.
+   */
+  retired?: boolean;
+  /**
+   * A course list whose cards are all questions (`translation`) with their
+   * answer (`word`): the list of its cards shows the question first.
+   */
+  termFirst?: boolean;
   source?: string;
   he?: BuiltinListTranslation;
   terms?: BuiltinTerm[];
@@ -254,6 +271,7 @@ const makeItems = (
     translation: typeof item.translation === "string" ? item.translation : "",
     // Notes, examples and tags (relation / part-of-speech) ship in the bundle.
     ...normalizeContentFields(item),
+    ...(item.retired === true ? { retired: true as const } : {}),
     status: "new",
     attempts: 0,
     correctCount: 0,
@@ -351,6 +369,7 @@ const compileEntry = (list: BuiltinVocabularyEntry): WordList => {
     exam: normalizeExamId(list.exam),
     section: normalizeListSection(list.section),
     ...(course ? { course } : {}),
+    ...(list.termFirst === true ? { termFirst: true as const } : {}),
     testHistory: list.testHistory ? makeSnapshotTestHistory(list.testHistory) : [],
     createdAt: normalizeDate(list.createdAt, BUILTIN_CREATED_AT) ?? BUILTIN_CREATED_AT,
     updatedAt: normalizeDate(list.updatedAt, BUILTIN_CREATED_AT) ?? BUILTIN_CREATED_AT,
@@ -376,6 +395,31 @@ export const validBuiltinEntries = (data: unknown): BuiltinVocabularyEntry[] =>
     : [];
 
 /**
+ * What a learner can see of `entries`: no retired list, no retired card. For
+ * the content checks and the counts; the app compiles the whole entries, so
+ * that ids and stored progress stay attached.
+ */
+export const shownBuiltinEntries = (
+  entries: readonly BuiltinVocabularyEntry[]
+): BuiltinVocabularyEntry[] =>
+  entries
+    .filter((entry) => entry.retired !== true)
+    .map((entry) =>
+      Array.isArray(entry.terms) && entry.terms.some((term) => term?.retired === true)
+        ? { ...entry, terms: entry.terms.filter((term) => term?.retired !== true) }
+        : entry
+    );
+
+/**
+ * `list` without its retired cards — what every screen, count and exercise
+ * reads. The same object when it has none.
+ */
+export const withoutRetiredItems = (list: WordList): WordList =>
+  list.items.some((item) => item.retired)
+    ? { ...list, items: list.items.filter((item) => !item.retired) }
+    : list;
+
+/**
  * Every entry compiled as a WordList in `locale` — EVERY entry, with or
  * without a version in that language (French content for those without).
  */
@@ -392,7 +436,10 @@ export interface BuiltinCatalogue {
   get(id: string, locale?: Locale): WordList | undefined;
   /** Is `id` a bundled list? Never depends on the language. */
   has(id: string): boolean;
-  /** Is the bundled list `id` written in `locale` (shown there)? */
+  /**
+   * Is the bundled list `id` written in `locale` (shown there)? Never when it
+   * is retired.
+   */
   hasVersion(id: string, locale: Locale): boolean;
 }
 
@@ -423,7 +470,7 @@ export const createBuiltinCatalogue = (
     has: (id) => ids.has(id),
     hasVersion: (id, locale) => {
       const entry = entriesById.get(id);
-      return entry ? hasLocaleVersion(entry, locale) : false;
+      return entry ? entry.retired !== true && hasLocaleVersion(entry, locale) : false;
     }
   };
 };
@@ -431,7 +478,8 @@ export const createBuiltinCatalogue = (
 /**
  * Is `list` shown in `locale`? A list created in the app (not in the
  * catalogue) always is, whatever it is written in; a bundled list only in a
- * language it has a version in — every one in French.
+ * language it has a version in — every one in French, except a retired list,
+ * shown nowhere.
  */
 export const isListVisibleWith = (
   catalogue: Pick<BuiltinCatalogue, "has" | "hasVersion">,

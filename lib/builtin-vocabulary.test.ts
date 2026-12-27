@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import { resolveBuiltinEntry, shownBuiltinEntries, type BuiltinVocabularyEntry } from "./builtin-catalogue.ts";
 import { CLOZE_RE } from "./cloze.ts";
 import { isExamId } from "./exams.ts";
 import { isListSection } from "./list-sections.ts";
@@ -33,10 +34,14 @@ type SeedEntry = {
   testHistory?: unknown;
 };
 
-const entries = (): SeedEntry[] => {
+/** The whole file, retired lists and cards included. */
+const allEntries = (): SeedEntry[] => {
   assert.ok(Array.isArray(seedData), "the seed file must be a JSON array");
   return seedData as SeedEntry[];
 };
+/** What a learner can see: the content checks run on this. */
+const entries = (): SeedEntry[] =>
+  shownBuiltinEntries(allEntries() as unknown as BuiltinVocabularyEntry[]) as unknown as SeedEntry[];
 
 test("the seed file is an array, so the module cannot crash at import time", () => {
   // lib/builtin-vocabulary.ts is evaluated at import time by the only page and
@@ -49,7 +54,7 @@ test("the seed file is an array, so the module cannot crash at import time", () 
 });
 
 test("every bundled list has an id and a title", () => {
-  for (const entry of entries()) {
+  for (const entry of allEntries()) {
     assert.equal(typeof entry.id, "string", "a bundled list needs an id");
     assert.ok((entry.id as string).trim(), "a bundled list needs a non-empty id");
     assert.equal(typeof entry.title, "string");
@@ -62,7 +67,7 @@ test("no bundled id is a retired one", () => {
   // would make the list vanish from every library with no message at all —
   // `isRetiredBuiltinList` puts the tombstone ahead of the live bundle on
   // purpose, because the stored data under that id belongs to the old list.
-  for (const entry of entries()) {
+  for (const entry of allEntries()) {
     assert.equal(
       RETIRED_BUILTIN_IDS.has(entry.id as string),
       false,
@@ -72,7 +77,7 @@ test("no bundled id is a retired one", () => {
 });
 
 test("bundled ids are unique", () => {
-  const ids = entries().map((entry) => entry.id as string);
+  const ids = allEntries().map((entry) => entry.id as string);
   assert.equal(new Set(ids).size, ids.length, "two bundled lists share an id");
 });
 
@@ -82,7 +87,7 @@ test("the bundle ships content only — never anyone's progress", () => {
   // attempts); `items` goes through `makeSnapshotItems`, which preserves
   // whatever progress the JSON carries. So a bundle built from `terms` cannot
   // leak practice history even if the export it came from was full of it.
-  for (const entry of entries()) {
+  for (const entry of allEntries()) {
     assert.ok(
       Array.isArray(entry.terms),
       `${String(entry.id)} must use "terms" (content only), not "items"`
@@ -322,7 +327,7 @@ test("the bundle contains no Hebrew niqqud", () => {
   // U+0591–U+05C7 are the cantillation and vowel points; U+05BE (maqaf, the
   // Hebrew hyphen) is ordinary punctuation and is allowed.
   const niqqud = /[\u0591-\u05BD\u05BF-\u05C7]/;
-  for (const entry of entries()) {
+  for (const entry of allEntries()) {
     assert.equal(niqqud.test(JSON.stringify(entry)), false, `${String(entry.id)} has niqqud`);
   }
 });
@@ -525,4 +530,78 @@ test("the Hebrew language names resolve to speech languages", () => {
   assert.deepEqual(resolveSpeechLangs("עברית / עברית"), { word: "he", translation: "he" });
   assert.deepEqual(resolveSpeechLangs("עברית / צרפתית"), { word: "he", translation: "fr" });
   assert.deepEqual(resolveSpeechLangs("עברית"), { word: "he" });
+});
+
+// ---------------------------------------------------------------------------
+// Question lists (`termFirst`: the micro-economics course): one direction,
+// question → answer, multiple choice in every mode, every trap hand-written.
+
+const questionLists = (locale: "fr" | "he") =>
+  shownBuiltinEntries(allEntries() as unknown as BuiltinVocabularyEntry[])
+    .filter((entry) => entry.termFirst)
+    .map((entry) => resolveBuiltinEntry(entry, locale));
+const FIGURE_ONLY = /^\[\[fig:[^\]]+\]\]$/;
+/** « $MC(x) = … » → « MC(x) »; null when the option is no equation. */
+const leftSide = (option: string) =>
+  /^\$([^$=]*?)=/.exec(option)?.[1].replace(/\s/g, "") ?? null;
+
+test("every card of a question list is multiple choice, with its own traps", () => {
+  assert.ok(questionLists("fr").length > 0);
+  for (const locale of ["fr", "he"] as const) {
+    for (const entry of questionLists(locale)) {
+      for (const term of entry.terms ?? []) {
+        assert.ok(isRestatementItem(term as never), `${entry.id} (${locale}): « ${term.translation} »`);
+      }
+    }
+  }
+});
+
+/**
+ * What the browser moves around in a mixed line: a digit, a formula or a comma
+ * that follows a letter of the other direction with no word in between joins
+ * that letter. « type א : 1 X » is then read « type 1 : א X », another question.
+ */
+function reorderedPart(text: string, locale: "fr" | "he"): string | null {
+  const plain = text.replace(/\[\[[^\]]*\]\]/g, "§").replace(/\$[^$]*\$/g, "§");
+  const first = plain.match(/[A-Za-zÀ-ÿא-ת]/)?.[0] ?? "";
+  const rtl = locale === "he" ? /[א-ת]/.test(plain) : /[א-ת]/.test(first);
+  const other = rtl ? "A-Za-zÀ-ÿ" : "א-ת";
+  const gap = "[^A-Za-zÀ-ÿא-ת]*?";
+  return plain.match(new RegExp(`[${other}]${gap}(?:\\d|[§·,;:]${gap}[${other}])`))?.[0] ?? null;
+}
+
+test("no digit of a question list is moved next to another word by the two directions", () => {
+  assert.equal(reorderedPart("10 travailleurs de type א : 1 X", "fr"), "א : 1");
+  assert.equal(reorderedPart("כל אחד 4 Y. 8 עובדים", "he"), "Y. 8");
+  assert.equal(reorderedPart("Le type א fait 1 X", "fr"), null);
+  for (const locale of ["fr", "he"] as const) {
+    for (const entry of questionLists(locale)) {
+      for (const term of entry.terms ?? []) {
+        for (const text of [term.translation, term.word, term.note ?? "", ...(term.distractors ?? [])]) {
+          assert.equal(reorderedPart(text, locale), null, `${entry.id} (${locale}): « ${text} »`);
+        }
+      }
+    }
+  }
+});
+
+test("the options of a question list do not give the answer away by their form", () => {
+  for (const locale of ["fr", "he"] as const) {
+    for (const entry of questionLists(locale)) {
+      for (const term of entry.terms ?? []) {
+        const options = [term.word, ...(term.distractors ?? [])];
+        const where = `${entry.id} (${locale}): « ${term.translation} »`;
+        assert.equal(
+          new Set(options.map(leftSide)).size,
+          1,
+          `${where} — every option starts with the same left-hand side, or none does`
+        );
+        const drawings = options.filter((option) => /\[\[fig:/.test(option));
+        assert.ok(
+          drawings.length === 0 || options.every((option) => FIGURE_ONLY.test(option)),
+          `${where} — a graph is only ever offered among graphs`
+        );
+      }
+    }
+  }
 });

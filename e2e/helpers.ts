@@ -153,6 +153,8 @@ export const feedback = (page: Page) => page.locator(".answer-feedback");
 interface BundleEntry {
   exam: string | null;
   he?: { title?: string };
+  /** No longer shown, in any language. */
+  retired?: boolean;
 }
 
 /**
@@ -161,7 +163,7 @@ interface BundleEntry {
  * AMIRNET's apart from the course lists (« Listes personnalisées »). The
  * lists without one (YAEL, and `yael-mots-ilan-berenstein`) are hidden in
  * Hebrew, so they are not here. Comparing the screen to these catches a
- * French title or a hidden list showing up in Hebrew without hard-coding 37
+ * French title or a hidden list showing up in Hebrew without hard-coding 36
  * titles; the specs also fix the counts, so the bundle cannot shrink unseen.
  */
 export const hebrewBundleTitles = () => {
@@ -169,7 +171,9 @@ export const hebrewBundleTitles = () => {
     readFileSync(path.join(process.cwd(), "lib", "builtin-vocabulary-data.json"), "utf8")
   ) as BundleEntry[];
   const titlesOf = (isShown: (entry: BundleEntry) => boolean) =>
-    entries.flatMap((entry) => (isShown(entry) && entry.he?.title ? [entry.he.title] : []));
+    entries.flatMap((entry) =>
+      isShown(entry) && !entry.retired && entry.he?.title ? [entry.he.title] : []
+    );
 
   return {
     amirnet: titlesOf((entry) => entry.exam === "amirnet"),
@@ -220,6 +224,8 @@ interface BundleTerm {
   note?: string;
   altAnswers?: string[];
   distractors?: string[];
+  /** Still in the bundle, never shown: its position holds the ids after it. */
+  retired?: boolean;
   he?: Partial<Record<"word" | "translation" | "note", string>> &
     Partial<Record<"altAnswers" | "distractors", string[]>>;
 }
@@ -263,29 +269,36 @@ export const frenchTitleOf = (listId: string) => bundledList(listId).title;
  * does.
  */
 export const hebrewCards = (listId: string): HebrewCard[] =>
-  (bundledList(listId).terms ?? []).map((term, index) => {
+  (bundledList(listId).terms ?? []).flatMap((term, index) => {
+    if (term.retired) {
+      return [];
+    }
     const block = term.he ?? {};
     const text = (field: "word" | "translation" | "note"): string =>
       field in block ? (block[field] ?? "") : (term[field] ?? "");
     const texts = (field: "altAnswers" | "distractors"): string[] =>
       field in block ? (block[field] ?? []) : (term[field] ?? []);
-    return {
+    return [{
       id: `${listId}-term-${String(index + 1).padStart(3, "0")}`,
       word: text("word"),
       translation: text("translation"),
       note: text("note"),
       altAnswers: texts("altAnswers"),
       distractors: texts("distractors")
-    };
+    }];
   });
 
 /** A card in French (the bundle's own fields), for what a switch must keep. */
 export const frenchCards = (listId: string): Array<Pick<HebrewCard, "id" | "word" | "translation">> =>
-  (bundledList(listId).terms ?? []).map((term, index) => ({
-    id: `${listId}-term-${String(index + 1).padStart(3, "0")}`,
-    word: term.word,
-    translation: term.translation
-  }));
+  (bundledList(listId).terms ?? []).flatMap((term, index) =>
+    term.retired
+      ? []
+      : [{
+          id: `${listId}-term-${String(index + 1).padStart(3, "0")}`,
+          word: term.word,
+          translation: term.translation
+        }]
+  );
 
 /** Whitespace as the browser shows it: runs collapsed, edges trimmed. */
 export const squash = (text: string) => text.replace(/\s+/g, " ").trim();

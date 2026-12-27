@@ -73,7 +73,7 @@ test("a practice quiz cheers after the tenth word, not before", async ({ page })
 test("« Me tester » never interrupts with a toast", async ({ page }) => {
   await gotoHome(page);
   await createListWithTerms(page, "E2E Dix mots test", TWELVE);
-  // Every card of a fresh list is due, so the button reads « Réviser (12) ».
+  // A fresh list has nothing to review yet, so the button reads « Me tester ».
   await startMode(page, /^(Réviser|Me tester)/);
   await expect(page.locator(".study-count")).toHaveText("1 / 12");
 

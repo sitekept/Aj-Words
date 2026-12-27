@@ -4394,6 +4394,18 @@ span.rich-math,
   fill: var(--text);
 }
 
+/* A stretch of an axis or of a price line that the question is about. */
+.rich-figure-mark {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.rich-figure-plot .rich-figure-area {
+  fill-opacity: 0.28;
+}
+
 /* T-accounts: ink on the page colour, the rules in the muted tone. */
 .rich-taccount {
   width: min(100%, 15rem);

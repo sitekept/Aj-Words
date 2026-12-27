@@ -16,6 +16,7 @@ import {
   saveLists,
   touchList
 } from "@/lib/vocabulary-storage";
+import { withoutRetiredItems } from "@/lib/builtin-catalogue";
 import { normalizeContentFields } from "@/lib/item-content";
 import { normalizeCourse } from "@/lib/courses";
 import { RETIRED_BUILTIN_IDS, restoredListId } from "@/lib/retired-lists";
@@ -123,7 +124,9 @@ export const useVocabularyStore = (locale: Locale | null) => {
   const [hydrated, setHydrated] = useState(false);
   const [storageError, setStorageError] = useState<string | null>(null);
   const firstPersistSkippedRef = useRef(false);
-  const { lists } = state;
+  // What the app reads: the lists without their retired cards. `state.lists`
+  // keeps those, because a save rewrites the stored progress from it.
+  const lists = useMemo(() => state.lists.map(withoutRetiredItems), [state.lists]);
   // The language a local copy's title is written in (« (copie locale) »):
   // stored data, written once, never rewritten. A stable object per language.
   const storageMessages = messagesFor(locale);

@@ -21,7 +21,7 @@ import { useCardDir, useExplanationDir } from "@/lib/useCardDir";
 import type { Messages } from "@/lib/i18n/index";
 import { encouragementFor } from "@/lib/motivation";
 import { authoredChoiceFaces, authoredChoiceKind, isRestatementItem } from "@/lib/quiz-options";
-import { canSpeak, resolveSpeechLangs, speak } from "@/lib/speech";
+import { canSpeak, resolveSpeechLangs, speak, speechLangOf } from "@/lib/speech";
 import { hasFigure, hasRichMarkup, parseRichText } from "@/lib/rich-text";
 import { RichText } from "@/components/RichText";
 import { useSpeechVoices } from "@/lib/useSpeechVoices";
@@ -223,8 +223,12 @@ export function FlashcardMode({
         : isFormula
           ? messages.flashcards.faces.formula
           : messages.flashcards.faces.translation;
-  const faceLang = flipped && !sentenceFirst ? speechLangs.translation : speechLangs.word;
   const faceText = flipped ? backText : frontText;
+  const faceLang = speechLangOf(
+    list,
+    faceText,
+    flipped && !sentenceFirst ? speechLangs.translation : speechLangs.word
+  );
 
   useEffect(() => {
     setIndex(getSafeInitialIndex(initialIndex, cards.length));

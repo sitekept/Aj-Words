@@ -157,8 +157,8 @@ through small helpers (`readPreferredListId`/`writePreferredListId`,
 
 ## 5. Builtin lists and copy-on-write
 
-> **Current state:** the bundle ships **63 lists / 1685 cards**: two exams plus forty-seven personal course lists (see
-> [§5.2](#52-exams-and-the-library-sections)), so builtin lists are live; 37 of them also have a
+> **Current state:** the bundle ships **62 lists / 1704 cards** (57 more cards, one whole list among them, are retired: kept in the file, never shown, [§5.3](#53-the-bundle-in-two-languages)): two exams plus forty-six personal course lists (see
+> [§5.2](#52-exams-and-the-library-sections)), so builtin lists are live; 36 of them also have a
 > Hebrew version ([§5.3](#53-the-bundle-in-two-languages)). The old
 > starter list was retired (its id is among the tombstones of
 > [§5.1](#51-retired-builtin-lists)). The bundle is authored **only** by editing
@@ -294,7 +294,7 @@ flowchart LR
 
 Two questions are kept apart, and mixing them is the bug to avoid:
 
-- **Existence — `listsFor(locale)` always returns all 63 lists.** A list with no `he` block
+- **Existence — `listsFor(locale)` always returns all 63 entries, retired ones included.** A list with no `he` block
   comes with its French content. `mergeStoredLists` keeps only the lists of the catalogue
   and `saveLists` rewrites the progress overlays from memory, so a list absent from the
   Hebrew catalogue would lose its stored progress at the first save. `has(id)` /
@@ -305,10 +305,19 @@ Two questions are kept apart, and mixing them is the bug to avoid:
   rule and is the single predicate for every place a list can surface (library, welcome
   counts, the open list, the remembered list and `?list=` links, the mock-exam pool).
 
-Today 37 of the 63 lists have a Hebrew version (770 cards): the nine AMIRNET lists
-(English → Hebrew) and 28 course lists (Hebrew term → Hebrew definition). The seven YAEL lists,
+Today 36 of the 62 lists shown have a Hebrew version (789 cards): the nine AMIRNET lists
+(English → Hebrew) and 27 course lists (Hebrew term → Hebrew definition). The seven YAEL lists,
 `yael-mots-ilan-berenstein` and the `perso-oulpan-*` lists teach Hebrew to those who do not speak it: no `he` block, hidden
 in Hebrew, their progress kept like any other list's.
+
+**Retired cards and lists (`"retired": true`).** A shipped list is append-only, so a card that
+should no longer be asked stays in the file with the flag: its position keeps the ids of the
+cards after it. The catalogue still compiles it (`VocabularyItem.retired`), the store keeps it
+in `state.lists` — which is what is saved, backed up and re-read in the other language — and
+`useVocabularyStore` hands the app `withoutRetiredItems(list)`, so no screen, count or quiz sees
+it. On a list entry the flag makes `hasVersion` false in both languages. Progress therefore
+survives, and comes back if the flag is removed (`lib/retired-cards.test.ts`). This is not
+`RETIRED_BUILTIN_IDS` ([§5.1](#51-retired-builtin-lists)), which discards the stored overlay.
 
 **Progress re-attaches by card id, in both languages.** `mergeBuiltinListWithLocalState(stored,
 locale)` rebuilds a bundled list from the catalogue **in that language**, then overlays the
@@ -442,6 +451,15 @@ nothing stays hidden).
 
 Completed quizzes are also appended to `list.testHistory`, **capped at the 30 most recent
 entries** (`addTestHistory` slices to 30).
+
+### « À revoir » counts studied cards only
+
+A new card is *due* (`isDue`: available to study), but it is not *to review*. Every number the
+learner reads — the list and course badges, the greeting, « Réviser (n) », the forecast in the
+history — uses `isToReview` / `countToReview` (`lib/srs.ts`): at least one attempt **and** a due
+date that has passed. A list nobody started shows no number, however long it is. « Réviser (n) »
+asks exactly those *n* cards; with none, the same button reads « Me tester » and the session is
+drawn as before. Progress is local to each browser, so the count is always the learner's own.
 
 ### ADR: FSRS schedules `dueAt`; the Leitner box stays the mastery scale
 

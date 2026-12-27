@@ -300,14 +300,16 @@ test("the real bundle: the Hebrew library is AMIRNET and the courses", () => {
   const shown = hebrew.filter((list) => isListVisibleIn(list, "he"));
   const hidden = hebrew.filter((list) => !isListVisibleIn(list, "he"));
 
-  assert.equal(shown.length, 37);
+  assert.equal(shown.length, 36);
   assert.equal(shown.filter((list) => list.exam === "amirnet").length, 9);
-  assert.equal(shown.filter((list) => list.exam === undefined).length, 28);
+  assert.equal(shown.filter((list) => list.exam === undefined).length, 27);
   // An exam is shown whole or not at all: the mock exams draw from every list.
   assert.equal(shown.some((list) => list.exam === "yael"), false);
   assert.deepEqual(
     hidden.map((list) => list.id).sort(),
     [
+      // Retired whole: hidden in both languages, progress kept.
+      "perso-micro-monopole",
       // The ulpan lists teach Hebrew to French speakers, like YAEL.
       "perso-oulpan-adjectifs",
       "perso-oulpan-avoir",

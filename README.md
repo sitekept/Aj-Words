@@ -8,8 +8,8 @@ A premium, offline-first vocabulary learning PWA. Build word lists, drill them w
 
 ## Features
 
-- **Two languages** — the app asks « Français » or « עברית » on a first visit, remembers the choice, and a « Langue » button on the home screens (plus an icon in the top bar) changes it later. Existing testers are French without being asked; a link ending in `?lang=he` opens the app directly in Hebrew. Hebrew reads right to left throughout: the interface, and 37 of the 48 bundled lists (AMIRNET English → Hebrew, and the course lists with Hebrew definitions). The YAEL and Oulpan lists teach Hebrew to French speakers, so they are hidden in Hebrew. A card keeps its identity across languages, so progress follows the learner when they switch.
-- **Exam library** — a bundled library of 1685 cards in 63 lists — two exams plus personal course lists (comptabilité, Excel, micro-économie, statistiques, maths, oulpan), shown in sections: **Amirnet** (English → French, with the Hebrew in the note; English → Hebrew in the Hebrew version) and **YAEL** (Hebrew → French; French version only). Vocabulary, logical connectors, verbs with prepositions, gap-fill sentences and restatement questions, all in the official exam formats (provenance in `docs/SOURCES.md`).
+- **Two languages** — the app asks « Français » or « עברית » on a first visit, remembers the choice, and a « Langue » button on the home screens (plus an icon in the top bar) changes it later. Existing testers are French without being asked; a link ending in `?lang=he` opens the app directly in Hebrew. Hebrew reads right to left throughout: the interface, and 36 of the 62 bundled lists (AMIRNET English → Hebrew, and the course lists with Hebrew definitions). The YAEL and Oulpan lists teach Hebrew to French speakers, so they are hidden in Hebrew. A card keeps its identity across languages, so progress follows the learner when they switch.
+- **Exam library** — a bundled library of 1704 cards in 62 lists — two exams plus personal course lists (comptabilité, Excel, micro-économie, statistiques, maths, oulpan), shown in sections: **Amirnet** (English → French, with the Hebrew in the note; English → Hebrew in the Hebrew version) and **YAEL** (Hebrew → French; French version only). Vocabulary, logical connectors, verbs with prepositions, gap-fill sentences and restatement questions, all in the official exam formats (provenance in `docs/SOURCES.md`).
 - **Mock exams** — « Examens blancs »: three timed mocks per exam in the official format (no shared question), answered blind and corrected at the end, each part on its own clock as on the day, with pause and stop, plus « Examen complet » with every card at the official pace. Answers count toward each list's progress.
 - **Hebrew vowels** — in the French version, the Hebrew of the bundled cards is shown with its vowels (niqqud); a « Voyelles » button hides them, on a list and during an exercise. Answers never need them.
 - **Light & dark** — follows the system by default; a topbar button forces light or dark.
@@ -76,7 +76,7 @@ Everything you create stays on your device in `localStorage`. There are no accou
 
 The interface is in French or in Hebrew, at the learner's choice (see **Two languages** in the feature list). The language is stored on the device (`ajwords.v1.locale`) like the rest; page metadata (title, share card, manifest) stays French.
 
-The app ships a bundled library (`lib/builtin-vocabulary-data.json`: 63 lists, 1685 cards, grouped by exam — see `lib/exams.ts`), which every install receives. Bundled lists are **content only** — no study progress travels with
+The app ships a bundled library (`lib/builtin-vocabulary-data.json`: 62 lists shown, 1704 cards, grouped by exam — see `lib/exams.ts`), which every install receives. Bundled lists are **content only** — no study progress travels with
 them; your own progress on them lives on your device and survives app updates. Lists without an exam — personal lists shipped in the bundle (course terms, formulas…) and your own lists — are the welcome menu's third choice, « Listes personnalisées », grouped by the optional « Cours » you give each list. When the bundle is empty, a fresh install seeds a single deletable demo list instead
 (`lib/demo-list.ts`).
 
@@ -111,6 +111,12 @@ Standing rules, all guarded by `lib/builtin-vocabulary.test.ts` (run `npm test`)
   (`lib/retired-lists.ts`) and the list would vanish everywhere, silently.
 - Before **removing** a list from the bundle, append its id to `RETIRED_BUILTIN_IDS`, or
   its stored progress overlays resurface as lists of blank cards.
+- To take a card (or a whole list) off every screen **without losing anyone's progress**,
+  keep it in the file and add `"retired": true` to it. Nothing else moves, and removing the
+  flag brings it back with the progress it had.
+- `"termFirst": true` marks a **question list** (the micro-economics course): `translation`
+  is the term or the question, `word` the right answer, `distractors` exactly three
+  hand-written traps. It is only ever flashcards and multiple choice, one way.
 
 One rule the tests cannot guard: **a shipped list is append-only.** Card ids are
 positional (`<listId>-term-001`…) and stored progress is re-attached by id, so inserting,
@@ -140,8 +146,8 @@ on each card, holding **only the fields that change**:
 - A list block holds `title`, `course`, `language`; a card block `word`, `translation`,
   `note`, `example`, `altAnswers`, `distractors`. A field left out keeps the French value;
   `""` (or `[]`) removes the field in Hebrew; `tags` are never translated.
-- A list is shown in Hebrew **only if it has a `he` block**. Today 37 of the 63 do: the
-  nine AMIRNET lists and 28 course lists. The seven YAEL lists, « Mots ilan Berenstein » and the « Oulpan » lists
+- A list is shown in Hebrew **only if it has a `he` block**. Today 36 of the 62 lists shown do: the
+  nine AMIRNET lists and 27 course lists. The seven YAEL lists, « Mots ilan Berenstein » and the « Oulpan » lists
   have none and stay hidden in Hebrew. An exam has a Hebrew version for **all** its lists
   or none (a mock exam would otherwise ask French questions in Hebrew).
 - Same cards, same ids, same order in both languages — the append-only rule above holds

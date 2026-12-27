@@ -359,10 +359,10 @@ test("in Hebrew, a list made in the app is shown among the course lists", async 
   await press(page, examChoice(page, "perso"));
   await openAllCourses(page);
 
-  // The 28 course lists in Hebrew and the list made in the app: nothing else
+  // The 27 course lists in Hebrew and the list made in the app: nothing else
   // — no French title, none of the lists Hebrew hides.
   const bundled = hebrewBundleTitles().personal;
-  expect(bundled).toHaveLength(28);
+  expect(bundled).toHaveLength(27);
   await expectLibraryTitles(page, [...bundled, LOCAL_TITLE]);
   // Grouped by course: the four Hebrew courses, then the lists without one.
   await expect(page.locator(".library-course-title")).toHaveCount(5);

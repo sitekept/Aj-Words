@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { FIGURE_NAMES, figureAlt, figureGeometry, isFigureName, measuresOf, plotGeometry } from "./figures.ts";
+import { MICRO_PLOTS } from "./figures-micro.ts";
 import { hasFigure, hasRichMarkup, parseRichText, plainText, withoutRichSegments } from "./rich-text.ts";
 import { isClozeText } from "./cloze.ts";
 
@@ -135,4 +136,27 @@ test("a plot name is a figure token too", () => {
   assert.equal(isFigureName("couts-unitaires"), true);
   assert.equal(hasFigure("Coûts [[fig:couts-unitaires]]"), true);
   assert.equal(plainText("[[fig:offre]]"), figureAlt("offre"));
+});
+
+test("the micro-economics graphs stay in their box and are all different", () => {
+  const names = Object.keys(MICRO_PLOTS);
+  assert.ok(names.length > 40);
+  const seen = new Map<string, string>();
+  for (const name of names) {
+    const plot = plotGeometry(name);
+    assert.ok(plot, name);
+    const points = [
+      ...plot.curves.flatMap((curve) => curve.points),
+      ...plot.areas.flatMap((area) => area),
+      ...plot.marks.flatMap((mark) => [mark.from, mark.to])
+    ];
+    assert.ok(points.length > 0, name);
+    for (const [x, y] of points) {
+      assert.ok(x >= -0.001 && x <= 1.001 && y >= -0.001 && y <= 1.001, `${name}: ${x}, ${y}`);
+    }
+    // Two drawings offered in one question must never be the same picture.
+    const picture = JSON.stringify(plot);
+    assert.equal(seen.get(picture), undefined, `${name} = ${seen.get(picture)}`);
+    seen.set(picture, name);
+  }
 });

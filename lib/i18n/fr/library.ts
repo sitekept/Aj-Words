@@ -16,6 +16,8 @@ export const library = {
         : `${count} mots t’attendent aujourd’hui.`,
     /** `<1/>` is the title of the list to start with, in bold. */
     next: "Pour commencer\u00a0: <1/>",
+    /** Instead of `due` when no studied card is due, but some were never seen. */
+    nothingDue: "Rien à revoir pour l’instant. Avance à ton rythme\u00a0!",
     start: "Commencer",
     allDone: "Tout est à jour pour aujourd’hui. Reviens demain\u00a0!"
   },

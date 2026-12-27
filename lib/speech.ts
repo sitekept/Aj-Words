@@ -90,6 +90,25 @@ export const resolveSpeechLangs = (
   return word ? { word } : {};
 };
 
+/**
+ * The voice for one side of a card. `sideLang` is the list's answer
+ * (`resolveSpeechLangs`), and stands for every list but a `termFirst` one,
+ * whose `language` (« Hébreu / Français ») names the question's language then
+ * the answer's while a question may also be a whole sentence in the second:
+ * there the text itself decides, by the script it opens with.
+ */
+export const speechLangOf = (
+  list: { language?: string; termFirst?: boolean },
+  text: string,
+  sideLang: string | undefined
+): string | undefined => {
+  if (!list.termFirst) {
+    return sideLang;
+  }
+  const { word, translation } = resolveSpeechLangs(list.language);
+  return /^\P{L}*\p{Script=Hebrew}/u.test(text) ? word : translation;
+};
+
 export const isSpeechSupported = (): boolean =>
   typeof window !== "undefined" && "speechSynthesis" in window;
 

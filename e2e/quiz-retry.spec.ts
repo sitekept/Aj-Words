@@ -127,7 +127,7 @@ test("« Me tester » is graded like the real thing: a miss does not come back",
 }) => {
   await gotoHome(page);
   await createListWithTerms(page, "E2E Retry Test", WORDS);
-  // A fresh list has every card due, so the button reads « Réviser (n) ».
+  // A fresh list has nothing to review yet, so the button reads « Me tester ».
   await startMode(page, /^(Réviser|Me tester)/);
 
   const answers = answerMapFor(WORDS);
