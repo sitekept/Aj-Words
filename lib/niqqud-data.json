@@ -2577,6 +2577,8 @@
     "מכך": "מִכָּךְ",
     "מכל": "מִכָּל",
     "מכן": "מִכֵּן",
+    "מכס": "מֶכֶס",
+    "מכסה": "מִכְסָה",
     "מכפלה": "מַכְפֵּלָה",
     "מכרות": "מִכְרוֹת",
     "מכריע": "מַכְרִיעַ",
@@ -2803,6 +2805,7 @@
     "משפיע": "מַשְׁפִּיעַ",
     "משפיעה": "מַשְׁפִּיעָה",
     "משפרת": "מְשַׁפֶּרֶת",
+    "משק": "מֶשֶׁק",
     "משקל": "מִשְׁקָל",
     "משקפות": "מְשַׁקְּפוֹת",
     "משקפיים": "מִשְׁקָפַיִים",
@@ -4680,6 +4683,9 @@
     "Avec 1, 2 puis 3 ouvriers, le champ א donne 13, 21 puis 26 kg et le champ ב donne 9, 15 puis 18 kg. On répartit au mieux 4 ouvriers entre ces deux champs. Quelle est la productivité marginale des ouvriers (תפוקה שולית של הפועלים) ?": {
       "0": "א",
       "1": "ב"
+    },
+    "Un pays produit deux biens : de l'huile d'olive, que l'on consomme, et des pressoirs, qui sont un bien d'investissement (מוצר השקעה). Un pressoir ne s'use jamais.": {
+      "0": "מוּצַר"
     }
   }
 }

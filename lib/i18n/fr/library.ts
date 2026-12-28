@@ -47,6 +47,14 @@ export const library = {
   otherLists: "Autres listes",
   /** Beside a course: « 18 listes ». */
   courseCount: (count: number) => `${count} ${count <= 1 ? "liste" : "listes"}`,
+  /** The exams of a course, inside its block (lib/course-exams.ts). */
+  courseExams: {
+    /** Beside the course's list count, while it is closed too. */
+    count: (count: number) => `${count} ${count <= 1 ? "examen" : "examens"}`,
+    title: (count: number) => `Examens blancs (${count})`,
+    description:
+      "Écrits d’après les examens des années passées\u00a0: mêmes thèmes et même difficulté, avec d’autres énoncés et d’autres chiffres."
+  },
   /** Description under the « Listes personnalisées » heading. */
   personalDescription:
     "Tes cours, tes termes, tes formules : tout ce que tu veux apprendre en plus.",

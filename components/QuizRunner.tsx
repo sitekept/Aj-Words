@@ -60,6 +60,8 @@ import {
   type ExamSection
 } from "@/lib/exam-sections";
 import { formatExamDuration } from "@/lib/mock-exams";
+import { courseExamOptions, type ExamBlock, earlierPrompts } from "@/lib/course-exams";
+import { ExamContext } from "@/components/ExamContext";
 import { useLocale, useMessages } from "@/lib/i18n/context";
 import { arrowKeyStep } from "@/lib/text-direction";
 import { useCardDir, useExplanationDir, useFieldDir } from "@/lib/useCardDir";
@@ -145,7 +147,22 @@ export interface ExamPlan {
   sections: ExamSection[];
   /** Keep the list's order (a numbered mock) or shuffle it within each part (the full exam). */
   ordered: boolean;
+  /**
+   * A course's exam (lib/course-exams.ts): questions leaning on shared data,
+   * shown above them, every authored option offered, and « Passer » to leave a
+   * question for the end, as one does on paper.
+   */
+  course?: { contexts: ReadonlyMap<string, ExamBlock[]> };
 }
+
+/** The options of a choice question; a course's exam offers all of its own. */
+const optionsFor = (
+  item: VocabularyItem,
+  list: WordList,
+  direction: QuizDirection,
+  examPlan?: ExamPlan
+): string[] =>
+  examPlan?.course ? courseExamOptions(item) : buildOptions(item, list.items, direction);
 
 // The full exam is reshuffled per run, but only within each part: the parts
 // keep their order and their clocks.
@@ -377,7 +394,7 @@ const buildQuestions = (
       item,
       type,
       options:
-        type === "choice" ? buildOptions(item, list.items, direction) : undefined,
+        type === "choice" ? optionsFor(item, list, direction, examPlan) : undefined,
       ...promptAnswer
     };
   });
@@ -385,7 +402,8 @@ const buildQuestions = (
 
 const hydrateQuestions = (
   list: WordList,
-  session: QuizSessionState | null
+  session: QuizSessionState | null,
+  examPlan?: ExamPlan
 ): BuiltQuestion[] => {
   if (!session?.questions.length) {
     return [];
@@ -426,7 +444,7 @@ const hydrateQuestions = (
     const options = optionsUsable
       ? question.options
       : rebuildChoice
-        ? buildOptions(item, list.items, direction)
+        ? optionsFor(item, list, direction, examPlan)
         : undefined;
 
     return [{
@@ -449,7 +467,7 @@ const createInitialState = (
   // A resumed run keeps the direction it was started with; the toggle only
   // affects fresh runs. Sessions without the field predate directions.
   const effectiveDirection = session ? session.direction ?? "forward" : direction;
-  const savedQuestions = hydrateQuestions(list, session);
+  const savedQuestions = hydrateQuestions(list, session, examPlan);
   const questions = savedQuestions.length
     ? savedQuestions
     : buildQuestions(list, mode, effectiveDirection, examPlan);
@@ -992,6 +1010,26 @@ export function QuizRunner({
     }));
   };
 
+  // « Passer » (a course's exam): the question goes to the end of the paper,
+  // options and all, and the next one comes. Nothing is recorded.
+  const canSkip = Boolean(examPlan?.course) && index < questions.length - 1;
+  const skipQuestion = () => {
+    if (deadlinePassed()) {
+      timeUpRef.current();
+      return;
+    }
+    setSessionState((value) => ({
+      ...value,
+      questions: [
+        ...value.questions.slice(0, value.index),
+        ...value.questions.slice(value.index + 1),
+        value.questions[value.index]
+      ],
+      selectedAnswer: "",
+      typedAnswer: ""
+    }));
+  };
+
   // Pause: the clock stops on what is left, and the question is hidden.
   const pauseExam = () => {
     if (!examPlan || paused || !deadline) {
@@ -1359,6 +1397,17 @@ export function QuizRunner({
               {messages.quiz.retryBadge}
             </p>
           ) : null}
+          {examPlan?.course?.contexts.has(current.item.id) ? (
+            <ExamContext
+              blocks={examPlan.course.contexts.get(current.item.id) ?? []}
+              earlier={earlierPrompts(
+                list.items,
+                examPlan.course.contexts,
+                questions.slice(0, index).map((question) => question.item.id),
+                current.item.id
+              )}
+            />
+          ) : null}
           <p className="eyebrow">
             {current.isCloze
               ? messages.quiz.eyebrow.cloze
@@ -1407,7 +1456,8 @@ export function QuizRunner({
             <div
               className={cx(
                 "choice-grid",
-                current.isRestatement && "choice-grid-sentences"
+                current.isRestatement && "choice-grid-sentences",
+                examPlan?.course && "choice-grid-exam"
               )}
               role="radiogroup"
               aria-label={messages.quiz.optionsLabel}
@@ -1531,6 +1581,11 @@ export function QuizRunner({
                     {messages.quiz.actions.dontKnow}
                   </Button>
                 )}
+                {canSkip ? (
+                  <Button type="button" variant="outline" onClick={skipQuestion}>
+                    {messages.quiz.actions.skip}
+                  </Button>
+                ) : null}
                 <Button type="submit" disabled={!canSubmit}>
                   {messages.quiz.actions.validate}
                 </Button>

@@ -1,0 +1,702 @@
+{
+  "id": "micro-2023-a",
+  "listPrefix": "perso-micro-",
+  "minutes": 150,
+  "title": {
+    "fr": "D'après 2023 — moed\u00a0A",
+    "he": "לפי 2023 — מועד\u00a0א'"
+  },
+  "groups": [
+    {
+      "id": "a",
+      "fr": [
+        "Quel que soit le prix du café, Yaël dépense exactement 60 ₪ par mois en café. On affirme trois choses sur sa demande de café :",
+        "I. Sa courbe de demande est une ligne droite.",
+        "II. L'élasticité-prix de sa demande (en valeur absolue) est de 1 à tous les prix.",
+        "III. Quand le prix double, elle achète deux fois moins de café."
+      ],
+      "he": [
+        "בכל מחיר של קפה, יעל מוציאה על קפה בדיוק 60 ₪ בחודש. לפניכם שלוש טענות על הביקוש שלה לקפה:",
+        "טענה א': עקומת הביקוש שלה היא קו ישר.",
+        "טענה ב': גמישות הביקוש שלה ביחס למחיר (בערך מוחלט) היא 1 בכל מחיר.",
+        "טענה ג': כשהמחיר מוכפל ב-2, היא קונה חצי מכמות הקפה."
+      ]
+    },
+    {
+      "id": "b",
+      "fr": [
+        "L'État fixe pour les pommes de terre un prix minimum, au-dessus de l'équilibre. Le marché est fermé et l'offre est croissante. L'État achète à ce prix tout ce que les consommateurs n'achètent pas et l'envoie gratuitement à l'étranger. On affirme trois choses :",
+        "I. Si la demande est rigide (élasticité plus petite que 1), les consommateurs dépensent plus qu'avant.",
+        "II. Le profit des producteurs augmente, mais leur recette peut baisser.",
+        "III. Si la demande est élastique (élasticité plus grande que 1), l'État dépenserait moins en remplaçant ces achats par une subvention aux consommateurs qui garantit aux producteurs le même prix."
+      ],
+      "he": [
+        "המדינה קובעת לתפוחי אדמה מחיר מינימום, גבוה ממחיר שיווי המשקל. השוק סגור ועקומת ההיצע עולה משמאל לימין. המדינה קונה במחיר הזה את כל מה שהצרכנים לא קונים ושולחת אותו לחו\"ל בחינם. לפניכם שלוש טענות:",
+        "טענה א': אם הביקוש קשיח (גמישות קטנה מ-1), הצרכנים מוציאים יותר מקודם.",
+        "טענה ב': רווח היצרנים עולה, אבל הפדיון שלהם יכול לרדת.",
+        "טענה ג': אם הביקוש גמיש (גמישות גדולה מ-1), המדינה הייתה מוציאה פחות אילו החליפה את הקניות האלה בסובסידיה לצרכנים שמבטיחה ליצרנים אותו מחיר."
+      ]
+    },
+    {
+      "id": "c",
+      "fr": [
+        "Sur un lac, 60 personnes possèdent chacune un bateau de type A et 60 autres un bateau de type B. Il y a aussi 330 pêcheurs locaux, tous identiques, qui travaillent dès que le salaire est d'au moins 15 kg de poisson par jour.",
+        "Le salaire est payé en poisson et le marché du travail est concurrentiel. Le propriétaire ne pêche pas ; il garde ce qui reste après les salaires.",
+        "Le tableau donne la pêche totale d'un bateau, en kg par jour. Au-delà de 6 pêcheurs, un pêcheur de plus n'ajoute rien.",
+        {
+          "head": [
+            "Pêcheurs",
+            "Bateau A",
+            "Bateau B"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "72",
+              "60"
+            ],
+            [
+              "2",
+              "168",
+              "150"
+            ],
+            [
+              "3",
+              "216",
+              "204"
+            ],
+            [
+              "4",
+              "252",
+              "246"
+            ],
+            [
+              "5",
+              "270",
+              "276"
+            ],
+            [
+              "6",
+              "276",
+              "288"
+            ]
+          ]
+        }
+      ],
+      "he": [
+        "באגם יש 60 אנשים שלכל אחד מהם סירה מסוג א', ו-60 אחרים שלכל אחד מהם סירה מסוג ב'. יש גם 330 דייגים מקומיים זהים, שמוכנים לעבוד אם השכר הוא לפחות 15 ק\"ג דגים ביום.",
+        "השכר משולם בדגים ושוק העבודה תחרותי. בעל הסירה אינו עובד בסירה, והוא מקבל את מה שנשאר אחרי תשלום השכר.",
+        "הטבלה מציגה את התפוקה הכוללת של סירה, בק\"ג ליום. דייג נוסף מעבר ל-6 אינו מוסיף דבר.",
+        {
+          "head": [
+            "דייגים",
+            "סירה א'",
+            "סירה ב'"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "72",
+              "60"
+            ],
+            [
+              "2",
+              "168",
+              "150"
+            ],
+            [
+              "3",
+              "216",
+              "204"
+            ],
+            [
+              "4",
+              "252",
+              "246"
+            ],
+            [
+              "5",
+              "270",
+              "276"
+            ],
+            [
+              "6",
+              "276",
+              "288"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d",
+      "fr": [
+        "Une petite économie fabrique des sacs et des paires de bottes. Chaque produit demande à la fois du travail, une machine et du cuir ; on ne peut pas remplacer l'un par l'autre.",
+        "Le tableau donne ce qu'il faut pour un sac, pour une paire de bottes, et la quantité disponible par jour. On peut produire des fractions d'unité.",
+        {
+          "head": [
+            "Facteur",
+            "Un sac",
+            "Une paire",
+            "Disponible"
+          ],
+          "rows": [
+            [
+              "Travail (heures)",
+              "1",
+              "3",
+              "280"
+            ],
+            [
+              "Machines (heures)",
+              "1",
+              "1",
+              "150"
+            ],
+            [
+              "Cuir (unités)",
+              "6",
+              "2",
+              "560"
+            ]
+          ]
+        },
+        "Les habitants consomment toujours 2 sacs pour une paire de bottes."
+      ],
+      "he": [
+        "משק קטן מייצר תיקים וזוגות מגפיים. כל מוצר דורש גם עבודה, גם מכונה וגם עור, ואי אפשר להחליף גורם ייצור אחד באחר.",
+        "הטבלה מציגה כמה דרוש לתיק אחד, כמה דרוש לזוג מגפיים אחד, ומהי הכמות הזמינה ליום. אפשר לייצר גם חלקי יחידות.",
+        {
+          "head": [
+            "גורם ייצור",
+            "תיק",
+            "זוג מגפיים",
+            "כמות זמינה"
+          ],
+          "rows": [
+            [
+              "עבודה (שעות)",
+              "1",
+              "3",
+              "280"
+            ],
+            [
+              "מכונות (שעות)",
+              "1",
+              "1",
+              "150"
+            ],
+            [
+              "עור (יחידות)",
+              "6",
+              "2",
+              "560"
+            ]
+          ]
+        },
+        "התושבים תמיד צורכים 2 תיקים על כל זוג מגפיים."
+      ]
+    },
+    {
+      "id": "e",
+      "fr": [
+        "Dans un petit pays, la demande de sacs de charbon pour barbecue est $X = 200 - 4P$ et l'offre locale est $X = 4P - 40$. $P$ est le prix d'un sac, en ₪. Le marché est concurrentiel.",
+        "Le pays peut importer autant de sacs qu'il veut au prix mondial de 20 ₪.",
+        "Chaque sac consommé dans le pays cause aux voisins une gêne de 6 ₪ à cause de la fumée (השפעה חיצונית שלילית)."
+      ],
+      "he": [
+        "במדינה קטנה הביקוש לשקי פחמים למנגל הוא $X = 200 - 4P$ וההיצע המקומי הוא $X = 4P - 40$. $P$ הוא מחיר שק, בשקלים. השוק תחרותי.",
+        "המדינה יכולה לייבא כל כמות של שקים במחיר העולמי, 20 ₪.",
+        "כל שק שנצרך במדינה גורם לשכנים נזק של 6 ₪ בגלל העשן (השפעה חיצונית שלילית)."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "fr": {
+        "prompt": "Sur un marché fermé et concurrentiel, sans effet sur des tiers, l'offre est une droite croissante et la demande une droite décroissante. La taxe par unité passe de 6 à 12 ₪ et on continue d'échanger. On compare des marchés qui ont le même équilibre sans taxe. Quelle phrase est toujours juste ?",
+        "answer": "Le bien-être baisse plus si l'offre et la demande sont élastiques",
+        "traps": [
+          "Le bien-être baisse plus si l'offre et la demande sont rigides",
+          "La recette de la taxe augmente quelles que soient les élasticités",
+          "La recette de la taxe baisse quelles que soient les élasticités",
+          "Le surplus des producteurs augmente si la demande est élastique"
+        ],
+        "note": "Le bien-être perdu vient des unités qui ne sont plus échangées. Plus l'offre et la demande sont élastiques, plus la quantité recule, et plus la perte grandit. La recette de la taxe peut monter ou baisser : 12 ₪ par unité, mais sur moins d'unités. Le surplus des producteurs baisse toujours, car leur prix net et leur quantité baissent."
+      },
+      "he": {
+        "prompt": "בשוק סגור ותחרותי, ללא השפעות חיצוניות, ההיצע הוא קו ישר עולה והביקוש הוא קו ישר יורד. המס ליחידה עולה מ-6 ל-12 ₪ והמסחר נמשך. משווים בין שווקים שיש להם אותו שיווי משקל ללא מס. איזה משפט נכון תמיד?",
+        "answer": "הרווחה יורדת יותר אם הביקוש וההיצע גמישים",
+        "traps": [
+          "הרווחה יורדת יותר אם הביקוש וההיצע קשיחים",
+          "ההכנסות מהמס עולות בכל רמה של גמישות",
+          "ההכנסות מהמס יורדות בכל רמה של גמישות",
+          "עודף היצרן עולה אם הביקוש גמיש"
+        ],
+        "note": "הרווחה שאובדת נובעת מהיחידות שכבר לא נסחרות. ככל שהביקוש וההיצע גמישים יותר, הכמות קטנה יותר וההפסד גדול יותר. ההכנסות מהמס יכולות לעלות או לרדת: 12 ₪ ליחידה, אבל על פחות יחידות. עודף היצרן תמיד יורד, כי גם המחיר נטו של היצרנים וגם הכמות שלהם יורדים."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Quelles affirmations sont justes ?",
+        "answer": "II et III seulement",
+        "traps": [
+          "I et II seulement",
+          "I et III seulement",
+          "II seulement",
+          "I, II et III"
+        ],
+        "note": "Sa demande est $X = \\dfrac{60}{P}$. C'est une courbe (une hyperbole) et non une droite : I est fausse. La dépense ne change jamais, donc la quantité baisse dans la même proportion que le prix monte : l'élasticité est de 1 et II est juste. À 10 ₪ elle achète 6 unités, à 20 ₪ elle en achète 3 : III est juste."
+      },
+      "he": {
+        "prompt": "אילו טענות נכונות?",
+        "answer": "רק ב' ו-ג'",
+        "traps": [
+          "רק א' ו-ב'",
+          "רק א' ו-ג'",
+          "רק ב'",
+          "א', ב' ו-ג'"
+        ],
+        "note": "הביקוש שלה הוא $X = \\dfrac{60}{P}$. זו עקומה (היפרבולה) ולא קו ישר, ולכן טענה א' שגויה. ההוצאה אף פעם לא משתנה, ולכן הכמות יורדת באותו יחס שבו המחיר עולה: הגמישות היא 1 וטענה ב' נכונה. במחיר 10 ₪ היא קונה 6 יחידות ובמחיר 20 ₪ היא קונה 3: טענה ג' נכונה."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Dans un petit pays, on mange les nouilles avec de la sauce piquante : ce sont des biens complémentaires (מוצרים משלימים). Toutes les nouilles sont importées, à un prix mondial fixe. La sauce est faite et vendue seulement dans le pays, en quantité fixe quel que soit son prix. Les nouilles sont un bien inférieur, la sauce un bien normal. Le revenu des habitants augmente. Que se passe-t-il ?",
+        "answer": "Le prix de la sauce monte et la quantité de nouilles baisse",
+        "traps": [
+          "Le prix de la sauce baisse et la quantité de nouilles baisse",
+          "Le prix de la sauce monte et la quantité de nouilles monte",
+          "Le prix de la sauce ne change pas et sa quantité monte",
+          "Le prix des nouilles baisse et la quantité de sauce ne change pas"
+        ],
+        "note": "Le prix des nouilles est le prix mondial : il ne bouge pas (offre parfaitement élastique). La sauce est un bien normal, donc sa demande augmente ; comme sa quantité est fixe (offre parfaitement rigide), c'est son prix qui monte. Les nouilles sont un bien inférieur, donc leur demande baisse ; et la sauce qui va avec est plus chère, ce qui la baisse encore. À prix fixe, la quantité de nouilles baisse."
+      },
+      "he": {
+        "prompt": "במדינה קטנה אוכלים אטריות עם רוטב חריף: אלה מוצרים משלימים. כל האטריות מיובאות, במחיר עולמי קבוע. הרוטב מיוצר ונמכר רק בתוך המדינה, בכמות קבועה בכל מחיר. האטריות הן מוצר נחות והרוטב הוא מוצר נורמלי. הכנסת התושבים עולה. מה קורה?",
+        "answer": "מחיר הרוטב עולה וכמות האטריות יורדת",
+        "traps": [
+          "מחיר הרוטב יורד וכמות האטריות יורדת",
+          "מחיר הרוטב עולה וכמות האטריות עולה",
+          "מחיר הרוטב לא משתנה והכמות שלו עולה",
+          "מחיר האטריות יורד וכמות הרוטב לא משתנה"
+        ],
+        "note": "מחיר האטריות הוא המחיר העולמי ולכן הוא לא משתנה (היצע גמיש לחלוטין). הרוטב הוא מוצר נורמלי ולכן הביקוש לו עולה. הכמות שלו קבועה (היצע קשיח לחלוטין), ולכן המחיר הוא שעולה. האטריות הן מוצר נחות ולכן הביקוש להן יורד, והרוטב המשלים אותן התייקר, מה שמקטין את הביקוש עוד יותר. המחיר קבוע ולכן כמות האטריות יורדת."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Sur un marché fermé, la demande d'huile d'olive est $P = 30 - 0{,}5X$ et l'offre est $P = 6 + 0{,}1X$, avec $P$ en ₪ par bidon. L'État verse aux producteurs une subvention (סובסידיה) de 3 ₪ par bidon. De combien de shekels baisse le prix payé par les consommateurs ?",
+        "answer": "2,5",
+        "traps": [
+          "3",
+          "1,5",
+          "0,5",
+          "0"
+        ],
+        "note": "Avant : $30 - 0{,}5X = 6 + 0{,}1X$, donc $X = 40$ et $P = 10$. Avec la subvention, l'offre descend de 3 : $30 - 0{,}5X = 3 + 0{,}1X$, donc $X = 45$ et $P = 7{,}5$. Le prix baisse de $10 - 7{,}5 = 2{,}5$ ₪. Les producteurs gardent les 0,5 ₪ qui restent : l'offre est ici bien plus élastique que la demande, le partage n'est donc pas égal (1,5 chacun)."
+      },
+      "he": {
+        "prompt": "בשוק סגור, הביקוש לשמן זית הוא $P = 30 - 0.5X$ וההיצע הוא $P = 6 + 0.1X$, כאשר $P$ הוא המחיר בשקלים לפח. המדינה נותנת ליצרנים סובסידיה של 3 ₪ לפח. בכמה שקלים יורד המחיר שהצרכנים משלמים?",
+        "answer": "2.5",
+        "traps": [
+          "3",
+          "1.5",
+          "0.5",
+          "0"
+        ],
+        "note": "קודם: $30 - 0.5X = 6 + 0.1X$, ולכן $X = 40$ ומכאן $P = 10$. עם הסובסידיה ההיצע יורד ב-3: $30 - 0.5X = 3 + 0.1X$, ולכן $X = 45$ ומכאן $P = 7.5$. המחיר יורד ב-$10 - 7.5 = 2.5$ ₪. אצל היצרנים נשארים 0.5 ₪: ההיצע כאן גמיש בהרבה מהביקוש, ולכן החלוקה אינה שווה (1.5 לכל צד)."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Les mangues d'un pays fermé au commerce viennent du Golan et d'autres régions, où l'offre est croissante. La grêle détruit une partie de la récolte du Golan seulement. Quelle phrase est juste ? Les élasticités sont celles de la demande de mangues du pays, en valeur absolue, à tous les prix.",
+        "answer": "Si l'élasticité dépasse 1, la recette du Golan baisse",
+        "traps": [
+          "Si l'élasticité dépasse 1, la recette du Golan monte",
+          "Si l'élasticité est de 1, la recette du Golan est stable",
+          "Si l'élasticité est sous 1, la recette du Golan monte toujours",
+          "Si l'élasticité dépasse 1, la recette des autres régions baisse"
+        ],
+        "note": "L'offre totale baisse et le prix monte. Les autres régions vendent plus, et plus cher : leur recette monte toujours. Si l'élasticité dépasse 1, la dépense totale baisse ; le Golan, qui en reçoit le reste, perd forcément. Avec une élasticité de 1, la dépense totale est stable, mais la part des autres régions grandit : le Golan perd aussi. Sous 1, la dépense totale monte et on ne peut pas savoir."
+      },
+      "he": {
+        "prompt": "במדינה סגורה למסחר מגדלים מנגו בגולן ובאזורים אחרים, שבהם עקומת ההיצע עולה משמאל לימין. ברד משמיד חלק מהיבול של הגולן בלבד. איזה משפט נכון? הגמישות היא של הביקוש למנגו במדינה, בערך מוחלט, בכל מחיר.",
+        "answer": "אם הגמישות גדולה מ-1 הפדיון של הגולן יורד",
+        "traps": [
+          "אם הגמישות גדולה מ-1 הפדיון של הגולן עולה",
+          "אם הגמישות היא 1 הפדיון של הגולן לא משתנה",
+          "אם הגמישות קטנה מ-1 הפדיון של הגולן תמיד עולה",
+          "אם הגמישות גדולה מ-1 הפדיון של שאר האזורים יורד"
+        ],
+        "note": "ההיצע הכולל יורד והמחיר עולה. האזורים האחרים מוכרים יותר ובמחיר גבוה יותר: הפדיון שלהם תמיד עולה. אם הגמישות גדולה מ-1, ההוצאה הכוללת יורדת, והגולן מקבל את מה שנשאר ממנה ולכן בהכרח מפסיד. אם הגמישות היא 1, ההוצאה הכוללת קבועה, אבל החלק של שאר האזורים גדל, וגם אז הגולן מפסיד. אם הגמישות קטנה מ-1, ההוצאה הכוללת עולה ואי אפשר לדעת."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Quelles affirmations sont justes ?",
+        "answer": "I et III seulement",
+        "traps": [
+          "I et II seulement",
+          "II et III seulement",
+          "I seulement",
+          "I, II et III"
+        ],
+        "note": "I est juste : si la demande est rigide, un prix plus haut fait monter la dépense. II est fausse : les producteurs vendent plus (l'État achète le reste) et plus cher, leur recette monte forcément. III est juste : dans les deux cas les producteurs reçoivent la même recette, payée par les consommateurs et l'État. Avec la subvention, le consommateur paie un prix plus bas ; si la demande est élastique, il dépense alors plus, et l'État paie moins."
+      },
+      "he": {
+        "prompt": "אילו טענות נכונות?",
+        "answer": "רק א' ו-ג'",
+        "traps": [
+          "רק א' ו-ב'",
+          "רק ב' ו-ג'",
+          "רק א'",
+          "א', ב' ו-ג'"
+        ],
+        "note": "טענה א' נכונה: אם הביקוש קשיח, מחיר גבוה יותר מעלה את ההוצאה. טענה ב' שגויה: היצרנים מוכרים יותר (המדינה קונה את השאר) וגם ביוקר, ולכן הפדיון שלהם בהכרח עולה. טענה ג' נכונה: בשני המקרים היצרנים מקבלים אותו פדיון, שמשלמים הצרכנים והמדינה יחד. עם הסובסידיה הצרכן משלם מחיר נמוך יותר. אם הביקוש גמיש הוא מוציא אז יותר, והמדינה משלמת פחות."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "On parle d'une entreprise en concurrence parfaite, à court terme. Quelle phrase est juste ?",
+        "answer": "Chaque unité vendue en plus lui rapporte le prix du marché",
+        "traps": [
+          "Si son coût marginal augmente, son coût moyen augmente aussi",
+          "Si son offre est $P = 12 + 2X$, son coût fixe est de 12 ₪",
+          "Elle ne peut changer ses facteurs variables qu'à long terme",
+          "Elle ferme dès que son profit total est négatif"
+        ],
+        "note": "L'entreprise est petite et ne change pas le prix du marché : sa recette marginale est égale au prix. Le coût moyen peut baisser pendant que le coût marginal monte, tant que le marginal reste sous le moyen. L'offre donne le coût marginal, qui ne dit rien du coût fixe. Une entreprise en perte continue à court terme si le prix couvre son coût variable moyen."
+      },
+      "he": {
+        "prompt": "מדובר בפירמה בתחרות משוכללת, בטווח הקצר. איזה משפט נכון?",
+        "answer": "כל יחידה נוספת שהיא מוכרת מכניסה לה את מחיר השוק",
+        "traps": [
+          "אם העלות השולית שלה עולה גם העלות הממוצעת עולה",
+          "אם ההיצע שלה הוא $P = 12 + 2X$ העלות הקבועה היא 12 ₪",
+          "היא יכולה לשנות גורמי ייצור משתנים רק בטווח הארוך",
+          "היא נסגרת ברגע שהרווח הכולל שלה שלילי"
+        ],
+        "note": "הפירמה קטנה ואינה משפיעה על מחיר השוק: הפדיון השולי שלה שווה למחיר. העלות הממוצעת יכולה לרדת בזמן שהעלות השולית עולה, כל עוד השולית נמוכה מהממוצעת. ההיצע מראה את העלות השולית, והיא אינה אומרת דבר על העלות הקבועה. פירמה מפסידה ממשיכה לייצר בטווח הקצר אם המחיר מכסה את העלות המשתנה הממוצעת."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "La demande de Noa est $X = \\dfrac{240}{P}$ et celle d'Omer est $X = 120 - P$. Quelle phrase est juste ? Les élasticités-prix sont données en valeur absolue.",
+        "answer": "Au prix de 60, les deux élasticités sont égales",
+        "traps": [
+          "Au prix de 40, les deux élasticités sont égales",
+          "Au prix de 80, l'élasticité de Noa est de 2",
+          "Au prix de 30, la demande d'Omer est élastique",
+          "Au prix de 80, la demande d'Omer est rigide"
+        ],
+        "note": "Noa dépense toujours 240 : son élasticité est de 1 à tous les prix. Celle d'Omer est $\\dfrac{P}{120 - P}$ : elle vaut $\\dfrac{60}{60} = 1$ au prix de 60, $\\dfrac{40}{80} = 0{,}5$ au prix de 40, $\\dfrac{80}{40} = 2$ au prix de 80 et $\\dfrac{30}{90} = 0{,}33$ au prix de 30. Les deux ne sont égales qu'à 60."
+      },
+      "he": {
+        "prompt": "הביקוש של נועה הוא $X = \\dfrac{240}{P}$ והביקוש של עומר הוא $X = 120 - P$. איזה משפט נכון? גמישויות הביקוש ביחס למחיר נתונות בערך מוחלט.",
+        "answer": "במחיר 60 שתי הגמישויות שוות",
+        "traps": [
+          "במחיר 40 שתי הגמישויות שוות",
+          "במחיר 80 הגמישות של נועה היא 2",
+          "במחיר 30 הביקוש של עומר גמיש",
+          "במחיר 80 הביקוש של עומר קשיח"
+        ],
+        "note": "נועה תמיד מוציאה 240, ולכן הגמישות שלה היא 1 בכל מחיר. הגמישות של עומר היא $\\dfrac{P}{120 - P}$: היא שווה $\\dfrac{60}{60} = 1$ במחיר 60, $\\dfrac{40}{80} = 0.5$ במחיר 40, $\\dfrac{80}{40} = 2$ במחיר 80 ואילו $\\dfrac{30}{90} = 0.33$ במחיר 30. השתיים שוות רק במחיר 60."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "Quel est le salaire d'équilibre, en kg par jour ?",
+        "answer": "48",
+        "traps": [
+          "54",
+          "42",
+          "36",
+          "Aucune autre réponse n'est juste"
+        ],
+        "note": "Le 2e pêcheur ajoute plus que le 1er (96 après 72, 90 après 60) : un bateau prend donc au moins deux pêcheurs ou aucun. Deux par bateau : $120 \\cdot 2 = 240$ pêcheurs. Ensuite les plus utiles sont le 3e d'un bateau B (54 kg), ce qui fait 300, puis le 3e d'un bateau A (48 kg), jusqu'à 360. Le 330e pêcheur est là : le salaire est 48 kg. Que la productivité marginale monte au début n'empêche pas de calculer."
+      },
+      "he": {
+        "prompt": "מהו שכר שיווי המשקל, בק\"ג ליום?",
+        "answer": "48",
+        "traps": [
+          "54",
+          "42",
+          "36",
+          "אף תשובה אחרת אינה נכונה"
+        ],
+        "note": "הדייג השני מוסיף יותר מהראשון (96 אחרי 72, 90 אחרי 60), ולכן סירה מעסיקה לפחות שני דייגים או אף אחד. שניים בכל סירה: $120 \\cdot 2 = 240$ דייגים. אחר כך התפוקה השולית הגבוהה ביותר היא של הדייג השלישי בסירה ב' (54 ק\"ג), ומגיעים ל-300, ואז של השלישי בסירה א' (48 ק\"ג), עד 360. הדייג ה-330 נמצא כאן: השכר הוא 48 ק\"ג. העובדה שהתפוקה השולית עולה בהתחלה אינה מונעת את החישוב."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "Le propriétaire d'un bateau de type B quitte le lac avec son bateau. Ses pêcheurs restent et trouvent une place sur d'autres bateaux. De combien baisse la pêche totale du lac, en kg par jour ?",
+        "answer": "60",
+        "traps": [
+          "204",
+          "72",
+          "108",
+          "12"
+        ],
+        "note": "Avec 3 pêcheurs, ce bateau rapportait 204 kg. Ses 3 pêcheurs vont sur des bateaux A où il reste des places de 3e, et chacun y ajoute 48 kg. La perte est $204 - 3 \\cdot 48 = 60$ kg : c'est aussi le profit que gardait le propriétaire. 204 oublie que les pêcheurs continuent à travailler et 72 est la perte si un bateau A partait."
+      },
+      "he": {
+        "prompt": "בעל סירה מסוג ב' עוזב את האגם עם הסירה שלו. הדייגים שלו נשארים ומוצאים מקום בסירות אחרות. בכמה יורדת התפוקה הכוללת באגם, בק\"ג דגים ליום?",
+        "note": "עם 3 דייגים הסירה הזאת הביאה 204 ק\"ג. שלושת הדייגים עוברים לסירות מסוג א' שיש בהן עדיין מקום לדייג שלישי, וכל אחד מוסיף שם 48 ק\"ג. הירידה היא $204 - 3 \\cdot 48 = 60$ ק\"ג: זה גם הרווח שנשאר לבעל הסירה. 204 שוכח שהדייגים ממשיכים לעבוד, ו-72 היא הירידה אילו עזבה סירה מסוג א'."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "Tous les propriétaires sont là. L'État laisse entrer 120 pêcheurs étrangers, aussi bons que les locaux et prêts à travailler à tout salaire. Il fixe aussi un salaire minimum de 38 kg par jour, pour les pêcheurs locaux seulement. Qui se retrouve sans emploi ?",
+        "answer": "30 locaux et aucun étranger",
+        "traps": [
+          "30 étrangers et aucun local",
+          "120 locaux et aucun étranger",
+          "120 étrangers et aucun local",
+          "Aucun local et aucun étranger"
+        ],
+        "note": "À 38 kg, un bateau A prend 3 pêcheurs (le 4e n'ajoute que 36 kg) et un bateau B en prend 4 (le 4e ajoute 42 kg) : $60 \\cdot 3 + 60 \\cdot 4 = 420$ places. Il y a $330 + 120 = 450$ pêcheurs. Un étranger peut toujours accepter un peu moins de 38 kg, donc les 120 étrangers sont pris. Il reste 300 places pour 330 locaux : 30 sont sans emploi."
+      },
+      "he": {
+        "prompt": "כל בעלי הסירות נמצאים באגם. המדינה מכניסה 120 דייגים זרים, טובים כמו המקומיים ומוכנים לעבוד בכל שכר. היא גם קובעת שכר מינימום של 38 ק\"ג ליום, לדייגים המקומיים בלבד. מי נשאר ללא עבודה?",
+        "answer": "30 מקומיים ואף זר",
+        "traps": [
+          "30 זרים ואף מקומי",
+          "120 מקומיים ואף זר",
+          "120 זרים ואף מקומי",
+          "אף מקומי ואף זר"
+        ],
+        "note": "ב-38 ק\"ג סירה א' מעסיקה 3 דייגים (הרביעי מוסיף רק 36 ק\"ג) וסירה ב' מעסיקה 4 (הרביעי מוסיף 42 ק\"ג): $60 \\cdot 3 + 60 \\cdot 4 = 420$ מקומות. יש $330 + 120 = 450$ דייגים. דייג זר יכול תמיד להסכים לקצת פחות מ-38 ק\"ג, ולכן כל 120 הזרים מועסקים. נשארים 300 מקומות ל-330 מקומיים: 30 מהם ללא עבודה."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "Cette fois, il n'y a pas de salaire minimum. Chacun des 120 étrangers reçoit un salaire fixé à 20 kg par jour, et le propriétaire qui l'emploie achète en plus un permis à l'État. Tous les permis ont le même prix, et l'État veut que les 120 étrangers soient employés. Quel est le prix maximal du permis, en kg par jour ?",
+        "answer": "16",
+        "traps": [
+          "28",
+          "22",
+          "36",
+          "10"
+        ],
+        "note": "Avec 450 pêcheurs en tout, on remplit les 420 places qui rapportent au moins 42 kg, puis des places de 4e sur un bateau A, qui rapportent 36 kg. Un pêcheur de plus vaut donc 36 kg pour un propriétaire. Il paie déjà 20 kg de salaire : le permis peut coûter au plus $36 - 20 = 16$ kg. 28 vient de l'ancien salaire de 48, avant l'arrivée des étrangers."
+      },
+      "he": {
+        "prompt": "הפעם אין שכר מינימום. כל אחד מ-120 הזרים מקבל שכר קבוע של 20 ק\"ג ליום, ובעל הסירה שמעסיק אותו קונה בנוסף היתר מהמדינה. המחיר של כל ההיתרים זהה, והמדינה רוצה שכל 120 הזרים יועסקו. מהו המחיר המרבי של היתר, בק\"ג ליום?",
+        "note": "עם 450 דייגים בסך הכול ממלאים את 420 המקומות שמוסיפים לפחות 42 ק\"ג, ואחריהם מקומות של דייג רביעי בסירה א', שמוסיפים 36 ק\"ג. לכן דייג נוסף שווה לבעל סירה 36 ק\"ג. הוא כבר משלם שכר של 20 ק\"ג, ולכן ההיתר יכול לעלות לכל היותר $36 - 20 = 16$ ק\"ג. 28 מתקבל מהשכר הקודם, 48, לפני שהגיעו הזרים."
+      }
+    },
+    {
+      "group": "d",
+      "fr": {
+        "prompt": "L'économie est fermée. Quelle phrase est juste à l'équilibre ?",
+        "answer": "On consomme 80 sacs par jour",
+        "traps": [
+          "Un sac de plus coûte un tiers de paire de bottes",
+          "Une partie du cuir n'est pas utilisée",
+          "Toutes les heures de machine sont utilisées",
+          "Toutes les heures de travail sont utilisées"
+        ],
+        "note": "Pour $Y$ paires il faut $2Y$ sacs. Cuir : $6 \\cdot 2Y + 2Y = 14Y$, au plus 560, donc $Y$ vaut au plus 40. Les machines permettraient 50 paires et le travail 56 : c'est le cuir qui limite. On produit 80 sacs et 40 paires. Un sac de plus demande 6 unités de cuir, celui de 3 paires : il coûte 3 paires, pas un tiers."
+      },
+      "he": {
+        "prompt": "המשק סגור. איזה משפט נכון בשיווי משקל?",
+        "answer": "צורכים 80 תיקים ביום",
+        "traps": [
+          "תיק נוסף עולה שליש זוג מגפיים",
+          "חלק מהעור אינו מנוצל",
+          "כל שעות המכונות מנוצלות",
+          "כל שעות העבודה מנוצלות"
+        ],
+        "note": "על כל $Y$ זוגות צריך $2Y$ תיקים. עור: $6 \\cdot 2Y + 2Y = 14Y$, לכל היותר 560, ולכן $Y$ הוא לכל היותר 40. המכונות היו מאפשרות 50 זוגות והעבודה 56: העור הוא המגביל. מייצרים 80 תיקים ו-40 זוגות. תיק נוסף דורש 6 יחידות עור, כמו 3 זוגות: הוא עולה 3 זוגות ולא שליש."
+      }
+    },
+    {
+      "group": "d",
+      "fr": {
+        "prompt": "L'économie est toujours fermée. La quantité de cuir disponible passe de 560 à 900 unités par jour, le reste ne change pas. Quelle phrase est juste ?",
+        "answer": "Toutes les heures de machine sont utilisées",
+        "traps": [
+          "Toutes les heures de travail sont utilisées",
+          "Tout le cuir disponible est utilisé",
+          "On produit toujours 80 sacs et 40 paires",
+          "On produit 100 sacs et 60 paires"
+        ],
+        "note": "Avec 2 sacs pour une paire, le cuir permettrait maintenant $\\dfrac{900}{14} = 64{,}29$ paires, le travail $\\dfrac{280}{5} = 56$ et les machines $\\dfrac{150}{3} = 50$. Ce sont les machines qui limitent : 100 sacs et 50 paires. Il reste $280 - 250 = 30$ heures de travail et $900 - 700 = 200$ unités de cuir."
+      },
+      "he": {
+        "prompt": "המשק עדיין סגור. כמות העור הזמינה עולה מ-560 ל-900 יחידות ליום, וכל השאר לא משתנה. איזה משפט נכון?",
+        "answer": "כל שעות המכונות מנוצלות",
+        "traps": [
+          "כל שעות העבודה מנוצלות",
+          "כל העור הזמין מנוצל",
+          "עדיין מייצרים 80 תיקים ו-40 זוגות",
+          "מייצרים 100 תיקים ו-60 זוגות"
+        ],
+        "note": "עם 2 תיקים על כל זוג, העור היה מאפשר עכשיו $\\dfrac{900}{14} = 64.29$ זוגות, העבודה $\\dfrac{280}{5} = 56$ והמכונות $\\dfrac{150}{3} = 50$. המכונות הן המגבילות: 100 תיקים ו-50 זוגות. נשארות $280 - 250 = 30$ שעות עבודה ו-$900 - 700 = 200$ יחידות עור."
+      }
+    },
+    {
+      "group": "d",
+      "fr": {
+        "prompt": "On revient aux données du tableau (560 unités de cuir), en économie fermée. L'économie reçoit en cadeau 28 sacs par jour. Quelle phrase est juste, par rapport à la situation sans cadeau ?",
+        "answer": "Le coût marginal d'un sac ne change pas",
+        "traps": [
+          "Le coût marginal d'un sac augmente",
+          "Le coût marginal d'un sac baisse",
+          "La production de sacs ne change pas",
+          "La production de sacs augmente"
+        ],
+        "note": "On consomme les sacs produits plus 28, toujours 2 pour une paire. Le cuir limite encore : l'économie produit 76 sacs et 52 paires ($6 \\cdot 76 + 2 \\cdot 52 = 560$) et consomme 104 sacs et 52 paires. Elle fait donc moins de sacs et plus de bottes, mais reste sur la partie de la courbe où le cuir limite : un sac de plus coûte toujours 3 paires."
+      },
+      "he": {
+        "prompt": "חוזרים לנתוני הטבלה (560 יחידות עור), במשק סגור. המשק מקבל במתנה 28 תיקים ביום. איזה משפט נכון, בהשוואה למצב ללא המתנה?",
+        "answer": "העלות השולית של תיק לא משתנה",
+        "traps": [
+          "העלות השולית של תיק עולה",
+          "העלות השולית של תיק יורדת",
+          "ייצור התיקים לא משתנה",
+          "ייצור התיקים עולה"
+        ],
+        "note": "צורכים את התיקים שמייצרים ועוד 28, עדיין 2 על כל זוג. העור עדיין מגביל: המשק מייצר 76 תיקים ו-52 זוגות ($6 \\cdot 76 + 2 \\cdot 52 = 560$) וצורך 104 תיקים ו-52 זוגות. לכן הוא מייצר פחות תיקים ויותר מגפיים, אבל נשאר בקטע של עקומת התמורה שבו העור מגביל: תיק נוסף עדיין עולה 3 זוגות."
+      }
+    },
+    {
+      "group": "d",
+      "fr": {
+        "prompt": "Avec les données du tableau et sans cadeau, l'économie s'ouvre au commerce. Sur le marché mondial, un sac vaut 200 ₪ et une paire de bottes 100 ₪. Quelle phrase est juste, par jour ?",
+        "answer": "On consomme 84 sacs et 42 paires",
+        "traps": [
+          "On consomme 80 sacs et 40 paires",
+          "On consomme 70 sacs et 70 paires",
+          "On produit 84 sacs et 42 paires",
+          "On produit 80 sacs et 40 paires"
+        ],
+        "note": "Un sac vaut 2 paires sur le marché. Il en coûte 3 quand le cuir limite, mais un tiers seulement quand c'est le travail : on produit au point où les deux limitent, 70 sacs et 70 paires. Cette production vaut $70 \\cdot 200 + 70 \\cdot 100 = 21000$ ₪. Deux sacs et une paire coûtent 500 ₪ : on consomme $\\dfrac{21000}{500} = 42$ paires et 84 sacs. On vend 28 paires pour acheter 14 sacs."
+      },
+      "he": {
+        "prompt": "לפי נתוני הטבלה וללא המתנה, המשק נפתח למסחר. בשוק העולמי תיק שווה 200 ₪ וזוג מגפיים 100 ₪. איזה משפט נכון, בחישוב ליום?",
+        "answer": "צורכים 84 תיקים ו-42 זוגות",
+        "traps": [
+          "צורכים 80 תיקים ו-40 זוגות",
+          "צורכים 70 תיקים ו-70 זוגות",
+          "מייצרים 84 תיקים ו-42 זוגות",
+          "מייצרים 80 תיקים ו-40 זוגות"
+        ],
+        "note": "בשוק תיק שווה 2 זוגות. הוא עולה 3 זוגות כשהעור מגביל, אבל רק שליש זוג כשהעבודה מגבילה: מייצרים בנקודה שבה שניהם מגבילים, 70 תיקים ו-70 זוגות. התוצרת הזאת שווה $70 \\cdot 200 + 70 \\cdot 100 = 21000$ ₪. שני תיקים וזוג אחד עולים 500 ₪, ולכן צורכים $\\dfrac{21000}{500} = 42$ זוגות ו-84 תיקים. מוכרים 28 זוגות כדי לקנות 14 תיקים."
+      }
+    },
+    {
+      "group": "e",
+      "fr": {
+        "prompt": "Combien de sacs les habitants consomment-ils à l'équilibre ?",
+        "answer": "120",
+        "traps": [
+          "80",
+          "40",
+          "160",
+          "100"
+        ],
+        "note": "Le prix dans le pays est le prix mondial, 20 ₪. La demande est $200 - 4 \\cdot 20 = 120$. Les producteurs locaux en font $4 \\cdot 20 - 40 = 40$ et les 80 autres sont importés. 80 serait aussi la quantité d'un marché fermé, au prix de 30 ₪."
+      },
+      "he": {
+        "prompt": "כמה שקים צורכים התושבים בשיווי משקל?",
+        "note": "המחיר במדינה הוא המחיר העולמי, 20 ₪. הכמות המבוקשת היא $200 - 4 \\cdot 20 = 120$. היצרנים המקומיים מייצרים $4 \\cdot 20 - 40 = 40$ ושאר 80 השקים מיובאים. 80 הייתה גם הכמות בשוק סגור, במחיר 30 ₪."
+      }
+    },
+    {
+      "group": "e",
+      "fr": {
+        "prompt": "Quel est le bien-être social total (רווחה חברתית) du pays, en ₪ ?",
+        "answer": "1280",
+        "traps": [
+          "2000",
+          "2720",
+          "1760",
+          "1080"
+        ],
+        "note": "Consommateurs (la demande part de 50 ₪) : $\\dfrac{30 \\cdot 120}{2} = 1800$. Producteurs locaux (l'offre part de 10 ₪) : $\\dfrac{10 \\cdot 40}{2} = 200$. Gêne des voisins : $6 \\cdot 120 = 720$, sur tous les sacs consommés. Total : $1800 + 200 - 720 = 1280$. 2000 oublie la fumée ; 1760 ne la compte que sur les sacs produits dans le pays."
+      },
+      "he": {
+        "prompt": "מהי הרווחה החברתית הכוללת במדינה, בשקלים?",
+        "note": "צרכנים (הביקוש מתחיל ב-50 ₪): $\\dfrac{30 \\cdot 120}{2} = 1800$. יצרנים מקומיים (ההיצע מתחיל ב-10 ₪): $\\dfrac{10 \\cdot 40}{2} = 200$. הנזק לשכנים: $6 \\cdot 120 = 720$, על כל השקים שנצרכים. סך הכול: $1800 + 200 - 720 = 1280$. 2000 שוכח את העשן, ו-1760 מחשב אותו רק על השקים שמיוצרים במדינה."
+      }
+    },
+    {
+      "group": "e",
+      "fr": {
+        "prompt": "L'État met un droit de douane (מכס) de 5 ₪ sur chaque sac importé. Combien de sacs les producteurs locaux fabriquent-ils alors ?",
+        "answer": "60",
+        "traps": [
+          "40",
+          "100",
+          "80",
+          "20"
+        ],
+        "note": "Un sac importé coûte maintenant $20 + 5 = 25$ ₪, et c'est le prix dans le pays : il reste sous les 30 ₪ du marché fermé, donc on importe encore. Les producteurs locaux offrent $4 \\cdot 25 - 40 = 60$ sacs. 100 est la consommation et 40 est la production d'avant."
+      },
+      "he": {
+        "prompt": "המדינה מטילה מכס של 5 ₪ על כל שק מיובא. כמה שקים מייצרים כעת היצרנים המקומיים?",
+        "note": "שק מיובא עולה עכשיו $20 + 5 = 25$ ₪, וזה המחיר במדינה: הוא עדיין נמוך מ-30 ₪, המחיר בשוק סגור, ולכן ממשיכים לייבא. היצרנים המקומיים מציעים $4 \\cdot 25 - 40 = 60$ שקים. 100 היא הצריכה ו-40 הוא הייצור הקודם."
+      }
+    },
+    {
+      "group": "e",
+      "fr": {
+        "prompt": "Avec ce droit de douane de 5 ₪ par sac importé, quel est le bien-être social total du pays, en ₪ ?",
+        "answer": "1300",
+        "traps": [
+          "1900",
+          "1100",
+          "1700",
+          "1280"
+        ],
+        "note": "Consommateurs : $\\dfrac{25 \\cdot 100}{2} = 1250$. Producteurs : $\\dfrac{15 \\cdot 60}{2} = 450$. Droit de douane sur les $100 - 60 = 40$ sacs importés : $5 \\cdot 40 = 200$. Gêne : $6 \\cdot 100 = 600$. Total : $1250 + 450 + 200 - 600 = 1300$. 1900 oublie la fumée et 1100 oublie la recette de l'État."
+      },
+      "he": {
+        "prompt": "עם המכס הזה, 5 ₪ לשק מיובא, מהי הרווחה החברתית הכוללת במדינה, בשקלים?",
+        "note": "צרכנים: $\\dfrac{25 \\cdot 100}{2} = 1250$. יצרנים: $\\dfrac{15 \\cdot 60}{2} = 450$. מכס על $100 - 60 = 40$ השקים המיובאים: $5 \\cdot 40 = 200$. נזק: $6 \\cdot 100 = 600$. סך הכול: $1250 + 450 + 200 - 600 = 1300$. 1900 שוכח את העשן ו-1100 שוכח את ההכנסות של המדינה."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Sur le marché fermé et concurrentiel des parapluies, la demande est $P = 150 - 3X$ et l'offre est $P = 30 + X$, avec $P$ en ₪. Quelle phrase est juste à l'équilibre ?",
+        "answer": "Le surplus des consommateurs est de 1350 ₪",
+        "traps": [
+          "Le surplus des producteurs est de 1350 ₪",
+          "Le surplus total est de 1350 ₪",
+          "La dépense des consommateurs est de 1350 ₪",
+          "La demande est élastique au prix d'équilibre"
+        ],
+        "note": "$150 - 3X = 30 + X$ donne $X = 30$ et $P = 60$. Surplus des consommateurs : $\\dfrac{90 \\cdot 30}{2} = 1350$. Surplus des producteurs : $\\dfrac{30 \\cdot 30}{2} = 450$, soit 1800 en tout. La dépense est $60 \\cdot 30 = 1800$. L'élasticité, en valeur absolue, est $\\dfrac{1}{3} \\cdot \\dfrac{60}{30} = 0{,}67$ : la demande est rigide à ce prix."
+      },
+      "he": {
+        "prompt": "בשוק סגור ותחרותי של מטריות הביקוש הוא $P = 150 - 3X$ וההיצע הוא $P = 30 + X$, כאשר $P$ נמדד בשקלים. איזה משפט נכון בשיווי משקל?",
+        "answer": "עודף הצרכן הוא 1350 ₪",
+        "traps": [
+          "עודף היצרן הוא 1350 ₪",
+          "העודף הכולל הוא 1350 ₪",
+          "ההוצאה של הצרכנים היא 1350 ₪",
+          "הביקוש גמיש במחיר שיווי המשקל"
+        ],
+        "note": "המשוואה $150 - 3X = 30 + X$ נותנת $X = 30$ ומחיר $P = 60$. עודף הצרכן: $\\dfrac{90 \\cdot 30}{2} = 1350$. עודף היצרן: $\\dfrac{30 \\cdot 30}{2} = 450$, ובסך הכול 1800. ההוצאה היא $60 \\cdot 30 = 1800$. הגמישות, בערך מוחלט, היא $\\dfrac{1}{3} \\cdot \\dfrac{60}{30} = 0.67$: הביקוש קשיח במחיר הזה."
+      }
+    }
+  ]
+}

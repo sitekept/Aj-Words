@@ -1,0 +1,648 @@
+{
+  "id": "micro-2017-b",
+  "listPrefix": "perso-micro-",
+  "minutes": 150,
+  "title": {
+    "fr": "D'après 2017 — moed\u00a0B",
+    "he": "לפי 2017 — מועד\u00a0ב'"
+  },
+  "groups": [
+    {
+      "id": "papier-verre",
+      "fr": [
+        "Une économie fabrique seulement du papier et du verre, avec deux facteurs de production : 1 300 ouvriers et 120 machines. Le tableau donne ce qu'il faut pour fabriquer une tonne de chaque bien.",
+        {
+          "head": [
+            "Pour 1 tonne",
+            "Ouvriers",
+            "Machines"
+          ],
+          "rows": [
+            [
+              "de papier",
+              "20",
+              "1"
+            ],
+            [
+              "de verre",
+              "30",
+              "4"
+            ]
+          ]
+        },
+        "Un ouvrier ne peut pas remplacer une machine, ni l'inverse. On peut produire des fractions de tonne.",
+        "L'État a besoin de 25 tonnes de verre. L'économie est fermée, sauf si la question dit autre chose. Elle fabrique ces 25 tonnes et, avec les facteurs disponibles, le plus de papier possible : c'est le « point choisi »."
+      ],
+      "he": [
+        "משק מייצר רק נייר וזכוכית בעזרת שני גורמי ייצור: 1,300 פועלים ו-120 מכונות. הטבלה מראה מה דרוש כדי לייצר טונה אחת מכל מוצר.",
+        {
+          "head": [
+            "לטונה אחת",
+            "פועלים",
+            "מכונות"
+          ],
+          "rows": [
+            [
+              "נייר",
+              "20",
+              "1"
+            ],
+            [
+              "זכוכית",
+              "30",
+              "4"
+            ]
+          ]
+        },
+        "פועל אינו יכול להחליף מכונה וגם לא להפך. אפשר לייצר חלקי טונה.",
+        "המדינה זקוקה ל-25 טונות זכוכית. המשק סגור, אלא אם נאמר אחרת בשאלה. הוא מייצר את 25 הטונות האלה ובעזרת גורמי הייצור הקיימים גם את כמות הנייר הגדולה ביותר האפשרית: זו \"הנקודה הנבחרת\"."
+      ]
+    },
+    {
+      "id": "bougies",
+      "fr": [
+        "Un atelier vend ses bougies sur un marché en concurrence parfaite (תחרות משוכללת). Le tableau donne sa production totale par jour selon le nombre d'ouvriers.",
+        {
+          "head": [
+            "Ouvriers",
+            "Bougies par jour"
+          ],
+          "rows": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "3"
+            ],
+            [
+              "2",
+              "9"
+            ],
+            [
+              "3",
+              "18"
+            ],
+            [
+              "4",
+              "26"
+            ],
+            [
+              "5",
+              "33"
+            ],
+            [
+              "6",
+              "38"
+            ],
+            [
+              "7",
+              "42"
+            ],
+            [
+              "8",
+              "44"
+            ],
+            [
+              "9 ou plus",
+              "45"
+            ]
+          ]
+        },
+        "Chaque ouvrier coûte 66 ₪ par jour et l'atelier n'a aucun autre coût. Il peut aussi n'employer personne : il ne gagne et ne perd alors rien. Il cherche le profit le plus élevé possible."
+      ],
+      "he": [
+        "בית מלאכה מוכר נרות בשוק של תחרות משוכללת. הטבלה מראה את התפוקה הכוללת שלו ביום לפי מספר הפועלים.",
+        {
+          "head": [
+            "פועלים",
+            "נרות ביום"
+          ],
+          "rows": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "3"
+            ],
+            [
+              "2",
+              "9"
+            ],
+            [
+              "3",
+              "18"
+            ],
+            [
+              "4",
+              "26"
+            ],
+            [
+              "5",
+              "33"
+            ],
+            [
+              "6",
+              "38"
+            ],
+            [
+              "7",
+              "42"
+            ],
+            [
+              "8",
+              "44"
+            ],
+            [
+              "9 או יותר",
+              "45"
+            ]
+          ]
+        },
+        "כל פועל עולה 66 ₪ ליום ולבית המלאכה אין שום עלות אחרת. הוא יכול גם לא להעסיק איש, ואז אין לו רווח ואין לו הפסד. מטרתו היא הרווח הגבוה ביותר האפשרי."
+      ]
+    },
+    {
+      "id": "riz-velos",
+      "fr": [
+        "Les pays A et B ont exactement la même frontière des possibilités de production (עקומת תמורה) entre les vélos et le riz. En voici cinq points ; entre deux points voisins, la frontière est un segment de droite.",
+        {
+          "head": [
+            "Vélos",
+            "Riz (sacs)"
+          ],
+          "rows": [
+            [
+              "0",
+              "6000"
+            ],
+            [
+              "500",
+              "5000"
+            ],
+            [
+              "700",
+              "4200"
+            ],
+            [
+              "800",
+              "3000"
+            ],
+            [
+              "900",
+              "0"
+            ]
+          ]
+        },
+        "Le pays A consomme toujours 10 sacs de riz pour chaque vélo, et en veut le plus possible. Le pays B veut exactement 875 vélos, puis le plus de riz possible.",
+        "Au départ, chaque pays consomme ce qu'il produit. Ensuite, les deux pays s'ouvrent aux échanges entre eux au prix de 6 sacs de riz pour un vélo, sans frais de transport. Leurs goûts ne changent pas."
+      ],
+      "he": [
+        "למדינה א' ולמדינה ב' יש בדיוק אותה עקומת תמורה בין אופניים לאורז. לפניכם חמש נקודות שלה; בין כל שתי נקודות סמוכות העקומה היא קטע ישר.",
+        {
+          "head": [
+            "אופניים",
+            "אורז (שקים)"
+          ],
+          "rows": [
+            [
+              "0",
+              "6000"
+            ],
+            [
+              "500",
+              "5000"
+            ],
+            [
+              "700",
+              "4200"
+            ],
+            [
+              "800",
+              "3000"
+            ],
+            [
+              "900",
+              "0"
+            ]
+          ]
+        },
+        "מדינה א' צורכת תמיד 10 שקי אורז על כל זוג אופניים ורוצה כמה שיותר מהם. מדינה ב' רוצה בדיוק 875 זוגות אופניים ולאחר מכן כמה שיותר אורז.",
+        "בתחילה כל מדינה צורכת את מה שהיא מייצרת. לאחר מכן שתי המדינות נפתחות לסחר ביניהן במחיר של 6 שקי אורז לזוג אופניים וללא עלויות הובלה. ההעדפות שלהן אינן משתנות."
+      ]
+    },
+    {
+      "id": "medicament",
+      "fr": [
+        "Un médicament se vend sur un marché en concurrence parfaite, sans importation ni exportation. Les patients en achètent 3 000 boîtes par mois, quel que soit le prix.",
+        "L'offre (היצע) des producteurs est $X_S = 250P - 750$ à partir de $P = 3$. $P$ est le prix d'une boîte en ₪ et $X_S$ le nombre de boîtes par mois."
+      ],
+      "he": [
+        "תרופה נמכרת בשוק של תחרות משוכללת, ללא ייבוא וללא ייצוא. החולים קונים 3,000 אריזות בחודש בכל מחיר.",
+        "ההיצע של היצרנים הוא $X_S = 250P - 750$ החל ממחיר של 3 ₪. כאן $P$ הוא המחיר של אריזה בשקלים והכמות $X_S$ היא מספר האריזות בחודש."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "group": "papier-verre",
+      "fr": {
+        "prompt": "Au point choisi, combien d'ouvriers restent sans travail ?",
+        "answer": "150",
+        "traps": [
+          "0",
+          "400",
+          "550",
+          "1150"
+        ],
+        "note": "Le verre prend $25 \\cdot 4 = 100$ machines. Il en reste 20, donc 20 tonnes de papier. Ouvriers employés : $25 \\cdot 30 + 20 \\cdot 20 = 1150$, il en reste $1300 - 1150 = 150$. Piège : croire que « efficace » veut dire plein emploi ; ici, ce sont les machines qui manquent. 550 oublie les ouvriers du papier."
+      },
+      "he": {
+        "prompt": "כמה פועלים נשארים ללא עבודה בנקודה הנבחרת?",
+        "note": "הזכוכית דורשת $25 \\cdot 4 = 100$ מכונות. נשארות 20 מכונות ולכן מייצרים 20 טונות נייר. מספר הפועלים המועסקים הוא $25 \\cdot 30 + 20 \\cdot 20 = 1150$ ונשארים $1300 - 1150 = 150$. המלכודת: לחשוב שנקודה יעילה פירושה תעסוקה מלאה; כאן המכונות הן הגורם שחסר. 550 שוכח את הפועלים שמייצרים נייר."
+      }
+    },
+    {
+      "group": "papier-verre",
+      "fr": {
+        "prompt": "Au point choisi, quel est le coût marginal (עלות שולית) du papier, en tonnes de verre par tonne de papier ?",
+        "answer": "1/4",
+        "traps": [
+          "4",
+          "2/3",
+          "3/2",
+          "5/9"
+        ],
+        "note": "Autour de ce point, il reste des ouvriers libres : seules les machines comptent. Une tonne de papier de plus prend 1 machine, donc $\\dfrac{1}{4}$ de tonne de verre en moins. 4 est l'inverse : le coût marginal du verre en papier. 2/3 compare les ouvriers, qui ne limitent rien ici."
+      },
+      "he": {
+        "prompt": "מהי העלות השולית של נייר בנקודה הנבחרת, בטונות זכוכית לטונת נייר?",
+        "note": "סביב הנקודה הזו יש פועלים פנויים ולכן רק המכונות קובעות. עוד טונה של נייר דורשת מכונה אחת, כלומר ויתור על $\\dfrac{1}{4}$ טונה של זכוכית. 4 הוא ההופכי: העלות השולית של זכוכית במונחי נייר. 2/3 משווה בין הפועלים, והם אינם מגבילים כאן."
+      }
+    },
+    {
+      "group": "papier-verre",
+      "fr": {
+        "prompt": "Au point choisi, quel est le coût moyen (עלות ממוצעת) du verre, en tonnes de papier par tonne de verre ?",
+        "answer": "9/5",
+        "traps": [
+          "5/9",
+          "4",
+          "4/5",
+          "3/2"
+        ],
+        "note": "Sans verre, on ferait $\\dfrac{1300}{20} = 65$ tonnes de papier (il ne faudrait que 65 machines). Au point choisi, il en reste 20 : on a renoncé à 45 tonnes pour 25 tonnes de verre. Coût moyen : $\\dfrac{45}{25} = \\dfrac{9}{5}$. 4 est le coût marginal du verre ; 4/5 divise le papier qui reste, pas le papier abandonné."
+      },
+      "he": {
+        "prompt": "מהי העלות הממוצעת של זכוכית בנקודה הנבחרת, בטונות נייר לטונת זכוכית?",
+        "note": "בלי זכוכית היו מייצרים $\\dfrac{1300}{20} = 65$ טונות נייר (ונדרשות לכך רק 65 מכונות). בנקודה הנבחרת נשארות 20 טונות: ויתרו על 45 טונות תמורת 25 טונות זכוכית. העלות הממוצעת היא $\\dfrac{45}{25} = \\dfrac{9}{5}$. 4 היא העלות השולית של זכוכית; 4/5 מחלק את הנייר שנשאר ולא את הנייר שוויתרו עליו."
+      }
+    },
+    {
+      "group": "papier-verre",
+      "fr": {
+        "prompt": "Pour cette question seulement, l'économie s'ouvre au commerce mondial. Elle est petite et peut acheter ou vendre toute quantité au prix de 2 tonnes de papier pour 1 tonne de verre, sans frais de transport. Elle consomme toujours 25 tonnes de verre. Combien de tonnes de papier peut-elle consommer au maximum ?",
+        "answer": "26",
+        "traps": [
+          "20",
+          "32",
+          "38",
+          "15"
+        ],
+        "note": "Produire du verre coûte 3/2 tonne de papier jusqu'à 22 tonnes de verre (les ouvriers limitent), puis 4 tonnes (les machines limitent). Le prix mondial est 2 : on produit 22 tonnes de verre et 32 de papier, et on importe 3 tonnes de verre. On les paie $3 \\cdot 2 = 6$ tonnes de papier : il reste $32 - 6 = 26$. 20 est la consommation sans commerce, 32 est la production de papier, pas la consommation."
+      },
+      "he": {
+        "prompt": "לשאלה זו בלבד, המשק נפתח לסחר עולמי. הוא קטן ויכול לקנות או למכור כל כמות במחיר של 2 טונות נייר לטונת זכוכית אחת, ללא עלויות הובלה. הוא עדיין צורך 25 טונות זכוכית. כמה טונות נייר הוא יכול לצרוך לכל היותר?",
+        "note": "ייצור זכוכית עולה 3/2 טונות נייר עד 22 טונות זכוכית (הפועלים מגבילים) ולאחר מכן 4 טונות (המכונות מגבילות). המחיר העולמי הוא 2 ולכן מייצרים 22 טונות זכוכית ו-32 טונות נייר ומייבאים 3 טונות זכוכית. משלמים עליהן $3 \\cdot 2 = 6$ טונות נייר ונשארות $32 - 6 = 26$. 20 היא הצריכה ללא סחר ו-32 היא ייצור הנייר ולא הצריכה."
+      }
+    },
+    {
+      "group": "bougies",
+      "fr": {
+        "prompt": "Une bougie se vend 9 ₪. Combien d'ouvriers l'atelier emploie-t-il ?",
+        "answer": "0",
+        "traps": [
+          "3",
+          "4",
+          "5",
+          "9"
+        ],
+        "note": "La production moyenne par ouvrier est la plus haute avec 5 ouvriers : $\\dfrac{33}{5} = 6{,}6$ bougies. Une bougie coûte donc au moins $\\dfrac{66}{6{,}6} = 10$ ₪ de salaire, plus que le prix de 9 ₪ : mieux vaut fermer. Avec 4 ouvriers, le salaire du 4e est bien couvert ($8 \\cdot 9 = 72$), mais le total donne $26 \\cdot 9 - 4 \\cdot 66 = -30$ ₪."
+      },
+      "he": {
+        "prompt": "נר נמכר ב-9 ₪. כמה פועלים מעסיק בית המלאכה?",
+        "note": "התפוקה הממוצעת לפועל מגיעה לשיא עם 5 פועלים: $\\dfrac{33}{5} = 6.6$ נרות. לכן נר עולה לפחות $\\dfrac{66}{6.6} = 10$ ₪ בשכר, יותר מהמחיר של 9 ₪, ועדיף לסגור. עם 4 פועלים הפועל הרביעי אמנם מכסה את שכרו ($8 \\cdot 9 = 72$), אבל בסך הכול מתקבל $26 \\cdot 9 - 4 \\cdot 66 = -30$ ₪."
+      }
+    },
+    {
+      "group": "bougies",
+      "fr": {
+        "prompt": "Une bougie se vend maintenant 14 ₪. Combien de bougies l'atelier produit-il par jour ?",
+        "answer": "38",
+        "traps": [
+          "18",
+          "33",
+          "42",
+          "45"
+        ],
+        "note": "On embauche tant que l'ouvrier rapporte au moins son salaire. Le 6e ajoute 5 bougies : $5 \\cdot 14 = 70$ ₪, plus que 66. Le 7e en ajoute 4 : $4 \\cdot 14 = 56$ ₪, moins que 66. On s'arrête donc à 6 ouvriers et 38 bougies. 33 est la production où la moyenne par ouvrier est la plus haute, pas celle où le profit est le plus haut."
+      },
+      "he": {
+        "prompt": "עכשיו נר נמכר ב-14 ₪. כמה נרות מייצר בית המלאכה ביום?",
+        "note": "מעסיקים עוד פועל כל עוד הוא מכניס לפחות את שכרו. הפועל השישי מוסיף 5 נרות: $5 \\cdot 14 = 70$ ₪, יותר מ-66. הפועל השביעי מוסיף 4 נרות: $4 \\cdot 14 = 56$ ₪, פחות מ-66. לכן עוצרים ב-6 פועלים וב-38 נרות. 33 היא התפוקה שבה הממוצע לפועל הוא הגבוה ביותר ולא התפוקה שבה הרווח מקסימלי."
+      }
+    },
+    {
+      "group": "bougies",
+      "fr": {
+        "prompt": "Au prix de 14 ₪ la bougie, quel est le profit de l'atelier, en ₪ par jour ?",
+        "answer": "136",
+        "traps": [
+          "132",
+          "126",
+          "466",
+          "532"
+        ],
+        "note": "Avec 6 ouvriers et 38 bougies : recette $38 \\cdot 14 = 532$, salaires $6 \\cdot 66 = 396$, profit $532 - 396 = 136$. 532 est la recette. 466 n'enlève qu'un seul salaire. 132 et 126 sont les profits avec 5 et avec 7 ouvriers."
+      },
+      "he": {
+        "prompt": "במחיר של 14 ₪ לנר, מהו הרווח של בית המלאכה בשקלים ליום?",
+        "note": "עם 6 פועלים ו-38 נרות הפדיון הוא $38 \\cdot 14 = 532$, השכר הוא $6 \\cdot 66 = 396$ והרווח הוא $532 - 396 = 136$. 532 הוא הפדיון. 466 מחסיר שכר של פועל אחד בלבד. 132 ו-126 הם הרווחים עם 5 ועם 7 פועלים."
+      }
+    },
+    {
+      "group": "riz-velos",
+      "fr": {
+        "prompt": "Une fois les échanges ouverts, combien de vélos le pays A produit-il ?",
+        "answer": "700",
+        "traps": [
+          "500",
+          "525",
+          "800",
+          "900"
+        ],
+        "note": "Sur les quatre segments, un vélo coûte 2, puis 4, puis 12, puis 30 sacs de riz. On produit des vélos tant qu'ils coûtent moins que le prix de 6 sacs : jusqu'à 700. Les goûts ne changent pas cette production, seulement la consommation. 500 est la production sans échanges, 525 la consommation de A après l'ouverture."
+      },
+      "he": {
+        "prompt": "לאחר הפתיחה לסחר, כמה זוגות אופניים מייצרת מדינה א'?",
+        "note": "בארבעת הקטעים זוג אופניים עולה 2 שקי אורז, אחר כך 4, אחר כך 12 ולבסוף 30. מייצרים אופניים כל עוד הם עולים פחות מהמחיר של 6 שקים: עד 700. ההעדפות אינן משנות את הייצור אלא רק את הצריכה. 500 הוא הייצור ללא סחר ו-525 היא הצריכה של מדינה א' לאחר הפתיחה."
+      }
+    },
+    {
+      "group": "riz-velos",
+      "fr": {
+        "prompt": "Quels échanges de vélos ont lieu entre les deux pays ?",
+        "answer": "Le pays A vend 175 vélos au pays B",
+        "traps": [
+          "Le pays B vend 175 vélos au pays A",
+          "Le pays A vend 200 vélos au pays B",
+          "Le pays B vend 200 vélos au pays A",
+          "Aucun des deux pays ne vend de vélos"
+        ],
+        "note": "Chaque pays produit 700 vélos et 4200 sacs. Pour A, cela vaut $4200 + 6 \\cdot 700 = 8400$ sacs ; un vélo avec ses 10 sacs en coûte 16, donc A consomme $\\dfrac{8400}{16} = 525$ vélos et en vend $700 - 525 = 175$. B veut 875 vélos et en achète bien 175. 200 compare avec la consommation de A sans échanges (500). Même frontière ne veut pas dire « pas d'échanges » : les goûts sont différents."
+      },
+      "he": {
+        "prompt": "איזה סחר באופניים מתקיים בין שתי המדינות?",
+        "answer": "מדינה א' מוכרת 175 זוגות אופניים למדינה ב'",
+        "traps": [
+          "מדינה ב' מוכרת 175 זוגות אופניים למדינה א'",
+          "מדינה א' מוכרת 200 זוגות אופניים למדינה ב'",
+          "מדינה ב' מוכרת 200 זוגות אופניים למדינה א'",
+          "אף אחת מהמדינות אינה מוכרת אופניים"
+        ],
+        "note": "כל מדינה מייצרת 700 זוגות אופניים ו-4200 שקים. עבור מדינה א' זה שווה $4200 + 6 \\cdot 700 = 8400$ שקים; זוג אופניים יחד עם 10 השקים שלו עולה 16 ולכן היא צורכת $\\dfrac{8400}{16} = 525$ ומוכרת $700 - 525 = 175$. מדינה ב' רוצה 875 ואכן קונה 175. 200 משווה לצריכה של מדינה א' ללא סחר (500). עקומת תמורה זהה אינה אומרת שאין סחר: ההעדפות שונות."
+      }
+    },
+    {
+      "group": "riz-velos",
+      "fr": {
+        "prompt": "De combien de sacs la production totale de riz des deux pays augmente-t-elle grâce aux échanges ?",
+        "answer": "2650",
+        "traps": [
+          "0",
+          "250",
+          "2400",
+          "2800"
+        ],
+        "note": "Sans échanges, A produit 500 vélos et 5000 sacs ; B produit 875 vélos et $3000 - 75 \\cdot 30 = 750$ sacs. Avec les échanges, chacun produit 4200 sacs. Hausse : $2 \\cdot 4200 - (5000 + 750) = 2650$. 250 et 2400 sont les hausses de la consommation de riz de A seul et de B seul. 2800 ajoute la valeur des 25 vélos en plus, qui ne sont pas du riz."
+      },
+      "he": {
+        "prompt": "בכמה שקים גדל הייצור הכולל של אורז בשתי המדינות בזכות הסחר?",
+        "note": "ללא סחר מדינה א' מייצרת 500 זוגות אופניים ו-5000 שקים; מדינה ב' מייצרת 875 זוגות אופניים ו-$3000 - 75 \\cdot 30 = 750$ שקים. עם סחר כל אחת מייצרת 4200 שקים. התוספת היא $2 \\cdot 4200 - (5000 + 750) = 2650$. 250 ו-2400 הן התוספות לצריכת האורז של מדינה א' לבדה ושל מדינה ב' לבדה. 2800 כולל גם את הערך של 25 זוגות האופניים הנוספים, והם אינם אורז."
+      }
+    },
+    {
+      "group": "medicament",
+      "fr": {
+        "prompt": "Quel est le prix d'équilibre, en ₪ par boîte ?",
+        "answer": "15",
+        "traps": [
+          "3",
+          "9",
+          "12",
+          "18"
+        ],
+        "note": "À l'équilibre, l'offre égale les 3000 boîtes demandées : $250P - 750 = 3000$, donc $250P = 3750$ et $P = 15$. 12 oublie le 750 ($\\dfrac{3000}{250}$) ; 9 le soustrait au lieu de l'ajouter. 3 est le prix où l'offre commence."
+      },
+      "he": {
+        "prompt": "מהו המחיר בשיווי משקל, בשקלים לאריזה?",
+        "note": "בשיווי משקל ההיצע שווה ל-3000 האריזות המבוקשות: $250P - 750 = 3000$ ולכן $250P = 3750$ ומכאן $P = 15$. 12 שוכח את ה-750 ($\\dfrac{3000}{250}$); 9 מחסיר אותו במקום להוסיף. 3 הוא המחיר שבו מתחיל ההיצע."
+      }
+    },
+    {
+      "group": "medicament",
+      "fr": {
+        "prompt": "Quelle est l'élasticité de l'offre (גמישות ההיצע) au point d'équilibre ?",
+        "answer": "5/4",
+        "traps": [
+          "0",
+          "4/5",
+          "1",
+          "250"
+        ],
+        "note": "Élasticité de l'offre : la pente en quantité, fois le prix, divisée par la quantité. $250 \\cdot \\dfrac{15}{3000} = \\dfrac{5}{4}$. 250 est la pente seule, 4/5 est l'inverse. 0 est l'élasticité de la demande, pas celle de l'offre."
+      },
+      "he": {
+        "prompt": "מהי גמישות ההיצע בנקודת שיווי המשקל?",
+        "note": "גמישות ההיצע היא השינוי בכמות לכל שקל, כפול המחיר, חלקי הכמות: $250 \\cdot \\dfrac{15}{3000} = \\dfrac{5}{4}$. 250 הוא רק השינוי בכמות לכל שקל ו-4/5 הוא ההופכי. 0 היא גמישות הביקוש ולא גמישות ההיצע."
+      }
+    },
+    {
+      "group": "medicament",
+      "fr": {
+        "prompt": "L'État crée une taxe (מס) de 4 ₪ par boîte, que les producteurs doivent lui verser. De combien de ₪ par mois le surplus des producteurs (עודף היצרן) baisse-t-il ?",
+        "answer": "0",
+        "traps": [
+          "2000",
+          "6000",
+          "10000",
+          "12000"
+        ],
+        "note": "Les patients achètent 3000 boîtes à tout prix. Pour offrir encore 3000 boîtes, les producteurs doivent garder 15 ₪ : le prix payé monte à 19 ₪. Après la taxe, ils touchent toujours 15 ₪ sur 3000 boîtes, donc leur surplus ne change pas. Piège : celui qui verse la taxe n'est pas forcément celui qui la supporte ; 12000 est la taxe totale."
+      },
+      "he": {
+        "prompt": "המדינה מטילה מס של 4 ₪ על כל אריזה, והיצרנים הם שמעבירים אותו למדינה. בכמה שקלים בחודש יורד עודף היצרן?",
+        "note": "החולים קונים 3000 אריזות בכל מחיר. כדי להציע עדיין 3000 אריזות היצרנים צריכים לקבל 15 ₪ נטו ולכן המחיר לצרכן עולה ל-19 ₪. לאחר המס הם עדיין מקבלים 15 ₪ על 3000 אריזות והעודף שלהם אינו משתנה. המלכודת: מי שמעביר את המס אינו בהכרח מי שנושא בו; 12000 הוא סך המס."
+      }
+    },
+    {
+      "group": "medicament",
+      "fr": {
+        "prompt": "Avec cette même taxe de 4 ₪ par boîte versée par les producteurs, de combien de ₪ par mois le surplus des consommateurs (עודף הצרכן) baisse-t-il ?",
+        "answer": "12000",
+        "traps": [
+          "0",
+          "6000",
+          "10000",
+          "14000"
+        ],
+        "note": "Le prix payé passe de 15 à 19 ₪ et les patients achètent toujours 3000 boîtes. Ils perdent $4 \\cdot 3000 = 12000$ ₪. 6000 partage la taxe en deux, ce qui demanderait une demande qui réagit au prix. 0 confond verser la taxe et la supporter."
+      },
+      "he": {
+        "prompt": "עם אותו מס של 4 ₪ לאריזה שהיצרנים מעבירים למדינה, בכמה שקלים בחודש יורד עודף הצרכן?",
+        "note": "המחיר לצרכן עולה מ-15 ל-19 ₪ והחולים עדיין קונים 3000 אריזות. הם מפסידים $4 \\cdot 3000 = 12000$ ₪. 6000 מחלק את המס לשני חלקים שווים, אבל לשם כך הביקוש היה צריך להגיב למחיר. 0 מבלבל בין מי שמעביר את המס לבין מי שנושא בו."
+      }
+    },
+    {
+      "group": "medicament",
+      "fr": {
+        "prompt": "Toujours avec cette taxe de 4 ₪ par boîte, de combien de ₪ par mois baisse le bien-être total (רווחה), c'est-à-dire la somme du surplus des consommateurs, du surplus des producteurs et de la recette de la taxe ?",
+        "answer": "0",
+        "traps": [
+          "2000",
+          "4000",
+          "6000",
+          "12000"
+        ],
+        "note": "La quantité vendue reste 3000 : aucune vente utile n'est perdue. Les consommateurs perdent 12000 ₪, les producteurs rien, et l'État reçoit $4 \\cdot 3000 = 12000$ ₪ : la somme ne change pas. 12000 est un transfert vers l'État, pas une perte. 2000 est le triangle $\\dfrac{4 \\cdot 1000}{2}$, qui suppose une quantité en baisse de 1000."
+      },
+      "he": {
+        "prompt": "עדיין עם המס של 4 ₪ לאריזה, בכמה שקלים בחודש יורדת הרווחה הכוללת, כלומר הסכום של עודף הצרכן, עודף היצרן והכנסות המדינה מהמס?",
+        "note": "הכמות הנמכרת נשארת 3000 ולכן שום עסקה כדאית לא אבדה. הצרכנים מפסידים 12000 ₪, היצרנים אינם מפסידים והמדינה מקבלת $4 \\cdot 3000 = 12000$ ₪: הסכום אינו משתנה. 12000 הם העברה למדינה ולא הפסד. 2000 הוא המשולש $\\dfrac{4 \\cdot 1000}{2}$ שמניח ירידה של 1000 בכמות."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Sur un graphique, l'axe horizontal donne le nombre d'ouvriers d'un atelier de couture et l'axe vertical le nombre de chemises produites par jour. Tous les points sont sur une même droite : 0 ouvrier donne 0 chemise, 2 ouvriers donnent 14 chemises, 5 ouvriers en donnent 35, et ainsi de suite. Quelle affirmation est juste ?",
+        "answer": "Le 6e ouvrier ajoute autant de chemises que chacun des 5 premiers en moyenne",
+        "traps": [
+          "Le 6e ouvrier ajoute moins de chemises que chacun des 5 premiers en moyenne",
+          "Le 6e ouvrier ajoute plus de chemises que chacun des 5 premiers en moyenne",
+          "La productivité moyenne est plus basse avec 6 ouvriers qu'avec 5 ouvriers",
+          "6 ouvriers lundi et 6 mardi font plus de chemises que 4 lundi et 8 mardi"
+        ],
+        "note": "Les points montent de 7 chemises par ouvrier : $\\dfrac{14}{2} = \\dfrac{35}{5} = 7$. La productivité marginale (תפוקה שולית) est donc constante, 7, et égale à la moyenne : le 6e ouvrier ajoute 7 chemises. Deux jours avec 12 ouvriers en tout donnent $12 \\cdot 7 = 84$ chemises, quelle que soit la répartition. Partager 6 et 6 ne serait mieux que si la productivité marginale baissait."
+      },
+      "he": {
+        "prompt": "בגרף אחד הציר האופקי מראה את מספר הפועלים במתפרה והציר האנכי את מספר החולצות שמיוצרות ביום. כל הנקודות נמצאות על אותו ישר: 0 פועלים נותנים 0 חולצות, 2 פועלים נותנים 14 חולצות, 5 פועלים נותנים 35 וכן הלאה. איזו טענה נכונה?",
+        "answer": "הפועל השישי מוסיף אותו מספר חולצות כמו כל אחד מ-5 הראשונים בממוצע",
+        "traps": [
+          "הפועל השישי מוסיף פחות חולצות מכל אחד מ-5 הראשונים בממוצע",
+          "הפועל השישי מוסיף יותר חולצות מכל אחד מ-5 הראשונים בממוצע",
+          "התפוקה הממוצעת נמוכה יותר עם 6 פועלים מאשר עם 5 פועלים",
+          "6 פועלים ביום שני ו-6 ביום שלישי מייצרים יותר חולצות מ-4 ביום שני ו-8 ביום שלישי"
+        ],
+        "note": "הנקודות עולות ב-7 חולצות לכל פועל: $\\dfrac{14}{2} = \\dfrac{35}{5} = 7$. לכן התפוקה השולית קבועה, 7, ושווה לתפוקה הממוצעת: הפועל השישי מוסיף 7 חולצות. יומיים עם 12 פועלים בסך הכול נותנים $12 \\cdot 7 = 84$ חולצות בכל חלוקה. חלוקה של 6 ועוד 6 הייתה עדיפה רק אם התפוקה השולית הייתה פוחתת."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Une économie fermée produit les biens X et Y, toujours sur sa frontière des possibilités de production. Une découverte multiplie par 3 la quantité de X que donne chaque facteur, sans rien changer pour Y. Après la découverte, l'économie consomme seulement 2 fois plus de X qu'avant. Que peut-on affirmer avec certitude ?",
+        "answer": "Des facteurs sont passés de la production de X à celle de Y",
+        "traps": [
+          "Des facteurs sont passés de la production de Y à celle de X",
+          "Aucun facteur n'a changé de production, seul X a augmenté",
+          "La production de Y a au moins doublé, comme celle de X",
+          "La production de Y n'a pas changé, car sa technique est la même"
+        ],
+        "note": "Si les mêmes facteurs étaient restés dans X, la production de X aurait été multipliée par 3. Elle n'a que doublé : une partie des facteurs a quitté X. L'économie est efficace, donc ils travaillent maintenant dans Y, et Y a augmenté. On ne sait pas de combien : rien n'oblige Y à doubler."
+      },
+      "he": {
+        "prompt": "משק סגור מייצר את המוצר X ואת המוצר Y ונמצא תמיד על עקומת התמורה שלו. המצאה חדשה מגדילה פי 3 את כמות X שמפיק כל גורם ייצור ואינה משנה דבר בייצור Y. לאחר ההמצאה המשק צורך רק פי 2 יותר X מאשר קודם. מה אפשר לקבוע בוודאות?",
+        "answer": "גורמי ייצור עברו מייצור X לייצור Y",
+        "traps": [
+          "גורמי ייצור עברו מייצור Y לייצור X",
+          "אף גורם ייצור לא עבר ורק הכמות של X גדלה",
+          "הייצור של Y גדל לפחות פי 2 כמו הייצור של X",
+          "הייצור של Y לא השתנה כי הטכנולוגיה שלו לא השתנתה"
+        ],
+        "note": "אילו אותם גורמי ייצור היו נשארים בייצור X, הכמות שלו הייתה גדלה פי 3. היא גדלה רק פי 2 ולכן חלק מגורמי הייצור עזבו את X. המשק יעיל ולכן הם עובדים עכשיו בייצור Y והכמות של Y גדלה. אי אפשר לדעת בכמה: דבר אינו מחייב את Y להכפיל את עצמו."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "L'huile d'olive et l'huile de tournesol sont des biens substituts (מוצרים תחליפיים). Chacune a son marché concurrentiel, avec une offre croissante et une demande décroissante. L'État crée une taxe de 5 ₪ par litre sur l'huile d'olive seulement. Que se passe-t-il sur le marché de l'huile de tournesol ?",
+        "answer": "Le prix monte et la quantité monte",
+        "traps": [
+          "Le prix monte et la quantité baisse",
+          "Le prix baisse et la quantité monte",
+          "Le prix baisse et la quantité baisse",
+          "Le prix et la quantité ne changent pas"
+        ],
+        "note": "La taxe fait monter le prix que paient les acheteurs d'huile d'olive. Une partie d'entre eux passe à l'huile de tournesol : sa demande monte (D va à droite) le long d'une offre croissante, donc le prix et la quantité montent. « Le prix monte et la quantité baisse » décrit le marché taxé, celui de l'huile d'olive."
+      },
+      "he": {
+        "prompt": "שמן זית ושמן חמניות הם מוצרים תחליפיים. לכל אחד מהם שוק תחרותי עם היצע עולה וביקוש יורד. המדינה מטילה מס של 5 ₪ לליטר על שמן זית בלבד. מה קורה בשוק של שמן החמניות?",
+        "answer": "המחיר עולה והכמות עולה",
+        "traps": [
+          "המחיר עולה והכמות יורדת",
+          "המחיר יורד והכמות עולה",
+          "המחיר יורד והכמות יורדת",
+          "המחיר והכמות אינם משתנים"
+        ],
+        "note": "המס מעלה את המחיר שמשלמים הקונים של שמן זית. חלק מהם עוברים לשמן חמניות: הביקוש אליו עולה (העקומה זזה ימינה) לאורך היצע עולה ולכן גם המחיר וגם הכמות עולים. \"המחיר עולה והכמות יורדת\" מתאר את השוק שעליו הוטל המס, כלומר שמן הזית."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Le lait pour bébé et les fleurs se vendent sur deux marchés en concurrence parfaite, sans importation. Au départ, les deux marchés ont la même offre croissante, le même prix et la même quantité. La demande de lait est totalement inélastique (ביקוש קשיח לחלוטין), celle de fleurs est décroissante. L'État crée la même petite taxe par unité sur les deux biens, versée par les vendeurs. Quelle affirmation est juste ?",
+        "answer": "Le profit des vendeurs de lait ne change pas, celui des vendeurs de fleurs baisse",
+        "traps": [
+          "Le profit des vendeurs de lait baisse, celui des vendeurs de fleurs ne change pas",
+          "Le profit des vendeurs de lait et celui des vendeurs de fleurs baissent autant",
+          "Le prix payé par les acheteurs de lait et de fleurs monte du même montant",
+          "La taxe sur les fleurs rapporte plus à l'État que la taxe sur le lait"
+        ],
+        "note": "Pour le lait, la quantité ne bouge pas : les vendeurs doivent garder le même prix net, donc le prix payé monte de toute la taxe et leur profit reste le même. Pour les fleurs, la quantité baisse : le prix payé monte moins que la taxe, le prix net des vendeurs baisse, et leur profit aussi. La taxe rapporte plus sur le lait, car il s'en vend toujours autant. Piège : verser la taxe et la supporter sont deux choses différentes."
+      },
+      "he": {
+        "prompt": "תחליף חלב לתינוקות ופרחים נמכרים בשני שווקים של תחרות משוכללת, ללא ייבוא. בתחילה יש בשני השווקים אותו היצע עולה, אותו מחיר ואותה כמות. הביקוש לתחליף החלב קשיח לחלוטין והביקוש לפרחים יורד. המדינה מטילה על שני המוצרים אותו מס קטן לכל יחידה, והמוכרים הם שמעבירים אותו למדינה. איזו טענה נכונה?",
+        "answer": "הרווח של מוכרי תחליף החלב אינו משתנה והרווח של מוכרי הפרחים יורד",
+        "traps": [
+          "הרווח של מוכרי תחליף החלב יורד והרווח של מוכרי הפרחים אינו משתנה",
+          "הרווח של מוכרי תחליף החלב והרווח של מוכרי הפרחים יורדים באותה מידה",
+          "המחיר שמשלמים קוני תחליף החלב וקוני הפרחים עולה באותו סכום",
+          "המס על הפרחים מכניס למדינה יותר מהמס על תחליף החלב"
+        ],
+        "note": "בשוק של תחליף החלב הכמות אינה משתנה: המוכרים צריכים לקבל אותו מחיר נטו ולכן המחיר לקונים עולה בכל גובה המס והרווח שלהם נשאר כשהיה. בשוק הפרחים הכמות יורדת: המחיר לקונים עולה בפחות מגובה המס, המחיר נטו של המוכרים יורד וגם הרווח שלהם יורד. המס על תחליף החלב מכניס יותר, כי נמכרת ממנו אותה כמות. המלכודת: להעביר את המס ולשאת בו הם שני דברים שונים."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Un théâtre augmente le prix de son billet de 5 %. La courbe de demande n'a pas bougé. La recette totale des billets baisse de 5 %. Comment est la demande de billets entre l'ancien et le nouveau prix ?",
+        "answer": "Élastique : la quantité change plus que le prix, en %",
+        "traps": [
+          "Inélastique : la quantité change moins que le prix, en %",
+          "Unitaire : la quantité change autant que le prix, en %",
+          "Totalement inélastique : la quantité ne change pas",
+          "Impossible à dire sans le nombre de billets vendus au départ"
+        ],
+        "note": "Quand le prix monte et que la recette $P \\cdot X$ baisse, la quantité a baissé plus que le prix n'a monté, en % : la demande est élastique (גמיש). Ici, la quantité baisse d'environ 10 %. Piège : les deux « 5 % » font penser à une élasticité unitaire, mais la recette serait alors restée presque la même."
+      },
+      "he": {
+        "prompt": "תיאטרון מעלה את מחיר הכרטיס ב-5%. עקומת הביקוש לא זזה. הפדיון הכולל מכרטיסים יורד ב-5%. איך אפשר לתאר את הביקוש לכרטיסים בין המחיר הישן למחיר החדש?",
+        "answer": "גמיש: הכמות משתנה יותר מהמחיר, באחוזים",
+        "traps": [
+          "קשיח: הכמות משתנה פחות מהמחיר, באחוזים",
+          "גמישות יחידתית: הכמות משתנה כמו המחיר, באחוזים",
+          "קשיח לחלוטין: הכמות אינה משתנה",
+          "אי אפשר לדעת בלי מספר הכרטיסים שנמכרו בתחילה"
+        ],
+        "note": "כשהמחיר עולה והפדיון $P \\cdot X$ יורד, הכמות ירדה באחוזים יותר משהמחיר עלה: הביקוש גמיש. כאן הכמות יורדת בערך ב-10%. המלכודת: המספר 5% שמופיע פעמיים מזכיר גמישות יחידתית, אבל אז הפדיון היה נשאר כמעט ללא שינוי."
+      }
+    }
+  ]
+}

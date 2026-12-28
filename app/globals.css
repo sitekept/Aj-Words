@@ -4216,6 +4216,133 @@ textarea:focus {
   color: var(--danger);
 }
 
+/* A course's exams (lib/course-exams.ts): one openable row at the top of the
+   course's block, the shared data above a question, and the correction. */
+.course-exams {
+  margin: 10px 0 0;
+}
+
+.course-exams > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  border-radius: var(--radius);
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  padding: 10px 14px;
+  font-weight: 850;
+  cursor: pointer;
+  list-style: none;
+}
+
+.course-exams > summary::-webkit-details-marker {
+  display: none;
+}
+
+.course-exams > summary > svg {
+  flex-shrink: 0;
+}
+
+.course-exams-chevron {
+  margin-inline-start: auto;
+  transition: transform 180ms ease;
+}
+
+.course-exams[open] .course-exams-chevron {
+  transform: rotate(180deg);
+}
+
+.course-exams > .library-section-description {
+  margin: 10px 2px;
+}
+
+.exam-context {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-warm);
+  padding: 14px 16px;
+}
+
+.exam-context p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+.exam-context-earlier {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  color: var(--muted);
+}
+
+.exam-context-earlier p {
+  font-weight: 800;
+}
+
+.exam-context-earlier ul {
+  display: grid;
+  gap: 6px;
+  margin: 6px 0 0;
+  padding-inline-start: 20px;
+  line-height: 1.5;
+}
+
+.exam-table-scroll {
+  overflow-x: auto;
+}
+
+.exam-table {
+  width: 100%;
+  max-width: 460px;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.exam-table th,
+.exam-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 6px 8px;
+  text-align: center;
+}
+
+.exam-table th {
+  font-weight: 800;
+  line-height: 1.25;
+  vertical-align: bottom;
+}
+
+@media (max-width: 520px) {
+  .exam-table {
+    font-size: 0.88rem;
+  }
+
+  .exam-table th,
+  .exam-table td {
+    padding-inline: 4px;
+  }
+}
+
+.exam-correction-item {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.attempt-answers .exam-correction-note {
+  grid-column: 1 / -1;
+}
+
+.exam-correction-note dd {
+  font-weight: 500;
+  line-height: 1.55;
+}
+
 /* Phones: the run's title gets the full width; « Retour » and the meta pills
    (timer, counter, pause) share the row above it. */
 @media (max-width: 520px) {
@@ -4711,6 +4838,13 @@ html[dir="rtl"] .list-card-main {
    option follows its own text (right for Hebrew, left for Latin). */
 html[dir="rtl"] .choice-option {
   text-align: start;
+}
+
+/* A course's exam: five numbers, sometimes with a sentence after them, line up
+   on the side the question is read from. */
+html[dir="rtl"] .choice-grid-exam .choice-option,
+html[dir="rtl"] .exam-correction-item .attempt-answers dd {
+  direction: rtl;
 }
 
 /* One part of a joined line (components/Isolate.tsx, Hebrew version only)

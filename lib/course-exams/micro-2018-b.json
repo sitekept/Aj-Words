@@ -1,0 +1,633 @@
+{
+  "id": "micro-2018-b",
+  "listPrefix": "perso-micro-",
+  "minutes": 150,
+  "title": {
+    "fr": "D'après 2018 — moed\u00a0B",
+    "he": "לפי 2018 — מועד\u00a0ב'"
+  },
+  "groups": [
+    {
+      "id": "a",
+      "fr": [
+        "Un pays produit deux biens : de l'huile d'olive, que l'on consomme, et des pressoirs, qui sont un bien d'investissement (מוצר השקעה). Un pressoir ne s'use jamais.",
+        "En 2018, le pays a 200 travailleurs et 16 pressoirs. Produire une tonne d'huile occupe pendant l'année 2 travailleurs et un cinquième de pressoir. Construire un pressoir neuf occupe pendant l'année 8 travailleurs et un pressoir existant.",
+        "Une ressource occupée par une production ne peut pas servir à l'autre la même année. Un pressoir construit en 2018 ne peut servir qu'à partir de 2019."
+      ],
+      "he": [
+        "משק מייצר שני מוצרים: שמן זית, שהוא מוצר צריכה, ובתי בד, שהם מוצר השקעה. בית בד אינו נשחק לעולם.",
+        "בשנת 2018 יש במשק 200 עובדים ו-16 בתי בד. ייצור טונה אחת של שמן מעסיק במשך השנה 2 עובדים וחמישית בית בד. בניית בית בד חדש מעסיקה במשך השנה 8 עובדים ובית בד קיים אחד.",
+        "גורם ייצור שמועסק בייצור מוצר אחד אינו יכול לשמש באותה שנה לייצור המוצר השני. בית בד שנבנה בשנת 2018 יכול לשמש רק החל משנת 2019."
+      ]
+    },
+    {
+      "id": "b",
+      "fr": [
+        "Deux pays, le Nord et le Sud, ont exactement les mêmes travailleurs. Chacun a 200 travailleurs : 50 de chaque type. Le tableau donne ce que fait un travailleur en un mois s'il ne fabrique qu'un seul des deux produits. Il peut aussi partager son temps entre les deux.",
+        {
+          "head": [
+            "Travailleur",
+            "Pots de confiture",
+            "Pots d'olives"
+          ],
+          "rows": [
+            [
+              "type A",
+              "12",
+              "2"
+            ],
+            [
+              "type B",
+              "8",
+              "4"
+            ],
+            [
+              "type C",
+              "4",
+              "8"
+            ],
+            [
+              "type D",
+              "2",
+              "12"
+            ]
+          ]
+        },
+        "Seuls les goûts sont différents. Les habitants du Nord consomment toujours 3 pots d'olives pour 2 pots de confiture. Ceux du Sud consomment toujours 3 pots de confiture pour 2 pots d'olives."
+      ],
+      "he": [
+        "בשתי מדינות, צפון ודרום, יש בדיוק אותם עובדים. בכל מדינה 200 עובדים, 50 מכל סוג. הטבלה מציגה כמה מייצר עובד בחודש אם הוא מייצר רק אחד משני המוצרים. עובד יכול גם לחלק את זמנו בין שני המוצרים.",
+        {
+          "head": [
+            "עובד",
+            "צנצנות ריבה",
+            "צנצנות זיתים"
+          ],
+          "rows": [
+            [
+              "סוג א'",
+              "12",
+              "2"
+            ],
+            [
+              "סוג ב'",
+              "8",
+              "4"
+            ],
+            [
+              "סוג ג'",
+              "4",
+              "8"
+            ],
+            [
+              "סוג ד'",
+              "2",
+              "12"
+            ]
+          ]
+        },
+        "רק הטעמים שונים. תושבי הצפון צורכים תמיד 3 צנצנות זיתים על כל 2 צנצנות ריבה. תושבי הדרום צורכים תמיד 3 צנצנות ריבה על כל 2 צנצנות זיתים."
+      ]
+    },
+    {
+      "id": "c",
+      "fr": [
+        "Une branche compte 50 fabriques de bougies identiques, et ce nombre ne change pas. Le marché des bougies et le marché du travail sont en concurrence parfaite. Tous les ouvriers sont identiques.",
+        "Le tableau donne la production d'une fabrique en un mois. Un onzième ouvrier n'ajouterait rien. Le salaire des ouvriers est le seul coût : il n'y a aucun coût fixe, et une fabrique peut fermer sans rien payer.",
+        {
+          "head": [
+            "Ouvriers",
+            "Cartons de bougies"
+          ],
+          "rows": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "10"
+            ],
+            [
+              "2",
+              "40"
+            ],
+            [
+              "3",
+              "100"
+            ],
+            [
+              "4",
+              "190"
+            ],
+            [
+              "5",
+              "270"
+            ],
+            [
+              "6",
+              "330"
+            ],
+            [
+              "7",
+              "375"
+            ],
+            [
+              "8",
+              "405"
+            ],
+            [
+              "9",
+              "425"
+            ],
+            [
+              "10",
+              "435"
+            ]
+          ]
+        }
+      ],
+      "he": [
+        "בענף יש 50 מפעלי נרות זהים, ומספרם אינו משתנה. שוק הנרות ושוק העבודה הם שווקים של תחרות משוכללת. כל העובדים זהים.",
+        "הטבלה מציגה את התפוקה של מפעל אחד בחודש. עובד אחד-עשר לא היה מוסיף דבר. שכר העובדים הוא העלות היחידה: אין עלות קבועה, ומפעל יכול להיסגר בלי לשלם דבר.",
+        {
+          "head": [
+            "עובדים",
+            "קרטונים של נרות"
+          ],
+          "rows": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "10"
+            ],
+            [
+              "2",
+              "40"
+            ],
+            [
+              "3",
+              "100"
+            ],
+            [
+              "4",
+              "190"
+            ],
+            [
+              "5",
+              "270"
+            ],
+            [
+              "6",
+              "330"
+            ],
+            [
+              "7",
+              "375"
+            ],
+            [
+              "8",
+              "405"
+            ],
+            [
+              "9",
+              "425"
+            ],
+            [
+              "10",
+              "435"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d",
+      "fr": [
+        "Le marché des œufs est en concurrence parfaite, dans une économie fermée. $P$ est le prix d'un carton d'œufs, en ₪, et les quantités sont en milliers de cartons par semaine.",
+        "La demande est $X_D = 1200 - 30P$. Les œufs viennent de deux régions. Les fermes de Galilée offrent $X_G = 60P - 240$ et les fermes du Néguev offrent $X_N = 30P - 120$. À un prix de 4 ₪ ou moins, personne n'offre rien.",
+        "Aucune ferme n'a de coût fixe."
+      ],
+      "he": [
+        "שוק הביצים הוא שוק של תחרות משוכללת במשק סגור. $P$ הוא המחיר של תבנית ביצים, ב-₪, והכמויות הן באלפי תבניות לשבוע.",
+        "הביקוש הוא $X_D = 1200 - 30P$. הביצים מגיעות משני אזורים. ההיצע של משקי הגליל הוא $X_G = 60P - 240$ וההיצע של משקי הנגב הוא $X_N = 30P - 120$. במחיר של 4 ₪ או פחות אף אחד אינו מציע דבר.",
+        "לאף אחד מהמשקים החקלאיים אין עלות קבועה."
+      ]
+    },
+    {
+      "id": "e",
+      "fr": [
+        "Une seule société vend de l'eau minérale dans un pays fermé aux importations : c'est un monopole. Elle vend toutes ses bouteilles au même prix.",
+        "La demande est $X_D = 800 - 50P$, où $P$ est le prix d'une bouteille en ₪ et la quantité est en milliers de bouteilles par jour. Chaque bouteille coûte 4 ₪ à produire, et il n'y a pas de coût fixe."
+      ],
+      "he": [
+        "חברה אחת בלבד מוכרת מים מינרליים במשק סגור ליבוא, כלומר היא מונופול. היא מוכרת את כל הבקבוקים באותו מחיר.",
+        "הביקוש הוא $X_D = 800 - 50P$ כאשר $P$ הוא מחיר הבקבוק ב-₪, והכמות היא באלפי בקבוקים ליום. ייצור כל בקבוק עולה 4 ₪, ואין עלות קבועה."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "En 2018, le pays construit 6 pressoirs neufs et consacre toutes les ressources qui restent à l'huile. Combien de tonnes d'huile produit-il au maximum ?",
+        "answer": "50",
+        "traps": [
+          "76",
+          "80",
+          "56",
+          "70"
+        ],
+        "note": "Les 6 pressoirs neufs occupent 6 pressoirs existants : il en reste $16 - 6 = 10$, assez pour $\\dfrac{10}{0{,}2} = 50$ tonnes. Côté travail, il reste $200 - 6 \\cdot 8 = 152$ travailleurs, assez pour 76 tonnes. C'est la ressource la plus rare qui décide : 50. Piège : 76 oublie la limite des pressoirs, et 80 oublie que construire des pressoirs en occupe."
+      },
+      "he": {
+        "prompt": "בשנת 2018 המשק בונה 6 בתי בד חדשים ומקצה את כל הגורמים שנותרו לייצור שמן. כמה טונות שמן הוא מייצר לכל היותר?",
+        "note": "6 בתי הבד החדשים מעסיקים 6 בתי בד קיימים, ולכן נותרים $16 - 6 = 10$ בתי בד שמספיקים לייצור של $\\dfrac{10}{0.2} = 50$ טונות. מבחינת העבודה נותרים $200 - 6 \\cdot 8 = 152$ עובדים שמספיקים ל-76 טונות. הגורם המגביל קובע ולכן התשובה היא 50. הטעות הנפוצה: 76 מתעלם ממגבלת בתי הבד, ו-80 שוכח שגם הבנייה מעסיקה בתי בד."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "En 2018, le pays produit les deux biens et se trouve sur sa courbe de transformation (עקומת תמורה). Quel est le coût marginal d'un pressoir neuf, en tonnes d'huile ?",
+        "answer": "$5$",
+        "traps": [
+          "$8$",
+          "$4$",
+          "$2$",
+          "$\\dfrac{1}{5}$"
+        ],
+        "note": "Partout sur la courbe, ce sont les pressoirs qui manquent, pas les travailleurs. Un pressoir neuf occupe un pressoir existant, qui aurait servi à $\\dfrac{1}{0{,}2} = 5$ tonnes d'huile. Piège : 4 tonnes, c'est ce que feraient ses 8 travailleurs, mais il y a déjà des travailleurs inoccupés. $\\dfrac{1}{5}$ est le coût d'une tonne d'huile en pressoirs."
+      },
+      "he": {
+        "prompt": "בשנת 2018 המשק מייצר את שני המוצרים ונמצא על עקומת התמורה. מהי העלות השולית של בית בד חדש, בטונות שמן?",
+        "note": "לאורך כל העקומה הגורם המגביל הוא בתי הבד ולא העובדים. בית בד חדש מעסיק בית בד קיים, שהיה יכול לייצר $\\dfrac{1}{0.2} = 5$ טונות שמן. הטעות הנפוצה: 4 טונות הן התפוקה של 8 העובדים, אבל ממילא יש עובדים שאינם מועסקים. $\\dfrac{1}{5}$ היא העלות של טונת שמן ביחידות של בתי בד."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Le pays a bien construit 6 pressoirs neufs en 2018. En 2019, il a toujours 200 travailleurs et ne construit aucun pressoir. Combien de tonnes d'huile peut-il produire au maximum en 2019 ?",
+        "answer": "100",
+        "traps": [
+          "110",
+          "80",
+          "50",
+          "130"
+        ],
+        "note": "En 2019, il y a $16 + 6 = 22$ pressoirs, assez pour $\\dfrac{22}{0{,}2} = 110$ tonnes. Mais les 200 travailleurs ne suffisent que pour $\\dfrac{200}{2} = 100$ tonnes. Maintenant, c'est le travail qui limite. Piège : 110 oublie les travailleurs, et 80 oublie les pressoirs neufs."
+      },
+      "he": {
+        "prompt": "המשק אכן בנה 6 בתי בד חדשים בשנת 2018. בשנת 2019 יש בו עדיין 200 עובדים, והוא אינו בונה אף בית בד. כמה טונות שמן הוא יכול לייצר לכל היותר בשנת 2019?",
+        "note": "בשנת 2019 יש במשק $16 + 6 = 22$ בתי בד, שמספיקים לייצור של $\\dfrac{22}{0.2} = 110$ טונות. אבל 200 העובדים מספיקים רק לייצור של $\\dfrac{200}{2} = 100$ טונות. עכשיו העבודה היא הגורם המגביל. הטעות הנפוצה: 110 מתעלם מהעובדים, ו-80 מתעלם מבתי הבד החדשים."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Les deux pays sont d'abord des économies fermées (משק סגור) et efficaces. Combien de pots d'olives le Nord produit-il par mois ?",
+        "answer": "1125",
+        "traps": [
+          "1000",
+          "1200",
+          "750",
+          "780"
+        ],
+        "note": "Pour faire de la confiture, on prend d'abord le type A : 600 pots de confiture et 1200 pots d'olives. Puis le type B, qui perd 1 pot d'olives pour 2 pots de confiture. Avec $c$ pots de confiture, il reste $1200 - \\dfrac{c - 600}{2}$ pots d'olives, et le Nord en veut $\\dfrac{3}{2}c$. On trouve $c = 750$ et 1125 pots d'olives. Piège : 750 est la confiture ; 1000 et 1200 sont des sommets de la courbe, sans la bonne proportion."
+      },
+      "he": {
+        "prompt": "בתחילה שתי המדינות הן משקים סגורים ויעילים. כמה צנצנות זיתים מייצר הצפון בחודש?",
+        "note": "לייצור ריבה מעבירים קודם את סוג א': מתקבלות 600 צנצנות ריבה ו-1200 צנצנות זיתים. אחר כך עובר סוג ב', שמוותר על צנצנת זיתים אחת עבור 2 צנצנות ריבה. כשמייצרים $c$ צנצנות ריבה נותרות $1200 - \\dfrac{c - 600}{2}$ צנצנות זיתים, והצפון רוצה $\\dfrac{3}{2}c$ צנצנות זיתים. לכן $c = 750$ ומייצרים 1125 צנצנות זיתים. הטעות הנפוצה: 750 היא כמות הריבה, ואילו 1000 ו-1200 הן נקודות שבירה שאינן ביחס הנכון."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Les deux pays s'ouvrent au commerce, uniquement l'un avec l'autre, sans aucun frais. Que fait le Nord ?",
+        "answer": "Il exporte de la confiture et importe des olives",
+        "traps": [
+          "Il exporte des olives et importe de la confiture",
+          "Il importe à la fois de la confiture et des olives",
+          "Il exporte à la fois de la confiture et des olives",
+          "Il n'échange rien, car les deux pays sont identiques"
+        ],
+        "note": "En économie fermée, un pot de confiture coûte $\\dfrac{1}{2}$ pot d'olives au Nord (type B) mais 2 pots d'olives au Sud (type C). La confiture est donc moins chère au Nord : il l'exporte et importe des olives. Piège : la technologie est la même, mais des goûts différents suffisent à créer des prix différents, donc un échange. Et on paie ses importations avec ses exportations : exporter ou importer les deux est impossible."
+      },
+      "he": {
+        "prompt": "שתי המדינות נפתחות למסחר, רק זו עם זו וללא עלויות. מה עושה הצפון?",
+        "answer": "הוא מייצא ריבה ומייבא זיתים",
+        "traps": [
+          "הוא מייצא זיתים ומייבא ריבה",
+          "הוא מייבא גם ריבה וגם זיתים",
+          "הוא מייצא גם ריבה וגם זיתים",
+          "הוא אינו סוחר, כי המדינות זהות"
+        ],
+        "note": "במשק סגור צנצנת ריבה עולה בצפון $\\dfrac{1}{2}$ צנצנת זיתים (סוג ב'), אבל בדרום היא עולה 2 צנצנות זיתים (סוג ג'). הריבה זולה יותר בצפון ולכן הוא מייצא אותה ומייבא זיתים. הטעות הנפוצה: הטכנולוגיה זהה, אבל די בטעמים שונים כדי ליצור מחירים שונים ולכן מסחר. את היבוא משלמים ביצוא, ולכן אי אפשר לייצא או לייבא את שני המוצרים."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Après l'ouverture, un pot de confiture s'échange contre un pot d'olives. Combien de pots d'olives le Nord produit-il par mois ?",
+        "answer": "1000",
+        "traps": [
+          "1125",
+          "1200",
+          "1300",
+          "600"
+        ],
+        "note": "Un pot de confiture se vend 1 pot d'olives. Les types A et B le fabriquent pour moins (un sixième et la moitié d'un pot d'olives) : ils font de la confiture. Les types C et D le fabriquent pour 2 et 6 pots : ils font des olives. Production d'olives : $50 \\cdot 8 + 50 \\cdot 12 = 1000$. Piège : 1125 est la production en économie fermée ; avec le commerce, c'est le prix qui décide de la production, plus les goûts."
+      },
+      "he": {
+        "prompt": "לאחר הפתיחה צנצנת ריבה אחת מוחלפת בצנצנת זיתים אחת. כמה צנצנות זיתים מייצר הצפון בחודש?",
+        "note": "צנצנת ריבה נמכרת בצנצנת זיתים אחת. לסוגים א' ו-ב' היא עולה פחות (שישית וחצי צנצנת זיתים) ולכן הם מייצרים ריבה. לסוגים ג' ו-ד' היא עולה 2 ו-6 צנצנות ולכן הם מייצרים זיתים. ייצור הזיתים הוא $50 \\cdot 8 + 50 \\cdot 12 = 1000$. הטעות הנפוצה: 1125 הוא הייצור במשק סגור, אבל במשק פתוח המחיר קובע מה מייצרים ולא הטעמים."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Toujours au prix d'un pot de confiture contre un pot d'olives, combien de pots d'olives le Nord consomme-t-il par mois ?",
+        "answer": "1200",
+        "traps": [
+          "1125",
+          "1000",
+          "800",
+          "1300"
+        ],
+        "note": "Le Nord produit 1000 pots de confiture et 1000 pots d'olives. Au prix de un contre un, il peut consommer 2000 pots en tout. Trois cinquièmes sont des olives : $2000 \\cdot \\dfrac{3}{5} = 1200$, et il reste 800 pots de confiture. Il échange donc 200 pots. Piège : 1000 est la production d'olives, pas la consommation, et 800 est la confiture."
+      },
+      "he": {
+        "prompt": "באותו מחיר, צנצנת ריבה אחת תמורת צנצנת זיתים אחת, כמה צנצנות זיתים צורך הצפון בחודש?",
+        "note": "הצפון מייצר 1000 צנצנות ריבה ו-1000 צנצנות זיתים. במחיר של אחת תמורת אחת הוא יכול לצרוך 2000 צנצנות בסך הכול. שלוש חמישיות מהן זיתים: $2000 \\cdot \\dfrac{3}{5} = 1200$, ונותרות 800 צנצנות ריבה. לכן הוא מחליף 200 צנצנות. הטעות הנפוצה: 1000 הוא ייצור הזיתים ולא הצריכה, ו-800 היא כמות הריבה."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "Un carton se vend 100 ₪ et le salaire est de 5800 ₪ par mois. Combien de cartons produit chaque fabrique par mois ?",
+        "answer": "0",
+        "traps": [
+          "330",
+          "270",
+          "190",
+          "435"
+        ],
+        "note": "Un ouvrier coûte l'équivalent de $\\dfrac{5800}{100} = 58$ cartons. La production moyenne la plus haute est $\\dfrac{330}{6} = 55$ cartons par ouvrier : quel que soit le nombre d'ouvriers, la fabrique perd de l'argent, donc elle ferme. Piège : avec la seule règle de la production marginale (תפוקה שולית), on s'arrête à 6 ouvriers et 330 cartons, soit une perte de 1800 ₪."
+      },
+      "he": {
+        "prompt": "קרטון נמכר ב-100 ₪ והשכר הוא 5800 ₪ לחודש. כמה קרטונים מייצר כל מפעל בחודש?",
+        "note": "עובד עולה שווה ערך של $\\dfrac{5800}{100} = 58$ קרטונים. התפוקה הממוצעת הגבוהה ביותר היא $\\dfrac{330}{6} = 55$ קרטונים לעובד. לכן המפעל מפסיד בכל מספר של עובדים, והוא נסגר. הטעות הנפוצה: לפי כלל התפוקה השולית בלבד עוצרים ב-6 עובדים וב-330 קרטונים, ואז ההפסד הוא 1800 ₪."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "Le prix du carton monte à 200 ₪ et le salaire reste de 5800 ₪ par mois. Combien de cartons produit chaque fabrique par mois ?",
+        "answer": "405",
+        "traps": [
+          "375",
+          "425",
+          "435",
+          "330"
+        ],
+        "note": "Un ouvrier coûte maintenant l'équivalent de $\\dfrac{5800}{200} = 29$ cartons. Le 8e ouvrier ajoute $405 - 375 = 30$ cartons : on l'embauche. Le 9e n'en ajoute que 20 : on s'arrête à 8 ouvriers, donc 405 cartons. La production moyenne, environ 51 cartons, dépasse 29 : la fabrique reste ouverte. Piège : 435 est la production la plus grande, pas celle du plus grand profit."
+      },
+      "he": {
+        "prompt": "מחיר הקרטון עולה ל-200 ₪ והשכר נשאר 5800 ₪ לחודש. כמה קרטונים מייצר כל מפעל בחודש?",
+        "note": "עובד עולה עכשיו שווה ערך של $\\dfrac{5800}{200} = 29$ קרטונים. העובד השמיני מוסיף $405 - 375 = 30$ קרטונים ולכן כדאי להעסיק אותו. העובד התשיעי מוסיף רק 20 ולכן עוצרים ב-8 עובדים וב-405 קרטונים. התפוקה הממוצעת, כ-51 קרטונים, גבוהה מ-29 ולכן המפעל נשאר פתוח. הטעות הנפוצה: 435 היא התפוקה הגדולה ביותר ולא זו שממקסמת את הרווח."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "Avec un carton à 200 ₪ et un salaire de 5800 ₪ par mois, quel est le profit mensuel de chaque fabrique, en ₪ ?",
+        "answer": "34600",
+        "traps": [
+          "34400",
+          "32800",
+          "75200",
+          "46400"
+        ],
+        "note": "Recette : $405 \\cdot 200 = 81000$. Salaires : $8 \\cdot 5800 = 46400$. Profit : $81000 - 46400 = 34600$. Pièges : 34400 et 32800 sont les profits avec 7 et 9 ouvriers ; 75200 n'enlève qu'un seul salaire ; 46400 est la somme des salaires."
+      },
+      "he": {
+        "prompt": "כשמחיר הקרטון הוא 200 ₪ והשכר הוא 5800 ₪ לחודש, מהו הרווח החודשי של כל מפעל, ב-₪?",
+        "note": "הפדיון הוא $405 \\cdot 200 = 81000$ והשכר הכולל הוא $8 \\cdot 5800 = 46400$. לכן הרווח הוא $81000 - 46400 = 34600$. הטעויות הנפוצות: 34400 ו-32800 הם הרווחים עם 7 ועם 9 עובדים, 75200 מחסיר שכר של עובד אחד בלבד, ו-46400 הוא סך השכר."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "Un carton se vend 200 ₪. En tout, 320 ouvriers veulent travailler dans la branche, quel que soit le salaire. Quel est le salaire d'équilibre, en ₪ par mois ?",
+        "answer": "9000",
+        "traps": [
+          "12000",
+          "6000",
+          "11000",
+          "5800"
+        ],
+        "note": "$320 = 50 \\cdot 6 + 20$ : au moins 20 fabriques doivent embaucher un 7e ouvrier. Il ajoute $375 - 330 = 45$ cartons, soit $45 \\cdot 200 = 9000$ ₪. Au-dessus de 9000, les fabriques demandent au plus 300 ouvriers ; juste en dessous, elles en demandent 350. Pièges : 12000 et 6000 sont ce que rapportent le 6e et le 8e ouvrier, 11000 utilise la production moyenne."
+      },
+      "he": {
+        "prompt": "קרטון נמכר ב-200 ₪. בסך הכול 320 עובדים מעוניינים לעבוד בענף בכל שכר שהוא. מהו השכר בשיווי משקל, ב-₪ לחודש?",
+        "note": "מתקיים $320 = 50 \\cdot 6 + 20$ ולכן לפחות 20 מפעלים צריכים להעסיק עובד שביעי. הוא מוסיף $375 - 330 = 45$ קרטונים, ששווים $45 \\cdot 200 = 9000$ ₪. בשכר גבוה מ-9000 המפעלים מבקשים לכל היותר 300 עובדים, ובשכר מעט נמוך ממנו הם מבקשים 350. הטעויות הנפוצות: 12000 ו-6000 הם ערכי התפוקה השולית של העובד השישי והשמיני, ו-11000 משתמש בתפוקה הממוצעת."
+      }
+    },
+    {
+      "group": "d",
+      "fr": {
+        "prompt": "Quelle est l'élasticité de la demande par rapport au prix, en valeur absolue, quand un carton coûte 24 ₪ ?",
+        "answer": "$\\dfrac{3}{2}$",
+        "traps": [
+          "$\\dfrac{2}{3}$",
+          "$30$",
+          "$\\dfrac{1}{20}$",
+          "$1$"
+        ],
+        "note": "À 24 ₪, la quantité demandée est $1200 - 30 \\cdot 24 = 480$. L'élasticité est $30 \\cdot \\dfrac{24}{480} = \\dfrac{3}{2}$ : la demande est élastique à ce prix. Pièges : 30 est seulement la pente, $\\dfrac{1}{20}$ est le prix divisé par la quantité, et $\\dfrac{2}{3}$ est la fraction à l'envers."
+      },
+      "he": {
+        "prompt": "מהי גמישות הביקוש ביחס למחיר, בערך מוחלט, כשתבנית עולה 24 ₪?",
+        "note": "במחיר 24 ₪ הכמות המבוקשת היא $1200 - 30 \\cdot 24 = 480$. הגמישות היא $30 \\cdot \\dfrac{24}{480} = \\dfrac{3}{2}$ ולכן הביקוש גמיש במחיר הזה. הטעויות הנפוצות: 30 הוא רק השיפוע, $\\dfrac{1}{20}$ הוא המחיר חלקי הכמות, ואילו $\\dfrac{2}{3}$ הוא השבר ההפוך."
+      }
+    },
+    {
+      "group": "d",
+      "fr": {
+        "prompt": "Quel est le prix d'équilibre d'un carton d'œufs, en ₪ ?",
+        "answer": "13",
+        "traps": [
+          "16",
+          "22",
+          "7",
+          "10"
+        ],
+        "note": "On additionne les quantités offertes par les deux régions : $X_S = 90P - 360$. À l'équilibre, $90P - 360 = 1200 - 30P$, donc $120P = 1560$ et $P = 13$. Pièges : 16 ne compte que la Galilée, 22 ne compte que le Néguev, et 7 vient d'une erreur de signe sur 360."
+      },
+      "he": {
+        "prompt": "מהו מחיר שיווי המשקל של תבנית ביצים, ב-₪?",
+        "note": "מחברים את הכמויות המוצעות בשני האזורים: $X_S = 90P - 360$. בשיווי משקל $90P - 360 = 1200 - 30P$ ולכן $120P = 1560$ והמחיר הוא $P = 13$. הטעויות הנפוצות: 16 לוקח בחשבון רק את הגליל, 22 לוקח בחשבון רק את הנגב, ו-7 נובע מטעות בסימן של 360."
+      }
+    },
+    {
+      "group": "d",
+      "fr": {
+        "prompt": "À l'équilibre, quel est le profit total des fermes du Néguev, en milliers de ₪ par semaine ?",
+        "answer": "1215",
+        "traps": [
+          "2430",
+          "3645",
+          "3510",
+          "1755"
+        ],
+        "note": "À 13 ₪, le Néguev vend $30 \\cdot 13 - 120 = 270$. Sans coût fixe, son profit est le triangle entre le prix et son offre, qui commence à 4 ₪ : $\\dfrac{(13 - 4) \\cdot 270}{2} = 1215$. Pièges : 2430 est le profit de la Galilée, 3645 celui des deux régions, et 3510 est la recette du Néguev."
+      },
+      "he": {
+        "prompt": "מהו הרווח הכולל של משקי הנגב בשיווי משקל, באלפי ₪ לשבוע?",
+        "note": "במחיר 13 ₪ הנגב מוכר $30 \\cdot 13 - 120 = 270$. ללא עלות קבועה, הרווח הוא המשולש שבין המחיר לעקומת ההיצע, שמתחילה ב-4 ₪. לכן הרווח הוא $\\dfrac{(13 - 4) \\cdot 270}{2} = 1215$. הטעויות הנפוצות: 2430 הוא הרווח של הגליל, 3645 הוא הרווח של שני האזורים, ו-3510 הוא הפדיון של הנגב."
+      }
+    },
+    {
+      "group": "d",
+      "fr": {
+        "prompt": "Une nouvelle technique fait baisser les coûts des fermes de Galilée seulement : à chaque prix supérieur à 4 ₪, elles offrent plus d'œufs qu'avant. Rien d'autre ne change. Que peut-on affirmer avec certitude sur le nouvel équilibre ?",
+        "answer": "La Galilée vend plus d'œufs et le Néguev en vend moins",
+        "traps": [
+          "La Galilée vend plus d'œufs et le Néguev en vend autant",
+          "La Galilée et le Néguev vendent tous les deux plus d'œufs",
+          "Le profit total des fermes des deux régions augmente",
+          "Le surplus des consommateurs d'œufs diminue"
+        ],
+        "note": "L'offre totale augmente : le prix baisse et la quantité totale monte. Les coûts du Néguev n'ont pas changé : à un prix plus bas, il glisse le long de son offre et vend moins. Comme le total monte, la Galilée vend forcément plus. Les consommateurs y gagnent. Piège : le profit total n'est pas sûr de monter, car la baisse du prix touche tous les œufs vendus."
+      },
+      "he": {
+        "prompt": "טכנולוגיה חדשה מוזילה את הייצור במשקי הגליל בלבד: בכל מחיר גבוה מ-4 ₪ הם מציעים יותר ביצים מבעבר. שום דבר אחר אינו משתנה. מה אפשר לקבוע בוודאות על שיווי המשקל החדש?",
+        "answer": "הגליל מוכר יותר ביצים והנגב מוכר פחות",
+        "traps": [
+          "הגליל מוכר יותר ביצים והנגב מוכר אותה כמות",
+          "גם הגליל וגם הנגב מוכרים יותר ביצים",
+          "הרווח הכולל של המשקים בשני האזורים עולה",
+          "עודף הצרכן של קוני הביצים יורד"
+        ],
+        "note": "ההיצע הכולל עולה ולכן המחיר יורד והכמות הכוללת עולה. העלויות בנגב לא השתנו, ולכן במחיר נמוך יותר הנגב נע לאורך עקומת ההיצע שלו ומוכר פחות. הכמות הכוללת עולה ולכן הגליל בהכרח מוכר יותר. עודף הצרכן עולה. הטעות הנפוצה: לא בטוח שהרווח הכולל עולה, כי ירידת המחיר פוגעת בכל הביצים שנמכרות."
+      }
+    },
+    {
+      "group": "e",
+      "fr": {
+        "prompt": "Quel prix le monopole choisit-il pour une bouteille, en ₪ ?",
+        "answer": "10",
+        "traps": [
+          "4",
+          "8",
+          "12",
+          "6"
+        ],
+        "note": "Le prix pour une quantité $X$ est $P = 16 - \\dfrac{X}{50}$, donc la recette marginale est $MR = 16 - \\dfrac{X}{25}$. Elle est égale au coût marginal 4 pour $X = 300$, et le prix est $16 - 6 = 10$. Pièges : 4 est le prix de concurrence parfaite, 8 donne la plus grande recette mais oublie le coût, et 6 est la marge par bouteille."
+      },
+      "he": {
+        "prompt": "איזה מחיר לבקבוק קובע המונופול, ב-₪?",
+        "note": "המחיר בכמות $X$ הוא $P = 16 - \\dfrac{X}{50}$ ולכן הפדיון השולי הוא $MR = 16 - \\dfrac{X}{25}$. הוא שווה לעלות השולית 4 כאשר $X = 300$ ואז המחיר הוא $16 - 6 = 10$. הטעויות הנפוצות: 4 הוא המחיר בתחרות משוכללת, 8 ממקסם את הפדיון ומתעלם מהעלות, ו-6 הוא הרווח לבקבוק."
+      }
+    },
+    {
+      "group": "e",
+      "fr": {
+        "prompt": "L'État interdit de vendre une bouteille plus de 6 ₪. Le bien-être (רווחה) est le surplus des consommateurs plus le profit. Que se passe-t-il par rapport au monopole sans contrôle ?",
+        "answer": "Le bien-être augmente et le profit du monopole baisse",
+        "traps": [
+          "Le bien-être baisse et le profit du monopole baisse aussi",
+          "Le bien-être augmente et le profit du monopole aussi",
+          "Le bien-être ne change pas et le profit du monopole baisse",
+          "Le bien-être baisse et le surplus des consommateurs augmente"
+        ],
+        "note": "Avant : 300 bouteilles à 10 ₪, un surplus de 900 et un profit de $(10 - 4) \\cdot 300 = 1800$, soit 2700 en tout. À 6 ₪, chaque bouteille rapporte encore 2 ₪ : le monopole en vend 500. Le surplus passe à 2500 et le profit à 1000, soit 3500. Piège : un prix maximum réduit le bien-être en concurrence parfaite, mais face à un monopole il peut augmenter la quantité."
+      },
+      "he": {
+        "prompt": "המדינה אוסרת למכור בקבוק ביותר מ-6 ₪. הרווחה היא סכום עודף הצרכן והרווח. מה קורה בהשוואה למונופול ללא פיקוח?",
+        "answer": "הרווחה עולה ורווח המונופול יורד",
+        "traps": [
+          "הרווחה יורדת וגם רווח המונופול יורד",
+          "הרווחה עולה וגם רווח המונופול עולה",
+          "הרווחה אינה משתנה ורווח המונופול יורד",
+          "הרווחה יורדת ועודף הצרכן עולה"
+        ],
+        "note": "לפני הפיקוח נמכרים 300 בקבוקים במחיר 10 ₪, עודף הצרכן הוא 900 והרווח הוא $(10 - 4) \\cdot 300 = 1800$, כלומר 2700 בסך הכול. במחיר 6 ₪ המונופול עדיין מרוויח 2 ₪ על כל בקבוק ולכן הוא מוכר 500. עודף הצרכן עולה ל-2500 והרווח יורד ל-1000, כלומר 3500 בסך הכול. הטעות הנפוצה: מחיר מקסימום פוגע ברווחה בתחרות משוכללת, אבל מול מונופול הוא יכול להגדיל את הכמות."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Le marché des lentilles est en concurrence parfaite, dans une économie fermée. La courbe de demande descend, mais la demande est inélastique (ביקוש קשיח) à tous les prix. L'offre est croissante. Une nouvelle machine fait baisser le coût marginal de tous les producteurs. Que se passe-t-il à l'équilibre ?",
+        "answer": "La recette totale des producteurs baisse",
+        "traps": [
+          "La recette totale des producteurs augmente",
+          "La recette totale des producteurs ne change pas",
+          "La quantité totale de lentilles vendues baisse",
+          "Aucune autre réponse n'est juste"
+        ],
+        "note": "L'offre augmente : le prix baisse et la quantité vendue monte. La demande est inélastique : en %, la quantité monte moins que le prix ne baisse. La recette, prix fois quantité, baisse donc. Piège : vendre plus ne veut pas dire encaisser plus ; ce serait vrai avec une demande élastique."
+      },
+      "he": {
+        "prompt": "שוק העדשים הוא שוק של תחרות משוכללת במשק סגור. עקומת הביקוש יורדת, אבל הביקוש קשיח בכל מחיר. עקומת ההיצע עולה. מכונה חדשה מקטינה את העלות השולית של כל היצרנים. מה קורה בשיווי המשקל?",
+        "answer": "הפדיון הכולל של היצרנים יורד",
+        "traps": [
+          "הפדיון הכולל של היצרנים עולה",
+          "הפדיון הכולל של היצרנים אינו משתנה",
+          "הכמות הכוללת של העדשים הנמכרות יורדת",
+          "אף תשובה אחרת אינה נכונה"
+        ],
+        "note": "ההיצע גדל ולכן המחיר יורד והכמות הנמכרת עולה. הביקוש קשיח ולכן הכמות עולה באחוזים פחות משהמחיר יורד. הפדיון, מחיר כפול כמות, יורד. הטעות הנפוצה: למכור יותר אין פירושו לקבל יותר כסף. זה היה נכון בביקוש גמיש."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "La demande d'un médicament est totalement inélastique (ביקוש קשיח לחלוטין) : les malades achètent la même quantité à n'importe quel prix. L'offre est croissante et le marché est en concurrence parfaite, dans une économie fermée. L'État crée une taxe fixe sur chaque boîte vendue. Que se passe-t-il ?",
+        "answer": "Le profit des producteurs ne change pas",
+        "traps": [
+          "Le profit des producteurs baisse",
+          "Le surplus des consommateurs ne change pas",
+          "Le prix payé par les malades ne change pas",
+          "La quantité de boîtes vendues baisse"
+        ],
+        "note": "La quantité reste la même, donc les producteurs doivent toucher le même prix qu'avant pour l'offrir. Le prix payé monte de toute la taxe : les malades la paient en entier et leur surplus baisse. Les producteurs gardent le même prix, la même quantité et le même profit. Piège : une taxe ne se partage entre acheteurs et vendeurs que si la demande réagit au prix."
+      },
+      "he": {
+        "prompt": "הביקוש לתרופה קשיח לחלוטין: החולים קונים אותה כמות בכל מחיר. עקומת ההיצע עולה, והשוק הוא שוק של תחרות משוכללת במשק סגור. המדינה מטילה מס קבוע על כל קופסה שנמכרת. מה קורה?",
+        "answer": "רווח היצרנים אינו משתנה",
+        "traps": [
+          "רווח היצרנים יורד",
+          "עודף הצרכן אינו משתנה",
+          "המחיר שהחולים משלמים אינו משתנה",
+          "כמות הקופסאות הנמכרות יורדת"
+        ],
+        "note": "הכמות אינה משתנה, ולכן היצרנים חייבים לקבל את אותו מחיר כמו קודם כדי להציע אותה. המחיר לצרכן עולה בכל גובה המס: החולים משלמים את כולו ועודף הצרכן יורד. היצרנים מקבלים אותו מחיר, מוכרים אותה כמות ומרוויחים אותו רווח. הטעות הנפוצה: המס מתחלק בין הקונים למוכרים רק אם הביקוש מגיב למחיר."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Une maladie des cacaoyers rend le cacao plus cher : le coût marginal de chaque tablette de chocolat augmente de 40 %. Le marché du chocolat est en concurrence parfaite, dans une économie fermée, avec une demande décroissante et une offre croissante. Qu'est-ce qui est certain ?",
+        "answer": "Le surplus des consommateurs baisse",
+        "traps": [
+          "Le profit des producteurs baisse",
+          "Le prix de la tablette baisse",
+          "La quantité vendue augmente",
+          "Le bien-être total augmente"
+        ],
+        "note": "L'offre baisse (la courbe se déplace vers le haut) : le prix augmente et la quantité diminue. Les acheteurs paient plus cher et achètent moins, donc leur surplus baisse à coup sûr. Piège : le profit des producteurs n'est pas sûr de baisser. Si la demande est très inélastique, le prix monte presque autant que les coûts et le profit peut même augmenter."
+      },
+      "he": {
+        "prompt": "מחלה של עצי הקקאו מייקרת את הקקאו: העלות השולית של כל חפיסת שוקולד עולה ב-40%. שוק השוקולד הוא שוק של תחרות משוכללת במשק סגור, עם עקומת ביקוש יורדת ועקומת היצע עולה. מה בטוח שיקרה?",
+        "answer": "עודף הצרכן יורד",
+        "traps": [
+          "רווח היצרנים יורד",
+          "מחיר החפיסה יורד",
+          "הכמות הנמכרת עולה",
+          "הרווחה הכוללת עולה"
+        ],
+        "note": "ההיצע קטן (העקומה זזה כלפי מעלה) ולכן המחיר עולה והכמות קטנה. הקונים משלמים יותר וקונים פחות, ולכן עודף הצרכן יורד בוודאות. הטעות הנפוצה: לא בטוח שרווח היצרנים יורד. אם הביקוש קשיח מאוד, המחיר עולה כמעט כמו העלויות והרווח אפילו יכול לעלות."
+      }
+    }
+  ]
+}

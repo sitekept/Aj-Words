@@ -89,6 +89,12 @@ export const shell = {
       `<1>${questions} question${questions <= 1 ? "" : "s"}</1> · <2>${duration}</2>`,
     asOnTheDay:
       "Comme le jour de l’examen\u00a0: une seule réponse par question, pas de retour en arrière, et la correction à la fin.",
+    /** A course's exam (lib/course-exams.ts), instead of `asOnTheDay`. */
+    courseExam:
+      "Comme le jour de l’examen\u00a0: une seule réponse par question et la correction, expliquée, à la fin. Avec «\u00a0Passer\u00a0», une question revient à la fin. Prépare une feuille et une calculatrice.",
+    /** A course's exam: what it is, instead of `officialFormat`. */
+    courseSource:
+      "Écrit d’après un ancien examen du cours, avec d’autres chiffres. Ce n’est pas le sujet officiel.",
     /** Only when the mock has several parts: each part with its own clock. */
     parts: (
       parts: ReadonlyArray<{ label: string; count: number; duration: string }>

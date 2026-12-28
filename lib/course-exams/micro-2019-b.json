@@ -1,0 +1,635 @@
+{
+  "id": "micro-2019-b",
+  "listPrefix": "perso-micro-",
+  "minutes": 150,
+  "title": {
+    "fr": "D'après 2019 — moed\u00a0B",
+    "he": "לפי 2019 — מועד\u00a0ב'"
+  },
+  "groups": [
+    {
+      "id": "a",
+      "fr": [
+        "Un village cultive des tomates et des poivrons. Il possède 2 serres à tomates identiques et 1 serre à poivrons, et 11 ouvriers y travaillent.",
+        "Le tableau donne la récolte d'une seule serre, en kg par jour, selon le nombre d'ouvriers. Au-delà de 8 ouvriers, elle n'augmente plus.",
+        {
+          "head": [
+            "Ouvriers",
+            "Serre à tomates",
+            "Serre à poivrons"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "17",
+              "22"
+            ],
+            [
+              "2",
+              "30",
+              "41"
+            ],
+            [
+              "3",
+              "40",
+              "58"
+            ],
+            [
+              "4",
+              "48",
+              "71"
+            ],
+            [
+              "5",
+              "54",
+              "82"
+            ],
+            [
+              "6",
+              "58",
+              "90"
+            ],
+            [
+              "7",
+              "60",
+              "96"
+            ],
+            [
+              "8",
+              "61",
+              "100"
+            ]
+          ]
+        },
+        "Les habitants veulent 90 kg de poivrons par jour, ni plus ni moins, et avec cela le plus de tomates possible.",
+        "Selon la question, le village est fermé au commerce ou ouvert. Quand il est ouvert, il échange autant qu'il veut au prix mondial : 1 kg de tomates contre 2 kg de poivrons."
+      ],
+      "he": [
+        "כפר אחד מגדל עגבניות ופלפלים. יש בו 2 חממות זהות לעגבניות וחממה אחת לפלפלים, ועובדים בהן 11 פועלים.",
+        "הטבלה מראה את היבול של חממה אחת, בק\"ג ליום, לפי מספר הפועלים. מעבר ל-8 פועלים היבול כבר לא גדל.",
+        {
+          "head": [
+            "פועלים",
+            "חממת עגבניות",
+            "חממת פלפלים"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "17",
+              "22"
+            ],
+            [
+              "2",
+              "30",
+              "41"
+            ],
+            [
+              "3",
+              "40",
+              "58"
+            ],
+            [
+              "4",
+              "48",
+              "71"
+            ],
+            [
+              "5",
+              "54",
+              "82"
+            ],
+            [
+              "6",
+              "58",
+              "90"
+            ],
+            [
+              "7",
+              "60",
+              "96"
+            ],
+            [
+              "8",
+              "61",
+              "100"
+            ]
+          ]
+        },
+        "התושבים רוצים בדיוק 90 ק\"ג פלפלים ביום, ונוסף על כך כמה שיותר עגבניות.",
+        "בכל שאלה כתוב אם הכפר סגור למסחר או פתוח. כשהוא פתוח אפשר להחליף כל כמות במחיר העולמי: ק\"ג עגבניות תמורת 2 ק\"ג פלפלים."
+      ]
+    },
+    {
+      "id": "b",
+      "fr": [
+        "Sur le marché des bougies, la demande est $X = 120 - 4P$, où X est le nombre de bougies par jour et P le prix en ₪.",
+        "Chaque bougie coûte 8 ₪ à fabriquer, quelle que soit la quantité : le coût marginal (עלות שולית) est constant. Il n'y a pas de coût fixe.",
+        "Le marché est fermé au commerce. Il est en concurrence parfaite, sauf quand la question dit autre chose."
+      ],
+      "he": [
+        "בשוק הנרות הביקוש הוא $X = 120 - 4P$, כאשר X הוא מספר הנרות ליום ו-P הוא המחיר ב-₪.",
+        "ייצור של כל נר עולה 8 ₪, בכל כמות: העלות השולית קבועה. אין עלות קבועה.",
+        "השוק סגור למסחר ונמצא בתחרות משוכללת, אלא אם כתוב אחרת בשאלה."
+      ]
+    },
+    {
+      "id": "c",
+      "fr": [
+        "Le marché des amandes d'un petit pays est en concurrence parfaite. La demande est $X = 960 - 40P$ et l'offre est $X = 20P - 120$, où X est en kg et P en ₪ par kg.",
+        "Le pays est fermé au commerce, sauf quand la question dit qu'il s'ouvre."
+      ],
+      "he": [
+        "שוק השקדים במדינה קטנה נמצא בתחרות משוכללת. הביקוש הוא $X = 960 - 40P$ וההיצע הוא $X = 20P - 120$, כאשר X היא הכמות בק\"ג ו-P הוא המחיר ב-₪ לק\"ג.",
+        "המשק סגור למסחר, אלא אם כתוב בשאלה שהוא נפתח."
+      ]
+    },
+    {
+      "id": "d",
+      "fr": [
+        "Il y a 500 vélos électriques d'occasion, chacun à un propriétaire différent : 250 bons et 250 mauvais. Seul le propriétaire sait dans quel état est le sien.",
+        {
+          "head": [
+            "Vélo",
+            "Valeur pour son propriétaire (₪)",
+            "Valeur pour un acheteur (₪)"
+          ],
+          "rows": [
+            [
+              "Bon",
+              "6000",
+              "9000"
+            ],
+            [
+              "Mauvais",
+              "1000",
+              "2000"
+            ]
+          ]
+        },
+        "Il y a 1500 acheteurs, et chacun veut un seul vélo. Ils connaissent tous ces chiffres. Un acheteur qui ne sait pas ce qu'il achète paie au plus la valeur moyenne des vélos en vente."
+      ],
+      "he": [
+        "יש 500 זוגות אופניים חשמליים משומשים, וכל זוג שייך לבעלים אחר: 250 טובים ו-250 גרועים. רק הבעלים יודע מה מצב האופניים שלו.",
+        {
+          "head": [
+            "אופניים",
+            "שווי לבעלים (₪)",
+            "שווי לקונה (₪)"
+          ],
+          "rows": [
+            [
+              "טובים",
+              "6000",
+              "9000"
+            ],
+            [
+              "גרועים",
+              "1000",
+              "2000"
+            ]
+          ]
+        },
+        "יש 1500 קונים, וכל אחד רוצה זוג אחד בלבד. הם מכירים את כל המספרים האלה. קונה שאינו יודע מה הוא קונה משלם לכל היותר את השווי הממוצע של האופניים המוצעים למכירה."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Le village est fermé au commerce. Combien de kg de tomates produit-il par jour au point le plus souhaitable pour ses habitants ?",
+        "answer": "70",
+        "traps": [
+          "54",
+          "40",
+          "80",
+          "90"
+        ],
+        "note": "Pour 90 kg de poivrons, il faut 6 ouvriers. Il en reste 5 pour les deux serres à tomates. On les partage 3 et 2, car le troisième ouvrier d'une serre ajoute 10 kg et le quatrième 8 seulement : $40 + 30 = 70$. Avec les 5 dans une seule serre, on n'aurait que 54 kg. 80 demanderait 6 ouvriers."
+      },
+      "he": {
+        "prompt": "הכפר סגור למסחר. כמה ק\"ג עגבניות מייצרים בו ביום בנקודה הרצויה ביותר לתושבים?",
+        "note": "בשביל 90 ק\"ג פלפלים צריך 6 פועלים. נשארים 5 לשתי חממות העגבניות. מחלקים אותם 3 ו-2, כי הפועל השלישי בחממה מוסיף 10 ק\"ג והרביעי רק 8: $40 + 30 = 70$. אם כל ה-5 היו בחממה אחת היו מקבלים רק 54 ק\"ג. בשביל 80 צריך 6 פועלים."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Le village est toujours fermé. Quelle est la productivité marginale (תפוקה שולית) d'une serre à tomates, en kg de tomates ? Autrement dit : si une seule des deux serres disparaît, combien de tomates perd-on, une fois les ouvriers répartis au mieux ?",
+        "answer": "16",
+        "traps": [
+          "30",
+          "13",
+          "10",
+          "6"
+        ],
+        "note": "Il faut toujours 6 ouvriers pour les 90 kg de poivrons. Sans une des serres, les 5 autres travaillent tous dans celle qui reste et récoltent 54 kg au lieu de 70. La productivité marginale de la serre est $70 - 54 = 16$. 30 est tout ce que produisait la serre : on oublie alors que ses ouvriers produisent ailleurs."
+      },
+      "he": {
+        "prompt": "הכפר עדיין סגור. מהי התפוקה השולית של חממת עגבניות אחת, בק\"ג עגבניות? כלומר: אם אחת משתי החממות נעלמת, כמה עגבניות מפסידים אחרי שמחלקים מחדש את הפועלים בצורה הטובה ביותר?",
+        "note": "עדיין צריך 6 פועלים בשביל 90 ק\"ג פלפלים. בלי אחת החממות כל 5 הפועלים האחרים עובדים בחממה שנשארה ומייצרים 54 ק\"ג במקום 70. התפוקה השולית של החממה היא $70 - 54 = 16$. 30 הוא כל מה שהחממה ייצרה, ומי שעונה כך שוכח שהפועלים שלה מייצרים במקום אחר."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Le village s'ouvre au commerce, au prix mondial indiqué. Combien de kg de tomates produit-il maintenant par jour ?",
+        "answer": "96",
+        "traps": [
+          "80",
+          "70",
+          "112",
+          "48"
+        ],
+        "note": "On compte tout en poivrons : chaque kg de tomates en vaut 2. Un ouvrier ajoute alors 34, 26, 20, 16, puis 12 dans chaque serre à tomates, et 22, 19, 17, puis 13 dans la serre à poivrons. Les 11 meilleurs ajouts placent 4 ouvriers dans chaque serre à tomates et 3 aux poivrons. On produit $2 \\cdot 48 = 96$ kg de tomates et 58 kg de poivrons. 70 est la production du village fermé."
+      },
+      "he": {
+        "prompt": "הכפר נפתח למסחר במחיר העולמי הנתון. כמה ק\"ג עגבניות מייצרים בו עכשיו ביום?",
+        "note": "מודדים הכול בפלפלים: כל ק\"ג עגבניות שווה 2. כל פועל מוסיף 34, 26, 20, 16 ואז 12 בכל חממת עגבניות, ו-22, 19, 17 ואז 13 בחממת הפלפלים. 11 התוספות הגדולות ביותר מציבות 4 פועלים בכל חממת עגבניות ו-3 בפלפלים. מייצרים $2 \\cdot 48 = 96$ ק\"ג עגבניות ו-58 ק\"ג פלפלים. 70 הוא הייצור כשהכפר סגור."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Le village est ouvert au commerce. Combien de kg de tomates ses habitants consomment-ils par jour au point le plus souhaitable pour eux ?",
+        "answer": "80",
+        "traps": [
+          "96",
+          "70",
+          "64",
+          "90"
+        ],
+        "note": "Le village produit 96 kg de tomates et 58 kg de poivrons. Il lui manque $90 - 58 = 32$ kg de poivrons, qu'il paie avec $\\dfrac{32}{2} = 16$ kg de tomates. Il en consomme $96 - 16 = 80$, soit 10 de plus que fermé. 96 est la production, pas la consommation. 64 donne 1 kg de tomates par kg de poivrons au lieu d'un demi."
+      },
+      "he": {
+        "prompt": "הכפר פתוח למסחר. כמה ק\"ג עגבניות צורכים התושבים ביום בנקודה הרצויה להם ביותר?",
+        "note": "הכפר מייצר 96 ק\"ג עגבניות ו-58 ק\"ג פלפלים. חסרים לו $90 - 58 = 32$ ק\"ג פלפלים, והוא משלם עליהם $\\dfrac{32}{2} = 16$ ק\"ג עגבניות. הצריכה היא $96 - 16 = 80$, כלומר 10 יותר מאשר במשק סגור. 96 הוא הייצור ולא הצריכה. 64 מתקבל כשמשלמים ק\"ג עגבניות שלם על כל ק\"ג פלפלים במקום חצי."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Quel est le bien-être total (רווחה) sur ce marché en concurrence parfaite, en ₪ par jour ?",
+        "answer": "968",
+        "traps": [
+          "1936",
+          "1320",
+          "704",
+          "726"
+        ],
+        "note": "En concurrence, avec un coût marginal constant, le prix est égal à ce coût : 8 ₪. On vend $120 - 4 \\cdot 8 = 88$ bougies. La demande s'annule à 30 ₪, donc le surplus des consommateurs est $\\dfrac{(30 - 8) \\cdot 88}{2} = 968$. Le producteur ne gagne rien sur chaque bougie : son surplus est nul. 1936 oublie de diviser par 2, 1320 oublie de retirer le coût."
+      },
+      "he": {
+        "prompt": "מהי הרווחה הכוללת בשוק הזה בתחרות משוכללת, ב-₪ ליום?",
+        "note": "בתחרות עם עלות שולית קבועה המחיר שווה לעלות הזאת: 8 ₪. נמכרים $120 - 4 \\cdot 8 = 88$ נרות. הביקוש מתאפס במחיר 30 ₪ ולכן עודף הצרכן הוא $\\dfrac{(30 - 8) \\cdot 88}{2} = 968$. היצרן לא מרוויח דבר על אף נר, ולכן עודף היצרן הוא אפס. 1936 שוכח לחלק ב-2, ו-1320 שוכח להפחית את העלות."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Quelle est l'élasticité (גמישות) de la demande par rapport au prix, au point de la demande où le prix est de 25 ₪ ?",
+        "answer": "$-5$",
+        "traps": [
+          "$-4$",
+          "$-1$",
+          "$-\\frac{1}{4}$",
+          "$-\\frac{1}{5}$"
+        ],
+        "note": "À 25 ₪, on demande $120 - 4 \\cdot 25 = 20$ bougies. Donc $E = \\dfrac{\\Delta X}{\\Delta P} \\cdot \\dfrac{P}{X} = -4 \\cdot \\dfrac{25}{20} = -5$. La demande est élastique en ce point. $-4$ est seulement $\\dfrac{\\Delta X}{\\Delta P}$, sans le rapport entre le prix et la quantité. $-\\dfrac{1}{5}$ vient de la fraction renversée."
+      },
+      "he": {
+        "prompt": "מהי גמישות הביקוש ביחס למחיר, בנקודה על עקומת הביקוש שבה המחיר הוא 25 ₪?",
+        "note": "במחיר 25 ₪ מבקשים $120 - 4 \\cdot 25 = 20$ נרות. לכן $E = \\dfrac{\\Delta X}{\\Delta P} \\cdot \\dfrac{P}{X} = -4 \\cdot \\dfrac{25}{20} = -5$. הביקוש גמיש בנקודה הזאת. $-4$ הוא רק $\\dfrac{\\Delta X}{\\Delta P}$, בלי היחס בין המחיר לכמות. $-\\dfrac{1}{5}$ מתקבל כשהופכים את השבר."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Dans cette question seulement, la loi interdit de vendre une bougie à moins de 14 ₪. Les producteurs fabriquent exactement ce qui se vend. Quel est le bien-être total, en ₪ par jour ?",
+        "answer": "896",
+        "traps": [
+          "512",
+          "384",
+          "968",
+          "1408"
+        ],
+        "note": "Le prix minimum dépasse 8 ₪, donc le prix est de 14 ₪ et on vend $120 - 4 \\cdot 14 = 64$ bougies. Surplus des consommateurs : $\\dfrac{(30 - 14) \\cdot 64}{2} = 512$. Surplus des producteurs : $(14 - 8) \\cdot 64 = 384$. Total : $512 + 384 = 896$, moins que les 968 de la concurrence. 512 et 384 ne comptent qu'un seul côté du marché."
+      },
+      "he": {
+        "prompt": "בשאלה זו בלבד, החוק אוסר למכור נר בפחות מ-14 ₪. היצרנים מייצרים בדיוק את מה שנמכר. מהי הרווחה הכוללת, ב-₪ ליום?",
+        "note": "מחיר המינימום גבוה מ-8 ₪, ולכן המחיר הוא 14 ₪ ונמכרים $120 - 4 \\cdot 14 = 64$ נרות. עודף הצרכן: $\\dfrac{(30 - 14) \\cdot 64}{2} = 512$. עודף היצרן: $(14 - 8) \\cdot 64 = 384$. בסך הכול: $512 + 384 = 896$, פחות מ-968 בתחרות. 512 ו-384 סופרים רק צד אחד של השוק."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Le marché passe aux mains d'un seul producteur, un monopole (מונופול), avec le même coût de 8 ₪ par bougie. Il choisit un prix unique, sans loi sur le prix. Quel est maintenant le bien-être total, en ₪ par jour ?",
+        "answer": "726",
+        "traps": [
+          "484",
+          "242",
+          "968",
+          "836"
+        ],
+        "note": "La demande s'écrit $P = 30 - \\dfrac{X}{4}$, donc la recette marginale est $MR = 30 - \\dfrac{X}{2}$. Le monopole choisit $30 - \\dfrac{X}{2} = 8$ : il vend 44 bougies à 19 ₪. Surplus des consommateurs : $\\dfrac{(30 - 19) \\cdot 44}{2} = 242$. Profit : $(19 - 8) \\cdot 44 = 484$. Total : 726. 484 oublie les consommateurs, 968 est le bien-être en concurrence."
+      },
+      "he": {
+        "prompt": "השוק עובר לידיו של יצרן יחיד, מונופול, עם אותה עלות של 8 ₪ לנר. הוא בוחר מחיר אחד לכולם, ואין חוק על המחיר. מהי עכשיו הרווחה הכוללת, ב-₪ ליום?",
+        "note": "אפשר לכתוב את הביקוש כך: $P = 30 - \\dfrac{X}{4}$, ולכן הפדיון השולי הוא $MR = 30 - \\dfrac{X}{2}$. המונופול בוחר $30 - \\dfrac{X}{2} = 8$ ומוכר 44 נרות ב-19 ₪. עודף הצרכן: $\\dfrac{(30 - 19) \\cdot 44}{2} = 242$. הרווח: $(19 - 8) \\cdot 44 = 484$. בסך הכול 726. 484 שוכח את הצרכנים, ו-968 היא הרווחה בתחרות."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "Quel est le bien-être total sur le marché des amandes à l'équilibre, en ₪ ?",
+        "answer": "2160",
+        "traps": [
+          "720",
+          "1440",
+          "2880",
+          "4320"
+        ],
+        "note": "Équilibre : $960 - 40P = 20P - 120$, donc $P = 18$ et $X = 240$. La demande s'annule à 24 ₪ : surplus des consommateurs $\\dfrac{(24 - 18) \\cdot 240}{2} = 720$. L'offre commence à 6 ₪ : surplus des producteurs $\\dfrac{(18 - 6) \\cdot 240}{2} = 1440$. Total : 2160. 720 et 1440 sont chacun un seul des deux surplus."
+      },
+      "he": {
+        "prompt": "מהי הרווחה הכוללת בשוק השקדים בשיווי משקל, ב-₪?",
+        "note": "שיווי משקל: $960 - 40P = 20P - 120$ ולכן $P = 18$ ו- $X = 240$. הביקוש מתאפס במחיר 24 ₪, ולכן עודף הצרכן הוא $\\dfrac{(24 - 18) \\cdot 240}{2} = 720$. ההיצע מתחיל ב-6 ₪, ולכן עודף היצרן הוא $\\dfrac{(18 - 6) \\cdot 240}{2} = 1440$. בסך הכול 2160. 720 ו-1440 הם כל אחד רק אחד משני העודפים."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "L'État crée une taxe (מס) de 3 ₪ sur chaque kg d'amandes vendu et donne tout l'argent aux consommateurs, en parts égales qui ne dépendent pas de leurs achats. Quel est l'effet, par rapport à l'équilibre sans taxe, si l'on compte cet argent dans le bien-être des consommateurs ?",
+        "answer": "Les consommateurs gagnent et le bien-être total baisse",
+        "traps": [
+          "Les consommateurs gagnent et le bien-être total monte",
+          "Les consommateurs perdent et le bien-être total baisse",
+          "Les consommateurs perdent et le bien-être total monte",
+          "Les consommateurs gagnent et le bien-être total ne change pas"
+        ],
+        "note": "Avec la taxe, l'acheteur paie 19 ₪, le vendeur en touche 16 et on échange 200 kg. Le surplus des consommateurs tombe de 720 à $\\dfrac{(24 - 19) \\cdot 200}{2} = 500$, mais ils reçoivent $3 \\cdot 200 = 600$ : 1100 en tout, ils gagnent. Les producteurs passent de 1440 à 1000. Le total baisse de 2160 à 2100 : 40 kg ne sont plus échangés, alors qu'ils valaient plus que leur coût."
+      },
+      "he": {
+        "prompt": "הממשלה מטילה מס של 3 ₪ על כל ק\"ג שקדים שנמכר ומחלקת את כל הכסף לצרכנים, בחלקים שווים שאינם תלויים בקניות שלהם. מה ההשפעה לעומת שיווי המשקל בלי מס, אם כוללים את הכסף הזה ברווחת הצרכנים?",
+        "answer": "הצרכנים מרוויחים והרווחה הכוללת יורדת",
+        "traps": [
+          "הצרכנים מרוויחים והרווחה הכוללת עולה",
+          "הצרכנים מפסידים והרווחה הכוללת יורדת",
+          "הצרכנים מפסידים והרווחה הכוללת עולה",
+          "הצרכנים מרוויחים והרווחה הכוללת לא משתנה"
+        ],
+        "note": "עם המס הקונה משלם 19 ₪, המוכר מקבל 16 ונמכרים 200 ק\"ג. עודף הצרכן יורד מ-720 ל- $\\dfrac{(24 - 19) \\cdot 200}{2} = 500$, אבל הצרכנים מקבלים $3 \\cdot 200 = 600$: בסך הכול 1100, ולכן הם מרוויחים. היצרנים יורדים מ-1440 ל-1000. הרווחה הכוללת יורדת מ-2160 ל-2100: 40 ק\"ג כבר לא נמכרים, אף שהיו שווים יותר מהעלות שלהם."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "Avec cette taxe de 3 ₪ par kg, dont l'argent est donné aux consommateurs, quel est le bien-être total, en ₪ ?",
+        "answer": "2100",
+        "traps": [
+          "1500",
+          "2160",
+          "1100",
+          "2700"
+        ],
+        "note": "L'acheteur paie P et le vendeur touche $P - 3$ : $960 - 40P = 20(P - 3) - 120$, donc $P = 19$ et $X = 200$. Surplus des consommateurs : 500. Surplus des producteurs : $\\dfrac{(16 - 6) \\cdot 200}{2} = 1000$. Argent de la taxe : 600. Total : $500 + 1000 + 600 = 2100$. 1500 oublie l'argent de la taxe, qui n'est pas perdu."
+      },
+      "he": {
+        "prompt": "עם המס הזה, 3 ₪ לק\"ג שמועברים לצרכנים, מהי הרווחה הכוללת, ב-₪?",
+        "note": "הקונה משלם את המחיר המלא והמוכר מקבל 3 ₪ פחות: $960 - 40P = 20(P - 3) - 120$ ולכן $P = 19$ ו- $X = 200$. עודף הצרכן: 500. עודף היצרן: $\\dfrac{(16 - 6) \\cdot 200}{2} = 1000$. הכנסות המס: 600. בסך הכול: $500 + 1000 + 600 = 2100$. 1500 שוכח את הכנסות המס, שאינן הולכות לאיבוד."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "Il n'y a plus de taxe et le pays s'ouvre au commerce. Le prix mondial des amandes est de 21 ₪ le kg et le pays ne peut pas l'influencer. Quel est l'effet, par rapport à l'équilibre du pays fermé ?",
+        "answer": "Producteurs : gagnent · consommateurs : perdent · bien-être total : monte",
+        "traps": [
+          "Producteurs : gagnent · consommateurs : perdent · bien-être total : baisse",
+          "Producteurs : gagnent · consommateurs : gagnent · bien-être total : monte",
+          "Producteurs : perdent · consommateurs : gagnent · bien-être total : monte",
+          "Producteurs : perdent · consommateurs : perdent · bien-être total : baisse"
+        ],
+        "note": "Le prix monte de 18 à 21 ₪. Les producteurs vendent plus, et plus cher : leur surplus passe de 1440 à $\\dfrac{(21 - 6) \\cdot 300}{2} = 2250$. Les consommateurs achètent moins, et plus cher : le leur passe de 720 à $\\dfrac{(24 - 21) \\cdot 120}{2} = 180$. Le total monte de 2160 à 2430. L'ouverture augmente le bien-être total, sans que chacun y gagne."
+      },
+      "he": {
+        "prompt": "אין יותר מס והמשק נפתח למסחר. המחיר העולמי של שקדים הוא 21 ₪ לק\"ג והמדינה אינה יכולה להשפיע עליו. מה ההשפעה לעומת שיווי המשקל במשק סגור?",
+        "answer": "היצרנים מרוויחים · הצרכנים מפסידים · הרווחה הכוללת עולה",
+        "traps": [
+          "היצרנים מרוויחים · הצרכנים מפסידים · הרווחה הכוללת יורדת",
+          "היצרנים מרוויחים · הצרכנים מרוויחים · הרווחה הכוללת עולה",
+          "היצרנים מפסידים · הצרכנים מרוויחים · הרווחה הכוללת עולה",
+          "היצרנים מפסידים · הצרכנים מפסידים · הרווחה הכוללת יורדת"
+        ],
+        "note": "המחיר עולה מ-18 ל-21 ₪. היצרנים מוכרים יותר וביוקר יותר: העודף שלהם עולה מ-1440 ל- $\\dfrac{(21 - 6) \\cdot 300}{2} = 2250$. הצרכנים קונים פחות וביוקר יותר: העודף שלהם יורד מ-720 ל- $\\dfrac{(24 - 21) \\cdot 120}{2} = 180$. הרווחה הכוללת עולה מ-2160 ל-2430. הפתיחה מגדילה את הרווחה הכוללת, אבל לא כל אחד מרוויח ממנה."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "Toujours avec un prix mondial de 21 ₪ et sans taxe : qu'est-ce que le pays échange avec le reste du monde ?",
+        "answer": "Il exporte 180 kg d'amandes",
+        "traps": [
+          "Il exporte 300 kg d'amandes",
+          "Il exporte 120 kg d'amandes",
+          "Il importe 180 kg d'amandes",
+          "Aucune autre réponse n'est juste"
+        ],
+        "note": "À 21 ₪, les producteurs offrent $20 \\cdot 21 - 120 = 300$ kg et les habitants en achètent $960 - 40 \\cdot 21 = 120$. Le reste part à l'étranger : $300 - 120 = 180$ kg exportés. 300 est toute la production et 120 toute la consommation. Le prix mondial est plus haut que celui du pays fermé : le pays vend, il n'importe pas."
+      },
+      "he": {
+        "prompt": "המחיר העולמי הוא עדיין 21 ₪ ואין מס. מהו הסחר של המדינה עם שאר העולם?",
+        "answer": "היא מייצאת 180 ק\"ג שקדים",
+        "traps": [
+          "היא מייצאת 300 ק\"ג שקדים",
+          "היא מייצאת 120 ק\"ג שקדים",
+          "היא מייבאת 180 ק\"ג שקדים",
+          "אף תשובה אחרת אינה נכונה"
+        ],
+        "note": "במחיר 21 ₪ היצרנים מציעים $20 \\cdot 21 - 120 = 300$ ק\"ג, והתושבים קונים $960 - 40 \\cdot 21 = 120$. ההפרש יוצא לחו\"ל: $300 - 120 = 180$ ק\"ג ייצוא. 300 הוא כל הייצור ו-120 היא כל הצריכה. המחיר העולמי גבוה מהמחיר במשק הסגור, ולכן המדינה מוכרת ואינה מייבאת."
+      }
+    },
+    {
+      "group": "d",
+      "fr": {
+        "prompt": "Quels vélos se vendent à l'équilibre, et à quel prix ?",
+        "answer": "Seulement les mauvais, à 2000 ₪",
+        "traps": [
+          "Seulement les mauvais, à 1000 ₪",
+          "Les bons et les mauvais, à 5500 ₪",
+          "Les bons et les mauvais, à 2000 ₪",
+          "Les bons à 9000 ₪ et les mauvais à 2000 ₪"
+        ],
+        "note": "Si tous étaient en vente, un vélo vaudrait en moyenne $\\dfrac{9000 + 2000}{2} = 5500$ ₪ pour un acheteur. Un bon vélo vaut 6000 ₪ pour son propriétaire : il ne le vend pas à ce prix. Seuls les mauvais restent en vente, et les acheteurs le savent. Il y a plus d'acheteurs que de vélos, donc le prix monte jusqu'à 2000 ₪, et non 1000 ₪."
+      },
+      "he": {
+        "prompt": "אילו אופניים נמכרים בשיווי משקל, ובאיזה מחיר?",
+        "answer": "רק הגרועים, ב-2000 ₪",
+        "traps": [
+          "רק הגרועים, ב-1000 ₪",
+          "הטובים והגרועים, ב-5500 ₪",
+          "הטובים והגרועים, ב-2000 ₪",
+          "הטובים ב-9000 ₪ והגרועים ב-2000 ₪"
+        ],
+        "note": "אילו כל האופניים היו מוצעים למכירה, זוג אחד היה שווה לקונה בממוצע $\\dfrac{9000 + 2000}{2} = 5500$ ₪. אופניים טובים שווים 6000 ₪ לבעליהם, ולכן הבעלים לא ימכור במחיר הזה. נשארים למכירה רק הגרועים, והקונים יודעים זאת. יש יותר קונים מאופניים ולכן המחיר עולה עד 2000 ₪, ולא נשאר 1000 ₪."
+      }
+    },
+    {
+      "group": "d",
+      "fr": {
+        "prompt": "Imagine que chacun puisse voir gratuitement l'état de chaque vélo. De combien le bien-être total augmenterait-il par rapport à l'équilibre précédent, en milliers de ₪ ?",
+        "answer": "750",
+        "traps": [
+          "250",
+          "1000",
+          "2250",
+          "Aucune autre réponse n'est juste"
+        ],
+        "note": "Les bons vélos se vendraient aussi. Chaque vente fait passer un vélo d'une personne pour qui il vaut 6000 ₪ à une autre pour qui il vaut 9000 ₪ : le gain est de 3000 ₪. Au total, $250 \\cdot 3000 = 750000$ ₪, soit 750 milliers. 2250 compte toute la valeur pour l'acheteur et oublie celle que perd le propriétaire. 1000 ajoute le gain des mauvais vélos, qui se vendaient déjà."
+      },
+      "he": {
+        "prompt": "הניחו שכל אחד יכול לראות בחינם מה מצבו של כל זוג אופניים. בכמה הייתה הרווחה הכוללת גדלה לעומת שיווי המשקל הקודם, באלפי ₪?",
+        "answer": "750",
+        "traps": [
+          "250",
+          "1000",
+          "2250",
+          "אף תשובה אחרת אינה נכונה"
+        ],
+        "note": "גם האופניים הטובים היו נמכרים. בכל מכירה האופניים עוברים מאדם שעבורו הם שווים 6000 ₪ לאדם שעבורו הם שווים 9000 ₪: התוספת היא 3000 ₪. בסך הכול $250 \\cdot 3000 = 750000$ ₪, כלומר 750 אלף. 2250 סופר את כל השווי לקונה ושוכח את מה שהבעלים מאבד. 1000 מוסיף את הרווח מהאופניים הגרועים, שנמכרו גם קודם."
+      }
+    },
+    {
+      "group": "d",
+      "fr": {
+        "prompt": "L'état des vélos est de nouveau caché. Un atelier propose maintenant un test : pour 200 ₪, il dit sans se tromper si le vélo est bon et donne un certificat au propriétaire. Un acheteur pense qu'un vélo vendu sans certificat est mauvais. Que se passe-t-il à l'équilibre ?",
+        "answer": "Seuls les propriétaires de bons vélos paient le test et ils vendent à 9000 ₪",
+        "traps": [
+          "Seuls les propriétaires de bons vélos paient le test et ils vendent à 9200 ₪",
+          "Seuls les propriétaires de mauvais vélos paient le test et ils vendent à 2000 ₪",
+          "Tous les propriétaires paient le test et tous les vélos se vendent à 5500 ₪",
+          "Aucun propriétaire ne paie le test et les bons vélos ne se vendent pas"
+        ],
+        "note": "Avec un certificat, un bon vélo se vend 9000 ₪ : il reste $9000 - 200 = 8800$ ₪ au propriétaire, plus que les 6000 ₪ que le vélo vaut pour lui. Il paie donc le test. Pour un mauvais vélo, le test ne change rien : il se vend 2000 ₪ avec ou sans, et on perdrait 200 ₪. Le prix ne monte pas à 9200 ₪ : un acheteur ne paie jamais plus que ce que le vélo vaut pour lui."
+      },
+      "he": {
+        "prompt": "מצב האופניים שוב אינו ידוע לקונים. סדנה מציעה עכשיו בדיקה: תמורת 200 ₪ היא קובעת בלי טעות אם האופניים טובים ונותנת לבעלים תעודה. קונה מניח שאופניים שנמכרים בלי תעודה הם גרועים. מה קורה בשיווי משקל?",
+        "answer": "רק בעלי אופניים טובים משלמים על הבדיקה והם מוכרים ב-9000 ₪",
+        "traps": [
+          "רק בעלי אופניים טובים משלמים על הבדיקה והם מוכרים ב-9200 ₪",
+          "רק בעלי אופניים גרועים משלמים על הבדיקה והם מוכרים ב-2000 ₪",
+          "כל הבעלים משלמים על הבדיקה וכל האופניים נמכרים ב-5500 ₪",
+          "אף בעלים לא משלם על הבדיקה והאופניים הטובים לא נמכרים"
+        ],
+        "note": "עם תעודה אופניים טובים נמכרים ב-9000 ₪, ולבעלים נשארים $9000 - 200 = 8800$ ₪, יותר מ-6000 ₪ שהם שווים לו. לכן הוא משלם על הבדיקה. באופניים גרועים הבדיקה לא משנה דבר: הם נמכרים ב-2000 ₪ איתה או בלעדיה, והבעלים היה מפסיד 200 ₪. המחיר לא עולה ל-9200 ₪: קונה אף פעם לא משלם יותר ממה שהאופניים שווים לו."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Un petit pays produit du riz et des paniers. Sa courbe des possibilités de production est concave et lisse. S'il produisait efficacement 300 kg de riz et 60 paniers, le coût marginal d'un panier serait de 2 kg de riz. Le pays s'ouvre au commerce : sur le marché mondial, 1 panier s'échange contre 5 kg de riz. Que peut-on affirmer avec certitude sur le pays ouvert ?",
+        "answer": "Il produit plus de 60 paniers",
+        "traps": [
+          "Il produit plus de 300 kg de riz",
+          "Il exporte des paniers",
+          "Il consomme plus de 60 paniers",
+          "Il consomme moins de 60 paniers"
+        ],
+        "note": "Au point donné, un panier de plus coûte 2 kg de riz et en rapporte 5 : il faut produire plus de paniers. On continue jusqu'à ce que le coût marginal, qui augmente, atteigne 5 kg. Le pays produit donc plus de 60 paniers et moins de 300 kg de riz. Ce qu'il consomme et ce qu'il exporte dépend aussi des goûts des habitants, que l'on ne connaît pas."
+      },
+      "he": {
+        "prompt": "מדינה קטנה מייצרת אורז וסלים. עקומת התמורה שלה קעורה וחלקה. אילו ייצרה ביעילות 300 ק\"ג אורז ו-60 סלים, העלות השולית של סל הייתה 2 ק\"ג אורז. המדינה נפתחת למסחר: בשוק העולמי סל אחד מוחלף ב-5 ק\"ג אורז. מה אפשר לומר בוודאות על המדינה הפתוחה למסחר?",
+        "answer": "היא מייצרת יותר מ-60 סלים",
+        "traps": [
+          "היא מייצרת יותר מ-300 ק\"ג אורז",
+          "היא מייצאת סלים",
+          "היא צורכת יותר מ-60 סלים",
+          "היא צורכת פחות מ-60 סלים"
+        ],
+        "note": "בנקודה הנתונה סל נוסף עולה 2 ק\"ג אורז ומכניס 5, ולכן כדאי לייצר יותר סלים. ממשיכים עד שהעלות השולית, שהולכת ועולה, מגיעה ל-5 ק\"ג. המדינה מייצרת אפוא יותר מ-60 סלים ופחות מ-300 ק\"ג אורז. הצריכה והייצוא תלויים גם בטעמים של התושבים, שאינם ידועים."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Une île ne produit que du riz. Ses ouvriers travaillent dans des rizières dont chacune a un propriétaire, et la productivité marginale d'un ouvrier baisse quand il y en a plus. Le marché du travail est en concurrence parfaite : le salaire est de 4500 ₪, juste la valeur du riz qu'ajoute le dernier ouvrier de chaque rizière, et tous les ouvriers travaillent. L'État impose un salaire minimum de 6000 ₪. Le prix du riz ne change pas. Quelle phrase est juste ?",
+        "answer": "La production de riz baisse",
+        "traps": [
+          "La production de riz monte",
+          "Le profit des propriétaires monte",
+          "Tous les ouvriers vivent mieux qu'avant",
+          "L'allocation reste efficace au sens de Pareto"
+        ],
+        "note": "À 6000 ₪, un propriétaire renonce aux ouvriers dont la production vaut moins que cela. Il y a moins d'ouvriers au travail, donc moins de riz. Ceux qui perdent leur emploi vivent moins bien : les ouvriers n'y gagnent pas tous. Le profit des propriétaires baisse. L'allocation n'est plus efficace, car des ouvriers qui pourraient produire du riz ne travaillent pas."
+      },
+      "he": {
+        "prompt": "אי אחד מייצר רק אורז. הפועלים עובדים בשדות אורז שלכל אחד מהם יש בעלים, והתפוקה השולית של פועל יורדת כשמספר הפועלים גדל. שוק העבודה נמצא בתחרות משוכללת: השכר הוא 4500 ₪, בדיוק ערך האורז שמוסיף הפועל האחרון בכל שדה, וכל הפועלים עובדים. הממשלה קובעת שכר מינימום של 6000 ₪. מחיר האורז לא משתנה. איזה משפט נכון?",
+        "answer": "ייצור האורז יורד",
+        "traps": [
+          "ייצור האורז עולה",
+          "הרווח של בעלי השדות עולה",
+          "כל הפועלים חיים טוב יותר מקודם",
+          "ההקצאה נשארת יעילה פארטו"
+        ],
+        "note": "בשכר של 6000 ₪ בעל שדה מוותר על פועלים שערך התפוקה שלהם נמוך מזה. פחות פועלים עובדים ולכן מייצרים פחות אורז. מי שמאבד את מקום העבודה חי פחות טוב, ולכן לא כל הפועלים מרוויחים. הרווח של בעלי השדות יורד. ההקצאה כבר אינה יעילה, כי יש פועלים שיכולים לייצר אורז ואינם עובדים."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Une économie fermée produit de l'huile et du tissu avec un seul facteur, le travail. Tous les travailleurs sont identiques et leur nombre est fixe : la courbe des possibilités de production est une droite. Elle produit 60 litres d'huile et 40 mètres de tissu. Puis chaque travailleur devient 1,5 fois plus productif en huile, et rien ne change pour le tissu. Elle produit maintenant 72 litres et 48 mètres. Quelle phrase est juste ? Le coût d'un bien se mesure dans l'autre bien.",
+        "answer": "Le coût total du tissu a été multiplié par plus de 1,5",
+        "traps": [
+          "Le coût marginal de l'huile a été multiplié par 1,5",
+          "Le coût marginal du tissu est resté le même qu'avant",
+          "Le coût moyen d'un litre d'huile a augmenté",
+          "Le nombre de travailleurs dans l'huile a augmenté"
+        ],
+        "note": "Pour 1 mètre de tissu, on renonce maintenant à 1,5 fois plus d'huile : le coût marginal du tissu est multiplié par 1,5. La quantité de tissu est aussi multipliée par $\\dfrac{48}{40} = 1{,}2$. Le coût total du tissu est donc multiplié par $1{,}5 \\cdot 1{,}2 = 1{,}8$. Le coût de l'huile, marginal ou moyen, baisse. Pour 72 litres, il suffit maintenant du travail qui en donnait $\\dfrac{72}{1{,}5} = 48$ avant, moins que 60 : moins de travailleurs font de l'huile."
+      },
+      "he": {
+        "prompt": "משק סגור מייצר שמן ובד בעזרת גורם ייצור אחד, עבודה. כל העובדים זהים ומספרם קבוע, ולכן עקומת התמורה היא קו ישר. המשק מייצר 60 ליטר שמן ו-40 מטר בד. לאחר מכן כל עובד מייצר פי 1.5 יותר שמן, ובייצור הבד דבר לא השתנה. עכשיו המשק מייצר 72 ליטר ו-48 מטר. איזה משפט נכון? העלות של כל מוצר נמדדת במוצר האחר.",
+        "answer": "העלות הכוללת של הבד גדלה ביותר מפי 1.5",
+        "traps": [
+          "העלות השולית של השמן גדלה פי 1.5",
+          "העלות השולית של הבד נשארה בדיוק כמו קודם",
+          "העלות הממוצעת של ליטר שמן גדלה",
+          "מספר העובדים בייצור השמן גדל"
+        ],
+        "note": "על כל מטר בד מוותרים עכשיו על פי 1.5 שמן, ולכן העלות השולית של הבד גדלה פי 1.5. גם כמות הבד גדלה, פי $\\dfrac{48}{40} = 1.2$. לכן העלות הכוללת של הבד גדלה פי $1.5 \\cdot 1.2 = 1.8$. העלות של השמן, שולית או ממוצעת, יורדת. לייצור 72 ליטר מספיקה עכשיו העבודה שייצרה קודם $\\dfrac{72}{1.5} = 48$ ליטר, פחות מ-60: פחות עובדים מייצרים שמן."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Des œufs identiques viennent de fermes du nord et de fermes du sud. Le marché est fermé au commerce et en concurrence parfaite ; la demande descend et l'offre de chaque région monte. L'État verse une subvention (סובסידיה) de 5 ₪ par boîte, seulement aux fermes du sud. Quelle phrase est juste, par rapport à la situation d'avant ?",
+        "answer": "Aucune autre réponse n'est juste",
+        "traps": [
+          "Le prix d'une boîte baisse de 5 ₪",
+          "Le profit des fermes du nord ne change pas",
+          "Le profit des fermes du sud baisse",
+          "Les fermes du nord produisent plus qu'avant"
+        ],
+        "note": "Le sud produit plus, donc l'offre totale monte et le prix baisse, pour toutes les fermes. Il baisse de moins de 5 ₪ : sinon le sud ne produirait pas plus et la demande dépasserait l'offre. Les consommateurs gagnent. Le nord vend moins cher et moins : son profit baisse. Le sud touche le nouveau prix plus 5 ₪, donc plus qu'avant : son profit monte. Aucune des quatre phrases ne dit cela."
+      },
+      "he": {
+        "prompt": "ביצים זהות מגיעות מחוות בצפון ומחוות בדרום. השוק סגור למסחר ונמצא בתחרות משוכללת, הביקוש יורד וההיצע של כל אזור עולה. הממשלה משלמת סובסידיה של 5 ₪ לכל תבנית ביצים, רק לחוות בדרום. איזה משפט נכון, לעומת המצב הקודם?",
+        "answer": "אף תשובה אחרת אינה נכונה",
+        "traps": [
+          "המחיר של תבנית ביצים יורד ב-5 ₪",
+          "הרווח של החוות בצפון לא משתנה",
+          "הרווח של החוות בדרום יורד",
+          "החוות בצפון מייצרות יותר מקודם"
+        ],
+        "note": "הדרום מייצר יותר, ולכן ההיצע הכולל עולה והמחיר יורד עבור כל החוות. הוא יורד בפחות מ-5 ₪: אחרת הדרום לא היה מייצר יותר והביקוש היה עולה על ההיצע. הצרכנים מרוויחים. הצפון מוכר בזול יותר ופחות, ולכן הרווח שלו יורד. הדרום מקבל את המחיר החדש ועוד 5 ₪, כלומר יותר מקודם, ולכן הרווח שלו עולה. אף אחד מארבעת המשפטים לא אומר זאת."
+      }
+    }
+  ]
+}

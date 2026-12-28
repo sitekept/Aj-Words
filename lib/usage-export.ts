@@ -112,6 +112,8 @@ const DASHBOARD_MOCK_RUNS = ["blanc-1", "blanc-2", "blanc-3", "complet"];
 // « Examen complet (AMIRNET) », so each mock is its own row.
 export const mockLabel = (listId: string, exams: readonly string[]): string => {
   const [, exam = "?", run = "?"] = listId.split(":");
+  // A course's exam (lib/course-exams.ts): `mock:course:micro-2026-a`.
+  if (exam === "course") return `Examen ${run}`;
   const examName = exams.includes(exam) ? exam.toUpperCase() : exam;
   const blanc = /^blanc-(\d+)$/.exec(run);
   const title =

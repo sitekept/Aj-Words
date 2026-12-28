@@ -1,0 +1,773 @@
+{
+  "id": "micro-2026-a",
+  "listPrefix": "perso-micro-",
+  "minutes": 150,
+  "title": {
+    "fr": "D'après 2026 — moed\u00a0A",
+    "he": "לפי 2026 — מועד\u00a0א'"
+  },
+  "groups": [
+    {
+      "id": "a",
+      "fr": [
+        "Une économie produit deux biens : des pots de miel et des chaises. Elle compte 200 travailleurs, 50 de chaque type.",
+        "Le tableau donne ce qu'un travailleur produit en un mois s'il ne fait qu'un seul des deux biens. Il peut aussi partager son mois entre les deux.",
+        {
+          "head": [
+            "Type",
+            "Pots de miel",
+            "Chaises"
+          ],
+          "rows": [
+            [
+              "A",
+              "4",
+              "12"
+            ],
+            [
+              "B",
+              "8",
+              "8"
+            ],
+            [
+              "C",
+              "2",
+              "10"
+            ],
+            [
+              "D",
+              "5",
+              "10"
+            ]
+          ]
+        },
+        "Chaque travailleur veut consommer exactement 3 pots de miel par mois et, avec cela, le plus de chaises possible. Il est payé avec ce qu'il produit lui-même et peut l'échanger au prix du marché."
+      ],
+      "he": [
+        "משק מייצר שני מוצרים: צנצנות דבש וכיסאות. במשק יש 200 עובדים, 50 מכל סוג.",
+        "הטבלה מציגה כמה מייצר עובד אחד בחודש אם הוא מייצר רק אחד משני המוצרים. הוא יכול גם לחלק את החודש בין שניהם.",
+        {
+          "head": [
+            "סוג",
+            "צנצנות דבש",
+            "כיסאות"
+          ],
+          "rows": [
+            [
+              "א'",
+              "4",
+              "12"
+            ],
+            [
+              "ב'",
+              "8",
+              "8"
+            ],
+            [
+              "ג'",
+              "2",
+              "10"
+            ],
+            [
+              "ד'",
+              "5",
+              "10"
+            ]
+          ]
+        },
+        "כל עובד רוצה לצרוך בדיוק 3 צנצנות דבש בחודש, ובנוסף כמה שיותר כיסאות. כל עובד מקבל את מה שייצר בעצמו ויכול להחליף אותו במחיר השוק."
+      ]
+    },
+    {
+      "id": "b",
+      "fr": [
+        "Une petite économie ouverte produit du riz et des montres. Sa courbe de transformation (עקומת תמורה) est lisse et concave, et elle produit toujours les deux biens.",
+        "Ses habitants consomment toujours un sac de riz pour une montre. Aux prix mondiaux actuels, elle exporte des montres et importe du riz."
+      ],
+      "he": [
+        "משק קטן ופתוח מייצר אורז ושעונים. עקומת התמורה שלו חלקה וקעורה, והוא תמיד מייצר את שני המוצרים.",
+        "התושבים תמיד צורכים שק אורז אחד על כל שעון. במחירים העולמיים הנוכחיים המשק מייצא שעונים ומייבא אורז."
+      ]
+    },
+    {
+      "id": "c",
+      "fr": [
+        "Dans une économie de 425 personnes, 50 possèdent chacune une serre de type A et 50 possèdent chacune une serre de type B. Les 325 autres sont des ouvriers identiques.",
+        "Un ouvrier travaille dès que le salaire est d'au moins 30 tonnes de tomates par an. Le salaire est payé en tomates et le marché du travail est en concurrence parfaite. Le propriétaire ne travaille pas dans sa serre ; il garde ce qui reste après les salaires.",
+        "Le tableau donne la production totale d'une serre, en tonnes de tomates par an. Au-delà de 8 ouvriers, un ouvrier de plus n'ajoute rien.",
+        {
+          "head": [
+            "Ouvriers",
+            "Serre A",
+            "Serre B"
+          ],
+          "rows": [
+            [
+              "1",
+              "90",
+              "130"
+            ],
+            [
+              "2",
+              "170",
+              "245"
+            ],
+            [
+              "3",
+              "240",
+              "345"
+            ],
+            [
+              "4",
+              "300",
+              "430"
+            ],
+            [
+              "5",
+              "350",
+              "495"
+            ],
+            [
+              "6",
+              "390",
+              "540"
+            ],
+            [
+              "7",
+              "420",
+              "565"
+            ],
+            [
+              "8",
+              "440",
+              "570"
+            ]
+          ]
+        }
+      ],
+      "he": [
+        "במשק חיים 425 אנשים: ל-50 מהם יש חממה אחת מסוג א' ול-50 אחרים יש חממה אחת מסוג ב'. שאר 325 האנשים הם פועלים זהים.",
+        "פועל מוכן לעבוד אם השכר הוא לפחות 30 טון עגבניות בשנה. השכר משולם בעגבניות ושוק העבודה הוא שוק תחרותי משוכלל. בעל החממה אינו עובד בה, והוא מקבל את מה שנשאר אחרי תשלום השכר.",
+        "הטבלה מציגה את התפוקה הכוללת של חממה, בטונות עגבניות בשנה. פועל נוסף מעבר ל-8 אינו מוסיף דבר.",
+        {
+          "head": [
+            "פועלים",
+            "חממה א'",
+            "חממה ב'"
+          ],
+          "rows": [
+            [
+              "1",
+              "90",
+              "130"
+            ],
+            [
+              "2",
+              "170",
+              "245"
+            ],
+            [
+              "3",
+              "240",
+              "345"
+            ],
+            [
+              "4",
+              "300",
+              "430"
+            ],
+            [
+              "5",
+              "350",
+              "495"
+            ],
+            [
+              "6",
+              "390",
+              "540"
+            ],
+            [
+              "7",
+              "420",
+              "565"
+            ],
+            [
+              "8",
+              "440",
+              "570"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d",
+      "fr": [
+        "Sur un marché de sacs à dos en concurrence parfaite, il y a 40 entreprises de type A et 50 entreprises de type B. Le salaire est de 360 ₪ par ouvrier et par jour : c'est le seul coût variable.",
+        "Chaque entreprise paie aussi un coût fixe de 800 ₪ par jour. Il est déjà engagé : elle le paie même si elle ne produit rien.",
+        "Le tableau donne la production totale d'une entreprise, en sacs par jour.",
+        {
+          "head": [
+            "Ouvriers",
+            "Entreprise A",
+            "Entreprise B"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "6",
+              "5"
+            ],
+            [
+              "2",
+              "15",
+              "12"
+            ],
+            [
+              "3",
+              "27",
+              "20"
+            ],
+            [
+              "4",
+              "41",
+              "32"
+            ],
+            [
+              "5",
+              "53",
+              "42"
+            ],
+            [
+              "6",
+              "63",
+              "50"
+            ],
+            [
+              "7",
+              "70",
+              "57"
+            ],
+            [
+              "8",
+              "75",
+              "63"
+            ],
+            [
+              "9",
+              "78",
+              "68"
+            ],
+            [
+              "10",
+              "79",
+              "70"
+            ]
+          ]
+        }
+      ],
+      "he": [
+        "בשוק תחרותי משוכלל של תיקי גב פועלות 40 פירמות מסוג א' ו-50 פירמות מסוג ב'. השכר הוא 360 ₪ לפועל ליום, וזו העלות המשתנה היחידה.",
+        "כל פירמה משלמת גם עלות קבועה של 800 ₪ ליום. זו עלות שקועה: הפירמה משלמת אותה גם אם אינה מייצרת דבר.",
+        "הטבלה מציגה את התפוקה הכוללת של פירמה, בתיקים ליום.",
+        {
+          "head": [
+            "פועלים",
+            "פירמה א'",
+            "פירמה ב'"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "6",
+              "5"
+            ],
+            [
+              "2",
+              "15",
+              "12"
+            ],
+            [
+              "3",
+              "27",
+              "20"
+            ],
+            [
+              "4",
+              "41",
+              "32"
+            ],
+            [
+              "5",
+              "53",
+              "42"
+            ],
+            [
+              "6",
+              "63",
+              "50"
+            ],
+            [
+              "7",
+              "70",
+              "57"
+            ],
+            [
+              "8",
+              "75",
+              "63"
+            ],
+            [
+              "9",
+              "78",
+              "68"
+            ],
+            [
+              "10",
+              "79",
+              "70"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e",
+      "fr": [
+        "Deux groupes de clients achètent des entrées de piscine, et eux seuls. $P$ est le prix d'une entrée, en ₪.",
+        "La demande du premier groupe est $X = 120 - P$.",
+        "La demande du second groupe est $X = 40 - \\dfrac{P}{2}$. Un groupe pour lequel la formule donne un nombre négatif n'achète rien."
+      ],
+      "he": [
+        "שתי קבוצות לקוחות, ורק הן, קונות כניסות לבריכה. $P$ הוא מחיר הכניסה, בשקלים.",
+        "הביקוש של הקבוצה הראשונה הוא $X = 120 - P$.",
+        "הביקוש של הקבוצה השנייה הוא $X = 40 - \\dfrac{P}{2}$. קבוצה שהנוסחה נותנת לה מספר שלילי אינה קונה דבר."
+      ]
+    },
+    {
+      "id": "f",
+      "fr": [
+        "Sur le marché fermé et concurrentiel des feux d'artifice, la demande est $X = 150 - P$ et l'offre est $X = 2P - 30$. $P$ est le prix d'une boîte, en ₪.",
+        "Chaque boîte consommée cause aux voisins une gêne de 12 ₪ (השפעה חיצונית שלילית)."
+      ],
+      "he": [
+        "בשוק סגור ותחרותי של זיקוקים הביקוש הוא $X = 150 - P$ וההיצע הוא $X = 2P - 30$. $P$ הוא מחיר קופסה, בשקלים.",
+        "כל קופסה שנצרכת גורמת לשכנים נזק של 12 ₪ (השפעה חיצונית שלילית)."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "L'économie est fermée. Combien de chaises produit-elle par mois ?",
+        "answer": "1200",
+        "traps": [
+          "1600",
+          "1100",
+          "1000",
+          "1400"
+        ],
+        "note": "Il faut $200 \\cdot 3 = 600$ pots. Un pot coûte 1 chaise au type B, 2 au type D, 3 au type A et 5 au type C : on commence par B, qui fait 400 pots. Les 200 pots qui manquent viennent du type D et coûtent $200 \\cdot 2 = 400$ chaises. Il reste $2000 - 400 - 400 = 1200$ chaises. 1600 et 1100 sont les coins de la courbe, avant et après le segment du type D."
+      },
+      "he": {
+        "prompt": "המשק סגור. כמה כיסאות הוא מייצר בחודש?",
+        "note": "צריך $200 \\cdot 3 = 600$ צנצנות. צנצנת עולה כיסא אחד לסוג ב', 2 לסוג ד', 3 לסוג א' ו-5 לסוג ג'. מתחילים בסוג ב', שמייצר 400 צנצנות. את 200 הצנצנות החסרות מייצר סוג ד' בעלות של $200 \\cdot 2 = 400$ כיסאות. נשארים $2000 - 400 - 400 = 1200$ כיסאות. 1600 ו-1100 הם הפינות של העקומה, לפני הקטע של סוג ד' ואחריו."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "L'économie est toujours fermée. Au point où elle produit, quel est le coût marginal (עלות שולית) d'une chaise, en pots de miel ?",
+        "answer": "0,5",
+        "traps": [
+          "2",
+          "1",
+          "0,2",
+          "3"
+        ],
+        "note": "Au point choisi, c'est le type D qui partage son temps entre les deux biens. Chez lui, 10 chaises coûtent 5 pots, donc une chaise coûte $\\dfrac{5}{10}$ pot. 2 est le coût d'un pot en chaises : c'est le rapport inversé. 1 et 0,2 sont les coûts des types B et C."
+      },
+      "he": {
+        "prompt": "המשק עדיין סגור. בנקודת הייצור שלו, מהי העלות השולית של כיסא, בצנצנות דבש?",
+        "answer": "0.5",
+        "traps": [
+          "2",
+          "1",
+          "0.2",
+          "3"
+        ],
+        "note": "בנקודה שנבחרה סוג ד' הוא זה שמחלק את זמנו בין שני המוצרים. אצלו 10 כיסאות עולים 5 צנצנות, ולכן כיסא עולה $\\dfrac{5}{10}$ צנצנת. 2 היא העלות של צנצנת בכיסאות: היחס ההפוך. 1 ו-0.2 הן העלויות של סוגים ב' ו-ג'."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "L'économie s'ouvre au commerce. Sur le marché mondial, un pot de miel s'échange contre 2,4 chaises. Combien de chaises l'économie produit-elle ?",
+        "answer": "1100",
+        "traps": [
+          "1200",
+          "1600",
+          "500",
+          "1220"
+        ],
+        "note": "Un travailleur fait du miel si un pot lui coûte moins de 2,4 chaises : les types B et D. Les types A et C ne font que des chaises : $50 \\cdot 12 + 50 \\cdot 10 = 1100$. 1200 est la production de l'économie fermée. 1220 est la consommation de chaises, pas la production."
+      },
+      "he": {
+        "prompt": "המשק נפתח למסחר. בשוק העולמי מחליפים צנצנת דבש אחת ב-2.4 כיסאות. כמה כיסאות המשק מייצר?",
+        "note": "עובד מייצר דבש אם צנצנת עולה לו פחות מ-2.4 כיסאות: סוגים ב' ו-ד'. סוגים א' ו-ג' מייצרים רק כיסאות: $50 \\cdot 12 + 50 \\cdot 10 = 1100$. 1200 הוא הייצור במשק הסגור. 1220 היא צריכת הכיסאות ולא הייצור."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Au même prix mondial (2,4 chaises pour un pot), combien de chaises l'économie consomme-t-elle ?",
+        "answer": "1220",
+        "traps": [
+          "1200",
+          "1100",
+          "980",
+          "1150"
+        ],
+        "note": "L'économie produit $50 \\cdot 8 + 50 \\cdot 5 = 650$ pots et en garde 600. Elle vend 50 pots contre $50 \\cdot 2{,}4 = 120$ chaises et consomme $1100 + 120 = 1220$ chaises. 980 vient d'une soustraction : c'est le miel qui est exporté, pas les chaises. 1150 compte une seule chaise par pot vendu."
+      },
+      "he": {
+        "prompt": "באותו מחיר עולמי (2.4 כיסאות לצנצנת), כמה כיסאות המשק צורך?",
+        "note": "המשק מייצר $50 \\cdot 8 + 50 \\cdot 5 = 650$ צנצנות ושומר 600. הוא מוכר 50 צנצנות תמורת $50 \\cdot 2.4 = 120$ כיסאות וצורך $1100 + 120 = 1220$ כיסאות. 980 מתקבל מחיסור: המשק מייצא דבש ולא כיסאות. 1150 מחשב כיסא אחד בלבד על כל צנצנת שנמכרת."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Quels travailleurs perdent à l'ouverture au commerce, par rapport à l'économie fermée ?",
+        "answer": "Les types A et C",
+        "traps": [
+          "Les types B et D",
+          "Les types A, C et D",
+          "Seulement le type C",
+          "Aucun type"
+        ],
+        "note": "En économie fermée, un pot vaut 2 chaises (le coût du type D). Avec le commerce, il en vaut 2,4. Les types A et C font des chaises et achètent leurs 3 pots plus cher : ils perdent. Les types B et D vendent du miel plus cher : ils gagnent. L'économie entière gagne (1220 chaises au lieu de 1200), mais pas chacun."
+      },
+      "he": {
+        "prompt": "אילו עובדים מפסידים מהפתיחה למסחר, בהשוואה למשק הסגור?",
+        "answer": "סוגים א' ו-ג'",
+        "traps": [
+          "סוגים ב' ו-ד'",
+          "סוגים א', ג' ו-ד'",
+          "רק סוג ג'",
+          "אף סוג"
+        ],
+        "note": "במשק הסגור צנצנת שווה 2 כיסאות (העלות של סוג ד'). במסחר היא שווה 2.4. סוגים א' ו-ג' מייצרים כיסאות וקונים את 3 הצנצנות שלהם ביוקר: הם מפסידים. סוגים ב' ו-ד' מוכרים דבש במחיר גבוה יותר: הם מרוויחים. המשק כולו מרוויח (1220 כיסאות במקום 1200), אבל לא כל אחד."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Le prix mondial du riz augmente un peu, celui des montres ne change pas. L'économie continue d'importer du riz. Que fait-elle, par rapport à avant ?",
+        "answer": "Elle produit plus de riz et consomme moins de riz",
+        "traps": [
+          "Elle produit plus de riz et consomme plus de riz",
+          "Elle produit moins de riz et consomme moins de riz",
+          "Elle produit plus de montres et consomme moins de montres",
+          "Elle produit moins de montres et consomme plus de montres"
+        ],
+        "note": "Le riz se vend plus cher : l'économie se déplace sur sa courbe vers plus de riz et moins de montres. Mais elle achète du riz au monde, et ce riz est plus cher : ses échanges deviennent moins avantageux. Elle consomme donc moins des deux biens, toujours à égalité."
+      },
+      "he": {
+        "prompt": "המחיר העולמי של האורז עולה במקצת ומחיר השעונים לא משתנה. המשק ממשיך לייבא אורז. מה הוא עושה בהשוואה למצב הקודם?",
+        "answer": "מייצר יותר אורז וצורך פחות אורז",
+        "traps": [
+          "מייצר יותר אורז וצורך יותר אורז",
+          "מייצר פחות אורז וצורך פחות אורז",
+          "מייצר יותר שעונים וצורך פחות שעונים",
+          "מייצר פחות שעונים וצורך יותר שעונים"
+        ],
+        "note": "האורז נמכר ביוקר: המשק זז על עקומת התמורה לעבר יותר אורז ופחות שעונים. אבל הוא קונה אורז מהעולם, והאורז הזה התייקר: תנאי המסחר שלו הורעו. לכן הוא צורך פחות משני המוצרים, עדיין בכמויות שוות."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Les prix mondiaux sont ceux du départ. Une invention permet de faire 20 % de montres en plus avec les mêmes ressources ; rien ne change pour le riz. Que se passe-t-il, par rapport à avant ?",
+        "answer": "Aucune autre réponse n'est juste",
+        "traps": [
+          "L'économie produit plus de riz",
+          "L'économie consomme moins de riz",
+          "L'économie importe moins de riz",
+          "L'économie exporte moins de montres"
+        ],
+        "note": "Faire du riz coûte maintenant plus de montres, au même prix mondial : l'économie produit moins de riz et plus de montres. Elle est plus riche et consomme plus des deux biens. Produire moins de riz et en consommer plus, c'est en importer plus, et exporter plus de montres pour le payer. Les quatre phrases sont donc fausses."
+      },
+      "he": {
+        "prompt": "המחירים העולמיים הם המחירים ההתחלתיים. המצאה מאפשרת לייצר 20% יותר שעונים באותם גורמי ייצור, ובאורז דבר לא משתנה. מה קורה בהשוואה למצב הקודם?",
+        "answer": "אף תשובה אחרת אינה נכונה",
+        "traps": [
+          "המשק מייצר יותר אורז",
+          "המשק צורך פחות אורז",
+          "המשק מייבא פחות אורז",
+          "המשק מייצא פחות שעונים"
+        ],
+        "note": "ייצור אורז עולה עכשיו יותר שעונים, והמחיר העולמי לא השתנה: המשק מייצר פחות אורז ויותר שעונים. הוא עשיר יותר וצורך יותר משני המוצרים. ייצור קטן יותר של אורז וצריכה גדולה יותר פירושם יבוא גדול יותר של אורז, ויצוא גדול יותר של שעונים כדי לשלם עליו. לכן ארבעת המשפטים שגויים."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "Quel est le salaire d'équilibre, en tonnes par an ?",
+        "answer": "70",
+        "traps": [
+          "65",
+          "80",
+          "85",
+          "30"
+        ],
+        "note": "On classe les productivités marginales : 130, 115, 100, 90, 85, 80, 70, 65… Chacune correspond à 50 places, une par serre. Les six premières occupent 300 ouvriers, et le 325e est donc sur la septième : 70, le 3e ouvrier d'une serre A. 30 est le salaire minimal que les ouvriers acceptent, pas celui du marché."
+      },
+      "he": {
+        "prompt": "מהו שכר שיווי המשקל, בטונות בשנה?",
+        "note": "מדרגים את התפוקות השוליות: 130, 115, 100, 90, 85, 80, 70, 65 וכן הלאה. לכל אחת מתאימים 50 מקומות עבודה, אחד בכל חממה. שש הראשונות מעסיקות 300 פועלים, ולכן הפועל ה-325 נמצא בשביעית: 70, הפועל השלישי בחממה א'. 30 הוא השכר הנמוך ביותר שהפועלים מוכנים לקבל, ולא שכר השוק."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "Quel est le profit du propriétaire d'une serre de type A, en tonnes par an ?",
+        "answer": "30",
+        "traps": [
+          "45",
+          "10",
+          "20",
+          "100"
+        ],
+        "note": "Au salaire de 70, il prend 2 ou 3 ouvriers, c'est pareil : $170 - 2 \\cdot 70 = 30$ et $240 - 3 \\cdot 70 = 30$. Avec 4 ouvriers il lui resterait 20. 100 vient d'un seul salaire retiré : $170 - 70$."
+      },
+      "he": {
+        "prompt": "מהו הרווח של בעל חממה מסוג א', בטונות בשנה?",
+        "note": "בשכר 70 הוא מעסיק 2 או 3 פועלים, וזה אותו הדבר: $170 - 2 \\cdot 70 = 30$ וגם $240 - 3 \\cdot 70 = 30$. עם 4 פועלים היו נשארים לו 20. 100 מתקבל כשמחסירים שכר אחד בלבד: $170 - 70$."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "L'État fixe un salaire minimum de 82 tonnes par an. Quel est maintenant le profit du propriétaire d'une serre de type B, en tonnes par an ?",
+        "answer": "102",
+        "traps": [
+          "8",
+          "150",
+          "99",
+          "85"
+        ],
+        "note": "Dans une serre B, les ouvriers ajoutent 130, 115, 100, 85 puis 65 : les 4 premiers rapportent au moins 82. Le profit est $430 - 4 \\cdot 82 = 102$. 150 est le profit avec l'ancien salaire de 70. 8 est le profit d'une serre A, qui ne garde qu'un ouvrier."
+      },
+      "he": {
+        "prompt": "המדינה קובעת שכר מינימום של 82 טון בשנה. מהו כעת הרווח של בעל חממה מסוג ב', בטונות בשנה?",
+        "note": "בחממה ב' הפועלים מוסיפים 130, 115, 100, 85 ואז 65: ארבעת הראשונים מוסיפים לפחות 82. הרווח הוא $430 - 4 \\cdot 82 = 102$. 150 הוא הרווח בשכר הקודם של 70. 8 הוא הרווח של חממה א', שנשאר בה פועל אחד בלבד."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "Avec ce salaire minimum de 82 tonnes, combien des 425 personnes sont dans une meilleure situation qu'avant ?",
+        "answer": "250",
+        "traps": [
+          "325",
+          "425",
+          "350",
+          "75"
+        ],
+        "note": "Une serre A garde 1 ouvrier et une serre B en garde 4 : $50 \\cdot 1 + 50 \\cdot 4 = 250$ ouvriers gagnent 82 au lieu de 70. Les $325 - 250 = 75$ autres perdent leur emploi. Les 100 propriétaires paient plus cher et leur profit baisse. 325 compte aussi les chômeurs."
+      },
+      "he": {
+        "prompt": "עם שכר המינימום הזה, 82 טון, כמה מתוך 425 האנשים נמצאים במצב טוב יותר מאשר קודם?",
+        "note": "בחממה א' נשאר פועל אחד ובחממה ב' נשארים 4: $50 \\cdot 1 + 50 \\cdot 4 = 250$ פועלים מקבלים 82 במקום 70. שאר $325 - 250 = 75$ הפועלים מאבדים את עבודתם. 100 בעלי החממות משלמים יותר והרווח שלהם יורד. 325 כולל בטעות גם את המובטלים."
+      }
+    },
+    {
+      "group": "d",
+      "fr": {
+        "prompt": "Un sac se vend 90 ₪. Combien de sacs toutes les entreprises offrent-elles ensemble par jour ?",
+        "answer": "6400",
+        "traps": [
+          "6660",
+          "5950",
+          "6470",
+          "4220"
+        ],
+        "note": "Un ouvrier de plus vaut son salaire s'il ajoute au moins $\\dfrac{360}{90} = 4$ sacs. Une entreprise A prend 8 ouvriers (75 sacs), une entreprise B en prend 9 (68 sacs). L'offre est $40 \\cdot 75 + 50 \\cdot 68 = 6400$. 6660 est la production maximale, avec 10 ouvriers partout : les derniers coûtent plus qu'ils ne rapportent."
+      },
+      "he": {
+        "prompt": "תיק נמכר ב-90 ₪. כמה תיקים מציעות כל הפירמות יחד ביום?",
+        "note": "כדאי להוסיף פועל אם הוא מוסיף לפחות $\\dfrac{360}{90} = 4$ תיקים. פירמה א' מעסיקה 8 פועלים (75 תיקים) ופירמה ב' מעסיקה 9 (68 תיקים). ההיצע הוא $40 \\cdot 75 + 50 \\cdot 68 = 6400$. 6660 היא התפוקה המרבית, עם 10 פועלים בכל פירמה: האחרונים עולים יותר ממה שהם מכניסים."
+      }
+    },
+    {
+      "group": "d",
+      "fr": {
+        "prompt": "Au prix de 90 ₪ par sac, quel est le profit total d'une entreprise de type A, en ₪ par jour ?",
+        "answer": "3070",
+        "traps": [
+          "3870",
+          "5950",
+          "2980",
+          "2080"
+        ],
+        "note": "Avec 8 ouvriers : $75 \\cdot 90 - 8 \\cdot 360 - 800 = 6750 - 2880 - 800 = 3070$. 3870 oublie le coût fixe et 5950 oublie les salaires. 2980 est le profit avec un ouvrier de plus ou de moins. 2080 est le profit d'une entreprise B."
+      },
+      "he": {
+        "prompt": "במחיר של 90 ₪ לתיק, מהו הרווח הכולל של פירמה מסוג א', בשקלים ליום?",
+        "note": "עם 8 פועלים: $75 \\cdot 90 - 8 \\cdot 360 - 800 = 6750 - 2880 - 800 = 3070$. 3870 שוכח את העלות הקבועה ו-5950 שוכח את השכר. 2980 הוא הרווח עם פועל אחד יותר או פחות. 2080 הוא הרווח של פירמה ב'."
+      }
+    },
+    {
+      "group": "d",
+      "fr": {
+        "prompt": "Le prix d'un sac tombe à 40 ₪. Combien de sacs toutes les entreprises offrent-elles ensemble par jour, à court terme ?",
+        "answer": "2520",
+        "traps": [
+          "4620",
+          "0",
+          "2100",
+          "3000"
+        ],
+        "note": "Un ouvrier coûte maintenant $\\dfrac{360}{40} = 9$ sacs. Entreprise B : la productivité moyenne (תפוקה ממוצעת) ne dépasse jamais 8,4 sacs, donc même les salaires ne sont pas couverts et elle ferme. Entreprise A : 6 ouvriers font 63 sacs, soit 10,5 en moyenne, et elle produit : $40 \\cdot 63 = 2520$. Elle perd $800 - 360 = 440$ ₪ par jour, mais en fermant elle perdrait les 800 ₪ du coût fixe."
+      },
+      "he": {
+        "prompt": "מחיר התיק יורד ל-40 ₪. כמה תיקים מציעות כל הפירמות יחד ביום, בטווח הקצר?",
+        "note": "פועל עולה כעת $\\dfrac{360}{40} = 9$ תיקים. בפירמה ב' התפוקה הממוצעת אף פעם לא עולה על 8.4 תיקים, ולכן אפילו השכר אינו מכוסה והיא נסגרת. בפירמה א' 6 פועלים מייצרים 63 תיקים, כלומר 10.5 בממוצע, והיא מייצרת: $40 \\cdot 63 = 2520$. היא מפסידה $800 - 360 = 440$ ₪ ליום, אבל אם תיסגר תפסיד את כל 800 ₪ של העלות הקבועה."
+      }
+    },
+    {
+      "group": "e",
+      "fr": {
+        "prompt": "Quelle est l'élasticité-prix (גמישות) de la demande totale au prix de 90 ₪, avec son signe ?",
+        "answer": "$-3$",
+        "traps": [
+          "$-4{,}5$",
+          "$-5{,}4$",
+          "$-1$",
+          "$-0{,}33$"
+        ],
+        "note": "Au-dessus de 80 ₪, le second groupe n'achète plus rien. La demande totale est donc $X = 120 - 90 = 30$, et elle baisse de 1 quand le prix monte de 1 ₪. L'élasticité est $-1 \\cdot \\dfrac{90}{30} = -3$. $-5{,}4$ vient des deux formules additionnées, comme si le second groupe pouvait acheter $-5$ entrées."
+      },
+      "he": {
+        "prompt": "מהי גמישות הביקוש המצרפי ביחס למחיר כאשר המחיר הוא 90 ₪, כולל הסימן?",
+        "answer": "$-3$",
+        "traps": [
+          "$-4.5$",
+          "$-5.4$",
+          "$-1$",
+          "$-0.33$"
+        ],
+        "note": "מעל 80 ₪ הקבוצה השנייה אינה קונה דבר. לכן הביקוש המצרפי הוא $X = 120 - 90 = 30$, והוא יורד ב-1 כשהמחיר עולה ב-1 ₪. הגמישות היא $-1 \\cdot \\dfrac{90}{30} = -3$. $-5.4$ מתקבל מחיבור שתי הנוסחאות, כאילו הקבוצה השנייה יכולה לקנות $-5$ כניסות."
+      }
+    },
+    {
+      "group": "e",
+      "fr": {
+        "prompt": "Et quelle est l'élasticité de la demande totale au prix de 40 ₪ ?",
+        "answer": "$-0{,}6$",
+        "traps": [
+          "$-0{,}5$",
+          "$-0{,}4$",
+          "$-1$",
+          "$-1{,}67$"
+        ],
+        "note": "Les deux groupes achètent : $X = 80 + 20 = 100$. Quand le prix monte de 1 ₪, la quantité baisse de $1 + 0{,}5 = 1{,}5$. L'élasticité est $-1{,}5 \\cdot \\dfrac{40}{100} = -0{,}6$. $-0{,}5$ est celle du premier groupe seul et $-1$ celle du second."
+      },
+      "he": {
+        "prompt": "ומהי גמישות הביקוש המצרפי כאשר המחיר הוא 40 ₪?",
+        "answer": "$-0.6$",
+        "traps": [
+          "$-0.5$",
+          "$-0.4$",
+          "$-1$",
+          "$-1.67$"
+        ],
+        "note": "שתי הקבוצות קונות: $X = 80 + 20 = 100$. כשהמחיר עולה ב-1 ₪ הכמות יורדת ב-$1 + 0.5 = 1.5$. הגמישות היא $-1.5 \\cdot \\dfrac{40}{100} = -0.6$. $-0.5$ היא הגמישות של הקבוצה הראשונה לבדה ו-$-1$ היא של השנייה."
+      }
+    },
+    {
+      "group": "f",
+      "fr": {
+        "prompt": "Sans intervention de l'État, quel est le prix d'équilibre, en ₪ ?",
+        "answer": "60",
+        "traps": [
+          "90",
+          "40",
+          "72",
+          "50"
+        ],
+        "note": "On égalise : $150 - P = 2P - 30$, donc $3P = 180$ et $P = 60$. 90 est la quantité d'équilibre. 72 ajoute la gêne des voisins, mais ni les acheteurs ni les vendeurs n'en tiennent compte."
+      },
+      "he": {
+        "prompt": "ללא התערבות של המדינה, מהו מחיר שיווי המשקל, בשקלים?",
+        "note": "משווים: $150 - P = 2P - 30$, ולכן $3P = 180$ ומכאן $P = 60$. 90 היא הכמות בשיווי משקל. 72 מוסיף את הנזק לשכנים, אבל לא הקונים ולא המוכרים מתחשבים בו."
+      }
+    },
+    {
+      "group": "f",
+      "fr": {
+        "prompt": "Toujours sans intervention, quel est le bien-être social total (רווחה חברתית), en ₪ ?",
+        "answer": "4995",
+        "traps": [
+          "6075",
+          "7155",
+          "4050",
+          "2970"
+        ],
+        "note": "Surplus des consommateurs : $\\dfrac{90 \\cdot 90}{2} = 4050$. Surplus des producteurs (l'offre part de 15 ₪) : $\\dfrac{45 \\cdot 90}{2} = 2025$. Gêne des voisins : $12 \\cdot 90 = 1080$, à retirer. Total : $4050 + 2025 - 1080 = 4995$. 6075 oublie les voisins et 7155 ajoute la gêne au lieu de la retirer."
+      },
+      "he": {
+        "prompt": "עדיין ללא התערבות, מהי הרווחה החברתית הכוללת, בשקלים?",
+        "note": "עודף הצרכן: $\\dfrac{90 \\cdot 90}{2} = 4050$. עודף היצרן (ההיצע מתחיל ב-15 ₪): $\\dfrac{45 \\cdot 90}{2} = 2025$. הנזק לשכנים: $12 \\cdot 90 = 1080$, ויש להחסיר אותו. סך הכול: $4050 + 2025 - 1080 = 4995$. 6075 שוכח את השכנים ו-7155 מוסיף את הנזק במקום להחסיר אותו."
+      }
+    },
+    {
+      "group": "f",
+      "fr": {
+        "prompt": "L'État fait payer aux vendeurs une taxe de 15 ₪ par boîte. Combien de boîtes sont vendues ?",
+        "answer": "80",
+        "traps": [
+          "90",
+          "75",
+          "70",
+          "55"
+        ],
+        "note": "Les vendeurs gardent $P - 15$ : $150 - P = 2(P - 15) - 30$, donc $3P = 210$ et $P = 70$. On vend $150 - 70 = 80$ boîtes. 70 et 55 sont les prix : celui que paie l'acheteur et celui que garde le vendeur. 75 fait porter toute la taxe aux acheteurs."
+      },
+      "he": {
+        "prompt": "המדינה מטילה על המוכרים מס של 15 ₪ לקופסה. כמה קופסאות נמכרות?",
+        "note": "למוכרים נשאר $P - 15$, ולכן $150 - P = 2(P - 15) - 30$. מכאן מקבלים $3P = 210$ ומחיר של $P = 70$. נמכרות $150 - 70 = 80$ קופסאות. 70 ו-55 הם מחירים: מה שהקונה משלם ומה שנשאר למוכר. 75 מתקבל אם מטילים את כל המס על הקונים."
+      }
+    },
+    {
+      "group": "f",
+      "fr": {
+        "prompt": "Avec cette taxe de 15 ₪, quel est le bien-être social total, en ₪, recette de la taxe comprise ?",
+        "answer": "5040",
+        "traps": [
+          "6000",
+          "3840",
+          "4800",
+          "4995"
+        ],
+        "note": "Consommateurs : $\\dfrac{80 \\cdot 80}{2} = 3200$. Producteurs : $\\dfrac{40 \\cdot 80}{2} = 1600$. Taxe : $15 \\cdot 80 = 1200$. Gêne : $12 \\cdot 80 = 960$. Total : $3200 + 1600 + 1200 - 960 = 5040$. 6000 oublie la gêne et 3840 oublie la recette de la taxe, qui reste pourtant dans la société."
+      },
+      "he": {
+        "prompt": "עם המס הזה, 15 ₪ לקופסה, מהי הרווחה החברתית הכוללת, בשקלים, כולל תקבולי המס?",
+        "note": "צרכנים: $\\dfrac{80 \\cdot 80}{2} = 3200$. יצרנים: $\\dfrac{40 \\cdot 80}{2} = 1600$. הכנסות ממס: $15 \\cdot 80 = 1200$. נזק: $12 \\cdot 80 = 960$. סך הכול: $3200 + 1600 + 1200 - 960 = 5040$. 6000 שוכח את הנזק ו-3840 שוכח את ההכנסות ממס, שנשארות בחברה."
+      }
+    }
+  ]
+}

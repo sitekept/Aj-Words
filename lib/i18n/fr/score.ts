@@ -44,6 +44,9 @@ export const score = {
   /** Low score, after the phrase: next step when there are missed words (mock exam). */
   nudgeMistakesMock:
     "Repasse les mots à revoir plus bas, puis retente un examen avec «\u00a0Recommencer\u00a0».",
+  /** Low score, next step after a course's exam. */
+  nudgeMistakesCourseExam:
+    "Lis la correction de tes erreurs plus bas, puis refais l’examen avec «\u00a0Recommencer\u00a0».",
   /** Low score, next step when there are missed words. */
   nudgeMistakes:
     "Repasse les mots à revoir plus bas, puis relance une série avec «\u00a0Recommencer\u00a0».",
@@ -58,6 +61,9 @@ export const score = {
     `${correct} bonne${correct > 1 ? "s" : ""} réponse${correct > 1 ? "s" : ""} sur ${total}`,
   /** Count of words to review. */
   wordsToReview: (count: number) => `${count} ${count <= 1 ? "mot à revoir" : "mots à revoir"}`,
+  /** The same after a course's exam. */
+  questionsToReview: (count: number) =>
+    `${count} ${count <= 1 ? "question à revoir" : "questions à revoir"}`,
   /** Under the heading, with unanswered questions and some answers given. */
   noMistake: "Aucune erreur",
   /** Under the heading, with unanswered questions and no answer given. */
@@ -90,6 +96,13 @@ export const score = {
   detailHeading: "Détail des réponses",
   attemptCorrect: "Correct",
   attemptWrong: "Erreur",
+  /** A course's exam: its correction, question by question. */
+  courseExam: {
+    title: "Correction",
+    question: (number: number) => `Question ${number}`,
+    explanation: "Explication",
+    unanswered: "Non répondue"
+  },
   yourAnswer: "Ta réponse",
   rightAnswer: "Bonne réponse",
   /** Before the prompt, in the correction line: « Correction : X = Y ». */

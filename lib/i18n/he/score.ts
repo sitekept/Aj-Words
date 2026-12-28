@@ -31,6 +31,8 @@ export const score = {
   rewardOther: "כל הכבוד, יש התקדמות!",
   nudgeMistakesMock:
     "עברו על המונחים לחזרה שלמטה, ואז נסו סימולציה נוספת עם \"התחלה מחדש\".",
+  nudgeMistakesCourseExam:
+    "עברו על פתרון השאלות שטעיתם בהן למטה, ואז נסו שוב עם \"התחלה מחדש\".",
   nudgeMistakes:
     "עברו על המונחים לחזרה שלמטה, ואז התחילו סבב חדש עם \"התחלה מחדש\".",
   nudgeUnansweredMock:
@@ -44,6 +46,8 @@ export const score = {
       : `${correct} תשובות נכונות מתוך ${total}`,
   wordsToReview: (count: number) =>
     count === 1 ? "מונח אחד לחזרה" : `${count} מונחים לחזרה`,
+  questionsToReview: (count: number) =>
+    count === 1 ? "שאלה אחת לחזרה" : `${count} שאלות לחזרה`,
   noMistake: "אין טעויות",
   noAnswerGiven: "לא ניתנה אף תשובה",
   allCorrect: "הכול נכון",
@@ -76,6 +80,12 @@ export const score = {
   /** The verdict chip of one answer in « פירוט התשובות ». */
   attemptCorrect: "נכון",
   attemptWrong: "טעות",
+  courseExam: {
+    title: "פתרון",
+    question: (number: number) => `שאלה ${number}`,
+    explanation: "הסבר",
+    unanswered: "ללא תשובה"
+  },
   yourAnswer: "התשובה שלכם",
   rightAnswer: "תשובה נכונה",
   /** Before the pair, in the correction line: « תיקון: X = Y ». */

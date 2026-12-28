@@ -62,6 +62,8 @@ export const quiz = {
   retryBadge: "לחזרה — ניסיון נוסף",
   listen: (prompt: string) => `השמעת "${prompt}"`,
   optionsLabel: "אפשרויות התשובה",
+  contextLabel: "נתוני השאלה",
+  earlierQuestions: "השאלות שלפני השאלה הזאת",
   answerField: "התשובה שלכם",
 
   verdict: {
@@ -93,6 +95,7 @@ export const quiz = {
   actions: {
     dontKnow: "אין לי מושג",
     validate: "בדיקה",
+    skip: "דילוג",
     iWasRight: "צדקתי",
     next: "הבא",
     finish: "סיום"

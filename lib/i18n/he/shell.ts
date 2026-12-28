@@ -72,6 +72,9 @@ export const shell = {
       `<1>${questions === 1 ? "שאלה אחת" : `${questions} שאלות`}</1> · <2>${duration}</2>`,
     asOnTheDay:
       "כמו ביום המבחן: תשובה אחת לכל שאלה, אין חזרה לשאלות קודמות, ובדיקת התשובות בסוף.",
+    courseExam:
+      "כמו ביום המבחן: תשובה אחת לכל שאלה, ופתרון מוסבר בסוף. שאלה שמדלגים עליה חוזרת בסוף. כדאי להכין דף ומחשבון.",
+    courseSource: "נכתבה לפי מבחן קודם בקורס, עם מספרים אחרים. זה לא המבחן הרשמי.",
     /** The part labels are already Hebrew: no lowercasing. */
     parts: (
       parts: ReadonlyArray<{ label: string; count: number; duration: string }>

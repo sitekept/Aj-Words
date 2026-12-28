@@ -20,6 +20,7 @@ import { LanguagePicker } from "@/components/LanguagePicker";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { ListDetail } from "@/components/ListDetail";
 import { ListFormModal } from "@/components/ListFormModal";
+import { ExamCorrection } from "@/components/ExamCorrection";
 import { LIBRARY_HEADING_ID, ListLibrary, type MockExamCard } from "@/components/ListLibrary";
 import { QuizRunner, type QuizOutcome } from "@/components/QuizRunner";
 import { ScoreScreen } from "@/components/ScoreScreen";
@@ -34,6 +35,7 @@ import { useUsageTracking } from "@/lib/useUsageTracking";
 import { usageListId, type UsageExercise, type UsageFormat } from "@/lib/usage-events";
 import { APP_BUILD_LABEL, buildFeedbackUrl } from "@/lib/app-version";
 import {
+  PERSONAL_LIBRARY,
   libraryChoiceOf,
   readExamChoice,
   writeExamChoice,
@@ -52,11 +54,14 @@ import {
   writeLocale,
   type Locale
 } from "@/lib/locale";
-import { examLabel, isExamId, type ExamId } from "@/lib/exams";
+import { isExamId, type ExamId } from "@/lib/exams";
+import { buildCourseExam, type CourseExam } from "@/lib/course-exams";
+import { courseExamPapers } from "@/lib/course-exam-papers";
 import {
   MOCK_EXAM_RUNS,
   buildMockExam,
   formatExamDuration,
+  type MockExam,
   type MockExamRun
 } from "@/lib/mock-exams";
 import {
@@ -263,6 +268,13 @@ const exerciseOf = (list: WordList, format: UsageFormat): UsageExercise => ({
   listId: usageListId(list.id, isPublicListId(list.id))
 });
 
+/** The mock exam being taken: an exam's (lib/mock-exams.ts) or a course's. */
+type MockRun = { exam: ExamId; run: MockExamRun } | { courseExam: string };
+type RunnableMock = MockExam | CourseExam;
+
+const mockFamily = (mock: RunnableMock): LibraryChoice =>
+  "run" in mock ? mock.exam : PERSONAL_LIBRARY;
+
 export function VocabularyApp() {
   // The app's language (lib/locale.ts): resolved after mount, null while the
   // language screen must ask. `localeReady` tells « not read yet » (the
@@ -329,10 +341,9 @@ export function VocabularyApp() {
   );
   // A mock exam (« Examen blanc », « Examen complet ») being taken, and the one
   // whose rules are shown before it starts.
-  const [mockRun, setMockRun] = useState<{ exam: ExamId; run: MockExamRun } | null>(
-    null
-  );
-  const [mockToConfirm, setMockToConfirm] = useState<MockExamRun | null>(null);
+  const [mockRun, setMockRun] = useState<MockRun | null>(null);
+  /** The id of the mock exam, or of the course's exam, about to start. */
+  const [mockToConfirm, setMockToConfirm] = useState<string | null>(null);
   const [mockResults, setMockResults] = useState<Record<string, MockExamResult>>({});
   // « Système » until the student forces light or dark (topbar button).
   const [themePreference, setThemePreference] = useState<ThemePreference>("system");
@@ -408,15 +419,31 @@ export function VocabularyApp() {
   // A mock exam of an exam the language does not show is dropped (effect
   // below), like a hidden list.
   const mockHidden =
-    Boolean(mockRun) && !bundledLists.some((list) => list.exam === mockRun?.exam);
+    mockRun !== null &&
+    "exam" in mockRun &&
+    !bundledLists.some((list) => list.exam === mockRun.exam);
   // Built from the lists as they are now, so a run always sees the latest
   // progress; each answer is written back to the card's own list.
-  const activeMock = useMemo(
+  // A course's exams (lib/course-exams.ts) sit in the block of its lists, so
+  // they exist where one of these lists is shown.
+  const courseExams = useMemo(
     () =>
-      mockRun
-        ? buildMockExam(mockRun.exam, bundledLists, mockRun.run, messages)
-        : null,
-    [mockRun, bundledLists, messages]
+      courseExamPapers.flatMap((paper) => {
+        const list = bundledLists.find((entry) => entry.id.startsWith(paper.listPrefix));
+        return list
+          ? [buildCourseExam(paper, textLocale, list.course ?? paper.title[textLocale])]
+          : [];
+      }),
+    [bundledLists, textLocale]
+  );
+  const activeMock = useMemo<RunnableMock | null>(
+    () =>
+      !mockRun
+        ? null
+        : "exam" in mockRun
+          ? buildMockExam(mockRun.exam, bundledLists, mockRun.run, messages)
+          : courseExams.find((exam) => exam.id === mockRun.courseExam) ?? null,
+    [mockRun, bundledLists, courseExams, messages]
   );
   const examMocks = useMemo(
     () =>
@@ -428,11 +455,11 @@ export function VocabularyApp() {
         : [],
     [examId, bundledLists, messages]
   );
-  const mockCards: MockExamCard[] = examMocks.map((mock) => {
+  const toMockCard = (mock: RunnableMock): MockExamCard => {
     const session = readQuizSession(mock.id, "exam");
     return {
       id: mock.id,
-      run: mock.run,
+      full: "run" in mock && mock.run === "complet",
       title: mock.title,
       questionCount: mock.list.items.length,
       duration: formatExamDuration(mock.totalSeconds, messages),
@@ -442,11 +469,16 @@ export function VocabularyApp() {
       paused: session?.pausedRemaining !== undefined,
       lastResult: mockResults[mock.id] ?? null
     };
-  });
-  const confirmingMock =
-    mockToConfirm && examMocks.find((mock) => mock.run === mockToConfirm);
-  const confirmingCard =
-    confirmingMock && mockCards.find((card) => card.id === confirmingMock.id);
+  };
+  const mockCards = examMocks.map(toMockCard);
+  const courseExamCards = courseExams.map((exam) => ({
+    ...toMockCard(exam),
+    listPrefix: exam.listPrefix
+  }));
+  const findMock = (id: string | null): RunnableMock | undefined =>
+    [...examMocks, ...courseExams].find((mock) => mock.id === id);
+  const confirmingMock = findMock(mockToConfirm);
+  const confirmingCard = confirmingMock && toMockCard(confirmingMock);
 
   useEffect(() => {
     if (!store.hydrated || uiHydrated) {
@@ -872,27 +904,30 @@ export function VocabularyApp() {
     usage.startExercise(exerciseOf(selectedList, mode), Boolean(session));
   };
 
-  const startMock = (run: MockExamRun) => {
-    const mock = examMocks.find((candidate) => candidate.run === run);
-    if (!examId || !mock) {
+  const startMock = (id: string) => {
+    const mock = findMock(id);
+    if (!mock) {
       return;
     }
     setMockToConfirm(null);
     setSelectedListId(null);
     writePreferredListId(null);
-    setMockRun({ exam: examId, run });
+    setMockRun("run" in mock ? { exam: mock.exam, run: mock.run } : { courseExam: mock.id });
     const session = readQuizSession(mock.id, "exam");
     setQuizInitialSession(session);
     setScoreCelebration({
       celebrate: false,
-      masteredAtStart: session ? null : masteredIds(mock.list)
+      masteredAtStart: session || !("run" in mock) ? null : masteredIds(mock.list)
     });
     setQuizMode("exam");
     setQuizAttempts([]);
     setQuizOutcome({ unanswered: 0, timedOut: false });
     setView("quiz");
     window.scrollTo({ top: 0 });
-    usage.startExercise({ format: "mock", family: examId, listId: mock.id }, Boolean(session));
+    usage.startExercise(
+      { format: "mock", family: mockFamily(mock), listId: mock.id },
+      Boolean(session)
+    );
   };
 
   const startFlashcards = (list: WordList) => {
@@ -1105,6 +1140,7 @@ export function VocabularyApp() {
               onEdit={(list) => setListFormState({ mode: "edit", list })}
               onSelect={openList}
               mockExams={mockCards}
+              courseExams={courseExamCards}
               onStartMock={setMockToConfirm}
             />
             {/* Deliberately in the library panel rather than the welcome panel:
@@ -1263,13 +1299,20 @@ export function VocabularyApp() {
                 examPlan={{
                   title: activeMock.title,
                   sections: activeMock.sections,
-                  ordered: activeMock.ordered
+                  ordered: "run" in activeMock ? activeMock.ordered : true,
+                  ...("contexts" in activeMock
+                    ? { course: { contexts: activeMock.contexts } }
+                    : {})
                 }}
                 initialSession={quizInitialSession}
                 list={activeMock.list}
                 mode="exam"
                 onAttemptFinalized={(attempt) => {
-                  const sourceListId = activeMock.sourceListIds.get(attempt.itemId);
+                  // A course's exam has no list to record on.
+                  const sourceListId =
+                    "sourceListIds" in activeMock
+                      ? activeMock.sourceListIds.get(attempt.itemId)
+                      : undefined;
                   if (sourceListId) {
                     store.recordQuizProgress(sourceListId, [attempt]);
                   }
@@ -1302,9 +1345,14 @@ export function VocabularyApp() {
             {activeMock && view === "score" ? (
               <ScoreScreen
                 mockTitle={messages.shell.mockScoreTitle(
-                  examLabel(activeMock.exam, messages),
+                  activeMock.list.title,
                   activeMock.title
                 )}
+                correction={
+                  "contexts" in activeMock ? (
+                    <ExamCorrection exam={activeMock} attempts={quizAttempts} />
+                  ) : undefined
+                }
                 list={activeMock.list}
                 mode="exam"
                 attempts={quizAttempts}
@@ -1321,11 +1369,12 @@ export function VocabularyApp() {
                   setQuizInitialSession(null);
                   setScoreCelebration({
                     celebrate: false,
-                    masteredAtStart: masteredIds(activeMock.list)
+                    masteredAtStart:
+                      "run" in activeMock ? masteredIds(activeMock.list) : null
                   });
                   setView("quiz");
                   usage.startExercise(
-                    { format: "mock", family: activeMock.exam, listId: activeMock.id },
+                    { format: "mock", family: mockFamily(activeMock), listId: activeMock.id },
                     false
                   );
                 }}
@@ -1389,7 +1438,7 @@ export function VocabularyApp() {
           confirmingMock
             ? messages.shell.mockRules.title(
                 confirmingMock.title,
-                examLabel(confirmingMock.exam, messages)
+                confirmingMock.list.title
               )
             : ""
         }
@@ -1422,7 +1471,11 @@ export function VocabularyApp() {
               />
             </p>
             <ul>
-              <li>{messages.shell.mockRules.asOnTheDay}</li>
+              <li>
+                {"run" in confirmingMock
+                  ? messages.shell.mockRules.asOnTheDay
+                  : messages.shell.mockRules.courseExam}
+              </li>
               {confirmingMock.sections.length > 1 ? (
                 <li>
                   {messages.shell.mockRules.parts(
@@ -1436,7 +1489,9 @@ export function VocabularyApp() {
               ) : null}
               <li>{messages.shell.mockRules.unanswered}</li>
               <li>{messages.shell.mockRules.pauseOrStop}</li>
-              {confirmingMock.run === "complet" ? (
+              {!("run" in confirmingMock) ? (
+                <li>{messages.shell.mockRules.courseSource}</li>
+              ) : confirmingMock.run === "complet" ? (
                 <li>{messages.shell.mockRules.fullExam}</li>
               ) : (
                 <li>{messages.shell.mockRules.officialFormat}</li>

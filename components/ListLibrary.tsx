@@ -25,7 +25,6 @@ import { useCardDir } from "@/lib/useCardDir";
 import type { Messages } from "@/lib/i18n";
 import type { Locale } from "@/lib/locale";
 import { getProgress } from "@/lib/vocabulary-storage";
-import type { MockExamRun } from "@/lib/mock-exams";
 import type { MockExamResult } from "@/lib/mock-exam-results";
 import type { WordList } from "@/types/vocabulary";
 
@@ -54,13 +53,17 @@ interface ListLibraryProps {
   onChangeLanguage?: () => void;
   /** The chosen exam's mock exams (lib/mock-exams.ts), shown first. */
   mockExams?: MockExamCard[];
-  onStartMock?: (run: MockExamRun) => void;
+  /** The exams of a course (lib/course-exams.ts), shown inside its block. */
+  courseExams?: CourseExamCard[];
+  /** `id`: the card's (a mock exam's or a course exam's). */
+  onStartMock?: (id: string) => void;
 }
 
 /** What a mock exam's card shows (built by VocabularyApp). */
 export interface MockExamCard {
   id: string;
-  run: MockExamRun;
+  /** « Examen complet » gets its own look. */
+  full?: boolean;
   title: string;
   questionCount: number;
   duration: string;
@@ -69,6 +72,11 @@ export interface MockExamCard {
   /** Paused with « Pause » or « Retour », or waiting for its next part. */
   paused: boolean;
   lastResult: MockExamResult | null;
+}
+
+/** A course exam's card, and the lists whose course block it belongs to. */
+export interface CourseExamCard extends MockExamCard {
+  listPrefix: string;
 }
 
 /** Focus target after an exam is chosen (VocabularyApp). */
@@ -192,6 +200,7 @@ export function ListLibrary({
   onChangeExam,
   onChangeLanguage,
   mockExams = [],
+  courseExams = [],
   onStartMock
 }: ListLibraryProps) {
   const messages = useMessages();
@@ -382,29 +391,7 @@ export function ListLibrary({
           </p>
           <div className="mock-grid">
             {mockExams.map((mock) => (
-              <button
-                type="button"
-                key={mock.id}
-                className={cx("mock-card", mock.run === "complet" && "mock-card-full")}
-                onClick={() => onStartMock(mock.run)}
-              >
-                <span className="mock-card-icon" aria-hidden="true">
-                  <Timer size={18} />
-                </span>
-                <span className="mock-card-title">{mock.title}</span>
-                <span className="mock-card-meta">
-                  {t.mock.meta(mock.questionCount, mock.duration)}
-                </span>
-                {mock.inProgress ? (
-                  <span className="mock-card-status mock-card-status-live">
-                    {mock.paused ? t.mock.paused : t.mock.live}
-                  </span>
-                ) : mock.lastResult ? (
-                  <span className="mock-card-status">
-                    {t.mock.last(mock.lastResult.correct, mock.lastResult.total)}
-                  </span>
-                ) : null}
-              </button>
+              <MockCard key={mock.id} mock={mock} onStart={onStartMock} />
             ))}
           </div>
         </section>
@@ -419,6 +406,11 @@ export function ListLibrary({
                 {group.courses.map((course) => {
                   const courseHeadingId = `library-${key}-${course.key}`;
                   const open = isCourseOpen(course.title);
+                  const exams = onStartMock
+                    ? courseExams.filter((exam) =>
+                        course.lists.some((list) => list.id.startsWith(exam.listPrefix))
+                      )
+                    : [];
                   const due = course.lists.reduce(
                     (sum, list) => sum + countToReview(list.items, now),
                     0
@@ -447,6 +439,7 @@ export function ListLibrary({
                           </span>{" "}
                           <span className="library-course-count">
                             {t.courseCount(course.lists.length)}
+                            {exams.length ? ` · ${t.courseExams.count(exams.length)}` : null}
                           </span>{" "}
                           {due > 0 ? (
                             <span className="due-badge">{t.card.due(due)}</span>
@@ -458,6 +451,27 @@ export function ListLibrary({
                           />
                         </button>
                       </h4>
+                      {open && exams.length && onStartMock ? (
+                        <details className="course-exams">
+                          <summary>
+                            <Timer size={18} aria-hidden="true" />
+                            <span>{t.courseExams.title(exams.length)}</span>
+                            <ChevronDown
+                              size={20}
+                              className="course-exams-chevron"
+                              aria-hidden="true"
+                            />
+                          </summary>
+                          <p className="library-section-description">
+                            {t.courseExams.description}
+                          </p>
+                          <div className="mock-grid">
+                            {exams.map((exam) => (
+                              <MockCard key={exam.id} mock={exam} onStart={onStartMock} />
+                            ))}
+                          </div>
+                        </details>
+                      ) : null}
                       {open ? (
                         <div className="list-grid">{course.lists.map(renderCard)}</div>
                       ) : null}
@@ -514,6 +528,39 @@ export function ListLibrary({
         </div>
       )}
     </section>
+  );
+}
+
+function MockCard({
+  mock,
+  onStart
+}: {
+  mock: MockExamCard;
+  onStart: (id: string) => void;
+}) {
+  const t = useMessages().library;
+
+  return (
+    <button
+      type="button"
+      className={cx("mock-card", mock.full && "mock-card-full")}
+      onClick={() => onStart(mock.id)}
+    >
+      <span className="mock-card-icon" aria-hidden="true">
+        <Timer size={18} />
+      </span>
+      <span className="mock-card-title">{mock.title}</span>
+      <span className="mock-card-meta">{t.mock.meta(mock.questionCount, mock.duration)}</span>
+      {mock.inProgress ? (
+        <span className="mock-card-status mock-card-status-live">
+          {mock.paused ? t.mock.paused : t.mock.live}
+        </span>
+      ) : mock.lastResult ? (
+        <span className="mock-card-status">
+          {t.mock.last(mock.lastResult.correct, mock.lastResult.total)}
+        </span>
+      ) : null}
+    </button>
   );
 }
 

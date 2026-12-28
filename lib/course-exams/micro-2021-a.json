@@ -1,0 +1,510 @@
+{
+  "id": "micro-2021-a",
+  "listPrefix": "perso-micro-",
+  "minutes": 120,
+  "title": {
+    "fr": "D'après 2021 — moed\u00a0A",
+    "he": "לפי 2021 — מועד\u00a0א'"
+  },
+  "groups": [
+    {
+      "id": "cahiers",
+      "fr": [
+        "Une économie fabrique des cahiers et des stylos. Sa frontière des possibilités de production (עקומת תמורה) est lisse et concave. Les habitants veulent un stylo pour chaque cahier, et le plus possible des deux.",
+        "Au départ, l'économie fabrique les deux biens, dont 60 cahiers par jour. Puis une nouvelle machine arrive : quels que soient les moyens employés aux cahiers, ils en donnent trois fois plus qu'avant. Rien ne change pour les stylos."
+      ],
+      "he": [
+        "משק מייצר מחברות ועטים. עקומת התמורה שלו חלקה וקעורה. התושבים רוצים עט אחד לכל מחברת, וכמה שיותר משני המוצרים.",
+        "בתחילה המשק מייצר את שני המוצרים, ובהם 60 מחברות ביום. לאחר מכן מגיעה מכונה חדשה: כל כמות של תשומות שמוקצית למחברות מייצרת פי שלושה מחברות מבעבר. דבר לא השתנה בייצור העטים."
+      ]
+    },
+    {
+      "id": "deux-pays",
+      "fr": [
+        "Le Nord et le Sud fabriquent chacun du fromage et du jus, sans commercer entre eux. Au Nord, un kilo de fromage s'échange contre 5 litres de jus ; au Sud, contre 2 litres.",
+        "Chaque producteur ne sait fabriquer qu'un seul bien et garde ce métier après l'ouverture. Tous les habitants consomment un litre de jus par kilo de fromage.",
+        "Les deux pays ouvrent leurs frontières l'un à l'autre, et le transport est gratuit. Le nouveau prix, commun aux deux pays, se situe entre les deux anciens prix et diffère de chacun d'eux."
+      ],
+      "he": [
+        "הצפון והדרום מייצרים כל אחד גבינה ומיץ, ואינם סוחרים זה עם זה. בצפון מחליפים קילו גבינה תמורת 5 ליטר מיץ, ובדרום תמורת 2 ליטר מיץ.",
+        "כל יצרן יודע לייצר רק מוצר אחד, וימשיך לייצר אותו גם אחרי הפתיחה למסחר. כל התושבים צורכים ליטר מיץ אחד על כל קילו גבינה.",
+        "שתי המדינות נפתחות למסחר זו עם זו, ואין הוצאות הובלה. המחיר החדש, המשותף לשתי המדינות, נמצא בין שני המחירים הקודמים ושונה מכל אחד מהם."
+      ]
+    },
+    {
+      "id": "lentilles",
+      "fr": [
+        "Un petit pays ouvert au commerce produit une partie des lentilles qu'il consomme et importe le reste. Le marché est en concurrence parfaite et le prix mondial est de 25 ₪ par kilo.",
+        "À ce prix, l'élasticité de la demande par rapport au prix est de $-0{,}5$, l'élasticité de la demande par rapport au revenu est de $-0{,}8$ et l'élasticité de l'offre locale est de 1,5. Près de ce prix, la demande et l'offre locale sont des droites.",
+        "Dans chaque question, on repart de cette situation et le pays continue d'importer des lentilles."
+      ],
+      "he": [
+        "משק קטן ופתוח למסחר מייצר חלק מהעדשים שהוא צורך ומייבא את היתר. השוק נמצא בתחרות משוכללת והמחיר בעולם הוא 25 ₪ לקילו.",
+        "במחיר זה גמישות הביקוש ביחס למחיר היא $-0.5$, גמישות הביקוש ביחס להכנסה היא $-0.8$ וגמישות ההיצע המקומי היא 1.5. בסביבת מחיר זה הביקוש וההיצע המקומי הם קווים ישרים.",
+        "בכל שאלה חוזרים למצב זה, והמשק ממשיך לייבא עדשים."
+      ]
+    },
+    {
+      "id": "ile",
+      "fr": [
+        "Sur une petite île, 7 travailleurs pêchent des poissons ou tressent des paniers. Un travailleur tresse 3 paniers par jour, quel que soit le nombre de tresseurs. La pêche dépend du nombre de pêcheurs :",
+        {
+          "head": [
+            "Pêcheurs",
+            "Poissons par jour"
+          ],
+          "rows": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "12"
+            ],
+            [
+              "2",
+              "22"
+            ],
+            [
+              "3",
+              "30"
+            ],
+            [
+              "4",
+              "36"
+            ],
+            [
+              "5",
+              "40"
+            ],
+            [
+              "6",
+              "43"
+            ],
+            [
+              "7",
+              "45"
+            ]
+          ]
+        },
+        "Un travailleur peut partager sa journée : entre deux lignes du tableau, la pêche augmente régulièrement. Les habitants consomment toujours 4 poissons pour 1 panier, et ils en veulent le plus possible."
+      ],
+      "he": [
+        "באי קטן יש 7 עובדים, והם עוסקים בדיג או בקליעת סלים. עובד קולע 3 סלים ביום, בלי תלות במספר הקולעים. כמות הדגים תלויה במספר הדייגים:",
+        {
+          "head": [
+            "דייגים",
+            "דגים ביום"
+          ],
+          "rows": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "12"
+            ],
+            [
+              "2",
+              "22"
+            ],
+            [
+              "3",
+              "30"
+            ],
+            [
+              "4",
+              "36"
+            ],
+            [
+              "5",
+              "40"
+            ],
+            [
+              "6",
+              "43"
+            ],
+            [
+              "7",
+              "45"
+            ]
+          ]
+        },
+        "עובד יכול לחלק את יום העבודה שלו: בין שתי שורות בטבלה כמות הדגים גדלה בקצב אחיד. התושבים צורכים תמיד 4 דגים על כל סל אחד, ורוצים כמה שיותר משניהם."
+      ]
+    },
+    {
+      "id": "vaccins",
+      "fr": [
+        "Le marché d'un vaccin est en concurrence parfaite et fermé au commerce. P est le prix d'une dose en ₪ et X le nombre de doses par jour.",
+        "La demande est $X = 900 - 50P$. L'offre est $X = 100P - 600$, pour un prix d'au moins 6 ₪.",
+        "Chaque dose protège aussi les autres habitants, qui y gagnent 3 ₪ en tout : c'est une externalité positive (השפעה חיצונית). Ni les acheteurs ni les vendeurs n'en tiennent compte.",
+        "Le bien-être total (רווחה) est la somme des surplus des consommateurs et des producteurs et du gain des autres habitants, moins ce que l'État dépense."
+      ],
+      "he": [
+        "שוק של חיסון מסוים נמצא בתחרות משוכללת וסגור למסחר. נסמן את מחיר המנה ב-₪ באות $P$ ואת מספר המנות ביום באות $X$.",
+        "הביקוש הוא $X = 900 - 50P$ וההיצע הוא $X = 100P - 600$ במחיר של 6 ₪ לפחות.",
+        "כל מנה מגינה גם על שאר התושבים, והם נהנים ממנה ב-3 ₪ בסך הכול: זו השפעה חיצונית חיובית. הקונים והמוכרים אינם מתחשבים בה.",
+        "הרווחה הכוללת היא סכום עודף הצרכן, עודף היצרן והתועלת של שאר התושבים, פחות ההוצאה של הממשלה."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "group": "cahiers",
+      "fr": {
+        "prompt": "L'économie est fermée au commerce. Combien de cahiers fabrique-t-elle par jour avec la nouvelle machine ?",
+        "answer": "Entre 60 et 180",
+        "traps": [
+          "Plus de 180",
+          "Exactement 180",
+          "Exactement 60",
+          "Moins de 60"
+        ],
+        "note": "Sans rien déplacer, on aurait 180 cahiers et toujours 60 stylos : trop de cahiers, pas assez de stylos. On déplace donc des moyens vers les stylos jusqu'à avoir autant des deux. On finit avec plus de 60 de chaque, mais moins de 180 cahiers. Le piège : 180, qui suppose que personne ne change de tâche."
+      },
+      "he": {
+        "prompt": "המשק סגור למסחר. כמה מחברות ביום הוא ייצר עם המכונה החדשה?",
+        "answer": "בין 60 ל-180",
+        "traps": [
+          "יותר מ-180",
+          "בדיוק 180",
+          "בדיוק 60",
+          "פחות מ-60"
+        ],
+        "note": "אם לא מעבירים תשומות מתקבלות 180 מחברות ועדיין 60 עטים: יותר מדי מחברות ומעט מדי עטים. לכן מעבירים תשומות לייצור עטים עד שהכמויות שוות. בסוף מייצרים יותר מ-60 מכל מוצר, אבל פחות מ-180 מחברות. הטעות הנפוצה: 180, תשובה שמניחה שההקצאה אינה משתנה."
+      }
+    },
+    {
+      "group": "cahiers",
+      "fr": {
+        "prompt": "Même départ et même machine, mais l'économie est petite et ouverte au commerce, avant comme après. Les prix mondiaux ne changent pas et le transport est gratuit. Combien de cahiers fabrique-t-elle par jour avec la nouvelle machine ?",
+        "answer": "Plus de 180",
+        "traps": [
+          "Entre 60 et 180",
+          "Exactement 180",
+          "Exactement 60",
+          "Moins de 60"
+        ],
+        "note": "Sans rien déplacer, on a déjà 180 cahiers. Mais chaque cahier coûte maintenant trois fois moins de stylos, alors que son prix mondial n'a pas bougé : il est rentable de passer des moyens aux cahiers. On dépasse donc 180, et le commerce permet ensuite de consommer autant de stylos que de cahiers. Le piège : « entre 60 et 180 » est la réponse d'une économie fermée, qui doit fabriquer elle-même ses stylos."
+      },
+      "he": {
+        "prompt": "אותו מצב התחלתי ואותה מכונה, אבל המשק קטן ופתוח למסחר, גם לפני השינוי וגם אחריו. המחירים בעולם אינם משתנים ואין הוצאות הובלה. כמה מחברות ביום הוא ייצר עם המכונה החדשה?",
+        "answer": "יותר מ-180",
+        "traps": [
+          "בין 60 ל-180",
+          "בדיוק 180",
+          "בדיוק 60",
+          "פחות מ-60"
+        ],
+        "note": "גם בלי להעביר תשומות מתקבלות 180 מחברות. אבל כל מחברת עולה כעת שליש ממה שעלתה בעטים, ואילו מחירה בעולם לא השתנה: כדאי להעביר תשומות לייצור מחברות. לכן מייצרים יותר מ-180, והמסחר מאפשר אחר כך לצרוך אותה כמות משני המוצרים. הטעות הנפוצה: התשובה \"בין 60 ל-180\" מתאימה למשק סגור, שחייב לייצר את העטים בעצמו."
+      }
+    },
+    {
+      "group": "deux-pays",
+      "fr": {
+        "prompt": "Qui gagne à l'ouverture des frontières ?",
+        "answer": "Les producteurs de jus du Nord et les producteurs de fromage du Sud",
+        "traps": [
+          "Les producteurs de fromage du Nord et les producteurs de jus du Sud",
+          "Les producteurs de fromage du Nord et ceux du Sud",
+          "Les producteurs de jus du Nord et ceux du Sud",
+          "Tous les producteurs du Nord et tous ceux du Sud"
+        ],
+        "note": "Le nouveau prix du fromage se place entre 2 et 5 litres de jus. Au Nord le fromage devient moins cher : ceux qui vendent du jus en obtiennent plus, ceux qui vendent du fromage y perdent. Au Sud le fromage devient plus cher : ses producteurs gagnent, ceux de jus perdent. Le piège : croire que, si un pays gagne au commerce, chacun de ses habitants y gagne aussi."
+      },
+      "he": {
+        "prompt": "מי ירוויח מהפתיחה למסחר?",
+        "answer": "יצרני המיץ בצפון ויצרני הגבינה בדרום",
+        "traps": [
+          "יצרני הגבינה בצפון ויצרני המיץ בדרום",
+          "יצרני הגבינה בצפון ויצרני הגבינה בדרום",
+          "יצרני המיץ בצפון ויצרני המיץ בדרום",
+          "כל היצרנים בצפון וכל היצרנים בדרום"
+        ],
+        "note": "המחיר החדש של הגבינה יהיה בין 2 ל-5 ליטר מיץ. בצפון הגבינה מוזלת: מי שמוכר מיץ מקבל תמורתו יותר גבינה, ומי שמוכר גבינה מפסיד. בדרום הגבינה מתייקרת: יצרני הגבינה מרוויחים ויצרני המיץ מפסידים. הטעות הנפוצה: לחשוב שאם מדינה מרוויחה מהמסחר, גם כל אחד מתושביה מרוויח ממנו."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Le marché des cerises est concurrentiel, fermé au commerce, et en équilibre de long terme. À court terme (טווח קצר), le nombre de vergers est fixe ; à long terme (טווח ארוך), on peut aussi en arracher ou en planter. Une mode passe et la demande de cerises baisse pour toujours. Compare le nouvel équilibre de court terme à celui de long terme.",
+        "answer": "À court terme, le prix est plus bas et la quantité plus grande qu'à long terme",
+        "traps": [
+          "À court terme, le prix est plus bas et la quantité plus petite qu'à long terme",
+          "À court terme, le prix est plus haut et la quantité plus grande qu'à long terme",
+          "À court terme, le prix est plus haut et la quantité plus petite qu'à long terme",
+          "À court terme, le prix et la quantité sont les mêmes qu'à long terme"
+        ],
+        "note": "La nouvelle demande est la même dans les deux cas ; c'est l'offre qui diffère. À court terme les vergers sont là et l'offre réagit peu : le prix chute beaucoup et la quantité baisse peu. À long terme on arrache des vergers : la quantité baisse davantage et le prix remonte, au moins en partie. Le piège : oublier que, sur une même demande, un prix plus bas va toujours avec une quantité plus grande."
+      },
+      "he": {
+        "prompt": "שוק הדובדבנים נמצא בתחרות משוכללת, סגור למסחר, ונמצא בשיווי משקל של הטווח הארוך. בטווח הקצר מספר המטעים קבוע, ובטווח הארוך אפשר גם לעקור מטעים או לטעת חדשים. אופנה חולפת והביקוש לדובדבנים יורד לצמיתות. השוו בין שיווי המשקל החדש בטווח הקצר לבין שיווי המשקל החדש בטווח הארוך.",
+        "answer": "בטווח הקצר המחיר נמוך יותר והכמות גדולה יותר מאשר בטווח הארוך",
+        "traps": [
+          "בטווח הקצר המחיר נמוך יותר והכמות קטנה יותר מאשר בטווח הארוך",
+          "בטווח הקצר המחיר גבוה יותר והכמות גדולה יותר מאשר בטווח הארוך",
+          "בטווח הקצר המחיר גבוה יותר והכמות קטנה יותר מאשר בטווח הארוך",
+          "בטווח הקצר המחיר והכמות זהים למחיר ולכמות בטווח הארוך"
+        ],
+        "note": "הביקוש החדש זהה בשני הטווחים, וההבדל הוא בהיצע. בטווח הקצר המטעים כבר קיימים וההיצע מגיב מעט: המחיר יורד הרבה והכמות יורדת מעט. בטווח הארוך עוקרים מטעים: הכמות יורדת עוד והמחיר עולה חזרה, לפחות באופן חלקי. הטעות הנפוצה: לשכוח שעל פני אותה עקומת ביקוש מחיר נמוך יותר הולך תמיד עם כמות גדולה יותר."
+      }
+    },
+    {
+      "group": "lentilles",
+      "fr": {
+        "prompt": "Tous les revenus du pays augmentent de 5 %. Que deviennent les importations de lentilles ?",
+        "answer": "Elles baissent de plus de 4 %",
+        "traps": [
+          "Elles baissent d'exactement 4 %",
+          "Elles baissent de moins de 4 %",
+          "Elles montent de plus de 4 %",
+          "Elles ne changent pas"
+        ],
+        "note": "La lentille est ici un bien inférieur (מוצר נחות). Le prix reste celui du monde, donc la consommation baisse de $0{,}8 \\times 5 = 4$ %. La production locale ne bouge pas : toute la baisse, en kilos, porte sur les importations. Comme elles sont plus petites que la consommation, la même baisse en kilos fait plus de 4 %. Exemple : 100 kilos consommés dont 50 importés, les importations passent de 50 à 46, soit $-8$ %."
+      },
+      "he": {
+        "prompt": "כל ההכנסות במשק עולות ב-5%. מה יקרה לייבוא העדשים?",
+        "answer": "הוא יירד ביותר מ-4%",
+        "traps": [
+          "הוא יירד ב-4% בדיוק",
+          "הוא יירד בפחות מ-4%",
+          "הוא יעלה ביותר מ-4%",
+          "הוא לא ישתנה"
+        ],
+        "note": "העדשים הן כאן מוצר נחות. המחיר נשאר מחיר העולם ולכן הצריכה יורדת ב-4%, לפי $0.8 \\times 5 = 4$. הייצור המקומי אינו משתנה, וכל הירידה בקילוגרמים היא בייבוא. הייבוא קטן מהצריכה, ולכן אותה ירידה בקילוגרמים היא יותר מ-4% ממנו. דוגמה: צורכים 100 קילוגרמים ומתוכם מייבאים 50. הייבוא יורד מ-50 ל-46, כלומר ב-8%."
+      }
+    },
+    {
+      "group": "lentilles",
+      "fr": {
+        "prompt": "Une nouvelle moissonneuse fait baisser de 6 % le coût marginal (עלות שולית) de chaque kilo produit dans le pays. Que se passe-t-il ?",
+        "answer": "Le surplus des producteurs locaux monte",
+        "traps": [
+          "Le surplus des consommateurs locaux monte",
+          "Le prix payé par les consommateurs baisse",
+          "La quantité de lentilles consommée monte",
+          "La quantité de lentilles importée monte"
+        ],
+        "note": "Le prix reste de 25 ₪, fixé par le marché mondial : rien ne change pour les consommateurs. Les producteurs locaux vendent au même prix avec des coûts plus bas, et ils produisent plus : leur surplus (עודף היצרן) monte. La production locale remplace une partie des importations, qui baissent. Le piège : raisonner comme dans une économie fermée, où une offre plus grande ferait baisser le prix."
+      },
+      "he": {
+        "prompt": "קומביין חדש מוריד ב-6% את העלות השולית של כל קילו שמיוצר במשק. מה יקרה?",
+        "answer": "עודף היצרן של היצרנים המקומיים יעלה",
+        "traps": [
+          "עודף הצרכן של הצרכנים המקומיים יעלה",
+          "המחיר שמשלמים הצרכנים המקומיים יירד",
+          "כמות העדשים הנצרכת במשק תעלה",
+          "כמות העדשים המיובאת למשק תעלה"
+        ],
+        "note": "המחיר נשאר 25 ₪ ונקבע בעולם: דבר לא משתנה עבור הצרכנים. היצרנים המקומיים מוכרים באותו מחיר בעלויות נמוכות יותר וגם מייצרים יותר: עודף היצרן עולה. הייצור המקומי מחליף חלק מהייבוא, ולכן הייבוא יורד. הטעות הנפוצה: לחשוב כמו במשק סגור, שבו גידול בהיצע היה מוריד את המחיר."
+      }
+    },
+    {
+      "group": "lentilles",
+      "fr": {
+        "prompt": "L'État impose un droit de douane (מכס) de 2 ₪ par kilo importé. Que se passe-t-il ?",
+        "answer": "La production locale augmente de 12 %",
+        "traps": [
+          "La production locale augmente de 6 %",
+          "La production locale augmente de 8 %",
+          "La consommation baisse de 8 %",
+          "La consommation baisse de 2 %"
+        ],
+        "note": "Le kilo importé revient à $25 + 2 = 27$ ₪, et tout le marché local s'aligne : le prix monte de $\\dfrac{2}{25} = 8$ %. La production locale augmente donc de $1{,}5 \\times 8 = 12$ %, et la consommation baisse de $0{,}5 \\times 8 = 4$ %. Le piège : 6 % suppose que le prix ne monte que de 1 ₪, comme si la taxe se partageait ; ici l'offre mondiale est parfaitement élastique."
+      },
+      "he": {
+        "prompt": "הממשלה מטילה מכס של 2 ₪ על כל קילו מיובא. מה יקרה?",
+        "answer": "הייצור המקומי יעלה ב-12%",
+        "traps": [
+          "הייצור המקומי יעלה ב-6%",
+          "הייצור המקומי יעלה ב-8%",
+          "הצריכה תרד ב-8%",
+          "הצריכה תרד ב-2%"
+        ],
+        "note": "קילו מיובא עולה כעת $25 + 2 = 27$ ₪, וזה גם המחיר בכל השוק המקומי: המחיר עולה ב-8%, לפי $\\dfrac{2}{25} = 0.08$. לכן הייצור המקומי עולה ב-12%, לפי $1.5 \\times 8 = 12$, והצריכה יורדת ב-4%, לפי $0.5 \\times 8 = 4$. הטעות הנפוצה: 6% מתקבל אם מניחים שהמחיר עולה רק ב-1 ₪, כאילו המס מתחלק. כאן ההיצע העולמי גמיש לחלוטין."
+      }
+    },
+    {
+      "group": "ile",
+      "fr": {
+        "prompt": "L'île est fermée au commerce. Au point choisi, quel est le coût marginal (עלות שולית) des derniers poissons pêchés, en paniers par poisson ?",
+        "answer": "1/2",
+        "traps": [
+          "2",
+          "1/3",
+          "3",
+          "1/4"
+        ],
+        "note": "Avec 4 pêcheurs et 3 tresseurs, on a 36 poissons et 9 paniers : c'est bien 4 pour 1. Le quatrième pêcheur a apporté $36 - 30 = 6$ poissons, et il aurait tressé 3 paniers. Chacun de ces poissons coûte donc $\\dfrac{3}{6} = \\dfrac{1}{2}$ panier. Le piège : 2 est le calcul à l'envers, et 1/3 est le coût moyen."
+      },
+      "he": {
+        "prompt": "האי סגור למסחר. בנקודה שנבחרה, מהי העלות השולית של הדגים האחרונים שנתפסו, בסלים לדג?",
+        "note": "עם 4 דייגים ו-3 קולעים מתקבלים 36 דגים ו-9 סלים, בדיוק 4 דגים לכל סל. הדייג הרביעי הוסיף $36 - 30 = 6$ דגים, ובמקום זה היה קולע 3 סלים. לכן כל אחד מהדגים האלה עולה $\\dfrac{3}{6} = \\dfrac{1}{2}$ סל. הטעות הנפוצה: 2 הוא החישוב ההפוך, ואילו 1/3 היא העלות הממוצעת."
+      }
+    },
+    {
+      "group": "ile",
+      "fr": {
+        "prompt": "Au même point, quel est le coût moyen (עלות ממוצעת) d'un poisson, en paniers ?",
+        "answer": "1/3",
+        "traps": [
+          "1/2",
+          "3",
+          "2",
+          "7/12"
+        ],
+        "note": "Si tout le monde tressait, on aurait $7 \\times 3 = 21$ paniers ; il en reste 9. Les 36 poissons ont donc coûté $21 - 9 = 12$ paniers, soit $\\dfrac{12}{36} = \\dfrac{1}{3}$ de panier chacun. Le piège : 1/2 est le coût des derniers poissons seulement, et 7/12 divise les 21 paniers au lieu des 12 abandonnés."
+      },
+      "he": {
+        "prompt": "באותה נקודה, מהי העלות הממוצעת של דג, בסלים?",
+        "note": "אילו כולם היו קולעים היו מתקבלים $7 \\times 3 = 21$ סלים, ובפועל יש 9. לכן 36 הדגים עלו $21 - 9 = 12$ סלים, כלומר $\\dfrac{12}{36} = \\dfrac{1}{3}$ סל לכל דג. הטעות הנפוצה: 1/2 היא העלות של הדגים האחרונים בלבד, ואילו 7/12 מתקבל כשמחלקים את כל 21 הסלים במקום את 12 הסלים שוויתרו עליהם."
+      }
+    },
+    {
+      "group": "ile",
+      "fr": {
+        "prompt": "Une nouvelle technique permet à un travailleur de tresser 5 paniers par jour au lieu de 3. La pêche ne change pas et l'île reste fermée. Au nouveau point choisi, quel est le coût marginal des derniers paniers tressés, en poissons par panier ?",
+        "answer": "3/5",
+        "traps": [
+          "5/3",
+          "1",
+          "4/3",
+          "1/2"
+        ],
+        "note": "Avec 5 pêcheurs et 2 tresseurs, on a 40 poissons et 10 paniers : encore 4 pour 1. Le deuxième tresseur a ajouté 5 paniers ; il aurait été le sixième pêcheur, qui ajoute $43 - 40 = 3$ poissons. Chacun de ces paniers coûte donc $\\dfrac{3}{5}$ de poisson. Le piège : 1 garde l'ancienne technique de 3 paniers, et 5/3 est le calcul à l'envers."
+      },
+      "he": {
+        "prompt": "שיטה חדשה מאפשרת לעובד לקלוע 5 סלים ביום במקום 3. הדיג אינו משתנה והאי נשאר סגור. בנקודה החדשה שנבחרה, מהי העלות השולית של הסלים האחרונים שנקלעו, בדגים לסל?",
+        "note": "עם 5 דייגים ו-2 קולעים מתקבלים 40 דגים ו-10 סלים, שוב 4 דגים לכל סל. הקולע השני הוסיף 5 סלים, ובמקום זה היה הדייג השישי, שמוסיף $43 - 40 = 3$ דגים. לכן כל אחד מהסלים האלה עולה $\\dfrac{3}{5}$ דג. הטעות הנפוצה: 1 מתקבל עם השיטה הישנה של 3 סלים, ואילו 5/3 הוא החישוב ההפוך."
+      }
+    },
+    {
+      "group": "ile",
+      "fr": {
+        "prompt": "On revient à l'ancienne technique (3 paniers par jour). L'île s'ouvre au commerce : dans le monde, un panier s'échange contre 8 poissons. Elle est trop petite pour changer ce prix et le transport est gratuit. Combien de paniers produit-elle par jour ?",
+        "answer": "21",
+        "traps": [
+          "9",
+          "18",
+          "14",
+          "7"
+        ],
+        "note": "Un tresseur rapporte 3 paniers, soit $3 \\times 8 = 24$ poissons sur le marché mondial. Même le premier pêcheur ne ramène que 12 poissons. Tout le monde tresse donc : $7 \\times 3 = 21$ paniers. Le piège : 18 garde un pêcheur parce qu'il est très productif, et 9 est la production de l'île fermée."
+      },
+      "he": {
+        "prompt": "חוזרים לשיטה הישנה, 3 סלים לעובד ביום. האי נפתח למסחר: בעולם מחליפים סל אחד תמורת 8 דגים. האי קטן מכדי להשפיע על המחיר ואין הוצאות הובלה. כמה סלים ביום הוא ייצר?",
+        "note": "קולע אחד מייצר 3 סלים, ששווים בעולם $3 \\times 8 = 24$ דגים. אפילו הדייג הראשון מביא רק 12 דגים. לכן כולם קולעים: $7 \\times 3 = 21$ סלים. הטעות הנפוצה: 18 מתקבל כשמשאירים דייג אחד כי התפוקה שלו גבוהה, ואילו 9 הוא הייצור כשהאי סגור."
+      }
+    },
+    {
+      "group": "ile",
+      "fr": {
+        "prompt": "Dans cette île ouverte, au même prix mondial, combien de poissons consomme-t-on par jour ?",
+        "answer": "56",
+        "traps": [
+          "36",
+          "45",
+          "168",
+          "28"
+        ],
+        "note": "On produit 21 paniers et aucun poisson. En gardant C paniers, on en vend $21 - C$ et on reçoit $8 \\times (21 - C)$ poissons ; il en faut $4C$. Donc $168 - 8C = 4C$ et $C = 14$ : on consomme 14 paniers et 56 poissons. Le piège : 36 est la consommation de l'île fermée, et 168 suppose qu'on vend tous les paniers."
+      },
+      "he": {
+        "prompt": "באי הפתוח, באותו מחיר עולמי, כמה דגים צורכים ביום?",
+        "note": "מייצרים 21 סלים ואף דג. אם שומרים $C$ סלים מוכרים $21 - C$ ומקבלים $8 \\times (21 - C)$ דגים, וצריך $4C$ דגים. לכן $168 - 8C = 4C$ וגם $C = 14$: צורכים 14 סלים ו-56 דגים. הטעות הנפוצה: 36 היא הצריכה כשהאי סגור, ואילו 168 מתקבל אם מוכרים את כל הסלים."
+      }
+    },
+    {
+      "group": "vaccins",
+      "fr": {
+        "prompt": "Sans intervention de l'État, combien de doses sont vendues par jour ?",
+        "answer": "400",
+        "traps": [
+          "500",
+          "300",
+          "600",
+          "450"
+        ],
+        "note": "Acheteurs et vendeurs ignorent le gain des autres : seules la demande et l'offre comptent. $900 - 50P = 100P - 600$, donc $150P = 1500$ et $P = 10$. La quantité est $900 - 50 \\times 10 = 400$. Le piège : 500 est la quantité la meilleure pour toute la société, pas celle du marché."
+      },
+      "he": {
+        "prompt": "ללא התערבות של הממשלה, כמה מנות נמכרות ביום?",
+        "note": "הקונים והמוכרים מתעלמים מהתועלת של האחרים, ולכן רק הביקוש וההיצע קובעים: $900 - 50P = 100P - 600$ ולכן $150P = 1500$ וגם $P = 10$. הכמות היא $900 - 50 \\times 10 = 400$. הטעות הנפוצה: 500 היא הכמות הרצויה לחברה כולה ולא הכמות בשוק."
+      }
+    },
+    {
+      "group": "vaccins",
+      "fr": {
+        "prompt": "Sans intervention de l'État, combien vaut le bien-être total par jour, en ₪ ?",
+        "answer": "3600",
+        "traps": [
+          "2400",
+          "1600",
+          "2800",
+          "5200"
+        ],
+        "note": "La demande s'annule à 18 ₪ et l'offre commence à 6 ₪. Surplus des consommateurs : $\\dfrac{(18 - 10) \\times 400}{2} = 1600$. Surplus des producteurs : $\\dfrac{(10 - 6) \\times 400}{2} = 800$. Gain des autres habitants : $3 \\times 400 = 1200$. Total : 3600. Le piège : 2400 oublie les autres habitants."
+      },
+      "he": {
+        "prompt": "ללא התערבות של הממשלה, מהי הרווחה הכוללת ביום, ב-₪?",
+        "note": "הביקוש מתאפס במחיר 18 ₪ וההיצע מתחיל במחיר 6 ₪. עודף הצרכן הוא $\\dfrac{(18 - 10) \\times 400}{2} = 1600$ ועודף היצרן הוא $\\dfrac{(10 - 6) \\times 400}{2} = 800$. התועלת של שאר התושבים היא $3 \\times 400 = 1200$. יחד: 3600. הטעות הנפוצה: 2400 מתקבל כששוכחים את שאר התושבים."
+      }
+    },
+    {
+      "group": "vaccins",
+      "fr": {
+        "prompt": "L'État verse aux producteurs une subvention (סובסידיה) de 3 ₪ par dose vendue. Combien de doses sont vendues par jour ?",
+        "answer": "500",
+        "traps": [
+          "400",
+          "600",
+          "700",
+          "550"
+        ],
+        "note": "Si les acheteurs paient P, les producteurs reçoivent $P + 3$ et offrent $100(P + 3) - 600 = 100P - 300$. L'équilibre donne $900 - 50P = 100P - 300$, donc $P = 8$ et $X = 500$. Les producteurs reçoivent 11 ₪ par dose. Le piège : 700 fait monter de 3 ₪ le prix reçu sans voir que le prix payé baisse."
+      },
+      "he": {
+        "prompt": "הממשלה נותנת ליצרנים סובסידיה של 3 ₪ על כל מנה שנמכרת. כמה מנות נמכרות ביום?",
+        "note": "אם הקונים משלמים $P$ אז היצרנים מקבלים $P + 3$ ומציעים $100(P + 3) - 600 = 100P - 300$ מנות. בשיווי המשקל $900 - 50P = 100P - 300$ ולכן $P = 8$ וגם $X = 500$. היצרנים מקבלים 11 ₪ למנה. הטעות הנפוצה: 700 מתקבל כשמעלים ב-3 ₪ את המחיר ליצרן ושוכחים שהמחיר לצרכן יורד."
+      }
+    },
+    {
+      "group": "vaccins",
+      "fr": {
+        "prompt": "De combien cette subvention change-t-elle le bien-être total par jour, en ₪ ?",
+        "answer": "$+150$",
+        "traps": [
+          "$-150$",
+          "$+300$",
+          "$-300$",
+          "$+1350$"
+        ],
+        "note": "Surplus des consommateurs : $\\dfrac{(18 - 8) \\times 500}{2} = 2500$. Surplus des producteurs : $\\dfrac{(11 - 6) \\times 500}{2} = 1250$. Gain des autres : $3 \\times 500 = 1500$. Dépense de l'État : $3 \\times 500 = 1500$. Total : $2500 + 1250 + 1500 - 1500 = 3750$, soit 150 de plus que 3600. Le piège : $-150$ oublie le gain des autres habitants, et $+300$ compte ce gain sans le coût des 100 doses de plus."
+      },
+      "he": {
+        "prompt": "בכמה משנה הסובסידיה הזאת את הרווחה הכוללת ביום, ב-₪?",
+        "note": "עודף הצרכן הוא $\\dfrac{(18 - 8) \\times 500}{2} = 2500$ ועודף היצרן הוא $\\dfrac{(11 - 6) \\times 500}{2} = 1250$. התועלת של האחרים היא $3 \\times 500 = 1500$ וגם ההוצאה של הממשלה היא 1500. בסך הכול $2500 + 1250 + 1500 - 1500 = 3750$ כלומר 150 יותר מאשר 3600. הטעות הנפוצה: $-150$ מתקבל כששוכחים את התועלת של האחרים, ואילו $+300$ מתקבל כשסופרים את התועלת הזאת בלי העלות של 100 המנות הנוספות."
+      }
+    },
+    {
+      "group": "vaccins",
+      "fr": {
+        "prompt": "De combien cette subvention augmente-t-elle le surplus des producteurs par jour, en ₪ ?",
+        "answer": "450",
+        "traps": [
+          "1250",
+          "1500",
+          "900",
+          "300"
+        ],
+        "note": "Les producteurs reçoivent 11 ₪ au lieu de 10 et vendent 500 doses au lieu de 400. Leur surplus passe de 800 à $\\dfrac{(11 - 6) \\times 500}{2} = 1250$, soit une hausse de 450. Le piège : 1250 est le nouveau surplus, et 1500 est la dépense de l'État, dont une partie va aux acheteurs qui paient 8 ₪ au lieu de 10."
+      },
+      "he": {
+        "prompt": "בכמה מגדילה הסובסידיה הזאת את עודף היצרן ביום, ב-₪?",
+        "note": "היצרנים מקבלים 11 ₪ במקום 10 ומוכרים 500 מנות במקום 400. עודף היצרן עולה מ-800 ל-1250, לפי $\\dfrac{(11 - 6) \\times 500}{2} = 1250$, כלומר הוא גדל ב-450. הטעות הנפוצה: 1250 הוא העודף החדש, ואילו 1500 היא ההוצאה של הממשלה, שחלק ממנה מגיע לקונים שמשלמים 8 ₪ במקום 10."
+      }
+    }
+  ]
+}

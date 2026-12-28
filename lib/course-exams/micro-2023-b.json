@@ -1,0 +1,602 @@
+{
+  "id": "micro-2023-b",
+  "listPrefix": "perso-micro-",
+  "minutes": 150,
+  "title": {
+    "fr": "D'après 2023 — moed\u00a0B",
+    "he": "לפי 2023 — מועד\u00a0ב'"
+  },
+  "groups": [
+    {
+      "id": "a",
+      "fr": [
+        "Deux économies, A et B, comptent 220 travailleurs chacune et produisent des tartes et des boîtes de biscuits. Dans une même économie, tous les travailleurs sont identiques.",
+        "Le tableau donne ce qu'un travailleur produit en un jour s'il ne fait qu'un seul des deux biens. Il peut aussi partager sa journée entre les deux.",
+        {
+          "head": [
+            "Travailleur de",
+            "Tartes",
+            "Boîtes"
+          ],
+          "rows": [
+            [
+              "A",
+              "4",
+              "20"
+            ],
+            [
+              "B",
+              "8",
+              "4"
+            ]
+          ]
+        }
+      ],
+      "he": [
+        "בשני משקים, משק א' ומשק ב', יש 220 עובדים בכל אחד, והם מייצרים עוגות וקופסאות עוגיות. בתוך כל משק כל העובדים זהים.",
+        "הטבלה מציגה כמה מייצר עובד אחד ביום אם הוא מייצר רק אחד משני המוצרים. הוא יכול גם לחלק את היום בין שניהם.",
+        {
+          "head": [
+            "עובד של",
+            "עוגות",
+            "קופסאות"
+          ],
+          "rows": [
+            [
+              "משק א'",
+              "4",
+              "20"
+            ],
+            [
+              "משק ב'",
+              "8",
+              "4"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "fr": [
+        "Dans un petit pays, la demande de jeunes arbres à planter est $X = 180 - 2P$ et l'offre est $X = P$. $P$ est le prix d'un arbre, en ₪. Le marché est concurrentiel.",
+        "Le prix mondial est de 70 ₪. Les producteurs peuvent exporter ; l'importation est interdite.",
+        "Chaque arbre acheté et planté dans le pays apporte aux voisins un avantage de 15 ₪ (השפעה חיצונית חיובית). Un arbre exporté n'apporte rien aux voisins."
+      ],
+      "he": [
+        "במדינה קטנה הביקוש לשתילי עצים הוא $X = 180 - 2P$ וההיצע הוא $X = P$. $P$ הוא מחיר שתיל, בשקלים. השוק תחרותי.",
+        "המחיר העולמי הוא 70 ₪. היצרנים יכולים לייצא, והיבוא אסור.",
+        "כל שתיל שנקנה וניטע במדינה מביא לשכנים תועלת של 15 ₪ (השפעה חיצונית חיובית). שתיל שמיוצא אינו מביא דבר לשכנים."
+      ]
+    },
+    {
+      "id": "c",
+      "fr": [
+        "Une petite économie compte 40 fabriques de vélos, toutes pareilles, 40 fabriques de casques, toutes pareilles, et 180 ouvriers identiques. Les ouvriers acceptent de travailler à tout salaire et choisissent la fabrique qui paie le mieux.",
+        "Un vélo se vend 300 ₪ et un casque 150 ₪ ; ces prix sont fixés par le marché mondial. Les marchés sont concurrentiels et les salaires sont le seul coût. Le propriétaire garde ce qui reste après les salaires.",
+        "Le tableau donne la production totale d'une fabrique, par semaine. Au-delà de 5 ouvriers, un ouvrier de plus n'ajoute rien.",
+        {
+          "head": [
+            "Ouvriers",
+            "Vélos",
+            "Casques"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "12",
+              "22"
+            ],
+            [
+              "2",
+              "22",
+              "40"
+            ],
+            [
+              "3",
+              "30",
+              "54"
+            ],
+            [
+              "4",
+              "36",
+              "64"
+            ],
+            [
+              "5",
+              "39",
+              "70"
+            ]
+          ]
+        }
+      ],
+      "he": [
+        "במשק קטן יש 40 מפעלי אופניים זהים, 40 מפעלי קסדות זהים ו-180 פועלים זהים. הפועלים מוכנים לעבוד בכל שכר ובוחרים במפעל שמשלם הכי הרבה.",
+        "אופניים נמכרים ב-300 ₪ וקסדה ב-150 ₪, והמחירים האלה נקבעים בשוק העולמי. השווקים תחרותיים והשכר הוא העלות היחידה. בעל המפעל מקבל את מה שנשאר אחרי תשלום השכר.",
+        "הטבלה מציגה את התפוקה הכוללת של מפעל בשבוע. פועל נוסף מעבר ל-5 אינו מוסיף דבר.",
+        {
+          "head": [
+            "פועלים",
+            "אופניים",
+            "קסדות"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "12",
+              "22"
+            ],
+            [
+              "2",
+              "22",
+              "40"
+            ],
+            [
+              "3",
+              "30",
+              "54"
+            ],
+            [
+              "4",
+              "36",
+              "64"
+            ],
+            [
+              "5",
+              "39",
+              "70"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "fr": {
+        "prompt": "La demande d'un médicament est parfaitement rigide (ביקוש קשיח לחלוטין) et son offre est croissante. Le marché est fermé. La taxe par boîte, payée par les vendeurs, passe de 4 à 7 ₪. Que se passe-t-il ?",
+        "answer": "Le profit des producteurs ne change pas",
+        "traps": [
+          "Le prix payé par les acheteurs ne change pas",
+          "Le prix qui reste aux producteurs augmente",
+          "La recette de l'État grâce à la taxe baisse",
+          "La quantité vendue de boîtes baisse"
+        ],
+        "note": "Les acheteurs prennent la même quantité à tout prix. Pour offrir cette quantité, les producteurs doivent garder le même prix net qu'avant. Le prix payé monte donc de 3 ₪, toute la hausse de la taxe, et le profit des producteurs reste le même. La recette de l'État monte, car la quantité ne bouge pas."
+      },
+      "he": {
+        "prompt": "הביקוש לתרופה קשיח לחלוטין ועקומת ההיצע שלה עולה משמאל לימין. השוק סגור. המס לחפיסה, שהמוכרים משלמים, עולה מ-4 ל-7 ₪. מה קורה?",
+        "answer": "רווח היצרנים לא משתנה",
+        "traps": [
+          "המחיר שהקונים משלמים לא משתנה",
+          "המחיר שנשאר ליצרנים עולה",
+          "הכנסות המדינה מהמס יורדות",
+          "כמות החפיסות הנמכרת יורדת"
+        ],
+        "note": "הקונים רוכשים את אותה כמות בכל מחיר. כדי להציע את הכמות הזאת היצרנים צריכים לקבל אותו מחיר נטו כמו קודם. לכן המחיר לקונים עולה ב-3 ₪, כל התוספת של המס, ורווח היצרנים לא משתנה. הכנסות המדינה עולות, כי הכמות לא משתנה."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Les consommateurs dépensent toujours la même somme totale en miel. Tout le miel vient de producteurs de Galilée et du Néguev, sans import ni export, et l'offre de chaque région est croissante. Une meilleure technique baisse les coûts des producteurs de Galilée seulement. Que deviennent les recettes (פדיון) ?",
+        "answer": "La recette de Galilée monte, celle du Néguev baisse",
+        "traps": [
+          "La recette de Galilée baisse, celle du Néguev monte",
+          "La recette de Galilée monte, celle du Néguev ne change pas",
+          "La recette de Galilée ne change pas, celle du Néguev baisse",
+          "Les recettes des deux régions baissent"
+        ],
+        "note": "L'offre totale augmente, donc le prix baisse. Le Néguev, dont l'offre n'a pas bougé, vend moins et moins cher : sa recette baisse. La dépense totale est fixe, donc ce que le Néguev perd va à la Galilée, dont la recette monte."
+      },
+      "he": {
+        "prompt": "הצרכנים מוציאים על דבש תמיד אותו סכום כולל. כל הדבש מגיע מיצרנים בגליל ובנגב, ללא יבוא וללא יצוא, ועקומת ההיצע של כל אזור עולה משמאל לימין. שיפור טכנולוגי מוזיל את הייצור ליצרני הגליל בלבד. מה קורה לפדיון?",
+        "answer": "הפדיון של הגליל עולה ושל הנגב יורד",
+        "traps": [
+          "הפדיון של הגליל יורד ושל הנגב עולה",
+          "הפדיון של הגליל עולה ושל הנגב לא משתנה",
+          "הפדיון של הגליל לא משתנה ושל הנגב יורד",
+          "הפדיון של שני האזורים יורד"
+        ],
+        "note": "ההיצע הכולל גדל ולכן המחיר יורד. ההיצע של הנגב לא זז, ולכן הוא מוכר פחות ובמחיר נמוך יותר: הפדיון שלו יורד. ההוצאה הכוללת קבועה, ולכן מה שהנגב מפסיד עובר לגליל, והפדיון של הגליל עולה."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Dans un petit pays, le riz est produit sur place et aussi importé au prix mondial. Les pâtes sont produites et vendues seulement dans le pays, avec une offre croissante. Le riz et les pâtes sont des biens substituts (מוצרים תחליפיים). Le prix mondial du riz monte. Que se passe-t-il sur le marché des pâtes ?",
+        "answer": "Le prix monte et la quantité monte",
+        "traps": [
+          "Le prix monte et la quantité baisse",
+          "Le prix baisse et la quantité monte",
+          "Le prix baisse et la quantité baisse",
+          "Ni le prix ni la quantité ne changent"
+        ],
+        "note": "Le riz devient plus cher dans le pays aussi. Des consommateurs passent du riz aux pâtes : la demande de pâtes augmente. L'offre de pâtes ne bouge pas, donc on monte le long de cette offre : prix et quantité augmentent. « Le prix monte et la quantité baisse » serait l'effet d'une baisse de l'offre."
+      },
+      "he": {
+        "prompt": "במדינה קטנה מייצרים אורז וגם מייבאים אותו במחיר העולמי. פסטה מיוצרת ונמכרת רק בתוך המדינה, ועקומת ההיצע שלה עולה משמאל לימין. אורז ופסטה הם מוצרים תחליפיים. המחיר העולמי של האורז עולה. מה קורה בשוק הפסטה?",
+        "answer": "המחיר עולה והכמות עולה",
+        "traps": [
+          "המחיר עולה והכמות יורדת",
+          "המחיר יורד והכמות עולה",
+          "המחיר יורד והכמות יורדת",
+          "המחיר והכמות לא משתנים"
+        ],
+        "note": "האורז מתייקר גם בתוך המדינה. חלק מהצרכנים עוברים מאורז לפסטה: הביקוש לפסטה עולה. ההיצע של הפסטה לא זז, ולכן נעים לאורכו כלפי מעלה: המחיר והכמות עולים. עליית מחיר יחד עם ירידת כמות הייתה מתקבלת מירידה בהיצע."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Un atelier ajoute des ouvriers un par un, et sans ouvrier il ne produit rien. On compare la productivité marginale (תפוקה שולית) et la productivité moyenne (תפוקה ממוצעת). Quelle phrase est fausse ?",
+        "answer": "Si la marginale baisse, la moyenne baisse aussi",
+        "traps": [
+          "Si la marginale dépasse la moyenne, la moyenne augmente",
+          "Si la marginale est sous la moyenne, la moyenne baisse",
+          "Pour le premier ouvrier, la marginale et la moyenne sont égales",
+          "Si la marginale est toujours constante, la moyenne l'est aussi"
+        ],
+        "note": "La moyenne monte tant que l'ouvrier ajouté fait mieux qu'elle, même si la marginale baisse déjà. Exemple : trois ouvriers ajoutent 4, 10 puis 8. La marginale baisse de 10 à 8, mais la moyenne passe de $\\dfrac{4 + 10}{2} = 7$ à $\\dfrac{4 + 10 + 8}{3} = 7{,}33$. Les quatre autres phrases sont vraies."
+      },
+      "he": {
+        "prompt": "בית מלאכה מוסיף פועלים אחד אחרי השני, וללא פועלים אינו מייצר דבר. משווים בין התפוקה השולית לתפוקה הממוצעת. איזה משפט אינו נכון?",
+        "answer": "אם השולית יורדת אז גם הממוצעת יורדת",
+        "traps": [
+          "אם השולית גדולה מהממוצעת אז הממוצעת עולה",
+          "אם השולית קטנה מהממוצעת אז הממוצעת יורדת",
+          "אצל הפועל הראשון השולית והממוצעת שוות",
+          "אם השולית קבועה תמיד אז גם הממוצעת קבועה"
+        ],
+        "note": "הממוצעת עולה כל עוד הפועל שנוסף מייצר יותר ממנה, גם אם השולית כבר יורדת. דוגמה: שלושה פועלים מוסיפים 4, 10 ואז 8. השולית יורדת מ-10 ל-8, אבל הממוצעת עולה מ-$\\dfrac{4 + 10}{2} = 7$ אל $\\dfrac{4 + 10 + 8}{3} = 7.33$. ארבעת המשפטים האחרים נכונים."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Les tablettes et les ordinateurs sont des biens substituts (מוצרים תחליפיים). Les ordinateurs et les imprimantes sont des biens complémentaires (מוצרים משלימים). Tablettes et imprimantes n'ont pas de lien direct. Les trois marchés sont fermés, avec des offres croissantes. L'offre de tablettes baisse. Quelle phrase est juste ?",
+        "answer": "La recette des vendeurs d'imprimantes baisse",
+        "traps": [
+          "La recette des vendeurs d'ordinateurs baisse",
+          "Le prix des ordinateurs baisse",
+          "Le prix des imprimantes augmente",
+          "La quantité vendue d'ordinateurs baisse"
+        ],
+        "note": "On suit la chaîne. Moins de tablettes offertes : elles deviennent plus chères. On passe aux ordinateurs : leur demande, leur prix et leur quantité montent. Des ordinateurs plus chers font baisser la demande d'imprimantes : leur prix et leur quantité baissent, donc la recette aussi. Le piège est de croire que plus d'ordinateurs vendus veut dire plus d'imprimantes : c'est le prix de l'ordinateur qui compte."
+      },
+      "he": {
+        "prompt": "טאבלטים ומחשבים הם מוצרים תחליפיים. מחשבים ומדפסות הם מוצרים משלימים. בין טאבלטים למדפסות אין קשר ישיר. שלושת השווקים סגורים, ובכל אחד מהם עקומת ההיצע עולה משמאל לימין. ההיצע של הטאבלטים קטן. איזה משפט נכון?",
+        "answer": "הפדיון של מוכרי המדפסות יורד",
+        "traps": [
+          "הפדיון של מוכרי המחשבים יורד",
+          "מחיר המחשבים יורד",
+          "מחיר המדפסות עולה",
+          "כמות המחשבים הנמכרת יורדת"
+        ],
+        "note": "עוקבים אחרי השרשרת. ההיצע של הטאבלטים קטן ולכן הם מתייקרים. הצרכנים עוברים למחשבים: הביקוש, המחיר והכמות של המחשבים עולים. כשהמחשבים מתייקרים הביקוש למדפסות יורד: המחיר והכמות שלהן יורדים, ולכן גם הפדיון. הטעות היא לחשוב שמכירת יותר מחשבים מגדילה את הביקוש למדפסות: מה שקובע הוא מחיר המחשב."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Noa fait 10 sorties par mois. Avant, c'était 2 fois le théâtre, 5 fois le cinéma et 3 fois un concert. Son revenu augmente et les prix ne changent pas. Maintenant, c'est 4 fois le théâtre, 3 fois le cinéma et 3 fois un concert. Que peut-on dire de ces biens pour Noa ?",
+        "answer": "Le théâtre est normal et le concert est neutre",
+        "traps": [
+          "Le théâtre est normal et le concert est inférieur",
+          "Le cinéma est normal et le théâtre est inférieur",
+          "Le cinéma est neutre et le concert est normal",
+          "Le cinéma est inférieur et le concert est normal"
+        ],
+        "note": "On regarde seulement le sens du changement quand le revenu monte. Théâtre, de 2 à 4 : bien normal (מוצר נורמלי). Cinéma, de 5 à 3 : bien inférieur (מוצר נחות). Concert, 3 et 3 : bien neutre. Le nombre total de sorties, toujours 10, ne dit rien sur chaque bien."
+      },
+      "he": {
+        "prompt": "נועה יוצאת לבלות 10 פעמים בחודש. קודם אלה היו 2 הצגות תאטרון, 5 סרטים ו-3 קונצרטים. ההכנסה שלה עלתה והמחירים לא השתנו. עכשיו אלה 4 הצגות תאטרון, 3 סרטים ו-3 קונצרטים. מה אפשר לומר על המוצרים האלה מבחינתה?",
+        "answer": "התאטרון נורמלי והקונצרט ניטרלי",
+        "traps": [
+          "התאטרון נורמלי והקונצרט נחות",
+          "הקולנוע נורמלי והתאטרון נחות",
+          "הקולנוע ניטרלי והקונצרט נורמלי",
+          "הקולנוע נחות והקונצרט נורמלי"
+        ],
+        "note": "בודקים רק את כיוון השינוי כשההכנסה עולה. תאטרון, מ-2 ל-4: מוצר נורמלי. קולנוע, מ-5 ל-3: מוצר נחות. קונצרט, 3 ו-3: מוצר ניטרלי. מספר הבילויים הכולל, 10 בשני המקרים, אינו אומר דבר על כל מוצר בנפרד."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Un petit pays peut importer et exporter des sandales. Le prix mondial est de 20 dollars la paire et un dollar vaut 3 ₪. Le transport d'une paire, dans un sens ou dans l'autre, coûte 2 dollars et passe à 5 dollars. Sans aucun commerce, le prix dans le pays serait de 72 ₪. Que se passe-t-il ?",
+        "answer": "Le prix monte à 72 ₪ et le pays n'importe plus",
+        "traps": [
+          "Le prix monte à 75 ₪ et le pays n'importe plus",
+          "Le prix monte à 75 ₪ et le pays importe moins",
+          "Le prix reste à 66 ₪ et le pays importe moins",
+          "Le prix monte à 72 ₪ et le pays exporte"
+        ],
+        "note": "Avant, une paire importée coûtait $(20 + 2) \\cdot 3 = 66$ ₪, moins que 72 : le pays importait et le prix était 66 ₪. Maintenant elle coûterait $(20 + 5) \\cdot 3 = 75$ ₪, plus que 72 : personne n'importe et le prix est celui du marché fermé, 72 ₪. Exporter ne rapporterait que $(20 - 5) \\cdot 3 = 45$ ₪ par paire."
+      },
+      "he": {
+        "prompt": "מדינה קטנה יכולה לייבא ולייצא סנדלים. המחיר העולמי הוא 20 דולר לזוג ודולר אחד שווה 3 ₪. ההובלה של זוג, לכל כיוון, עלתה עד עכשיו 2 דולר והתייקרה ל-5 דולר. ללא מסחר בכלל, המחיר במדינה היה 72 ₪. מה קורה?",
+        "answer": "המחיר עולה ל-72 ₪ והמדינה מפסיקה לייבא",
+        "traps": [
+          "המחיר עולה ל-75 ₪ והמדינה מפסיקה לייבא",
+          "המחיר עולה ל-75 ₪ והמדינה מייבאת פחות",
+          "המחיר נשאר 66 ₪ והמדינה מייבאת פחות",
+          "המחיר עולה ל-72 ₪ והמדינה מייצאת"
+        ],
+        "note": "קודם זוג מיובא עלה $(20 + 2) \\cdot 3 = 66$ ₪, פחות מ-72: המדינה ייבאה והמחיר היה 66 ₪. עכשיו הוא היה עולה $(20 + 5) \\cdot 3 = 75$ ₪, יותר מ-72: אף אחד לא מייבא והמחיר הוא מחיר השוק הסגור, 72 ₪. יצוא היה מכניס רק $(20 - 5) \\cdot 3 = 45$ ₪ לזוג."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Toutes les motos d'un pays sont importées, au prix mondial fixe de 20000 ₪. L'État met un droit de douane (מכס) de 50 % de ce prix. Les consommateurs dépensent en motos 600 millions de ₪ par an en tout, avec ou sans ce droit de douane. Quelles sont l'élasticité-prix de la demande (en valeur absolue) et la recette annuelle de l'État ?",
+        "answer": "Élasticité de 1 et recette de 200 millions",
+        "traps": [
+          "Élasticité de 1 et recette de 300 millions",
+          "Élasticité de 1 et recette de 400 millions",
+          "Élasticité de 0 et recette de 200 millions",
+          "Élasticité de 0 et recette de 300 millions"
+        ],
+        "note": "Dépense constante quand le prix change : élasticité de 1. Avec le droit de douane, une moto coûte 30000 ₪, donc on en achète $\\dfrac{600000000}{30000} = 20000$. L'État reçoit 10000 ₪ sur chacune, soit 200 millions. 300 millions applique 50 % à toute la dépense ; or les 600 millions contiennent déjà le droit de douane. 400 millions est la part des vendeurs étrangers."
+      },
+      "he": {
+        "prompt": "כל האופנועים במדינה מיובאים, במחיר עולמי קבוע של 20000 ₪. המדינה מטילה מכס של 50% מהמחיר הזה. הצרכנים מוציאים על אופנועים 600 מיליון ₪ בשנה בסך הכול, עם המכס או בלעדיו. מהן גמישות הביקוש ביחס למחיר (בערך מוחלט) וההכנסה השנתית של המדינה מהמכס?",
+        "answer": "גמישות 1 והכנסה של 200 מיליון",
+        "traps": [
+          "גמישות 1 והכנסה של 300 מיליון",
+          "גמישות 1 והכנסה של 400 מיליון",
+          "גמישות 0 והכנסה של 200 מיליון",
+          "גמישות 0 והכנסה של 300 מיליון"
+        ],
+        "note": "הוצאה קבועה כשהמחיר משתנה פירושה גמישות 1. עם המכס אופנוע עולה 30000 ₪, ולכן קונים $\\dfrac{600000000}{30000} = 20000$ אופנועים. המדינה מקבלת 10000 ₪ על כל אחד, כלומר 200 מיליון. 300 מיליון מתקבל מ-50% של כל ההוצאה, אבל 600 המיליון כבר כוללים את המכס. 400 מיליון הוא החלק של המוכרים בחו\"ל."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Les deux économies sont d'abord fermées, chacune de son côté. Les habitants de A veulent toujours deux fois plus de tartes que de boîtes. Ceux de B veulent toujours deux fois plus de boîtes que de tartes. Quelle phrase est juste ?",
+        "answer": "L'économie A produit 800 tartes",
+        "traps": [
+          "L'économie A produit 800 boîtes",
+          "L'économie A produit 400 tartes",
+          "L'économie B produit 704 tartes",
+          "L'économie B produit 352 boîtes"
+        ],
+        "note": "Économie A : pour $b$ boîtes il faut $2b$ tartes, soit $\\dfrac{2b}{4} + \\dfrac{b}{20} = 220$ travailleurs, donc $b = 400$ boîtes et 800 tartes. Économie B : pour $t$ tartes il faut $2t$ boîtes, soit $\\dfrac{t}{8} + \\dfrac{2t}{4} = 220$, donc $t = 352$ tartes et 704 boîtes. Les autres phrases échangent les deux biens."
+      },
+      "he": {
+        "prompt": "בהתחלה שני המשקים סגורים, כל אחד לעצמו. תושבי משק א' רוצים תמיד פי שניים יותר עוגות מקופסאות. תושבי משק ב' רוצים תמיד פי שניים יותר קופסאות מעוגות. איזה משפט נכון?",
+        "answer": "משק א' מייצר 800 עוגות",
+        "traps": [
+          "משק א' מייצר 800 קופסאות",
+          "משק א' מייצר 400 עוגות",
+          "משק ב' מייצר 704 עוגות",
+          "משק ב' מייצר 352 קופסאות"
+        ],
+        "note": "משק א': על כל $b$ קופסאות צריך $2b$ עוגות, כלומר $\\dfrac{2b}{4} + \\dfrac{b}{20} = 220$ עובדים, ולכן $b = 400$ קופסאות ו-800 עוגות. משק ב': על כל $t$ עוגות צריך $2t$ קופסאות, כלומר $\\dfrac{t}{8} + \\dfrac{2t}{4} = 220$, ולכן $t = 352$ עוגות ו-704 קופסאות. שאר המשפטים מחליפים בין שני המוצרים."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Pour cette question et les deux suivantes, les deux économies n'en font plus qu'une, de 440 travailleurs. Tous les habitants veulent maintenant une boîte pour une tarte. Cette économie unie est fermée au reste du monde. Combien coûte une tarte de plus, en boîtes de biscuits ?",
+        "answer": "5",
+        "traps": [
+          "0,5",
+          "2",
+          "0,2",
+          "1"
+        ],
+        "note": "Les travailleurs de B ont l'avantage relatif (יתרון יחסי) pour les tartes : une tarte leur coûte 0,5 boîte, contre 5 pour ceux de A. Si B ne fait que des tartes et A que des boîtes, on a 1760 tartes et 4400 boîtes : trop peu de tartes. Des travailleurs de A en font donc aussi (point final : 2200 et 2200), et une tarte de plus coûte 5 boîtes. 0,2 est le rapport inversé ; 0,5 est le coût chez B, qui ne fait déjà plus que des tartes."
+      },
+      "he": {
+        "prompt": "בשאלה הזאת ובשתי השאלות הבאות שני המשקים מתאחדים למשק אחד של 440 עובדים. כל התושבים רוצים עכשיו קופסה אחת על כל עוגה. המשק המאוחד סגור לשאר העולם. כמה עולה עוגה נוספת, בקופסאות עוגיות?",
+        "answer": "5",
+        "traps": [
+          "0.5",
+          "2",
+          "0.2",
+          "1"
+        ],
+        "note": "לעובדים של משק ב' יש יתרון יחסי בעוגות: עוגה עולה להם 0.5 קופסה, לעומת 5 אצל העובדים של משק א'. אם ב' מייצרים רק עוגות ו-א' רק קופסאות, מתקבלות 1760 עוגות ו-4400 קופסאות: מעט מדי עוגות. לכן גם חלק מהעובדים של א' מייצרים עוגות (בנקודה הסופית: 2200 ו-2200), ועוגה נוספת עולה 5 קופסאות. 0.2 הוא היחס ההפוך. 0.5 היא העלות אצל ב', שכבר מייצרים רק עוגות."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "L'économie unie peut maintenant commercer avec le monde, où une tarte s'échange contre 4 boîtes. L'État prend un droit de douane (מכס) de 2 boîtes sur chaque tarte importée ; rien d'autre n'est taxé. Que se passe-t-il ?",
+        "answer": "Il n'y a aucun commerce avec le monde",
+        "traps": [
+          "L'économie importe des tartes",
+          "L'économie exporte des tartes",
+          "L'économie ne produit plus aucune tarte",
+          "L'économie consomme plus de tartes qu'avant"
+        ],
+        "note": "Produire une tarte de plus coûte 5 boîtes. L'importer coûterait $4 + 2 = 6$ boîtes : trop cher. En exporter une ne rapporterait que 4 boîtes, moins que les 5 qu'elle coûte. Personne ne gagne à commercer et tout reste comme en économie fermée. Sans le droit de douane, l'économie importerait des tartes, à 4 boîtes au lieu de 5."
+      },
+      "he": {
+        "prompt": "המשק המאוחד יכול עכשיו לסחור עם העולם, שבו מחליפים עוגה אחת ב-4 קופסאות. המדינה גובה מכס של 2 קופסאות על כל עוגה מיובאת, ואין שום מס אחר. מה קורה?",
+        "answer": "אין שום מסחר עם העולם",
+        "traps": [
+          "המשק מייבא עוגות",
+          "המשק מייצא עוגות",
+          "המשק לא מייצר יותר שום עוגה",
+          "המשק צורך יותר עוגות מקודם"
+        ],
+        "note": "ייצור עוגה נוספת עולה 5 קופסאות. יבוא של עוגה היה עולה $4 + 2 = 6$ קופסאות: יקר מדי. יצוא של עוגה היה מכניס רק 4 קופסאות, פחות מ-5 הקופסאות שהיא עולה. אף אחד לא מרוויח ממסחר והכול נשאר כמו במשק הסגור. ללא המכס המשק היה מייבא עוגות, ב-4 קופסאות במקום 5."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Le droit de douane est supprimé ; une tarte s'échange toujours contre 4 boîtes sur le marché mondial. Une formation donne à un travailleur de A la même production que celle d'un travailleur de B. Combien ce travailleur est-il prêt à payer pour elle au maximum, en boîtes par jour ?",
+        "answer": "12",
+        "traps": [
+          "28",
+          "16",
+          "4",
+          "32"
+        ],
+        "note": "On compare ce que chacun gagne au prix mondial. Travailleur de A : 20 boîtes, ou 4 tartes qui valent $4 \\cdot 4 = 16$ boîtes ; il gagne 20. Travailleur de B : 8 tartes qui valent $8 \\cdot 4 = 32$ boîtes, ou 4 boîtes ; il gagne 32. La formation vaut $32 - 20 = 12$. 16 compare les tartes seulement et 28 compare 32 aux 4 boîtes de B."
+      },
+      "he": {
+        "prompt": "המכס בוטל, ובשוק העולמי עדיין מחליפים עוגה אחת ב-4 קופסאות. הכשרה מקצועית מאפשרת לעובד של משק א' לייצר בדיוק כמו עובד של משק ב'. מהו הסכום המרבי שהעובד הזה מוכן לשלם עליה, בקופסאות ליום?",
+        "note": "משווים כמה כל עובד מרוויח במחיר העולמי. עובד של א': 20 קופסאות, או 4 עוגות ששוות $4 \\cdot 4 = 16$ קופסאות, ולכן הוא מרוויח 20. עובד של ב': 8 עוגות ששוות $8 \\cdot 4 = 32$ קופסאות, או 4 קופסאות, ולכן הוא מרוויח 32. ההכשרה שווה $32 - 20 = 12$. 16 משווה רק את העוגות ו-28 משווה את 32 ל-4 הקופסאות של ב'."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Combien d'arbres le pays exporte-t-il ?",
+        "answer": "30",
+        "traps": [
+          "40",
+          "70",
+          "10",
+          "110"
+        ],
+        "note": "Un producteur peut vendre à 70 ₪ au monde, donc le prix dans le pays est aussi 70 ₪. L'offre est 70, la demande est $180 - 2 \\cdot 70 = 40$, et l'export est $70 - 40 = 30$. 40 est ce qui reste dans le pays et 70 est toute la production."
+      },
+      "he": {
+        "prompt": "כמה שתילים המדינה מייצאת?",
+        "note": "יצרן יכול למכור לעולם ב-70 ₪, ולכן גם המחיר במדינה הוא 70 ₪. הכמות המוצעת היא 70, הכמות המבוקשת היא $180 - 2 \\cdot 70 = 40$, והיצוא הוא $70 - 40 = 30$. 40 היא הכמות שנשארת במדינה ו-70 היא כל התוצרת."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Quel est le bien-être social total (רווחה חברתית) du pays, en ₪ ?",
+        "answer": "3450",
+        "traps": [
+          "2850",
+          "3900",
+          "2250",
+          "3600"
+        ],
+        "note": "Consommateurs (la demande part de 90 ₪) : $\\dfrac{20 \\cdot 40}{2} = 400$. Producteurs : $\\dfrac{70 \\cdot 70}{2} = 2450$. Voisins : $15 \\cdot 40 = 600$, pour les seuls arbres plantés dans le pays. Total : $400 + 2450 + 600 = 3450$. 2850 oublie les voisins et 3900 compte aussi l'avantage sur les arbres exportés."
+      },
+      "he": {
+        "prompt": "מהי הרווחה החברתית הכוללת במדינה, בשקלים?",
+        "note": "צרכנים (הביקוש מתחיל ב-90 ₪): $\\dfrac{20 \\cdot 40}{2} = 400$. יצרנים: $\\dfrac{70 \\cdot 70}{2} = 2450$. שכנים: $15 \\cdot 40 = 600$, רק על השתילים שניטעים במדינה. סך הכול: $400 + 2450 + 600 = 3450$. 2850 שוכח את השכנים ו-3900 מחשב את התועלת גם על השתילים המיוצאים."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "L'État met une taxe de 14 ₪ sur chaque arbre exporté. Combien d'arbres le pays exporte-t-il alors ?",
+        "answer": "0",
+        "traps": [
+          "30",
+          "16",
+          "15",
+          "12"
+        ],
+        "note": "Un arbre exporté ne rapporte plus que $70 - 14 = 56$ ₪. Or sans commerce le prix du pays est 60 ₪ : $180 - 2P = P$. Les producteurs vendent donc tout dans le pays, à 60 ₪, et l'export est nul. 30 est l'export sans la taxe. 12 est l'écart entre la demande et l'offre à 56 ₪, un prix auquel personne ne vend."
+      },
+      "he": {
+        "prompt": "המדינה מטילה מס של 14 ₪ על כל שתיל מיוצא. כמה שתילים המדינה מייצאת כעת?",
+        "note": "שתיל מיוצא מכניס עכשיו רק $70 - 14 = 56$ ₪. אבל ללא מסחר המחיר במדינה הוא 60 ₪, כי $180 - 2P = P$. לכן היצרנים מוכרים את הכול בתוך המדינה ב-60 ₪, ואין יצוא. 30 הוא היצוא ללא המס. 12 הוא הפער בין הביקוש להיצע במחיר 56 ₪, מחיר שאף אחד לא מוכר בו."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "À la place de la taxe sur les arbres exportés, l'État verse aux acheteurs du pays une subvention (סובסידיה) de 10 ₪ par arbre acheté. Quel est le bien-être social total, en ₪ ?",
+        "answer": "3650",
+        "traps": [
+          "4250",
+          "2750",
+          "3450",
+          "3350"
+        ],
+        "note": "Les producteurs reçoivent toujours 70 ₪, les acheteurs paient 60 ₪ et prennent $180 - 2 \\cdot 60 = 60$ arbres. Consommateurs : $\\dfrac{30 \\cdot 60}{2} = 900$. Producteurs : 2450. Voisins : $15 \\cdot 60 = 900$. Coût pour l'État : $10 \\cdot 60 = 600$. Total : $900 + 2450 + 900 - 600 = 3650$. 4250 oublie que la subvention est payée par la société."
+      },
+      "he": {
+        "prompt": "במקום המס על השתילים המיוצאים, המדינה נותנת לקונים במדינה סובסידיה של 10 ₪ על כל שתיל. מהי הרווחה החברתית הכוללת, בשקלים?",
+        "note": "היצרנים עדיין מקבלים 70 ₪, והקונים משלמים 60 ₪ וקונים $180 - 2 \\cdot 60 = 60$ שתילים. צרכנים: $\\dfrac{30 \\cdot 60}{2} = 900$. יצרנים: 2450. שכנים: $15 \\cdot 60 = 900$. עלות למדינה: $10 \\cdot 60 = 600$. סך הכול: $900 + 2450 + 900 - 600 = 3650$. 4250 שוכח שהחברה היא שמשלמת את הסובסידיה."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "À l'équilibre, quelle phrase est juste, par semaine ?",
+        "answer": "Un propriétaire de fabrique de casques gagne 1200 ₪",
+        "traps": [
+          "Un propriétaire de fabrique de vélos gagne 1200 ₪",
+          "Un propriétaire de fabrique de vélos gagne 4200 ₪",
+          "Le salaire d'un ouvrier est de 2100 ₪",
+          "Le salaire d'un ouvrier est de 2700 ₪"
+        ],
+        "note": "On compare ce que rapporte chaque ouvrier de plus. Vélos : 3600, 3000, 2400, 1800, 900 ₪. Casques : 3300, 2700, 2100, 1500, 900 ₪. Chaque valeur correspond à 40 places : le 180e ouvrier est sur la cinquième, 2400 ₪, et c'est le salaire. Une fabrique de casques prend 2 ouvriers : $40 \\cdot 150 - 2 \\cdot 2400 = 1200$. Une fabrique de vélos gagne $30 \\cdot 300 - 3 \\cdot 2400 = 1800$."
+      },
+      "he": {
+        "prompt": "בשיווי משקל, איזה משפט נכון, בחישוב לשבוע?",
+        "answer": "בעל מפעל קסדות מרוויח 1200 ₪",
+        "traps": [
+          "בעל מפעל אופניים מרוויח 1200 ₪",
+          "בעל מפעל אופניים מרוויח 4200 ₪",
+          "השכר של פועל הוא 2100 ₪",
+          "השכר של פועל הוא 2700 ₪"
+        ],
+        "note": "משווים כמה מכניס כל פועל נוסף. אופניים: 3600, 3000, 2400, 1800 ו-900 ₪. קסדות: 3300, 2700, 2100, 1500 ו-900 ₪. לכל ערך מתאימים 40 מקומות עבודה: הפועל ה-180 נמצא בערך החמישי, 2400 ₪, וזה השכר. מפעל קסדות מעסיק 2 פועלים: $40 \\cdot 150 - 2 \\cdot 2400 = 1200$. מפעל אופניים מרוויח $30 \\cdot 300 - 3 \\cdot 2400 = 1800$."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "L'État met une taxe de 50 ₪ par vélo, payée par le fabricant ; le prix de vente reste 300 ₪. Quel est le nouveau salaire, en ₪ par semaine ?",
+        "answer": "2100",
+        "traps": [
+          "2400",
+          "2000",
+          "2350",
+          "2500"
+        ],
+        "note": "Un vélo ne rapporte plus que 250 ₪ au fabricant : ses ouvriers rapportent 3000, 2500, 2000, 1500, 750 ₪. Avec les casques (3300, 2700, 2100…), le classement devient 3300, 3000, 2700, 2500, 2100. Le 180e ouvrier est sur la cinquième valeur : 2100 ₪, un 3e ouvrier chez les casques. 2350 retire la taxe du salaire, mais elle porte sur le vélo."
+      },
+      "he": {
+        "prompt": "המדינה מטילה מס של 50 ₪ על כל זוג אופניים, שהיצרן משלם, ומחיר המכירה נשאר 300 ₪. מהו השכר החדש, בשקלים לשבוע?",
+        "note": "ליצרן נשארים רק 250 ₪ מכל זוג אופניים, ולכן הפועלים שלו מכניסים 3000, 2500, 2000, 1500 ו-750 ₪. יחד עם הקסדות (3300, 2700, 2100 וכן הלאה) הדירוג הוא 3300, 3000, 2700, 2500, 2100. הפועל ה-180 נמצא בערך החמישי: 2100 ₪, פועל שלישי במפעל קסדות. 2350 מחסיר את המס מהשכר, אבל המס מוטל על האופניים."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "Avec cette taxe de 50 ₪ par vélo, combien gagne le propriétaire d'une fabrique de casques, en ₪ par semaine ?",
+        "answer": "1800",
+        "traps": [
+          "1200",
+          "900",
+          "3900",
+          "1300"
+        ],
+        "note": "Au salaire de 2100 ₪, une fabrique de casques prend 2 ou 3 ouvriers : $40 \\cdot 150 - 2 \\cdot 2100 = 1800$ et $54 \\cdot 150 - 3 \\cdot 2100 = 1800$. La taxe sur les vélos l'aide : ses ouvriers lui coûtent moins cher. 1200 est son profit avant la taxe et 1300 est celui d'une fabrique de vélos après la taxe."
+      },
+      "he": {
+        "prompt": "עם המס הזה, 50 ₪ לזוג אופניים, כמה מרוויח בעל מפעל קסדות, בשקלים לשבוע?",
+        "note": "בשכר של 2100 ₪ מפעל קסדות מעסיק 2 או 3 פועלים: $40 \\cdot 150 - 2 \\cdot 2100 = 1800$ וגם $54 \\cdot 150 - 3 \\cdot 2100 = 1800$. המס על האופניים עוזר לו: הפועלים שלו עולים פחות. 1200 הוא הרווח שלו לפני המס ו-1300 הוא הרווח של מפעל אופניים אחרי המס."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "La taxe est supprimée. Une nouvelle méthode de travail, gratuite, permet à chaque fabrique de vélos de faire 5 vélos de plus par semaine qu'avant, quel que soit le nombre d'ouvriers, à condition d'en avoir au moins un. Combien gagne le propriétaire d'une fabrique de vélos, en ₪ par semaine ?",
+        "answer": "3300",
+        "traps": [
+          "1800",
+          "6300",
+          "1500",
+          "5100"
+        ],
+        "note": "Les 5 vélos en plus s'ajoutent au premier ouvrier seulement ; les suivants ajoutent toujours 10, 8, 6 et 3. Le salaire reste donc 2400 ₪. Avec 3 ouvriers : $35 \\cdot 300 - 3 \\cdot 2400 = 3300$, soit $5 \\cdot 300 = 1500$ de plus que les 1800 d'avant. 6300 ajoute 5 vélos pour chacun des 3 ouvriers."
+      },
+      "he": {
+        "prompt": "המס בוטל. שיטת עבודה חדשה, ללא עלות, מאפשרת לכל מפעל אופניים לייצר 5 זוגות אופניים יותר בשבוע מאשר קודם, בכל מספר של פועלים, ובלבד שיש לפחות פועל אחד. כמה מרוויח בעל מפעל אופניים, בשקלים לשבוע?",
+        "note": "5 זוגות האופניים הנוספים מתווספים רק עם הפועל הראשון, והבאים אחריו עדיין מוסיפים 10, 8, 6 ו-3. לכן השכר נשאר 2400 ₪. עם 3 פועלים: $35 \\cdot 300 - 3 \\cdot 2400 = 3300$, כלומר $5 \\cdot 300 = 1500$ יותר מהרווח הקודם, 1800. 6300 מוסיף 5 זוגות אופניים על כל אחד מ-3 הפועלים."
+      }
+    }
+  ]
+}

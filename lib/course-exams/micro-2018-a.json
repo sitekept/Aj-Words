@@ -1,0 +1,653 @@
+{
+  "id": "micro-2018-a",
+  "listPrefix": "perso-micro-",
+  "minutes": 150,
+  "title": {
+    "fr": "D'après 2018 — moed\u00a0A",
+    "he": "לפי 2018 — מועד\u00a0א'"
+  },
+  "groups": [
+    {
+      "id": "a",
+      "fr": [
+        "Un petit pays cultive des carottes et des oignons avec trois ressources : la terre, le travail et l'eau. Pour une tonne de légumes, il faut les trois ressources à la fois. Le tableau donne ce que demande une tonne de chaque légume, et ce que le pays possède chaque année.",
+        {
+          "head": [
+            "Ressource",
+            "1 t de carottes",
+            "1 t d'oignons",
+            "En tout"
+          ],
+          "rows": [
+            [
+              "Terre (dunams)",
+              "1",
+              "3",
+              "240"
+            ],
+            [
+              "Travail (ouvriers)",
+              "3",
+              "1",
+              "240"
+            ],
+            [
+              "Eau (unités)",
+              "1",
+              "1",
+              "100"
+            ]
+          ]
+        },
+        "Les habitants consomment toujours 3 tonnes de carottes pour 2 tonnes d'oignons. Les quantités ne sont pas forcément entières. Une ressource peut rester en partie inutilisée."
+      ],
+      "he": [
+        "מדינה קטנה מגדלת גזר ובצל בעזרת שלושה גורמי ייצור: קרקע, עבודה ומים. לכל טונה של ירק דרושים שלושת הגורמים גם יחד. הטבלה מציגה כמה דורשת טונה אחת מכל ירק, וכמה יש למדינה בכל שנה.",
+        {
+          "head": [
+            "גורם ייצור",
+            "טונת גזר",
+            "טונת בצל",
+            "סך הכול במשק"
+          ],
+          "rows": [
+            [
+              "קרקע (דונם)",
+              "1",
+              "3",
+              "240"
+            ],
+            [
+              "עבודה (עובדים)",
+              "3",
+              "1",
+              "240"
+            ],
+            [
+              "מים (יחידות)",
+              "1",
+              "1",
+              "100"
+            ]
+          ]
+        },
+        "התושבים צורכים תמיד 3 טונות גזר על כל 2 טונות בצל. הכמויות אינן חייבות להיות שלמות. ייתכן שחלק מגורם ייצור יישאר ללא שימוש."
+      ]
+    },
+    {
+      "id": "b",
+      "fr": [
+        "Une vallée ne produit que des dattes. Elle compte 100 palmeraies de type A et 100 de type B. Chacune a un propriétaire différent, qui n'y travaille pas. Il y a aussi 850 travailleurs identiques, donc 1050 habitants en tout.",
+        "Le tableau donne la production d'une palmeraie, en kg de dattes par mois. Au-delà de 8 ouvriers, elle n'augmente plus. Les salaires sont le seul coût. Ils sont payés en kg de dattes, et tous les marchés sont en concurrence parfaite.",
+        {
+          "head": [
+            "Ouvriers",
+            "Type A",
+            "Type B"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1050",
+              "950"
+            ],
+            [
+              "2",
+              "1700",
+              "1800"
+            ],
+            [
+              "3",
+              "2150",
+              "2500"
+            ],
+            [
+              "4",
+              "2350",
+              "3100"
+            ],
+            [
+              "5",
+              "2400",
+              "3500"
+            ],
+            [
+              "6",
+              "2400",
+              "3750"
+            ],
+            [
+              "7",
+              "2400",
+              "3900"
+            ],
+            [
+              "8",
+              "2400",
+              "4000"
+            ]
+          ]
+        },
+        "Pour un travailleur, l'effort d'un mois de travail équivaut à une perte de 120 kg : il refuse de travailler pour moins. Un travailleur sans emploi ne fait pas cet effort."
+      ],
+      "he": [
+        "בעמק מייצרים רק תמרים. יש בו 100 מטעים מסוג א' ו-100 מטעים מסוג ב'. לכל מטע בעלים אחר, שאינו עובד בו. בנוסף יש 850 עובדים זהים, ולכן בסך הכול 1050 תושבים.",
+        "הטבלה מציגה את התפוקה של מטע אחד, בק\"ג תמרים לחודש. מעבר ל-8 עובדים התפוקה אינה גדלה עוד. השכר הוא העלות היחידה. הוא משולם בק\"ג תמרים, וכל השווקים הם שווקים של תחרות משוכללת.",
+        {
+          "head": [
+            "עובדים",
+            "סוג א'",
+            "סוג ב'"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1050",
+              "950"
+            ],
+            [
+              "2",
+              "1700",
+              "1800"
+            ],
+            [
+              "3",
+              "2150",
+              "2500"
+            ],
+            [
+              "4",
+              "2350",
+              "3100"
+            ],
+            [
+              "5",
+              "2400",
+              "3500"
+            ],
+            [
+              "6",
+              "2400",
+              "3750"
+            ],
+            [
+              "7",
+              "2400",
+              "3900"
+            ],
+            [
+              "8",
+              "2400",
+              "4000"
+            ]
+          ]
+        },
+        "מבחינת העובד, המאמץ של חודש עבודה שקול להפסד של 120 ק\"ג, ולכן הוא מסרב לעבוד בשכר נמוך מזה. עובד שאינו מועסק אינו משקיע מאמץ זה."
+      ]
+    },
+    {
+      "id": "c",
+      "fr": [
+        "Le marché du miel est en concurrence parfaite. $P$ est le prix d'un kilo en ₪, et les quantités sont en milliers de kilos par mois.",
+        "La demande est $X_D = 300 - 20P$. L'offre des producteurs du pays est $X_S = 40P - 120$ ; à un prix de 3 ₪ ou moins, ils n'offrent rien. Ils n'ont pas de coût fixe.",
+        "Sauf indication contraire, l'économie est fermée et l'État n'intervient pas. Le bien-être total (רווחה) et les profits se comptent en milliers de ₪ par mois."
+      ],
+      "he": [
+        "שוק הדבש הוא שוק של תחרות משוכללת. $P$ הוא המחיר של קילו דבש ב-₪, והכמויות הן באלפי ק\"ג לחודש.",
+        "הביקוש הוא $X_D = 300 - 20P$. ההיצע של היצרנים המקומיים הוא $X_S = 40P - 120$ ובמחיר של 3 ₪ או פחות הם אינם מציעים דבר. אין להם עלות קבועה.",
+        "אלא אם נאמר אחרת, המשק סגור והמדינה אינה מתערבת. הרווחה הכוללת והרווחים נמדדים באלפי ₪ לחודש."
+      ]
+    },
+    {
+      "id": "d",
+      "fr": [
+        "Chaque mois, Sofia dépense exactement 5 % de son revenu en houmous et en pitas, pour les deux ensemble. Elle mange toujours une pita avec chaque portion de houmous, jamais l'un sans l'autre.",
+        "Son revenu et les deux prix sont positifs. Elle ne change pas ces habitudes quand son revenu ou les prix changent."
+      ],
+      "he": [
+        "בכל חודש סופיה מוציאה בדיוק 5% מהכנסתה על חומוס ועל פיתות, על שניהם יחד. היא אוכלת תמיד פיתה אחת עם כל מנת חומוס, ולעולם לא את האחד בלי השני.",
+        "ההכנסה שלה ושני המחירים חיוביים. היא אינה משנה את ההרגלים האלה כשההכנסה או המחירים משתנים."
+      ]
+    },
+    {
+      "id": "e",
+      "fr": [
+        "Dans une ville, 600 personnes veulent vendre leur scooter d'occasion, un chacune. Il y a 300 bons scooters et 300 mauvais. Un mauvais scooter ne vaut rien, ni pour son propriétaire ni pour un acheteur. Un bon scooter vaut 2000 ₪ pour son propriétaire et 3000 ₪ pour n'importe quel acheteur.",
+        "Il y a 900 acheteurs. Chacun veut au plus un scooter et a assez d'argent. Un propriétaire vend si le prix est au moins égal à ce que son scooter vaut pour lui. Un acheteur qui ne connaît pas la qualité est prêt à payer au plus la valeur moyenne des scooters en vente.",
+        "Vendeurs et acheteurs sont en concurrence parfaite. Les propriétaires connaissent toujours la qualité de leur scooter, et tout le monde connaît les chiffres ci-dessus."
+      ],
+      "he": [
+        "בעיר אחת 600 אנשים רוצים למכור את הקטנוע המשומש שלהם, אחד לכל אדם. יש 300 קטנועים טובים ו-300 גרועים. קטנוע גרוע אינו שווה דבר, לא לבעליו ולא לקונה. קטנוע טוב שווה 2000 ₪ לבעליו ו-3000 ₪ לכל קונה.",
+        "יש 900 קונים. כל אחד מהם רוצה לכל היותר קטנוע אחד ויש לו מספיק כסף. בעל קטנוע מוכר אותו אם המחיר אינו נמוך מהשווי של הקטנוע בעיניו. קונה שאינו יודע מה האיכות מוכן לשלם לכל היותר את השווי הממוצע של הקטנועים המוצעים למכירה.",
+        "בין המוכרים ובין הקונים יש תחרות משוכללת. בעלי הקטנועים יודעים תמיד מה איכות הקטנוע שלהם, וכולם מכירים את הנתונים שלמעלה."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "L'économie est fermée (משק סגור) et efficace. Combien de tonnes d'oignons les habitants consomment-ils par an ?",
+        "answer": "40",
+        "traps": [
+          "60",
+          "30",
+          "70",
+          "50"
+        ],
+        "note": "Soit $c$ les carottes et $o$ les oignons, avec $c = \\dfrac{3}{2}o$. L'eau impose $c + o = 100$, donc $o = 40$ et $c = 60$. On vérifie le reste : $60 + 3 \\cdot 40 = 180$ dunams et $3 \\cdot 60 + 40 = 220$ ouvriers, c'est moins que 240. Pièges : 60 est la quantité de carottes ; 30 et 70 sont des sommets de la courbe de transformation, sans la bonne proportion."
+      },
+      "he": {
+        "prompt": "המשק סגור ויעיל. כמה טונות בצל צורכים התושבים בשנה?",
+        "note": "נסמן ב-$c$ את כמות הגזר וב-$o$ את כמות הבצל, כאשר $c = \\dfrac{3}{2}o$. מגבלת המים היא $c + o = 100$ ולכן $o = 40$ וגם $c = 60$. בודקים את שאר הגורמים: $60 + 3 \\cdot 40 = 180$ דונם, ואילו $3 \\cdot 60 + 40 = 220$ עובדים, פחות מ-240 בשני המקרים. הטעויות הנפוצות: 60 היא כמות הגזר, ואילו 30 ו-70 הן נקודות שבירה של עקומת התמורה שאינן ביחס הנכון."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "L'économie reste fermée, mais une organisation d'aide lui envoie maintenant 15 tonnes d'oignons par an, gratuitement. Combien de tonnes d'oignons les habitants consomment-ils par an ?",
+        "answer": "46",
+        "traps": [
+          "55",
+          "40",
+          "31",
+          "69"
+        ],
+        "note": "Avec le cadeau, les oignons consommés sont les oignons produits plus 15. L'eau donne donc $c + (o - 15) = 100$. Avec $c = \\dfrac{3}{2}o$, on trouve $\\dfrac{5}{2}o = 115$, donc $o = 46$ et $c = 69$. Le pays produit 31 tonnes d'oignons, et la terre et le travail suffisent (162 dunams et 238 ouvriers). Piège : 55 ajoute le cadeau à l'ancienne consommation, mais le pays en profite pour produire aussi plus de carottes."
+      },
+      "he": {
+        "prompt": "המשק נשאר סגור, אבל ארגון סיוע נותן לו עכשיו מתנה של 15 טונות בצל בשנה. כמה טונות בצל צורכים התושבים בשנה?",
+        "note": "עם המתנה, כמות הבצל הנצרכת היא הכמות המיוצרת ועוד 15. לכן מגבלת המים היא $c + (o - 15) = 100$. מאחר ש-$c = \\dfrac{3}{2}o$ מקבלים $\\dfrac{5}{2}o = 115$ ולכן $o = 46$ וגם $c = 69$. המשק מייצר 31 טונות בצל, והקרקע והעבודה מספיקות (162 דונם ו-238 עובדים). הטעות הנפוצה: 55 מוסיף את המתנה לצריכה הקודמת, אבל המשק מנצל אותה גם כדי לייצר יותר גזר."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Il n'y a plus de cadeau. Le pays s'ouvre au commerce mondial. Il est petit et ne change pas les prix mondiaux : 1 tonne d'oignons s'échange contre 6 tonnes de carottes. Combien de tonnes d'oignons produit-il par an ?",
+        "answer": "80",
+        "traps": [
+          "40",
+          "70",
+          "30",
+          "100"
+        ],
+        "note": "Sur la courbe de transformation, une tonne d'oignons coûte $\\dfrac{1}{3}$, puis 1, puis 3 tonnes de carottes. Le monde en donne 6 : chaque tonne d'oignons vaut la peine, le pays ne fait que des oignons. La terre limite à $\\dfrac{240}{3} = 80$ tonnes. Pièges : 100 ne regarde que l'eau, et 40 est la production en économie fermée."
+      },
+      "he": {
+        "prompt": "המתנה מתבטלת והמשק נפתח למסחר עולמי. הוא קטן ואינו משפיע על המחירים בעולם: טונת בצל אחת מוחלפת ב-6 טונות גזר. כמה טונות בצל הוא מייצר בשנה?",
+        "note": "לאורך עקומת התמורה טונת בצל עולה $\\dfrac{1}{3}$ טונת גזר, אחר כך 1 ולבסוף 3 טונות. בעולם מקבלים תמורתה 6 ולכן כל טונת בצל משתלמת, והמשק מייצר רק בצל. הקרקע מגבילה את הייצור ל-$\\dfrac{240}{3} = 80$ טונות. הטעויות הנפוצות: 100 מתחשב רק במים, ו-40 הוא הייצור במשק סגור."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Toujours avec ce commerce mondial (1 tonne d'oignons contre 6 tonnes de carottes), combien de tonnes d'oignons les habitants consomment-ils par an ?",
+        "answer": "64",
+        "traps": [
+          "80",
+          "40",
+          "16",
+          "96"
+        ],
+        "note": "Le pays produit 80 tonnes d'oignons et vend ce qu'il ne mange pas : $c = 6 \\cdot (80 - o)$. Avec $c = \\dfrac{3}{2}o$, on trouve $480 = \\dfrac{15}{2}o$, donc $o = 64$. Il exporte 16 tonnes d'oignons contre 96 tonnes de carottes. Pièges : 80 est la production, 16 est l'exportation et 96 est la quantité de carottes."
+      },
+      "he": {
+        "prompt": "באותו מסחר עולמי (טונת בצל אחת תמורת 6 טונות גזר), כמה טונות בצל צורכים התושבים בשנה?",
+        "note": "המשק מייצר 80 טונות בצל ומוכר את מה שאינו צורך: $c = 6 \\cdot (80 - o)$. מאחר ש-$c = \\dfrac{3}{2}o$ מקבלים $480 = \\dfrac{15}{2}o$ ולכן $o = 64$. הוא מייצא 16 טונות בצל תמורת 96 טונות גזר. הטעויות הנפוצות: 80 הוא הייצור, 16 הוא היצוא ו-96 היא כמות הגזר."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Quel est le salaire d'équilibre, en kg de dattes par mois ?",
+        "answer": "250",
+        "traps": [
+          "120",
+          "400",
+          "200",
+          "450"
+        ],
+        "note": "On classe les productions marginales (תפוקה שולית). Celles qui dépassent 250 sont les 3 premières du type A et les 5 premières du type B : $100 \\cdot 3 + 100 \\cdot 5 = 800$ ouvriers. Les 50 derniers travailleurs deviennent le 6e ouvrier d'une palmeraie de type B, qui ajoute $3750 - 3500 = 250$ kg. Piège : 120 est le salaire minimum accepté, mais à ce prix les palmeraies voudraient bien plus de 850 ouvriers."
+      },
+      "he": {
+        "prompt": "מהו השכר בשיווי משקל, בק\"ג תמרים לחודש?",
+        "note": "מסדרים את התפוקות השוליות מהגדולה לקטנה. אלה שגבוהות מ-250 הן של 3 העובדים הראשונים בסוג א' ושל 5 העובדים הראשונים בסוג ב': $100 \\cdot 3 + 100 \\cdot 5 = 800$ עובדים. 50 העובדים הנותרים הם העובד השישי במטעים מסוג ב', שמוסיף $3750 - 3500 = 250$ ק\"ג. הטעות הנפוצה: 120 הוא השכר הנמוך ביותר שהעובדים מוכנים לקבל, אבל בשכר הזה המטעים היו מבקשים הרבה יותר מ-850 עובדים."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "À l'équilibre, quel est le profit d'un propriétaire de palmeraie de type A, en kg de dattes par mois ?",
+        "answer": "1400",
+        "traps": [
+          "1350",
+          "1200",
+          "2150",
+          "2250"
+        ],
+        "note": "Au salaire de 250, une palmeraie de type A embauche 3 ouvriers : le 3e ajoute 450 kg, le 4e seulement 200. Profit : $2150 - 3 \\cdot 250 = 1400$. Pièges : 1350 est le profit avec 4 ouvriers, 1200 avec 2 ouvriers ; 2150 est la production ; 2250 est le profit d'une palmeraie de type B."
+      },
+      "he": {
+        "prompt": "מהו הרווח של בעל מטע מסוג א' בשיווי משקל, בק\"ג תמרים לחודש?",
+        "note": "בשכר 250 מטע מסוג א' מעסיק 3 עובדים: השלישי מוסיף 450 ק\"ג והרביעי רק 200. הרווח הוא $2150 - 3 \\cdot 250 = 1400$. הטעויות הנפוצות: 1350 הוא הרווח עם 4 עובדים, 1200 הוא הרווח עם 2 עובדים, 2150 היא התפוקה, ו-2250 הוא הרווח של מטע מסוג ב'."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "À l'équilibre, quelle est la production de dattes par habitant (propriétaires compris), en kg par mois, arrondie à l'unité ?",
+        "answer": "550",
+        "traps": [
+          "679",
+          "538",
+          "562",
+          "500"
+        ],
+        "note": "Type A : $100 \\cdot 2150 = 215000$. Type B : 50 palmeraies ont 5 ouvriers et 50 en ont 6, donc $50 \\cdot 3500 + 50 \\cdot 3750 = 362500$. En tout, $\\dfrac{577500}{1050} = 550$ kg. Pièges : 679 divise par les seuls travailleurs, 538 oublie les 50 derniers ouvriers, 562 met 6 ouvriers dans toutes les palmeraies de type B."
+      },
+      "he": {
+        "prompt": "מהי התפוקה לנפש בשיווי משקל (כולל בעלי המטעים), בק\"ג תמרים לחודש, מעוגלת למספר שלם?",
+        "note": "סוג א': $100 \\cdot 2150 = 215000$. בסוג ב' יש 50 מטעים עם 5 עובדים ו-50 מטעים עם 6 עובדים, ולכן התפוקה היא $50 \\cdot 3500 + 50 \\cdot 3750 = 362500$. בסך הכול מתקבלים $\\dfrac{577500}{1050} = 550$ ק\"ג לנפש. הטעויות הנפוצות: 679 מחלק רק במספר העובדים, 538 שוכח את 50 העובדים האחרונים, ו-562 מניח 6 עובדים בכל המטעים מסוג ב'."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "L'État prend trois mesures à la fois. Chaque habitant paie un impôt de 30 kg par mois. Le salaire minimum (שכר מינימום) est fixé à 420 kg par mois. Tout l'impôt est partagé à égalité entre les travailleurs sans emploi. Quelle est maintenant la production par habitant, en kg par mois, arrondie à l'unité ?",
+        "answer": "500",
+        "traps": [
+          "550",
+          "618",
+          "470",
+          "530"
+        ],
+        "note": "À 420 kg, on garde les ouvriers qui ajoutent au moins 420 kg : 3 par palmeraie de type A (le 3e ajoute 450) et 4 par palmeraie de type B (le 4e ajoute 600, le 5e 400). Production : $100 \\cdot 2150 + 100 \\cdot 3100 = 525000$, donc $\\dfrac{525000}{1050} = 500$ kg. Pièges : l'impôt change de mains mais ne détruit rien, donc on n'enlève pas 30 ; et 618 divise par les seuls travailleurs."
+      },
+      "he": {
+        "prompt": "המדינה נוקטת שלושה צעדים יחד. כל תושב משלם מס של 30 ק\"ג לחודש. שכר המינימום נקבע ל-420 ק\"ג לחודש. כל תקבולי המס מתחלקים שווה בשווה בין העובדים שאינם מועסקים. מהי עכשיו התפוקה לנפש, בק\"ג לחודש, מעוגלת למספר שלם?",
+        "note": "בשכר 420 מעסיקים רק עובדים שמוסיפים לפחות 420 ק\"ג: 3 בכל מטע מסוג א' (השלישי מוסיף 450) ו-4 בכל מטע מסוג ב' (הרביעי מוסיף 600 והחמישי 400). התפוקה היא $100 \\cdot 2150 + 100 \\cdot 3100 = 525000$ ולכן התפוקה לנפש היא $\\dfrac{525000}{1050} = 500$ ק\"ג. הטעויות הנפוצות: המס עובר מיד ליד ואינו מקטין את התפוקה, ולכן לא מחסירים 30. התוצאה 618 מתקבלת כשמחלקים רק במספר העובדים."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "On compare la situation après ces trois mesures avec l'équilibre de départ. Pour les travailleurs, on tient compte du salaire, de l'impôt, de l'aide reçue et de l'effort de travail. Qu'est-ce qui est vrai ?",
+        "answer": "La production par habitant baisse et tous les travailleurs y gagnent",
+        "traps": [
+          "La production par habitant baisse et les travailleurs sans emploi y perdent",
+          "La production par habitant baisse et les propriétaires y gagnent",
+          "La production par habitant augmente et tous les travailleurs y gagnent",
+          "La production par habitant augmente et les propriétaires y perdent"
+        ],
+        "note": "Au départ, chaque travailleur gagne $250 - 120 = 130$, effort compris. Ensuite, 700 travailleurs ont un emploi : $420 - 30 - 120 = 270$. Les 150 autres se partagent $30 \\cdot 1050 = 31500$ kg, soit 210 chacun, et il leur reste $210 - 30 = 180$ sans effort : mieux que 130. La production passe de 550 à 500 et les propriétaires y perdent. Piège : croire que perdre son emploi veut toujours dire y perdre ; ici, l'aide fait plus que compenser."
+      },
+      "he": {
+        "prompt": "משווים בין המצב אחרי שלושת הצעדים לבין שיווי המשקל ההתחלתי. אצל העובדים מביאים בחשבון את השכר, את המס, את הקצבה ואת המאמץ שבעבודה. מה נכון?",
+        "answer": "התפוקה לנפש יורדת ומצב כל העובדים משתפר",
+        "traps": [
+          "התפוקה לנפש יורדת ומצב הלא מועסקים מורע",
+          "התפוקה לנפש יורדת ומצב בעלי המטעים משתפר",
+          "התפוקה לנפש עולה ומצב כל העובדים משתפר",
+          "התפוקה לנפש עולה ומצב בעלי המטעים מורע"
+        ],
+        "note": "בהתחלה כל עובד נהנה מ-$250 - 120 = 130$ לאחר ניכוי המאמץ. אחרי הצעדים 700 עובדים מועסקים ונהנים מ-$420 - 30 - 120 = 270$ כל אחד. 150 האחרים מתחלקים ב-$30 \\cdot 1050 = 31500$ ק\"ג, כלומר 210 לכל אחד, ונשארים להם $210 - 30 = 180$ ללא מאמץ, יותר מ-130. התפוקה לנפש יורדת מ-550 ל-500 ובעלי המטעים מפסידים. הטעות הנפוצה: לחשוב שמי שמאבד את עבודתו תמיד מפסיד. כאן הקצבה מפצה אותו ויותר."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "Quelle est l'élasticité de l'offre par rapport au prix quand le kilo coûte 5 ₪ ?",
+        "answer": "$\\dfrac{5}{2}$",
+        "traps": [
+          "$\\dfrac{2}{5}$",
+          "$40$",
+          "$\\dfrac{1}{2}$",
+          "$1$"
+        ],
+        "note": "À 5 ₪, la quantité offerte est $40 \\cdot 5 - 120 = 80$. L'élasticité est $40 \\cdot \\dfrac{5}{80} = \\dfrac{5}{2}$. Pièges : 40 est seulement la pente, $\\dfrac{1}{2}$ oublie de multiplier par le prix, et $\\dfrac{2}{5}$ est la fraction à l'envers."
+      },
+      "he": {
+        "prompt": "מהי גמישות ההיצע ביחס למחיר כשמחיר הקילו הוא 5 ₪?",
+        "note": "במחיר 5 ₪ הכמות המוצעת היא $40 \\cdot 5 - 120 = 80$. הגמישות היא $40 \\cdot \\dfrac{5}{80} = \\dfrac{5}{2}$. הטעויות הנפוצות: 40 הוא רק השיפוע, $\\dfrac{1}{2}$ מתקבל כששוכחים לכפול במחיר, ואילו $\\dfrac{2}{5}$ הוא השבר ההפוך."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "Quel est le bien-être total à l'équilibre (surplus des consommateurs plus profit des producteurs) ?",
+        "answer": "960",
+        "traps": [
+          "640",
+          "320",
+          "1920",
+          "1120"
+        ],
+        "note": "Équilibre : $300 - 20P = 40P - 120$, donc $P = 7$ et $X = 160$. La demande s'annule à 15 ₪ et l'offre commence à 3 ₪. Surplus des consommateurs : $\\dfrac{(15 - 7) \\cdot 160}{2} = 640$. Profit : $\\dfrac{(7 - 3) \\cdot 160}{2} = 320$. Total : 960. Pièges : 640 et 320 ne comptent qu'un côté, 1920 oublie de diviser par 2, et 1120 est la recette."
+      },
+      "he": {
+        "prompt": "מהי הרווחה הכוללת בשיווי משקל (עודף הצרכן ועוד רווח היצרנים)?",
+        "note": "בשיווי משקל $300 - 20P = 40P - 120$ ולכן $P = 7$ וגם $X = 160$. הביקוש מתאפס ב-15 ₪ וההיצע מתחיל ב-3 ₪. עודף הצרכן הוא $\\dfrac{(15 - 7) \\cdot 160}{2} = 640$ והרווח הוא $\\dfrac{(7 - 3) \\cdot 160}{2} = 320$. בסך הכול 960. הטעויות הנפוצות: 640 ו-320 סופרים רק צד אחד, 1920 שוכח לחלק ב-2, ו-1120 הוא הפדיון."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "L'État crée une taxe de 6 ₪ par kilo vendu. Quel est maintenant le bien-être total, en comptant aussi la recette de la taxe ?",
+        "answer": "720",
+        "traps": [
+          "960",
+          "240",
+          "1200",
+          "480"
+        ],
+        "note": "L'acheteur paie 6 ₪ de plus que ce que touche le producteur. Si le producteur touche $p$, alors $300 - 20(p + 6) = 40p - 120$, donc $p = 5$, l'acheteur paie 11 et la quantité est 80. Surplus 160, profit 80, taxe $6 \\cdot 80 = 480$ : total 720. Pièges : 240 oublie la recette de la taxe, 480 ne compte qu'elle, 960 est le total sans taxe et 1200 ajoute la perte de 240 au lieu de l'enlever."
+      },
+      "he": {
+        "prompt": "המדינה מטילה מס של 6 ₪ על כל קילו שנמכר. מהי עכשיו הרווחה הכוללת, כולל תקבולי המס?",
+        "note": "הקונה משלם 6 ₪ יותר ממה שהיצרן מקבל. אם היצרן מקבל $p$ אז $300 - 20(p + 6) = 40p - 120$ ולכן $p = 5$. הקונה משלם 11 והכמות היא 80. עודף הצרכן הוא 160, הרווח הוא 80 ותקבולי המס הם $6 \\cdot 80 = 480$. בסך הכול 720. הטעויות הנפוצות: 240 שוכח את תקבולי המס, 480 סופר רק אותם, 960 היא הרווחה ללא מס, ו-1200 מוסיף את האובדן של 240 במקום להחסיר אותו."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "La taxe est supprimée. Les abeilles pollinisent les champs voisins : chaque kilo de miel produit rapporte 6 ₪ aux agriculteurs voisins, et personne ne paie les producteurs de miel pour cela. L'État verse alors aux producteurs une subvention de 6 ₪ par kilo. On compte dans le bien-être total le gain des voisins et le coût de la subvention. Que se passe-t-il par rapport au marché sans intervention ?",
+        "answer": "Le bien-être total augmente et le profit des producteurs augmente",
+        "traps": [
+          "Le bien-être total baisse et le profit des producteurs augmente",
+          "Le bien-être total ne change pas et le profit des producteurs augmente",
+          "Le bien-être total augmente et le surplus des consommateurs baisse",
+          "Le bien-être total augmente et les producteurs touchent 13 ₪ par kilo"
+        ],
+        "note": "C'est un effet externe positif (השפעה חיצונית). Sans intervention : $960 + 6 \\cdot 160 = 1920$. Avec la subvention, l'acheteur paie 3 ₪, le producteur touche 9 ₪ et la quantité est 240. Surplus 1440, profit 720, voisins 1440, coût de la subvention 1440 : total 2160. Le profit passe de 320 à 720. Pièges : croire qu'une subvention réduit toujours le bien-être, alors qu'ici elle corrige l'effet externe ; et croire que le producteur touche $7 + 6 = 13$ ₪, alors que le prix payé par l'acheteur baisse."
+      },
+      "he": {
+        "prompt": "המס מתבטל. הדבורים מאביקות את השדות השכנים: כל קילו דבש שמיוצר מועיל לחקלאים השכנים ב-6 ₪, ואף אחד אינו משלם על כך ליצרני הדבש. המדינה נותנת ליצרנים סובסידיה של 6 ₪ לקילו. ברווחה הכוללת כוללים את התועלת של השכנים ואת עלות הסובסידיה. מה קורה בהשוואה לשוק ללא התערבות?",
+        "answer": "הרווחה הכוללת עולה ורווח היצרנים עולה",
+        "traps": [
+          "הרווחה הכוללת יורדת ורווח היצרנים עולה",
+          "הרווחה הכוללת אינה משתנה ורווח היצרנים עולה",
+          "הרווחה הכוללת עולה ועודף הצרכן יורד",
+          "הרווחה הכוללת עולה והיצרנים מקבלים 13 ₪ לקילו"
+        ],
+        "note": "זוהי השפעה חיצונית חיובית. ללא התערבות הרווחה היא $960 + 6 \\cdot 160 = 1920$. עם הסובסידיה הקונה משלם 3 ₪, היצרן מקבל 9 ₪ והכמות היא 240. עודף הצרכן הוא 1440, הרווח הוא 720, תועלת השכנים היא 1440 ועלות הסובסידיה היא 1440. בסך הכול 2160. הרווח עולה מ-320 ל-720. הטעויות הנפוצות: לחשוב שסובסידיה תמיד פוגעת ברווחה, אף שכאן היא מתקנת את ההשפעה החיצונית, או לחשוב שהיצרן מקבל $7 + 6 = 13$ ₪, אף שהמחיר לקונה יורד."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "On oublie la taxe, la subvention et l'effet sur les voisins. Le pays s'ouvre au commerce mondial, où le kilo de miel coûte 4 ₪. Le pays est petit et ne change pas ce prix. Quel est maintenant le bien-être total du pays (surplus des consommateurs plus profit des producteurs du pays) ?",
+        "answer": "1230",
+        "traps": [
+          "960",
+          "1210",
+          "1530",
+          "1250"
+        ],
+        "note": "À 4 ₪, la demande est 220 et les producteurs du pays offrent 40 : on importe 180. Surplus : $\\dfrac{(15 - 4) \\cdot 220}{2} = 1210$. Profit : $\\dfrac{(4 - 3) \\cdot 40}{2} = 20$. Total : 1230. Pièges : 960 est l'économie fermée, 1210 oublie les producteurs, 1530 garde leur ancien profit de 320, et 1250 oublie de diviser leur profit par 2."
+      },
+      "he": {
+        "prompt": "מתעלמים מהמס, מהסובסידיה ומההשפעה על השכנים. המשק נפתח למסחר עולמי, שבו קילו דבש עולה 4 ₪. המשק קטן ואינו משפיע על המחיר הזה. מהי עכשיו הרווחה הכוללת במשק (עודף הצרכן ועוד רווח היצרנים המקומיים)?",
+        "note": "במחיר 4 ₪ הכמות המבוקשת היא 220 והיצרנים המקומיים מציעים 40, ולכן מייבאים 180. עודף הצרכן הוא $\\dfrac{(15 - 4) \\cdot 220}{2} = 1210$ והרווח הוא $\\dfrac{(4 - 3) \\cdot 40}{2} = 20$. בסך הכול 1230. הטעויות הנפוצות: 960 היא הרווחה במשק סגור, 1210 שוכח את היצרנים, 1530 משאיר את הרווח הקודם שלהם, 320, ואילו 1250 שוכח לחלק ב-2 את הרווח."
+      }
+    },
+    {
+      "group": "d",
+      "fr": {
+        "prompt": "Pour Sofia, quel type de bien sont les pitas, quand on regarde l'effet de son revenu ?",
+        "answer": "Un bien normal",
+        "traps": [
+          "Un bien inférieur",
+          "Un bien neutre",
+          "Un bien de Giffen",
+          "Aucune autre réponse n'est juste"
+        ],
+        "note": "Elle achète autant de pitas que de portions de houmous, soit 5 % du revenu divisé par la somme des deux prix. Si son revenu augmente de 10 %, elle achète 10 % de pitas en plus : c'est un bien normal (מוצר נורמלי). Piège : la part du revenu reste fixe, mais la quantité, elle, augmente ; un bien neutre garderait la même quantité."
+      },
+      "he": {
+        "prompt": "מבחינת סופיה, איזה סוג של מוצר הן הפיתות כשבוחנים את השפעת ההכנסה?",
+        "answer": "מוצר נורמלי",
+        "traps": [
+          "מוצר נחות",
+          "מוצר ניטרלי",
+          "מוצר גיפן",
+          "אף תשובה אחרת אינה נכונה"
+        ],
+        "note": "מספר הפיתות שהיא קונה שווה למספר מנות החומוס: 5% מההכנסה חלקי סכום שני המחירים. אם הכנסתה עולה ב-10% היא קונה 10% יותר פיתות, ולכן זהו מוצר נורמלי. הטעות הנפוצה: החלק מההכנסה קבוע, אבל הכמות עולה. במוצר ניטרלי הכמות לא הייתה משתנה."
+      }
+    },
+    {
+      "group": "d",
+      "fr": {
+        "prompt": "Toujours pour Sofia, laquelle de ces descriptions des pitas est juste ?",
+        "answer": "Un bien complémentaire du houmous",
+        "traps": [
+          "Un bien substitut du houmous",
+          "Un bien indépendant du houmous",
+          "Un bien dont la demande est élastique au prix",
+          "Aucune autre réponse n'est juste"
+        ],
+        "note": "Si le prix du houmous monte, elle peut acheter moins de repas avec le même budget : elle achète moins de houmous et aussi moins de pitas. Ce sont donc des compléments (מוצרים משלימים). La demande de pitas n'est pas élastique : si leur prix monte de 1 %, le prix du repas entier monte de moins de 1 %, et la quantité baisse de moins de 1 %. Piège : un budget fixe pour les deux ensemble ne donne pas une élasticité de 1 pour chacun."
+      },
+      "he": {
+        "prompt": "עדיין מבחינת סופיה, איזה מהתיאורים הבאים של הפיתות נכון?",
+        "answer": "מוצר משלים לחומוס",
+        "traps": [
+          "מוצר תחליפי לחומוס",
+          "מוצר בלתי תלוי בחומוס",
+          "מוצר שהביקוש אליו גמיש ביחס למחיר",
+          "אף תשובה אחרת אינה נכונה"
+        ],
+        "note": "אם מחיר החומוס עולה היא יכולה לקנות פחות ארוחות באותו תקציב, ולכן היא קונה פחות חומוס וגם פחות פיתות. אלה מוצרים משלימים. הביקוש לפיתות אינו גמיש: אם מחירן עולה ב-1% מחיר הארוחה כולה עולה בפחות מ-1%, והכמות יורדת בפחות מ-1%. הטעות הנפוצה: תקציב קבוע לשני המוצרים יחד אינו נותן גמישות של 1 לכל אחד מהם."
+      }
+    },
+    {
+      "group": "e",
+      "fr": {
+        "prompt": "Les acheteurs voient la qualité de chaque scooter. Quels sont les prix d'équilibre, en ₪ ?",
+        "answer": "0 pour les mauvais et 3000 pour les bons",
+        "traps": [
+          "0 pour les mauvais et 2000 pour les bons",
+          "0 pour tous les scooters",
+          "1500 pour tous les scooters",
+          "2000 pour tous les scooters"
+        ],
+        "note": "Il y a deux marchés séparés. Les mauvais scooters ne valent rien pour personne : prix 0. Pour les bons, 900 acheteurs veulent 300 scooters : tant que le prix est sous 3000, il y a trop d'acheteurs et le prix monte. Il s'arrête à la valeur pour l'acheteur, 3000. Piège : 2000 serait le prix s'il y avait moins d'acheteurs que de bons scooters."
+      },
+      "he": {
+        "prompt": "הקונים רואים את האיכות של כל קטנוע. מהם מחירי שיווי המשקל, ב-₪?",
+        "answer": "0 לגרועים ו-3000 לטובים",
+        "traps": [
+          "0 לגרועים ו-2000 לטובים",
+          "0 לכל הקטנועים",
+          "1500 לכל הקטנועים",
+          "2000 לכל הקטנועים"
+        ],
+        "note": "יש שני שווקים נפרדים. קטנוע גרוע אינו שווה דבר לאף אחד ולכן מחירו 0. בשוק של הטובים 900 קונים רוצים 300 קטנועים: כל עוד המחיר נמוך מ-3000 יש עודף ביקוש והמחיר עולה. הוא נעצר בשווי לקונה, 3000. הטעות הנפוצה: 2000 היה המחיר אילו היו פחות קונים מקטנועים טובים."
+      }
+    },
+    {
+      "group": "e",
+      "fr": {
+        "prompt": "Maintenant, les acheteurs ne peuvent pas distinguer un bon scooter d'un mauvais avant l'achat. Quels sont les prix d'équilibre, en ₪ ?",
+        "answer": "0 pour tous les scooters",
+        "traps": [
+          "0 pour les mauvais et 3000 pour les bons",
+          "0 pour les mauvais et 2000 pour les bons",
+          "1500 pour tous les scooters",
+          "2000 pour tous les scooters"
+        ],
+        "note": "Il n'y a plus qu'un seul prix. À 2000 ou plus, tous les scooters sont en vente, mais ils valent en moyenne $\\dfrac{0 + 3000}{2} = 1500$ : personne n'achète. Entre 0 et 2000, seuls les mauvais sont en vente et ils ne valent rien : personne n'achète. Il ne reste que le prix 0. Piège : à 1500, la valeur moyenne, les propriétaires de bons scooters refusent de vendre."
+      },
+      "he": {
+        "prompt": "עכשיו הקונים אינם יכולים להבחין לפני הקנייה בין קטנוע טוב לגרוע. מהם מחירי שיווי המשקל, ב-₪?",
+        "answer": "0 לכל הקטנועים",
+        "traps": [
+          "0 לגרועים ו-3000 לטובים",
+          "0 לגרועים ו-2000 לטובים",
+          "1500 לכל הקטנועים",
+          "2000 לכל הקטנועים"
+        ],
+        "note": "יש עכשיו מחיר אחד בלבד. במחיר 2000 ומעלה כל הקטנועים מוצעים למכירה, אבל השווי הממוצע שלהם הוא $\\dfrac{0 + 3000}{2} = 1500$ ולכן אף אחד אינו קונה. במחיר שבין 0 ל-2000 מוצעים רק הגרועים, שאינם שווים דבר, ולכן אף אחד אינו קונה. נשאר רק המחיר 0. הטעות הנפוצה: במחיר 1500, השווי הממוצע, הבעלים של הטובים מסרבים למכור."
+      }
+    },
+    {
+      "group": "e",
+      "fr": {
+        "prompt": "Une situation est efficace au sens de Pareto si on ne peut améliorer le sort de personne sans nuire à quelqu'un d'autre. On compare l'équilibre où les acheteurs voient la qualité et celui où ils ne la voient pas. Lequel est efficace ?",
+        "answer": "Seulement celui où ils voient la qualité",
+        "traps": [
+          "Seulement celui où ils ne voient pas la qualité",
+          "Les deux équilibres sont efficaces",
+          "Aucun des deux équilibres n'est efficace",
+          "On ne peut pas savoir avec ces données"
+        ],
+        "note": "Quand la qualité est visible, les 300 bons scooters passent à des acheteurs, pour qui ils valent plus : tous les échanges utiles ont lieu. Quand elle est cachée, les bons scooters restent chez leurs propriétaires. Pourtant, en vendre un à 2500 ₪ ferait gagner 500 ₪ au vendeur et 500 ₪ à l'acheteur, sans nuire à personne. Piège : un équilibre de concurrence n'est pas toujours efficace ; il faut aussi que l'information soit la même pour tous."
+      },
+      "he": {
+        "prompt": "מצב הוא יעיל פארטו אם אי אפשר לשפר את מצבו של אף אחד בלי לפגוע במישהו אחר. משווים בין שיווי המשקל שבו הקונים רואים את האיכות לבין זה שבו הם אינם רואים אותה. איזה מהם יעיל?",
+        "answer": "רק זה שבו הם רואים את האיכות",
+        "traps": [
+          "רק זה שבו הם אינם רואים את האיכות",
+          "שני שיווי המשקל יעילים",
+          "אף אחד משני שיווי המשקל אינו יעיל",
+          "אי אפשר לדעת לפי הנתונים"
+        ],
+        "note": "כשהאיכות גלויה, 300 הקטנועים הטובים עוברים לקונים, שבעיניהם הם שווים יותר: כל העסקאות המועילות מתבצעות. כשהאיכות נסתרת, הקטנועים הטובים נשארים אצל בעליהם. אבל מכירה של אחד מהם ב-2500 ₪ הייתה מועילה למוכר ב-500 ₪ ולקונה ב-500 ₪ בלי לפגוע באף אחד. הטעות הנפוצה: שיווי משקל תחרותי אינו תמיד יעיל. צריך גם שהמידע יהיה זהה לכולם."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Une économie produit deux biens, X et Y, et sa courbe de transformation (עקומת תמורה) a la forme habituelle (concave). Une nouvelle technique augmente de 25 % la quantité maximale de Y pour chaque quantité de X. Le pays continue à produire la même quantité de X qu'avant, une quantité positive mais pas maximale, et reste sur sa courbe. Que devient le coût marginal de X, en unités de Y ?",
+        "answer": "Il augmente d'exactement 25 %",
+        "traps": [
+          "Il augmente de moins de 25 %",
+          "Il augmente de plus de 25 %",
+          "Il ne change pas du tout",
+          "Il baisse d'exactement 25 %"
+        ],
+        "note": "Pour chaque X, le nouveau Y est l'ancien multiplié par $\\dfrac{5}{4}$. Le Y perdu en produisant un X de plus est donc lui aussi multiplié par $\\dfrac{5}{4}$ : si cet X coûtait 4 Y, il coûte maintenant 5 Y. C'est vrai quelle que soit la forme de la courbe. Piège : la technique de X n'a pas changé, mais son coût se mesure en Y, et on renonce maintenant à plus de Y."
+      },
+      "he": {
+        "prompt": "משק מייצר שני מוצרים, X ו-Y, ועקומת התמורה שלו היא בעלת הצורה הרגילה (קעורה). טכנולוגיה חדשה מגדילה ב-25% את הכמות המקסימלית של Y בכל כמות של X. המשק ממשיך לייצר אותה כמות של X כמו קודם, כמות חיובית שאינה מקסימלית, ונשאר על העקומה. מה קורה לעלות השולית של X, ביחידות של Y?",
+        "answer": "היא עולה ב-25% בדיוק",
+        "traps": [
+          "היא עולה בפחות מ-25%",
+          "היא עולה ביותר מ-25%",
+          "היא אינה משתנה כלל",
+          "היא יורדת ב-25% בדיוק"
+        ],
+        "note": "בכל כמות של X הכמות החדשה של Y היא הכמות הישנה כפול $\\dfrac{5}{4}$. לכן גם הוויתור על Y בייצור יחידה נוספת של X מוכפל פי $\\dfrac{5}{4}$ בדיוק: אם היחידה עלתה 4 יחידות של Y היא עולה עכשיו 5. זה נכון לכל צורה של העקומה. הטעות הנפוצה: הטכנולוגיה של X לא השתנתה, אבל העלות נמדדת ביחידות של Y, ועכשיו מוותרים על יותר Y."
+      }
+    }
+  ]
+}

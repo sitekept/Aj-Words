@@ -1,0 +1,618 @@
+{
+  "id": "micro-2017-a",
+  "listPrefix": "perso-micro-",
+  "minutes": 150,
+  "title": {
+    "fr": "D'après 2017 — moed\u00a0A",
+    "he": "לפי 2017 — מועד\u00a0א'"
+  },
+  "groups": [
+    {
+      "id": "village",
+      "fr": [
+        "Dans un village, 240 travailleurs produisent des légumes (en paniers) et des jouets. Il y a 80 travailleurs de chaque type : A, B et C. Le tableau donne ce que fait un travailleur en une journée s'il ne produit qu'un seul des deux biens.",
+        {
+          "head": [
+            "Type",
+            "Légumes",
+            "Jouets"
+          ],
+          "rows": [
+            [
+              "A",
+              "6",
+              "3"
+            ],
+            [
+              "B",
+              "5",
+              "10"
+            ],
+            [
+              "C",
+              "2",
+              "5"
+            ]
+          ]
+        },
+        "Un travailleur peut partager sa journée entre les deux biens.",
+        "Le village veut toujours exactement 800 paniers de légumes par jour et, avec cela, le plus de jouets possible. Il n'échange rien avec l'extérieur, sauf si la question dit autre chose."
+      ],
+      "he": [
+        "בכפר אחד 240 עובדים מייצרים ירקות (בסלים) וצעצועים. יש 80 עובדים מכל סוג: א', ב' ו-ג'. הטבלה מראה מה עובד אחד מייצר ביום אם הוא מייצר רק אחד משני המוצרים.",
+        {
+          "head": [
+            "סוג",
+            "ירקות",
+            "צעצועים"
+          ],
+          "rows": [
+            [
+              "א'",
+              "6",
+              "3"
+            ],
+            [
+              "ב'",
+              "5",
+              "10"
+            ],
+            [
+              "ג'",
+              "2",
+              "5"
+            ]
+          ]
+        },
+        "עובד יכול לחלק את היום שלו בין שני המוצרים.",
+        "הכפר רוצה תמיד בדיוק 800 סלי ירקות ביום ולצידם כמה שיותר צעצועים. הוא אינו סוחר עם העולם שבחוץ, אלא אם נאמר אחרת בשאלה."
+      ]
+    },
+    {
+      "id": "port",
+      "fr": [
+        "Un port compte 30 bateaux de type A et 30 bateaux de type B. Chaque bateau a son propre propriétaire, qui ne pêche pas. Il embauche des pêcheurs, leur verse un salaire et garde le reste du poisson : c'est son profit, qu'il veut le plus élevé possible.",
+        "Le tableau donne la production totale d'un bateau, en kg de poisson par jour, selon le nombre de pêcheurs à bord.",
+        {
+          "head": [
+            "Pêcheurs",
+            "Bateau A",
+            "Bateau B"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "110",
+              "90"
+            ],
+            [
+              "2",
+              "185",
+              "170"
+            ],
+            [
+              "3",
+              "230",
+              "230"
+            ],
+            [
+              "4",
+              "270",
+              "285"
+            ],
+            [
+              "5",
+              "295",
+              "320"
+            ],
+            [
+              "6",
+              "305",
+              "340"
+            ],
+            [
+              "7 ou plus",
+              "305",
+              "340"
+            ]
+          ]
+        },
+        "Il y a 140 pêcheurs, tous identiques. Ils peuvent travailler seulement dans ce port et acceptent n'importe quel salaire positif. Un pêcheur sans travail ne gagne rien.",
+        "Le marché du travail est en concurrence parfaite (תחרות משוכללת). Le salaire se compte en kg de poisson par jour."
+      ],
+      "he": [
+        "בנמל יש 30 סירות מסוג א' ו-30 סירות מסוג ב'. לכל סירה יש בעלים משלה, שאינו דג בעצמו. הוא מעסיק דייגים, משלם להם שכר ושומר לעצמו את שאר הדגים: זה הרווח שלו, והוא רוצה שיהיה גבוה ככל האפשר.",
+        "הטבלה מראה את התפוקה הכוללת של סירה, בק\"ג דגים ביום, לפי מספר הדייגים שבה.",
+        {
+          "head": [
+            "דייגים",
+            "סירה א'",
+            "סירה ב'"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "110",
+              "90"
+            ],
+            [
+              "2",
+              "185",
+              "170"
+            ],
+            [
+              "3",
+              "230",
+              "230"
+            ],
+            [
+              "4",
+              "270",
+              "285"
+            ],
+            [
+              "5",
+              "295",
+              "320"
+            ],
+            [
+              "6",
+              "305",
+              "340"
+            ],
+            [
+              "7 או יותר",
+              "305",
+              "340"
+            ]
+          ]
+        },
+        "יש 140 דייגים זהים. הם יכולים לעבוד רק בנמל הזה ומוכנים לעבוד בכל שכר חיובי. דייג ללא עבודה אינו מרוויח דבר.",
+        "שוק העבודה הוא שוק של תחרות משוכללת. השכר נמדד בק\"ג דגים ביום."
+      ]
+    },
+    {
+      "id": "miel",
+      "fr": [
+        "Le miel se vend sur un marché en concurrence parfaite, sans importation ni exportation. $P$ est le prix en ₪ par kg et $X$ la quantité en kg par jour.",
+        "Demande (ביקוש) : $X_D = 1200 - 60P$ jusqu'à $P = 20$.",
+        "Offre (היצע) : $X_S = 20P - 80$ à partir de $P = 4$."
+      ],
+      "he": [
+        "דבש נמכר בשוק של תחרות משוכללת, ללא ייבוא וללא ייצוא. $P$ הוא המחיר בשקלים לק\"ג והכמות $X$ נמדדת בק\"ג ליום.",
+        "הביקוש הוא $X_D = 1200 - 60P$ עד למחיר של 20 ₪.",
+        "ההיצע הוא $X_S = 20P - 80$ החל ממחיר של 4 ₪."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "group": "village",
+      "fr": {
+        "prompt": "Combien de jouets le village produit-il par jour, avec ses 800 paniers de légumes ?",
+        "answer": "560",
+        "traps": [
+          "480",
+          "640",
+          "880",
+          "1040"
+        ],
+        "note": "Un panier coûte 1/2 jouet au type A, 2 jouets au type B et 5/2 au type C : on met aux légumes d'abord A, puis B. Les 80 travailleurs A font 480 paniers. Il en manque 320, soit $\\dfrac{320}{5} = 64$ travailleurs B. Restent aux jouets 16 travailleurs B et les 80 de type C : $16 \\cdot 10 + 80 \\cdot 5 = 560$. 480 fait passer C avant B ; 880 est le nombre de jouets abandonnés."
+      },
+      "he": {
+        "prompt": "כמה צעצועים מייצר הכפר ביום, לצד 800 סלי הירקות?",
+        "note": "סל ירקות עולה 1/2 צעצוע לעובד מסוג א', 2 צעצועים לעובד מסוג ב' ו-5/2 לעובד מסוג ג': קודם מעבירים לירקות את סוג א' ואחריו את סוג ב'. 80 העובדים מסוג א' מייצרים 480 סלים. חסרים 320, כלומר $\\dfrac{320}{5} = 64$ עובדים מסוג ב'. לצעצועים נשארים 16 עובדים מסוג ב' וכל 80 העובדים מסוג ג': $16 \\cdot 10 + 80 \\cdot 5 = 560$. 480 מעביר את סוג ג' לפני סוג ב'; 880 הוא מספר הצעצועים שוויתרו עליהם."
+      }
+    },
+    {
+      "group": "village",
+      "fr": {
+        "prompt": "Quand le village produit ces 800 paniers et le plus de jouets possible, quel est le coût marginal (עלות שולית) d'un jouet, en paniers de légumes ?",
+        "answer": "1/2",
+        "traps": [
+          "2",
+          "2/5",
+          "5/2",
+          "11/10"
+        ],
+        "note": "À ce point, ce sont les travailleurs B qui se partagent entre les deux biens. L'un d'eux fait 10 jouets ou 5 paniers : un jouet de plus coûte $\\dfrac{5}{10} = \\dfrac{1}{2}$ panier. 2 est l'inverse, le coût d'un panier en jouets. 2/5 est le coût chez C, qui fait déjà seulement des jouets."
+      },
+      "he": {
+        "prompt": "כאשר הכפר מייצר 800 סלים אלה וכמה שיותר צעצועים, מהי העלות השולית של צעצוע, בסלי ירקות?",
+        "note": "בנקודה זו העובדים מסוג ב' הם שמתחלקים בין שני המוצרים. עובד כזה מייצר 10 צעצועים או 5 סלים ולכן עוד צעצוע עולה $\\dfrac{5}{10} = \\dfrac{1}{2}$ סל. 2 הוא ההופכי, העלות של סל בצעצועים. 2/5 היא העלות אצל סוג ג', שכבר מייצר רק צעצועים."
+      }
+    },
+    {
+      "group": "village",
+      "fr": {
+        "prompt": "Quand le village produit ces 800 paniers et le plus de jouets possible, quel est le coût moyen (עלות ממוצעת) d'un panier de légumes, en jouets ?",
+        "answer": "11/10",
+        "traps": [
+          "10/11",
+          "2",
+          "1/2",
+          "7/10"
+        ],
+        "note": "Sans légumes, le village ferait $80 \\cdot (3 + 10 + 5) = 1440$ jouets. Il en fait 560 : il a renoncé à 880 jouets pour 800 paniers. Coût moyen : $\\dfrac{880}{800} = \\dfrac{11}{10}$. 2 est le coût marginal du panier ; 7/10 divise les jouets qui restent ; 10/11 est l'inverse."
+      },
+      "he": {
+        "prompt": "כאשר הכפר מייצר 800 סלים אלה וכמה שיותר צעצועים, מהי העלות הממוצעת של סל ירקות, בצעצועים?",
+        "note": "בלי ירקות הכפר היה מייצר $80 \\cdot (3 + 10 + 5) = 1440$ צעצועים. הוא מייצר 560: ויתרו על 880 צעצועים תמורת 800 סלים. העלות הממוצעת היא $\\dfrac{880}{800} = \\dfrac{11}{10}$. 2 היא העלות השולית של סל; 7/10 מחלק את הצעצועים שנשארו; 10/11 הוא ההופכי."
+      }
+    },
+    {
+      "group": "village",
+      "fr": {
+        "prompt": "Pour cette question seulement, de nouveaux outils permettent à chaque travailleur, quel que soit son type, de faire deux fois plus de paniers de légumes par jour. Rien ne change pour les jouets. Combien de jouets le village produit-il maintenant avec ses 800 paniers ?",
+        "answer": "1240",
+        "traps": [
+          "560",
+          "880",
+          "1040",
+          "1120"
+        ],
+        "note": "Un travailleur A fait maintenant 12 paniers ou 3 jouets : un panier lui coûte $\\dfrac{3}{12} = \\dfrac{1}{4}$ de jouet. Les 80 travailleurs A peuvent faire 960 paniers, donc ils suffisent pour 800. Jouets : $1440 - 800 \\cdot \\dfrac{1}{4} = 1240$. 1040 garde l'ancien coût de 1/2 ; 1120 double simplement les 560 jouets de départ."
+      },
+      "he": {
+        "prompt": "לשאלה זו בלבד, כלים חדשים מאפשרים לכל עובד, מכל סוג, לייצר פי שניים יותר סלי ירקות ביום. בצעצועים דבר לא משתנה. כמה צעצועים מייצר הכפר עכשיו לצד 800 הסלים?",
+        "note": "עובד מסוג א' מייצר עכשיו 12 סלים או 3 צעצועים: סל עולה לו $\\dfrac{3}{12} = \\dfrac{1}{4}$ צעצוע. 80 העובדים מסוג א' יכולים לייצר 960 סלים ולכן הם מספיקים ל-800. מספר הצעצועים הוא $1440 - 800 \\cdot \\dfrac{1}{4} = 1240$. 1040 משאיר את העלות הישנה של 1/2; 1120 פשוט מכפיל את 560 הצעצועים מההתחלה."
+      }
+    },
+    {
+      "group": "village",
+      "fr": {
+        "prompt": "Pour cette question seulement, le village (avec ses outils de départ) s'ouvre au commerce. Il est petit et peut acheter ou vendre toute quantité au prix de 3 jouets pour 2 paniers de légumes, sans frais de transport. Il consomme toujours 800 paniers. Combien de jouets peut-il consommer au maximum ?",
+        "answer": "720",
+        "traps": [
+          "240",
+          "520",
+          "560",
+          "1200"
+        ],
+        "note": "Un panier s'échange contre 3/2 jouet. Le produire coûte 1/2 jouet au type A, mais 2 au type B : seul A fait des légumes. Production : 480 paniers et $80 \\cdot 10 + 80 \\cdot 5 = 1200$ jouets. On importe 320 paniers contre $320 \\cdot \\dfrac{3}{2} = 480$ jouets, il reste $1200 - 480 = 720$. 1200 est la production, pas la consommation ; 560 est la situation sans commerce."
+      },
+      "he": {
+        "prompt": "לשאלה זו בלבד, הכפר (עם הכלים המקוריים) נפתח לסחר. הוא קטן ויכול לקנות או למכור כל כמות במחיר של 3 צעצועים ל-2 סלי ירקות, ללא עלויות הובלה. הוא עדיין צורך 800 סלים. כמה צעצועים הוא יכול לצרוך לכל היותר?",
+        "note": "סל אחד שווה בסחר 3/2 צעצועים. לייצר אותו עולה 1/2 צעצוע לסוג א' אבל 2 לסוג ב': רק סוג א' מייצר ירקות. הייצור הוא 480 סלים ו-$80 \\cdot 10 + 80 \\cdot 5 = 1200$ צעצועים. מייבאים 320 סלים תמורת $320 \\cdot \\dfrac{3}{2} = 480$ צעצועים ונשארים $1200 - 480 = 720$. 1200 הוא הייצור ולא הצריכה; 560 הוא המצב ללא סחר."
+      }
+    },
+    {
+      "group": "port",
+      "fr": {
+        "prompt": "À l'équilibre, combien de pêcheurs travaillent sur chaque bateau de type A ?",
+        "answer": "2",
+        "traps": [
+          "0",
+          "1",
+          "3",
+          "4"
+        ],
+        "note": "On classe les productivités marginales (תפוקה שולית) des deux types : 110 (A), 90 (B), 80 (B), 75 (A), 60 (B), 55 (B), 45 (A). Les quatre premières occupent $4 \\cdot 30 = 120$ pêcheurs. Les 20 derniers sont troisièmes sur un bateau B, à 60 kg. Le troisième pêcheur d'un bateau A ne donnerait que 45 kg : on reste à 2."
+      },
+      "he": {
+        "prompt": "בשיווי משקל, כמה דייגים עובדים בכל סירה מסוג א'?",
+        "note": "מדרגים את התפוקות השוליות. בסירה מסוג א' הן 110, 75, 45 ובסירה מסוג ב' הן 90, 80, 60, 55. ארבע הגבוהות ביותר (110, 90, 80, 75) מעסיקות $4 \\cdot 30 = 120$ דייגים. 20 הדייגים האחרונים הם שלישיים בסירה מסוג ב' ונותנים 60 ק\"ג. דייג שלישי בסירה מסוג א' היה נותן רק 45 ק\"ג ולכן נשארים עם 2."
+      }
+    },
+    {
+      "group": "port",
+      "fr": {
+        "prompt": "Quel est le salaire d'équilibre, en kg de poisson par jour ?",
+        "answer": "60",
+        "traps": [
+          "55",
+          "75",
+          "80",
+          "110"
+        ],
+        "note": "Le salaire est égal à la productivité marginale du dernier pêcheur embauché dans le port : le troisième d'un bateau B, 60 kg. À ce salaire, les propriétaires veulent entre 120 et 150 pêcheurs, et il y en a 140. 75 est le dernier pêcheur d'un bateau A, mais tous les pêcheurs sont identiques et touchent le même salaire. À 55 kg, on demanderait au moins 150 pêcheurs."
+      },
+      "he": {
+        "prompt": "מהו השכר בשיווי משקל, בק\"ג דגים ביום?",
+        "note": "השכר שווה לתפוקה השולית של הדייג האחרון שמועסק בנמל: השלישי בסירה מסוג ב', 60 ק\"ג. בשכר זה בעלי הסירות רוצים בין 120 ל-150 דייגים ויש 140. 75 היא התפוקה של הדייג האחרון בסירה מסוג א', אבל כל הדייגים זהים ומקבלים אותו שכר. בשכר של 55 ק\"ג היו מבקשים לפחות 150 דייגים."
+      }
+    },
+    {
+      "group": "port",
+      "fr": {
+        "prompt": "Un seul bateau de type B disparaît et ses pêcheurs trouvent une place sur les autres bateaux. De combien de kg par jour la production totale du port baisse-t-elle ? C'est la productivité marginale (תפוקה שולית) d'un bateau de type B.",
+        "answer": "50",
+        "traps": [
+          "60",
+          "65",
+          "85",
+          "230"
+        ],
+        "note": "Le bateau produisait 230 kg avec 3 pêcheurs. Ses pêcheurs vont chacun produire 60 kg ailleurs, comme troisièmes sur un autre bateau B. Perte : $230 - 3 \\cdot 60 = 50$ kg, c'est aussi le profit du propriétaire. Avec 2 pêcheurs à bord, on trouve pareil : $170 - 2 \\cdot 60 = 50$. 230 oublie ce que les pêcheurs produisent ailleurs ; 65 est le résultat pour un bateau A."
+      },
+      "he": {
+        "prompt": "סירה אחת בלבד מסוג ב' יוצאת משימוש והדייגים שלה מוצאים מקום בסירות האחרות. בכמה ק\"ג ביום יורדת התפוקה הכוללת של הנמל? זו התפוקה השולית של סירה מסוג ב'.",
+        "note": "הסירה הפיקה 230 ק\"ג עם 3 דייגים. כל אחד מהם יפיק 60 ק\"ג במקום אחר, כדייג שלישי בסירה אחרת מסוג ב'. ההפסד הוא $230 - 3 \\cdot 60 = 50$ ק\"ג וזה גם הרווח של בעל הסירה. עם 2 דייגים בסירה התוצאה זהה: $170 - 2 \\cdot 60 = 50$. 230 שוכח את מה שהדייגים מפיקים במקום אחר; 65 היא התוצאה עבור סירה מסוג א'."
+      }
+    },
+    {
+      "group": "port",
+      "fr": {
+        "prompt": "25 pêcheurs de plus arrivent au port et cherchent du travail, aux mêmes conditions que les 140 autres. Une fois le nouvel équilibre atteint, que devient le profit d'un propriétaire de bateau A, en kg par jour ?",
+        "answer": "Il monte de 10 kg",
+        "traps": [
+          "Il monte de 5 kg",
+          "Il monte de 45 kg",
+          "Il ne change pas",
+          "Il baisse de 10 kg"
+        ],
+        "note": "Avec 165 pêcheurs, 10 nouveaux sont troisièmes sur un bateau B (60 kg) et 15 sont quatrièmes (55 kg) : tous travaillent et le salaire baisse de 60 à 55 kg. Un bateau A garde 2 pêcheurs, car le troisième ne donne que 45 kg. Son profit passe de $185 - 2 \\cdot 60 = 65$ à $185 - 2 \\cdot 55 = 75$ kg. « 5 kg » compte la baisse de salaire d'un seul pêcheur. « Il ne change pas » vient d'un troisième pêcheur embauché à tort : $230 - 3 \\cdot 55 = 65$."
+      },
+      "he": {
+        "prompt": "25 דייגים נוספים מגיעים לנמל ומחפשים עבודה באותם תנאים כמו 140 האחרים. לאחר שמגיעים לשיווי המשקל החדש, מה קורה לרווח של בעל סירה מסוג א', בק\"ג ליום?",
+        "answer": "הוא עולה ב-10 ק\"ג",
+        "traps": [
+          "הוא עולה ב-5 ק\"ג",
+          "הוא עולה ב-45 ק\"ג",
+          "הוא אינו משתנה",
+          "הוא יורד ב-10 ק\"ג"
+        ],
+        "note": "כשיש 165 דייגים, 10 מהחדשים הם שלישיים בסירה מסוג ב' (60 ק\"ג) ו-15 הם רביעיים (55 ק\"ג): כולם עובדים והשכר יורד מ-60 ל-55 ק\"ג. סירה מסוג א' נשארת עם 2 דייגים, כי השלישי נותן רק 45 ק\"ג. הרווח שלה עולה מ-$185 - 2 \\cdot 60 = 65$ ל-$185 - 2 \\cdot 55 = 75$ ק\"ג. \"5 ק\"ג\" מביא בחשבון את ירידת השכר של דייג אחד בלבד. \"הוא אינו משתנה\" מתקבל אם מעסיקים בטעות דייג שלישי: $230 - 3 \\cdot 55 = 65$."
+      }
+    },
+    {
+      "group": "port",
+      "fr": {
+        "prompt": "Pour cette question, il y a de nouveau 140 pêcheurs. L'État fixe un salaire minimum (שכר מינימום) de 72 kg par jour, bien respecté. Par rapport à l'équilibre sans salaire minimum, qui y gagne et qui y perd ?",
+        "answer": "120 pêcheurs y gagnent ; 20 pêcheurs et 60 propriétaires y perdent",
+        "traps": [
+          "140 pêcheurs y gagnent ; aucun pêcheur et 60 propriétaires y perdent",
+          "120 pêcheurs y gagnent ; 20 pêcheurs et 30 propriétaires y perdent",
+          "90 pêcheurs y gagnent ; 50 pêcheurs et 60 propriétaires y perdent",
+          "20 pêcheurs y gagnent ; 120 pêcheurs et 60 propriétaires y perdent"
+        ],
+        "note": "À 72 kg, on garde seulement les pêcheurs qui rapportent au moins 72 : deux sur chaque bateau, A comme B, soit $60 \\cdot 2 = 120$. Ces 120 gagnent 72 kg au lieu de 60, mais 20 perdent leur travail. Les 60 propriétaires y perdent tous, même ceux qui ne renvoient personne, car chaque pêcheur leur coûte plus cher. La production baisse de $20 \\cdot 60 = 1200$ kg : la situation n'est plus efficace."
+      },
+      "he": {
+        "prompt": "לשאלה זו יש שוב 140 דייגים. המדינה קובעת שכר מינימום של 72 ק\"ג ביום והוא נאכף. בהשוואה לשיווי המשקל ללא שכר מינימום, מי מרוויח מכך ומי מפסיד?",
+        "answer": "120 דייגים מרוויחים; 20 דייגים ו-60 בעלי סירות מפסידים",
+        "traps": [
+          "140 דייגים מרוויחים; אף דייג אינו מפסיד ו-60 בעלי סירות מפסידים",
+          "120 דייגים מרוויחים; 20 דייגים ו-30 בעלי סירות מפסידים",
+          "90 דייגים מרוויחים; 50 דייגים ו-60 בעלי סירות מפסידים",
+          "20 דייגים מרוויחים; 120 דייגים ו-60 בעלי סירות מפסידים"
+        ],
+        "note": "בשכר של 72 ק\"ג מעסיקים רק דייגים שמכניסים לפחות 72: שניים בכל סירה, מסוג א' ומסוג ב', כלומר $60 \\cdot 2 = 120$. 120 הדייגים האלה מקבלים 72 ק\"ג במקום 60, אבל 20 מאבדים את עבודתם. כל 60 בעלי הסירות מפסידים, גם מי שאינו מפטר איש, כי כל דייג עולה להם יותר. התפוקה יורדת ב-$20 \\cdot 60 = 1200$ ק\"ג ולכן המצב כבר אינו יעיל."
+      }
+    },
+    {
+      "group": "miel",
+      "fr": {
+        "prompt": "Quelle quantité de miel se vend à l'équilibre, en kg par jour ?",
+        "answer": "240",
+        "traps": [
+          "160",
+          "200",
+          "280",
+          "320"
+        ],
+        "note": "À l'équilibre : $1200 - 60P = 20P - 80$, donc $80P = 1280$ et $P = 16$. La quantité est $1200 - 60 \\cdot 16 = 240$, et l'offre donne bien $20 \\cdot 16 - 80 = 240$. 320 oublie de soustraire 80 dans l'offre."
+      },
+      "he": {
+        "prompt": "איזו כמות דבש נמכרת בשיווי משקל, בק\"ג ליום?",
+        "note": "בשיווי משקל $1200 - 60P = 20P - 80$ ולכן $80P = 1280$ ומכאן $P = 16$. הכמות היא $1200 - 60 \\cdot 16 = 240$ וגם ההיצע נותן $20 \\cdot 16 - 80 = 240$. 320 שוכח להחסיר 80 בהיצע."
+      }
+    },
+    {
+      "group": "miel",
+      "fr": {
+        "prompt": "À l'équilibre, comment est l'élasticité de la demande (גמישות הביקוש), en valeur absolue, par rapport à celle de l'offre ?",
+        "answer": "Trois fois plus grande",
+        "traps": [
+          "Deux fois plus grande",
+          "De même valeur",
+          "Deux fois plus petite",
+          "Trois fois plus petite"
+        ],
+        "note": "Au même point, $P$ et $X$ sont les mêmes pour les deux courbes : seules les pentes en quantité comptent, 60 pour la demande et 20 pour l'offre. Demande : $60 \\cdot \\dfrac{16}{240} = 4$. Offre : $20 \\cdot \\dfrac{16}{240} = \\dfrac{4}{3}$. Le rapport est 3. « Trois fois plus petite » compare dans le mauvais sens."
+      },
+      "he": {
+        "prompt": "בשיווי משקל, מהי גמישות הביקוש, בערך מוחלט, ביחס לגמישות ההיצע?",
+        "answer": "גדולה פי שלושה",
+        "traps": [
+          "גדולה פי שניים",
+          "שווה לה",
+          "קטנה פי שניים",
+          "קטנה פי שלושה"
+        ],
+        "note": "באותה נקודה המחיר והכמות זהים לשתי העקומות ולכן קובע רק השינוי בכמות לכל שקל: 60 בביקוש ו-20 בהיצע. גמישות הביקוש היא $60 \\cdot \\dfrac{16}{240} = 4$ וגמישות ההיצע היא $20 \\cdot \\dfrac{16}{240} = \\dfrac{4}{3}$. היחס הוא 3. \"קטנה פי שלושה\" משווה בכיוון ההפוך."
+      }
+    },
+    {
+      "group": "miel",
+      "fr": {
+        "prompt": "À l'équilibre, quel est le bien-être total (רווחה), c'est-à-dire la somme du surplus des consommateurs et du surplus des producteurs, en ₪ par jour ?",
+        "answer": "1920",
+        "traps": [
+          "480",
+          "1440",
+          "2400",
+          "3840"
+        ],
+        "note": "Surplus des consommateurs : $\\dfrac{(20 - 16) \\cdot 240}{2} = 480$. Surplus des producteurs : $\\dfrac{(16 - 4) \\cdot 240}{2} = 1440$. Total : 1920. 480 et 1440 ne comptent qu'un seul côté du marché ; 3840 oublie de diviser par 2 ; 2400 oublie que l'offre commence à 4 ₪."
+      },
+      "he": {
+        "prompt": "מהי הרווחה הכוללת בשיווי משקל, כלומר סכום עודף הצרכן ועודף היצרן, בשקלים ליום?",
+        "note": "עודף הצרכן הוא $\\dfrac{(20 - 16) \\cdot 240}{2} = 480$. עודף היצרן הוא $\\dfrac{(16 - 4) \\cdot 240}{2} = 1440$. סך הכול 1920. 480 ו-1440 סופרים רק צד אחד של השוק; 3840 שוכח לחלק ב-2; 2400 שוכח שההיצע מתחיל ב-4 ₪."
+      }
+    },
+    {
+      "group": "miel",
+      "fr": {
+        "prompt": "Pour cette question seulement, l'État crée une taxe (מס) de 4 ₪ par kg de miel vendu, que l'acheteur lui verse en plus du prix payé au producteur. Quelle quantité se vend au nouvel équilibre, en kg par jour ?",
+        "answer": "180",
+        "traps": [
+          "0",
+          "120",
+          "160",
+          "240"
+        ],
+        "note": "Si le producteur reçoit $P$, l'acheteur paie $P + 4$ : $1200 - 60(P + 4) = 20P - 80$, donc $80P = 1040$ et $P = 13$. La quantité est $20 \\cdot 13 - 80 = 180$. 0 suppose que l'acheteur supporte toute la taxe (20 ₪), 160 que c'est le producteur (12 ₪). 240 est la quantité sans taxe."
+      },
+      "he": {
+        "prompt": "לשאלה זו בלבד, המדינה מטילה מס של 4 ₪ על כל ק\"ג דבש שנמכר, והקונה משלם אותו למדינה בנוסף למחיר שהוא משלם ליצרן. איזו כמות נמכרת בשיווי המשקל החדש, בק\"ג ליום?",
+        "note": "אם היצרן מקבל $P$ הקונה משלם $P + 4$ ולכן $1200 - 60(P + 4) = 20P - 80$. מכאן $80P = 1040$ והמחיר ליצרן הוא $P = 13$. הכמות היא $20 \\cdot 13 - 80 = 180$. 0 מניח שהקונה נושא בכל המס (20 ₪) ו-160 מניח שהיצרן נושא בו (12 ₪). 240 היא הכמות ללא מס."
+      }
+    },
+    {
+      "group": "miel",
+      "fr": {
+        "prompt": "Pour cette question seulement, il n'y a pas de taxe : l'État verse aux producteurs une subvention (סובסידיה) de 4 ₪ par kg de miel vendu. On compte dans le bien-être total ce que la subvention coûte à l'État. Par rapport à l'équilibre de départ, comment évoluent les surplus et le bien-être total ?",
+        "answer": "Consommateurs : hausse · producteurs : hausse · total : baisse",
+        "traps": [
+          "Consommateurs : hausse · producteurs : hausse · total : hausse",
+          "Consommateurs : baisse · producteurs : hausse · total : baisse",
+          "Consommateurs : hausse · producteurs : baisse · total : baisse",
+          "Consommateurs : baisse · producteurs : hausse · total : hausse"
+        ],
+        "note": "L'acheteur paie 15 ₪, le producteur reçoit 19 ₪ et 300 kg se vendent. Surplus des consommateurs : de 480 à 750. Surplus des producteurs : de 1440 à 2250. Mais l'État paie $4 \\cdot 300 = 1200$ : le total est $750 + 2250 - 1200 = 1800$, moins que 1920. Les 60 kg de plus coûtent plus à produire que ce qu'ils valent pour les acheteurs."
+      },
+      "he": {
+        "prompt": "לשאלה זו בלבד, אין מס: המדינה משלמת ליצרנים סובסידיה של 4 ₪ על כל ק\"ג דבש שנמכר. בחישוב הרווחה הכוללת מביאים בחשבון את עלות הסובסידיה למדינה. בהשוואה לשיווי המשקל המקורי, כיצד משתנים העודפים והרווחה הכוללת?",
+        "answer": "עודף הצרכן עולה · עודף היצרן עולה · הרווחה הכוללת יורדת",
+        "traps": [
+          "עודף הצרכן עולה · עודף היצרן עולה · הרווחה הכוללת עולה",
+          "עודף הצרכן יורד · עודף היצרן עולה · הרווחה הכוללת יורדת",
+          "עודף הצרכן עולה · עודף היצרן יורד · הרווחה הכוללת יורדת",
+          "עודף הצרכן יורד · עודף היצרן עולה · הרווחה הכוללת עולה"
+        ],
+        "note": "הקונה משלם 15 ₪, היצרן מקבל 19 ₪ ונמכרים 300 ק\"ג. עודף הצרכן עולה מ-480 ל-750 ועודף היצרן עולה מ-1440 ל-2250. אבל המדינה משלמת $4 \\cdot 300 = 1200$ ולכן הרווחה הכוללת היא $750 + 2250 - 1200 = 1800$, פחות מ-1920. ייצור 60 הק\"ג הנוספים עולה יותר ממה שהם שווים לקונים."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Dans une ville, l'élasticité de la demande de tickets de bus est de $-0{,}3$, et on garde cette valeur pour tout le calcul. La mairie baisse le prix du ticket de 10 %. La courbe de demande ne bouge pas. Que font les voyageurs ?",
+        "answer": "Ils achètent 3 % de tickets en plus et dépensent moins au total",
+        "traps": [
+          "Ils achètent 3 % de tickets en plus et dépensent plus au total",
+          "Ils achètent 3 % de tickets en moins et dépensent moins au total",
+          "Ils achètent 10 % de tickets en plus et dépensent autant au total",
+          "Ils achètent 30 % de tickets en plus et dépensent plus au total"
+        ],
+        "note": "La quantité varie de $-0{,}3 \\cdot (-10) = +3$ %. Le prix baisse de 10 % et la quantité monte seulement de 3 % : la dépense est multipliée par $0{,}9 \\cdot 1{,}03 = 0{,}927$, elle baisse d'environ 7 %. Avec une demande inélastique (קשיח), la dépense va dans le même sens que le prix. « 3 % de tickets en moins » se trompe de signe."
+      },
+      "he": {
+        "prompt": "בעיר אחת גמישות הביקוש לכרטיסי אוטובוס היא $-0.3$, וערך זה נשמר לכל אורך החישוב. העירייה מוזילה את הכרטיס ב-10%. עקומת הביקוש אינה זזה. מה עושים הנוסעים?",
+        "answer": "הם קונים 3% יותר כרטיסים ומוציאים פחות בסך הכול",
+        "traps": [
+          "הם קונים 3% יותר כרטיסים ומוציאים יותר בסך הכול",
+          "הם קונים 3% פחות כרטיסים ומוציאים פחות בסך הכול",
+          "הם קונים 10% יותר כרטיסים ומוציאים אותו סכום בסך הכול",
+          "הם קונים 30% יותר כרטיסים ומוציאים יותר בסך הכול"
+        ],
+        "note": "הכמות משתנה בשיעור של $-0.3 \\cdot (-10) = +3$ אחוזים. המחיר יורד ב-10% והכמות עולה רק ב-3% ולכן ההוצאה מוכפלת ב-$0.9 \\cdot 1.03 = 0.927$, כלומר יורדת בערך ב-7%. כשהביקוש קשיח ההוצאה משתנה באותו כיוון כמו המחיר. \"3% פחות כרטיסים\" היא טעות בסימן."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Une petite île compte 60 travailleurs. En une journée, chacun peut faire 8 paniers de poisson ou 2 lampes. L'île s'ouvre au commerce mondial, où une lampe s'échange contre 3 paniers de poisson, sans frais de transport et sans limite de quantité. Ses habitants consomment toujours autant de lampes que de paniers, et le plus possible. Que fait l'île chaque jour ?",
+        "answer": "Elle importe 120 lampes",
+        "traps": [
+          "Elle importe 96 lampes",
+          "Elle exporte 120 lampes",
+          "Elle produit 120 lampes",
+          "Elle exporte 480 paniers"
+        ],
+        "note": "Sur l'île, une lampe coûte $\\dfrac{8}{2} = 4$ paniers ; sur le marché mondial, 3 seulement. L'île ne produit donc que du poisson : $60 \\cdot 8 = 480$ paniers. Une lampe et un panier coûtent ensemble $3 + 1 = 4$ paniers : elle consomme $\\dfrac{480}{4} = 120$ de chaque. Elle importe 120 lampes et exporte 360 paniers ; 480 est la production. 96 est la consommation sans commerce."
+      },
+      "he": {
+        "prompt": "באי קטן יש 60 עובדים. ביום אחד כל עובד יכול להכין 8 סלי דגים או 2 מנורות. האי נפתח לסחר עולמי, שבו מנורה אחת נמכרת תמורת 3 סלי דגים, ללא עלויות הובלה וללא הגבלת כמות. התושבים צורכים תמיד מספר שווה של מנורות ושל סלים, וכמה שיותר. מה עושה האי בכל יום?",
+        "answer": "הוא מייבא 120 מנורות",
+        "traps": [
+          "הוא מייבא 96 מנורות",
+          "הוא מייצא 120 מנורות",
+          "הוא מייצר 120 מנורות",
+          "הוא מייצא 480 סלים"
+        ],
+        "note": "באי מנורה עולה $\\dfrac{8}{2} = 4$ סלים ובשוק העולמי רק 3. לכן האי מייצר רק דגים: $60 \\cdot 8 = 480$ סלים. מנורה וסל עולים יחד $3 + 1 = 4$ סלים ולכן צורכים $\\dfrac{480}{4} = 120$ מכל מוצר. האי מייבא 120 מנורות ומייצא 360 סלים; 480 הוא הייצור. 96 היא הצריכה ללא סחר."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Une potière vend ses bols 40 ₪ pièce sur un marché en concurrence parfaite. Sans compter le loyer, chaque bol lui coûte plus cher à produire que le précédent. Le loyer est à payer même si elle ne produit rien. Elle a choisi le nombre de bols qui rend son profit maximal, et elle en produit plusieurs. Quelle situation est impossible ?",
+        "answer": "Le dernier bol lui coûte 46 ₪ à produire",
+        "traps": [
+          "Le dernier bol lui coûte 40 ₪ à produire",
+          "Le premier bol lui coûte 12 ₪ à produire",
+          "Son coût variable moyen est de 30 ₪ par bol",
+          "Son profit total est négatif à cause du loyer"
+        ],
+        "note": "Un dernier bol à 46 ₪ coûte plus qu'il ne rapporte : son profit marginal est $40 - 46 = -6$ ₪. Sans lui, le profit serait plus élevé. Un dernier bol à 40 ₪ est possible : $MC = P$, son profit marginal est nul. Un premier bol ou un coût variable moyen en dessous de 40 ₪ est normal, car le coût marginal est croissant. Le loyer est dû de toute façon : elle peut perdre de l'argent et avoir quand même intérêt à produire."
+      },
+      "he": {
+        "prompt": "קדרית מוכרת קערות ב-40 ₪ ליחידה בשוק של תחרות משוכללת. בלי שכר הדירה, ייצור כל קערה עולה לה יותר מהקערה שלפניה. את שכר הדירה היא משלמת גם אם אינה מייצרת דבר. היא בחרה את מספר הקערות שממקסם את הרווח שלה, והיא מייצרת כמה קערות. איזה מצב אינו אפשרי?",
+        "answer": "ייצור הקערה האחרונה עולה לה 46 ₪",
+        "traps": [
+          "ייצור הקערה האחרונה עולה לה 40 ₪",
+          "ייצור הקערה הראשונה עולה לה 12 ₪",
+          "העלות המשתנה הממוצעת שלה היא 30 ₪ לקערה",
+          "הרווח הכולל שלה שלילי בגלל שכר הדירה"
+        ],
+        "note": "קערה אחרונה שעולה 46 ₪ עולה יותר ממה שהיא מכניסה: הרווח השולי שלה הוא $40 - 46 = -6$ ₪. בלעדיה הרווח היה גבוה יותר. קערה אחרונה שעולה 40 ₪ היא מצב אפשרי: $MC = P$ והרווח השולי שלה הוא אפס. קערה ראשונה או עלות משתנה ממוצעת מתחת ל-40 ₪ הן מצב רגיל, כי העלות השולית עולה. את שכר הדירה משלמים בכל מקרה: היא יכולה להפסיד כסף ועדיין כדאי לה לייצר."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Le marché des cahiers est en concurrence parfaite : demande décroissante, offre croissante. L'État rembourse 2 ₪ par cahier acheté, mais seulement aux étudiants boursiers. En magasin, le prix est le même pour tout le monde. Que se passe-t-il au nouvel équilibre ?",
+        "answer": "Le prix reçu par les producteurs monte",
+        "traps": [
+          "Le prix reçu par les producteurs baisse",
+          "Le prix payé par les non-boursiers baisse",
+          "La quantité totale de cahiers vendus baisse",
+          "La quantité achetée par les non-boursiers monte"
+        ],
+        "note": "Les boursiers demandent plus de cahiers à chaque prix affiché : la demande totale va à droite, le long d'une offre croissante. Le prix en magasin et la quantité totale montent. Les non-boursiers paient ce prix plus élevé sans remboursement, donc ils achètent moins. Une aide réservée à un groupe peut coûter aux autres acheteurs."
+      },
+      "he": {
+        "prompt": "שוק המחברות הוא שוק של תחרות משוכללת: ביקוש יורד והיצע עולה. המדינה מחזירה 2 ₪ על כל מחברת שנקנית, אבל רק לסטודנטים מקבלי מלגה. המחיר בחנות זהה לכולם. מה קורה בשיווי המשקל החדש?",
+        "answer": "המחיר שמקבלים היצרנים עולה",
+        "traps": [
+          "המחיר שמקבלים היצרנים יורד",
+          "המחיר שמשלמים מי שאינם מקבלי מלגה יורד",
+          "הכמות הכוללת של המחברות הנמכרות יורדת",
+          "הכמות שקונים מי שאינם מקבלי מלגה עולה"
+        ],
+        "note": "מקבלי המלגה מבקשים יותר מחברות בכל מחיר בחנות: הביקוש הכולל זז ימינה לאורך היצע עולה. המחיר בחנות והכמות הכוללת עולים. מי שאינו מקבל מלגה משלם את המחיר הגבוה יותר ללא החזר ולכן קונה פחות. סיוע שניתן לקבוצה אחת עלול לעלות לקונים האחרים."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Une boulangerie en concurrence parfaite a un coût marginal croissant et produit une quantité positive, celle qui rend son profit maximal. La farine devient plus chère : chaque pain coûte 3 ₪ de plus à fabriquer. Au même moment, le prix de vente du pain monte aussi de 3 ₪. Que fait la boulangerie ?",
+        "answer": "Elle garde la même quantité, avec le même profit",
+        "traps": [
+          "Elle garde la même quantité, avec un profit plus élevé",
+          "Elle augmente sa quantité, avec un profit plus élevé",
+          "Elle réduit sa quantité, avec un profit plus faible",
+          "Elle augmente sa quantité, avec le même profit"
+        ],
+        "note": "Le prix et le coût marginal de chaque pain montent tous les deux de 3 ₪ : l'égalité $P = MC$ tombe sur la même quantité. Sur chaque pain, la recette et le coût montent autant, donc le profit ne change pas non plus. Piège : regarder seulement le prix, qui monte, et oublier que la courbe $MC$ monte d'autant."
+      },
+      "he": {
+        "prompt": "מאפייה בתחרות משוכללת פועלת עם עלות שולית עולה ומייצרת כמות חיובית, זו שממקסמת את הרווח שלה. הקמח מתייקר: ייצור כל לחם עולה 3 ₪ יותר. באותו זמן גם מחיר המכירה של הלחם עולה ב-3 ₪. מה עושה המאפייה?",
+        "answer": "היא שומרת על אותה כמות עם אותו רווח",
+        "traps": [
+          "היא שומרת על אותה כמות עם רווח גבוה יותר",
+          "היא מגדילה את הכמות עם רווח גבוה יותר",
+          "היא מקטינה את הכמות עם רווח נמוך יותר",
+          "היא מגדילה את הכמות עם אותו רווח"
+        ],
+        "note": "גם המחיר וגם העלות השולית של כל לחם עולים ב-3 ₪ ולכן השוויון $P = MC$ מתקיים באותה כמות. בכל לחם הפדיון והעלות עולים באותו סכום ולכן גם הרווח אינו משתנה. המלכודת: להסתכל רק על המחיר שעולה ולשכוח שעקומת $MC$ עולה באותה מידה."
+      }
+    }
+  ]
+}

@@ -1,0 +1,620 @@
+{
+  "id": "micro-2019-a",
+  "listPrefix": "perso-micro-",
+  "minutes": 150,
+  "title": {
+    "fr": "D'après 2019 — moed\u00a0A",
+    "he": "לפי 2019 — מועד\u00a0א'"
+  },
+  "groups": [
+    {
+      "id": "a",
+      "fr": [
+        "Un petit pays produit du poisson et des légumes. Il compte 60 travailleurs de trois types, et chacun ne vit que de son travail.",
+        {
+          "head": [
+            "Type",
+            "Travailleurs",
+            "Poisson (kg)",
+            "Légumes (kg)"
+          ],
+          "rows": [
+            [
+              "A",
+              "10",
+              "9",
+              "3"
+            ],
+            [
+              "B",
+              "10",
+              "4",
+              "4"
+            ],
+            [
+              "C",
+              "40",
+              "2",
+              "6"
+            ]
+          ]
+        },
+        "Le tableau donne ce qu'un travailleur fait en une journée s'il ne produit que ce bien. Il peut aussi partager sa journée entre les deux.",
+        "Tous les habitants veulent consommer 2 kg de poisson pour chaque kg de légumes, et le plus possible dans cette proportion."
+      ],
+      "he": [
+        "מדינה קטנה מייצרת דגים וירקות. יש בה 60 עובדים משלושה סוגים, וכל אחד מתפרנס רק מעבודתו.",
+        {
+          "head": [
+            "סוג",
+            "עובדים",
+            "דגים (ק\"ג)",
+            "ירקות (ק\"ג)"
+          ],
+          "rows": [
+            [
+              "א'",
+              "10",
+              "9",
+              "3"
+            ],
+            [
+              "ב'",
+              "10",
+              "4",
+              "4"
+            ],
+            [
+              "ג'",
+              "40",
+              "2",
+              "6"
+            ]
+          ]
+        },
+        "הטבלה מראה כמה עובד אחד מייצר ביום אם הוא מייצר רק את המוצר הזה. אפשר גם לחלק את יום העבודה בין שני המוצרים.",
+        "כל התושבים רוצים לצרוך 2 ק\"ג דגים על כל ק\"ג ירקות, וכמה שיותר ביחס הזה."
+      ]
+    },
+    {
+      "id": "b",
+      "fr": [
+        "Le marché des feux d'artifice d'un pays fermé au commerce est en concurrence parfaite. La demande est $X = 1200 - 40P$ et l'offre est $X = 60P - 300$, où X est le nombre de boîtes et P le prix en ₪.",
+        "Chaque boîte utilisée fait du bruit et cause 10 ₪ de dommage à l'ensemble des habitants : c'est un effet externe négatif (השפעה חיצונית). Dans son choix, chaque acheteur ignore ce dommage."
+      ],
+      "he": [
+        "שוק הזיקוקים במשק סגור למסחר נמצא בתחרות משוכללת. הביקוש הוא $X = 1200 - 40P$ וההיצע הוא $X = 60P - 300$, כאשר X הוא מספר הקופסאות ו-P הוא המחיר ב-₪.",
+        "כל קופסה שמשתמשים בה מרעישה וגורמת לכלל התושבים נזק של 10 ₪: זו השפעה חיצונית שלילית. כל קונה מתעלם מהנזק הזה כשהוא מחליט כמה לקנות."
+      ]
+    },
+    {
+      "id": "c",
+      "fr": [
+        "Une île ne produit que du maïs, dans 200 champs : 100 de type A et 100 de type B. Chaque champ a son propriétaire, qui n'y travaille pas.",
+        "Le tableau donne la récolte d'un champ, en kg par jour, selon le nombre d'ouvriers. Au-delà de 6 ouvriers, elle n'augmente plus.",
+        {
+          "head": [
+            "Ouvriers",
+            "Champ A",
+            "Champ B"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "60",
+              "44"
+            ],
+            [
+              "2",
+              "108",
+              "80"
+            ],
+            [
+              "3",
+              "148",
+              "108"
+            ],
+            [
+              "4",
+              "180",
+              "128"
+            ],
+            [
+              "5",
+              "204",
+              "144"
+            ],
+            [
+              "6",
+              "216",
+              "152"
+            ]
+          ]
+        },
+        "L'île compte 750 ouvriers, prêts à travailler pour n'importe quel salaire positif. Le marché du travail est en concurrence parfaite et les salaires se mesurent en kg de maïs par jour."
+      ],
+      "he": [
+        "אי אחד מייצר רק תירס, ב-200 שדות: 100 מסוג א' ו-100 מסוג ב'. לכל שדה יש בעלים אחד שאינו עובד בו.",
+        "הטבלה מראה את היבול של שדה אחד, בק\"ג ליום, לפי מספר הפועלים. מעבר ל-6 פועלים היבול כבר לא גדל.",
+        {
+          "head": [
+            "פועלים",
+            "שדה מסוג א'",
+            "שדה מסוג ב'"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "60",
+              "44"
+            ],
+            [
+              "2",
+              "108",
+              "80"
+            ],
+            [
+              "3",
+              "148",
+              "108"
+            ],
+            [
+              "4",
+              "180",
+              "128"
+            ],
+            [
+              "5",
+              "204",
+              "144"
+            ],
+            [
+              "6",
+              "216",
+              "152"
+            ]
+          ]
+        },
+        "באי 750 פועלים, שמוכנים לעבוד בכל שכר חיובי. שוק העבודה נמצא בתחרות משוכללת והשכר נמדד בק\"ג תירס ליום."
+      ]
+    },
+    {
+      "id": "d",
+      "fr": [
+        "Un petit pays ouvert au commerce produit du café et du sucre. Sa courbe des possibilités de production (עקומת תמורה) est concave et lisse.",
+        "Sur le marché mondial, 1 kg de café s'échange contre 2 kg de sucre, et le pays ne peut pas influencer ce prix. Ses habitants consomment toujours 3 kg de sucre pour 1 kg de café, et le plus possible.",
+        "Aujourd'hui, le pays produit les deux biens, exporte du café et importe du sucre."
+      ],
+      "he": [
+        "מדינה קטנה הפתוחה למסחר מייצרת קפה וסוכר. עקומת התמורה שלה קעורה וחלקה.",
+        "בשוק העולמי ק\"ג קפה מוחלף ב-2 ק\"ג סוכר, והמדינה אינה יכולה להשפיע על המחיר הזה. התושבים צורכים תמיד 3 ק\"ג סוכר על כל ק\"ג קפה, וכמה שיותר.",
+        "היום המדינה מייצרת את שני המוצרים, מייצאת קפה ומייבאת סוכר."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Le pays est fermé au commerce. Combien de kg de poisson ses habitants consomment-ils par jour au point le plus souhaitable pour eux ?",
+        "answer": "180",
+        "traps": [
+          "210",
+          "130",
+          "120",
+          "90"
+        ],
+        "note": "Tout le monde à la pêche : $10 \\cdot 9 + 10 \\cdot 4 + 40 \\cdot 2 = 210$. Un kg de légumes coûte 3 kg de poisson chez A, 1 chez B et $\\dfrac{1}{3}$ chez C : les C passent les premiers aux légumes. Avec n travailleurs C aux légumes, on a $210 - 2n$ de poisson et $6n$ de légumes. La proportion voulue donne $210 - 2n = 2 \\cdot 6n$, donc $n = 15$ : 180 kg de poisson et 90 kg de légumes. 130 est le point où tous les C font des légumes : il y en aurait trop."
+      },
+      "he": {
+        "prompt": "המדינה סגורה למסחר. כמה ק\"ג דגים צורכים התושבים ביום בנקודה הרצויה להם ביותר?",
+        "note": "אם כולם עוסקים בדיג מקבלים $10 \\cdot 9 + 10 \\cdot 4 + 40 \\cdot 2 = 210$. ק\"ג ירקות עולה 3 ק\"ג דגים אצל סוג א', 1 אצל סוג ב' ו- $\\dfrac{1}{3}$ אצל סוג ג', ולכן סוג ג' עובר ראשון לירקות. כאשר n עובדים מסוג ג' מגדלים ירקות יש $210 - 2n$ דגים ו- $6n$ ירקות. היחס הרצוי נותן $210 - 2n = 2 \\cdot 6n$ ולכן $n = 15$: 180 ק\"ג דגים ו-90 ק\"ג ירקות. 130 היא הנקודה שבה כל סוג ג' מגדל ירקות, ואז יש יותר מדי ירקות."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Dans cette question seulement, le pays, toujours fermé au commerce, reçoit chaque jour en cadeau 28 kg de poisson. Combien de kg de légumes ses habitants consomment-ils maintenant par jour au point le plus souhaitable ?",
+        "answer": "102",
+        "traps": [
+          "90",
+          "104",
+          "118",
+          "204"
+        ],
+        "note": "Le cadeau s'ajoute au poisson produit : $238 - 2n$ de poisson et $6n$ de légumes. La proportion voulue donne $238 - 2n = 12n$, donc $n = 17$ : 102 kg de légumes, avec 204 kg de poisson. Grâce au cadeau, deux travailleurs de plus passent aux légumes. 90 est la réponse sans cadeau. 104 est la moitié de tout le poisson, $180 + 28$, quand personne ne change de travail : il n'y a pas assez de légumes pour cela."
+      },
+      "he": {
+        "prompt": "בשאלה זו בלבד, המדינה, שעדיין סגורה למסחר, מקבלת בכל יום במתנה 28 ק\"ג דגים. כמה ק\"ג ירקות צורכים עכשיו התושבים ביום בנקודה הרצויה ביותר?",
+        "note": "המתנה נוספת לדגים שמייצרים: יש $238 - 2n$ דגים ו- $6n$ ירקות. היחס הרצוי נותן $238 - 2n = 12n$ ולכן $n = 17$: 102 ק\"ג ירקות ו-204 ק\"ג דגים. בזכות המתנה עוד שני עובדים עוברים לירקות. 90 היא התשובה בלי המתנה. 104 מתקבל כשמחלקים ב-2 את כל הדגים, $180 + 28$, בלי לשנות את העבודה של אף אחד, אבל אז אין מספיק ירקות."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Pour cette question et les deux suivantes, le pays est ouvert au commerce, sans cadeau. Au prix mondial, 1 kg de poisson s'échange contre 1,25 kg de légumes, et le pays ne peut pas influencer ce prix. Combien de kg de poisson produit-il par jour ?",
+        "answer": "130",
+        "traps": [
+          "180",
+          "210",
+          "90",
+          "230"
+        ],
+        "note": "Un kg de poisson rapporte 1,25 kg de légumes. Il en coûte $\\dfrac{1}{3}$ chez A, 1 chez B et 3 chez C. Les A et les B pêchent donc, et les C font des légumes : $10 \\cdot 9 + 10 \\cdot 4 = 130$ kg de poisson et $40 \\cdot 6 = 240$ kg de légumes. 180 est la réponse du pays fermé. 210 met tout le monde à la pêche, même les C, pour qui c'est trop cher."
+      },
+      "he": {
+        "prompt": "בשאלה זו ובשתי השאלות הבאות המדינה פתוחה למסחר, בלי מתנה. במחיר העולמי ק\"ג דגים מוחלף ב-1.25 ק\"ג ירקות, והמדינה אינה יכולה להשפיע על המחיר. כמה ק\"ג דגים היא מייצרת ביום?",
+        "note": "ק\"ג דגים מכניס 1.25 ק\"ג ירקות. הוא עולה $\\dfrac{1}{3}$ ק\"ג ירקות אצל סוג א', 1 אצל סוג ב' ו-3 אצל סוג ג'. לכן סוג א' וסוג ב' עוסקים בדיג, וסוג ג' מגדל ירקות: $10 \\cdot 9 + 10 \\cdot 4 = 130$ ק\"ג דגים ולצידם $40 \\cdot 6 = 240$ ק\"ג ירקות. 180 היא התשובה במשק סגור. 210 מתקבל אם כולם עוסקים בדיג, גם סוג ג', שאצלו הדיג יקר מדי."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Le pays est ouvert au commerce, au même prix mondial. Combien de kg de poisson ses habitants consomment-ils par jour au point le plus souhaitable pour eux ?",
+        "answer": "230",
+        "traps": [
+          "130",
+          "180",
+          "210",
+          "115"
+        ],
+        "note": "La production, 130 kg de poisson et 240 kg de légumes, vaut $1{,}25 \\cdot 130 + 240 = 402{,}5$ kg de légumes. Un panier de 2 kg de poisson et 1 kg de légumes vaut $1{,}25 \\cdot 2 + 1 = 3{,}5$ : on en achète 115, soit 230 kg de poisson. Le pays vend 125 kg de légumes contre 100 kg de poisson. 130 est la production, pas la consommation."
+      },
+      "he": {
+        "prompt": "המדינה פתוחה למסחר באותו מחיר עולמי. כמה ק\"ג דגים צורכים התושבים ביום בנקודה הרצויה להם ביותר?",
+        "note": "הייצור, 130 ק\"ג דגים ו-240 ק\"ג ירקות, שווה $1.25 \\cdot 130 + 240 = 402.5$ ק\"ג ירקות. סל של 2 ק\"ג דגים וק\"ג ירקות אחד שווה $1.25 \\cdot 2 + 1 = 3.5$, ולכן קונים 115 סלים, שבהם 230 ק\"ג דגים. המדינה מוכרת 125 ק\"ג ירקות תמורת 100 ק\"ג דגים. 130 הוא הייצור ולא הצריכה."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Chaque travailleur garde ce qu'il produit et l'échange pour obtenir la proportion voulue. Les échanges se font au coût marginal quand le pays est fermé, au prix mondial quand il est ouvert. Qui perd à l'ouverture au commerce ?",
+        "answer": "Les travailleurs de type A et de type B",
+        "traps": [
+          "Seulement les travailleurs de type A",
+          "Seulement les travailleurs de type C",
+          "Les travailleurs de type B et de type C",
+          "Aucun travailleur : tout le monde y gagne"
+        ],
+        "note": "Pays fermé, un kg de poisson vaut 3 kg de légumes, son coût marginal chez les C. Pays ouvert, il n'en vaut plus que 1,25. Les A et les B vivent du poisson : ils en obtiennent moins de légumes et perdent. Les C gagnent : avec leurs 6 kg de légumes, ils ont 4,8 kg de poisson au lieu de 2. Même un C qui pêchait gagne, car il peut passer aux légumes."
+      },
+      "he": {
+        "prompt": "כל עובד מקבל את מה שייצר ומחליף חלק ממנו כדי להגיע ליחס הרצוי. במשק סגור מחליפים לפי העלות השולית, ובמשק פתוח לפי המחיר העולמי. מי מפסיד מהפתיחה למסחר?",
+        "answer": "העובדים מסוג א' ומסוג ב'",
+        "traps": [
+          "רק העובדים מסוג א'",
+          "רק העובדים מסוג ג'",
+          "העובדים מסוג ב' ומסוג ג'",
+          "אף אחד: כל העובדים מרוויחים"
+        ],
+        "note": "במשק סגור ק\"ג דגים שווה 3 ק\"ג ירקות, העלות השולית שלו אצל סוג ג'. במשק פתוח הוא שווה רק 1.25. סוג א' וסוג ב' מתפרנסים מדגים: הם מקבלים תמורתם פחות ירקות ולכן מפסידים. סוג ג' מרוויח: תמורת 6 ק\"ג הירקות שלו הוא מקבל 4.8 ק\"ג דגים במקום 2. גם עובד מסוג ג' שעסק קודם בדיג מרוויח, כי הוא יכול לעבור לירקות."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Combien de boîtes se vendent à l'équilibre, sans intervention de l'État ?",
+        "answer": "600",
+        "traps": [
+          "360",
+          "480",
+          "840",
+          "900"
+        ],
+        "note": "On égalise la demande et l'offre : $1200 - 40P = 60P - 300$, donc $100P = 1500$ et $P = 15$. La quantité est $1200 - 40 \\cdot 15 = 600$. Le bruit ne change rien à cet équilibre, puisque les acheteurs n'en tiennent pas compte. 840 vient d'une erreur de signe : ajouter 300 à l'offre au lieu de le retirer."
+      },
+      "he": {
+        "prompt": "כמה קופסאות נמכרות בשיווי משקל, ללא התערבות ממשלתית?",
+        "note": "משווים בין הביקוש להיצע: $1200 - 40P = 60P - 300$ ולכן $100P = 1500$ ומכאן $P = 15$. הכמות היא $1200 - 40 \\cdot 15 = 600$. הרעש לא משנה את שיווי המשקל, כי הקונים מתעלמים ממנו. 840 מתקבל מטעות סימן: מוסיפים 300 להיצע במקום להפחית."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Quel est le bien-être total (רווחה) à cet équilibre, en ₪ ? Compte aussi le dommage du bruit.",
+        "answer": "1500",
+        "traps": [
+          "7500",
+          "4500",
+          "3000",
+          "2700"
+        ],
+        "note": "Surplus des consommateurs : la demande s'annule à 30 ₪, donc $\\dfrac{(30 - 15) \\cdot 600}{2} = 4500$. Surplus des producteurs : l'offre part de 5 ₪, donc $\\dfrac{(15 - 5) \\cdot 600}{2} = 3000$. Dommage : $10 \\cdot 600 = 6000$. Total : $4500 + 3000 - 6000 = 1500$. 7500 oublie le dommage ; 4500 et 3000 sont chacun un seul des surplus."
+      },
+      "he": {
+        "prompt": "מהי הרווחה הכוללת בשיווי המשקל הזה, ב-₪? יש לכלול גם את נזקי הרעש.",
+        "note": "עודף הצרכן: הביקוש מתאפס במחיר 30 ₪ ולכן $\\dfrac{(30 - 15) \\cdot 600}{2} = 4500$. עודף היצרן: ההיצע מתחיל ב-5 ₪ ולכן $\\dfrac{(15 - 5) \\cdot 600}{2} = 3000$. הנזק: $10 \\cdot 600 = 6000$. בסך הכול: $4500 + 3000 - 6000 = 1500$. 7500 שוכח את הנזק, ו-4500 ו-3000 הם כל אחד רק אחד משני העודפים."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "L'État crée une taxe (מס) de 10 ₪ par boîte, payée par l'acheteur en plus du prix. Combien de boîtes se vendent au nouvel équilibre ?",
+        "answer": "360",
+        "traps": [
+          "600",
+          "480",
+          "240",
+          "200"
+        ],
+        "note": "Si l'acheteur paie P en tout, le vendeur touche $P - 10$ : $1200 - 40P = 60(P - 10) - 300$, donc $100P = 2100$ et $P = 21$. On vend $1200 - 40 \\cdot 21 = 360$ boîtes, et le vendeur touche 11 ₪. La taxe se partage : l'acheteur paie 6 ₪ de plus, le vendeur reçoit 4 ₪ de moins. 200 ferait porter les 10 ₪ à l'acheteur seul."
+      },
+      "he": {
+        "prompt": "הממשלה מטילה מס של 10 ₪ על כל קופסה, והקונה משלם אותו בנוסף למחיר. כמה קופסאות נמכרות בשיווי המשקל החדש?",
+        "note": "אם $P$ הוא כל מה שהקונה משלם, המוכר מקבל 10 ₪ פחות: $1200 - 40P = 60(P - 10) - 300$ ולכן $100P = 2100$ ומכאן $P = 21$. נמכרות $1200 - 40 \\cdot 21 = 360$ קופסאות והמוכר מקבל 11 ₪. המס מתחלק: הקונה משלם 6 ₪ יותר והמוכר מקבל 4 ₪ פחות. 200 מתקבל אם הקונה לבדו נושא בכל המס."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Avec cette taxe de 10 ₪ par boîte, dont l'argent est rendu aux habitants, quel est le bien-être total, en ₪ ? Compte aussi le dommage du bruit.",
+        "answer": "2700",
+        "traps": [
+          "1500",
+          "1620",
+          "6300",
+          "$-900$"
+        ],
+        "note": "Surplus des consommateurs : $\\dfrac{(30 - 21) \\cdot 360}{2} = 1620$. Surplus des producteurs : $\\dfrac{(11 - 5) \\cdot 360}{2} = 1080$. La taxe rapporte $10 \\cdot 360 = 3600$ et le dommage est aussi de 3600 : ils se compensent. Total : 2700, soit 1200 de plus que sans taxe. $-900$ oublie l'argent de la taxe, 6300 oublie le dommage."
+      },
+      "he": {
+        "prompt": "עם המס הזה, 10 ₪ לקופסה שמוחזרים לתושבים, מהי הרווחה הכוללת, ב-₪? יש לכלול גם את נזקי הרעש.",
+        "note": "עודף הצרכן: $\\dfrac{(30 - 21) \\cdot 360}{2} = 1620$. עודף היצרן: $\\dfrac{(11 - 5) \\cdot 360}{2} = 1080$. הכנסות המס הן $10 \\cdot 360 = 3600$ וגם הנזק הוא 3600, ולכן הם מתקזזים. בסך הכול 2700, כלומר 1200 יותר מאשר בלי מס. $-900$ שוכח את הכנסות המס, ו-6300 שוכח את הנזק."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "Quel est le salaire d'équilibre, en kg de maïs par jour ?",
+        "answer": "24",
+        "traps": [
+          "28",
+          "20",
+          "16",
+          "40"
+        ],
+        "note": "Productivités marginales (תפוקה שולית) dans un champ A : 60, 48, 40, 32, 24, 12. Dans un champ B : 44, 36, 28, 20, 16, 8. Chacune vaut pour 100 champs. Celles d'au moins 28 occupent $7 \\cdot 100 = 700$ ouvriers. Les 50 derniers deviennent cinquièmes ouvriers de champs A et y ajoutent 24 : c'est le salaire. 40 est la productivité moyenne, 30000 kg divisés par 750."
+      },
+      "he": {
+        "prompt": "מהו השכר בשיווי משקל, בק\"ג תירס ליום?",
+        "note": "התפוקות השוליות בשדה מסוג א' הן 60, 48, 40, 32, 24, 12. בשדה מסוג ב' הן 44, 36, 28, 20, 16, 8. כל אחת נכונה ל-100 שדות. תפוקות של 28 לפחות מעסיקות $7 \\cdot 100 = 700$ פועלים. כל אחד מ-50 הנותרים הוא הפועל החמישי בשדה מסוג א' ומוסיף שם 24, וזה השכר. 40 היא התפוקה הממוצעת, 30000 ק\"ג חלקי 750."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "Quel est le profit du propriétaire d'un champ de type A à l'équilibre, en kg de maïs par jour ?",
+        "answer": "84",
+        "traps": [
+          "36",
+          "156",
+          "180",
+          "204"
+        ],
+        "note": "Avec 4 ouvriers payés 24 kg, le profit est $180 - 4 \\cdot 24 = 84$. Avec 5 ouvriers, c'est pareil : $204 - 5 \\cdot 24 = 84$, car le cinquième ajoute juste ce qu'il coûte. 180 et 204 sont des récoltes, avant de payer les ouvriers. 36 est le profit d'un champ B."
+      },
+      "he": {
+        "prompt": "מהו הרווח של בעל שדה מסוג א' בשיווי משקל, בק\"ג תירס ליום?",
+        "note": "עם 4 פועלים בשכר של 24 ק\"ג הרווח הוא $180 - 4 \\cdot 24 = 84$. עם 5 פועלים מקבלים אותו דבר: $204 - 5 \\cdot 24 = 84$, כי הפועל החמישי מוסיף בדיוק את מה שהוא עולה. 180 ו-204 הם היבול, לפני ששילמו לפועלים. 36 הוא הרווח בשדה מסוג ב'."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "L'État prend 30 kg de maïs par jour à chaque propriétaire d'un champ A, quel que soit le nombre d'ouvriers qu'il emploie et même s'il ne produit rien. Il partage le tout également entre les 750 ouvriers. Que deviennent l'allocation des ouvriers et l'écart de revenu entre la personne la plus riche et la plus pauvre de l'île ?",
+        "answer": "Allocation : reste efficace · écart de revenu : baisse",
+        "traps": [
+          "Allocation : reste efficace · écart de revenu : monte",
+          "Allocation : reste efficace · écart de revenu : ne change pas",
+          "Allocation : n'est plus efficace · écart de revenu : baisse",
+          "Allocation : n'est plus efficace · écart de revenu : monte"
+        ],
+        "note": "Le montant ne dépend d'aucun choix : le propriétaire emploie autant d'ouvriers qu'avant, et le salaire reste 24. La production reste maximale, donc l'allocation reste efficace. Chaque ouvrier reçoit $\\dfrac{100 \\cdot 30}{750} = 4$ kg et vit avec 28. Un propriétaire A garde $84 - 30 = 54$, un propriétaire B garde 36. L'écart passe de $84 - 24 = 60$ à $54 - 28 = 26$. Une taxe par ouvrier employé, elle, changerait les embauches."
+      },
+      "he": {
+        "prompt": "הממשלה לוקחת 30 ק\"ג תירס ביום מכל בעל שדה מסוג א', בלי קשר למספר הפועלים שהוא מעסיק וגם אם אינו מייצר דבר. היא מחלקת את הכול שווה בשווה בין 750 הפועלים. מה קורה להקצאת הפועלים ולפער ההכנסה בין האדם העשיר ביותר לעני ביותר באי?",
+        "answer": "ההקצאה נשארת יעילה · פער ההכנסה יורד",
+        "traps": [
+          "ההקצאה נשארת יעילה · פער ההכנסה עולה",
+          "ההקצאה נשארת יעילה · פער ההכנסה לא משתנה",
+          "ההקצאה כבר אינה יעילה · פער ההכנסה יורד",
+          "ההקצאה כבר אינה יעילה · פער ההכנסה עולה"
+        ],
+        "note": "הסכום אינו תלוי בשום החלטה: בעל השדה מעסיק אותו מספר פועלים כמו קודם, והשכר נשאר 24. התפוקה נשארת מקסימלית ולכן ההקצאה נשארת יעילה. כל פועל מקבל $\\dfrac{100 \\cdot 30}{750} = 4$ ק\"ג ויש לו 28. לבעל שדה מסוג א' נשארים $84 - 30 = 54$ ולבעל שדה מסוג ב' נשארים 36. הפער יורד מ- $84 - 24 = 60$ ל- $54 - 28 = 26$. לעומת זאת, מס על כל פועל מועסק היה משנה את מספר הפועלים."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "L'État supprime ce transfert et impose un salaire minimum (שכר מינימום) de 38 kg de maïs par jour. Quelle est maintenant la production totale de l'île, en kg par jour ?",
+        "answer": "19200",
+        "traps": [
+          "15200",
+          "22800",
+          "26000",
+          "30000"
+        ],
+        "note": "Un propriétaire garde seulement les ouvriers qui ajoutent au moins 38 kg. Dans un champ A, ce sont les 3 premiers (60, 48 et 40). Dans un champ B, c'est le premier (44), car le deuxième n'ajoute que 36. La production est $100 \\cdot 148 + 100 \\cdot 44 = 19200$. 30000 est la production d'avant et 15200 est le total des salaires, $400 \\cdot 38$. 22800 compte un ouvrier de trop dans chaque champ B."
+      },
+      "he": {
+        "prompt": "הממשלה מבטלת את ההעברה הזאת וקובעת שכר מינימום של 38 ק\"ג תירס ליום. מהי עכשיו התפוקה הכוללת של האי, בק\"ג ליום?",
+        "note": "בעל שדה משאיר רק פועלים שמוסיפים 38 ק\"ג לפחות. בשדה מסוג א' אלה 3 הראשונים (60, 48 ו-40). בשדה מסוג ב' זה רק הראשון (44), כי השני מוסיף רק 36. התפוקה היא $100 \\cdot 148 + 100 \\cdot 44 = 19200$. 30000 היא התפוקה הקודמת ו-15200 הוא סך השכר, $400 \\cdot 38$. 22800 סופר פועל אחד יותר מדי בכל שדה מסוג ב'."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "Quel est l'effet de ce salaire minimum de 38 kg, par rapport à l'équilibre de départ ?",
+        "answer": "L'allocation n'est pas efficace et le profit de chaque propriétaire baisse",
+        "traps": [
+          "L'allocation n'est pas efficace et le profit de chaque propriétaire monte",
+          "L'allocation n'est pas efficace et le total des salaires augmente",
+          "L'allocation est efficace et le profit de chaque propriétaire baisse",
+          "L'allocation est efficace et le revenu de chaque ouvrier augmente"
+        ],
+        "note": "350 ouvriers prêts à travailler ne trouvent plus d'emploi, alors qu'ils pourraient ajouter du maïs : l'allocation n'est pas efficace. Le profit d'un champ A passe de 84 à $148 - 3 \\cdot 38 = 34$, celui d'un champ B de 36 à $44 - 38 = 6$. Les 400 ouvriers encore employés gagnent plus, mais tous ensemble les ouvriers reçoivent $400 \\cdot 38 = 15200$ kg au lieu de $750 \\cdot 24 = 18000$."
+      },
+      "he": {
+        "prompt": "מה ההשפעה של שכר המינימום הזה, 38 ק\"ג, לעומת שיווי המשקל ההתחלתי?",
+        "answer": "ההקצאה אינה יעילה והרווח של כל בעל שדה יורד",
+        "traps": [
+          "ההקצאה אינה יעילה והרווח של כל בעל שדה עולה",
+          "ההקצאה אינה יעילה וסך כל השכר עולה",
+          "ההקצאה יעילה והרווח של כל בעל שדה יורד",
+          "ההקצאה יעילה וההכנסה של כל פועל עולה"
+        ],
+        "note": "350 פועלים שמוכנים לעבוד כבר לא מוצאים עבודה, אף שהיו יכולים להוסיף תירס: ההקצאה אינה יעילה. הרווח בשדה מסוג א' יורד מ-84 ל- $148 - 3 \\cdot 38 = 34$, ובשדה מסוג ב' הוא יורד מ-36 ל- $44 - 38 = 6$. 400 הפועלים שנשארו מועסקים מרוויחים יותר, אבל כל הפועלים יחד מקבלים $400 \\cdot 38 = 15200$ ק\"ג במקום $750 \\cdot 24 = 18000$."
+      }
+    },
+    {
+      "group": "d",
+      "fr": {
+        "prompt": "Le pays se ferme au commerce. Quelle phrase est juste, par rapport à sa situation quand il était ouvert ?",
+        "answer": "Le coût marginal du café baisse",
+        "traps": [
+          "Le coût marginal du sucre baisse",
+          "La production de café augmente",
+          "La consommation de sucre augmente",
+          "La consommation de café augmente"
+        ],
+        "note": "Sans importations, le pays doit produire lui-même tout son sucre : il en produit plus, et il produit moins de café. La courbe étant concave, le coût marginal du café baisse et celui du sucre monte. Le pays ne profite plus du prix mondial : il consomme moins des deux biens, toujours dans la proportion de 3 pour 1."
+      },
+      "he": {
+        "prompt": "המדינה נסגרת למסחר. איזה משפט נכון, לעומת המצב שבו הייתה פתוחה?",
+        "answer": "העלות השולית של הקפה יורדת",
+        "traps": [
+          "העלות השולית של הסוכר יורדת",
+          "ייצור הקפה עולה",
+          "צריכת הסוכר עולה",
+          "צריכת הקפה עולה"
+        ],
+        "note": "בלי ייבוא המדינה צריכה לייצר בעצמה את כל הסוכר שלה: היא מייצרת יותר סוכר ופחות קפה. העקומה קעורה, ולכן העלות השולית של הקפה יורדת וזו של הסוכר עולה. המדינה כבר לא נהנית מהמחיר העולמי: היא צורכת פחות משני המוצרים, עדיין ביחס של 3 ל-1."
+      }
+    },
+    {
+      "group": "d",
+      "fr": {
+        "prompt": "Le pays reste ouvert au commerce. Un progrès technique lui permet d'obtenir 20 % de café en plus avec les mêmes moyens ; rien ne change pour le sucre. Il produit toujours les deux biens. Combien de ces quatre phrases sont justes ? (1) Il produit plus de café. (2) Il exporte plus de café. (3) Il consomme plus de café. (4) Au point de production choisi, le coût marginal du café a baissé.",
+        "answer": "3",
+        "traps": [
+          "0",
+          "1",
+          "2",
+          "4"
+        ],
+        "note": "Le café est devenu plus facile à produire : on déplace des moyens du sucre vers le café, jusqu'à ce que son coût marginal soit de nouveau égal au prix mondial, 2 kg de sucre. La phrase 4 est donc fausse : à la fin, ce coût n'a pas changé. Le pays est plus riche et consomme plus des deux biens. Il produit moins de sucre et en consomme plus : il en importe plus, donc il exporte plus de café. Les phrases 1, 2 et 3 sont justes."
+      },
+      "he": {
+        "prompt": "המדינה נשארת פתוחה למסחר. שיפור טכנולוגי מאפשר לה להפיק מאותם משאבים 20% יותר קפה, ובייצור הסוכר דבר לא השתנה. היא עדיין מייצרת את שני המוצרים. כמה מארבעת המשפטים האלה נכונים? (1) היא מייצרת יותר קפה. (2) היא מייצאת יותר קפה. (3) היא צורכת יותר קפה. (4) בנקודת הייצור שנבחרה העלות השולית של הקפה ירדה.",
+        "note": "קל יותר לייצר קפה, ולכן מעבירים משאבים מהסוכר לקפה עד שהעלות השולית שלו שוב שווה למחיר העולמי, 2 ק\"ג סוכר. לכן משפט 4 אינו נכון: בסופו של דבר העלות הזאת לא השתנתה. המדינה עשירה יותר וצורכת יותר משני המוצרים. היא מייצרת פחות סוכר וצורכת יותר ממנו: היא מייבאת יותר סוכר, ולכן מייצאת יותר קפה. משפטים 1, 2 ו-3 נכונים."
+      }
+    },
+    {
+      "group": "d",
+      "fr": {
+        "prompt": "Le progrès technique touche cette fois la production de sucre, et rien ne change pour le café. Le pays reste ouvert au même prix mondial. On ne connaît pas l'ampleur du progrès. Que peut-on affirmer avec certitude sur le commerce du pays ?",
+        "answer": "Il peut exporter du café ou du sucre : on ne peut pas savoir",
+        "traps": [
+          "Il exporte encore du café, mais en exporte moins qu'avant",
+          "Il exporte encore du café, et en exporte plus qu'avant",
+          "Il n'exporte plus de café : il exporte maintenant du sucre",
+          "Il n'échange plus rien : il produit ce qu'il consomme"
+        ],
+        "note": "Le pays produit plus de sucre et moins de café, et consomme plus des deux : il exporte moins de café qu'avant. Mais jusqu'où ? Si le progrès est petit, il exporte encore un peu de café. S'il est grand, il produit plus de sucre qu'il n'en consomme et exporte du sucre. Sans connaître l'ampleur du progrès, on ne peut pas trancher : l'avantage relatif (יתרון יחסי) peut changer de côté."
+      },
+      "he": {
+        "prompt": "הפעם השיפור הטכנולוגי הוא בייצור הסוכר, ובייצור הקפה דבר לא השתנה. המדינה נשארת פתוחה באותו מחיר עולמי. גודל השיפור אינו ידוע. מה אפשר לומר בוודאות על הסחר של המדינה?",
+        "answer": "היא עשויה לייצא קפה או סוכר: אי אפשר לדעת",
+        "traps": [
+          "היא עדיין מייצאת קפה, אבל פחות מקודם",
+          "היא עדיין מייצאת קפה, ויותר מקודם",
+          "היא כבר לא מייצאת קפה: עכשיו היא מייצאת סוכר",
+          "היא כבר לא סוחרת: היא מייצרת בדיוק את מה שהיא צורכת"
+        ],
+        "note": "המדינה מייצרת יותר סוכר ופחות קפה וצורכת יותר משני המוצרים, ולכן היא מייצאת פחות קפה מקודם. אבל כמה פחות? אם השיפור קטן היא עדיין מייצאת מעט קפה. אם הוא גדול היא מייצרת יותר סוכר ממה שהיא צורכת ומייצאת סוכר. בלי לדעת את גודל השיפור אי אפשר להכריע: היתרון היחסי עשוי להתחלף."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Une économie fermée produit du lait et de la laine. Sa courbe des possibilités de production est concave et lisse : sa pente change en chaque point. Quelle phrase est toujours juste, en tout point de la courbe où l'on produit les deux biens ?",
+        "answer": "Plus on produit de lait, plus le coût marginal du lait est élevé",
+        "traps": [
+          "Plus on produit de lait, plus le coût marginal de la laine est élevé",
+          "Le coût marginal du lait est plus petit que son coût moyen",
+          "Le coût marginal du lait est le même quelle que soit la quantité de lait",
+          "Si les quantités des deux biens sont égales, leurs coûts marginaux le sont aussi"
+        ],
+        "note": "Courbe concave : chaque litre de lait de plus demande de renoncer à plus de laine que le précédent. Le coût marginal du lait augmente donc avec sa quantité, et il dépasse le coût moyen, qui tient compte des premiers litres, moins chers. Quand on fait plus de lait, on fait moins de laine : le coût marginal de la laine baisse. Des quantités égales ne disent rien des coûts, mesurés dans des unités différentes."
+      },
+      "he": {
+        "prompt": "משק סגור מייצר חלב וצמר. עקומת התמורה שלו קעורה וחלקה, והשיפוע שלה משתנה בכל נקודה. איזה משפט נכון תמיד, בכל נקודה על העקומה שבה מייצרים את שני המוצרים?",
+        "answer": "ככל שמייצרים יותר חלב, העלות השולית של החלב גבוהה יותר",
+        "traps": [
+          "ככל שמייצרים יותר חלב, העלות השולית של הצמר גבוהה יותר",
+          "העלות השולית של החלב נמוכה מהעלות הממוצעת שלו",
+          "העלות השולית של החלב זהה בכל כמות של חלב",
+          "אם הכמויות של שני המוצרים שוות, גם העלויות השוליות שלהם שוות"
+        ],
+        "note": "עקומה קעורה: על כל ליטר חלב נוסף מוותרים על יותר צמר מאשר על הליטר הקודם. לכן העלות השולית של החלב עולה עם הכמות, והיא גבוהה מהעלות הממוצעת, שכוללת גם את הליטרים הראשונים הזולים יותר. כשמייצרים יותר חלב מייצרים פחות צמר, ולכן העלות השולית של הצמר יורדת. כמויות שוות לא מלמדות דבר על העלויות, שנמדדות ביחידות שונות."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Une région ne produit que de la farine, dans des moulins dont chacun a un propriétaire. La productivité marginale d'un ouvrier baisse quand il y en a plus, mais reste toujours positive. Le marché du travail est en concurrence parfaite et le salaire s'adapte librement. 300 ouvriers s'installent dans la région. Tous les ouvriers, anciens et nouveaux, acceptent n'importe quel salaire positif. Quelle phrase est juste ?",
+        "answer": "La production totale de farine augmente",
+        "traps": [
+          "Le salaire des ouvriers augmente",
+          "Le profit des propriétaires de moulins baisse",
+          "Une partie des ouvriers ne trouve pas d'emploi",
+          "L'allocation des ouvriers n'est plus efficace"
+        ],
+        "note": "Le salaire baisse jusqu'à ce que les moulins embauchent tout le monde : personne ne reste sans emploi. Chaque ouvrier de plus ajoute de la farine, donc la production totale augmente. Les propriétaires paient moins cher un travail plus abondant : leur profit monte. L'allocation reste efficace, puisque tous travaillent là où ils ajoutent le plus."
+      },
+      "he": {
+        "prompt": "אזור אחד מייצר רק קמח, בטחנות שלכל אחת מהן יש בעלים. התפוקה השולית של פועל יורדת כשמספר הפועלים גדל, אבל תמיד נשארת חיובית. שוק העבודה נמצא בתחרות משוכללת והשכר משתנה בחופשיות. 300 פועלים חדשים עוברים לגור באזור. כל הפועלים, הוותיקים והחדשים, מוכנים לעבוד בכל שכר חיובי. איזה משפט נכון?",
+        "answer": "התפוקה הכוללת של קמח עולה",
+        "traps": [
+          "שכר הפועלים עולה",
+          "הרווח של בעלי הטחנות יורד",
+          "חלק מהפועלים לא מוצאים עבודה",
+          "הקצאת הפועלים כבר אינה יעילה"
+        ],
+        "note": "השכר יורד עד שהטחנות מעסיקות את כולם, ולכן אף אחד לא נשאר בלי עבודה. כל פועל נוסף מוסיף קמח, ולכן התפוקה הכוללת עולה. בעלי הטחנות משלמים פחות על עבודה שיש ממנה יותר, ולכן הרווח שלהם עולה. ההקצאה נשארת יעילה, כי כל פועל עובד במקום שבו הוא מוסיף הכי הרבה."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Le marché du blé est fermé au commerce et en concurrence parfaite, avec une demande qui descend et une offre qui monte. On y échange 800 tonnes. Une maladie touche les champs : à chaque prix, chaque producteur offre maintenant la moitié de ce qu'il offrait avant. La demande ne change pas. Combien de tonnes échange-t-on au nouvel équilibre ?",
+        "answer": "Plus de 400 et moins de 800",
+        "traps": [
+          "Exactement 400",
+          "Plus de 0 et moins de 400",
+          "Exactement 800",
+          "Plus de 800 et moins de 1600"
+        ],
+        "note": "À l'ancien prix, on n'offre plus que 400 tonnes et on en demande toujours 800 : le prix monte. Cette hausse pousse les producteurs à offrir plus de 400 tonnes et les acheteurs à demander moins de 800. La quantité est donc entre les deux. 400 serait juste si le prix ne bougeait pas."
+      },
+      "he": {
+        "prompt": "שוק החיטה סגור למסחר ונמצא בתחרות משוכללת, עם ביקוש יורד והיצע עולה. נמכרות בו 800 טונות. מחלה פוגעת בשדות: בכל מחיר כל יצרן מציע עכשיו חצי ממה שהציע קודם. הביקוש לא משתנה. כמה טונות נמכרות בשיווי המשקל החדש?",
+        "answer": "יותר מ-400 ופחות מ-800",
+        "traps": [
+          "בדיוק 400",
+          "יותר מ-0 ופחות מ-400",
+          "בדיוק 800",
+          "יותר מ-800 ופחות מ-1600"
+        ],
+        "note": "במחיר הקודם מציעים רק 400 טונות ועדיין מבקשים 800, ולכן המחיר עולה. בעקבות העלייה היצרנים מציעים יותר מ-400 טונות והקונים מבקשים פחות מ-800, ולכן הכמות נמצאת בין השתיים. 400 הייתה התשובה אילו המחיר לא היה משתנה."
+      }
+    }
+  ]
+}

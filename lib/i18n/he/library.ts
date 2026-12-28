@@ -41,6 +41,12 @@ export const library = {
   },
   otherLists: "רשימות נוספות",
   courseCount: (count: number) => (count === 1 ? "רשימה אחת" : `${count} רשימות`),
+  courseExams: {
+    count: (count: number) => (count === 1 ? "סימולציה אחת" : `${count} סימולציות`),
+    title: (count: number) => `סימולציות (${count})`,
+    description:
+      "נכתבו לפי מבחנים משנים קודמות: אותם נושאים ואותה רמת קושי, עם שאלות ומספרים אחרים."
+  },
   personalDescription: "הקורסים, המונחים והנוסחאות שלכם: כל מה שעוד רוצים ללמוד.",
   card: {
     wordCount: (count: number) => (count === 1 ? "מונח אחד" : `${count} מונחים`),

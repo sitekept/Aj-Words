@@ -1,0 +1,626 @@
+{
+  "id": "micro-2020-b",
+  "listPrefix": "perso-micro-",
+  "minutes": 150,
+  "title": {
+    "fr": "D'après 2020 — moed\u00a0B",
+    "he": "לפי 2020 — מועד\u00a0ב'"
+  },
+  "groups": [
+    {
+      "id": "tables",
+      "fr": [
+        "Une économie fabrique des tables et des chaises. Voici six points de sa frontière des possibilités de production (עקומת תמורה), en unités par jour :",
+        {
+          "head": [
+            "Point",
+            "Tables",
+            "Chaises"
+          ],
+          "rows": [
+            [
+              "A",
+              "0",
+              "480"
+            ],
+            [
+              "B",
+              "20",
+              "460"
+            ],
+            [
+              "C",
+              "50",
+              "400"
+            ],
+            [
+              "D",
+              "105",
+              "180"
+            ],
+            [
+              "E",
+              "125",
+              "80"
+            ],
+            [
+              "F",
+              "135",
+              "0"
+            ]
+          ]
+        },
+        "Entre deux points voisins, la frontière est un segment de droite. Les habitants veulent toujours 4 chaises pour 1 table, et le plus possible des deux."
+      ],
+      "he": [
+        "משק מייצר שולחנות וכיסאות. לפניכם שש נקודות על עקומת התמורה שלו, ביחידות ליום:",
+        {
+          "head": [
+            "נקודה",
+            "שולחנות",
+            "כיסאות"
+          ],
+          "rows": [
+            [
+              "A",
+              "0",
+              "480"
+            ],
+            [
+              "B",
+              "20",
+              "460"
+            ],
+            [
+              "C",
+              "50",
+              "400"
+            ],
+            [
+              "D",
+              "105",
+              "180"
+            ],
+            [
+              "E",
+              "125",
+              "80"
+            ],
+            [
+              "F",
+              "135",
+              "0"
+            ]
+          ]
+        },
+        "בין כל שתי נקודות סמוכות העקומה היא קו ישר. התושבים רוצים תמיד 4 כיסאות על כל שולחן אחד, וכמה שיותר משניהם."
+      ]
+    },
+    {
+      "id": "sacs",
+      "fr": [
+        "Un atelier fabrique des sacs et les vend 30 ₪ pièce. Il est trop petit pour influencer ce prix ou le salaire. Il n'embauche que des travailleurs entiers. Voici sa production par mois :",
+        {
+          "head": [
+            "Travailleurs",
+            "Sacs par mois"
+          ],
+          "rows": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "400"
+            ],
+            [
+              "2",
+              "1000"
+            ],
+            [
+              "3",
+              "1700"
+            ],
+            [
+              "4",
+              "2300"
+            ],
+            [
+              "5",
+              "2800"
+            ],
+            [
+              "6",
+              "3200"
+            ],
+            [
+              "7",
+              "3500"
+            ],
+            [
+              "8",
+              "3700"
+            ]
+          ]
+        },
+        "Au-delà de 8 travailleurs, la production n'augmente plus. L'atelier a aussi un coût fixe (עלות קבועה) de 8000 ₪ par mois, à payer même s'il ne produit rien. Il cherche le plus grand profit."
+      ],
+      "he": [
+        "סדנה מייצרת תיקים ומוכרת אותם ב-30 ₪ ליחידה. היא קטנה מכדי להשפיע על המחיר או על השכר, ומעסיקה רק מספר שלם של עובדים. זו התפוקה שלה בחודש:",
+        {
+          "head": [
+            "עובדים",
+            "תיקים בחודש"
+          ],
+          "rows": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "400"
+            ],
+            [
+              "2",
+              "1000"
+            ],
+            [
+              "3",
+              "1700"
+            ],
+            [
+              "4",
+              "2300"
+            ],
+            [
+              "5",
+              "2800"
+            ],
+            [
+              "6",
+              "3200"
+            ],
+            [
+              "7",
+              "3500"
+            ],
+            [
+              "8",
+              "3700"
+            ]
+          ]
+        },
+        "מעבר ל-8 עובדים התפוקה אינה גדלה. לסדנה יש גם עלות קבועה של 8000 ₪ בחודש, שמשלמים גם אם לא מייצרים דבר. היא רוצה להשיג רווח מקסימלי."
+      ]
+    },
+    {
+      "id": "fromage",
+      "fr": [
+        "Le marché du fromage de chèvre est en concurrence parfaite et fermé au commerce. P est le prix en ₪ par kilo et X la quantité en kilos par mois.",
+        "Deux groupes d'éleveurs vendent le même fromage. L'offre du Golan est $X = 100P - 1000$ et celle du Néguev est $X = 200P - 2000$, pour un prix d'au moins 10 ₪.",
+        "La demande de tous les consommateurs est $X = 5000 - 100P$."
+      ],
+      "he": [
+        "שוק גבינת העיזים נמצא בתחרות משוכללת וסגור למסחר. נסמן את המחיר לקילו ב-₪ באות $P$ ואת הכמות בקילוגרמים בחודש באות $X$.",
+        "שתי קבוצות של מגדלי עיזים מוכרות אותה גבינה. ההיצע של יצרני הגולן הוא $X = 100P - 1000$ וההיצע של יצרני הנגב הוא $X = 200P - 2000$ במחיר של 10 ₪ לפחות.",
+        "הביקוש של כל הצרכנים הוא $X = 5000 - 100P$."
+      ]
+    },
+    {
+      "id": "ferry",
+      "fr": [
+        "Une seule compagnie exploite le ferry d'une île : c'est un monopole (מונופול). Elle vend tous les billets au même prix. P est le prix d'un billet en ₪ et X le nombre de billets par jour.",
+        "La demande est $X = 120 - 5P$. Chaque passager coûte 4 ₪ à la compagnie, quel que soit leur nombre, et il n'y a pas de coût fixe. Elle cherche le plus grand profit."
+      ],
+      "he": [
+        "חברה אחת בלבד מפעילה את המעבורת לאי, והיא מונופול. היא מוכרת את כל הכרטיסים באותו מחיר. נסמן את מחיר הכרטיס ב-₪ באות $P$ ואת מספר הכרטיסים ביום באות $X$.",
+        "הביקוש הוא $X = 120 - 5P$. כל נוסע עולה לחברה 4 ₪ בלי תלות במספר הנוסעים, ואין עלות קבועה. החברה רוצה להשיג רווח מקסימלי."
+      ]
+    },
+    {
+      "id": "riz",
+      "fr": [
+        "Un petit pays ouvert au commerce produit des légumes et du riz. Sa frontière des possibilités de production (עקומת תמורה) est lisse et concave. Il produit les deux, exporte des légumes et importe du riz.",
+        "Les habitants consomment toujours autant de tonnes de légumes que de tonnes de riz, et ils en veulent le plus possible.",
+        "De nouvelles serres arrivent : avec les mêmes moyens, on récolte 30 % de légumes en plus. Rien ne change pour le riz ni pour les prix mondiaux, et le transport est gratuit."
+      ],
+      "he": [
+        "משק קטן ופתוח למסחר מייצר ירקות ואורז. עקומת התמורה שלו חלקה וקעורה. הוא מייצר את שני המוצרים, מייצא ירקות ומייבא אורז.",
+        "התושבים צורכים תמיד מספר שווה של טונות ירקות וטונות אורז, ורוצים כמה שיותר משניהם.",
+        "מגיעות חממות חדשות: באותן תשומות קוטפים 30% יותר ירקות. דבר לא השתנה בייצור האורז וגם לא במחירים בעולם, ואין הוצאות הובלה."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "group": "tables",
+      "fr": {
+        "prompt": "L'économie est fermée au commerce. Combien de chaises consomme-t-on par jour ?",
+        "answer": "300",
+        "traps": [
+          "400",
+          "180",
+          "75",
+          "480"
+        ],
+        "note": "Au point C il y a 8 chaises par table, au point D moins de 2 : la bonne proportion est entre les deux. Sur ce segment, une table coûte $\\dfrac{400 - 180}{105 - 50} = 4$ chaises, donc $Y = 400 - 4(X - 50) = 600 - 4X$. Avec $Y = 4X$, on trouve $X = 75$ tables et $Y = 300$ chaises. Le piège : choisir un des points du tableau, 400 ou 180, ou donner le nombre de tables, 75."
+      },
+      "he": {
+        "prompt": "המשק סגור למסחר. כמה כיסאות צורכים ביום?",
+        "note": "בנקודה C יש 8 כיסאות לכל שולחן ובנקודה D פחות מ-2: היחס הרצוי נמצא ביניהן. בקטע זה שולחן עולה 4 כיסאות, לפי $\\dfrac{400 - 180}{105 - 50} = 4$, ולכן $Y = 400 - 4(X - 50) = 600 - 4X$. עם התנאי $Y = 4X$ מתקבלים $X = 75$ שולחנות וגם $Y = 300$ כיסאות. הטעות הנפוצה: לבחור נקודה מהטבלה, 400 או 180, או לענות 75, שהוא מספר השולחנות."
+      }
+    },
+    {
+      "group": "tables",
+      "fr": {
+        "prompt": "Au point choisi en économie fermée, quel est le coût moyen (עלות ממוצעת) d'une chaise, en tables ?",
+        "answer": "1/5",
+        "traps": [
+          "1/4",
+          "5",
+          "4",
+          "12/5"
+        ],
+        "note": "Sans chaises, on ferait 135 tables ; on n'en fait que 75. Les 300 chaises ont donc coûté $135 - 75 = 60$ tables, soit $\\dfrac{60}{300} = \\dfrac{1}{5}$ de table par chaise. Le piège : 1/4 est le coût marginal (עלות שולית) d'une chaise en ce point, et 12/5 est le coût moyen d'une table en chaises."
+      },
+      "he": {
+        "prompt": "בנקודה שנבחרה במשק הסגור, מהי העלות הממוצעת של כיסא, בשולחנות?",
+        "note": "בלי כיסאות היו מייצרים 135 שולחנות, ובפועל מייצרים 75. לכן 300 הכיסאות עלו $135 - 75 = 60$ שולחנות, כלומר $\\dfrac{60}{300} = \\dfrac{1}{5}$ שולחן לכל כיסא. הטעות הנפוצה: 1/4 היא העלות השולית של כיסא בנקודה זו, ואילו 12/5 היא העלות הממוצעת של שולחן בכיסאות."
+      }
+    },
+    {
+      "group": "tables",
+      "fr": {
+        "prompt": "L'économie est petite et s'ouvre au commerce, sans frais de transport. Au prix mondial, elle choisit de produire exactement 120 chaises par jour. Combien de chaises vaut une table sur le marché mondial ?",
+        "answer": "5",
+        "traps": [
+          "1/5",
+          "4",
+          "8",
+          "2"
+        ],
+        "note": "Avec 120 chaises, on est à l'intérieur du segment entre D (180 chaises) et E (80 chaises). On ne s'arrête au milieu d'un segment que si le prix mondial est égal au coût marginal sur ce segment : $\\dfrac{180 - 80}{125 - 105} = 5$ chaises par table. Avec un prix plus haut ou plus bas, on irait jusqu'à un bout du segment. Le piège : 1/5 est le prix d'une chaise en tables."
+      },
+      "he": {
+        "prompt": "המשק קטן ונפתח למסחר, ללא הוצאות הובלה. במחיר העולמי הוא בוחר לייצר בדיוק 120 כיסאות ביום. כמה כיסאות שווה שולחן אחד בעולם?",
+        "note": "עם 120 כיסאות נמצאים בתוך הקטע שבין D (שם מייצרים 180 כיסאות) לבין E (שם מייצרים 80 כיסאות). עוצרים באמצע קטע רק אם המחיר העולמי שווה לעלות השולית באותו קטע: $\\dfrac{180 - 80}{125 - 105} = 5$ כיסאות לשולחן. במחיר גבוה או נמוך יותר היו מגיעים לאחד מקצות הקטע. הטעות הנפוצה: 1/5 הוא המחיר של כיסא בשולחנות."
+      }
+    },
+    {
+      "group": "tables",
+      "fr": {
+        "prompt": "Le prix mondial est maintenant de 6 chaises pour une table. Combien de chaises consomme-t-on par jour dans cette économie ouverte ?",
+        "answer": "332",
+        "traps": [
+          "80",
+          "300",
+          "83",
+          "500"
+        ],
+        "note": "Une table de plus coûte 5 chaises jusqu'au point E, puis 8 ensuite. Elle en rapporte 6 : on produit au point E, 125 tables et 80 chaises. En chaises, cette production vaut $6 \\times 125 + 80 = 830$. Un lot de 1 table et 4 chaises vaut 10 chaises : on en consomme 83, donc 83 tables et 332 chaises. Le piège : 80 est la production de chaises, pas la consommation."
+      },
+      "he": {
+        "prompt": "כעת המחיר בעולם הוא 6 כיסאות תמורת שולחן אחד. כמה כיסאות צורכים ביום במשק הפתוח?",
+        "note": "שולחן נוסף עולה 5 כיסאות עד הנקודה E, ואחריה 8 כיסאות. הוא שווה 6 כיסאות, ולכן מייצרים בנקודה E: שם יש 125 שולחנות ו-80 כיסאות. ערך הייצור בכיסאות הוא $6 \\times 125 + 80 = 830$. חבילה של שולחן ו-4 כיסאות שווה 10 כיסאות, ולכן צורכים 83 חבילות: 83 שולחנות ו-332 כיסאות. הטעות הנפוצה: 80 הוא ייצור הכיסאות ולא הצריכה."
+      }
+    },
+    {
+      "group": "tables",
+      "fr": {
+        "prompt": "Le prix mondial reste de 6 chaises pour une table. Une nouvelle machine double la production de chaises, quels que soient les moyens qu'on y consacre ; rien ne change pour les tables. Combien de chaises consomme-t-on maintenant par jour ?",
+        "answer": "440",
+        "traps": [
+          "800",
+          "332",
+          "364",
+          "110"
+        ],
+        "note": "Toutes les quantités de chaises du tableau doublent, et le coût d'une table aussi : 2, 4, 8, 10 puis 16 chaises. Une table rapporte 6 chaises : on s'arrête au point C, avec 50 tables et 800 chaises. La production vaut $6 \\times 50 + 800 = 1100$ chaises, soit 110 lots de 1 table et 4 chaises : 440 chaises. Le piège : 364 garde l'ancien point E, et 800 est la production."
+      },
+      "he": {
+        "prompt": "המחיר בעולם נשאר 6 כיסאות תמורת שולחן אחד. מכונה חדשה מכפילה את ייצור הכיסאות בכל כמות תשומות שמוקצית להם, ודבר לא השתנה בייצור השולחנות. כמה כיסאות צורכים כעת ביום?",
+        "note": "כל כמויות הכיסאות בטבלה מוכפלות, וגם העלות של שולחן: 2, 4, 8, 10 ואז 16 כיסאות. שולחן שווה 6 כיסאות, ולכן עוצרים בנקודה C: שם יש 50 שולחנות ו-800 כיסאות. ערך הייצור הוא $6 \\times 50 + 800 = 1100$ כיסאות, כלומר 110 חבילות של שולחן ו-4 כיסאות: 440 כיסאות. הטעות הנפוצה: 364 מתקבל אם נשארים בנקודה E, ואילו 800 הוא הייצור."
+      }
+    },
+    {
+      "group": "sacs",
+      "fr": {
+        "prompt": "Le salaire est de 10000 ₪ par mois et par travailleur. Combien de sacs l'atelier produit-il par mois ?",
+        "answer": "3200",
+        "traps": [
+          "3500",
+          "2800",
+          "2300",
+          "1700"
+        ],
+        "note": "On embauche tant que le travailleur de plus rapporte au moins son salaire. Le sixième ajoute 400 sacs, soit $400 \\times 30 = 12000$ ₪ : on le prend. Le septième en ajoute 300, soit 9000 ₪ : trop peu. Avec 6 travailleurs on produit 3200 sacs, et la recette de 96000 ₪ couvre largement les salaires. Le piège : 1700 s'arrête là où la productivité marginale (תפוקה שולית) est la plus haute."
+      },
+      "he": {
+        "prompt": "השכר הוא 10000 ₪ לעובד בחודש. כמה תיקים מייצרת הסדנה בחודש?",
+        "note": "מעסיקים עובד נוסף כל עוד הוא מכניס לפחות את שכרו. העובד השישי מוסיף 400 תיקים ששווים $400 \\times 30 = 12000$ ₪ ולכן כדאי להעסיק אותו. העובד השביעי מוסיף 300 תיקים ששווים 9000 ₪ וזה מעט מדי. עם 6 עובדים מייצרים 3200 תיקים, והפדיון של 96000 ₪ מכסה את השכר בקלות. הטעות הנפוצה: 1700 מתקבל כשעוצרים היכן שהתפוקה השולית היא הגבוהה ביותר."
+      }
+    },
+    {
+      "group": "sacs",
+      "fr": {
+        "prompt": "Avec ce salaire de 10000 ₪, quel est le profit total de l'atelier par mois, en ₪ ?",
+        "answer": "28000",
+        "traps": [
+          "36000",
+          "27000",
+          "26000",
+          "88000"
+        ],
+        "note": "Recette : $3200 \\times 30 = 96000$. Salaires : $6 \\times 10000 = 60000$. Coût fixe : 8000. Profit : $96000 - 60000 - 8000 = 28000$. Le piège : 36000 oublie le coût fixe, et 27000 est le profit avec un travailleur de trop."
+      },
+      "he": {
+        "prompt": "בשכר של 10000 ₪, מהו הרווח הכולל של הסדנה בחודש, ב-₪?",
+        "note": "הפדיון הוא $3200 \\times 30 = 96000$ והשכר הוא $6 \\times 10000 = 60000$. העלות הקבועה היא 8000 ולכן הרווח הוא $96000 - 60000 - 8000 = 28000$. הטעות הנפוצה: 36000 מתקבל כששוכחים את העלות הקבועה, ואילו 27000 הוא הרווח עם עובד אחד מיותר."
+      }
+    },
+    {
+      "group": "sacs",
+      "fr": {
+        "prompt": "Le salaire passe à 17500 ₪ par mois. Combien de sacs l'atelier produit-il par mois ?",
+        "answer": "0",
+        "traps": [
+          "2300",
+          "1700",
+          "2800",
+          "1000"
+        ],
+        "note": "Le quatrième travailleur rapporte $600 \\times 30 = 18000$ ₪, un peu plus que son salaire. Mais avec 4 travailleurs la recette est de $2300 \\times 30 = 69000$ ₪, et les salaires de $4 \\times 17500 = 70000$ ₪. C'est le cas le moins mauvais, et il ne couvre même pas les salaires : mieux vaut fermer et ne perdre que le coût fixe. Le piège : 2300 compare le dernier travailleur à son salaire sans vérifier le total."
+      },
+      "he": {
+        "prompt": "השכר עולה ל-17500 ₪ בחודש. כמה תיקים מייצרת הסדנה בחודש?",
+        "note": "העובד הרביעי מכניס $600 \\times 30 = 18000$ ₪ וזה קצת יותר משכרו. אבל עם 4 עובדים הפדיון הוא $2300 \\times 30 = 69000$ ₪ והשכר הכולל הוא $4 \\times 17500 = 70000$ ₪. זה המצב הפחות גרוע, וגם בו הפדיון אינו מכסה את השכר: עדיף לסגור ולהפסיד רק את העלות הקבועה. הטעות הנפוצה: 2300 מתקבל כשמשווים את העובד האחרון לשכרו בלי לבדוק את הסכום הכולל."
+      }
+    },
+    {
+      "group": "sacs",
+      "fr": {
+        "prompt": "Dans la région, 40 ateliers sont identiques à celui-ci, et aucun autre ne peut ouvrir. Il y a 220 travailleurs, tous prêts à travailler dès 5000 ₪ par mois et sans autre emploi possible. Les sacs se vendent toujours 30 ₪. Quel est le salaire mensuel d'équilibre, en ₪ ?",
+        "answer": "12000",
+        "traps": [
+          "15000",
+          "9000",
+          "5000",
+          "18000"
+        ],
+        "note": "Avec 5 travailleurs par atelier, on en place $40 \\times 5 = 200$. Il en reste 20, qui seront les sixièmes de 20 ateliers. Il faut donc un salaire où le sixième travailleur vaut juste son coût : $400 \\times 30 = 12000$ ₪. Plus haut, personne ne prend de sixième et il y a du chômage ; plus bas, tous les ateliers en veulent un et on manque de travailleurs. Le piège : 5000 est le salaire minimal accepté, pas celui que fixe le marché."
+      },
+      "he": {
+        "prompt": "באזור יש 40 סדנאות זהות לסדנה זו, ואי אפשר לפתוח סדנאות נוספות. יש בו 220 עובדים, שכולם מוכנים לעבוד החל משכר של 5000 ₪ בחודש ואין להם אפשרות עבודה אחרת. התיקים נמכרים עדיין ב-30 ₪. מהו השכר החודשי בשיווי המשקל, ב-₪?",
+        "note": "עם 5 עובדים בכל סדנה מועסקים $40 \\times 5 = 200$ עובדים. נשארים 20 עובדים, שכל אחד מהם יהיה העובד השישי בסדנה. לכן השכר חייב להיות כזה שהעובד השישי שווה בדיוק את עלותו: $400 \\times 30 = 12000$ ₪. בשכר גבוה יותר אף סדנה לא תעסיק עובד שישי ותהיה אבטלה, ובשכר נמוך יותר כל הסדנאות ירצו אותו ויחסרו עובדים. הטעות הנפוצה: 5000 הוא השכר הנמוך ביותר שהעובדים מסכימים לו, ולא השכר שנקבע בשוק."
+      }
+    },
+    {
+      "group": "sacs",
+      "fr": {
+        "prompt": "Toujours avec ces 40 ateliers et ces 220 travailleurs, l'État fait payer à chaque employeur une taxe de 3000 ₪ par mois et par travailleur. Au nouvel équilibre, quel est le profit de chaque atelier par mois, en ₪ ?",
+        "answer": "16000",
+        "traps": [
+          "24000",
+          "1000",
+          "31000",
+          "13000"
+        ],
+        "note": "Les 220 travailleurs acceptent de travailler dès 5000 ₪ : leur nombre ne change pas. Un travailleur doit donc toujours coûter 12000 ₪ à l'employeur, taxe comprise : le salaire tombe à 9000 ₪. Avec 5 travailleurs, le profit reste $2800 \\times 30 - 5 \\times 12000 - 8000 = 16000$, et c'est le même avec 6. Le piège : 1000 ajoute la taxe à un salaire resté à 12000, et 31000 compte le salaire de 9000 sans la taxe."
+      },
+      "he": {
+        "prompt": "עדיין עם 40 הסדנאות ו-220 העובדים, הממשלה גובה מכל מעסיק מס של 3000 ₪ בחודש על כל עובד. בשיווי המשקל החדש, מהו הרווח של כל סדנה בחודש, ב-₪?",
+        "note": "כל 220 העובדים מוכנים לעבוד החל מ-5000 ₪ ולכן מספרם אינו משתנה. לכן עובד חייב לעלות למעסיק עדיין 12000 ₪ כולל המס, והשכר יורד ל-9000 ₪. עם 5 עובדים הרווח נשאר $2800 \\times 30 - 5 \\times 12000 - 8000 = 16000$ וכך גם עם 6 עובדים. הטעות הנפוצה: 1000 מתקבל כשמוסיפים את המס לשכר שנשאר 12000, ואילו 31000 מתקבל כשמחשבים שכר של 9000 בלי המס."
+      }
+    },
+    {
+      "group": "fromage",
+      "fr": {
+        "prompt": "Quel est le prix d'équilibre du fromage, en ₪ par kilo ?",
+        "answer": "20",
+        "traps": [
+          "30",
+          "25",
+          "15",
+          "10"
+        ],
+        "note": "À chaque prix, on additionne les quantités des deux groupes : $X = 300P - 3000$. L'équilibre donne $300P - 3000 = 5000 - 100P$, donc $400P = 8000$ et $P = 20$. On vend 3000 kilos. Le piège : 30 ne compte que l'offre du Golan."
+      },
+      "he": {
+        "prompt": "מהו מחיר הגבינה בשיווי המשקל, ב-₪ לקילו?",
+        "note": "בכל מחיר מחברים את הכמויות של שתי הקבוצות: $X = 300P - 3000$. בשיווי המשקל $300P - 3000 = 5000 - 100P$ ולכן $400P = 8000$ וגם $P = 20$. נמכרים 3000 קילוגרמים. הטעות הנפוצה: 30 מתקבל כשמתחשבים רק בהיצע של יצרני הגולן."
+      }
+    },
+    {
+      "group": "fromage",
+      "fr": {
+        "prompt": "Quelle est l'élasticité de la demande (גמישות הביקוש) par rapport au prix, au point d'équilibre ?",
+        "answer": "$-2/3$",
+        "traps": [
+          "$-3/2$",
+          "$-1/3$",
+          "$-1$",
+          "$-2$"
+        ],
+        "note": "Quand le prix monte de 1 ₪, la quantité demandée baisse de 100 kilos. L'élasticité est $-100 \\times \\dfrac{P}{X} = -100 \\times \\dfrac{20}{3000} = -\\dfrac{2}{3}$ : la demande y est inélastique (קשיח). Le piège : $-3/2$ inverse la fraction, et 2 est l'élasticité de l'offre totale au même point."
+      },
+      "he": {
+        "prompt": "מהי גמישות הביקוש ביחס למחיר בנקודת שיווי המשקל?",
+        "note": "כשהמחיר עולה ב-1 ₪ הכמות המבוקשת יורדת ב-100 קילוגרמים. הגמישות היא $-100 \\times \\dfrac{P}{X} = -100 \\times \\dfrac{20}{3000} = -\\dfrac{2}{3}$ כלומר הביקוש בנקודה זו קשיח. הטעות הנפוצה: $-3/2$ מתקבל כשהופכים את השבר, ואילו 2 היא גמישות ההיצע הכולל באותה נקודה."
+      }
+    },
+    {
+      "group": "fromage",
+      "fr": {
+        "prompt": "Quel est le surplus (עודף היצרן) des seuls éleveurs du Néguev à l'équilibre, en ₪ par mois ?",
+        "answer": "10000",
+        "traps": [
+          "15000",
+          "5000",
+          "20000",
+          "40000"
+        ],
+        "note": "À 20 ₪, le Néguev vend $200 \\times 20 - 2000 = 2000$ kilos. Son offre commence à 10 ₪. Le surplus est le triangle $\\dfrac{(20 - 10) \\times 2000}{2} = 10000$. Le piège : 15000 est le surplus des deux groupes ensemble, et 40000 est la recette du Néguev."
+      },
+      "he": {
+        "prompt": "מהו עודף היצרן של יצרני הנגב בלבד בשיווי המשקל, ב-₪ לחודש?",
+        "note": "במחיר 20 ₪ יצרני הנגב מוכרים $200 \\times 20 - 2000 = 2000$ קילוגרמים, וההיצע שלהם מתחיל במחיר 10 ₪. עודף היצרן הוא שטח המשולש: $\\dfrac{(20 - 10) \\times 2000}{2} = 10000$. הטעות הנפוצה: 15000 הוא העודף של שתי הקבוצות יחד, ואילו 40000 הוא הפדיון של יצרני הנגב."
+      }
+    },
+    {
+      "group": "fromage",
+      "fr": {
+        "prompt": "Au Golan, une nouvelle salle de traite fait baisser le coût marginal (עלות שולית) de chaque kilo. Rien ne change au Néguev. Que se passe-t-il au nouvel équilibre ?",
+        "answer": "La quantité totale monte, le surplus des consommateurs monte, celui du Néguev baisse",
+        "traps": [
+          "La quantité totale monte, le surplus des consommateurs monte, celui du Néguev monte",
+          "La quantité totale monte, le surplus des consommateurs baisse, celui du Néguev baisse",
+          "La quantité totale baisse, le surplus des consommateurs monte, celui du Néguev baisse",
+          "La quantité totale monte, le surplus des consommateurs monte, celui du Néguev ne change pas"
+        ],
+        "note": "L'offre du Golan augmente, donc l'offre totale aussi : le prix baisse et la quantité totale monte. Les consommateurs paient moins et achètent plus : leur surplus monte. Le Néguev vend moins cher avec les mêmes coûts : son surplus baisse. Le piège : croire que le Néguev n'est pas touché parce que ses coûts n'ont pas bougé."
+      },
+      "he": {
+        "prompt": "בגולן מכון חליבה חדש מוריד את העלות השולית של כל קילו. בנגב דבר לא השתנה. מה יקרה בשיווי המשקל החדש?",
+        "answer": "הכמות הכוללת תעלה, עודף הצרכן יעלה, עודף היצרן של יצרני הנגב יירד",
+        "traps": [
+          "הכמות הכוללת תעלה, עודף הצרכן יעלה, עודף היצרן של יצרני הנגב יעלה",
+          "הכמות הכוללת תעלה, עודף הצרכן יירד, עודף היצרן של יצרני הנגב יירד",
+          "הכמות הכוללת תרד, עודף הצרכן יעלה, עודף היצרן של יצרני הנגב יירד",
+          "הכמות הכוללת תעלה, עודף הצרכן יעלה, עודף היצרן של יצרני הנגב לא ישתנה"
+        ],
+        "note": "ההיצע של יצרני הגולן גדל ולכן גם ההיצע הכולל: המחיר יורד והכמות הכוללת עולה. הצרכנים משלמים פחות וקונים יותר: עודף הצרכן עולה. יצרני הנגב מוכרים במחיר נמוך יותר באותן עלויות: עודף היצרן שלהם יורד. הטעות הנפוצה: לחשוב שיצרני הנגב לא נפגעים כי העלויות שלהם לא השתנו."
+      }
+    },
+    {
+      "group": "fromage",
+      "fr": {
+        "prompt": "On revient aux offres de départ. L'État prélève sur tous les éleveurs une taxe de 8 ₪ par kilo vendu. Combien de kilos sont vendus par mois en tout ?",
+        "answer": "2400",
+        "traps": [
+          "3000",
+          "2200",
+          "2600",
+          "600"
+        ],
+        "note": "Si les consommateurs paient P, les éleveurs gardent $P - 8$ et offrent $300(P - 8) - 3000 = 300P - 5400$. L'équilibre donne $300P - 5400 = 5000 - 100P$, donc $P = 26$ et $X = 5000 - 100 \\times 26 = 2400$. Le piège : 2200 fait monter le prix de 8 ₪ entiers, et 2600 le fait monter de la moitié."
+      },
+      "he": {
+        "prompt": "חוזרים לעקומות ההיצע ההתחלתיות. הממשלה מטילה על כל היצרנים מס של 8 ₪ על כל קילו שנמכר. כמה קילוגרמים נמכרים בחודש בסך הכול?",
+        "note": "אם הצרכנים משלמים $P$ אז בידי היצרנים נשארים $P - 8$ והם מציעים $300(P - 8) - 3000 = 300P - 5400$ קילוגרמים. בשיווי המשקל $300P - 5400 = 5000 - 100P$ ולכן $P = 26$ וגם $X = 5000 - 100 \\times 26 = 2400$. הטעות הנפוצה: 2200 מתקבל אם המחיר עולה ב-8 ₪ שלמים, ואילו 2600 מתקבל אם הוא עולה במחצית המס."
+      }
+    },
+    {
+      "group": "fromage",
+      "fr": {
+        "prompt": "Avec cette taxe, quelle part de sa charge portent en réalité les consommateurs, en pourcentage ?",
+        "answer": "75",
+        "traps": [
+          "25",
+          "50",
+          "60",
+          "100"
+        ],
+        "note": "Les consommateurs paient 26 ₪ au lieu de 20 : ils portent 6 ₪ de la taxe. Les éleveurs gardent $26 - 8 = 18$ ₪ au lieu de 20 : ils en portent 2. La part des consommateurs est $\\dfrac{6}{8} = 75$ %. Le piège : 25 est la part des éleveurs, et 100 suppose que les éleveurs font payer toute la taxe aux acheteurs."
+      },
+      "he": {
+        "prompt": "איזה חלק מנטל המס נושאים הצרכנים בפועל, באחוזים?",
+        "note": "הצרכנים משלמים 26 ₪ במקום 20 ולכן נושאים ב-6 ₪ מהמס. בידי היצרנים נשארים $26 - 8 = 18$ ₪ במקום 20 ולכן הם נושאים ב-2 ₪. חלקם של הצרכנים הוא $\\dfrac{6}{8} = \\dfrac{3}{4}$ כלומר 75%. הטעות הנפוצה: 25 הוא החלק של היצרנים, ואילו 100 מתקבל אם חושבים שהיצרנים מגלגלים את כל המס על הצרכנים."
+      }
+    },
+    {
+      "group": "ferry",
+      "fr": {
+        "prompt": "Quel prix la compagnie choisit-elle, en ₪ par billet ?",
+        "answer": "14",
+        "traps": [
+          "4",
+          "10",
+          "12",
+          "24"
+        ],
+        "note": "On écrit le prix selon la quantité : $P = 24 - \\dfrac{X}{5}$. La recette marginale (פדיון שולי) baisse deux fois plus vite : $24 - \\dfrac{2X}{5}$. On l'égalise au coût marginal : $24 - \\dfrac{2X}{5} = 4$, donc $X = 50$ et $P = 24 - 10 = 14$. Le piège : 4 est le prix en concurrence parfaite, où le prix est égal au coût marginal, et 10 est le profit par billet."
+      },
+      "he": {
+        "prompt": "איזה מחיר תקבע החברה, ב-₪ לכרטיס?",
+        "note": "רושמים את המחיר לפי הכמות: $P = 24 - \\dfrac{X}{5}$. הפדיון השולי יורד מהר פי שניים: $24 - \\dfrac{2X}{5}$. משווים אותו לעלות השולית: $24 - \\dfrac{2X}{5} = 4$ ולכן $X = 50$ וגם $P = 24 - 10 = 14$. הטעות הנפוצה: 4 הוא המחיר בתחרות משוכללת, שבה המחיר שווה לעלות השולית, ואילו 10 הוא הרווח מכל כרטיס."
+      }
+    },
+    {
+      "group": "ferry",
+      "fr": {
+        "prompt": "L'État interdit de vendre un billet plus de 8 ₪, et la compagnie sert tous ceux qui veulent voyager à son prix. Le bien-être total (רווחה) est la somme du profit et du surplus des consommateurs. Que se passe-t-il par rapport au choix libre de la compagnie ?",
+        "answer": "Le bien-être total monte, le profit baisse, le surplus des consommateurs monte",
+        "traps": [
+          "Le bien-être total baisse, le profit baisse, le surplus des consommateurs monte",
+          "Le bien-être total monte, le profit monte, le surplus des consommateurs monte",
+          "Le bien-être total baisse, le profit baisse, le surplus des consommateurs baisse",
+          "Le bien-être total ne change pas, le profit baisse, le surplus des consommateurs monte"
+        ],
+        "note": "Le billet passe de 14 à 8 ₪ et l'on vend $120 - 5 \\times 8 = 80$ billets au lieu de 50. Profit : de $10 \\times 50 = 500$ à $4 \\times 80 = 320$, il baisse. Surplus des consommateurs : de $\\dfrac{(24 - 14) \\times 50}{2} = 250$ à $\\dfrac{(24 - 8) \\times 80}{2} = 640$, il monte. Total : de 750 à 960. Le piège : croire que toute limite de prix détruit du bien-être ; face à un monopole, elle fait vendre plus de billets utiles."
+      },
+      "he": {
+        "prompt": "הממשלה אוסרת למכור כרטיס ביותר מ-8 ₪, והחברה משרתת את כל מי שרוצה לנסוע במחיר שקבעה. הרווחה הכוללת היא סכום הרווח ועודף הצרכן. מה יקרה לעומת הבחירה החופשית של החברה?",
+        "answer": "הרווחה הכוללת תעלה, הרווח יירד, עודף הצרכן יעלה",
+        "traps": [
+          "הרווחה הכוללת תרד, הרווח יירד, עודף הצרכן יעלה",
+          "הרווחה הכוללת תעלה, הרווח יעלה, עודף הצרכן יעלה",
+          "הרווחה הכוללת תרד, הרווח יירד, עודף הצרכן יירד",
+          "הרווחה הכוללת לא תשתנה, הרווח יירד, עודף הצרכן יעלה"
+        ],
+        "note": "מחיר הכרטיס יורד מ-14 ל-8 ₪ ונמכרים $120 - 5 \\times 8 = 80$ כרטיסים במקום 50. הרווח יורד מ-500 ל-320, לפי $10 \\times 50 = 500$ ולאחר מכן $4 \\times 80 = 320$. עודף הצרכן עולה מ-250 ל-640, לפי $\\dfrac{(24 - 14) \\times 50}{2} = 250$ ולאחר מכן $\\dfrac{(24 - 8) \\times 80}{2} = 640$. סך הכול: עלייה מ-750 ל-960. הטעות הנפוצה: לחשוב שכל הגבלת מחיר פוגעת ברווחה. מול מונופול היא מגדילה את הכמות הנמכרת."
+      }
+    },
+    {
+      "group": "riz",
+      "fr": {
+        "prompt": "Que se passe-t-il pour les légumes ?",
+        "answer": "On en produit plus, on en exporte plus, on en consomme plus",
+        "traps": [
+          "On en produit plus, on en exporte plus, on en consomme moins",
+          "On en produit plus, on en exporte moins, on en consomme plus",
+          "On en produit moins, on en exporte moins, on en consomme plus",
+          "On en produit plus, on en exporte moins, on en consomme moins"
+        ],
+        "note": "Une tonne de légumes coûte maintenant moins de riz, alors que son prix mondial n'a pas bougé : on en produit plus, grâce aux serres et aux moyens repris au riz. Le pays est plus riche et consomme plus des deux biens. Comme il produit moins de riz et en consomme plus, il doit en importer davantage, donc exporter plus de légumes pour le payer. Le piège : croire que consommer plus de légumes en laisse moins à exporter."
+      },
+      "he": {
+        "prompt": "מה יקרה בענף הירקות?",
+        "answer": "הייצור יגדל, הייצוא יגדל, הצריכה תגדל",
+        "traps": [
+          "הייצור יגדל, הייצוא יגדל, הצריכה תקטן",
+          "הייצור יגדל, הייצוא יקטן, הצריכה תגדל",
+          "הייצור יקטן, הייצוא יקטן, הצריכה תגדל",
+          "הייצור יגדל, הייצוא יקטן, הצריכה תקטן"
+        ],
+        "note": "טון ירקות עולה כעת פחות אורז, ואילו מחירו בעולם לא השתנה: מייצרים יותר ירקות, גם בזכות החממות וגם בזכות תשומות שעוברות מהאורז. המשק עשיר יותר וצורך יותר משני המוצרים. הוא מייצר פחות אורז וצורך יותר ממנו, ולכן עליו לייבא יותר אורז ולייצא יותר ירקות כדי לשלם עליו. הטעות הנפוצה: לחשוב שאם צורכים יותר ירקות נשאר פחות לייצוא."
+      }
+    },
+    {
+      "group": "riz",
+      "fr": {
+        "prompt": "Et que se passe-t-il pour le riz ?",
+        "answer": "On en produit moins, on en importe plus, on en consomme plus",
+        "traps": [
+          "On en produit moins, on en importe plus, on en consomme moins",
+          "On en produit moins, on en importe moins, on en consomme moins",
+          "On en produit plus, on en importe moins, on en consomme plus",
+          "On en produit plus, on en importe plus, on en consomme plus"
+        ],
+        "note": "Des moyens quittent le riz pour les légumes, devenus plus rentables : on produit moins de riz. Mais le pays est plus riche, et comme il consomme autant de riz que de légumes, il consomme plus de riz. La différence entre la consommation et la production vient de l'étranger : les importations montent. Le piège : confondre produire moins et consommer moins, ce qui n'est vrai qu'en économie fermée."
+      },
+      "he": {
+        "prompt": "ומה יקרה בענף האורז?",
+        "answer": "הייצור יקטן, הייבוא יגדל, הצריכה תגדל",
+        "traps": [
+          "הייצור יקטן, הייבוא יגדל, הצריכה תקטן",
+          "הייצור יקטן, הייבוא יקטן, הצריכה תקטן",
+          "הייצור יגדל, הייבוא יקטן, הצריכה תגדל",
+          "הייצור יגדל, הייבוא יגדל, הצריכה תגדל"
+        ],
+        "note": "תשומות עוברות מהאורז לירקות, שנעשו כדאיים יותר: מייצרים פחות אורז. אבל המשק עשיר יותר, ומכיוון שהוא צורך אורז וירקות בכמות שווה הוא צורך גם יותר אורז. ההפרש בין הצריכה לייצור מגיע מחו\"ל: הייבוא גדל. הטעות הנפוצה: לחשוב שאם מייצרים פחות גם צורכים פחות. זה נכון רק במשק סגור."
+      }
+    }
+  ]
+}

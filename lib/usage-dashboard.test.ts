@@ -135,6 +135,7 @@ test("mockLabel names each mock exam", () => {
   assert.equal(mockLabel("mock:amirnet:blanc-2", EXAMS), "Examen blanc 2 (AMIRNET)");
   assert.equal(mockLabel("mock:yael:complet", EXAMS), "Examen complet (YAEL)");
   assert.equal(mockLabel("mock:autre:x", EXAMS), "Examen blanc x (autre)");
+  assert.equal(mockLabel("mock:course:micro-2026-a", EXAMS), "Examen micro-2026-a");
 });
 
 test("buildCatalogue holds the lists, every mock exam and the local row", () => {

@@ -4,6 +4,8 @@
 import data from "./niqqud-data.json" with { type: "json" };
 import type { VocabularyItem } from "@/types/vocabulary";
 import { builtinLists } from "./builtin-vocabulary.ts";
+import { courseExamPapers } from "./course-exam-papers.ts";
+import { courseExamTexts } from "./course-exams.ts";
 import { createNiqqud, type NiqqudData } from "./niqqud.ts";
 
 /** Every text of a card that is shown through components/RichText.tsx. */
@@ -17,8 +19,11 @@ export const cardTexts = (item: VocabularyItem): string[] =>
     ...(item.distractors ?? [])
   ].filter((text): text is string => Boolean(text));
 
-export const builtinTexts = (): string[] =>
-  builtinLists.flatMap((list) => list.items.flatMap(cardTexts));
+/** The bundle's texts, and those of the course exams (lib/course-exams.ts). */
+export const builtinTexts = (): string[] => [
+  ...builtinLists.flatMap((list) => list.items.flatMap(cardTexts)),
+  ...courseExamPapers.flatMap((paper) => courseExamTexts(paper, "fr"))
+];
 
 const builtinItemIds = new Set(
   builtinLists.flatMap((list) => list.items.map((item) => item.id))

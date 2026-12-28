@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -34,6 +34,11 @@ interface ScoreScreenProps {
   stopped?: boolean;
   /** A mock exam's run (lib/mock-exams.ts): its exam and title, shown above « Résultat ». */
   mockTitle?: string;
+  /**
+   * A course's exam (lib/course-exams.ts): its correction, question by
+   * question, in place of the panels about words and their progress.
+   */
+  correction?: ReactNode;
   /** A run that just ended (confetti), not a result reopened from history. */
   celebrate?: boolean;
   /**
@@ -103,6 +108,7 @@ export function ScoreScreen({
   timedOut = false,
   stopped = false,
   mockTitle,
+  correction,
   celebrate = false,
   masteredAtStart = null
 }: ScoreScreenProps) {
@@ -139,7 +145,9 @@ export function ScoreScreen({
   const [encouragementRoll] = useState(() => Math.random());
   const encouragement = encouragementFor(percent, () => encouragementRoll, messages);
   const encouragementNudge = mistakes.length
-    ? isMockExam
+    ? correction
+      ? messages.score.nudgeMistakesCourseExam
+      : isMockExam
       ? messages.score.nudgeMistakesMock
       : messages.score.nudgeMistakes
     : unanswered
@@ -267,7 +275,9 @@ export function ScoreScreen({
           <h2>{correctSummary}</h2>
           <p>
             {mistakes.length
-              ? messages.score.wordsToReview(mistakes.length)
+              ? correction
+                ? messages.score.questionsToReview(mistakes.length)
+                : messages.score.wordsToReview(mistakes.length)
               : unanswered
                 ? attempts.length
                   ? messages.score.noMistake
@@ -296,6 +306,8 @@ export function ScoreScreen({
         </Button>
       </div>
 
+      {correction ?? (
+      <>
       {/* A mock exam records each answer to its card's own list, so its
           progress is reported like any run's. */}
       <section className="progress-insights" aria-labelledby="progress-insights-heading">
@@ -461,6 +473,8 @@ export function ScoreScreen({
           <p className="muted">{messages.score.reviewEmpty}</p>
         )}
       </section>
+      </>
+      )}
     </section>
   );
 }

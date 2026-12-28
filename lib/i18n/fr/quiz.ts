@@ -83,6 +83,10 @@ export const quiz = {
   listen: (prompt: string) => `Écouter « ${prompt} »`,
   /** aria-label of the group of choice options. */
   optionsLabel: "Réponses proposées",
+  /** A course's exam: the data shared by several questions. */
+  contextLabel: "Données de l’énoncé",
+  /** Under the data, when « Passer » brought a question back out of order. */
+  earlierQuestions: "Questions posées juste avant celle-ci",
   /** Label of the typed-answer field. */
   answerField: "Réponse",
 
@@ -125,6 +129,8 @@ export const quiz = {
   actions: {
     dontKnow: "Je ne sais pas",
     validate: "Valider",
+    /** A course's exam: the question comes back at the end. */
+    skip: "Passer",
     /** Written miss, every mode but the timed exam: turns it into a correct answer. */
     iWasRight: "J'avais raison",
     next: "Suivant",
