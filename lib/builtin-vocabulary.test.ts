@@ -7,7 +7,7 @@ import { CLOZE_RE } from "./cloze.ts";
 import { isExamId } from "./exams.ts";
 import { isListSection } from "./list-sections.ts";
 import { normalizeCourse } from "./courses.ts";
-import { authoredDistractors, isRestatementItem } from "./quiz-options.ts";
+import { authoredDistractors, isRestatementItem, isVerdictItem } from "./quiz-options.ts";
 import { resolveSpeechLangs } from "./speech.ts";
 import { RETIRED_BUILTIN_IDS } from "./retired-lists.ts";
 import { hasRichMarkup, parseRichText } from "./rich-text.ts";
@@ -165,6 +165,7 @@ test("hand-written distractors are three or more, distinct, and never the answer
       assert.ok(Array.isArray(term.distractors), `${where}: distractors must be an array`);
       const raw = term.distractors as unknown[];
       const usable = authoredDistractors(asCard(term));
+      assert.ok(!isVerdictItem(asCard(term)), "« Vrai / Faux » belongs to the practice exams");
       assert.ok(usable.length >= 3, `${where}: needs at least 3 usable distractors`);
       assert.equal(
         usable.length,

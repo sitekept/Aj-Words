@@ -21,6 +21,7 @@
 // Pure and framework-free (no `@/` imports): safe to import from node tests.
 
 import { MICRO_PLOTS } from "./figures-micro.ts";
+import { STATS_PLOTS } from "./figures-stats.ts";
 import { MESSAGES, type Messages } from "./i18n/index.ts";
 
 export type FigureMarker = {
@@ -225,7 +226,8 @@ const PLOTS: Record<string, PlotDefinition> = {
       { label: "MR", at: line(0.05, 0.9, 0.475, 0.08) }
     ]
   },
-  ...MICRO_PLOTS
+  ...MICRO_PLOTS,
+  ...STATS_PLOTS
 };
 
 const FIGURES: Record<string, FigureDefinition> = {

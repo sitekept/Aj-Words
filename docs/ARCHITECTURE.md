@@ -157,8 +157,8 @@ through small helpers (`readPreferredListId`/`writePreferredListId`,
 
 ## 5. Builtin lists and copy-on-write
 
-> **Current state:** the bundle ships **62 lists / 1704 cards** (57 more cards, one whole list among them, are retired: kept in the file, never shown, [§5.3](#53-the-bundle-in-two-languages)): two exams plus forty-six personal course lists (see
-> [§5.2](#52-exams-and-the-library-sections)), so builtin lists are live; 36 of them also have a
+> **Current state:** the bundle ships **63 lists / 1750 cards** (108 more cards, three whole lists among them, are retired: kept in the file, never shown, [§5.3](#53-the-bundle-in-two-languages)): two exams plus forty-seven personal course lists (see
+> [§5.2](#52-exams-and-the-library-sections)), so builtin lists are live; 37 of them also have a
 > Hebrew version ([§5.3](#53-the-bundle-in-two-languages)). The old
 > starter list was retired (its id is among the tombstones of
 > [§5.1](#51-retired-builtin-lists)). The bundle is authored **only** by editing
@@ -294,7 +294,7 @@ flowchart LR
 
 Two questions are kept apart, and mixing them is the bug to avoid:
 
-- **Existence — `listsFor(locale)` always returns all 63 entries, retired ones included.** A list with no `he` block
+- **Existence — `listsFor(locale)` always returns all 66 entries, retired ones included.** A list with no `he` block
   comes with its French content. `mergeStoredLists` keeps only the lists of the catalogue
   and `saveLists` rewrites the progress overlays from memory, so a list absent from the
   Hebrew catalogue would lose its stored progress at the first save. `has(id)` /
@@ -305,8 +305,8 @@ Two questions are kept apart, and mixing them is the bug to avoid:
   rule and is the single predicate for every place a list can surface (library, welcome
   counts, the open list, the remembered list and `?list=` links, the mock-exam pool).
 
-Today 36 of the 62 lists shown have a Hebrew version (789 cards): the nine AMIRNET lists
-(English → Hebrew) and 27 course lists (Hebrew term → Hebrew definition). The seven YAEL lists,
+Today 37 of the 63 lists shown have a Hebrew version (835 cards): the nine AMIRNET lists
+(English → Hebrew) and 28 course lists (Hebrew term → Hebrew definition). The seven YAEL lists,
 `yael-mots-ilan-berenstein` and the `perso-oulpan-*` lists teach Hebrew to those who do not speak it: no `he` block, hidden
 in Hebrew, their progress kept like any other list's.
 
@@ -367,7 +367,7 @@ of language). `loadLists(locale)` reconciles the two:
 flowchart TD
   S[("localStorage: worddeck.v1.lists")] --> PA["parse + normalize"]
   LC["language known (lib/locale.ts)"] --> B
-  B["builtin lists in that language: catalogue.listsFor(locale), all 63"] --> MAP{"for each builtin id"}
+  B["builtin lists in that language: catalogue.listsFor(locale), all 66"] --> MAP{"for each builtin id"}
   PA --> MAP
   MAP -- "stored exists" --> MG["mergeBuiltinListWithLocalState: JSON words + stored progress"]
   MAP -- "no stored" --> KEEP["use builtin as-is"]

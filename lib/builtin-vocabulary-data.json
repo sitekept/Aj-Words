@@ -13394,6 +13394,7 @@
       "course": "סטטיסטיקה תיאורית",
       "language": "עברית / עברית"
     },
+    "retired": true,
     "terms": [
       {
         "word": "סימן הסכום",
@@ -13436,6 +13437,7 @@
     "exam": null,
     "section": "vocabulary",
     "course": "Statistiques",
+    "termFirst": true,
     "he": {
       "title": "סטטיסטיקה — משתנים, לוחות וגרפים",
       "course": "סטטיסטיקה תיאורית",
@@ -13443,30 +13445,63 @@
     },
     "terms": [
       {
-        "word": "משתנה",
-        "translation": "Variable : caractéristique étudiée sur une population ou un échantillon",
-        "note": "Qualitative (איכותי) ou quantitative (כמותי)",
+        "word": "Un caractère qui change d'une personne à l'autre",
+        "translation": "Le terme משתנה",
+        "note": "Variable : l'âge, le salaire ou la ville diffèrent d'une personne à l'autre · ce qui est identique chez tout le monde est une constante (קבוע) · une partie de la population, c'est un échantillon",
+        "distractors": [
+          "Un caractère identique chez tout le monde",
+          "Une partie de la population étudiée",
+          "Le nombre de fois qu'une valeur apparaît"
+        ],
         "he": {
-          "translation": "תכונה שעליה רוצים ללמוד והמקבלת ערכים שונים בין הנחקרים באוכלוסייה או במדגם",
-          "note": "מסומן לרוב באותיות גדולות X, Y, Z, בניגוד לקבוע שאינו משתנה מנחקר לנחקר · משתנה איכותי או כמותי"
+          "word": "תכונה שמקבלת ערכים שונים אצל נחקרים שונים",
+          "translation": "מהו משתנה?",
+          "note": "גיל, שכר או עיר מגורים שונים מנחקר לנחקר ולכן הם משתנים · גודל שזהה אצל כולם הוא קבוע, ההפך ממשתנה · חלק מהאוכלוסייה הוא מדגם ולא משתנה",
+          "distractors": [
+            "תכונה שזהה אצל כל הנחקרים",
+            "חלק מהאוכלוסייה הנחקרת",
+            "מספר הפעמים שערך מסוים מופיע"
+          ]
         }
       },
       {
-        "word": "משתנה איכותי",
-        "translation": "Variable qualitative",
-        "note": "Nominale (שמי) ou ordinale (סדר)",
+        "word": "Ses valeurs sont des catégories, pas des quantités",
+        "translation": "Le terme משתנה איכותי",
+        "note": "Variable qualitative : le sexe, la ville, la situation familiale · la coder 1 ou 0 n'en fait pas une quantité : le chiffre n'est qu'une étiquette · des quantités séparées, c'est une variable discrète",
+        "distractors": [
+          "Ses valeurs sont des quantités séparées",
+          "Ses valeurs sont toutes celles d'un intervalle",
+          "Ses valeurs sont des quantités rangées en classes"
+        ],
         "he": {
-          "translation": "משתנה שערכיו נבחנים לפי סיווג איכותי ללא משמעות כמותית או ביטוי במספרים",
-          "note": "דוגמאות: מין, מצב משפחתי, מקום מגורים · מתחלק למשתנה שמי (נומינלי) ומשתנה סדר (אורדינלי)"
+          "word": "משתנה שערכיו הם קטגוריות ולא כמויות",
+          "translation": "מהו משתנה איכותי?",
+          "note": "דוגמאות: מין, עיר מגורים, מצב משפחתי · גם אם מקודדים אותו במספרים 1 ו-0 הוא אינו הופך לכמותי: המספר הוא רק תווית · ערכים שהם כמויות נפרדות שייכים למשתנה כמותי בדיד",
+          "distractors": [
+            "משתנה שערכיו הם כמויות נפרדות זו מזו",
+            "משתנה שערכיו הם כל הערכים בתוך קטע",
+            "משתנה שערכיו הם כמויות המחולקות לקבוצות"
+          ]
         }
       },
       {
-        "word": "משתנה כמותי",
-        "translation": "Variable quantitative",
-        "note": "Discrète (בדיד) ou continue (רציף)",
+        "word": "Ses valeurs sont des quantités qu'on mesure ou qu'on compte",
+        "translation": "Le terme משתנה כמותי",
+        "note": "Variable quantitative : l'âge, le poids, le nombre d'enfants · deux sortes : discrète (בדיד), qu'on compte, et continue (רציף), qu'on mesure · des mots codés par des chiffres restent une variable qualitative",
+        "distractors": [
+          "Ses valeurs sont des catégories sans quantité",
+          "Ses valeurs sont des mots codés par des chiffres",
+          "Sa valeur est la même chez tout le monde"
+        ],
         "he": {
-          "translation": "משתנה שערכיו הם מספרים המציינים כמויות וניתנים למדידה ולכימות",
-          "note": "דוגמאות: גיל, משקל, גובה, מספר ילדים · מתחלק למשתנה כמותי בדיד ומשתנה כמותי רציף"
+          "word": "משתנה שערכיו הם כמויות שמודדים או סופרים",
+          "translation": "מהו משתנה כמותי?",
+          "note": "דוגמאות: גיל, משקל, מספר ילדים · יש שני סוגים: בדיד, שאותו סופרים, ורציף, שאותו מודדים · מילים שקודדו במספרים נשארות משתנה איכותי",
+          "distractors": [
+            "משתנה שערכיו הם קטגוריות ללא כמות",
+            "משתנה שערכיו הם מילים שקודדו במספרים",
+            "משתנה שערכו זהה אצל כל הנחקרים"
+          ]
         }
       },
       {
@@ -13476,7 +13511,8 @@
         "he": {
           "translation": "תת-סוג של משתנה איכותי שערכיו הם לרוב שמות, אינם מודדים כמות ואין ביניהם סדר",
           "note": "נקרא גם נומינלי · דוגמאות: מקום מגורים, מגדר"
-        }
+        },
+        "retired": true
       },
       {
         "word": "סדר",
@@ -13485,125 +13521,263 @@
         "he": {
           "translation": "תת-סוג של משתנה איכותי שערכיו אינם מודדים כמות, אך קיים ביניהם סדר",
           "note": "נקרא גם אורדינלי · דוגמאות: שביעות רצון, מידות נעליים"
+        },
+        "retired": true
+      },
+      {
+        "word": "Quantitative discrète",
+        "translation": "Le nombre de pièces d'un appartement vaut 1 ; 1,5 ; 2 ; 2,5… Quel type de variable ?",
+        "note": "Variable discrète (בדיד) : les valeurs sont séparées, il n'y a rien entre 1,5 et 2 pièces · les demis ne la rendent pas continue : pour une variable continue, toutes les valeurs intermédiaires sont possibles",
+        "distractors": [
+          "Quantitative continue",
+          "Qualitative",
+          "Une constante"
+        ],
+        "he": {
+          "word": "כמותי בדיד",
+          "translation": "מספר החדרים בדירה יכול להיות 1, 1.5, 2, 2.5 וכן הלאה. איזה סוג של משתנה זה?",
+          "note": "הערכים נפרדים זה מזה: אין דירה שמספר החדרים בה נמצא בין 1.5 ל-2 · חצאי חדרים לא הופכים את המשתנה לרציף: במשתנה רציף כל ערך ביניים אפשרי",
+          "distractors": [
+            "כמותי רציף",
+            "איכותי",
+            "קבוע"
+          ]
         }
       },
       {
-        "word": "בדיד",
-        "translation": "Discrète",
-        "note": "משתנה כמותי",
+        "word": "Entre deux valeurs, toutes les autres sont possibles",
+        "translation": "Le terme משתנה רציף",
+        "note": "Variable continue : la taille, le poids, le salaire · comme ses valeurs sont trop nombreuses, on les range en classes (150-160, 160-170) · des valeurs séparées, sans rien entre elles, c'est une variable discrète (בדיד)",
+        "distractors": [
+          "Ses valeurs sont séparées, sans rien entre elles",
+          "Ses valeurs sont des catégories sans quantité",
+          "Sa valeur est la même chez tout le monde"
+        ],
         "he": {
-          "translation": "תת-סוג של משתנה כמותי שבין כל שני ערכים שלו קיים מספר סופי של ערכים אפשריים",
-          "note": "דוגמאות: מספר לקוחות, מספר חדרים, מספר מכוניות · כשיש ערכים רבים נהוג להציגו בקבוצות"
+          "word": "משתנה שיכול לקבל כל ערך שבין שני ערכים",
+          "translation": "מהו משתנה רציף?",
+          "note": "דוגמאות: גובה, משקל, שכר · הערכים רבים מאוד ולכן מציגים אותם בקבוצות, למשל 150-160 ואחריה 160-170 · אם הערכים נפרדים ואין דבר ביניהם המשתנה הוא בדיד",
+          "distractors": [
+            "משתנה שערכיו נפרדים ואין ביניהם ערכים נוספים",
+            "משתנה שערכיו הם קטגוריות ללא כמות",
+            "משתנה שערכו זהה אצל כל הנחקרים"
+          ]
         }
       },
       {
-        "word": "רציף",
-        "translation": "Continue",
-        "note": "משתנה כמותי",
+        "word": "Le nombre de fois que la valeur apparaît",
+        "translation": "Le terme שכיחות, noté $f(x)$",
+        "note": "Fréquence : on compte les observations qui ont cette valeur · la somme de toutes les fréquences est n · la part des observations, c'est la fréquence relative ; le compte jusqu'à la valeur, la fréquence cumulée",
+        "distractors": [
+          "La part des observations qui ont cette valeur",
+          "Le nombre d'observations jusqu'à cette valeur",
+          "La valeur qui apparaît le plus souvent"
+        ],
         "he": {
-          "translation": "תת-סוג של משתנה כמותי שבין כל שני ערכים שלו קיימים אינסוף ערכים אפשריים",
-          "note": "נקרא גם משתנה כמותי מרובה ערכים · מוצג בקבוצות (מחלקות) · דוגמאות: משקל, גובה, שכר"
+          "word": "מספר הפעמים שהערך מופיע",
+          "translation": "מהי שכיחות, המסומנת $f(x)$?",
+          "note": "סופרים את התצפיות שקיבלו את הערך · סכום כל השכיחויות שווה ל-n, מספר התצפיות · החלק מכלל התצפיות הוא השכיחות היחסית והספירה עד הערך היא השכיחות המצטברת",
+          "distractors": [
+            "החלק מכלל התצפיות שקיבל את הערך",
+            "מספר התצפיות עד הערך הזה",
+            "הערך שמופיע הכי הרבה פעמים"
+          ]
         }
       },
       {
-        "word": "שכיחות",
-        "translation": "$f(x)$ : nombre de fois qu'une valeur $x$ apparaît, avec $\\sum f(x) = n$",
-        "note": "Fréquence",
+        "word": "$\\dfrac{f(x)}{n}$",
+        "translation": "Formule : שכיחות יחסית de la valeur x, parmi n observations",
+        "note": "Fréquence relative : la fréquence de la valeur divisée par le nombre d'observations · toutes ensemble, elles font 1, soit 100 % · $F(x)$ au numérateur donne le pourcentage cumulé ; diviser par la largeur L donne la densité",
+        "distractors": [
+          "$\\dfrac{F(x)}{n}$",
+          "$\\dfrac{f(x)}{L}$",
+          "$\\dfrac{n}{f(x)}$"
+        ],
         "he": {
-          "translation": "מספר הפעמים שהופיע ערך $x$ של המשתנה במדגם, המסומן ב-$f(x)$, כאשר $\\sum f(x) = n$",
-          "note": "n הוא גודל המדגם (מספר התצפיות)"
+          "translation": "מהי הנוסחה לשכיחות היחסית של הערך x מתוך n תצפיות?",
+          "note": "שכיחות הערך חלקי מספר התצפיות n · סכום כל השכיחויות היחסיות הוא 1, כלומר 100% · עם $F(x)$ במונה מתקבל האחוז המצטבר ובחלוקה ברוחב הקבוצה L מתקבלת הצפיפות"
         }
       },
       {
-        "word": "שכיחות יחסית",
-        "translation": "$p(x) = \\dfrac{f(x)}{n}$",
-        "note": "Fréquence relative · la somme vaut $1$, soit $100\\%$",
+        "word": "17",
+        "translation": "Absences : 5 élèves en ont 0, 8 en ont 1, 4 en ont 2, 3 en ont 3. Que vaut $F(2)$ ?",
+        "note": "Fréquence cumulée (שכיחות מצטברת) : on additionne jusqu'à la valeur 2 incluse, $5 + 8 + 4 = 17$ · 4 est seulement la fréquence de la valeur 2 · 13 s'arrête juste avant elle · 7 additionne à partir de la plus grande valeur",
+        "distractors": [
+          "4",
+          "13",
+          "7"
+        ],
         "he": {
-          "note": "סכום השכיחויות היחסיות שווה ל-$1$, כלומר ל-$100\\%$"
+          "translation": "היעדרויות בכיתה: 5 תלמידים לא נעדרו כלל, 8 נעדרו פעם אחת, 4 נעדרו פעמיים ו-3 נעדרו 3 פעמים. מהו $F(2)$?",
+          "note": "זו שכיחות מצטברת: מחברים את השכיחויות עד הערך 2 וכולל אותו, $5 + 8 + 4 = 17$ · 4 הוא רק השכיחות של הערך 2 · 13 עוצר לפני הערך 2 · 7 מחבר מהערך הגדול ביותר"
         }
       },
       {
-        "word": "שכיחות מצטברת",
-        "translation": "$F(x)$ : somme des fréquences jusqu'à la valeur $x$ incluse",
-        "note": "Fréquence cumulée · atteint $n$ à la valeur maximale",
+        "word": "$\\dfrac{f}{L}$",
+        "translation": "Formule : צפיפות d'une classe de largeur L",
+        "note": "Densité : la fréquence par unité de largeur · elle devient indispensable dès que les classes n'ont pas la même largeur · diviser par n donne la fréquence relative · multiplier densité et largeur redonne la fréquence",
+        "distractors": [
+          "$f \\cdot L$",
+          "$\\dfrac{f}{n}$",
+          "$\\dfrac{L}{f}$"
+        ],
         "he": {
-          "translation": "סך שכיחויות הערכים (מספר המקרים) עד לערך $x$ וכולל אותו, המסומן ב-$F(x)$",
-          "note": "עבור הערך המקסימלי שכיחות זו שווה לגודל המדגם $n$, והשכיחות המצטברת היחסית שווה ל-1"
+          "translation": "מהי הנוסחה לצפיפות של קבוצה שהשכיחות שלה f והרוחב שלה L?",
+          "note": "צפיפות היא השכיחות ליחידת רוחב אחת · היא הכרחית כשהקבוצות אינן באותו רוחב · חלוקה במספר התצפיות נותנת שכיחות יחסית · צפיפות כפול רוחב מחזירה את השכיחות"
         }
       },
       {
-        "word": "צפיפות",
-        "translation": "$d = \\dfrac{\\text{fréquence}}{\\text{largeur de la classe}}$",
-        "note": "Densité · hauteur des rectangles de l'histogramme pour une variable continue ; la surface du rectangle représente la fréquence",
+        "word": "La densité de la classe",
+        "translation": "Classes de largeurs différentes : que montre la hauteur d'un rectangle de l'histogramme ?",
+        "note": "Hauteur = densité (צפיפות), fréquence divisée par largeur · la fréquence se lit sur l'aire du rectangle · avec la fréquence en hauteur, une classe large paraîtrait trop grande [[fig:histogramme-inegal]]",
+        "distractors": [
+          "La fréquence de la classe",
+          "La largeur de la classe",
+          "Le pourcentage cumulé de la classe"
+        ],
         "he": {
-          "translation": "$d = \\dfrac{\\text{שכיחות}}{\\text{רוחב המחלקה}}$",
-          "note": "גובה המלבנים בהיסטוגרמה של משתנה רציף · שטח המלבן מייצג את השכיחות"
+          "word": "את הצפיפות של הקבוצה",
+          "translation": "בהיסטוגרמה עם קבוצות ברוחבים שונים, מה מראה הגובה של מלבן?",
+          "note": "הגובה הוא הצפיפות: השכיחות חלקי רוחב הקבוצה · השכיחות עצמה היא השטח של המלבן · אם הגובה היה השכיחות, קבוצה רחבה הייתה נראית גדולה מדי [[fig:histogramme-inegal]]",
+          "distractors": [
+            "את השכיחות של הקבוצה",
+            "את הרוחב של הקבוצה",
+            "את האחוז המצטבר של הקבוצה"
+          ]
         }
       },
       {
-        "word": "היסטוגרמה",
-        "translation": "Histogramme : variable continue, la hauteur des rectangles est la densité",
-        "note": "Utilise la צפיפות",
+        "word": "Camembert (מעגל)",
+        "translation": "Quel graphique pour le moyen de transport des étudiants : bus, train, vélo, voiture ?",
+        "note": "Variable qualitative : il n'y a que des noms, pas d'axe de nombres · chaque part suit la fréquence relative · l'histogramme et le polygone demandent des classes de nombres, le nuage deux variables quantitatives",
+        "distractors": [
+          "Histogramme (היסטוגרמה)",
+          "Polygone (מצולע)",
+          "Nuage de points (דיאגרמת פיזור)"
+        ],
         "he": {
-          "translation": "הצגה גרפית למשתנה כמותי רציף שבה ציר ה-x מציג כמויות בסדר עולה וגובה המלבנים (ציר y) הוא הצפיפות d(x)",
-          "note": "שטח כל מלבן שווה לשכיחות המחלקה"
+          "word": "דיאגרמת מעגל",
+          "translation": "איזו הצגה גרפית מתאימה לאמצעי התחבורה של סטודנטים: אוטובוס, רכבת, אופניים או מכונית?",
+          "note": "המשתנה איכותי: יש רק שמות ואין ציר של מספרים · כל גזרה במעגל היא לפי השכיחות היחסית · היסטוגרמה ומצולע דורשים קבוצות של מספרים ודיאגרמת פיזור דורשת שני משתנים כמותיים",
+          "distractors": [
+            "היסטוגרמה",
+            "מצולע שכיחויות",
+            "דיאגרמת פיזור"
+          ]
         }
       },
       {
-        "word": "דיאגרמת עוגה",
-        "translation": "Diagramme circulaire : variable qualitative nominale",
+        "word": "Bâtons (מקלות)",
+        "translation": "Quel graphique pour le nombre d'enfants par famille : 0, 1, 2, 3 ou 4 ?",
+        "note": "Variable discrète : un bâton par valeur, sa hauteur est la fréquence, c'est le graphique le plus adapté · l'histogramme est fait pour une variable continue rangée en classes · le nuage et la droite demandent deux variables",
+        "distractors": [
+          "Histogramme (היסטוגרמה)",
+          "Nuage de points (דיאגרמת פיזור)",
+          "Droite de régression (קו רגרסיה)"
+        ],
         "he": {
-          "translation": "הצגה גרפית המתאימה למשתנה איכותי שמי (נומינלי) שאינה דורשת סדר בין הערכים",
-          "note": "גודל כל \"פרוסה\" נקבע לפי השכיחות היחסית של הערך"
+          "word": "דיאגרמת מקלות",
+          "translation": "איזו הצגה גרפית מתאימה למספר הילדים במשפחה: 0, 1, 2, 3 או 4?",
+          "note": "המשתנה בדיד: מקל אחד לכל ערך והגובה שלו הוא השכיחות, זו ההצגה המתאימה ביותר · היסטוגרמה מיועדת למשתנה רציף המחולק לקבוצות · דיאגרמת פיזור וקו רגרסיה דורשים שני משתנים",
+          "distractors": [
+            "היסטוגרמה",
+            "דיאגרמת פיזור",
+            "קו רגרסיה"
+          ]
         }
       },
       {
-        "word": "דיאגרמת מקלות",
-        "translation": "Diagramme en bâtons : variable qualitative ordinale ou quantitative discrète",
+        "word": "les milieux des côtés supérieurs des rectangles",
+        "translation": "Le מצולע שכיחויות d'un histogramme relie…",
+        "note": "Polygone des fréquences : on relie le milieu du côté supérieur de chaque rectangle, au-dessus du centre de la classe · il montre l'allure de la distribution · relier les coins de droite décalerait la courbe vers la droite",
+        "distractors": [
+          "les coins supérieurs droits des rectangles",
+          "les centres des rectangles, à mi-hauteur",
+          "les bornes des classes sur l'axe"
+        ],
         "he": {
-          "translation": "הצגה גרפית למשתנה איכותי סדר או כמותי בדיד, שבה ציר x בסדר עולה וציר y מציג שכיחות f(x)",
-          "note": "במשתנה איכותי סדר אין משמעות למיקום המדויק על ציר x, ובמשתנה כמותי בדיד יש משמעות"
+          "word": "את אמצעי הבסיסים העליונים של המלבנים",
+          "translation": "אילו נקודות מחבר מצולע השכיחויות של היסטוגרמה?",
+          "note": "מחברים את אמצע הבסיס העליון של כל מלבן, מעל אמצע הקבוצה · כך רואים את צורת ההתפלגות · חיבור הפינות הימניות היה מזיז את כל העקומה ימינה",
+          "distractors": [
+            "את הפינות הימניות העליונות של המלבנים",
+            "את מרכזי המלבנים במחצית הגובה",
+            "את גבולות הקבוצות על הציר"
+          ]
         }
       },
       {
-        "word": "מצולע השכיחויות",
-        "translation": "Polygone des fréquences : relie les milieux des sommets des rectangles de l'histogramme, ou les sommets des bâtons",
+        "word": "La distribution d'une seule variable",
+        "translation": "Le terme לוח חד-מימדי",
+        "note": "Tableau à une dimension : les valeurs d'une variable et leurs fréquences · le croisement de deux variables (sexe et tabac) est un tableau à deux dimensions · ses totaux redonnent la distribution de chaque variable",
+        "distractors": [
+          "Le croisement de deux variables",
+          "La moyenne d'un seul groupe",
+          "Les réponses d'une seule personne"
+        ],
         "he": {
-          "translation": "חיבור אמצעי הבסיסים העליונים של המלבנים בהיסטוגרמה · חיבור קצוות המקלות בדיאגרמת מקלות (משמש לתיאור רציף של הנתונים)",
-          "note": "נקרא בקורס גם עקומת התפלגות"
+          "word": "את ההתפלגות של משתנה אחד",
+          "translation": "מה מתאר לוח חד-מימדי?",
+          "note": "הלוח מציג את הערכים של המשתנה ואת השכיחויות שלהם · הצלבה של שני משתנים, למשל מין ועישון, היא לוח דו-מימדי · הסיכומים בשוליים שלו מחזירים את ההתפלגות של כל משתנה לבדו",
+          "distractors": [
+            "את ההצלבה של שני משתנים",
+            "את הממוצע של קבוצה אחת",
+            "את התשובות של נחקר אחד"
+          ]
         }
       },
       {
-        "word": "לוח חד מימדי",
-        "translation": "Tableau décrivant la distribution d'une seule variable selon ses valeurs ou classes",
-        "note": "Tableau statistique unidimensionnel",
+        "word": "3 enfants ou moins",
+        "translation": "En face de « 3 enfants », le pourcentage cumulé est 70 %. Donc 70 % des familles ont…",
+        "note": "Pourcentage cumulé (אחוז מצטבר) : il compte tout jusqu'à la valeur, elle comprise · « exactement 3 » serait la fréquence relative · pour « moins de 3 », il faut lire la ligne du dessus, celle de 2 enfants",
+        "distractors": [
+          "exactement 3 enfants",
+          "moins de 3 enfants",
+          "3 enfants ou plus"
+        ],
         "he": {
-          "translation": "לוח המתאר את ההתפלגות של משתנה אחד",
-          "note": "בלוח דו-מימדי, הטור הראשון והאחרון (וכן השורה הראשונה והאחרונה) מהווים לוח חד-מימדי לכל משתנה"
+          "word": "3 ילדים או פחות",
+          "translation": "בטבלה, האחוז המצטבר בשורה של 3 ילדים הוא 70%. כמה ילדים יש ל-70% מהמשפחות?",
+          "note": "האחוז המצטבר סופר את כל המקרים עד הערך וכולל אותו · האחוז של בדיוק 3 ילדים הוא השכיחות היחסית · את האחוז של פחות מ-3 ילדים קוראים בשורה שמעל, זו של 2 ילדים",
+          "distractors": [
+            "בדיוק 3 ילדים",
+            "פחות מ-3 ילדים",
+            "3 ילדים או יותר"
+          ]
         }
       },
       {
-        "word": "אחוז מצטבר",
-        "translation": "$\\frac{F(x)}{n} \\times 100$",
-        "note": "Pourcentage cumulé (Cumulative Percent) · Pour la valeur maximale $x_{\\max}$, l'effectif cumulé vaut $n$ et le pourcentage cumulé vaut $100\\%$",
+        "word": "55",
+        "translation": "Quelle valeur représente la classe 40-70 dans les calculs ?",
+        "note": "Le centre de la classe (אמצע הקטע) : $\\dfrac{40 + 70}{2} = 55$ · on l'utilise pour la moyenne et l'écart-type, car on ne connaît pas les valeurs exactes · 30 est la largeur de la classe ; 40 et 70, ses bornes",
+        "distractors": [
+          "30",
+          "40",
+          "70"
+        ],
         "he": {
-          "note": "עבור הערך המקסימלי $x_{\\max}$ השכיחות המצטברת שווה ל-$n$ והאחוז המצטבר שווה ל-$100\\%$"
+          "translation": "איזה ערך מייצג את הקבוצה 40-70 בחישובים?",
+          "note": "אמצע הקטע: $\\dfrac{40 + 70}{2} = 55$ · משתמשים בו בחישוב הממוצע וסטיית התקן כי הערכים המדויקים אינם ידועים · 30 הוא רוחב הקבוצה · 40 ו-70 הם הגבולות שלה"
         }
       },
       {
-        "word": "אמצע הקטע / מרכז מחלקה",
-        "translation": "$c_i = \\frac{L_0 + L_1}{2}$",
-        "note": "Centre de classe · Représente l'ensemble des observations de la classe $[L_0, L_1]$",
+        "word": "la fréquence de la classe",
+        "translation": "Dans un histogramme, l'aire d'un rectangle est…",
+        "note": "Aire = hauteur × largeur = densité × largeur = fréquence · c'est pour cela qu'on peut comparer des classes de largeurs différentes · la densité, elle, est la hauteur du rectangle, pas son aire",
+        "distractors": [
+          "la densité de la classe",
+          "la largeur de la classe",
+          "la moyenne de la classe"
+        ],
         "he": {
-          "note": "מייצג את כל התצפיות של המחלקה $[L_0, L_1]$"
-        }
-      },
-      {
-        "word": "שטח מלבן בהיסטוגרמה",
-        "translation": "$d_i \\cdot (L_1 - L_0) = f_i$",
-        "note": "Aire d'un rectangle d'histogramme · Erreur à éviter : utiliser $f(x)$ sur l'axe vertical au lieu de la densité $d(x)$ lorsque les classes ont des largeurs inégales",
-        "he": {
-          "note": "טעות שיש להימנע ממנה: להציג $f(x)$ על הציר האנכי במקום הצפיפות $d(x)$ כאשר רוחבי המחלקות אינם שווים"
+          "word": "את השכיחות של הקבוצה",
+          "translation": "מה מייצג השטח של מלבן בהיסטוגרמה?",
+          "note": "השטח הוא גובה כפול רוחב, כלומר צפיפות כפול רוחב, וזו השכיחות · כך אפשר להשוות בין קבוצות ברוחבים שונים · הצפיפות היא הגובה של המלבן ולא השטח שלו",
+          "distractors": [
+            "את הצפיפות של הקבוצה",
+            "את הרוחב של הקבוצה",
+            "את הממוצע של הקבוצה"
+          ]
         }
       },
       {
@@ -13613,6 +13787,175 @@
         "he": {
           "translation": "גרף המציג את השכיחות המצטברת בגבולות העליונים של המחלקות מ-$0$ עד $n$ (או מ-$0$ עד $1$) · החציון נקרא כאשר $F$ מגיעה ל-$\\frac{n}{2}$ [[fig:ogive]]",
           "note": "נקרא בקורס גם גרף שכיחות מצטברת · משמש גם לקריאת אחוזונים ורבעונים (הרבעון הראשון ברבע מהתצפיות, השלישי בשלושה רבעים מהן)"
+        },
+        "retired": true
+      },
+      {
+        "word": "La partie de la population qu'on observe",
+        "translation": "Le terme מדגם",
+        "note": "Échantillon : on observe une partie, car interroger toute la population serait trop cher ou trop difficile · la population (אוכלוסייה) est l'ensemble sur lequel on veut conclure · le caractère étudié est une variable",
+        "distractors": [
+          "Toute la population étudiée",
+          "Le caractère étudié dans la population",
+          "Une seule personne de la population"
+        ],
+        "he": {
+          "word": "החלק מהאוכלוסייה שאותו חוקרים",
+          "translation": "מהו מדגם?",
+          "note": "חוקרים רק חלק כי קשה או יקר להגיע לכל האוכלוסייה · האוכלוסייה היא כל המקרים שעליהם רוצים להסיק מסקנות · התכונה הנחקרת היא משתנה ולא מדגם",
+          "distractors": [
+            "כל האוכלוסייה הנחקרת",
+            "התכונה שנחקרת באוכלוסייה",
+            "אדם אחד מתוך האוכלוסייה"
+          ]
+        }
+      },
+      {
+        "word": "Chacune a la même chance d'être choisie",
+        "translation": "Un מדגם מקרי : quelle condition sur les personnes ?",
+        "note": "Échantillon aléatoire : le hasard décide, avec la même chance pour tous · avec des volontaires, il risque d'être faussé · un bon échantillon est aussi représentatif (מייצג) : on y retrouve les traits de la population",
+        "distractors": [
+          "Chacune a accepté de répondre",
+          "Chacune ressemble à la moyenne",
+          "Chacune est choisie par l'enquêteur"
+        ],
+        "he": {
+          "word": "לכל אדם יש סיכוי שווה להיבחר",
+          "translation": "מה התנאי לכך שמדגם יהיה מקרי?",
+          "note": "הבחירה אקראית, עם סיכוי שווה לכולם · מדגם של מתנדבים או של אנשים שהסוקר בחר עלול להיות מוטה · מדגם טוב הוא גם מייצג: יש בו כל התכונות הרלוונטיות של האוכלוסייה",
+          "distractors": [
+            "כל אדם הסכים לענות",
+            "כל אדם דומה לממוצע",
+            "כל אדם נבחר בידי הסוקר"
+          ]
+        }
+      },
+      {
+        "word": "dépendante (מוסבר)",
+        "translation": "On cherche si l'ancienneté fait monter la prime. Dans cette étude, la prime est la variable…",
+        "note": "Ce qu'on veut expliquer est la variable dépendante, notée Y : ici la prime · ce qui explique est la variable indépendante, notée X : ici l'ancienneté · la prime est une quantité, donc pas une variable qualitative",
+        "distractors": [
+          "indépendante (מסביר)",
+          "qualitative (איכותי)",
+          "constante (קבוע)"
+        ],
+        "he": {
+          "word": "משתנה תלוי (מוסבר)",
+          "translation": "בודקים אם הוותק מעלה את הבונוס. מהו הבונוס במחקר הזה?",
+          "note": "מה שרוצים להסביר הוא המשתנה התלוי, המסומן Y: כאן הבונוס · מה שמסביר הוא המשתנה הבלתי תלוי, המסומן X: כאן הוותק · הבונוס הוא כמות ולכן אינו משתנה איכותי",
+          "distractors": [
+            "משתנה בלתי תלוי (מסביר)",
+            "משתנה איכותי (לא כמותי)",
+            "גודל קבוע (לא משתנה)"
+          ]
+        }
+      },
+      {
+        "word": "126°",
+        "translation": "35 % des étudiants viennent en bus. Quel est l'angle de leur part dans le camembert ?",
+        "note": "Angle = fréquence relative × 360° : $0{,}35 \\cdot 360 = 126$ · 35° prend le pourcentage pour un angle · 63° part de 180°, un demi-cercle, alors que le camembert est un cercle entier",
+        "distractors": [
+          "35°",
+          "63°",
+          "12,6°"
+        ],
+        "he": {
+          "word": "126°",
+          "translation": "35% מהסטודנטים מגיעים באוטובוס. מהי הזווית של הגזרה שלהם בדיאגרמת מעגל?",
+          "note": "הזווית היא השכיחות היחסית כפול 360 מעלות: $0.35 \\cdot 360 = 126$ · 35° מתייחס לאחוז כאילו הוא זווית · 63° מחושב לפי 180 מעלות, שהן חצי מעגל, ואילו הדיאגרמה היא מעגל שלם",
+          "distractors": [
+            "35°",
+            "63°",
+            "12.6°"
+          ]
+        }
+      },
+      {
+        "word": "40-50",
+        "translation": "0-10 : 20 personnes ; 10-40 : 45 ; 40-50 : 25 ; 50-90 : 40. Quel rectangle de l'histogramme est le plus haut ?",
+        "note": "Hauteur = densité = fréquence ÷ largeur : dans l'ordre, 2 ; 1,5 ; 2,5 ; 1 · la plus grande est celle de 40-50 · 10-40 a le plus de monde, mais ses 45 personnes s'étalent sur une largeur de 30 [[fig:histogramme-inegal]]",
+        "distractors": [
+          "10-40",
+          "50-90",
+          "0-10"
+        ],
+        "he": {
+          "translation": "בקבוצה 0-10 יש 20 אנשים, בקבוצה 10-40 יש 45, בקבוצה 40-50 יש 25 ובקבוצה 50-90 יש 40. של איזו קבוצה המלבן הגבוה ביותר בהיסטוגרמה?",
+          "note": "הגובה הוא הצפיפות, שכיחות חלקי רוחב: לפי הסדר 2, 1.5, 2.5, 1 · הגבוהה ביותר היא של 40-50 · בקבוצה 10-40 יש הכי הרבה אנשים אבל הם פרוסים על רוחב של 30 [[fig:histogramme-inegal]]"
+        }
+      },
+      {
+        "word": "25 %",
+        "translation": "120 femmes, dont 30 fument ; 80 hommes, dont 40 fument. Quelle part des femmes fume ?",
+        "note": "On reste sur la ligne des femmes : $\\dfrac{30}{120} = 25$ % · 43 % est la part des femmes parmi les 70 fumeurs · 15 % divise par les 200 personnes · 35 % est la part des fumeurs dans tout le groupe",
+        "distractors": [
+          "43 %",
+          "15 %",
+          "35 %"
+        ],
+        "he": {
+          "word": "25%",
+          "translation": "מתוך 120 נשים 30 מעשנות ומתוך 80 גברים 40 מעשנים. מהו אחוז המעשנות מבין הנשים?",
+          "note": "נשארים בשורה של הנשים: $\\dfrac{30}{120} = 25$ אחוזים · 43% הוא חלק הנשים מבין 70 המעשנים · 15% מתקבל מחלוקה בכל 200 האנשים · 35% הוא חלק המעשנים מכלל האנשים",
+          "distractors": [
+            "43%",
+            "15%",
+            "35%"
+          ]
+        }
+      },
+      {
+        "word": "Histogramme (היסטוגרמה)",
+        "translation": "Le temps d'attente est rangé en 5 classes de largeurs différentes. Quel graphique convient le mieux ?",
+        "note": "Le temps est continu et les classes sont inégales : il faut montrer la densité, et l'histogramme est le plus adapté, car lui seul le fait · des bâtons ne montrent pas la largeur des classes · le camembert va aux catégories",
+        "distractors": [
+          "Bâtons (מקלות)",
+          "Camembert (מעגל)",
+          "Nuage de points (דיאגרמת פיזור)"
+        ],
+        "he": {
+          "word": "היסטוגרמה",
+          "translation": "זמני ההמתנה מחולקים ל-5 קבוצות ברוחבים שונים. איזו הצגה גרפית מתאימה ביותר?",
+          "note": "זמן הוא משתנה רציף והקבוצות אינן באותו רוחב: צריך להציג צפיפות, ורק היסטוגרמה עושה זאת ולכן היא המתאימה ביותר · במקלות לא רואים את רוחב הקבוצות · מעגל מתאים לקטגוריות",
+          "distractors": [
+            "דיאגרמת מקלות",
+            "דיאגרמת מעגל",
+            "דיאגרמת פיזור"
+          ]
+        }
+      },
+      {
+        "word": "36 %",
+        "translation": "Livres lus par 50 élèves. 0 livre : 5 élèves ; 1 : 15 ; 2 : 12 ; 3 : 10 ; 4 : 8. Quelle part en a lu au moins 3 ?",
+        "note": "Au moins 3 : 3 ou plus, donc $\\dfrac{10 + 8}{50} = 36$ % · 16 % oublie ceux qui en ont lu exactement 3 · 20 % ne compte que ceux-là · 84 % répond à « au plus 3 »",
+        "distractors": [
+          "16 %",
+          "20 %",
+          "84 %"
+        ],
+        "he": {
+          "word": "36%",
+          "translation": "50 תלמידים נשאלו כמה ספרים קראו: 5 לא קראו כלל, 15 קראו ספר אחד, 12 קראו 2 ספרים, 10 קראו 3 ו-8 קראו 4. איזה אחוז מהם קראו לפחות 3 ספרים?",
+          "note": "לפחות 3 פירושו 3 או יותר: $\\dfrac{10 + 8}{50} = 36$ אחוזים · 16% מתעלם ממי שקרא בדיוק 3 · 20% סופר רק את מי שקרא בדיוק 3 · 84% עונה על השאלה כמה קראו 3 לכל היותר",
+          "distractors": [
+            "16%",
+            "20%",
+            "84%"
+          ]
+        }
+      },
+      {
+        "word": "18",
+        "translation": "60 personnes, 4 réponses. Trois fréquences relatives : 0,2 ; 0,35 ; 0,15. Combien ont donné la quatrième réponse ?",
+        "note": "Les fréquences relatives font 1 en tout : il reste $1 - 0{,}7 = 0{,}3$ pour la quatrième, et $0{,}3 \\cdot 60 = 18$ · 42 est le total des trois premières · 30 lit 0,3 comme 30 personnes · 15 partage 60 en quatre parts",
+        "distractors": [
+          "42",
+          "30",
+          "15"
+        ],
+        "he": {
+          "translation": "כל אחד מ-60 אנשים בחר אחת מ-4 תשובות. השכיחויות היחסיות של שלוש תשובות הן 0.2, 0.35 ו-0.15. כמה אנשים בחרו בתשובה הרביעית?",
+          "note": "סכום השכיחויות היחסיות הוא 1: לרביעית נשאר $1 - 0.7 = 0.3$ ומכאן $0.3 \\cdot 60 = 18$ · 42 הוא מספר הבוחרים בשלוש האחרות · 30 קורא את 0.3 כאילו הוא 30 אנשים · 15 מחלק את 60 לארבעה חלקים שווים"
         }
       }
     ]
@@ -13624,6 +13967,7 @@
     "exam": null,
     "section": "vocabulary",
     "course": "Statistiques",
+    "termFirst": true,
     "he": {
       "title": "סטטיסטיקה — מדדי מיקום מרכזי",
       "course": "סטטיסטיקה תיאורית",
@@ -13631,89 +13975,191 @@
     },
     "terms": [
       {
-        "word": "שכיח",
-        "translation": "Mode : la valeur la plus fréquente ; en classes de largeurs inégales, la classe de plus grande densité",
-        "note": "$Mo$ · calculable pour tout type de variable, insensible aux valeurs extrêmes",
+        "word": "La valeur qui apparaît le plus souvent",
+        "translation": "Le terme שכיח",
+        "note": "Mode ($Mo$) · cherche la plus grande fréquence, puis lis la valeur qui est en face · l'erreur classique : répondre la fréquence (combien de fois) au lieu de la valeur",
+        "distractors": [
+          "Le nombre de fois que la plus fréquente apparaît",
+          "La plus grande valeur de la série",
+          "La valeur au milieu de la série classée"
+        ],
         "he": {
-          "translation": "ערך המשתנה שהופיע הכי הרבה פעמים במדגם · במשתנה רציף בקבוצות לא שוות, הערך בעל הצפיפות הגבוהה ביותר",
-          "note": "מסומן $Mo$ · ניתן לחישוב עבור כל סוגי המשתנים ואינו מושפע מערכים קיצוניים · כאשר הנתונים מסודרים במחלקות מדברים על מחלקת השכיח (המחלקה השכיחה)"
+          "word": "הערך שמופיע הכי הרבה פעמים",
+          "translation": "מהו שכיח?",
+          "note": "מסומן $Mo$ · מחפשים את השכיחות הגבוהה ביותר וקוראים את הערך שמולה · הטעות הנפוצה: לענות את השכיחות (כמה פעמים) במקום את הערך",
+          "distractors": [
+            "מספר הפעמים שהערך הנפוץ ביותר מופיע",
+            "הערך הגדול ביותר בסדרה",
+            "הערך האמצעי בסדרה המסודרת"
+          ]
         }
       },
       {
-        "word": "חציון",
-        "translation": "Médiane : valeur centrale de la série ordonnée, $50\\%$ des observations en dessous ou égales, $50\\%$ au-dessus ou égales",
-        "note": "$Md$ / $Me$ / $Q_2$ · insensible aux valeurs extrêmes",
+        "word": "La valeur au milieu de la série classée",
+        "translation": "Le terme חציון",
+        "note": "Médiane ($Md$), c'est aussi $Q_2$ · classe les valeurs, puis prends celle du rang $\\dfrac{n}{2}$ avec les fréquences cumulées · le milieu entre la plus petite et la plus grande ne tient compte que de deux valeurs",
+        "distractors": [
+          "Le milieu entre la plus petite et la plus grande",
+          "La valeur qui apparaît le plus souvent",
+          "Le total divisé par le nombre de valeurs"
+        ],
         "he": {
-          "translation": "ערך המשתנה ש-$50\\%$ מהתצפיות קטנות או שוות לו ו-$50\\%$ מהתצפיות גדולות או שוות לו (אחוזון 50)",
-          "note": "מסומן $Md$, $Me$ או $Q_2$ · אינו מושפע מערכים קיצוניים"
+          "word": "הערך האמצעי בסדרה המסודרת",
+          "translation": "מהו חציון?",
+          "note": "מסומן $Md$ והוא גם $Q_2$ · מסדרים את הערכים ולוקחים את האיבר שמיקומו $\\dfrac{n}{2}$ לפי השכיחות המצטברת · האמצע בין הקטן לגדול מתחשב בשני ערכים בלבד",
+          "distractors": [
+            "האמצע בין הערך הקטן ביותר לגדול ביותר",
+            "הערך שמופיע הכי הרבה פעמים",
+            "סכום הערכים חלקי מספר הערכים"
+          ]
         }
       },
       {
-        "word": "חציון במחלקות",
-        "translation": "$\\tilde{X} = L_1 + \\dfrac{\\frac{n}{2} - F_{1/2}}{d_{1/2}}$",
-        "note": "Médiane en classes · $L_1$ : borne inférieure de la classe médiane · $F_{1/2}$ : fréquence cumulée avant cette classe · $d_{1/2}$ : densité de cette classe · Aussi : $Md = L_0 + \\dfrac{\\frac{n}{2} - F(x_{m-1})}{f(x_m)} \\cdot (L_1 - L_0)$, dans la première classe où $F(x) \\ge \\frac{n}{2}$",
+        "word": "30",
+        "translation": "Attente de 100 clients, en minutes. 0-10 : 20 clients ; 10-20 : 25 ; 20-40 : 35 ; 40-60 : 20. Selon la règle de l'examen, quelle est la médiane ?",
+        "note": "Rang 50 · fréquences cumulées : 20, 45, 80, donc la classe 20-40, de centre 30 · le cours donne la classe, l'examen demande son centre · 20 n'est que la borne basse de la classe, 35 sa fréquence",
+        "distractors": [
+          "15",
+          "20",
+          "35"
+        ],
         "he": {
-          "note": "$L_1$: הגבול התחתון של מחלקת החציון · $F_{1/2}$: השכיחות המצטברת שלפני מחלקה זו · $d_{1/2}$: הצפיפות של מחלקה זו · וגם: $Md = L_0 + \\dfrac{\\frac{n}{2} - F(x_{m-1})}{f(x_m)} \\cdot (L_1 - L_0)$, במחלקה הראשונה שבה $F(x) \\ge \\frac{n}{2}$"
+          "translation": "זמן ההמתנה של 100 לקוחות בדקות. 0-10: 20 לקוחות · 10-20: 25 · 20-40: 35 · 40-60: 20. מהו החציון לפי הכלל הנהוג במבחן?",
+          "note": "מחפשים את האיבר ה-50 · השכיחויות המצטברות הן 20, 45, 80 ולכן הקבוצה היא 20-40 ואמצעה 30 · בקורס מציינים את הקבוצה ובמבחן מבקשים את האמצע שלה · 20 הוא רק הגבול התחתון ו-35 היא השכיחות"
         }
       },
       {
-        "word": "ממוצע",
-        "translation": "Moyenne : somme des valeurs divisée par $n$",
-        "note": "$\\bar{X}$ · sensible aux valeurs extrêmes",
+        "word": "$\\dfrac{\\sum f X}{n}$",
+        "translation": "Formule : ממוצע d'un tableau de fréquences",
+        "note": "Moyenne pondérée par les fréquences : multiplie chaque valeur par sa fréquence, additionne, puis divise par $n$ · sans $f$, tu fais comme si chaque valeur n'apparaissait qu'une fois · $\\dfrac{\\sum f}{n}$ vaut toujours 1",
+        "distractors": [
+          "$\\dfrac{\\sum X}{n}$",
+          "$\\dfrac{\\sum f X}{\\sum X}$",
+          "$\\dfrac{\\sum f}{n}$"
+        ],
         "he": {
-          "translation": "סכום כל התצפיות (הנתונים) במדגם חלקי גודל המדגם $n$",
-          "note": "מסומן $\\bar{X}$ · מושפע מערכים קיצוניים · במשתנה רציף מחושב בעזרת מרכזי המחלקות על בסיס הנחת הפיזור האחיד"
+          "translation": "מהי הנוסחה לחישוב הממוצע בטבלת שכיחויות?",
+          "note": "ממוצע משוקלל לפי השכיחויות: כופלים כל ערך בשכיחות שלו, מסכמים ומחלקים ב-$n$ · בלי $f$ מתייחסים לכל ערך כאילו הופיע פעם אחת בלבד · $\\dfrac{\\sum f}{n}$ תמיד שווה 1"
         }
       },
       {
-        "word": "סכום הסטיות מהממוצע",
-        "translation": "$\\sum (X_i - \\bar{X}) = 0$",
-        "note": "Somme des écarts à la moyenne : toujours zéro",
+        "word": "0, pour toute série",
+        "translation": "Que vaut $\\sum (X_i - \\bar{X})$, la somme des écarts à la moyenne ?",
+        "note": "Les écarts au-dessus de la moyenne compensent exactement ceux d'en dessous, même dans une série asymétrique · c'est pour cela que la variance les met au carré avant de les additionner",
+        "distractors": [
+          "0, seulement si la série est symétrique",
+          "Un nombre positif, pour toute série",
+          "La variance, pour toute série"
+        ],
         "he": {
-          "note": "תמיד שווה לאפס"
+          "word": "0 בכל סדרה",
+          "translation": "מהו סכום הסטיות מהממוצע, $\\sum (X_i - \\bar{X})$?",
+          "note": "הסטיות שמעל הממוצע מתקזזות בדיוק עם הסטיות שמתחתיו, גם בסדרה א-סימטרית · לכן בחישוב השונות מעלים את הסטיות בריבוע לפני שמסכמים אותן",
+          "distractors": [
+            "0 רק אם הסדרה סימטרית",
+            "מספר חיובי בכל סדרה",
+            "השונות בכל סדרה"
+          ]
         }
       },
       {
-        "word": "ממוצע של משתנה בדיד",
-        "translation": "$\\bar{X} = \\dfrac{\\sum X_i \\cdot f_i}{n} = \\sum \\left(\\dfrac{f_i}{n}\\right) X_i$",
-        "note": "Moyenne d'une variable discrète",
+        "word": "1,1",
+        "translation": "10 familles : 2 ont 0 enfant, 5 en ont 1, 3 en ont 2. Que vaut la moyenne ?",
+        "note": "Multiplie chaque valeur par sa fréquence : $\\dfrac{0 + 5 + 6}{10}$ · 1 est la moyenne de 0, 1 et 2, sans les fréquences · 3,67 divise par les 3 valeurs au lieu des 10 familles · 11 oublie de diviser",
+        "distractors": [
+          "1",
+          "3,67",
+          "11"
+        ],
         "he": {
-          "note": ""
+          "word": "1.1",
+          "translation": "מתוך 10 משפחות, ל-2 אין ילדים, ל-5 יש ילד אחד ול-3 יש 2 ילדים. מהו מספר הילדים הממוצע?",
+          "note": "כופלים כל ערך בשכיחות שלו: $\\dfrac{0 + 5 + 6}{10}$ · התשובה 1 היא הממוצע של 0, 1 ו-2 בלי השכיחויות · 3.67 מתקבל מחלוקה ב-3 ערכים במקום ב-10 משפחות · ב-11 שכחו לחלק",
+          "distractors": [
+            "1",
+            "3.67",
+            "11"
+          ]
         }
       },
       {
-        "word": "ממוצע במחלקות",
-        "translation": "$\\bar{X} = \\dfrac{\\sum_{j=1}^{m} f_j c_j}{n}$",
-        "note": "Moyenne en classes · $c_j$ : centre de la classe $j$",
+        "word": "16,5",
+        "translation": "0-10 : 5 personnes ; 10-30 : 3 ; 30-50 : 2. Que vaut la moyenne ?",
+        "note": "Prends les centres 5, 20 et 40 : $\\dfrac{25 + 60 + 80}{10}$ · 21,67 est la moyenne des centres sans les fréquences · 55 divise 165 par les 3 classes au lieu des 10 personnes · 5 est le centre de la première classe",
+        "distractors": [
+          "21,67",
+          "5",
+          "55"
+        ],
         "he": {
-          "note": "$c_j$: מרכז המחלקה $j$"
+          "word": "16.5",
+          "translation": "נתונים המחולקים לקבוצות. 0-10: 5 אנשים · 10-30: 3 · 30-50: 2. מהו הממוצע?",
+          "note": "לוקחים את אמצעי הקבוצות 5, 20 ו-40: $\\dfrac{25 + 60 + 80}{10}$ · 21.67 הוא ממוצע האמצעים בלי השכיחויות · 55 מתקבל מחלוקת 165 ב-3 קבוצות במקום ב-10 אנשים · 5 הוא אמצע הקבוצה הראשונה",
+          "distractors": [
+            "21.67",
+            "5",
+            "55"
+          ]
         }
       },
       {
-        "word": "טרנספורמציה לינארית",
-        "translation": "Si $\\tilde{X} = a + b \\cdot X$ : $\\tilde{\\bar{X}} = a + b\\bar{X}$, $\\tilde{Mo} = a + b \\cdot Mo$, $\\tilde{Md} = a + b \\cdot Md$",
-        "note": "Transformation linéaire : s'applique intégralement à la moyenne, au mode et à la médiane",
+        "word": "6 800 ₪",
+        "translation": "Salaire médian : 6 000 ₪. Chacun reçoit +10 %, puis +200 ₪. Nouvelle médiane ?",
+        "note": "Moyenne, médiane et mode suivent tout le changement, dans l'ordre : 6 000 plus 10 % font 6 600, plus 200 font 6 800 · 6 820 ajoute les 200 avant d'appliquer les 10 % · 6 600 oublie les 200, 6 200 oublie les 10 %",
+        "distractors": [
+          "6 820 ₪",
+          "6 600 ₪",
+          "6 200 ₪"
+        ],
         "he": {
-          "translation": "אם $\\tilde{X} = a + b \\cdot X$ אז $\\tilde{\\bar{X}} = a + b\\bar{X}$ · $\\tilde{Mo} = a + b \\cdot Mo$ · $\\tilde{Md} = a + b \\cdot Md$",
-          "note": "הטרנספורמציה חלה במלואה על הממוצע, על השכיח ועל החציון"
+          "word": "6,800 ₪",
+          "translation": "השכר החציוני הוא 6,000 ₪. כל עובד מקבל העלאה של 10% ואחריה תוספת של 200 ₪. מהו החציון החדש?",
+          "note": "השינוי כולו חל גם על הממוצע, החציון והשכיח, לפי הסדר: 6,000 ועוד 10% הם 6,600, ואחרי התוספת של 200 מתקבל 6,800 · 6,820 מתקבל כשמוסיפים 200 לפני ההעלאה באחוזים · ב-6,600 שכחו את התוספת וב-6,200 את האחוזים",
+          "distractors": [
+            "6,820 ₪",
+            "6,600 ₪",
+            "6,200 ₪"
+          ]
         }
       },
       {
-        "word": "מחלקת השכיח / המחלקה השכיחה",
-        "translation": "Classe ayant la fréquence la plus élevée si les largeurs sont égales, ou la densité $d_i$ la plus élevée si les classes sont de largeurs inégales",
-        "note": "Classe modale",
+        "word": "15",
+        "translation": "Attente de 100 clients, en minutes. 0-10 : 20 clients ; 10-20 : 25 ; 20-40 : 35 ; 40-60 : 20. Selon la règle de l'examen, quel est le mode ?",
+        "note": "Classes inégales : compare les densités 2 ; 2,5 ; 1,75 ; 1 · la plus grande est celle de 10-20, de centre 15 · le cours donne la classe, l'examen demande son centre · 30 suit la fréquence, pas la densité · 2,5 est la densité elle-même",
+        "distractors": [
+          "30",
+          "25",
+          "2,5"
+        ],
         "he": {
-          "translation": "המחלקה בעלת השכיחות הגבוהה ביותר כשהרוחבים שווים · כשהרוחבים לא שווים, המחלקה בעלת הצפיפות $d_i$ הגבוהה ביותר",
-          "note": "בקורס הצפיפות מסומנת d(x) (שכיחות ליחידה)"
+          "word": "15",
+          "translation": "זמן ההמתנה של 100 לקוחות בדקות. 0-10: 20 לקוחות · 10-20: 25 · 20-40: 35 · 40-60: 20. מהו השכיח לפי הכלל הנהוג במבחן?",
+          "note": "הקבוצות אינן שוות ולכן משווים צפיפויות: 2, 2.5, 1.75, 1 · הגבוהה ביותר היא של 10-20 ואמצעה 15 · בקורס מציינים את הקבוצה ובמבחן מבקשים את האמצע שלה · 30 מתקבל לפי השכיחות ולא לפי הצפיפות · 2.5 היא הצפיפות עצמה",
+          "distractors": [
+            "30",
+            "25",
+            "2.5"
+          ]
         }
       },
       {
-        "word": "תכונות השכיח",
-        "translation": "Calculable pour tout type de variable (qualitative, discrète, continue) et insensible aux valeurs extrêmes (תצפיות חריגות)",
-        "note": "Propriétés du mode · Erreur à éviter : choisir la classe de plus grande fréquence $f_i$ au lieu de la plus grande densité $d_i$ quand les largeurs de classes diffèrent",
+        "word": "Le mode",
+        "translation": "Quelle mesure de position centrale existe pour la couleur des yeux ?",
+        "note": "La couleur des yeux est une variable qualitative : rien à classer, donc pas de médiane, et rien à additionner, donc pas de moyenne · tu peux seulement dire quelle couleur revient le plus souvent",
+        "distractors": [
+          "La médiane",
+          "La moyenne",
+          "La moyenne pondérée"
+        ],
         "he": {
-          "translation": "ניתן לחישוב עבור כל סוגי המשתנים (איכותי, כמותי בדיד, כמותי רציף) · אינו מושפע מערכים קיצוניים",
-          "note": "טרנספורמציה לינארית על ערכי המשתנה חלה גם על השכיח · טעות שיש להימנע ממנה: לבחור את המחלקה בעלת השכיחות $f_i$ הגבוהה ביותר במקום המחלקה בעלת הצפיפות $d_i$ הגבוהה ביותר כשרוחבי המחלקות שונים"
+          "word": "השכיח",
+          "translation": "איזה מדד מיקום מרכזי קיים עבור צבע העיניים?",
+          "note": "צבע עיניים הוא משתנה איכותי: אי אפשר לסדר את הערכים ולכן אין חציון, ואי אפשר לחבר אותם ולכן אין ממוצע · אפשר רק לומר איזה צבע מופיע הכי הרבה פעמים",
+          "distractors": [
+            "החציון",
+            "הממוצע",
+            "הממוצע המשוקלל"
+          ]
         }
       },
       {
@@ -13723,23 +14169,127 @@
         "he": {
           "translation": "הנחה בחישוב ממוצע למשתנה כמותי רציף במחלקות, שלפיה ממוצע כל מחלקה הוא המרכז שלה",
           "note": "משמשת לחישוב ממוצע למשתנה רציף בעזרת מרכזי המחלקות $c_i$ · וגם לחישוב החציון והאחוזונים באינטרפולציה לינארית"
+        },
+        "retired": true
+      },
+      {
+        "word": "66",
+        "translation": "30 élèves ont 60 de moyenne, 20 autres ont 75. Moyenne des 50 ?",
+        "note": "Pondère par les effectifs : $\\dfrac{30 \\cdot 60 + 20 \\cdot 75}{50}$ · 67,5 est le milieu de 60 et 75, juste seulement si les deux groupes ont la même taille · 69 échange les effectifs 30 et 20",
+        "distractors": [
+          "67,5",
+          "69",
+          "60"
+        ],
+        "he": {
+          "word": "66",
+          "translation": "ל-30 תלמידים ממוצע 60 ול-20 תלמידים אחרים ממוצע 75. מהו הממוצע של כל 50 התלמידים?",
+          "note": "משקללים לפי גודל הקבוצות: $\\dfrac{30 \\cdot 60 + 20 \\cdot 75}{50}$ · 67.5 הוא האמצע בין 60 ל-75 ונכון רק אם הקבוצות שוות בגודלן · 69 מתקבל כשמחליפים בין 30 ל-20",
+          "distractors": [
+            "67.5",
+            "69",
+            "60"
+          ]
         }
       },
       {
-        "word": "ממוצע של מדגם מאוחד",
-        "translation": "$\\frac{n_1 \\bar{X}_1 + n_2 \\bar{X}_2}{n_1 + n_2}$",
-        "note": "Moyenne d'un échantillon réuni (moyenne pondérée) · Se situe toujours entre $\\bar{X}_1$ et $\\bar{X}_2$",
+        "word": "La moyenne, pas la médiane",
+        "translation": "Série de 50 valeurs : la plus grande augmente encore. Qu'est-ce qui change ?",
+        "note": "La moyenne utilise toutes les valeurs, donc le total monte et elle aussi · la médiane ne dépend que du rang, et l'ordre n'a pas changé · c'est pourquoi les valeurs extrêmes tirent la moyenne, pas la médiane",
+        "distractors": [
+          "La médiane, pas la moyenne",
+          "La moyenne et la médiane",
+          "Ni la moyenne ni la médiane"
+        ],
         "he": {
-          "note": "ממוצע משוקלל · נמצא תמיד בין $\\bar{X}_1$ ל-$\\bar{X}_2$"
+          "word": "הממוצע אבל לא החציון",
+          "translation": "בסדרה של 50 ערכים, הערך הגדול ביותר גדל עוד יותר. מה משתנה?",
+          "note": "הממוצע מחושב מכל הערכים: הסכום גדל ולכן גם הממוצע גדל · החציון תלוי רק במיקום בסדרה והסדר לא השתנה · לכן ערכים קיצוניים מושכים את הממוצע ולא את החציון",
+          "distractors": [
+            "החציון אבל לא הממוצע",
+            "גם הממוצע וגם החציון",
+            "לא הממוצע ולא החציון"
+          ]
         }
       },
       {
-        "word": "תכונות הממוצע",
-        "translation": "Sensible aux valeurs aberrantes ; si toutes les valeurs valent $a$, alors $\\bar{X} = a$ ; si la distribution est symétrique autour de $t$, alors $\\bar{X} = t$ ; pour deux échantillons de même taille $n$, la moyenne des sommes $X_i + Y_i$ est la somme des moyennes",
-        "note": "Propriétés de la moyenne",
+        "word": "2",
+        "translation": "Absences : 8 élèves en ont 0, 10 en ont 1, 14 en ont 2, 8 en ont 3. Médiane ?",
+        "note": "40 élèves, donc rang 20 · fréquences cumulées : 8, 18, 32 : le rang 20 tombe sur la valeur 2 · 1,5 est le milieu de 0 et 3, sans regarder les fréquences · 14 est une fréquence, pas une valeur",
+        "distractors": [
+          "1,5",
+          "14",
+          "1"
+        ],
         "he": {
-          "translation": "מושפע מתצפיות חריגות · כשכל התצפיות $a$, $\\bar{X} = a$ · בסימטריה סביב $t$, $\\bar{X} = t$ · במדגמים בגודל $n$, ממוצע $X_i + Y_i$ הוא סכום הממוצעים",
-          "note": "תכונות נוספות: סכום הסטיות מהממוצע הוא תמיד 0 · טרנספורמציה לינארית חלה גם על הממוצע"
+          "word": "2",
+          "translation": "מספר ההיעדרויות של תלמידים: ל-8 יש 0, ל-10 יש 1, ל-14 יש 2 ול-8 יש 3. מהו החציון?",
+          "note": "יש 40 תלמידים ולכן מחפשים את האיבר ה-20 · השכיחויות המצטברות הן 8, 18, 32 ולכן הערך שלו הוא 2 · 1.5 הוא האמצע בין 0 ל-3 בלי השכיחויות · 14 היא שכיחות ולא ערך",
+          "distractors": [
+            "1.5",
+            "14",
+            "1"
+          ]
+        }
+      },
+      {
+        "word": "Impossible à calculer sans les données",
+        "translation": "On connaît la médiane des hommes et celle des femmes. Médiane de tout le groupe ?",
+        "note": "Deux moyennes se combinent avec les effectifs, car elles redonnent les totaux · une médiane ne donne qu'un rang : il faut toutes les valeurs, classées ensemble · pondérer les deux médianes ne marche donc pas",
+        "distractors": [
+          "La moyenne des deux médianes",
+          "La moyenne pondérée des deux médianes",
+          "La plus grande des deux médianes"
+        ],
+        "he": {
+          "word": "לא ניתן לחשב בלי הנתונים",
+          "translation": "ידועים החציון של הגברים והחציון של הנשים. מהו החציון של כל הקבוצה?",
+          "note": "אפשר לאחד שני ממוצעים בעזרת גודל הקבוצות כי מהם מקבלים את הסכומים · החציון תלוי במיקום בסדרה: צריך את כל הערכים מסודרים יחד · לכן גם שקלול של שני החציונים אינו נכון",
+          "distractors": [
+            "הממוצע של שני החציונים",
+            "הממוצע המשוקלל של שני החציונים",
+            "החציון הגדול מבין השניים"
+          ]
+        }
+      },
+      {
+        "word": "Oui, la moyenne n'est pas forcément une valeur de la série",
+        "translation": "Moyenne : 2,3 enfants par famille. Est-ce possible ?",
+        "note": "La moyenne répartit le total à parts égales : 23 enfants pour 10 familles font 2,3, même si aucune famille n'a 2,3 enfants · on n'arrondit pas, et la moyenne se calcule aussi pour une variable discrète",
+        "distractors": [
+          "Non, la moyenne s'arrondit toujours à une valeur de la série",
+          "Non, une variable discrète a une médiane mais pas de moyenne",
+          "Oui, mais seulement si la variable est continue"
+        ],
+        "he": {
+          "word": "כן, הממוצע לא חייב להיות אחד מערכי המשתנה",
+          "translation": "הממוצע הוא 2.3 ילדים למשפחה. האם זה אפשרי?",
+          "note": "הממוצע מחלק את הסכום באופן שווה: 23 ילדים ב-10 משפחות הם 2.3 גם אם לאף משפחה אין 2.3 ילדים · לא מעגלים, וממוצע מחשבים גם עבור משתנה בדיד",
+          "distractors": [
+            "לא, תמיד מעגלים את הממוצע לאחד מערכי המשתנה",
+            "לא, למשתנה בדיד יש חציון אבל אין לו ממוצע",
+            "כן, אבל רק אם מדובר במשתנה רציף"
+          ]
+        }
+      },
+      {
+        "word": "4,2",
+        "translation": "Valeurs et fréquences relatives : 2 (0,5) ; 4 (0,3) ; 10 (0,2). Que vaut la moyenne ?",
+        "note": "Multiplie chaque valeur par sa fréquence relative et additionne : 1 plus 1,2 plus 2 · il ne reste rien à diviser : 1,4 divise encore par 3 · 5,33 est la moyenne de 2, 4 et 10 sans les fréquences · 2 est le mode",
+        "distractors": [
+          "5,33",
+          "1,4",
+          "2"
+        ],
+        "he": {
+          "word": "4.2",
+          "translation": "ערכים ושכיחויות יחסיות: 2 (0.5) · 4 (0.3) · 10 (0.2). מהו הממוצע?",
+          "note": "כופלים כל ערך בשכיחות היחסית שלו ומסכמים: 1 ועוד 1.2 ועוד 2 · אין צורך לחלק שוב: 1.4 מתקבל מחלוקה נוספת ב-3 · 5.33 הוא הממוצע של 2, 4 ו-10 בלי השכיחויות · 2 הוא השכיח",
+          "distractors": [
+            "5.33",
+            "1.4",
+            "2"
+          ]
         }
       }
     ]
@@ -13751,6 +14301,7 @@
     "exam": null,
     "section": "vocabulary",
     "course": "Statistiques",
+    "termFirst": true,
     "he": {
       "title": "סטטיסטיקה — סוגי התפלגויות",
       "course": "סטטיסטיקה תיאורית",
@@ -13758,84 +14309,375 @@
     },
     "terms": [
       {
-        "word": "פעמונית / נורמלית",
-        "translation": "En cloche : symétrique, données concentrées au centre [[fig:cloche]]",
-        "note": "Distribution en cloche ou normale · סימטרית",
+        "word": "[[fig:cloche]]",
+        "translation": "Quelle courbe ? התפלגות פעמונית (נורמלית)",
+        "note": "Distribution en cloche (normale) : la plupart des valeurs sont autour du centre, et il y en a de moins en moins des deux côtés, de façon symétrique · une bosse avec une queue d'un seul côté n'est plus une cloche",
+        "distractors": [
+          "[[fig:uniforme]]",
+          "[[fig:bimodale-u]]",
+          "[[fig:asym-positive]]"
+        ],
         "he": {
-          "translation": "התפלגות סימטרית שבה רוב התצפיות מרוכזות סביב ערך מרכזי ושכיחותן פוחתת באופן סימטרי ככל שמתרחקים ממנו [[fig:cloche]]",
-          "note": "בהתפלגות זו הממוצע, החציון והשכיח שווים, והמרחקים בין הרבעונים שווים"
+          "translation": "איזו עקומה מתאימה להתפלגות פעמונית (נורמלית)?",
+          "note": "רוב התצפיות מרוכזות סביב ערך מרכזי, והשכיחות פוחתת באופן סימטרי ככל שמתרחקים ממנו לשני הצדדים · אם יש זנב רק בצד אחד זו כבר לא התפלגות פעמונית"
         }
       },
       {
-        "word": "דו שיאית / עקומת U",
-        "translation": "En U : deux pics, aux valeurs basses et aux valeurs hautes [[fig:bimodale-u]]",
-        "note": "Bimodale · classée symétrique (סימטרית) dans le cours",
+        "word": "[[fig:bimodale-u]]",
+        "translation": "Quelle courbe ? התפלגות דו-שיאית (עקומת U)",
+        "note": "Distribution en U, à deux pics : beaucoup de valeurs basses, beaucoup de valeurs hautes, peu au milieu · dans le cours, elle est symétrique · avec plusieurs pics sans régularité, elle serait multimodale",
+        "distractors": [
+          "[[fig:cloche]]",
+          "[[fig:uniforme]]",
+          "[[fig:multimodale]]"
+        ],
         "he": {
-          "translation": "התפלגות סימטרית שבה קיימים שני ריכוזים של תצפיות, בערכים נמוכים ובערכים גבוהים של המשתנה [[fig:bimodale-u]]",
-          "note": "מסווגת בקורס תחת התפלגויות סימטריות"
+          "translation": "איזו עקומה מתאימה להתפלגות דו-שיאית (עקומת U)?",
+          "note": "שני ריכוזים של תצפיות, בערכים נמוכים ובערכים גבוהים, ומעט תצפיות באמצע · בקורס היא נחשבת סימטרית · כשיש כמה שיאים בלי סדירות ההתפלגות היא רב-שיאית"
         }
       },
       {
-        "word": "אחידה",
-        "translation": "Uniforme : répartition égale sur toutes les valeurs [[fig:uniforme]]",
-        "note": "Distribution uniforme · סימטרית",
+        "word": "[[fig:uniforme]]",
+        "translation": "Quelle courbe ? התפלגות אחידה",
+        "note": "Distribution uniforme : toutes les valeurs ont la même fréquence, donc la courbe est plate, sans pic · la cloche est symétrique elle aussi, mais ses valeurs se concentrent au centre",
+        "distractors": [
+          "[[fig:cloche]]",
+          "[[fig:bimodale-u]]",
+          "[[fig:multimodale]]"
+        ],
         "he": {
-          "translation": "התפלגות סימטרית שבה הנתונים מתפלגים באופן שווה על כל ערכי המשתנה [[fig:uniforme]]",
-          "note": ""
+          "translation": "איזו עקומה מתאימה להתפלגות אחידה?",
+          "note": "לכל ערכי המשתנה אותה שכיחות ולכן העקומה שטוחה ואין בה שיא · גם ההתפלגות הפעמונית סימטרית, אבל בה התצפיות מרוכזות במרכז"
         }
       },
       {
-        "word": "א-סימטרית חיובית / זנב ימני",
-        "translation": "Queue à droite : la plupart des valeurs sont basses, des valeurs extrêmes élevées [[fig:asym-positive]]",
-        "note": "Asymétrie positive",
+        "word": "[[fig:asym-positive]]",
+        "translation": "Quelle courbe ? התפלגות א-סימטרית חיובית",
+        "note": "Asymétrie positive : beaucoup de valeurs basses, quelques-unes très hautes · c'est la queue qui donne le nom, pas la bosse : queue à droite, asymétrie positive · l'erreur classique : regarder où est la bosse",
+        "distractors": [
+          "[[fig:asym-negative]]",
+          "[[fig:cloche]]",
+          "[[fig:multimodale]]"
+        ],
         "he": {
-          "translation": "התפלגות א-סימטרית שבה רוב התצפיות מרוכזות בערכים נמוכים וקיימות תצפיות חריגות בעלות ערכים גבוהים [[fig:asym-positive]]",
-          "note": "נקראת גם א-סימטרית בעלת זנב ימני · מתקיים בה: הממוצע גדול מהחציון והחציון גדול מהשכיח"
+          "translation": "איזו עקומה מתאימה להתפלגות א-סימטרית חיובית?",
+          "note": "רוב הערכים נמוכים ומעטים גבוהים מאוד · הזנב קובע את השם ולא השיא: זנב ימני פירושו א-סימטרית חיובית · הטעות הנפוצה: להסתכל על מיקום השיא"
         }
       },
       {
-        "word": "א-סימטרית שלילית / זנב שמאלי",
-        "translation": "Queue à gauche : la plupart des valeurs sont élevées, des valeurs extrêmes basses [[fig:asym-negative]]",
-        "note": "Asymétrie négative",
+        "word": "[[fig:asym-negative]]",
+        "translation": "Examen facile : presque tous ont une très bonne note, quelques-uns une très basse. Quelle courbe ?",
+        "note": "Asymétrie négative (א-סימטרית שלילית) : les bonnes notes font la bosse à droite, les rares notes très basses font la queue à gauche · l'erreur classique : dire « positive » parce que les notes sont bonnes",
+        "distractors": [
+          "[[fig:asym-positive]]",
+          "[[fig:cloche]]",
+          "[[fig:uniforme]]"
+        ],
         "he": {
-          "translation": "התפלגות א-סימטרית שבה רוב התצפיות מרוכזות בערכים גבוהים וקיימות תצפיות חריגות בעלות ערכים נמוכים [[fig:asym-negative]]",
-          "note": "נקראת גם א-סימטרית בעלת זנב שמאלי · מתקיים בה: הממוצע קטן מהחציון והחציון קטן מהשכיח"
+          "translation": "מבחן קל: כמעט כולם קיבלו ציון גבוה מאוד ומעטים קיבלו ציון נמוך מאוד. איזו עקומה מתאימה?",
+          "note": "התפלגות א-סימטרית שלילית: הציונים הגבוהים יוצרים את השיא מימין והציונים הנמוכים המעטים יוצרים את הזנב משמאל · הטעות הנפוצה: לענות חיובית כי הציונים טובים"
         }
       },
       {
-        "word": "רב שיאית",
-        "translation": "Multimodale : pas de régularité, plusieurs pics [[fig:multimodale]]",
-        "note": "Distribution multimodale",
+        "word": "[[fig:multimodale]]",
+        "translation": "Quelle courbe ? התפלגות רב-שיאית",
+        "note": "Distribution multimodale : plusieurs pics autour de valeurs différentes, sans régularité · ne la confonds pas avec la distribution en U, qui a exactement deux pics, un en bas et un en haut",
+        "distractors": [
+          "[[fig:bimodale-u]]",
+          "[[fig:uniforme]]",
+          "[[fig:asym-positive]]"
+        ],
         "he": {
-          "translation": "התפלגות שבה אין סדירות וקיימים מספר ריכוזים סביב ערכים שונים של המשתנה [[fig:multimodale]]",
-          "note": ""
+          "translation": "איזו עקומה מתאימה להתפלגות רב-שיאית?",
+          "note": "כמה שיאים סביב ערכים שונים של המשתנה, בלי סדירות · לא להתבלבל עם עקומת U שבה יש בדיוק שני שיאים, אחד בערכים הנמוכים ואחד בערכים הגבוהים"
         }
       },
       {
-        "word": "סדר המדדים בהתפלגות פעמונית",
-        "translation": "$\\bar{X} = Q_2 = Mo$ et $Q_3 - Q_2 = Q_2 - Q_1$",
-        "note": "Cloche · soit $Q_2 = \\dfrac{Q_1 + Q_3}{2}$ [[fig:cloche-mesures]]",
+        "word": "Les trois sont égaux",
+        "translation": "Distribution en cloche : comment se placent la moyenne, la médiane et le mode ?",
+        "note": "[[fig:cloche-mesures]] Le centre est à la fois la valeur la plus fréquente, le milieu de la série et la moyenne · un ordre du type mode, médiane, moyenne n'apparaît que si une queue tire la moyenne d'un côté",
+        "distractors": [
+          "Mode, puis médiane, puis moyenne",
+          "Moyenne, puis médiane, puis mode",
+          "Moyenne et médiane égales, mode plus grand"
+        ],
         "he": {
-          "translation": "$\\bar{X} = Q_2 = Mo$ ו-$Q_3 - Q_2 = Q_2 - Q_1$",
-          "note": "התפלגות פעמונית · כלומר $Q_2 = \\dfrac{Q_1 + Q_3}{2}$ [[fig:cloche-mesures]]"
+          "word": "שלושתם שווים",
+          "translation": "התפלגות פעמונית: מה היחס בין הממוצע, החציון והשכיח?",
+          "note": "[[fig:cloche-mesures]] המרכז הוא גם הערך השכיח, גם אמצע הסדרה וגם הממוצע · סדר שבו השכיח, החציון והממוצע שונים זה מזה מופיע רק כשיש זנב שמושך את הממוצע לצד אחד",
+          "distractors": [
+            "השכיח קטן מהחציון והחציון קטן מהממוצע",
+            "הממוצע קטן מהחציון והחציון קטן מהשכיח",
+            "הממוצע שווה לחציון והשכיח גדול מהם"
+          ]
         }
       },
       {
-        "word": "סדר המדדים בהתפלגות עם זנב ימני",
-        "translation": "$\\bar{X} > Md > Mo$ et $Q_3 - Q_2 > Q_2 - Q_1$",
-        "note": "Asymétrie positive · donc $Q_2 < \\dfrac{Q_1 + Q_3}{2}$ [[fig:asym-positive-mesures]]",
+        "word": "$Mo < Md < \\bar{X}$",
+        "translation": "Asymétrie positive : dans quel ordre sont les trois mesures de position centrale ?",
+        "note": "[[fig:asym-positive-mesures]] La queue est à droite : les quelques valeurs très hautes tirent la moyenne vers le haut · le mode reste sous la bosse et la médiane est entre les deux · l'ordre inverse est celui de l'asymétrie négative",
+        "distractors": [
+          "$\\bar{X} < Md < Mo$",
+          "$Md < Mo < \\bar{X}$",
+          "$Mo < \\bar{X} < Md$"
+        ],
         "he": {
-          "translation": "$\\bar{X} > Md > Mo$ ו-$Q_3 - Q_2 > Q_2 - Q_1$",
-          "note": "א-סימטרית חיובית · ולכן $Q_2 < \\dfrac{Q_1 + Q_3}{2}$ [[fig:asym-positive-mesures]]"
+          "translation": "התפלגות א-סימטרית חיובית: מהו הסדר בין שלושת מדדי המיקום המרכזי?",
+          "note": "[[fig:asym-positive-mesures]] הזנב מימין: מעט ערכים גבוהים מאוד מושכים את הממוצע כלפי מעלה · השכיח נשאר מתחת לשיא והחציון נמצא בין שניהם · הסדר ההפוך מתאים להתפלגות א-סימטרית שלילית"
         }
       },
       {
-        "word": "סדר המדדים בהתפלגות עם זנב שמאלי",
-        "translation": "$\\bar{X} < Md < Mo$ et $Q_3 - Q_2 < Q_2 - Q_1$",
-        "note": "Asymétrie négative · donc $Q_2 > \\dfrac{Q_1 + Q_3}{2}$ [[fig:asym-negative-mesures]]",
+        "word": "$\\bar{X} < Md < Mo$",
+        "translation": "Asymétrie négative : dans quel ordre sont les trois mesures de position centrale ?",
+        "note": "[[fig:asym-negative-mesures]] La queue est à gauche : les quelques valeurs très basses tirent la moyenne vers le bas · le mode reste sous la bosse et la médiane est entre les deux · l'ordre inverse est celui de l'asymétrie positive",
+        "distractors": [
+          "$Mo < Md < \\bar{X}$",
+          "$Md < \\bar{X} < Mo$",
+          "$\\bar{X} < Mo < Md$"
+        ],
         "he": {
-          "translation": "$\\bar{X} < Md < Mo$ ו-$Q_3 - Q_2 < Q_2 - Q_1$",
-          "note": "א-סימטרית שלילית · ולכן $Q_2 > \\dfrac{Q_1 + Q_3}{2}$ [[fig:asym-negative-mesures]]"
+          "translation": "התפלגות א-סימטרית שלילית: מהו הסדר בין שלושת מדדי המיקום המרכזי?",
+          "note": "[[fig:asym-negative-mesures]] הזנב משמאל: מעט ערכים נמוכים מאוד מושכים את הממוצע כלפי מטה · השכיח נשאר מתחת לשיא והחציון נמצא בין שניהם · הסדר ההפוך מתאים להתפלגות א-סימטרית חיובית"
+        }
+      },
+      {
+        "word": "plus petite que 70",
+        "translation": "Asymétrie positive, $Q_1 = 40$ et $Q_3 = 100$. La médiane est…",
+        "note": "Asymétrie positive : $Q_3 - Md > Md - Q_1$, donc la médiane est plus près de $Q_1$ que de $Q_3$, sous le milieu 70 · égale à 70, ce serait une distribution symétrique · elle ne peut pas passer sous $Q_1$",
+        "distractors": [
+          "égale à 70",
+          "plus grande que 70",
+          "plus petite que 40"
+        ],
+        "he": {
+          "word": "קטן מ-70",
+          "translation": "התפלגות א-סימטרית חיובית, $Q_1 = 40$ ו-$Q_3 = 100$. החציון הוא…",
+          "note": "בהתפלגות א-סימטרית חיובית $Q_3 - Md > Md - Q_1$ ולכן החציון קרוב יותר ל-$Q_1$ מאשר ל-$Q_3$ ונמצא מתחת לאמצע 70 · חציון 70 מתאים להתפלגות סימטרית · החציון לא יכול להיות קטן מהרבעון $Q_1$",
+          "distractors": [
+            "שווה ל-70",
+            "גדול מ-70",
+            "קטן מ-40"
+          ]
+        }
+      },
+      {
+        "word": "plus petit que 80",
+        "translation": "Asymétrie négative, $Q_1 = 40$, médiane 60. $Q_3$ est…",
+        "note": "Asymétrie négative : $Q_3 - Md < Md - Q_1$ · le côté gauche fait 20, le droit fait moins de 20, donc $Q_3$ est sous 80 · la solution de l'exercice du cours prend deux côtés égaux, la règle symétrique : à corriger",
+        "distractors": [
+          "égal à 80",
+          "plus grand que 80",
+          "plus petit que 60"
+        ],
+        "he": {
+          "word": "קטן מ-80",
+          "translation": "התפלגות א-סימטרית שלילית, $Q_1 = 40$ והחציון 60. הרבעון $Q_3$ הוא…",
+          "note": "בהתפלגות א-סימטרית שלילית $Q_3 - Md < Md - Q_1$ · המרחק משמאל הוא 20 ומימין פחות מ-20 ולכן $Q_3$ קטן מ-80 · בפתרון התרגיל בקורס השתמשו בכלל הסימטרי, שני מרחקים שווים: יש לתקן",
+          "distractors": [
+            "שווה ל-80",
+            "גדול מ-80",
+            "קטן מ-60"
+          ]
+        }
+      },
+      {
+        "word": "60",
+        "translation": "Distribution symétrique, $Q_1 = 30$, médiane 45. Que vaut $Q_3$ ?",
+        "note": "Symétrie : la médiane est à la même distance des deux quartiles, ici 15, donc 45 plus 15 · 75 ajoute $Q_1$ au lieu de l'écart · 37,5 est le milieu de $Q_1$ et de la médiane, du mauvais côté · 90 double la médiane",
+        "distractors": [
+          "75",
+          "37,5",
+          "90"
+        ],
+        "he": {
+          "word": "60",
+          "translation": "התפלגות סימטרית, $Q_1 = 30$ והחציון 45. מהו $Q_3$?",
+          "note": "בהתפלגות סימטרית החציון נמצא במרחק שווה משני הרבעונים, כאן 15, ולכן 45 ועוד 15 · ב-75 הוסיפו את $Q_1$ במקום את המרחק · 37.5 הוא האמצע בין $Q_1$ לחציון, בצד הלא נכון · 90 הוא פעמיים החציון",
+          "distractors": [
+            "75",
+            "37.5",
+            "90"
+          ]
+        }
+      },
+      {
+        "word": "Moyenne égale à la médiane, et deux modes",
+        "translation": "Distribution en U symétrique : que sait-on de la moyenne, de la médiane et du mode ?",
+        "note": "Symétrique, donc la moyenne et la médiane sont toutes les deux au centre · les valeurs les plus fréquentes sont aux deux pics, un en bas et un en haut · les trois mesures ne sont égales que dans la cloche",
+        "distractors": [
+          "Moyenne, médiane et mode égaux",
+          "Moyenne au-dessus de la médiane, et deux modes",
+          "Moyenne égale à la médiane, et aucun mode"
+        ],
+        "he": {
+          "word": "הממוצע שווה לחציון ויש שני שכיחים",
+          "translation": "התפלגות דו-שיאית (עקומת U) סימטרית: מה ידוע על הממוצע, החציון והשכיח?",
+          "note": "ההתפלגות סימטרית ולכן הממוצע והחציון נמצאים שניהם במרכז · הערכים השכיחים נמצאים בשני השיאים, אחד נמוך ואחד גבוה · שלושת המדדים שווים רק בהתפלגות פעמונית",
+          "distractors": [
+            "הממוצע שווה לחציון ולשכיח",
+            "הממוצע גדול מהחציון ויש שני שכיחים",
+            "הממוצע שווה לחציון ואין שכיח"
+          ]
+        }
+      },
+      {
+        "word": "Moyenne égale à la médiane, et aucun mode",
+        "translation": "Distribution uniforme : que sait-on de la moyenne, de la médiane et du mode ?",
+        "note": "Toutes les valeurs ont la même fréquence : aucune ne domine, donc pas de mode · la courbe est symétrique, donc la moyenne et la médiane sont au centre · les trois mesures ne sont égales que dans la cloche",
+        "distractors": [
+          "Moyenne, médiane et mode égaux",
+          "Moyenne au-dessus de la médiane, et aucun mode",
+          "Moyenne égale à la médiane, et deux modes"
+        ],
+        "he": {
+          "word": "הממוצע שווה לחציון ואין שכיח",
+          "translation": "התפלגות אחידה: מה ידוע על הממוצע, החציון והשכיח?",
+          "note": "לכל הערכים אותה שכיחות: אף ערך לא בולט ולכן אין שכיח · העקומה סימטרית ולכן הממוצע והחציון נמצאים במרכז · שלושת המדדים שווים רק בהתפלגות פעמונית",
+          "distractors": [
+            "הממוצע שווה לחציון ולשכיח",
+            "הממוצע גדול מהחציון ואין שכיח",
+            "הממוצע שווה לחציון ויש שני שכיחים"
+          ]
+        }
+      },
+      {
+        "word": "Asymétrie positive",
+        "translation": "Moyenne 52, médiane 47, mode 40. Quelle forme ?",
+        "note": "Range les trois mesures : $Mo < Md < \\bar{X}$ · la moyenne est la plus grande, donc la queue est à droite : asymétrie positive · dans la négative, elle est la plus petite · en cloche, les trois seraient égales",
+        "distractors": [
+          "Asymétrie négative",
+          "En cloche",
+          "Uniforme"
+        ],
+        "he": {
+          "word": "א-סימטרית חיובית",
+          "translation": "הממוצע 52, החציון 47 והשכיח 40. מהי צורת ההתפלגות?",
+          "note": "מסדרים את שלושת המדדים: $Mo < Md < \\bar{X}$ · הממוצע הוא הגדול ביותר ולכן הזנב מימין: א-סימטרית חיובית · בשלילית הממוצע הוא הקטן ביותר · בפעמונית שלושתם שווים",
+          "distractors": [
+            "א-סימטרית שלילית",
+            "פעמונית",
+            "אחידה"
+          ]
+        }
+      },
+      {
+        "word": "Plus de 50 %",
+        "translation": "Salaires, asymétrie positive. Quelle part des salariés gagne moins que la moyenne ?",
+        "note": "50 % des salariés sont sous la médiane, et ici la médiane est sous la moyenne : entre les deux, il y a encore des salariés · 50 % pile, c'est la part sous la médiane · 75 % pile supposerait une moyenne égale à $Q_3$, et rien ne le dit",
+        "distractors": [
+          "Exactement 50 %",
+          "Moins de 50 %",
+          "Exactement 75 %"
+        ],
+        "he": {
+          "word": "יותר מ-50%",
+          "translation": "התפלגות השכר היא א-סימטרית חיובית. איזה חלק מהעובדים משתכר פחות מהממוצע?",
+          "note": "50% מהעובדים נמצאים מתחת לחציון, וכאן החציון קטן מהממוצע: בין שניהם יש עוד עובדים · בדיוק 50% הוא החלק שמתחת לחציון · בדיוק 75% היה דורש ממוצע השווה ל-$Q_3$ ואין לכך שום בסיס בנתונים",
+          "distractors": [
+            "בדיוק 50%",
+            "פחות מ-50%",
+            "בדיוק 75%"
+          ]
+        }
+      },
+      {
+        "word": "Plus de 50 %",
+        "translation": "Asymétrie négative : quelle part des valeurs est sous le mode ?",
+        "note": "Asymétrie négative : $Md < Mo$ · 50 % des valeurs sont sous la médiane, et il y en a encore entre la médiane et le mode, donc plus de 50 % · « exactement 50 % » confond le mode avec la médiane",
+        "distractors": [
+          "Exactement 50 %",
+          "Moins de 50 %",
+          "Exactement 25 %"
+        ],
+        "he": {
+          "word": "יותר מ-50%",
+          "translation": "התפלגות א-סימטרית שלילית: איזה חלק מהערכים קטן מהשכיח?",
+          "note": "בהתפלגות א-סימטרית שלילית $Md < Mo$ · 50% מהערכים קטנים מהחציון, ויש עוד ערכים בין החציון לשכיח ולכן יותר מ-50% · מי שעונה בדיוק 50% מבלבל בין השכיח לחציון",
+          "distractors": [
+            "בדיוק 50%",
+            "פחות מ-50%",
+            "בדיוק 25%"
+          ]
+        }
+      },
+      {
+        "word": "Sur la B : la queue tire la moyenne vers le haut",
+        "translation": "Deux lignes de bus, même retard modal. La courbe de A a une queue à gauche, celle de B à droite. Sur quelle ligne le retard moyen est-il le plus grand ?",
+        "note": "Queue à gauche : moyenne sous le mode · queue à droite : moyenne au-dessus du mode · les deux modes sont égaux, donc la moyenne de B dépasse celle de A · un même mode ne veut pas dire une même moyenne",
+        "distractors": [
+          "Sur la A : la queue tire la moyenne vers le haut",
+          "Égalité : le mode est le même",
+          "Impossible à dire : il manque la médiane"
+        ],
+        "he": {
+          "word": "בקו ב': הזנב מושך את הממוצע כלפי מעלה",
+          "translation": "לשני קווי אוטובוס אותו איחור שכיח. בהתפלגות של קו א' יש זנב שמאלי ובזו של קו ב' זנב ימני. באיזה קו האיחור הממוצע גדול יותר?",
+          "note": "זנב שמאלי: הממוצע קטן מהשכיח · זנב ימני: הממוצע גדול מהשכיח · השכיחים שווים ולכן הממוצע של קו ב' גדול מהממוצע של קו א' · שכיח זהה אין פירושו ממוצע זהה",
+          "distractors": [
+            "בקו א': הזנב מושך את הממוצע כלפי מעלה",
+            "אין הבדל: השכיח זהה",
+            "לא ניתן לדעת: חסר החציון"
+          ]
+        }
+      },
+      {
+        "word": "On ne peut pas savoir : la règle des quartiles parle de la médiane",
+        "translation": "Asymétrie positive, $Q_1 = 40$, $Q_3 = 100$. La moyenne dépasse-t-elle 70 ?",
+        "note": "La règle des quartiles parle de la médiane : elle est sous le milieu, 70 · la moyenne est au-dessus de la médiane, mais peut rester sous 70 ou le dépasser · un corrigé de 2023 répond « vrai » : la règle ne le prouve pas",
+        "distractors": [
+          "Oui : la moyenne dépasse toujours le milieu",
+          "Non : la moyenne est sous la médiane",
+          "Non : la moyenne est exactement au milieu"
+        ],
+        "he": {
+          "word": "לא ניתן לדעת: הכלל של הרבעונים עוסק בחציון",
+          "translation": "התפלגות א-סימטרית חיובית, $Q_1 = 40$ ו-$Q_3 = 100$. האם הממוצע גדול מ-70?",
+          "note": "הכלל של הרבעונים עוסק בחציון: הוא קטן מהאמצע 70 · הממוצע גדול מהחציון אבל יכול להיות קטן מ-70 או גדול ממנו · בפתרון מבחן משנת 2023 סומנה התשובה \"נכון\", אבל הכלל לא מוכיח זאת",
+          "distractors": [
+            "כן: הממוצע תמיד גדול מהאמצע",
+            "לא: הממוצע קטן מהחציון",
+            "לא: הממוצע נמצא בדיוק באמצע"
+          ]
+        }
+      },
+      {
+        "word": "plus grand que 48",
+        "translation": "Asymétrie négative, moyenne 48. $Q_3$ est…",
+        "note": "Asymétrie négative : $\\bar{X} < Md$, et $Q_3$ n'est jamais sous la médiane, donc il dépasse 48 · 72 fait 1,5 fois 48 : un quartile est une position dans la série, pas une fraction de la moyenne",
+        "distractors": [
+          "plus petit que 48",
+          "égal à 48",
+          "égal à 72"
+        ],
+        "he": {
+          "word": "גדול מ-48",
+          "translation": "התפלגות א-סימטרית שלילית, הממוצע 48. הרבעון $Q_3$ הוא…",
+          "note": "בהתפלגות א-סימטרית שלילית $\\bar{X} < Md$, והרבעון $Q_3$ אף פעם לא קטן מהחציון ולכן הוא גדול מ-48 · 72 הוא 48 כפול 1.5: רבעון הוא מיקום בסדרה ולא חלק מהממוצע",
+          "distractors": [
+            "קטן מ-48",
+            "שווה ל-48",
+            "שווה ל-72"
+          ]
+        }
+      },
+      {
+        "word": "Queue à gauche et moyenne sous la médiane",
+        "translation": "Le coefficient de הטיה (skewness) d'une série est négatif. Que sait-on de la courbe ?",
+        "note": "Coefficient d'asymétrie : seul le signe compte ici, il n'y a pas de formule à connaître · négatif : queue à gauche, moyenne tirée vers le bas · positif : queue à droite · Excel l'affiche sous le nom Skewness",
+        "distractors": [
+          "Queue à droite et moyenne au-dessus de la médiane",
+          "Queue à gauche et moyenne au-dessus de la médiane",
+          "Deux côtés égaux et moyenne égale à la médiane"
+        ],
+        "he": {
+          "word": "זנב שמאלי וממוצע קטן מהחציון",
+          "translation": "מקדם ההטיה (skewness) של סדרה הוא שלילי. מה ידוע על העקומה?",
+          "note": "כאן חשוב רק הסימן ואין נוסחה שצריך לדעת · שלילי: זנב שמאלי והממוצע נמשך כלפי מטה · חיובי: זנב ימני · בפלט של אקסל המקדם מופיע בשם Skewness",
+          "distractors": [
+            "זנב ימני וממוצע גדול מהחציון",
+            "זנב שמאלי וממוצע גדול מהחציון",
+            "שני צדדים שווים וממוצע שווה לחציון"
+          ]
         }
       }
     ]
@@ -13847,6 +14689,7 @@
     "exam": null,
     "section": "vocabulary",
     "course": "Statistiques",
+    "termFirst": true,
     "he": {
       "title": "סטטיסטיקה — מדדי מיקום יחסי",
       "course": "סטטיסטיקה תיאורית",
@@ -13854,69 +14697,145 @@
     },
     "terms": [
       {
-        "word": "אחוזונים",
-        "translation": "Quantiles : quartiles, déciles, centiles, permilles",
-        "note": "מדדי מיקום יחסי · אחוזון-p : la valeur $x_p$ sous laquelle se trouvent $p\\%$ des observations (la médiane est l'אחוזון 50)",
+        "word": "65 points ou moins",
+        "translation": "Le centile (מאיון) numéro 80 d'un test vaut 65 points. Donc 80 % des candidats ont…",
+        "note": "Le centile est une valeur, pas un % : 80 % des candidats ont 65 ou moins · dans ce cours, אחוזונים est toute la famille : quartiles, déciles, centiles, permilles · ailleurs, le centile s'appelle aussi אחוזון",
+        "distractors": [
+          "65 points ou plus",
+          "exactement 65 points",
+          "80 points ou moins"
+        ],
         "he": {
-          "translation": "מדדי מיקום המחלקים את התצפיות לאחוזים (כך שאחוז p מהתצפיות קטנות או שוות לאחוזון-p) וכוללים רבעונים · עשירונים · מאיונים · אלפיונים",
-          "note": "אחוזון-p הוא הערך $x_p$ שלפחות $p\\%$ מהתצפיות קטנות או שוות לו ולפחות (100-p) אחוז מהן גדולות או שוות לו · החציון הוא אחוזון 50"
+          "word": "65 נקודות או פחות",
+          "translation": "המאיון ה-80 של מבחן הוא 65 נקודות. לכן 80% מהנבחנים קיבלו…",
+          "note": "מאיון הוא ערך ולא אחוז: 80% מהנבחנים קיבלו 65 או פחות · בקורס הזה אחוזונים הם כל המשפחה: רבעונים, עשירונים, מאיונים ואלפיונים · במקומות אחרים גם המאיון נקרא אחוזון",
+          "distractors": [
+            "65 נקודות או יותר",
+            "בדיוק 65 נקודות",
+            "80 נקודות או פחות"
+          ]
         }
       },
       {
-        "word": "רבעונים",
-        "translation": "Quartiles : $Q_1$ à $25\\%$ (rang $\\frac{n}{4}$), $Q_2$ à $50\\%$ (la médiane), $Q_3$ à $75\\%$ (rang $\\frac{3n}{4}$)",
+        "word": "75 % en dessous, 25 % au-dessus",
+        "translation": "Le רבעון שלישי, noté $Q_3$",
+        "note": "Troisième quartile : au rang $\\dfrac{3n}{4}$, 75 % des valeurs sont en dessous · « 25 % en dessous » décrit $Q_1$ et « 50 % », la médiane · le 3 compte des quarts, pas des dizaines de %",
+        "distractors": [
+          "25 % en dessous, 75 % au-dessus",
+          "50 % en dessous, 50 % au-dessus",
+          "30 % en dessous, 70 % au-dessus"
+        ],
         "he": {
-          "translation": "ערכים המחלקים את התצפיות לארבעה חלקים: $Q_1$ ב-$25\\%$ (מיקום $\\frac{n}{4}$) · $Q_2$ ב-$50\\%$ (החציון) · $Q_3$ ב-$75\\%$ (מיקום $\\frac{3n}{4}$)",
-          "note": "ההפרש בין הרבעון השלישי לראשון הוא התחום הבין-רבעוני (IQR)"
+          "word": "75% מתחתיו ו-25% מעליו",
+          "translation": "הרבעון השלישי (מסומן $Q_3$)",
+          "note": "הרבעון השלישי נמצא במיקום $\\dfrac{3n}{4}$ ולכן 75% מהערכים מתחתיו · 25% מתחתיו הם תיאור של $Q_1$ ו-50% מתחתיו הם החציון · הספרה 3 סופרת רבעים ולא עשרות אחוזים",
+          "distractors": [
+            "25% מתחתיו ו-75% מעליו",
+            "50% מתחתיו ו-50% מעליו",
+            "30% מתחתיו ו-70% מעליו"
+          ]
         }
       },
       {
-        "word": "עשירונים",
-        "translation": "Déciles : 10 groupes de $10\\%$ chacun",
+        "word": "10 % des salariés",
+        "translation": "Le décile supérieur (עשירון עליון) des salaires vaut 21 000 ₪. Gagner 21 000 ₪ ou plus, c'est le cas de…",
+        "note": "Décile supérieur : la valeur du rang $\\dfrac{9n}{10}$ · 90 % des salariés gagnent moins, il en reste 10 % à ce niveau ou au-dessus · 90 % est la part du dessous · 1 % serait le centile supérieur",
+        "distractors": [
+          "90 % des salariés",
+          "21 % des salariés",
+          "1 % des salariés"
+        ],
         "he": {
-          "translation": "ערכים המחלקים את התצפיות הסדורות לעשרה חלקים שווים של $10\\%$ כל אחד",
-          "note": "בקורס מופיעים עשירון תחתון (אחוזון 10) ועשירון עליון (אחוזון 90)"
+          "word": "10% מהעובדים",
+          "translation": "העשירון העליון של המשכורות הוא 21,000 ₪. איזה חלק מהעובדים מרוויח 21,000 ₪ או יותר?",
+          "note": "העשירון העליון הוא הערך במיקום $\\dfrac{9n}{10}$ · 90% מהעובדים מרוויחים פחות ונשארים 10% ברמה הזאת או מעליה · 90% הם החלק שמתחת · 1% מתאים למאיון העליון",
+          "distractors": [
+            "90% מהעובדים",
+            "21% מהעובדים",
+            "1% מהעובדים"
+          ]
         }
       },
       {
-        "word": "מאיונים",
-        "translation": "Centiles : 100 groupes",
+        "word": "180",
+        "translation": "200 valeurs classées. À quel rang lit-on le centile (מאיון) numéro 90 ?",
+        "note": "Rang du centile 90 : $\\dfrac{90}{100} \\cdot 200 = 180$ · 90 ne serait le bon rang qu'avec 100 valeurs · 20 est le nombre de valeurs au-dessus : c'est compter depuis le haut",
+        "distractors": [
+          "90",
+          "20",
+          "110"
+        ],
         "he": {
-          "translation": "ערכים המחלקים את התצפיות הסדורות למאה חלקים שווים של 1% כל אחד",
-          "note": "בקורס מופיעים מאיון תחתון (אחוזון 1) ומאיון עליון (אחוזון 99)"
+          "translation": "200 ערכים מסודרים מהקטן לגדול. באיזה מיקום קוראים את המאיון ה-90?",
+          "note": "המיקום של המאיון ה-90: $\\dfrac{90}{100} \\cdot 200 = 180$ · 90 היה המיקום הנכון רק עם 100 ערכים · 20 הוא מספר הערכים שמעליו: זו ספירה מלמעלה"
         }
       },
       {
-        "word": "אחוזון במחלקות / מאיון במחלקות",
-        "translation": "$P_p = L_p + \\dfrac{n \\cdot \\frac{p}{100} - F_p}{d_p}$",
-        "note": "Centile en classes",
+        "word": "20-40",
+        "translation": "Attente de 100 clients, en minutes. 0-10 : 20 clients ; 10-20 : 25 ; 20-40 : 35 ; 40-60 : 20. Dans quelle classe est $Q_3$ ?",
+        "note": "Rang cherché : $\\dfrac{3}{4} \\cdot 100 = 75$ · effectifs cumulés : 20, 45, 80, 100 · après 20 minutes on en est à 45, après 40 minutes à 80 : le rang 75 est dans 20-40 · le cours s'arrête à la classe",
+        "distractors": [
+          "40-60",
+          "10-20",
+          "0-10"
+        ],
         "he": {
-          "note": ""
+          "translation": "זמן ההמתנה של 100 לקוחות בדקות: בקבוצה 0-10 יש 20 לקוחות · בקבוצה 10-20 יש 25 · בקבוצה 20-40 יש 35 · בקבוצה 40-60 יש 20. באיזו קבוצה נמצא $Q_3$?",
+          "note": "המיקום המבוקש: $\\dfrac{3}{4} \\cdot 100 = 75$ · שכיחות מצטברת: 20, 45, 80, 100 · עד 20 דקות יש 45 לקוחות ועד 40 דקות יש 80 ולכן המיקום 75 נמצא בקבוצה 20-40 · בקורס מסתפקים בציון הקבוצה"
         }
       },
       {
-        "word": "אלפיונים",
-        "translation": "Permilles : 1000 groupes",
+        "word": "0,1 %",
+        "translation": "Un אלפיון, c'est quelle part des observations ?",
+        "note": "Permille : une part sur 1 000, soit 0,1 % · le centile, c'est 1 %, dix fois plus · 0,001 est la fraction, pas le pourcentage : écrire « 0,001 % » oublie de multiplier par 100",
+        "distractors": [
+          "1 %",
+          "0,01 %",
+          "0,001 %"
+        ],
         "he": {
-          "translation": "ערכים המחלקים את התצפיות הסדורות לאלף חלקים שווים של 0.1% כל אחד",
-          "note": "בקורס מופיעים אלפיון תחתון (0.1%) ואלפיון עליון (99.9%)"
+          "word": "0.1%",
+          "translation": "איזה חלק מהתצפיות הוא אלפיון אחד?",
+          "note": "אלפיון הוא חלק אחד מתוך 1,000, כלומר 0.1% · מאיון הוא 1% ולכן גדול פי עשרה · 0.001 הוא השבר ולא האחוז: ב-0.001% שכחו לכפול ב-100",
+          "distractors": [
+            "1%",
+            "0.01%",
+            "0.001%"
+          ]
         }
       },
       {
-        "word": "ציון תקן",
-        "translation": "$Z_X = \\dfrac{X - \\bar{X}}{s}$",
-        "note": "Score Z : à combien d'écarts-types la valeur se situe par rapport à la moyenne",
+        "word": "$\\dfrac{X - \\bar{X}}{\\sigma}$",
+        "translation": "Formule : ציון תקן",
+        "note": "Score Z : à combien d'écarts-types de la moyenne se trouve la valeur · valeur moins moyenne, puis on divise par $\\sigma$ · inverser la soustraction change le signe · diviser par la variance est l'erreur classique",
+        "distractors": [
+          "$\\dfrac{\\bar{X} - X}{\\sigma}$",
+          "$\\dfrac{X - \\bar{X}}{\\sigma^2}$",
+          "$\\dfrac{X}{\\sigma}$"
+        ],
         "he": {
-          "note": "כמה סטיות תקן הערך נמצא מעל הממוצע או מתחתיו"
+          "translation": "מהי הנוסחה לציון תקן?",
+          "note": "כמה סטיות תקן מפרידות בין הערך לממוצע · ערך פחות ממוצע ואז מחלקים ב-$\\sigma$ · היפוך החיסור משנה את הסימן · הטעות הנפוצה: לחלק בשונות"
         }
       },
       {
-        "word": "תכונות ציון תקן",
-        "translation": "$\\bar{Z} = 0$ ; variance et écart-type valent $1$",
-        "note": "Propriétés du score Z · inchangé si on ajoute une constante ou si on multiplie par une constante positive ; multiplié par $-1$ si la constante est négative",
+        "word": "Moyenne 0, écart-type 1",
+        "translation": "On calcule le ציון תקן de chaque valeur. Moyenne et écart-type de ces scores ?",
+        "note": "Score Z : retirer la moyenne ramène le centre à 0, diviser par l'écart-type ramène la dispersion à 1 · vrai pour toute forme de distribution · un écart-type de 0 voudrait dire que toutes les valeurs sont égales",
+        "distractors": [
+          "Moyenne 1, écart-type 0",
+          "Moyenne 0, écart-type 0",
+          "Moyenne 1, écart-type 1"
+        ],
         "he": {
-          "translation": "במדגם ציוני תקן הממוצע הוא תמיד $\\bar{Z} = 0$ · השונות וסטיית התקן שוות תמיד ל-$1$",
-          "note": "ציון תקן חיובי מעיד על ערך מעל הממוצע, אפס על שוויון לממוצע ושלילי על ערך מתחת לממוצע · אינו משתנה בהוספת קבוע או בהכפלה בקבוע חיובי · בהכפלה בקבוע שלילי ציון התקן מוכפל במספר $-1$"
+          "word": "ממוצע 0 וסטיית תקן 1",
+          "translation": "מחשבים את ציון התקן של כל ערך. מה הממוצע ומה סטיית התקן של ציוני התקן?",
+          "note": "חיסור הממוצע מעביר את המרכז ל-0 וחלוקה בסטיית התקן הופכת את הפיזור ל-1 · זה נכון לכל צורת התפלגות · סטיית תקן 0 פירושה שכל הערכים שווים",
+          "distractors": [
+            "ממוצע 1 וסטיית תקן 0",
+            "ממוצע 0 וסטיית תקן 0",
+            "ממוצע 1 וסטיית תקן 1"
+          ]
         }
       },
       {
@@ -13926,15 +14845,175 @@
         "he": {
           "translation": "היסטוגרמה בעלת ארבע מחלקות אינה מתחלקת בהכרח לפי הרבעונים של המשתנה ($25\\%$ מהתצפיות בכל מחלקה)",
           "note": "מופיע בקורס כהערת אזהרה נפוצה בפרק האחוזונים · טעות שיש להימנע ממנה: לבלבל בין מספר המחלקות בגרף לבין חלוקת התצפיות לארבעה רבעים שווים"
+        },
+        "retired": true
+      },
+      {
+        "word": "reste le même",
+        "translation": "Tous les salaires montent de 20 %, puis de 300 ₪. Le ציון תקן de Dana…",
+        "note": "Score Z : l'écart à la moyenne et l'écart-type sont tous deux multipliés par 1,2, donc leur rapport ne bouge pas · les 300 ₪ déplacent Dana et la moyenne ensemble · le salaire change, la position relative non",
+        "distractors": [
+          "monte de 20 %",
+          "monte de 20 %, puis de 300",
+          "baisse, car l'écart-type monte"
+        ],
+        "he": {
+          "word": "לא משתנה",
+          "translation": "כל המשכורות עולות ב-20% ואחר כך ב-300 ₪. ציון התקן של דנה…",
+          "note": "המרחק מהממוצע וסטיית התקן מוכפלים שניהם ב-1.2 ולכן היחס ביניהם לא משתנה · תוספת של 300 ₪ מזיזה את דנה ואת הממוצע יחד · המשכורת משתנה אבל המיקום היחסי לא",
+          "distractors": [
+            "עולה ב-20%",
+            "עולה ב-20% ואחר כך ב-300",
+            "יורד כי סטיית התקן עולה"
+          ]
         }
       },
       {
-        "word": "השפעת טרנספורמציה לינארית על ציון תקן",
-        "translation": "L'ajout d'une constante ($Y = X + a$) ou la multiplication par une constante positive ($Y = bX$ avec $b > 0$) ne modifie pas les scores $Z$",
-        "note": "Invariance du score Z par transformation linéaire positive · Multiplier par une constante négative ($b < 0$) inverse le signe du score Z ($Z_Y = -Z_X$)",
+        "word": "$1{,}75$",
+        "translation": "Note 84, moyenne 70, écart-type 8. Que vaut le ציון תקן ?",
+        "note": "Score Z : $\\dfrac{84 - 70}{8} = 1{,}75$ · 14 est l'écart en points, sans diviser par l'écart-type · 0,22 divise par la variance, 64 · le signe moins vient d'une soustraction inversée",
+        "distractors": [
+          "$-1{,}75$",
+          "$14$",
+          "$0{,}22$"
+        ],
         "he": {
-          "translation": "הוספת קבוע ($Y = X + a$) · הכפלה בקבוע חיובי ($Y = bX$ עם $b > 0$) אינן משנות את ציוני ה-$Z$",
-          "note": "בהכפלה בקבוע שלילי ($b < 0$) ציוני התקן מחליפים סימן ($Z_Y = -Z_X$)"
+          "word": "$1.75$",
+          "translation": "ציון 84 במבחן שבו הממוצע 70 וסטיית התקן 8. מהו ציון התקן?",
+          "note": "מחשבים $\\dfrac{84 - 70}{8} = 1.75$ · 14 הוא המרחק בנקודות בלי לחלק בסטיית התקן · 0.22 מתקבל מחלוקה בשונות שהיא 64 · סימן המינוס בא מחיסור הפוך",
+          "distractors": [
+            "$-1.75$",
+            "$14$",
+            "$0.22$"
+          ]
+        }
+      },
+      {
+        "word": "1,5 écart-type sous la moyenne",
+        "translation": "$Z = -1{,}5$ : où est la valeur ?",
+        "note": "Score Z : le signe moins dit « sous la moyenne », 1,5 dit la distance en écarts-types · ce ne sont pas des points : avec un écart-type de 10, cela fait 15 points · on part de la moyenne, pas de la médiane",
+        "distractors": [
+          "1,5 point sous la moyenne",
+          "1,5 écart-type au-dessus de la moyenne",
+          "1,5 écart-type sous la médiane"
+        ],
+        "he": {
+          "word": "1.5 סטיות תקן מתחת לממוצע",
+          "translation": "$Z = -1.5$: היכן נמצא הערך?",
+          "note": "סימן המינוס אומר שהערך מתחת לממוצע ו-1.5 הוא המרחק בסטיות תקן · אלה לא נקודות: כשסטיית התקן היא 10 מדובר ב-15 נקודות · מודדים מהממוצע ולא מהחציון",
+          "distractors": [
+            "1.5 נקודות מתחת לממוצע",
+            "1.5 סטיות תקן מעל הממוצע",
+            "1.5 סטיות תקן מתחת לחציון"
+          ]
+        }
+      },
+      {
+        "word": "50",
+        "translation": "Moyenne 60, écart-type 5, $Z = -2$. Quelle est la note ?",
+        "note": "On part de la moyenne et on descend de deux écarts-types : $60 - 2 \\cdot 5 = 50$ · 70 oublie le signe moins · 58 enlève 2 points au lieu de 2 écarts-types · 55 n'en enlève qu'un",
+        "distractors": [
+          "70",
+          "58",
+          "55"
+        ],
+        "he": {
+          "translation": "ממוצע הציונים הוא 60 וסטיית התקן היא 5. מהו הציון שעבורו $Z = -2$?",
+          "note": "מתחילים מהממוצע ויורדים שתי סטיות תקן: $60 - 2 \\cdot 5 = 50$ · 70 מתעלם מסימן המינוס · 58 מוריד 2 נקודות במקום 2 סטיות תקן · 55 מוריד סטיית תקן אחת בלבד"
+        }
+      },
+      {
+        "word": "En droit : Z = 1,6 contre 0,5",
+        "translation": "Maths : 75 (moyenne 70, écart-type 10). Droit : 68 (moyenne 60, écart-type 5). Où est-on le mieux placé dans son groupe ?",
+        "note": "On compare les scores Z, pas les notes · droit : $\\dfrac{68 - 60}{5} = 1{,}6$ · maths : $\\dfrac{75 - 70}{10} = 0{,}5$ · 75 dépasse 68 en points, mais pas par rapport au groupe",
+        "distractors": [
+          "En maths : Z = 1,6 contre 0,5",
+          "En maths : 75 contre 68 points",
+          "Égalité : au-dessus de la moyenne deux fois"
+        ],
+        "he": {
+          "word": "במשפטים: ציון תקן 1.6 לעומת 0.5",
+          "translation": "במתמטיקה: ציון 75 (ממוצע 70 וסטיית תקן 10). במשפטים: ציון 68 (ממוצע 60 וסטיית תקן 5). באיזה מקצוע המיקום היחסי בקבוצה טוב יותר?",
+          "note": "משווים ציוני תקן ולא ציונים · במשפטים: $\\dfrac{68 - 60}{5} = 1.6$ · במתמטיקה: $\\dfrac{75 - 70}{10} = 0.5$ · 75 גדול מ-68 בנקודות אבל לא ביחס לקבוצה",
+          "distractors": [
+            "במתמטיקה: ציון תקן 1.6 לעומת 0.5",
+            "במתמטיקה: 75 נקודות לעומת 68",
+            "שוויון: פעמיים מעל הממוצע"
+          ]
+        }
+      },
+      {
+        "word": "$-2{,}1$",
+        "translation": "Quatre résultats : $Z = 1{,}2$ ; $-2{,}1$ ; $0{,}4$ ; $1{,}9$. Lequel est le plus exceptionnel ?",
+        "note": "Score Z : c'est la distance à la moyenne qui compte, pas le signe · 2,1 écarts-types est la plus grande des quatre distances · 1,9 est la plus grande valeur, mais elle est plus proche de la moyenne",
+        "distractors": [
+          "$1{,}9$",
+          "$1{,}2$",
+          "$0{,}4$"
+        ],
+        "he": {
+          "word": "$-2.1$",
+          "translation": "נתונות ארבע תוצאות: $Z = 1.2$ · $-2.1$ · $0.4$ · $1.9$. איזו מהן החריגה ביותר?",
+          "note": "מה שקובע הוא המרחק מהממוצע ולא הסימן · 2.1 סטיות תקן הן המרחק הגדול מבין הארבעה · 1.9 הוא הערך הגדול ביותר אבל הוא קרוב יותר לממוצע",
+          "distractors": [
+            "$1.9$",
+            "$1.2$",
+            "$0.4$"
+          ]
+        }
+      },
+      {
+        "word": "0",
+        "translation": "Distribution symétrique : que vaut le $Z$ de la médiane ?",
+        "note": "Symétrique : la médiane est égale à la moyenne, donc l'écart est nul et le score Z vaut 0 · 50 est le % de valeurs sous la médiane, pas un score Z · 0,5 est la même part, écrite autrement",
+        "distractors": [
+          "1",
+          "0,5",
+          "50"
+        ],
+        "he": {
+          "word": "0",
+          "translation": "מהו ציון התקן $Z$ של החציון בהתפלגות סימטרית?",
+          "note": "בהתפלגות סימטרית החציון שווה לממוצע ולכן המרחק הוא 0 וגם ציון התקן הוא 0 · 50 הוא אחוז הערכים שמתחת לחציון ולא ציון תקן · 0.5 הוא אותו חלק בכתיבה אחרת",
+          "distractors": [
+            "1",
+            "0.5",
+            "50"
+          ]
+        }
+      },
+      {
+        "word": "On ne peut pas savoir sans les écarts-types",
+        "translation": "Deux examens, même moyenne, écarts-types inconnus. $Z = 2$ au premier, $Z = 1$ au second. La plus grande note ?",
+        "note": "La note vaut $\\bar{X} + Z \\cdot \\sigma$ · avec 60 de moyenne : $60 + 2 \\cdot 5 = 70$, mais $60 + 1 \\cdot 15 = 75$ · un Z plus grand dit une meilleure place dans le groupe, pas plus de points",
+        "distractors": [
+          "Celle du premier, car son Z est plus grand",
+          "Celle du second, car son Z est plus petit",
+          "Les deux sont égales, car la moyenne est la même"
+        ],
+        "he": {
+          "word": "אי אפשר לדעת בלי סטיות התקן",
+          "translation": "בשני מבחנים הממוצע זהה וסטיות התקן אינן ידועות. במבחן הראשון $Z = 2$ ובמבחן השני $Z = 1$. באיזה מבחן הציון גבוה יותר?",
+          "note": "הציון שווה $\\bar{X} + Z \\cdot \\sigma$ · כשהממוצע הוא 60: $60 + 2 \\cdot 5 = 70$ אבל $60 + 1 \\cdot 15 = 75$ · ציון תקן גבוה יותר מעיד על מיקום טוב יותר בקבוצה ולא על יותר נקודות",
+          "distractors": [
+            "בראשון כי ציון התקן שלו גבוה יותר",
+            "בשני כי ציון התקן שלו נמוך יותר",
+            "הציונים שווים כי הממוצע זהה"
+          ]
+        }
+      },
+      {
+        "word": "2",
+        "translation": "Absences de 80 élèves. 0 : 30 élèves ; 1 : 24 ; 2 : 16 ; 3 : 10. Que vaut $Q_3$ ?",
+        "note": "Rang cherché : $\\dfrac{3}{4} \\cdot 80 = 60$ · effectifs cumulés : 30, 54, 70, 80 · le rang 60 tombe sur 2 absences · 60 est le rang, pas la valeur · 16 est l'effectif de la valeur 2 · 1 est la médiane",
+        "distractors": [
+          "60",
+          "16",
+          "1"
+        ],
+        "he": {
+          "translation": "היעדרויות של 80 תלמידים: 30 תלמידים לא נעדרו · 24 נעדרו פעם אחת · 16 נעדרו פעמיים · 10 נעדרו 3 פעמים. מהו $Q_3$ של מספר ההיעדרויות?",
+          "note": "המיקום המבוקש: $\\dfrac{3}{4} \\cdot 80 = 60$ · שכיחות מצטברת: 30, 54, 70, 80 · המיקום 60 נופל על 2 היעדרויות · 60 הוא המיקום ולא הערך · 16 היא השכיחות של הערך 2 · 1 הוא החציון"
         }
       }
     ]
@@ -13946,6 +15025,7 @@
     "exam": null,
     "section": "vocabulary",
     "course": "Statistiques",
+    "termFirst": true,
     "he": {
       "title": "סטטיסטיקה — מדדי פיזור",
       "course": "סטטיסטיקה תיאורית",
@@ -13958,7 +15038,8 @@
         "note": "Étendue (Range)",
         "he": {
           "note": ""
-        }
+        },
+        "retired": true
       },
       {
         "word": "תחום בין רבעוני",
@@ -13966,63 +15047,135 @@
         "note": "Écart interquartile",
         "he": {
           "note": ""
+        },
+        "retired": true
+      },
+      {
+        "word": "$\\dfrac{\\sum f (X-\\bar{X})^2}{n}$",
+        "translation": "Formule du cours : שונות, avec les fréquences f",
+        "note": "Variance : la moyenne des carrés des écarts · ce cours divise par n, jamais par n - 1 · sans le carré, la somme vaut 0 · la racine donne l'écart-type · le formulaire écrit $S^2$ pour $\\sigma^2$ et $S$ pour $\\sigma$",
+        "distractors": [
+          "$\\dfrac{\\sum f (X-\\bar{X})^2}{n-1}$",
+          "$\\dfrac{\\sum f (X-\\bar{X})}{n}$",
+          "$\\sqrt{\\dfrac{\\sum f (X-\\bar{X})^2}{n}}$"
+        ],
+        "he": {
+          "translation": "מהי הנוסחה של הקורס לשונות בטבלת שכיחויות עם שכיחויות f?",
+          "note": "ממוצע ריבועי הסטיות מהממוצע · בקורס מחלקים תמיד במספר התצפיות n · בלי הריבוע הסכום הוא תמיד 0 · עם השורש זו סטיית התקן · בדף הנוסחאות כתוב $S^2$ במקום $\\sigma^2$ ו-$S$ במקום $\\sigma$"
         }
       },
       {
-        "word": "שונות",
-        "translation": "Variance : moyenne des carrés des écarts à la moyenne",
-        "note": "$s^2$ / $\\sigma^2$ / $Var(X)$",
+        "word": "2",
+        "translation": "Valeurs : 2 (2 fois), 4 (4 fois), 6 (2 fois). Que vaut la variance, avec la formule du cours ?",
+        "note": "Moyenne 4, puis $\\dfrac{2 \\cdot 4 + 4 \\cdot 0 + 2 \\cdot 4}{8} = 2$ · 1,41 est la racine, donc l'écart-type · 2,67 oublie les fréquences et divise par 3 · 2,29 divise par 7, soit n - 1",
+        "distractors": [
+          "1,41",
+          "2,67",
+          "2,29"
+        ],
         "he": {
-          "translation": "מדד פיזור המוגדר כממוצע הסטיות הריבועיות של התצפיות מהממוצע (המרחק של כל תצפית מהממוצע בריבוע)",
-          "note": "מסומנת $s^2$, $\\sigma^2$ או $Var(X)$ · אינה מושפעת מהוספת קבוע לכל התצפיות"
+          "word": "2",
+          "translation": "הערך 2 מופיע פעמיים, הערך 4 מופיע 4 פעמים והערך 6 מופיע פעמיים. מהי השונות לפי הנוסחה של הקורס?",
+          "note": "הממוצע הוא 4 ומכאן $\\dfrac{2 \\cdot 4 + 4 \\cdot 0 + 2 \\cdot 4}{8} = 2$ · 1.41 הוא השורש, כלומר סטיית התקן · 2.67 מתעלם מהשכיחויות ומחלק ב-3 · 2.29 מחלק ב-7 במקום ב-8",
+          "distractors": [
+            "1.41",
+            "2.67",
+            "2.29"
+          ]
         }
       },
       {
-        "word": "שונות של משתנה בדיד",
-        "translation": "$s^2 = \\dfrac{\\sum (X_i - \\bar{X})^2 f_i}{n} = \\dfrac{\\sum X_i^2 f_i}{n} - \\bar{X}^2$",
-        "note": "Variance d'une variable discrète",
+        "word": "5",
+        "translation": "Notes. 0-10 : 5 élèves ; 10-20 : 30 ; 20-30 : 5. Que vaut l'écart-type ?",
+        "note": "Centres 5, 15 et 25, moyenne 15 · variance $\\dfrac{5 \\cdot 100 + 5 \\cdot 100}{40} = 25$, et la racine donne 5 · 25 est la variance : n'oublie pas la racine · 8,16 ignore les fréquences · 10 est la largeur d'une classe",
+        "distractors": [
+          "25",
+          "8,16",
+          "10"
+        ],
         "he": {
-          "note": ""
+          "word": "5",
+          "translation": "ציונים: בקבוצה 0-10 יש 5 תלמידים, בקבוצה 10-20 יש 30 ובקבוצה 20-30 יש 5. מהי סטיית התקן?",
+          "note": "אמצעי הקבוצות הם 5, 15, 25 והממוצע 15 · השונות היא $\\dfrac{5 \\cdot 100 + 5 \\cdot 100}{40} = 25$ והשורש שלה 5 · 25 הוא השונות: אל תשכחו להוציא שורש · 8.16 מתעלם מהשכיחויות · 10 הוא רוחב הקבוצה",
+          "distractors": [
+            "25",
+            "8.16",
+            "10"
+          ]
         }
       },
       {
-        "word": "שונות במחלקות",
-        "translation": "$s^2 = \\dfrac{\\sum (c_j - \\bar{X})^2 f_j}{n} = \\dfrac{\\sum c_j^2 f_j}{n} - \\bar{X}^2$",
-        "note": "Variance en classes · $c_j$ : centre de la classe $j$",
+        "word": "50",
+        "translation": "La variance des salaires vaut 2 500. Que vaut l'écart-type ?",
+        "note": "Écart-type (סטיית תקן) = racine carrée de la variance : $\\sqrt{2500} = 50$ · 1 250 prend la moitié au lieu de la racine · σ, l'écart-type, n'est pas Σ, le signe de la somme",
+        "distractors": [
+          "1 250",
+          "25",
+          "2 500"
+        ],
         "he": {
-          "note": "$c_j$: מרכז המחלקה $j$"
+          "word": "50",
+          "translation": "השונות של המשכורות היא 2,500. מהי סטיית התקן?",
+          "note": "סטיית התקן היא השורש הריבועי של השונות: $\\sqrt{2500} = 50$ · 1,250 הוא חצי ולא שורש · שימו לב: האות σ מסמנת סטיית תקן והאות Σ מסמנת סכום",
+          "distractors": [
+            "1,250",
+            "25",
+            "2,500"
+          ]
         }
       },
       {
-        "word": "סטיית תקן",
-        "translation": "$s = \\sqrt{s^2}$",
-        "note": "Écart-type · $s$ / $\\sigma$ / $sd$",
+        "word": "25 %",
+        "translation": "Moyenne 40, écart-type 10. Que vaut le מקדם ההשתנות ?",
+        "note": "Coefficient de variation : $c.v = \\dfrac{\\sigma}{\\bar{X}} \\cdot 100 = \\dfrac{10}{40} \\cdot 100 = 25$ % · 400 % inverse la fraction · plus il est grand, plus la série est dispersée, donc moins elle est homogène",
+        "distractors": [
+          "400 %",
+          "4 %",
+          "10 %"
+        ],
         "he": {
-          "note": "מסומנת $s$, $\\sigma$ או $sd$"
+          "word": "25%",
+          "translation": "הממוצע הוא 40 וסטיית התקן היא 10. מהו מקדם ההשתנות?",
+          "note": "מחשבים $c.v = \\dfrac{\\sigma}{\\bar{X}} \\cdot 100 = \\dfrac{10}{40} \\cdot 100 = 25$ אחוזים · 400% מתקבל כשהופכים את השבר · ככל שהמקדם גדול יותר הסדרה מפוזרת יותר, כלומר פחות הומוגנית",
+          "distractors": [
+            "400%",
+            "4%",
+            "10%"
+          ]
         }
       },
       {
-        "word": "מקדם ההשתנות",
-        "translation": "$CV = \\dfrac{S}{\\bar{X}} \\cdot 100$",
-        "note": "Coefficient de variation : mesure le niveau d'homogénéité d'une distribution · מדד להומוגניות · $CV$ / c.v",
+        "word": "36",
+        "translation": "La variance vaut 4. On multiplie toutes les valeurs par 3. Nouvelle variance ?",
+        "note": "Quand on multiplie par b, la variance est multipliée par b² : $3^2 \\cdot 4 = 36$ · 12 oublie le carré : c'est l'écart-type qui est multiplié par 3, de 2 à 6 · 4 serait juste si on ajoutait 3 à chaque valeur",
+        "distractors": [
+          "12",
+          "4",
+          "7"
+        ],
         "he": {
-          "note": "מודד את רמת ההומוגניות של ההתפלגות · מסומן $CV$ או c.v"
+          "translation": "השונות היא 4. מכפילים את כל הערכים ב-3. מהי השונות החדשה?",
+          "note": "כשמכפילים את הערכים בקבוע השונות מוכפלת בריבוע שלו: $3^2 \\cdot 4 = 36$ · 12 שוכח את הריבוע: סטיית התקן היא שמוכפלת ב-3, מ-2 ל-6 · 4 היה נכון אם היו מוסיפים 3 לכל ערך"
         }
       },
       {
-        "word": "שונות בטרנספורמציה לינארית",
-        "translation": "$Var(a + bX) = b^2 \\cdot Var(X)$",
-        "note": "Variance après transformation linéaire · Ajouter ou retirer une constante $a$ ne change rien ; seule la multiplication par $b$ compte",
+        "word": "36",
+        "translation": "L'écart-type vaut 40. Chaque valeur baisse de 10 %, puis on ajoute 30. Nouvel écart-type ?",
+        "note": "Baisser de 10 %, c'est multiplier par 0,9 : $0{,}9 \\cdot 40 = 36$ · ajouter 30 déplace toutes les valeurs sans changer les écarts · 66 ajoute 30 à tort · 32,4 met 0,9 au carré, ce qui ne vaut que pour la variance",
+        "distractors": [
+          "66",
+          "32,4",
+          "70"
+        ],
         "he": {
-          "note": "הוספה או החסרה של קבוע $a$ אינה משנה דבר · רק ההכפלה ב-$b$ משפיעה"
-        }
-      },
-      {
-        "word": "סטיית תקן בטרנספורמציה לינארית",
-        "translation": "$sd(a + bX) = \\lvert b \\rvert \\cdot sd(X)$",
-        "note": "Écart-type après transformation linéaire · Ajouter ou retirer une constante $a$ ne change rien ; seule la multiplication par $b$ compte",
-        "he": {
-          "note": "הוספה או החסרה של קבוע $a$ אינה משנה דבר · רק ההכפלה ב-$b$ משפיעה"
+          "word": "36",
+          "translation": "סטיית התקן היא 40. כל ערך יורד ב-10% ואחר כך מוסיפים לו 30. מהי סטיית התקן החדשה?",
+          "note": "ירידה ב-10% היא הכפלה ב-0.9 ולכן $0.9 \\cdot 40 = 36$ · הוספת 30 מזיזה את כל הערכים ולא משנה את הפיזור · 66 מוסיף 30 בטעות · 32.4 מעלה את 0.9 בריבוע וזה נכון רק לשונות",
+          "distractors": [
+            "66",
+            "32.4",
+            "70"
+          ]
         }
       },
       {
@@ -14031,7 +15184,8 @@
         "note": "Formule développée de la variance",
         "he": {
           "note": ""
-        }
+        },
+        "retired": true
       },
       {
         "word": "סטייה ממוצעת",
@@ -14039,15 +15193,497 @@
         "note": "Écart moyen absolu",
         "he": {
           "note": ""
+        },
+        "retired": true
+      },
+      {
+        "word": "toutes les valeurs sont égales entre elles",
+        "translation": "Un écart-type égal à 0 veut dire que…",
+        "note": "Une somme de carrés vaut 0 seulement si chaque écart vaut 0 : chaque valeur est égale à la moyenne, aucune ne la dépasse · la valeur commune n'est pas forcément 0 : pour 5, 5 et 5, la moyenne est 5 et $\\sigma = 0$",
+        "distractors": [
+          "la moyenne est égale à 0",
+          "toutes les valeurs sont égales à 0",
+          "la moitié des valeurs dépasse la moyenne"
+        ],
+        "he": {
+          "word": "כל הערכים שווים זה לזה",
+          "translation": "מה נובע מכך שסטיית התקן שווה ל-0?",
+          "note": "סכום של ריבועים הוא 0 רק אם כל סטייה היא 0 ולכן כל ערך שווה לממוצע ואף ערך לא גדול ממנו · הערך המשותף לא חייב להיות 0: בסדרה 5, 5, 5 הממוצע הוא 5 ובכל זאת $\\sigma = 0$",
+          "distractors": [
+            "הממוצע שווה ל-0",
+            "כל הערכים שווים ל-0",
+            "מחצית הערכים גדולים מהממוצע"
+          ]
         }
       },
       {
-        "word": "תכונות השונות וסטיית התקן",
-        "translation": "$S^2 \\ge 0$, et $S^2 = 0$ ssi toutes les observations sont égales ; sensible aux valeurs extrêmes (poids quadratique) ; l'écart-type est dans les unités d'origine alors que la variance est dans les unités au carré",
-        "note": "Propriétés de la variance et de l'écart-type · Erreur à éviter : croire que l'écart-type d'un échantillon réuni est toujours entre $S_1$ et $S_2$ : ce n'est pas garanti quand $\\bar{X}_1 \\ne \\bar{X}_2$",
+        "word": "Sans carré, leur somme est toujours 0",
+        "translation": "Pourquoi met-on au carré les écarts à la moyenne ?",
+        "note": "Les écarts positifs et négatifs s'annulent toujours : $\\sum (X-\\bar{X}) = 0$ · le carré change l'unité, d'où la racine à la fin pour l'écart-type · et il fait peser davantage les valeurs extrêmes, pas moins",
+        "distractors": [
+          "Sans carré, leur somme dépend de n",
+          "Avec le carré, on garde l'unité de la variable",
+          "Avec le carré, les extrêmes pèsent moins"
+        ],
         "he": {
-          "translation": "$S^2 \\ge 0$ ו-$S^2 = 0$ אם ורק אם כל התצפיות שוות · רגישות לערכים קיצוניים · סטיית התקן ביחידות המקור והשונות ביחידות בריבוע",
-          "note": "בהכפלה בקבוע השונות מוכפלת בריבוע הקבוע וסטיית התקן בערכו המוחלט · טעות שיש להימנע ממנה: לחשוב שסטיית התקן של מדגם מאוחד נמצאת תמיד בין $S_1$ ל-$S_2$ — הדבר אינו מובטח כאשר $\\bar{X}_1 \\ne \\bar{X}_2$"
+          "word": "בלי הריבוע הסכום שלהן תמיד 0",
+          "translation": "למה מעלים בריבוע את הסטיות מהממוצע?",
+          "note": "הסטיות החיוביות והשליליות תמיד מתקזזות: $\\sum (X-\\bar{X}) = 0$ · הריבוע משנה את יחידות המידה ולכן מוציאים שורש בסוף ומקבלים סטיית תקן · הוא נותן לערכים קיצוניים משקל גדול יותר ולא קטן יותר",
+          "distractors": [
+            "בלי הריבוע הסכום שלהן תלוי ב-n",
+            "עם הריבוע נשמרות יחידות המידה של המשתנה",
+            "עם הריבוע הערכים הקיצוניים משפיעים פחות"
+          ]
+        }
+      },
+      {
+        "word": "B, puis C, puis A",
+        "translation": "Même moyenne, 20. A : 5 ; 20 ; 35. B : 18 ; 20 ; 22. C : 15 ; 20 ; 25. De la moins à la plus dispersée ?",
+        "note": "Regarde l'écart maximal à 20 : B s'éloigne de 2, C de 5 et A de 15 · la même moyenne ne dit rien de la dispersion, donc « à égalité » est faux · A, puis C, puis B est l'ordre inverse, de la plus à la moins dispersée",
+        "distractors": [
+          "A, puis C, puis B",
+          "C, puis B, puis A",
+          "Les trois à égalité"
+        ],
+        "he": {
+          "word": "B ואז C ואז A",
+          "translation": "לשלוש סדרות ממוצע 20. סדרה A היא 5, 20, 35. סדרה B היא 18, 20, 22. סדרה C היא 15, 20, 25. מהו הסדר לפי פיזור, מהקטן לגדול?",
+          "note": "בודקים את המרחק הגדול ביותר מ-20: בסדרה B הוא 2, בסדרה C הוא 5 ובסדרה A הוא 15 · ממוצע זהה לא אומר דבר על הפיזור · הסדר A ואז C ואז B הוא הפוך: מהפיזור הגדול לקטן",
+          "distractors": [
+            "A ואז C ואז B",
+            "C ואז B ואז A",
+            "לשלוש הסדרות אותו פיזור"
+          ]
+        }
+      },
+      {
+        "word": "A : 10 % contre 15 %",
+        "translation": "Classe A : moyenne 80, écart-type 8. Classe B : moyenne 40, écart-type 6. Laquelle est la plus homogène ?",
+        "note": "Moyennes différentes : compare les c.v, pas les σ · $\\dfrac{8}{80} = 10$ % pour A et $\\dfrac{6}{40} = 15$ % pour B · le plus petit c.v est le plus homogène · B a l'écart-type le plus petit, mais une moyenne plus basse",
+        "distractors": [
+          "B : 10 % contre 15 %",
+          "B : écart-type 6 contre 8",
+          "A : moyenne 80 contre 40"
+        ],
+        "he": {
+          "word": "כיתה A עם 10% לעומת 15%",
+          "translation": "בכיתה A הממוצע 80 וסטיית התקן 8. בכיתה B הממוצע 40 וסטיית התקן 6. איזו כיתה הומוגנית יותר?",
+          "note": "הממוצעים שונים ולכן משווים מקדמי השתנות ולא סטיות תקן · $\\dfrac{8}{80} = 10$ אחוזים מול $\\dfrac{6}{40} = 15$ אחוזים · המקדם הקטן הוא של הכיתה ההומוגנית יותר · המלכודת: בכיתה B סטיית התקן קטנה יותר אבל גם הממוצע נמוך",
+          "distractors": [
+            "כיתה B עם 10% לעומת 15%",
+            "כיתה B עם סטיית תקן 6 לעומת 8",
+            "כיתה A עם ממוצע 80 לעומת 40"
+          ]
+        }
+      },
+      {
+        "word": "Non : le c.v ne change pas",
+        "translation": "Tous les loyers d'une rue doublent. Sont-ils devenus plus homogènes ?",
+        "note": "La moyenne et l'écart-type sont tous les deux multipliés par 2, donc leur rapport, le c.v, reste le même · l'écart-type, lui, a doublé : il ne reste stable que si on ajoute la même somme à tous les loyers",
+        "distractors": [
+          "Oui : le c.v baisse",
+          "Non : le c.v double",
+          "Oui : l'écart-type ne change pas"
+        ],
+        "he": {
+          "word": "לא: מקדם ההשתנות לא משתנה",
+          "translation": "ברחוב אחד כל דמי השכירות גדלו פי 2. האם הם נעשו הומוגניים יותר?",
+          "note": "גם הממוצע וגם סטיית התקן גדלים פי 2 ולכן היחס ביניהם, מקדם ההשתנות, לא משתנה · סטיית התקן עצמה גדלה פי 2: היא נשארת קבועה רק כשמוסיפים אותו סכום לכל דמי השכירות",
+          "distractors": [
+            "כן: מקדם ההשתנות יורד",
+            "לא: מקדם ההשתנות גדל פי 2",
+            "כן: סטיית התקן לא משתנה"
+          ]
+        }
+      },
+      {
+        "word": "passe de 10 % à 8 %",
+        "translation": "Moyenne 200, écart-type 20. On ajoute 50 à chaque valeur. Le c.v…",
+        "note": "Ajouter 50 ne change pas l'écart-type, mais la moyenne monte à 250 : $\\dfrac{20}{250} = 8$ % · 28 % ajoute aussi 50 à l'écart-type · le c.v baisse, donc la série devient plus homogène",
+        "distractors": [
+          "reste à 10 %",
+          "passe de 10 % à 28 %",
+          "passe de 10 % à 12,5 %"
+        ],
+        "he": {
+          "word": "עובר מ-10% ל-8%",
+          "translation": "הממוצע הוא 200 וסטיית התקן היא 20. מוסיפים 50 לכל ערך. מה קורה למקדם ההשתנות?",
+          "note": "הוספת 50 לא משנה את סטיית התקן אבל הממוצע עולה ל-250 ולכן $\\dfrac{20}{250} = 8$ אחוזים · 28% מתקבל כשמוסיפים 50 גם לסטיית התקן · המקדם יורד ולכן הסדרה הומוגנית יותר",
+          "distractors": [
+            "נשאר 10%",
+            "עובר מ-10% ל-28%",
+            "עובר מ-10% ל-12.5%"
+          ]
+        }
+      },
+      {
+        "word": "entre 44 et 56",
+        "translation": "Moyenne 50, écart-type 6. « À un écart-type de la moyenne au plus », c'est…",
+        "note": "Un écart-type de chaque côté de la moyenne : $50 - 6 = 44$ et $50 + 6 = 56$ · 47 à 53 partage l'écart-type en deux · 50 à 56 oublie le côté sous la moyenne · 38 à 62 va à deux écarts-types",
+        "distractors": [
+          "entre 47 et 53",
+          "entre 50 et 56",
+          "entre 38 et 62"
+        ],
+        "he": {
+          "word": "בין 44 ל-56",
+          "translation": "הממוצע הוא 50 וסטיית התקן היא 6. אילו ערכים נמצאים במרחק של סטיית תקן אחת לכל היותר מהממוצע?",
+          "note": "סטיית תקן אחת לכל צד של הממוצע: $50 - 6 = 44$ וגם $50 + 6 = 56$ · בין 47 ל-53 זו רק חצי סטיית תקן לכל צד · בין 50 ל-56 חסר הצד שמתחת לממוצע · בין 38 ל-62 אלה שתי סטיות תקן",
+          "distractors": [
+            "בין 47 ל-53",
+            "בין 50 ל-56",
+            "בין 38 ל-62"
+          ]
+        }
+      },
+      {
+        "word": "80 %",
+        "translation": "Valeurs : 1 (10 fois), 2 (20), 3 (40), 4 (20), 5 (10). Écart-type 1,1. Quelle part est à un écart-type au plus de la moyenne ?",
+        "note": "Moyenne 3, donc de 1,9 à 4,1 : on garde les valeurs 2, 3 et 4, soit $\\dfrac{20 + 40 + 20}{100} = 80$ % · 68 % est la règle d'une cloche parfaite, absente de ce cours : compte dans le tableau · 40 % ne garde que la valeur 3",
+        "distractors": [
+          "68 %",
+          "40 %",
+          "100 %"
+        ],
+        "he": {
+          "word": "80%",
+          "translation": "הערכים 1, 2, 3, 4, 5 מופיעים 10, 20, 40, 20, 10 פעמים בהתאמה. סטיית התקן היא 1.1. איזה אחוז מהתצפיות נמצא במרחק של סטיית תקן אחת לכל היותר מהממוצע?",
+          "note": "הממוצע הוא 3 ולכן הטווח הוא בין 1.9 ל-4.1: הערכים 2, 3, 4 בפנים, כלומר $\\dfrac{20 + 40 + 20}{100} = 80$ אחוזים · 68% הוא כלל להתפלגות פעמונית מושלמת ואינו בקורס: סופרים בטבלה · 40% כולל רק את הערך 3",
+          "distractors": [
+            "68%",
+            "40%",
+            "100%"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "perso-stats-changements",
+    "title": "Stats — Et si les données changent ?",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Statistiques",
+    "termFirst": true,
+    "he": {
+      "title": "סטטיסטיקה — מה קורה כשהנתונים משתנים",
+      "course": "סטטיסטיקה תיאורית",
+      "language": "עברית / עברית"
+    },
+    "terms": [
+      {
+        "word": "60 : deux valeurs de chaque côté",
+        "translation": "23 valeurs, médiane 60. On ajoute 12, 48, 61 et 95. Nouvelle médiane ?",
+        "note": "Deux ajouts sous 60, deux au-dessus : 60 reste au milieu · seul le côté compte, pas la taille : 12 pèse autant que 48 · la moyenne des ajouts, 54, joue sur la moyenne, pas sur la médiane",
+        "distractors": [
+          "54 : la moyenne des quatre ajouts",
+          "57 : le milieu entre 54 et 60",
+          "Moins de 60 : un ajout est très petit"
+        ],
+        "he": {
+          "word": "60: שני ערכים מכל צד",
+          "translation": "החציון של 23 ערכים הוא 60. מוסיפים את הערכים 12, 48, 61 ו-95. מהו החציון החדש?",
+          "note": "שני ערכים נוספו מתחת ל-60 ושניים מעליו ולכן 60 נשאר באמצע · קובע רק הצד ולא הגודל: 12 משפיע בדיוק כמו 48 · הממוצע של הערכים שנוספו הוא 54 והוא משפיע על הממוצע ולא על החציון",
+          "distractors": [
+            "54: הממוצע של ארבעת הערכים שנוספו",
+            "57: האמצע בין 54 ל-60",
+            "פחות מ-60: אחד הערכים שנוספו קטן מאוד"
+          ]
+        }
+      },
+      {
+        "word": "24 ou plus, sans pouvoir la calculer",
+        "translation": "41 valeurs, médiane 24. On ajoute quatre valeurs plus grandes que 24. Nouvelle médiane ?",
+        "note": "Avec 45 valeurs, le rang du milieu passe de 21 à 23 : la médiane avance de deux rangs · les valeurs suivantes sont inconnues et peuvent aussi valoir 24 · 28 confond le rang et la valeur",
+        "distractors": [
+          "24 exactement : elle ne bouge pas",
+          "24 ou moins, sans pouvoir la calculer",
+          "28 : quatre rangs plus loin"
+        ],
+        "he": {
+          "word": "24 או יותר אבל אי אפשר לחשב אותו",
+          "translation": "החציון של 41 ערכים הוא 24. מוסיפים ארבעה ערכים גדולים מ-24. מהו החציון החדש?",
+          "note": "כשיש 45 ערכים המיקום האמצעי עובר מ-21 ל-23 והחציון מתקדם שני מקומות · הערכים הבאים אינם ידועים וייתכן שגם הם שווים 24 · 28 הוא בלבול בין מיקום לערך",
+          "distractors": [
+            "בדיוק 24: הוא לא זז",
+            "24 או פחות אבל אי אפשר לחשב אותו",
+            "28: ארבעה מקומות הלאה"
+          ]
+        }
+      },
+      {
+        "word": "72",
+        "translation": "20 élèves ont 70 de moyenne. Arrivent 5 élèves qui ont 80 de moyenne. Nouvelle moyenne ?",
+        "note": "Somme totale divisée par effectif total : $\\dfrac{20 \\cdot 70 + 5 \\cdot 80}{25} = 72$ · 75 fait la moyenne de 70 et 80 sans tenir compte des effectifs · 78 échange les deux effectifs",
+        "distractors": [
+          "75",
+          "78",
+          "70"
+        ],
+        "he": {
+          "translation": "הממוצע של 20 תלמידים הוא 70. מצטרפים 5 תלמידים שהממוצע שלהם 80. מהו הממוצע החדש?",
+          "note": "הסכום הכולל חלקי מספר התלמידים הכולל: $\\dfrac{20 \\cdot 70 + 5 \\cdot 80}{25} = 72$ · 75 הוא הממוצע של 70 ו-80 בלי להתחשב בגודל הקבוצות · 78 מתקבל כשמחליפים בין גודלי הקבוצות"
+        }
+      },
+      {
+        "word": "Moyenne stable, écart-type en baisse",
+        "translation": "On ajoute des valeurs égales à la moyenne. Que deviennent la moyenne et l'écart-type ?",
+        "note": "Les ajouts ont un écart de 0 : la somme des carrés ne bouge pas, mais on la divise par plus de valeurs, donc l'écart-type baisse (sauf s'il valait déjà 0) · « stable » oublie que l'effectif grandit",
+        "distractors": [
+          "Moyenne stable, écart-type stable",
+          "Moyenne stable, écart-type en hausse",
+          "Moyenne en hausse, écart-type en baisse"
+        ],
+        "he": {
+          "word": "הממוצע לא משתנה וסטיית התקן יורדת",
+          "translation": "מוסיפים ערכים השווים לממוצע. מה קורה לממוצע ולסטיית התקן?",
+          "note": "המרחק של הערכים החדשים מהממוצע הוא 0: סכום הריבועים לא משתנה אבל מחלקים אותו ביותר ערכים ולכן סטיית התקן יורדת (אלא אם היא כבר הייתה 0) · הטעות הנפוצה: לשכוח שמספר הערכים גדל",
+          "distractors": [
+            "הממוצע לא משתנה וסטיית התקן לא משתנה",
+            "הממוצע לא משתנה וסטיית התקן עולה",
+            "הממוצע עולה וסטיית התקן יורדת"
+          ]
+        }
+      },
+      {
+        "word": "4",
+        "translation": "16 valeurs, écart-type 5. On en ajoute 9, toutes égales à la moyenne. Nouvel écart-type ?",
+        "note": "Somme des carrés : $16 \\cdot 5^2 = 400$, inchangée · on divise par 25 valeurs : $\\dfrac{400}{25} = 16$, et la racine donne 4 · 16 est la variance · 3,2 réduit l'écart-type au lieu de la variance",
+        "distractors": [
+          "5",
+          "3,2",
+          "16"
+        ],
+        "he": {
+          "word": "4",
+          "translation": "סטיית התקן של 16 ערכים היא 5. מוסיפים 9 ערכים וכולם שווים לממוצע. מהי סטיית התקן החדשה?",
+          "note": "סכום הריבועים $16 \\cdot 5^2 = 400$ לא משתנה · מחלקים ב-25 ערכים: $\\dfrac{400}{25} = 16$ והשורש הוא 4 · 16 היא השונות · 3.2 מתקבל כשמקטינים את סטיית התקן במקום את השונות",
+          "distractors": [
+            "5",
+            "3.2",
+            "16"
+          ]
+        }
+      },
+      {
+        "word": "monte : il reste les écarts, pour moins d'élèves",
+        "translation": "Cinq élèves qui avaient exactement la moyenne s'en vont. L'écart-type…",
+        "note": "La somme des carrés ne change pas et on la divise par moins d'élèves : l'écart-type monte (sauf si tout le monde avait la moyenne) · leur écart était bien 0, mais ils comptaient dans l'effectif",
+        "distractors": [
+          "baisse : il y a moins d'élèves",
+          "ne change pas : leur écart était 0",
+          "peut monter ou baisser : tout dépend de leur note"
+        ],
+        "he": {
+          "word": "עולה: המרחקים נשארו ויש פחות תלמידים",
+          "translation": "חמישה תלמידים שהציון שלהם שווה בדיוק לממוצע עוזבים את הקבוצה. סטיית התקן…",
+          "note": "סכום הריבועים לא משתנה ומחלקים אותו בפחות תלמידים ולכן סטיית התקן עולה (אלא אם כולם קיבלו את הממוצע) · המרחק שלהם אכן היה 0 אבל הם נספרו במספר התלמידים",
+          "distractors": [
+            "יורדת: יש פחות תלמידים",
+            "לא משתנה: המרחק שלהם היה 0",
+            "יכולה לעלות או לרדת: הכול תלוי בציון שלהם"
+          ]
+        }
+      },
+      {
+        "word": "ne change pas : autant de gens de chaque côté",
+        "translation": "Distribution symétrique : on ajoute 50 à ceux sous la moyenne, on retire 50 à ceux au-dessus. La moyenne…",
+        "note": "Symétrique : autant de gens sous la moyenne qu'au-dessus, donc ajouts et retraits ont le même total · la forme compte : si la distribution est asymétrique, un côté est plus nombreux et la moyenne bouge",
+        "distractors": [
+          "monte : plus de gens sous la moyenne",
+          "baisse : plus de gens au-dessus de la moyenne",
+          "ne change pas : tout s'annule, quelle que soit la forme"
+        ],
+        "he": {
+          "word": "לא משתנה: אותו מספר אנשים בכל צד",
+          "translation": "בהתפלגות סימטרית מוסיפים 50 לכל מי שמתחת לממוצע ומורידים 50 מכל מי שמעליו. הממוצע…",
+          "note": "בהתפלגות סימטרית יש אותו מספר אנשים מתחת לממוצע ומעליו ולכן סך התוספות שווה לסך ההפחתות · הצורה כן חשובה: בהתפלגות א-סימטרית יש יותר אנשים בצד אחד והממוצע זז",
+          "distractors": [
+            "עולה: יש יותר אנשים מתחת לממוצע",
+            "יורד: יש יותר אנשים מעל הממוצע",
+            "לא משתנה: הכול מתקזז בלי קשר לצורת ההתפלגות"
+          ]
+        }
+      },
+      {
+        "word": "monte : plus de gens sous la moyenne",
+        "translation": "Asymétrie positive : on ajoute 50 à ceux sous la moyenne, on retire 50 à ceux au-dessus. La moyenne…",
+        "note": "Asymétrie positive : $Md < \\bar{X}$, donc plus de la moitié des gens sont sous la moyenne · on ajoute 50 plus souvent qu'on ne le retire · ajouts et retraits ne s'annulent que si les deux côtés sont égaux",
+        "distractors": [
+          "baisse : plus de gens au-dessus de la moyenne",
+          "ne change pas : autant de gens de chaque côté",
+          "ne change pas : tout s'annule, quelle que soit la forme"
+        ],
+        "he": {
+          "word": "עולה: יש יותר אנשים מתחת לממוצע",
+          "translation": "בהתפלגות א-סימטרית חיובית מוסיפים 50 לכל מי שמתחת לממוצע ומורידים 50 מכל מי שמעליו. הממוצע…",
+          "note": "בהתפלגות א-סימטרית חיובית $Md < \\bar{X}$ ולכן יותר ממחצית האנשים נמצאים מתחת לממוצע · יש יותר תוספות של 50 מהפחתות של 50 · התוספות וההפחתות מתקזזות רק כששני הצדדים שווים",
+          "distractors": [
+            "יורד: יש יותר אנשים מעל הממוצע",
+            "לא משתנה: אותו מספר אנשים בכל צד",
+            "לא משתנה: הכול מתקזז בלי קשר לצורת ההתפלגות"
+          ]
+        }
+      },
+      {
+        "word": "baisse : plus de gens au-dessus de la moyenne",
+        "translation": "Asymétrie négative : on ajoute 50 à ceux sous la moyenne, on retire 50 à ceux au-dessus. La moyenne…",
+        "note": "Asymétrie négative : $Md > \\bar{X}$, donc plus de la moitié des gens sont au-dessus de la moyenne · on retire 50 plus souvent qu'on ne l'ajoute · c'est l'inverse de l'asymétrie positive, où la moyenne monte",
+        "distractors": [
+          "monte : plus de gens sous la moyenne",
+          "ne change pas : autant de gens de chaque côté",
+          "ne change pas : tout s'annule, quelle que soit la forme"
+        ],
+        "he": {
+          "word": "יורד: יש יותר אנשים מעל הממוצע",
+          "translation": "בהתפלגות א-סימטרית שלילית מוסיפים 50 לכל מי שמתחת לממוצע ומורידים 50 מכל מי שמעליו. הממוצע…",
+          "note": "בהתפלגות א-סימטרית שלילית $Md > \\bar{X}$ ולכן יותר ממחצית האנשים נמצאים מעל הממוצע · יש יותר הפחתות של 50 מתוספות של 50 · זה ההפך מא-סימטרית חיובית שבה הממוצע עולה",
+          "distractors": [
+            "עולה: יש יותר אנשים מתחת לממוצע",
+            "לא משתנה: אותו מספר אנשים בכל צד",
+            "לא משתנה: הכול מתקזז בלי קשר לצורת ההתפלגות"
+          ]
+        }
+      },
+      {
+        "word": "ne change pas, quelle que soit la forme",
+        "translation": "30 valeurs sont sous la médiane, 30 au-dessus. Chaque valeur du bas monte de 5, chaque valeur du haut baisse de 5, et aucune ne franchit la médiane. La moyenne…",
+        "note": "$30 \\cdot 5 - 30 \\cdot 5 = 0$ : la somme ne bouge pas, la moyenne non plus · autour de la médiane, les deux moitiés sont égales par définition · la forme ne compte que si l'on sépare autour de la moyenne",
+        "distractors": [
+          "monte, si l'asymétrie est positive",
+          "baisse, si l'asymétrie est négative",
+          "monte, quelle que soit la forme"
+        ],
+        "he": {
+          "word": "לא משתנה בלי קשר לצורת ההתפלגות",
+          "translation": "30 ערכים נמצאים מתחת לחציון ו-30 מעליו. מוסיפים 5 לכל ערך שמתחתיו ומורידים 5 מכל ערך שמעליו בלי לעבור את החציון. הממוצע…",
+          "note": "$30 \\cdot 5 - 30 \\cdot 5 = 0$ ולכן הסכום לא משתנה וגם הממוצע לא · סביב החציון שני החצאים שווים לפי ההגדרה · הצורה חשובה רק כשמפרידים סביב הממוצע",
+          "distractors": [
+            "עולה אם ההתפלגות א-סימטרית חיובית",
+            "יורד אם ההתפלגות א-סימטרית שלילית",
+            "עולה בלי קשר לצורת ההתפלגות"
+          ]
+        }
+      },
+      {
+        "word": "ne change pas : elle est au rang 41",
+        "translation": "81 valeurs différentes. Les 40 plus grandes montent de 6. La médiane…",
+        "note": "40 valeurs en dessous, 40 au-dessus : la médiane est la 41e · seules les 40 du dessus montent, donc la 41e garde sa valeur · c'est la moyenne qui monte, de $\\dfrac{40 \\cdot 6}{81}$, presque 3",
+        "distractors": [
+          "monte de 6 : la moitié haute monte",
+          "monte de 3 : une seule des deux moitiés monte",
+          "monte, mais on ne sait pas de combien"
+        ],
+        "he": {
+          "word": "לא משתנה: הוא במיקום 41",
+          "translation": "נתונים 81 ערכים שונים זה מזה. 40 הערכים הגדולים ביותר עולים ב-6. החציון…",
+          "note": "יש 40 ערכים מתחתיו ו-40 מעליו ולכן החציון הוא הערך ה-41 · רק 40 הערכים שמעליו עולים ולכן הוא לא משתנה · מי שעולה הוא הממוצע: ב-$\\dfrac{40 \\cdot 6}{81}$ כלומר כמעט 3",
+          "distractors": [
+            "עולה ב-6: החצי העליון עולה",
+            "עולה ב-3: רק אחד משני החצאים עולה",
+            "עולה אבל לא יודעים בכמה"
+          ]
+        }
+      },
+      {
+        "word": "passe de 10 à 5",
+        "translation": "Notes : 60 ; 60 ; 80 ; 80. On ajoute 5 aux deux premières et on retire 5 aux deux autres. L'écart-type…",
+        "note": "La moyenne vaut 70 avant et après · les notes deviennent 65, 65, 75, 75 : chaque écart passe de 10 à 5, l'écart-type aussi · il resterait à 10 si l'on ajoutait le même nombre à toutes les notes",
+        "distractors": [
+          "reste à 10",
+          "passe de 10 à 15",
+          "passe de 10 à 0"
+        ],
+        "he": {
+          "word": "משתנה מ-10 ל-5",
+          "translation": "הציונים הם 60 · 60 · 80 · 80. מוסיפים 5 לשני הראשונים ומורידים 5 משני האחרים. סטיית התקן…",
+          "note": "הממוצע הוא 70 לפני השינוי ואחריו · הציונים החדשים הם 65, 65, 75, 75: כל מרחק מהממוצע יורד מ-10 ל-5 וכך גם סטיית התקן · אילו הוסיפו אותו מספר לכל הציונים היא הייתה נשארת 10",
+          "distractors": [
+            "נשארת 10",
+            "משתנה מ-10 ל-15",
+            "משתנה מ-10 ל-0"
+          ]
+        }
+      },
+      {
+        "word": "9 000 ₪",
+        "translation": "40 salariés gagnent 8 000 ₪ en moyenne. 10 d'entre eux, à 5 000 ₪ de moyenne, s'en vont. Nouvelle moyenne ?",
+        "note": "$\\dfrac{40 \\cdot 8000 - 10 \\cdot 5000}{30} = 9000$ : on retire leur total, puis on divise par les 30 qui restent · 6 750 divise encore par 40 · 11 000 ajoute l'écart de 3 000 à la moyenne",
+        "distractors": [
+          "6 750 ₪",
+          "8 000 ₪",
+          "11 000 ₪"
+        ],
+        "he": {
+          "word": "9,000 ₪",
+          "translation": "40 עובדים מרוויחים 8,000 ₪ בממוצע. 10 מהם, שמרוויחים 5,000 ₪ בממוצע, עוזבים. מהו הממוצע החדש?",
+          "note": "$\\dfrac{40 \\cdot 8000 - 10 \\cdot 5000}{30} = 9000$: מורידים את הסכום של העוזבים ומחלקים ב-30 שנשארו · 6,750 מתקבל כשעדיין מחלקים ב-40 · 11,000 מתקבל כשמוסיפים לממוצע את ההפרש 3,000",
+          "distractors": [
+            "6,750 ₪",
+            "8,000 ₪",
+            "11,000 ₪"
+          ]
+        }
+      },
+      {
+        "word": "10",
+        "translation": "100 valeurs, écart-type 8. On en retire 36, toutes égales à la moyenne. Nouvel écart-type ?",
+        "note": "Somme des carrés : $100 \\cdot 8^2 = 6400$, inchangée · il reste 64 valeurs : $\\dfrac{6400}{64} = 100$, et la racine donne 10 · 100 est la variance · 12,5 agrandit l'écart-type au lieu de la variance",
+        "distractors": [
+          "8",
+          "12,5",
+          "100"
+        ],
+        "he": {
+          "word": "10",
+          "translation": "סטיית התקן של 100 ערכים היא 8. מוציאים 36 ערכים וכולם שווים לממוצע. מהי סטיית התקן החדשה?",
+          "note": "סכום הריבועים $100 \\cdot 8^2 = 6400$ לא משתנה · נשארים 64 ערכים: $\\dfrac{6400}{64} = 100$ והשורש הוא 10 · 100 היא השונות · 12.5 מתקבל כשמגדילים את סטיית התקן במקום את השונות",
+          "distractors": [
+            "8",
+            "12.5",
+            "100"
+          ]
+        }
+      },
+      {
+        "word": "50 ou moins, sans pouvoir la calculer",
+        "translation": "61 valeurs, médiane 50. On ajoute 30, 35, 40 et 70. Nouvelle médiane ?",
+        "note": "Trois ajouts sous 50, un seul au-dessus : la médiane recule d'un rang · la valeur juste avant est inconnue et peut aussi valoir 50 · 43,75 est la moyenne des ajouts, elle ne dit rien de la médiane",
+        "distractors": [
+          "50 exactement : elle ne bouge pas",
+          "50 ou plus, sans pouvoir la calculer",
+          "43,75 : la moyenne des quatre ajouts"
+        ],
+        "he": {
+          "word": "50 או פחות אבל אי אפשר לחשב אותו",
+          "translation": "החציון של 61 ערכים הוא 50. מוסיפים את הערכים 30, 35, 40 ו-70. מהו החציון החדש?",
+          "note": "שלושה ערכים נוספו מתחת ל-50 ורק אחד מעליו ולכן החציון זז מקום אחד אחורה · הערך הקודם אינו ידוע וייתכן שגם הוא 50 · 43.75 הוא הממוצע של הערכים שנוספו ואינו קובע את החציון",
+          "distractors": [
+            "בדיוק 50: הוא לא זז",
+            "50 או יותר אבל אי אפשר לחשב אותו",
+            "43.75: הממוצע של ארבעת הערכים שנוספו"
+          ]
+        }
+      },
+      {
+        "word": "4",
+        "translation": "24 valeurs, moyenne 50, écart-type 3. On ajoute 40 et 60. Nouvel écart-type ?",
+        "note": "La moyenne reste 50 · somme des carrés : $24 \\cdot 3^2 + 10^2 + 10^2 = 416$, puis $\\dfrac{416}{26} = 16$, racine 4 · « 3 » croit que si la moyenne reste, l'écart-type aussi · ajouter loin de la moyenne l'augmente",
+        "distractors": [
+          "3",
+          "2,88",
+          "16"
+        ],
+        "he": {
+          "word": "4",
+          "translation": "הממוצע של 24 ערכים הוא 50 וסטיית התקן היא 3. מוסיפים את הערכים 40 ו-60. מהי סטיית התקן החדשה?",
+          "note": "הממוצע נשאר 50 · סכום הריבועים: $24 \\cdot 3^2 + 10^2 + 10^2 = 416$ ואז $\\dfrac{416}{26} = 16$ והשורש הוא 4 · התשובה 3 מניחה שאם הממוצע לא זז גם סטיית התקן לא · ערכים רחוקים מהממוצע מגדילים אותה",
+          "distractors": [
+            "3",
+            "2.88",
+            "16"
+          ]
         }
       }
     ]
@@ -14064,6 +15700,7 @@
       "course": "סטטיסטיקה תיאורית",
       "language": "עברית / עברית"
     },
+    "retired": true,
     "terms": [
       {
         "word": "עיקרון הכפל / עקרון הכפל",
@@ -14236,23 +15873,30 @@
   },
   {
     "id": "perso-stats-variables-aleatoires",
-    "title": "Stats — Variables aléatoires",
+    "title": "Stats — Variable aléatoire & espérance",
     "language": "Hébreu / Français",
     "exam": null,
     "section": "vocabulary",
     "course": "Statistiques",
+    "termFirst": true,
     "he": {
-      "title": "סטטיסטיקה — משתנים מקריים",
+      "title": "סטטיסטיקה — משתנה מקרי ותוחלת",
       "course": "סטטיסטיקה תיאורית",
       "language": "עברית / עברית"
     },
     "terms": [
       {
-        "word": "תוחלת",
-        "translation": "$E(X) = \\sum x_i \\, P(X = x_i)$",
-        "note": "Espérance · משתנה מקרי בדיד",
+        "word": "$\\sum x \\cdot P(x)$",
+        "translation": "Formule : תוחלת d'un משתנה מקרי",
+        "note": "Espérance d'une variable aléatoire : chaque valeur est pesée par sa probabilité, puis on additionne · diviser par $n$ donnerait le même poids à toutes les valeurs · $\\sum P(x)$ vaut toujours 1",
+        "distractors": [
+          "$\\dfrac{\\sum x}{n}$",
+          "$\\sum P(x)$",
+          "$\\sum x^2 \\cdot P(x)$"
+        ],
         "he": {
-          "note": "משתנה מקרי בדיד"
+          "translation": "מהי הנוסחה לתוחלת של משתנה מקרי?",
+          "note": "כל ערך מוכפל בהסתברות שלו ואז מחברים · חלוקה ב-$n$ הייתה נותנת אותו משקל לכל הערכים · $\\sum P(x)$ שווה תמיד 1"
         }
       },
       {
@@ -14261,14 +15905,21 @@
         "note": "Espérance d'une transformation linéaire",
         "he": {
           "note": ""
-        }
+        },
+        "retired": true
       },
       {
-        "word": "שונות של משתנה מקרי",
-        "translation": "$V(X) = E(X^2) - \\big(E(X)\\big)^2$",
-        "note": "Variance d'une variable aléatoire",
+        "word": "$\\sum (x-E)^2 \\cdot P(x)$",
+        "translation": "Formule : שונות d'un משתנה מקרי, d'espérance E",
+        "note": "Variance d'une variable aléatoire : l'écart à l'espérance, au carré, pesé par sa probabilité · sans le carré, la somme vaut toujours 0 · sans $P(x)$, toutes les valeurs pèsent pareil · le carré porte sur tout l'écart",
+        "distractors": [
+          "$\\sum (x-E) \\cdot P(x)$",
+          "$\\sum (x-E)^2$",
+          "$\\sum (x^2-E) \\cdot P(x)$"
+        ],
         "he": {
-          "note": ""
+          "translation": "מהי הנוסחה לשונות של משתנה מקרי שהתוחלת שלו היא E?",
+          "note": "ריבוע המרחק מהתוחלת מוכפל בהסתברות ואז מחברים · בלי הריבוע הסכום שווה תמיד 0 · בלי $P(x)$ לכל הערכים יש אותו משקל · הריבוע חל על כל המרחק ולא רק על הערך"
         }
       },
       {
@@ -14277,7 +15928,8 @@
         "note": "Variance d'une transformation linéaire",
         "he": {
           "note": ""
-        }
+        },
+        "retired": true
       },
       {
         "word": "הסתברות בהתפלגות בינומית",
@@ -14285,7 +15937,8 @@
         "note": "Loi binomiale · $X \\sim B(n,p)$",
         "he": {
           "note": "התפלגות בינומית · $X \\sim B(n,p)$"
-        }
+        },
+        "retired": true
       },
       {
         "word": "תוחלת בהתפלגות בינומית",
@@ -14293,7 +15946,8 @@
         "note": "Loi binomiale · $X \\sim B(n,p)$",
         "he": {
           "note": "התפלגות בינומית · $X \\sim B(n,p)$"
-        }
+        },
+        "retired": true
       },
       {
         "word": "שונות בהתפלגות בינומית",
@@ -14301,7 +15955,8 @@
         "note": "Loi binomiale · $X \\sim B(n,p)$",
         "he": {
           "note": "התפלגות בינומית · $X \\sim B(n,p)$"
-        }
+        },
+        "retired": true
       },
       {
         "word": "הסתברות בהתפלגות גיאומטרית",
@@ -14309,7 +15964,8 @@
         "note": "Loi géométrique · $X \\sim G(p)$ · $X$ = rang du premier succès, $k \\ge 1$",
         "he": {
           "note": "התפלגות גיאומטרית · $X \\sim G(p)$ · $X$ = מספר הניסוי שבו מתקבלת ההצלחה הראשונה, $k \\ge 1$"
-        }
+        },
+        "retired": true
       },
       {
         "word": "תוחלת בהתפלגות גיאומטרית",
@@ -14317,7 +15973,8 @@
         "note": "Loi géométrique · $X \\sim G(p)$",
         "he": {
           "note": "התפלגות גיאומטרית · $X \\sim G(p)$"
-        }
+        },
+        "retired": true
       },
       {
         "word": "שונות בהתפלגות גיאומטרית",
@@ -14325,7 +15982,8 @@
         "note": "Loi géométrique · $X \\sim G(p)$",
         "he": {
           "note": "התפלגות גיאומטרית · $X \\sim G(p)$"
-        }
+        },
+        "retired": true
       },
       {
         "word": "שונות משותפת",
@@ -14333,7 +15991,8 @@
         "note": "Covariance · התפלגות משותפת",
         "he": {
           "note": "התפלגות משותפת"
-        }
+        },
+        "retired": true
       },
       {
         "word": "שונות של סכום או הפרש",
@@ -14341,7 +16000,8 @@
         "note": "Variance d'une somme ou d'une différence",
         "he": {
           "note": ""
-        }
+        },
+        "retired": true
       },
       {
         "word": "מקדם מתאם",
@@ -14349,15 +16009,27 @@
         "note": "Coefficient de corrélation · $-1 \\le \\rho \\le 1$",
         "he": {
           "note": "$-1 \\le \\rho \\le 1$"
-        }
+        },
+        "retired": true
       },
       {
-        "word": "פונקציית הסתברות של משתנה מקרי בדיד",
-        "translation": "Ensemble des couples $(x_i, P(X=x_i))$ tels que $P(X=x_i) \\ge 0$ et $\\sum P(X=x_i) = 1$",
-        "note": "Loi de probabilité d'une variable aléatoire discrète",
+        "word": "0,2",
+        "translation": "Un tableau de probabilités a une case vide. Les autres font 0,8. La case vaut…",
+        "note": "Les probabilités font toujours 1 au total : $1 - 0{,}8 = 0{,}2$ · 0,8 recopie la somme déjà connue · 1,8 l'ajoute au lieu de la retirer, or une probabilité ne dépasse jamais 1",
+        "distractors": [
+          "0,8",
+          "0",
+          "1,8"
+        ],
         "he": {
-          "translation": "התאמה של הסתברות לכל ערך אפשרי $(x_i, P(X=x_i))$ כך שמתקיים $P(X=x_i) \\ge 0$ ו-$\\sum P(X=x_i) = 1$",
-          "note": "ממנה מחושבת התוחלת של המשתנה המקרי"
+          "word": "0.2",
+          "translation": "בטבלת הסתברויות יש תא ריק אחד. סכום שאר ההסתברויות הוא 0.8. בתא הריק צריך להיות…",
+          "note": "סכום ההסתברויות הוא תמיד 1: $1 - 0.8 = 0.2$ · 0.8 הוא העתקה של הסכום הידוע · 1.8 מתקבל מחיבור במקום חיסור והסתברות אף פעם אינה גדולה מ-1",
+          "distractors": [
+            "0.8",
+            "0",
+            "1.8"
+          ]
         }
       },
       {
@@ -14367,7 +16039,8 @@
         "he": {
           "translation": "טבלה דו-מימדית המציגה את ההסתברות $P(X=x_i, Y=y_j)$ לכל זוג ערכים $(x_i, y_j)$, כך ש-$\\sum_i \\sum_j P(X=x_i, Y=y_j) = 1$",
           "note": "סכומי השורות והעמודות בטבלה נותנים את ההתפלגויות השוליות של X ושל Y"
-        }
+        },
+        "retired": true
       },
       {
         "word": "התפלגות שולית",
@@ -14376,7 +16049,8 @@
         "he": {
           "translation": "$P_X(x) = \\sum_y P(X=x, Y=y)$ ו-$P_Y(y) = \\sum_x P(X=x, Y=y)$",
           "note": ""
-        }
+        },
+        "retired": true
       },
       {
         "word": "הסתברות מותנית ותוחלת מותנית",
@@ -14385,7 +16059,8 @@
         "he": {
           "translation": "$P(X=x_i / Y=y_j) = \\frac{P(X=x_i, Y=y_j)}{P(Y=y_j)}$ ו-$E(X / Y=y) = \\sum_x x \\cdot P(X=x / Y=y)$",
           "note": ""
-        }
+        },
+        "retired": true
       },
       {
         "word": "תוחלת של מכפלה",
@@ -14393,7 +16068,8 @@
         "note": "Espérance du produit de deux variables aléatoires",
         "he": {
           "note": ""
-        }
+        },
+        "retired": true
       },
       {
         "word": "אי-תלות של משתנים מקריים",
@@ -14402,7 +16078,8 @@
         "he": {
           "translation": "$X$ ו-$Y$ בלתי תלויים אם לכל $(x_i, y_j)$ מתקיים $P(X=x_i, Y=y_j) = P_X(x_i) \\cdot P_Y(y_j)$ · מכאן נובע $E(XY) = E(X)E(Y)$ · $Cov(X,Y) = 0$ · $Var(X \\pm Y) = Var(X) + Var(Y)$",
           "note": "הכיוון ההפוך אינו נכון: $Cov(X,Y) = 0$ אינו גורר בהכרח ש-$X$ ו-$Y$ בלתי תלויים"
-        }
+        },
+        "retired": true
       },
       {
         "word": "תכונות שונות משותפת",
@@ -14410,7 +16087,8 @@
         "note": "Propriétés de la covariance",
         "he": {
           "note": ""
-        }
+        },
+        "retired": true
       },
       {
         "word": "תכונות מקדם מתאם",
@@ -14419,6 +16097,781 @@
         "he": {
           "translation": "$-1 \\le \\rho(X,Y) \\le 1$ · $\\rho = 1$ (קשר לינארי חיובי מושלם) · $\\rho = -1$ (קשר לינארי שלילי מושלם) · $\\rho = 0$ (אין קשר לינארי) · $\\rho(aX+b, cY+d) = \\rho(X,Y)$ אם $a \\cdot c > 0$ ואילו אם $a \\cdot c < 0$ מתקבל $-\\rho(X,Y)$",
           "note": ""
+        },
+        "retired": true
+      },
+      {
+        "word": "40 ₪",
+        "translation": "Un jeu fait perdre 100 ₪ (probabilité 0,5), rien (0,2) ou gagner 300 ₪ (0,3). Gain moyen ?",
+        "note": "Espérance : $-100 \\cdot 0{,}5 + 0 \\cdot 0{,}2 + 300 \\cdot 0{,}3 = 40$ · 140 compte la perte comme un gain · 90 oublie la perte · 67 est la moyenne simple des trois montants, sans les probabilités",
+        "distractors": [
+          "140 ₪",
+          "67 ₪",
+          "90 ₪"
+        ],
+        "he": {
+          "translation": "במשחק מפסידים 100 ₪ בהסתברות 0.5 · לא מרוויחים ולא מפסידים בהסתברות 0.2 · מרוויחים 300 ₪ בהסתברות 0.3. מהו הרווח הממוצע?",
+          "note": "התוחלת: $-100 \\cdot 0.5 + 0 \\cdot 0.2 + 300 \\cdot 0.3 = 40$ · 140 מתקבל כשסופרים את ההפסד כרווח · 90 מתעלם מההפסד · 67 הוא ממוצע פשוט של שלושת הסכומים בלי ההסתברויות"
+        }
+      },
+      {
+        "word": "1",
+        "translation": "X vaut 0 (0,4), 1 (0,3), 2 (?) ou 3 (0,1). Que vaut l'espérance ?",
+        "note": "D'abord la case manquante : $1 - 0{,}4 - 0{,}3 - 0{,}1 = 0{,}2$ · puis $1 \\cdot 0{,}3 + 2 \\cdot 0{,}2 + 3 \\cdot 0{,}1 = 1$ · 0,6 oublie la valeur 2 · 1,5 est la moyenne simple des valeurs",
+        "distractors": [
+          "0,6",
+          "1,5",
+          "0,2"
+        ],
+        "he": {
+          "word": "1",
+          "translation": "משתנה מקרי מקבל את הערך 0 בהסתברות 0.4 · את הערך 1 בהסתברות 0.3 · את הערך 2 בהסתברות לא ידועה · את הערך 3 בהסתברות 0.1. מהי התוחלת?",
+          "note": "קודם מוצאים את ההסתברות החסרה: $1 - 0.4 - 0.3 - 0.1 = 0.2$ · אחר כך $1 \\cdot 0.3 + 2 \\cdot 0.2 + 3 \\cdot 0.1 = 1$ · 0.6 מתעלם מהערך 2 · 1.5 הוא ממוצע פשוט של הערכים",
+          "distractors": [
+            "0.6",
+            "1.5",
+            "0.2"
+          ]
+        }
+      },
+      {
+        "word": "perdre 10 ₪",
+        "translation": "Un jeu rapporte 40 ₪ en moyenne, sans compter l'entrée, qui coûte 50 ₪. En moyenne, chaque partie fait…",
+        "note": "Espérance moins prix d'entrée : $40 - 50 = -10$, donc une perte moyenne de 10 ₪ · « gagner 40 » oublie le prix · « gagner 10 » inverse la soustraction · « perdre 50 » oublie ce que le jeu rapporte",
+        "distractors": [
+          "gagner 40 ₪",
+          "gagner 10 ₪",
+          "perdre 50 ₪"
+        ],
+        "he": {
+          "word": "מפסידים 10 ₪",
+          "translation": "משחק מכניס 40 ₪ בממוצע לפני ניכוי מחיר הכניסה, שהוא 50 ₪. בממוצע, בכל משחק…",
+          "note": "התוחלת פחות מחיר הכניסה: $40 - 50 = -10$ כלומר הפסד ממוצע של 10 ₪ · רווח של 40 מתעלם מהמחיר · רווח של 10 הוא חיסור הפוך · הפסד של 50 מתעלם ממה שהמשחק מכניס",
+          "distractors": [
+            "מרוויחים 40 ₪",
+            "מרוויחים 10 ₪",
+            "מפסידים 50 ₪"
+          ]
+        }
+      },
+      {
+        "word": "5",
+        "translation": "X vaut 0 ou 10, avec une probabilité de 0,5 chacun. Que vaut l'écart-type ?",
+        "note": "Espérance 5 · variance : $5^2 \\cdot 0{,}5 + 5^2 \\cdot 0{,}5 = 25$, donc écart-type 5 · 25 est la variance · 10 est la distance entre les deux valeurs · 7,07 oublie de retirer l'espérance avant le carré",
+        "distractors": [
+          "25",
+          "10",
+          "7,07"
+        ],
+        "he": {
+          "word": "5",
+          "translation": "משתנה מקרי מקבל את הערך 0 או את הערך 10 בהסתברות 0.5 כל אחד. מהי סטיית התקן?",
+          "note": "התוחלת היא 5 · השונות: $5^2 \\cdot 0.5 + 5^2 \\cdot 0.5 = 25$ ולכן סטיית התקן היא 5 · 25 היא השונות · 10 הוא המרחק בין שני הערכים · 7.07 מתקבל כששוכחים להחסיר את התוחלת לפני הריבוע",
+          "distractors": [
+            "25",
+            "10",
+            "7.07"
+          ]
+        }
+      },
+      {
+        "word": "0,9",
+        "translation": "40 % des foyers n'ont pas de vélo, 30 % en ont un, les autres en ont deux. Espérance du nombre de vélos ?",
+        "note": "Les autres sont 30 % : $0 \\cdot 0{,}4 + 1 \\cdot 0{,}3 + 2 \\cdot 0{,}3 = 0{,}9$ · 1 est la moyenne simple de 0, 1 et 2 · 0,3 oublie les foyers à deux vélos · 0,6 oublie les foyers à un vélo",
+        "distractors": [
+          "1",
+          "0,3",
+          "0,6"
+        ],
+        "he": {
+          "word": "0.9",
+          "translation": "ב-40% ממשקי הבית אין אופניים · ב-30% יש זוג אופניים אחד · בשאר יש שני זוגות. מהי התוחלת של מספר זוגות האופניים?",
+          "note": "השאר הם 30%: $0 \\cdot 0.4 + 1 \\cdot 0.3 + 2 \\cdot 0.3 = 0.9$ · 1 הוא ממוצע פשוט של 0, 1 ו-2 · 0.3 מתעלם ממשקי הבית עם שני זוגות · 0.6 מתעלם ממשקי הבית עם זוג אחד",
+          "distractors": [
+            "1",
+            "0.3",
+            "0.6"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "perso-stats-relation",
+    "title": "Stats — Lien entre deux variables",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Statistiques",
+    "termFirst": true,
+    "he": {
+      "title": "סטטיסטיקה — קשר בין שני משתנים",
+      "course": "סטטיסטיקה תיאורית",
+      "language": "עברית / עברית"
+    },
+    "terms": [
+      {
+        "word": "elles ont tendance à varier ensemble",
+        "translation": "Un קשר סטטיסטי entre deux variables veut dire que…",
+        "note": "Lien statistique : une tendance commune (מגמה משותפת), pas une cause · quatre outils : tableau croisé, nuage de points, covariance et $r$, droite de régression · l'erreur : conclure que l'une provoque l'autre",
+        "distractors": [
+          "l'une est la cause de l'autre",
+          "elles ont la même moyenne",
+          "elles ont la même unité"
+        ],
+        "he": {
+          "word": "הם נוטים להשתנות יחד",
+          "translation": "קשר סטטיסטי בין שני משתנים פירושו ש…",
+          "note": "קשר סטטיסטי הוא מגמה משותפת ולא סיבתיות · ארבע דרכים לבדוק אותו: טבלת שכיחות דו-ממדית, דיאגרמת פיזור, שונות משותפת יחד עם $r$, קו הרגרסיה · הטעות הנפוצה: להסיק שמשתנה אחד גורם לשני",
+          "distractors": [
+            "אחד מהם הוא הסיבה לשני",
+            "הממוצעים שלהם זהים",
+            "יחידות המידה שלהם זהות"
+          ]
+        }
+      },
+      {
+        "word": "les deux ont tendance à monter ensemble",
+        "translation": "$r = 0{,}9$ entre les ventes de glaces et les noyades. On peut dire que…",
+        "note": "Un lien n'est pas une cause · ici, la chaleur explique les deux : quand il fait chaud, on mange plus de glaces et on se baigne plus · $r$ n'est ni un pourcentage (90 %) ni une pente (0,9 noyade par glace)",
+        "distractors": [
+          "les glaces causent des noyades",
+          "90 % des noyades viennent des glaces",
+          "une glace de plus ajoute 0,9 noyade"
+        ],
+        "he": {
+          "word": "שניהם נוטים לעלות יחד",
+          "translation": "$r = 0.9$ בין מכירות הגלידה לבין מקרי הטביעה. אפשר לומר ש…",
+          "note": "קשר אינו סיבתיות · כאן החום מסביר את שני המשתנים: כשחם אוכלים יותר גלידה וגם מתרחצים יותר בים · $r$ אינו אחוז (90%) ואינו שיפוע (0.9 טביעה לכל גלידה)",
+          "distractors": [
+            "הגלידה גורמת לטביעות",
+            "90% מהטביעות נגרמות בגלל גלידה",
+            "כל גלידה נוספת מוסיפה 0.9 טביעה"
+          ]
+        }
+      },
+      {
+        "word": "Non : les pourcentages sont les mêmes",
+        "translation": "30 % des hommes et 30 % des femmes travaillent. Y a-t-il un lien entre le sexe et le travail ?",
+        "note": "Compare les pourcentages dans chaque groupe : différents, il y a un lien ; égaux, il n'y en a pas · ici, connaître le sexe n'aide pas à prévoir le travail · la taille du pourcentage (30 % ou 80 %) ne compte pas",
+        "distractors": [
+          "Oui : les pourcentages sont les mêmes",
+          "Oui : 30 %, c'est moins de la moitié",
+          "On ne peut pas savoir sans $r$"
+        ],
+        "he": {
+          "word": "לא: האחוזים זהים",
+          "translation": "30% מהגברים ו-30% מהנשים עובדים. האם יש קשר בין מין לתעסוקה?",
+          "note": "משווים את האחוזים בתוך כל קבוצה: אם הם שונים יש קשר ואם הם זהים אין קשר · כאן המין לא עוזר לחזות אם האדם עובד · גודל האחוז עצמו (30% או 80%) לא משנה",
+          "distractors": [
+            "כן: האחוזים זהים",
+            "כן: 30% הם פחות ממחצית",
+            "אי אפשר לדעת בלי $r$"
+          ]
+        }
+      },
+      {
+        "word": "[[fig:nuage-negatif]]",
+        "translation": "Quel nuage pour une covariance négative ?",
+        "note": "Nuage de points : דיאגרמת פיזור · covariance négative : quand X monte, Y a tendance à baisser, donc les points descendent de gauche à droite · un nuage sans direction donne une covariance proche de 0",
+        "distractors": [
+          "[[fig:nuage-positif-fort]]",
+          "[[fig:nuage-positif-faible]]",
+          "[[fig:nuage-nul]]"
+        ],
+        "he": {
+          "translation": "איזו דיאגרמת פיזור מתאימה לשונות משותפת שלילית?",
+          "note": "שונות משותפת שלילית: כאשר X עולה המשתנה Y נוטה לרדת ולכן הנקודות יורדות משמאל לימין · דיאגרמה בלי כיוון ברור מתאימה לשונות משותפת קרובה לאפס"
+        }
+      },
+      {
+        "word": "[[fig:nuage-positif-fort]]",
+        "translation": "Quel nuage pour $r = 0{,}95$ ?",
+        "note": "Signe positif : le nuage monte · valeur proche de 1 : les points sont presque sur une droite · l'erreur : choisir un nuage qui monte mais reste étalé, son $r$ est bien plus petit",
+        "distractors": [
+          "[[fig:nuage-positif-faible]]",
+          "[[fig:nuage-negatif]]",
+          "[[fig:nuage-nul]]"
+        ],
+        "he": {
+          "translation": "איזו דיאגרמת פיזור מתאימה ל-$r = 0.95$?",
+          "note": "סימן חיובי: הנקודות עולות · ערך קרוב ל-1: הנקודות נמצאות כמעט על קו ישר · הטעות הנפוצה: לבחור דיאגרמה עולה אבל מפוזרת, שם $r$ קטן בהרבה"
+        }
+      },
+      {
+        "word": "$\\dfrac{\\sum (X-\\bar{X})(Y-\\bar{Y})}{n}$",
+        "translation": "Formule : שונות משותפת",
+        "note": "Covariance : la moyenne des produits des écarts, un écart pour X et un pour Y · le cours divise par $n$ · le piège divisé par les deux écarts-types ressemble à $r$ ; celui avec un seul carré est la variance de X",
+        "distractors": [
+          "$\\dfrac{\\sum (X-\\bar{X})(Y-\\bar{Y})}{\\sigma_X \\sigma_Y}$",
+          "$\\dfrac{\\sum (X-\\bar{X})^2}{n}$",
+          "$\\dfrac{\\sum X \\cdot Y}{n}$"
+        ],
+        "he": {
+          "translation": "נוסחה: שונות משותפת",
+          "note": "ממוצע של מכפלות הסטיות: הסטייה של X כפול הסטייה של Y · בקורס מחלקים ב-$n$ · חלוקה במכפלת סטיות התקן מזכירה את $r$, ואילו הנוסחה עם הריבוע היא השונות של X"
+        }
+      },
+      {
+        "word": "3",
+        "translation": "Trois points : (1 ; 1), (2 ; 4), (3 ; 10). Que vaut la covariance ?",
+        "note": "Moyennes : 2 pour X, 5 pour Y · produits des écarts : 4, 0 et 5, soit 9 en tout · on divise par 3 points : 3 · 9 oublie de diviser · 4,5 divise par 2 au lieu de 3 · 13 est la moyenne des produits X fois Y",
+        "distractors": [
+          "9",
+          "4,5",
+          "13"
+        ],
+        "he": {
+          "word": "3",
+          "translation": "שלוש תצפיות: ערכי X הם 1, 2, 3 וערכי Y בהתאמה הם 1, 4, 10. מהי השונות המשותפת?",
+          "note": "הממוצעים: 2 עבור X ו-5 עבור Y · מכפלות הסטיות הן 4, 0 ו-5 ובסך הכול 9 · מחלקים ב-3 תצפיות ומקבלים 3 · 9 מתקבל כששוכחים לחלק · 4.5 מתקבל מחלוקה ב-2 במקום ב-3 · 13 הוא ממוצע המכפלות של X ב-Y",
+          "distractors": [
+            "9",
+            "4.5",
+            "13"
+          ]
+        }
+      },
+      {
+        "word": "au-dessus de la sienne",
+        "translation": "Covariance positive : quand X est au-dessus de sa moyenne, Y est plutôt…",
+        "note": "Covariance positive : les écarts ont plutôt le même signe, donc leur produit est positif · si X est au-dessus de sa moyenne, Y l'est aussi, en général · on compare chaque variable à sa propre moyenne, jamais Y à X",
+        "distractors": [
+          "en dessous de la sienne",
+          "égal à la sienne",
+          "égal à X"
+        ],
+        "he": {
+          "word": "מעל הממוצע שלו",
+          "translation": "שונות משותפת חיובית: כאשר X נמצא מעל הממוצע שלו, Y נוטה להיות…",
+          "note": "שונות משותפת חיובית: לסטיות יש בדרך כלל אותו סימן ולכן המכפלה שלהן חיובית · כאשר X מעל הממוצע שלו גם Y לרוב מעל שלו · משווים כל משתנה לממוצע של עצמו ולא את Y ל-X",
+          "distractors": [
+            "מתחת לממוצע שלו",
+            "שווה לממוצע שלו",
+            "שווה ל-X"
+          ]
+        }
+      },
+      {
+        "word": "Lien positif, de force inconnue",
+        "translation": "Que dit une covariance de 850 ?",
+        "note": "Le signe donne la direction du lien : ici, X et Y varient dans le même sens · la taille dépend des unités : 850 peut devenir 8,5 si on change d'unité · seul $r$ est limité à 1, et c'est lui qui mesure la force",
+        "distractors": [
+          "Lien positif et très fort",
+          "Lien négatif, de force inconnue",
+          "Erreur de calcul : 850 dépasse 1"
+        ],
+        "he": {
+          "word": "קשר חיובי שעוצמתו לא ידועה",
+          "translation": "מה אומרת שונות משותפת של 850?",
+          "note": "הסימן נותן את כיוון הקשר: כאן X ו-Y משתנים באותו כיוון · הגודל תלוי ביחידות המידה: 850 יכול להפוך ל-8.5 אם מחליפים יחידה · רק $r$ מוגבל ל-1 והוא זה שמודד את עוצמת הקשר",
+          "distractors": [
+            "קשר חיובי וחזק מאוד",
+            "קשר שלילי שעוצמתו לא ידועה",
+            "טעות בחישוב: 850 גדול מ-1"
+          ]
+        }
+      },
+      {
+        "word": "$\\dfrac{Cov(X,Y)}{\\sigma_X \\sigma_Y}$",
+        "translation": "Formule : מקדם המתאם של פירסון",
+        "note": "Coefficient de corrélation de Pearson : la covariance divisée par le produit des deux écarts-types · sans unité, entre $-1$ et $1$ · le piège divisé par $\\sigma_X^2$ est la pente de la droite de régression",
+        "distractors": [
+          "$\\dfrac{Cov(X,Y)}{\\sigma_X^2}$",
+          "$\\dfrac{\\sigma_X \\sigma_Y}{Cov(X,Y)}$",
+          "$\\dfrac{Cov(X,Y)}{\\sigma_X + \\sigma_Y}$"
+        ],
+        "he": {
+          "translation": "נוסחה: מקדם המתאם של פירסון",
+          "note": "השונות המשותפת חלקי מכפלת שתי סטיות התקן · התוצאה בלי יחידות מידה ונמצאת בין $-1$ ל-$1$ · הטעות הנפוצה: חלוקה ב-$\\sigma_X^2$ נותנת את השיפוע של קו הרגרסיה"
+        }
+      },
+      {
+        "word": "0,6",
+        "translation": "$Cov = 9$, $\\sigma_X = 3$, $\\sigma_Y = 5$. Que vaut $r$ ?",
+        "note": "Multiplie les écarts-types : 3 fois 5 font 15, puis 9 divisé par 15 donne 0,6 · 1 divise par le carré de 3 · 1,13 additionne les écarts-types au lieu de les multiplier · 0,04 divise par les variances",
+        "distractors": [
+          "1",
+          "1,13",
+          "0,04"
+        ],
+        "he": {
+          "word": "0.6",
+          "translation": "נתון: $Cov = 9$ וגם $\\sigma_X = 3$ וגם $\\sigma_Y = 5$. מהו $r$?",
+          "note": "כופלים את סטיות התקן: 3 כפול 5 הם 15 ואז 9 חלקי 15 הם 0.6 · 1 מתקבל מחלוקה בריבוע של 3 · 1.13 מתקבל כשמחברים את סטיות התקן במקום לכפול · 0.04 מתקבל מחלוקה בשונויות",
+          "distractors": [
+            "1",
+            "1.13",
+            "0.04"
+          ]
+        }
+      },
+      {
+        "word": "Erreur de calcul : r va de $-1$ à $1$",
+        "translation": "Un camarade trouve $r = 1{,}3$. Que peut-on dire ?",
+        "note": "Le coefficient de Pearson reste toujours entre $-1$ et $1$, et il peut être négatif · au-delà, c'est une erreur de calcul : par exemple, diviser par les carrés de X seuls donne la pente, pas $r$",
+        "distractors": [
+          "Erreur de calcul : r va de $0$ à $1$",
+          "Lien très fort : r dépasse $1$",
+          "Lien fort, mais pas linéaire : r dépasse $1$"
+        ],
+        "he": {
+          "word": "טעות בחישוב: המקדם נע בין $-1$ ל-$1$",
+          "translation": "סטודנטית חישבה וקיבלה $r = 1.3$. מה אפשר לומר?",
+          "note": "מקדם המתאם של פירסון נמצא תמיד בין $-1$ ל-$1$ והוא יכול להיות שלילי · ערך מחוץ לתחום הוא טעות בחישוב: למשל חלוקה בסכום הריבועים של X בלבד נותנת את השיפוע ולא את $r$",
+          "distractors": [
+            "טעות בחישוב: המקדם נע בין $0$ ל-$1$",
+            "קשר חזק מאוד: המקדם גדול מ-$1$",
+            "קשר חזק אך לא ליניארי: המקדם גדול מ-$1$"
+          ]
+        }
+      },
+      {
+        "word": "B",
+        "translation": "$r$ vaut 0,6 pour A, $-0{,}9$ pour B, 0,8 pour C et 0,1 pour D. Le lien linéaire le plus fort ?",
+        "note": "La force du lien, c'est la distance à 0 : 0,9 pour B, 0,8 pour C, 0,6 pour A, 0,1 pour D · le signe dit seulement la direction : dans B, l'une monte quand l'autre baisse · l'erreur : prendre C, le plus grand nombre",
+        "distractors": [
+          "C",
+          "A",
+          "D"
+        ],
+        "he": {
+          "word": "הקשר B",
+          "translation": "בקשר A המקדם $r$ הוא 0.6 · בקשר B הוא $-0.9$ · בקשר C הוא 0.8 · בקשר D הוא 0.1. מהו הקשר הליניארי החזק ביותר?",
+          "note": "עוצמת הקשר היא המרחק מאפס: 0.9 בקשר B לעומת 0.8 בקשר C · הסימן מראה רק את הכיוון: בקשר B משתנה אחד עולה כשהשני יורד · הטעות הנפוצה: לבחור בקשר C רק כי המספר שלו הוא הגדול ביותר",
+          "distractors": [
+            "הקשר C",
+            "הקשר A",
+            "הקשר D"
+          ]
+        }
+      },
+      {
+        "word": "pas de lien linéaire",
+        "translation": "$r = 0$ veut dire…",
+        "note": "$r$ ne mesure que le lien linéaire : un lien d'une autre forme, une courbe en U par exemple, reste possible · si tes notes écrivent « אין קשר » pour une covariance nulle, lis « pas de lien linéaire »",
+        "distractors": [
+          "aucune des deux variables ne varie",
+          "un lien négatif",
+          "un lien parfait"
+        ],
+        "he": {
+          "word": "אין קשר ליניארי",
+          "translation": "$r = 0$ פירושו…",
+          "note": "$r$ מודד רק קשר ליניארי: קשר בצורה אחרת, למשל עקומה בצורת האות U, עדיין אפשרי · אם בסיכום כתוב שאין קשר כשהשונות המשותפת היא אפס, הכוונה היא שאין קשר ליניארי",
+          "distractors": [
+            "אף אחד מהמשתנים לא משתנה",
+            "יש קשר שלילי",
+            "יש קשר מושלם"
+          ]
+        }
+      },
+      {
+        "word": "Il ne change pas",
+        "translation": "On passe la taille de mètres en centimètres. Que devient $r$ entre la taille et le poids ?",
+        "note": "La covariance est multipliée par 100, l'écart-type de la taille aussi : dans la division, les deux s'annulent · $r$ n'a pas d'unité, un changement d'unité ne le touche pas · c'est la covariance qui change",
+        "distractors": [
+          "Il est multiplié par 100",
+          "Il est divisé par 100",
+          "Il change de signe"
+        ],
+        "he": {
+          "word": "הוא לא משתנה",
+          "translation": "מעבירים את הגובה ממטרים לסנטימטרים. מה קורה ל-$r$ בין הגובה למשקל?",
+          "note": "השונות המשותפת מוכפלת ב-100 וגם סטיית התקן של הגובה מוכפלת ב-100 ולכן הן מצטמצמות בחילוק · ל-$r$ אין יחידות מידה והחלפת יחידה לא משפיעה עליו · מה שכן משתנה הוא השונות המשותפת",
+          "distractors": [
+            "הוא מוכפל ב-100",
+            "הוא מחולק ב-100",
+            "הוא משנה סימן"
+          ]
+        }
+      },
+      {
+        "word": "Elle est négative",
+        "translation": "$r$ est négatif. Que sait-on de la covariance ?",
+        "note": "$r$ est la covariance divisée par deux écarts-types, toujours positifs : les deux ont donc le même signe · mais seul $r$ est borné par $-1$ et $1$ : une covariance peut valoir $-850$, selon les unités",
+        "distractors": [
+          "Elle est positive",
+          "Elle est nulle",
+          "Elle est entre $-1$ et $0$"
+        ],
+        "he": {
+          "word": "היא שלילית",
+          "translation": "$r$ שלילי. מה יודעים על השונות המשותפת?",
+          "note": "$r$ הוא השונות המשותפת חלקי מכפלת סטיות התקן, והן תמיד חיוביות: לכן הסימן זהה · אבל רק $r$ מוגבל בין $-1$ ל-$1$: שונות משותפת יכולה להיות גם $-850$, לפי יחידות המידה",
+          "distractors": [
+            "היא חיובית",
+            "היא שווה לאפס",
+            "היא בין $-1$ ל-$0$"
+          ]
+        }
+      },
+      {
+        "word": "0,8",
+        "translation": "Somme des produits des écarts : 48. Sommes des carrés des écarts : 36 pour X, 100 pour Y. Que vaut $r$ ?",
+        "note": "Multiplie 36 par 100, puis prends la racine : 60 · 48 divisé par 60 donne 0,8 · 1,33 divise par 36 seul : c'est la pente, pas $r$ · 0,48 divise par 100 seul · 0,01 oublie la racine",
+        "distractors": [
+          "1,33",
+          "0,48",
+          "0,01"
+        ],
+        "he": {
+          "word": "0.8",
+          "translation": "סכום מכפלות הסטיות הוא 48. סכום ריבועי הסטיות הוא 36 עבור X ו-100 עבור Y. מהו $r$?",
+          "note": "כופלים 36 ב-100 ומוציאים שורש: 60 · 48 חלקי 60 הם 0.8 · 1.33 מתקבל מחלוקה ב-36 בלבד: זה השיפוע ולא $r$ · 0.48 מתקבל מחלוקה ב-100 בלבד · 0.01 מתקבל כששוכחים את השורש",
+          "distractors": [
+            "1.33",
+            "0.48",
+            "0.01"
+          ]
+        }
+      },
+      {
+        "word": "Oui : les moyennes des groupes diffèrent",
+        "translation": "Trajet moyen : 20 minutes à vélo, 45 en bus. Y a-t-il un lien entre le moyen de transport et la durée ?",
+        "note": "Compare la moyenne de Y dans chaque groupe : différentes, il y a un lien ; égales, il n'y en a pas · la méthode marche avec une variable qualitative, alors que $r$ demande deux variables quantitatives",
+        "distractors": [
+          "Non : les moyennes des groupes diffèrent",
+          "Non : le transport n'est pas un nombre",
+          "On ne peut pas savoir sans $r$"
+        ],
+        "he": {
+          "word": "כן: ממוצעי הקבוצות שונים",
+          "translation": "זמן נסיעה ממוצע: 20 דקות באופניים ו-45 דקות באוטובוס. האם יש קשר בין אמצעי התחבורה לבין משך הנסיעה?",
+          "note": "משווים את הממוצע של Y בכל קבוצה: אם הממוצעים שונים יש קשר ואם הם שווים אין קשר · השיטה מתאימה גם למשתנה איכותי כמו אמצעי תחבורה, ואילו $r$ דורש שני משתנים כמותיים",
+          "distractors": [
+            "לא: ממוצעי הקבוצות שונים",
+            "לא: אמצעי התחבורה אינו מספר",
+            "אי אפשר לדעת בלי $r$"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "perso-stats-regression",
+    "title": "Stats — Droite de régression",
+    "language": "Hébreu / Français",
+    "exam": null,
+    "section": "vocabulary",
+    "course": "Statistiques",
+    "termFirst": true,
+    "he": {
+      "title": "סטטיסטיקה — קו הרגרסיה",
+      "course": "סטטיסטיקה תיאורית",
+      "language": "עברית / עברית"
+    },
+    "terms": [
+      {
+        "word": "$\\hat{Y} = \\hat{\\alpha} + \\hat{\\beta} X$",
+        "translation": "Formule : קו הרגרסיה, de pente $\\hat{\\beta}$",
+        "note": "Droite de régression : dans le cours, $\\hat{\\alpha}$ est la valeur prévue quand X vaut 0, $\\hat{\\beta}$ la pente · la pente multiplie X · l'erreur : échanger les deux, et multiplier X par l'ordonnée à l'origine",
+        "distractors": [
+          "$\\hat{Y} = \\hat{\\alpha} X + \\hat{\\beta}$",
+          "$\\hat{Y} = \\hat{\\alpha} \\bar{X} + \\hat{\\beta}$",
+          "$\\hat{Y} = \\hat{\\alpha} \\cdot \\hat{\\beta} X$"
+        ],
+        "he": {
+          "translation": "נוסחה: קו הרגרסיה ששיפועו $\\hat{\\beta}$",
+          "note": "בקורס $\\hat{\\alpha}$ הוא החותך: התחזית כאשר X שווה 0 · $\\hat{\\beta}$ הוא השיפוע והוא זה שמוכפל ב-X · הטעות הנפוצה: להחליף ביניהם ולכפול את X בחותך"
+        }
+      },
+      {
+        "word": "la surface du logement",
+        "translation": "On prévoit la facture d'électricité à partir de la surface du logement. X est…",
+        "note": "X est la variable qui explique (מסביר), Y celle qu'on prévoit (מוסבר) · repère : « à partir de » ou « selon » annonce X · échanger les deux donne une autre droite : c'est l'erreur qui coûte le plus aux examens",
+        "distractors": [
+          "la facture d'électricité",
+          "la pente de la droite",
+          "l'erreur de prévision"
+        ],
+        "he": {
+          "word": "שטח הדירה",
+          "translation": "חוזים את חשבון החשמל לפי שטח הדירה. X הוא…",
+          "note": "X הוא המשתנה המסביר ואילו Y הוא המוסבר, זה שחוזים · סימן זיהוי: מה שבא אחרי המילים \"לפי\" או \"על סמך\" הוא X · החלפה ביניהם נותנת קו אחר וזו הטעות שעולה הכי הרבה נקודות במבחנים",
+          "distractors": [
+            "חשבון החשמל",
+            "שיפוע הקו",
+            "טעות התחזית"
+          ]
+        }
+      },
+      {
+        "word": "$\\dfrac{\\sum (X-\\bar{X})(Y-\\bar{Y})}{\\sum (X-\\bar{X})^2}$",
+        "translation": "Formule : la pente $\\hat{\\beta}$",
+        "note": "La pente (שיפוע) : en haut, la somme des produits des écarts · en bas, les carrés des écarts de X, la variable qui explique · l'erreur courante : mettre Y en bas · divisé par $n$, le même haut donne la covariance",
+        "distractors": [
+          "$\\dfrac{\\sum (X-\\bar{X})(Y-\\bar{Y})}{\\sum (Y-\\bar{Y})^2}$",
+          "$\\dfrac{\\sum (X-\\bar{X})(Y-\\bar{Y})}{n}$",
+          "$\\dfrac{\\sum (X-\\bar{X})^2}{\\sum (X-\\bar{X})(Y-\\bar{Y})}$"
+        ],
+        "he": {
+          "translation": "נוסחה: השיפוע $\\hat{\\beta}$",
+          "note": "במונה סכום מכפלות הסטיות · במכנה סכום ריבועי הסטיות של X, המשתנה המסביר · הטעות הנפוצה: לשים במכנה את הריבועים של Y · חלוקה של אותו מונה ב-$n$ נותנת את השונות המשותפת"
+        }
+      },
+      {
+        "word": "$\\bar{Y} - \\hat{\\beta}\\bar{X}$",
+        "translation": "Formule : l'ordonnée à l'origine $\\hat{\\alpha}$",
+        "note": "L'ordonnée à l'origine (חותך) : pars de $\\bar{Y}$ et retire la pente fois $\\bar{X}$ · calcule donc la pente d'abord · repère : la droite passe par le point des deux moyennes · l'erreur : additionner au lieu de retirer",
+        "distractors": [
+          "$\\bar{Y} + \\hat{\\beta}\\bar{X}$",
+          "$\\bar{X} - \\hat{\\beta}\\bar{Y}$",
+          "$\\hat{\\beta}\\bar{X} - \\bar{Y}$"
+        ],
+        "he": {
+          "translation": "נוסחה: החותך $\\hat{\\alpha}$",
+          "note": "מתחילים מ-$\\bar{Y}$ ומחסירים את השיפוע כפול $\\bar{X}$ · לכן מחשבים קודם את השיפוע · הקו עובר דרך נקודת הממוצעים · הטעות הנפוצה: לחבר במקום לחסר"
+        }
+      },
+      {
+        "word": "3",
+        "translation": "Somme des produits des écarts : 60. Sommes des carrés des écarts : 20 pour X, 240 pour Y. Que vaut $\\hat{\\beta}$ ?",
+        "note": "Divise par la somme des carrés de X : 60 divisé par 20 donne 3 · 0,25 divise par 240 : X et Y échangés · 0,33 renverse la fraction · 0,87 est le coefficient $r$, pas la pente",
+        "distractors": [
+          "0,25",
+          "0,33",
+          "0,87"
+        ],
+        "he": {
+          "word": "3",
+          "translation": "סכום מכפלות הסטיות הוא 60. סכום ריבועי הסטיות הוא 20 עבור X ו-240 עבור Y. מהו $\\hat{\\beta}$?",
+          "note": "מחלקים בסכום הריבועים של המשתנה המסביר: 60 חלקי 20 הם 3 · 0.25 מתקבל מחלוקה ב-240, כלומר מהחלפה בין שני המשתנים · 0.33 הוא השבר ההפוך · 0.87 הוא מקדם המתאם $r$ ולא השיפוע",
+          "distractors": [
+            "0.25",
+            "0.33",
+            "0.87"
+          ]
+        }
+      },
+      {
+        "word": "26",
+        "translation": "$\\bar{X} = 6$, $\\bar{Y} = 50$, $\\hat{\\beta} = 4$. Que vaut $\\hat{\\alpha}$ ?",
+        "note": "La pente fois la moyenne de X : 4 fois 6 font 24, puis 50 moins 24 donne 26 · 74 additionne au lieu de retirer · 44 retire 6 et oublie la pente · 50 est juste $\\bar{Y}$",
+        "distractors": [
+          "74",
+          "44",
+          "50"
+        ],
+        "he": {
+          "translation": "נתון: $\\bar{X} = 6$ וגם $\\bar{Y} = 50$ וגם $\\hat{\\beta} = 4$. מהו $\\hat{\\alpha}$?",
+          "note": "השיפוע כפול הממוצע של X: מכפילים 4 ב-6 ומקבלים 24 ואז 50 פחות 24 הם 26 · 74 מתקבל כשמחברים במקום לחסר · 44 מחסיר 6 ושוכח את השיפוע · 50 הוא פשוט $\\bar{Y}$"
+        }
+      },
+      {
+        "word": "Un km de plus, 3 ₪ de plus en moyenne",
+        "translation": "Prix prévu d'une course de taxi, en ₪ : $\\hat{Y} = 12 + 3X$, X en km. Que dit le 3 ?",
+        "note": "Le 3 est la pente : ce que la prévision gagne quand X augmente de 1 · 5 km de plus ajoutent donc 15 ₪ · le prix à 0 km, c'est le 12 · l'erreur : lire « 3 fois plus » alors qu'on ajoute, on ne multiplie pas",
+        "distractors": [
+          "À 0 km, un prix de 3 ₪ en moyenne",
+          "Trois km de plus, 1 ₪ de plus en moyenne",
+          "À chaque km, un prix 3 fois plus grand"
+        ],
+        "he": {
+          "word": "כל קילומטר נוסף מוסיף בממוצע 3 ₪",
+          "translation": "מחיר חזוי של נסיעה במונית בשקלים: $\\hat{Y} = 12 + 3X$ כאשר X הוא מספר הקילומטרים. מה משמעות המספר 3?",
+          "note": "המספר 3 הוא השיפוע: כמה התחזית משתנה כאשר X עולה ביחידה אחת · לכן 5 קילומטרים נוספים מוסיפים 15 ₪ · המחיר ב-0 קילומטרים הוא 12 · הטעות הנפוצה: לכפול ב-3 במקום להוסיף 3",
+          "distractors": [
+            "ב-0 קילומטרים המחיר הוא בממוצע 3 ₪",
+            "כל שלושה קילומטרים נוספים מוסיפים בממוצע 1 ₪",
+            "כל קילומטר מגדיל את המחיר פי 3"
+          ]
+        }
+      },
+      {
+        "word": "Le prix prévu pour 0 km",
+        "translation": "Prix prévu d'une course de taxi, en ₪ : $\\hat{Y} = 12 + 3X$, X en km. Que dit le 12 ?",
+        "note": "Le 12 est l'ordonnée à l'origine (חותך) : la prévision quand X vaut 0, le prix de départ · la hausse par km, c'est le 3 · ce n'est ni une moyenne ni un minimum observé : il n'y a peut-être aucune course de 0 km",
+        "distractors": [
+          "Le prix moyen de toutes les courses",
+          "La hausse du prix par km",
+          "Le prix le plus bas observé"
+        ],
+        "he": {
+          "word": "המחיר החזוי עבור 0 קילומטרים",
+          "translation": "מחיר חזוי של נסיעה במונית בשקלים: $\\hat{Y} = 12 + 3X$ כאשר X הוא מספר הקילומטרים. מה משמעות המספר 12?",
+          "note": "המספר 12 הוא החותך: התחזית כאשר X שווה 0, מעין מחיר התחלתי · התוספת לכל קילומטר היא 3 · זה לא ממוצע ולא מינימום שנצפה: ייתכן שאין בנתונים נסיעה של 0 קילומטרים",
+          "distractors": [
+            "המחיר הממוצע של כל הנסיעות",
+            "תוספת המחיר לכל קילומטר",
+            "המחיר הנמוך ביותר שנצפה"
+          ]
+        }
+      },
+      {
+        "word": "35",
+        "translation": "$\\hat{Y} = 20 + 3X$. Quelle prévision pour $X = 5$ ?",
+        "note": "Remplace X par 5, multiplie d'abord : 3 fois 5 font 15, puis 20 plus 15 donne 35 · 115 additionne 20 et 3 avant de multiplier · 23 prend X égal à 1 · 28 additionne les trois nombres",
+        "distractors": [
+          "115",
+          "23",
+          "28"
+        ],
+        "he": {
+          "translation": "$\\hat{Y} = 20 + 3X$. מהי התחזית עבור $X = 5$?",
+          "note": "מציבים 5 במקום X וקודם כופלים: 3 כפול 5 הם 15 ואז 20 ועוד 15 הם 35 · 115 מתקבל כשמחברים 20 ו-3 לפני הכפל · 23 מתקבל מהצבה של 1 · 28 הוא סכום שלושת המספרים"
+        }
+      },
+      {
+        "word": "$Y - \\hat{Y}$",
+        "translation": "Formule : l'erreur (טעות) d'une observation",
+        "note": "Valeur réelle moins valeur prévue, dans cet ordre · au-dessus de la droite, l'erreur est positive ; en dessous, négative · sur le dessin, c'est le trait vertical du point à la droite : [[fig:regression-erreur]]",
+        "distractors": [
+          "$\\hat{Y} - Y$",
+          "$Y - \\bar{Y}$",
+          "$\\hat{Y} - \\bar{Y}$"
+        ],
+        "he": {
+          "translation": "נוסחה: טעות האמידה של תצפית",
+          "note": "הערך האמיתי פחות הערך החזוי, בסדר הזה · נקודה מעל הקו: טעות חיובית · נקודה מתחת לקו: טעות שלילית · בציור זהו הקטע האנכי בין הנקודה לקו: [[fig:regression-erreur]]"
+        }
+      },
+      {
+        "word": "$-3$ : la prévision est trop haute",
+        "translation": "Prévision : 35. Valeur réelle : 32. Quelle est l'erreur ?",
+        "note": "Erreur (טעות) : réel moins prévu, 32 moins 35, donc $-3$ · signe négatif : la valeur réelle est sous la droite, la prévision était trop haute · l'erreur : calculer prévu moins réel et trouver $3$",
+        "distractors": [
+          "$3$ : la prévision est trop haute",
+          "$-3$ : la prévision est trop basse",
+          "$3$ : la prévision est trop basse"
+        ],
+        "he": {
+          "word": "$-3$: התחזית גבוהה מדי",
+          "translation": "התחזית היא 35 והערך האמיתי הוא 32. מהי הטעות?",
+          "note": "טעות היא ערך אמיתי פחות ערך חזוי: 32 פחות 35 הם $-3$ · סימן שלילי: הערך האמיתי מתחת לקו והתחזית הייתה גבוהה מדי · הטעות הנפוצה: לחשב חזוי פחות אמיתי ולקבל $3$",
+          "distractors": [
+            "$3$: התחזית גבוהה מדי",
+            "$-3$: התחזית נמוכה מדי",
+            "$3$: התחזית נמוכה מדי"
+          ]
+        }
+      },
+      {
+        "word": "$\\sum (Y-\\hat{Y})^2$",
+        "translation": "La droite de régression rend le plus petit possible…",
+        "note": "Méthode des moindres carrés (ריבועים פחותים) : la somme des carrés des erreurs est minimale · sans le carré, les erreurs positives et négatives se compenseraient · on mesure l'écart à la droite, pas à la moyenne",
+        "distractors": [
+          "$\\sum (Y-\\hat{Y})$",
+          "$\\sum (X-\\hat{Y})^2$",
+          "$\\sum (Y-\\bar{Y})^2$"
+        ],
+        "he": {
+          "translation": "קו הרגרסיה מביא למינימום את…",
+          "note": "שיטת הריבועים הפחותים: מביאים למינימום את סכום ריבועי הטעויות · בלי הריבוע, טעויות חיוביות ושליליות היו מתקזזות · הטעות נמדדת ביחס לקו ולא ביחס לממוצע"
+        }
+      },
+      {
+        "word": "$\\bar{Y}$",
+        "translation": "Pour $X = \\bar{X}$, que prévoit la droite ?",
+        "note": "La droite passe toujours par le point des deux moyennes : $\\hat{\\alpha} + \\hat{\\beta}\\bar{X} = \\bar{Y}$ · à X moyen, on prévoit donc la moyenne de Y · l'erreur : répondre $\\hat{\\alpha}$, la prévision pour X égal à 0",
+        "distractors": [
+          "$\\hat{\\alpha}$",
+          "$\\hat{\\beta}$",
+          "$\\bar{X}$"
+        ],
+        "he": {
+          "translation": "מה חוזה הקו עבור $X = \\bar{X}$?",
+          "note": "הקו עובר תמיד דרך נקודת הממוצעים: $\\hat{\\alpha} + \\hat{\\beta}\\bar{X} = \\bar{Y}$ · כאשר X שווה לממוצע שלו התחזית שווה לממוצע של Y · הטעות הנפוצה: לענות $\\hat{\\alpha}$, שהוא התחזית כאשר X שווה 0"
+        }
+      },
+      {
+        "word": "12",
+        "translation": "Litres restants dans un réservoir : $\\hat{Y} = 90 - 7{,}5X$, X en heures. Pour quel X prévoit-on 0 litre ?",
+        "note": "Cherche X tel que la prévision vaut 0 : 90 divisé par 7,5 donne 12 heures · 90 est la quantité au départ, quand X vaut 0 · 82,5 est ce qui reste après une heure · 675 multiplie au lieu de diviser",
+        "distractors": [
+          "90",
+          "82,5",
+          "675"
+        ],
+        "he": {
+          "word": "12",
+          "translation": "כמות הליטרים שנותרה במכל: $\\hat{Y} = 90 - 7.5X$ כאשר X הוא מספר השעות. עבור איזה X התחזית היא 0 ליטרים?",
+          "note": "מחפשים מתי התחזית שווה 0: 90 חלקי 7.5 הם 12 שעות · 90 היא הכמות ההתחלתית · 82.5 היא הכמות שנותרת אחרי שעה אחת · 675 מתקבל כשכופלים במקום לחלק",
+          "distractors": [
+            "90",
+            "82.5",
+            "675"
+          ]
+        }
+      },
+      {
+        "word": "Oui : la note baisse de $1{,}5$ point",
+        "translation": "Note prévue selon les jours de retard : $\\hat{\\beta} = -1{,}5$. Un jour de retard de plus fait-il perdre plus de 1 point ?",
+        "note": "La pente donne le changement de Y pour un X de plus : ici, 1,5 point de moins · le signe dit le sens, puis on compare la taille : 1,5 dépasse 1 · la pente est dans l'unité de Y, donc en points, jamais en %",
+        "distractors": [
+          "Oui : la note baisse de $1{,}5$ %",
+          "Non : $-1{,}5$ est plus petit que $1$",
+          "Non : la note monte de $1{,}5$ point"
+        ],
+        "he": {
+          "word": "כן: הציון יורד ב-$1.5$ נקודות",
+          "translation": "הציון החזוי לפי מספר ימי האיחור: $\\hat{\\beta} = -1.5$. האם יום איחור נוסף מוריד את הציון ביותר מנקודה אחת?",
+          "note": "השיפוע הוא השינוי ב-Y כאשר X עולה ביחידה אחת: כאן ירידה של 1.5 נקודות · הסימן מראה את הכיוון ואחר כך משווים את הגודל: 1.5 גדול מ-1 · השיפוע נמדד ביחידות של Y, כלומר בנקודות ולא באחוזים",
+          "distractors": [
+            "כן: הציון יורד ב-$1.5$ אחוזים",
+            "לא: $-1.5$ קטן מ-$1$",
+            "לא: הציון עולה ב-$1.5$ נקודות"
+          ]
+        }
+      },
+      {
+        "word": "négative",
+        "translation": "$r = -0{,}8$. La pente $\\hat{\\beta}$ est forcément…",
+        "note": "$r$ et $\\hat{\\beta}$ ont le même numérateur, la somme des produits des écarts, et un dénominateur toujours positif : ils ont donc le même signe · mais en général pas la même valeur : la pente dépend des unités, $r$ non",
+        "distractors": [
+          "positive",
+          "nulle",
+          "égale à r"
+        ],
+        "he": {
+          "word": "שלילי",
+          "translation": "$r = -0.8$. השיפוע $\\hat{\\beta}$ הוא בהכרח…",
+          "note": "ל-$r$ ול-$\\hat{\\beta}$ יש אותו מונה, סכום מכפלות הסטיות, ומכנה שתמיד חיובי: לכן הסימן שלהם זהה · אבל הערך בדרך כלל שונה: השיפוע תלוי ביחידות המידה ואילו $r$ לא",
+          "distractors": [
+            "חיובי",
+            "אפס",
+            "שווה ל-r"
+          ]
+        }
+      },
+      {
+        "word": "au-dessus de la moyenne de Y",
+        "translation": "$\\hat{\\beta} > 0$ et X est plus grand que sa moyenne. La prévision est forcément…",
+        "note": "La droite passe par le point des deux moyennes et elle monte : à droite de la moyenne de X, elle est au-dessus de la moyenne de Y · rien ne dit qu'elle dépasse toutes les valeurs de Y observées",
+        "distractors": [
+          "en dessous de la moyenne de Y",
+          "égale à la moyenne de Y",
+          "au-dessus de toutes les valeurs de Y"
+        ],
+        "he": {
+          "word": "מעל הממוצע של Y",
+          "translation": "$\\hat{\\beta} > 0$ ו-X גדול מהממוצע שלו. התחזית היא בהכרח…",
+          "note": "הקו עובר דרך נקודת הממוצעים והוא עולה: מימין לממוצע של X הוא נמצא מעל הממוצע של Y · לא בטוח שהתחזית גבוהה מכל הערכים שנצפו של Y",
+          "distractors": [
+            "מתחת לממוצע של Y",
+            "שווה לממוצע של Y",
+            "מעל כל הערכים של Y"
+          ]
+        }
+      },
+      {
+        "word": "Ce que X n'explique pas dans Y",
+        "translation": "Dans le modèle $Y = \\alpha + \\beta X + U$, que représente $U$ ?",
+        "note": "$U$ est le terme d'erreur (טעות) : tout ce qui fait bouger Y en dehors de X · les pièges décrivent les autres morceaux : $\\alpha$ pour X égal à 0, $\\beta$ pour la hausse, et la prévision, qui laisse $U$ de côté",
+        "distractors": [
+          "La moyenne de Y quand X vaut 0",
+          "La hausse de Y quand X monte de 1",
+          "La prévision de Y pour un X donné"
+        ],
+        "he": {
+          "word": "מה ש-X לא מסביר ב-Y",
+          "translation": "במודל $Y = \\alpha + \\beta X + U$, מה מייצג $U$?",
+          "note": "$U$ הוא הטעות: כל מה שמשפיע על Y מלבד X · שאר התשובות מתארות את החלקים האחרים של המודל: $\\alpha$ כאשר X שווה 0, $\\beta$ עבור העלייה, והתחזית, שאינה כוללת את $U$",
+          "distractors": [
+            "הממוצע של Y כאשר X שווה 0",
+            "העלייה ב-Y כאשר X עולה ב-1",
+            "התחזית של Y עבור X נתון"
+          ]
         }
       }
     ]

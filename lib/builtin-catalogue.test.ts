@@ -274,8 +274,8 @@ test("a malformed data file degrades to no lists, never a crash", () => {
 });
 
 test("the real bundle: every list in both languages, French by default", () => {
-  assert.equal(builtinLists.length, 63);
-  assert.equal(builtinListsFor().length, 63);
+  assert.equal(builtinLists.length, 66);
+  assert.equal(builtinListsFor().length, 66);
   assert.equal(builtinListsFor("fr"), builtinLists);
   assert.deepEqual(
     builtinListsFor("he").map((list) => list.id),
@@ -300,9 +300,9 @@ test("the real bundle: the Hebrew library is AMIRNET and the courses", () => {
   const shown = hebrew.filter((list) => isListVisibleIn(list, "he"));
   const hidden = hebrew.filter((list) => !isListVisibleIn(list, "he"));
 
-  assert.equal(shown.length, 36);
+  assert.equal(shown.length, 37);
   assert.equal(shown.filter((list) => list.exam === "amirnet").length, 9);
-  assert.equal(shown.filter((list) => list.exam === undefined).length, 27);
+  assert.equal(shown.filter((list) => list.exam === undefined).length, 28);
   // An exam is shown whole or not at all: the mock exams draw from every list.
   assert.equal(shown.some((list) => list.exam === "yael"), false);
   assert.deepEqual(
@@ -329,6 +329,9 @@ test("the real bundle: the Hebrew library is AMIRNET and the courses", () => {
       "perso-oulpan-temps",
       "perso-oulpan-verbes",
       "perso-oulpan-ville",
+      // Off the statistics course: retired whole too.
+      "perso-stats-probabilites",
+      "perso-stats-sigma",
       "yael-completion-01-v2",
       "yael-completion-02-v2",
       "yael-milot-kishur-v2",

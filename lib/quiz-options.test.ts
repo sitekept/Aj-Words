@@ -5,6 +5,7 @@ import {
   answerFor,
   answerRequiresChoice,
   authoredDistractors,
+  isVerdictItem,
   buildOptions,
   canUseChoice,
   canUseClozeChoice,
@@ -713,4 +714,14 @@ test("an authored-choice card is labelled by what it asks", async () => {
   // An exam sentence never takes a course label, even with an arrow in it.
   assert.equal(authoredChoiceKind("A → B, then C.", { exam: "yael", section: "restatement" }), "restatement");
   assert.equal(AUTHORED_CHOICE_EYEBROWS.entry, "Choisis la bonne écriture");
+});
+
+test("a verdict question carries authored options with two traps, in one language only", () => {
+  const verdict = { word: "Faux", distractors: ["Vrai", "On ne peut pas savoir"] };
+  assert.ok(isVerdictItem(verdict) && hasAuthoredOptions(verdict));
+  assert.ok(isVerdictItem({ word: "נכון", distractors: ["לא נכון", "לא ניתן לדעת"] }));
+  assert.equal(isVerdictItem({ word: "Faux", distractors: ["Vrai"] }), false);
+  assert.equal(isVerdictItem({ word: "Faux", distractors: ["Vrai", "Peut-être"] }), false);
+  assert.equal(isVerdictItem({ word: "Faux", distractors: ["נכון", "On ne peut pas savoir"] }), false);
+  assert.equal(hasAuthoredOptions({ word: "4", distractors: ["5", "6"] }), false);
 });

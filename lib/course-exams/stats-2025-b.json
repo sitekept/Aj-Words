@@ -1,0 +1,540 @@
+{
+  "id": "stats-2025-b",
+  "listPrefix": "perso-stats-",
+  "minutes": 150,
+  "title": {
+    "fr": "D'après 2025 — moed B",
+    "he": "לפי 2025 — מועד ב'"
+  },
+  "groups": [
+    {
+      "id": "a",
+      "fr": [
+        "Le tableau donne le loyer mensuel de 100 logements, en ₪.",
+        {
+          "head": [
+            "Loyer",
+            "Logements"
+          ],
+          "rows": [
+            [
+              "2 000-3 000",
+              "20"
+            ],
+            [
+              "3 000-4 000",
+              "24"
+            ],
+            [
+              "4 000-5 000",
+              "20"
+            ],
+            [
+              "5 000-7 000",
+              "26"
+            ],
+            [
+              "7 000-11 000",
+              "10"
+            ]
+          ]
+        },
+        "σ se calcule en divisant par n. Pour des classes, on prend le centre. Réponses arrondies à deux décimales au plus."
+      ],
+      "he": [
+        "הטבלה מציגה את שכר הדירה החודשי של 100 דירות, בשקלים.",
+        {
+          "head": [
+            "שכר דירה",
+            "דירות"
+          ],
+          "rows": [
+            [
+              "2,000-3,000",
+              "20"
+            ],
+            [
+              "3,000-4,000",
+              "24"
+            ],
+            [
+              "4,000-5,000",
+              "20"
+            ],
+            [
+              "5,000-7,000",
+              "26"
+            ],
+            [
+              "7,000-11,000",
+              "10"
+            ]
+          ]
+        },
+        "את סטיית התקן מחשבים בחלוקה ב-n. כשהנתונים בקטעים, משתמשים באמצע הקטע. התשובות מעוגלות לשתי ספרות אחרי הנקודה לכל היותר."
+      ]
+    },
+    {
+      "id": "b",
+      "fr": [
+        "Pour six livraisons, on a relevé la distance en km (X) et le prix en ₪ (Y).",
+        {
+          "head": [
+            "Distance (X)",
+            "Prix (Y)"
+          ],
+          "rows": [
+            [
+              "30",
+              "160"
+            ],
+            [
+              "40",
+              "250"
+            ],
+            [
+              "60",
+              "130"
+            ],
+            [
+              "70",
+              "220"
+            ],
+            [
+              "100",
+              "340"
+            ],
+            [
+              "120",
+              "400"
+            ]
+          ]
+        },
+        "On prévoit le prix à partir de la distance."
+      ],
+      "he": [
+        "עבור שישה משלוחים נרשמו המרחק בק\"מ (X) והמחיר בשקלים (Y).",
+        {
+          "head": [
+            "מרחק (X)",
+            "מחיר (Y)"
+          ],
+          "rows": [
+            [
+              "30",
+              "160"
+            ],
+            [
+              "40",
+              "250"
+            ],
+            [
+              "60",
+              "130"
+            ],
+            [
+              "70",
+              "220"
+            ],
+            [
+              "100",
+              "340"
+            ],
+            [
+              "120",
+              "400"
+            ]
+          ]
+        },
+        "חוזים את המחיר לפי המרחק."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "fr": {
+        "prompt": "41 plantes, taille moyenne 25 cm. On en ajoute quatre : 10, 20, 50 et 65 cm. Nouvelle moyenne ?",
+        "answer": "26",
+        "traps": [
+          "36,25",
+          "30,6",
+          "25",
+          "28,5"
+        ],
+        "note": "On passe par les totaux. Avant : $41 \\cdot 25 = 1025$. On ajoute $10 + 20 + 50 + 65 = 145$, et il y a maintenant 45 plantes : $\\dfrac{1025 + 145}{45} = 26$. 30,6 est le milieu de 25 et de 36,25, la moyenne des quatre nouvelles : il oublie que les anciennes sont 41 et les nouvelles 4. 28,5 divise encore par 41."
+      },
+      "he": {
+        "prompt": "הגובה הממוצע של 41 צמחים הוא 25 ס\"מ. מוסיפים ארבעה צמחים בגובה 10, 20, 50 ו-65 ס\"מ. מהו הממוצע החדש?",
+        "answer": "26",
+        "traps": [
+          "36.25",
+          "30.6",
+          "25",
+          "28.5"
+        ],
+        "note": "מחשבים לפי הסכומים. לפני ההוספה: $41 \\cdot 25 = 1025$. מוסיפים $10 + 20 + 50 + 65 = 145$, ועכשיו יש 45 צמחים: $\\dfrac{1025 + 145}{45} = 26$. התשובה 30.6 היא האמצע בין 25 לבין 36.25, הממוצע של ארבעת החדשים: היא מתעלמת מכך שיש 41 ותיקים ורק 4 חדשים. 28.5 מתקבל כשממשיכים לחלק ב-41."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "41 plantes, taille médiane 24 cm. On en ajoute quatre : 10, 20, 50 et 65 cm. Nouvelle médiane ?",
+        "answer": "24",
+        "traps": [
+          "35",
+          "36,25",
+          "25",
+          "Impossible à calculer avec ces données"
+        ],
+        "note": "La médiane laisse autant de plantes de chaque côté. Parmi les nouvelles, deux sont sous 24 cm (10 et 20) et deux au-dessus (50 et 65). L'équilibre est gardé : avant, 24 était au rang 21 sur 41 ; maintenant, il est au rang 23 sur 45, toujours au milieu. Inutile de connaître les autres tailles. 35 est la médiane des quatre nouvelles seules."
+      },
+      "he": {
+        "prompt": "הגובה החציוני של 41 צמחים הוא 24 ס\"מ. מוסיפים ארבעה צמחים בגובה 10, 20, 50 ו-65 ס\"מ. מהו החציון החדש?",
+        "answer": "24",
+        "traps": [
+          "35",
+          "36.25",
+          "25",
+          "לא ניתן לחשב בנתונים הקיימים"
+        ],
+        "note": "החציון משאיר מספר שווה של צמחים בכל צד. מבין החדשים, שניים נמוכים מ-24 ס\"מ (10 ו-20) ושניים גבוהים ממנו (50 ו-65). האיזון נשמר: קודם 24 היה במקום ה-21 מתוך 41, ועכשיו הוא במקום ה-23 מתוך 45, עדיין באמצע. אין צורך לדעת את שאר הגבהים. 35 הוא החציון של ארבעת החדשים בלבד."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Asymétrie positive, $Q_1 = 20$ et $Q_3 = 60$. Affirmation : la médiane dépasse 40.",
+        "answer": "Faux",
+        "traps": [
+          "Vrai",
+          "On ne peut pas savoir"
+        ],
+        "note": "Quand l'asymétrie est positive, la médiane est plus près de $Q_1$ que de $Q_3$ : $Q_3 - Md > Md - Q_1$. Le milieu entre 20 et 60 est 40, donc la médiane est en dessous de 40. Répondre « Vrai », c'est penser que la queue à droite tire aussi la médiane au-delà du milieu. « On ne peut pas savoir » confond la valeur exacte, inconnue, et le côté, connu."
+      },
+      "he": {
+        "prompt": "בהתפלגות א-סימטרית חיובית נתון $Q_1 = 20$ ו-$Q_3 = 60$. טענה: החציון גדול מ-40.",
+        "answer": "לא נכון",
+        "traps": [
+          "נכון",
+          "לא ניתן לדעת"
+        ],
+        "note": "בא-סימטריה חיובית החציון קרוב ל-$Q_1$ יותר מאשר ל-$Q_3$: $Q_3 - Md > Md - Q_1$. האמצע בין 20 ל-60 הוא 40, ולכן החציון קטן מ-40. מי שענו \"נכון\" חשבו שהזנב מימין מושך גם את החציון אל מעבר לאמצע. התשובה \"לא ניתן לדעת\" מבלבלת בין הערך המדויק, שאינו ידוע, לבין הצד, שידוע."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "X vaut 0 (probabilité 0,1), 1 (0,3), 2 (probabilité non donnée) ou 3 (0,25). Espérance de X ?",
+        "answer": "1,75",
+        "traps": [
+          "1,5",
+          "1,05",
+          "0,35",
+          "0,44"
+        ],
+        "note": "Les probabilités font 1 au total, donc il manque $1 - 0{,}1 - 0{,}3 - 0{,}25 = 0{,}35$ pour la valeur 2. Puis on multiplie et on additionne : $0 + 1 \\cdot 0{,}3 + 2 \\cdot 0{,}35 + 3 \\cdot 0{,}25 = 1{,}75$. 1,05 oublie la valeur 2 et sa probabilité. 1,5 est la moyenne simple de 0, 1, 2 et 3. 0,35 n'est que la probabilité qui manquait."
+      },
+      "he": {
+        "prompt": "המשתנה X מקבל את הערך 0 בהסתברות 0.1, את הערך 1 בהסתברות 0.3, את הערך 2 בהסתברות שאינה נתונה ואת הערך 3 בהסתברות 0.25. מהי התוחלת של X?",
+        "answer": "1.75",
+        "traps": [
+          "1.5",
+          "1.05",
+          "0.35",
+          "0.44"
+        ],
+        "note": "סכום ההסתברויות הוא 1, ולכן ההסתברות החסרה של הערך 2 היא $1 - 0.1 - 0.3 - 0.25 = 0.35$. אחר כך מכפילים ומסכמים: $0 + 1 \\cdot 0.3 + 2 \\cdot 0.35 + 3 \\cdot 0.25 = 1.75$. התשובה 1.05 שוכחת את הערך 2 ואת ההסתברות שלו. 1.5 הוא הממוצע הפשוט של 0, 1, 2 ו-3. 0.35 היא רק ההסתברות שהייתה חסרה."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Prix des vélos d'un site, asymétrie positive. Affirmation : il y a moins de vélos sous le prix modal qu'au-dessus.",
+        "answer": "Vrai",
+        "traps": [
+          "Faux",
+          "On ne peut pas savoir"
+        ],
+        "note": "Asymétrie positive : $Mo < Md < \\bar{X}$. La médiane coupe les vélos en deux moitiés. Le prix modal est plus bas que la médiane, donc moins de la moitié des vélos sont en dessous de lui et plus de la moitié au-dessus. Répondre « Faux », c'est croire que le mode partage les données en deux : c'est la médiane qui le fait."
+      },
+      "he": {
+        "prompt": "התפלגות מחירי האופניים באתר מכירות היא א-סימטרית חיובית. טענה: מספר האופניים שמחירם נמוך מהמחיר השכיח קטן ממספר האופניים שמחירם גבוה ממנו.",
+        "answer": "נכון",
+        "traps": [
+          "לא נכון",
+          "לא ניתן לדעת"
+        ],
+        "note": "בא-סימטריה חיובית $Mo < Md < \\bar{X}$. החציון מחלק את האופניים לשני חצאים. המחיר השכיח נמוך מהחציון, ולכן פחות ממחצית האופניים נמצאים מתחתיו ויותר ממחציתם מעליו. מי שענו \"לא נכון\" חשבו שהשכיח מחלק את הנתונים לשניים: זה התפקיד של החציון."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Loyer moyen ?",
+        "answer": "4 700",
+        "traps": [
+          "3 920",
+          "5 480",
+          "5 100",
+          "4 500"
+        ],
+        "note": "On prend le centre de chaque classe : 2 500, 3 500, 4 500, 6 000 et 9 000. On multiplie par les fréquences ; en milliers : $50 + 84 + 90 + 156 + 90 = 470$. Puis $\\dfrac{470\\,000}{100} = 4\\,700$. 5 100 est la moyenne simple des centres : il oublie que les logements chers sont rares. 3 920 prend les bornes basses, 5 480 les bornes hautes."
+      },
+      "he": {
+        "prompt": "מהו שכר הדירה הממוצע?",
+        "answer": "4,700",
+        "traps": [
+          "3,920",
+          "5,480",
+          "5,100",
+          "4,500"
+        ],
+        "note": "לוקחים את אמצע כל קטע: 2,500; 3,500; 4,500; 6,000; 9,000. מכפילים בשכיחויות; באלפים: $50 + 84 + 90 + 156 + 90 = 470$. לאחר מכן $\\dfrac{470\\,000}{100} = 4\\,700$. התשובה 5,100 היא הממוצע הפשוט של אמצעי הקטעים: היא שוכחת שהדירות היקרות נדירות. 3,920 מתקבל מהגבולות התחתונים, ו-5,480 מהגבולות העליונים."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Loyer médian ?",
+        "answer": "4 500",
+        "traps": [
+          "4 000",
+          "6 000",
+          "6 500",
+          "50"
+        ],
+        "note": "Le rang cherché est $\\dfrac{100}{2} = 50$. Fréquences cumulées : 20, puis 44, puis 64. Le rang 50 tombe dans la classe 4 000-5 000. Le cours donne la classe, l'examen demande son centre : 4 500. 6 000 est le centre de la classe la plus fréquente, ce qui n'a rien à voir avec le milieu des logements. 50 est le rang, pas un loyer."
+      },
+      "he": {
+        "prompt": "מהו שכר הדירה החציוני?",
+        "answer": "4,500",
+        "traps": [
+          "4,000",
+          "6,000",
+          "6,500",
+          "50"
+        ],
+        "note": "המקום המבוקש הוא $\\dfrac{100}{2} = 50$. השכיחויות המצטברות: 20, אחר כך 44, אחר כך 64. המקום ה-50 נמצא בקטע 4,000-5,000. בקורס מציינים את הקטע, ובבחינה מבקשים את האמצע שלו: 4,500. התשובה 6,000 היא אמצע הקטע בעל השכיחות הגבוהה ביותר, ואין לה קשר לאמצע של הדירות. 50 הוא המקום ולא שכר דירה."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Quel est le mode ?",
+        "answer": "3 500",
+        "traps": [
+          "6 000",
+          "26",
+          "4 500",
+          "9 000"
+        ],
+        "note": "Les classes n'ont pas la même largeur, donc on compare les densités, la fréquence divisée par la largeur. Pour 1 000 ₪ : 20 ; 24 ; 20 ; $\\dfrac{26}{2} = 13$ ; $\\dfrac{10}{4} = 2{,}5$. La plus dense est 3 000-4 000. Le cours donne la classe, l'examen son centre : 3 500. 6 000 vient de la plus grande fréquence, 26, mais cette classe est deux fois plus large."
+      },
+      "he": {
+        "prompt": "מהו השכיח?",
+        "answer": "3,500",
+        "traps": [
+          "6,000",
+          "26",
+          "4,500",
+          "9,000"
+        ],
+        "note": "רוחב הקטעים אינו אחיד, ולכן משווים צפיפויות: שכיחות חלקי רוחב הקטע. לכל 1,000 ₪ מתקבל: 20; 24; 20; $\\dfrac{26}{2} = 13$; $\\dfrac{10}{4} = 2.5$. הקטע הצפוף ביותר הוא 3,000-4,000. בקורס מציינים את הקטע, ובבחינה את האמצע שלו: 3,500. התשובה 6,000 נובעת מהשכיחות הגבוהה ביותר, 26, אבל הקטע הזה רחב פי שניים."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Quelle est la forme de la distribution ?",
+        "answer": "Asymétrique positive",
+        "traps": [
+          "Asymétrique négative",
+          "En cloche",
+          "Uniforme",
+          "En U"
+        ],
+        "note": "On compare les trois mesures : mode 3 500, médiane 4 500, moyenne 4 700. Comme $Mo < Md < \\bar{X}$, la queue est à droite : quelques loyers très élevés tirent la moyenne vers le haut. L'asymétrie est positive. « Négative » vient de l'habitude de regarder où sont la plupart des logements, à gauche, au lieu de regarder où part la queue."
+      },
+      "he": {
+        "prompt": "מהי צורת ההתפלגות?",
+        "answer": "א-סימטרית חיובית",
+        "traps": [
+          "א-סימטרית שלילית",
+          "פעמונית",
+          "אחידה",
+          "דו-שיאית (עקומת U)"
+        ],
+        "note": "משווים את שלושת המדדים: השכיח 3,500, החציון 4,500 והממוצע 4,700. מאחר ש-$Mo < Md < \\bar{X}$, הזנב נמצא מימין: כמה דירות יקרות מאוד מושכות את הממוצע כלפי מעלה. הא-סימטריה חיובית. התשובה \"שלילית\" נובעת מההרגל להסתכל היכן נמצאות רוב הדירות, משמאל, במקום לראות לאיזה כיוון נמשך הזנב."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Écart-type du loyer ?",
+        "answer": "1 900",
+        "traps": [
+          "2 302",
+          "1 536",
+          "3 610 000",
+          "9 000"
+        ],
+        "note": "Les écarts entre les centres et la moyenne, 4 700, sont 2 200, 1 200, 200, 1 300 et 4 300. On les met au carré, on multiplie par les fréquences et on additionne, puis on divise par n : $\\sigma^2 = \\dfrac{361\\,000\\,000}{100} = 3\\,610\\,000$. Enfin $\\sigma = \\sqrt{3\\,610\\,000} = 1\\,900$. 3 610 000 est la variance, sans la racine. 2 302 oublie les fréquences."
+      },
+      "he": {
+        "prompt": "מהי סטיית התקן של שכר הדירה?",
+        "answer": "1,900",
+        "traps": [
+          "2,302",
+          "1,536",
+          "3,610,000",
+          "9,000"
+        ],
+        "note": "הסטיות של אמצעי הקטעים מהממוצע, 4,700, הן בגודל 2,200; 1,200; 200; 1,300; 4,300. מעלים בריבוע, מכפילים בשכיחויות ומסכמים, ואז מחלקים ב-n: $\\sigma^2 = \\dfrac{361\\,000\\,000}{100} = 3\\,610\\,000$. לבסוף $\\sigma = \\sqrt{3\\,610\\,000} = 1\\,900$. התשובה 3,610,000 היא השונות, בלי השורש. 2,302 מתעלם מהשכיחויות."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Quelle part des loyers dépasse la moyenne d'au moins 1,21 écart-type ?",
+        "answer": "10 %",
+        "traps": [
+          "36 %",
+          "26 %",
+          "90 %",
+          "16 %"
+        ],
+        "note": "On cherche la borne : $4\\,700 + 1{,}21 \\cdot 1\\,900 = 6\\,999$, soit 7 000 ₪ à 1 ₪ près. Au-dessus, il n'y a que la dernière classe : 10 logements sur 100. 36 % ajoute la classe 5 000-7 000, qui est sous la borne. 16 % est la part au-delà d'un écart-type dans une courbe en cloche : ce n'est pas la forme de ces loyers."
+      },
+      "he": {
+        "prompt": "באיזה אחוז מהדירות שכר הדירה גבוה מהממוצע ב-1.21 סטיות תקן לפחות?",
+        "answer": "10%",
+        "traps": [
+          "36%",
+          "26%",
+          "90%",
+          "16%"
+        ],
+        "note": "מחשבים את הגבול: $4\\,700 + 1.21 \\cdot 1\\,900 = 6\\,999$, כלומר 7,000 ₪ בהפרש של 1 ₪. מעליו נמצא רק הקטע האחרון: 10 דירות מתוך 100. התשובה 36% מוסיפה את הקטע 5,000-7,000, שנמצא מתחת לגבול. 16% הוא החלק שמעל סטיית תקן אחת בהתפלגות פעמונית, וזו אינה הצורה של שכר הדירה כאן."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Quel graphique convient le mieux ?",
+        "answer": "Histogramme",
+        "traps": [
+          "Bâtons",
+          "Camembert",
+          "Nuage de points"
+        ],
+        "note": "Le loyer est une variable continue rangée en classes de largeurs différentes. Dans un histogramme, la hauteur est la densité et l'aire montre la fréquence : une classe large ne paraît donc pas plus importante qu'elle ne l'est. Avec des bâtons, la classe 5 000-7 000 serait la plus haute alors qu'elle est moins dense que 3 000-4 000."
+      },
+      "he": {
+        "prompt": "איזה תרשים מתאים ביותר?",
+        "answer": "היסטוגרמה",
+        "traps": [
+          "דיאגרמת מקלות",
+          "דיאגרמת מעגל",
+          "דיאגרמת פיזור"
+        ],
+        "note": "שכר הדירה הוא משתנה רציף, המחולק לקטעים ברוחב שונה. בהיסטוגרמה הגובה הוא הצפיפות והשטח מראה את השכיחות, ולכן קטע רחב אינו נראה חשוב יותר ממה שהוא. בדיאגרמת מקלות הקטע 5,000-7,000 היה הגבוה ביותר, אף שהוא צפוף פחות מהקטע 3,000-4,000."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Coefficient de corrélation de Pearson ?",
+        "answer": "$0{,}83$",
+        "traps": [
+          "$0{,}69$",
+          "$2{,}5$",
+          "$0{,}28$",
+          "$-0{,}83$"
+        ],
+        "note": "Moyennes : $\\bar{X} = 70$ et $\\bar{Y} = 250$. La somme des produits des écarts est $15\\,000$. Les sommes des carrés des écarts sont $6\\,000$ pour X et $54\\,000$ pour Y. Donc $r = \\dfrac{15\\,000}{\\sqrt{6\\,000 \\cdot 54\\,000}} = \\dfrac{15\\,000}{18\\,000} \\approx 0{,}83$. $2{,}5$ est la pente de la droite : un r ne dépasse jamais 1. $0{,}69$ est le carré de r."
+      },
+      "he": {
+        "prompt": "מהו מקדם המתאם של פירסון?",
+        "answer": "$0.83$",
+        "traps": [
+          "$0.69$",
+          "$2.5$",
+          "$0.28$",
+          "$-0.83$"
+        ],
+        "note": "הממוצעים: $\\bar{X} = 70$ ו-$\\bar{Y} = 250$. סכום מכפלות הסטיות הוא $15\\,000$. סכומי ריבועי הסטיות הם $6\\,000$ עבור X ו-$54\\,000$ עבור Y. לכן $r = \\dfrac{15\\,000}{\\sqrt{6\\,000 \\cdot 54\\,000}} = \\dfrac{15\\,000}{18\\,000} \\approx 0.83$. $2.5$ הוא שיפוע הקו: מקדם המתאם לעולם אינו גדול מ-1. $0.69$ הוא הריבוע של מקדם המתאם."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Que vaut $\\hat{\\alpha}$ ?",
+        "answer": "$75$",
+        "traps": [
+          "$425$",
+          "$0{,}56$",
+          "$250$",
+          "$-555$"
+        ],
+        "note": "La droite passe par le point des moyennes, donc $\\hat{\\alpha} = \\bar{Y} - \\hat{\\beta} \\cdot \\bar{X}$. Avec $\\hat{\\beta} = \\dfrac{15\\,000}{6\\,000} = 2{,}5$, on a $\\hat{\\alpha} = 250 - 2{,}5 \\cdot 70 = 75$. $425$ additionne au lieu de soustraire. $0{,}56$ et $-555$ échangent les rôles de X et de Y : ici on prévoit le prix, c'est lui qui est Y."
+      },
+      "he": {
+        "prompt": "מהו הערך של $\\hat{\\alpha}$?",
+        "answer": "$75$",
+        "traps": [
+          "$425$",
+          "$0.56$",
+          "$250$",
+          "$-555$"
+        ],
+        "note": "קו הרגרסיה עובר דרך נקודת הממוצעים, ולכן $\\hat{\\alpha} = \\bar{Y} - \\hat{\\beta} \\cdot \\bar{X}$. מאחר ש-$\\hat{\\beta} = \\dfrac{15\\,000}{6\\,000} = 2.5$, מתקבל $\\hat{\\alpha} = 250 - 2.5 \\cdot 70 = 75$. $425$ מתקבל כשמחברים במקום לחסר. $0.56$ וגם $-555$ מתקבלים כשמחליפים בין התפקידים של X ושל Y: כאן חוזים את המחיר, ולכן הוא Y."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Que vaut $\\hat{\\beta}$ ?",
+        "answer": "2,5",
+        "traps": [
+          "0,28",
+          "0,83",
+          "0,4",
+          "75"
+        ],
+        "note": "On divise la somme des produits des écarts par la somme des carrés des écarts de X, la variable qui explique : $\\hat{\\beta} = \\dfrac{15\\,000}{6\\,000} = 2{,}5$. Un kilomètre de plus ajoute 2,5 ₪ au prix prévu. 0,28 divise par les carrés de Y ($54\\,000$) : c'est la pente pour prévoir la distance. 0,83 est r, et 0,4 est la fraction à l'envers."
+      },
+      "he": {
+        "prompt": "מהו הערך של $\\hat{\\beta}$?",
+        "answer": "2.5",
+        "traps": [
+          "0.28",
+          "0.83",
+          "0.4",
+          "75"
+        ],
+        "note": "מחלקים את סכום מכפלות הסטיות בסכום ריבועי הסטיות של X, המשתנה המסביר: $\\hat{\\beta} = \\dfrac{15\\,000}{6\\,000} = 2.5$. כל קילומטר נוסף מוסיף 2.5 ₪ למחיר החזוי. התשובה 0.28 מתקבלת כשמחלקים בריבועים של Y ($54\\,000$): זה השיפוע לחיזוי המרחק. 0.83 הוא מקדם המתאם, ו-0.4 הוא השבר ההפוך."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Quel prix la droite prévoit-elle pour 90 km ?",
+        "answer": "300 ₪",
+        "traps": [
+          "77,5 ₪",
+          "225 ₪",
+          "250 ₪",
+          "6 752,5 ₪"
+        ],
+        "note": "On remplace X par 90 dans l'équation de la droite : $\\hat{Y} = 75 + 2{,}5 \\cdot 90 = 75 + 225 = 300$. 225 ₪ oublie $\\hat{\\alpha}$, la partie du prix qui ne dépend pas de la distance. 77,5 ₪ ajoute $\\hat{\\beta}$ sans le multiplier par 90. 250 ₪ est le prix moyen : la droite le prévoit pour 70 km, la distance moyenne."
+      },
+      "he": {
+        "prompt": "איזה מחיר חוזה קו הרגרסיה למשלוח למרחק של 90 ק\"מ?",
+        "answer": "300 ₪",
+        "traps": [
+          "77.5 ₪",
+          "225 ₪",
+          "250 ₪",
+          "6,752.5 ₪"
+        ],
+        "note": "מציבים 90 במקום X במשוואת הקו: $\\hat{Y} = 75 + 2.5 \\cdot 90 = 75 + 225 = 300$. התשובה 225 ₪ שוכחת את $\\hat{\\alpha}$, החלק במחיר שאינו תלוי במרחק. 77.5 ₪ מתקבל כשמוסיפים את $\\hat{\\beta}$ בלי להכפיל אותו ב-90. 250 ₪ הוא המחיר הממוצע: הקו חוזה אותו עבור 70 ק\"מ, המרחק הממוצע."
+      }
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { FIGURE_NAMES, figureAlt, figureGeometry, isFigureName, measuresOf, plotGeometry } from "./figures.ts";
 import { MICRO_PLOTS } from "./figures-micro.ts";
+import { STATS_PLOTS } from "./figures-stats.ts";
 import { hasFigure, hasRichMarkup, parseRichText, plainText, withoutRichSegments } from "./rich-text.ts";
 import { isClozeText } from "./cloze.ts";
 
@@ -158,5 +159,40 @@ test("the micro-economics graphs stay in their box and are all different", () =>
     const picture = JSON.stringify(plot);
     assert.equal(seen.get(picture), undefined, `${name} = ${seen.get(picture)}`);
     seen.set(picture, name);
+  }
+});
+
+test("the scatter clouds of the statistics lists have the link their name says", () => {
+  const correlation = (name: string) => {
+    const dots = plotGeometry(name)!.dots;
+    const mean = (key: "x" | "y") => dots.reduce((sum, dot) => sum + dot[key], 0) / dots.length;
+    const [mx, my] = [mean("x"), mean("y")];
+    const sum = (of: (dot: { x: number; y: number }) => number) =>
+      dots.reduce((total, dot) => total + of(dot), 0);
+    return (
+      sum(({ x, y }) => (x - mx) * (y - my)) /
+      Math.sqrt(sum(({ x }) => (x - mx) ** 2) * sum(({ y }) => (y - my) ** 2))
+    );
+  };
+  const between = (name: string, low: number, high: number) => {
+    const r = correlation(name);
+    assert.ok(r > low && r < high, `${name}: r = ${r}`);
+  };
+  between("nuage-positif-fort", 0.95, 1);
+  between("nuage-positif-faible", 0.4, 0.6);
+  between("nuage-negatif", -1, -0.8);
+  between("nuage-nul", -0.1, 0.1);
+});
+
+test("the statistics plots stay in their box", () => {
+  for (const name of Object.keys(STATS_PLOTS)) {
+    const plot = plotGeometry(name)!;
+    const points = [
+      ...plot.dots.map(({ x, y }) => [x, y]),
+      ...plot.areas.flat(),
+      ...plot.marks.flatMap((mark) => [mark.from, mark.to])
+    ];
+    assert.ok(points.length >= 7, name);
+    for (const value of points.flat()) assert.ok(value >= 0 && value <= 1, `${name}: ${value}`);
   }
 });

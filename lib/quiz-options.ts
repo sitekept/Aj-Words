@@ -58,6 +58,7 @@ import { isClozeText } from "./cloze.ts";
 import { hasFigure, hasRichMarkup, hasTAccount } from "./rich-text.ts";
 import { sharesRelationTag } from "./relation-tags.ts";
 import { MESSAGES, type Messages } from "./i18n/index.ts";
+import type { Locale } from "./locale.ts";
 import type { QuizDirection, VocabularyItem } from "@/types/vocabulary";
 
 export const CHOICE_OPTION_COUNT = 4;
@@ -170,10 +171,28 @@ export const authoredDistractors = (
   return kept;
 };
 
-/** Whether the card carries enough hand-written distractors to fill a question. */
+/** The options of a « true or false » exam question, always shown in this order. */
+export const VERDICT_OPTIONS: Record<Locale, readonly string[]> = {
+  fr: ["Vrai", "Faux", "On ne peut pas savoir"],
+  he: ["נכון", "לא נכון", "לא ניתן לדעת"]
+};
+
+/** A question whose options are exactly the three verdicts of one language. */
+export const isVerdictItem = (item: Pick<VocabularyItem, "word" | "distractors">): boolean => {
+  const options = [item.word, ...(item.distractors ?? [])];
+  return Object.values(VERDICT_OPTIONS).some(
+    (verdicts) =>
+      options.length === verdicts.length && verdicts.every((verdict) => options.includes(verdict))
+  );
+};
+
+/**
+ * Whether the card carries enough hand-written distractors to fill a question:
+ * three, or the two other verdicts of a « true or false » exam question.
+ */
 export const hasAuthoredOptions = (
   item: Pick<VocabularyItem, "word" | "distractors">
-): boolean => authoredDistractors(item).length >= DISTRACTOR_COUNT;
+): boolean => authoredDistractors(item).length >= DISTRACTOR_COUNT || isVerdictItem(item);
 
 /**
  * Restatement card: a non-cloze card with authored options. Always asked

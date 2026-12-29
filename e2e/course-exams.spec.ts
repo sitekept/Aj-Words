@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
-import { openAllCourses, seedExamChoice, seedLocale } from "./helpers";
+import { frenchTitleOf, hebrewTitleOf, openAllCourses, seedExamChoice, seedLocale } from "./helpers";
 
 // The exams of a course (lib/course-exams.ts): inside the micro-economics
 // block, one clock for the whole paper, five options, the shared data above
@@ -10,19 +10,25 @@ import { openAllCourses, seedExamChoice, seedLocale } from "./helpers";
 test.use({ storageState: { cookies: [], origins: [] } });
 
 type Locale = "fr" | "he";
-const PAPER = "micro-2026-a";
-const paper = JSON.parse(
-  readFileSync(join(process.cwd(), "lib", "course-exams", `${PAPER}.json`), "utf8")
-);
+const paperOf = (id: string) =>
+  JSON.parse(readFileSync(join(process.cwd(), "lib", "course-exams", `${id}.json`), "utf8"));
+const paper = paperOf("micro-2026-a");
 const total: number = paper.questions.length;
 
-const openExam = async (page: Page, locale: Locale) => {
+/** The practice exams of the course that holds `listId`: two courses have some. */
+const examsOf = (page: Page, locale: Locale, listId = "perso-micro-fpp") =>
+  page
+    .locator(".library-course")
+    .filter({ hasText: locale === "he" ? hebrewTitleOf(listId) : frenchTitleOf(listId) })
+    .locator(".course-exams");
+
+const openExam = async (page: Page, locale: Locale, listId?: string, title = paper.title[locale]) => {
   await seedLocale(page, locale);
   await seedExamChoice(page, "perso");
   await page.goto("/");
   await openAllCourses(page);
-  await page.locator(".course-exams > summary").click();
-  await page.locator(".course-exams .mock-card").filter({ hasText: paper.title[locale] }).click();
+  await examsOf(page, locale, listId).locator("> summary").click();
+  await examsOf(page, locale, listId).locator(".mock-card").filter({ hasText: title }).click();
   await page.getByRole("dialog").locator("button").last().click();
   await expect(page.locator(".quiz-prompt h2")).toBeVisible();
 };
@@ -87,7 +93,7 @@ for (const locale of ["fr", "he"] as const) {
     await page.locator(".study-exit").click();
     await expect(page.locator(".due-badge")).toHaveCount(0);
     await expect(
-      page.locator(".course-exams .mock-card").filter({ hasText: paper.title[locale] })
+      examsOf(page, locale).locator(".mock-card").filter({ hasText: paper.title[locale] })
     ).toContainText(new RegExp(`\\d+/${total}`));
   });
 }
@@ -105,8 +111,8 @@ test("a course exam is paused by leaving, resumed after a reload, and stopped", 
 
   await page.reload();
   await openAllCourses(page);
-  await page.locator(".course-exams > summary").click();
-  const card = page.locator(".course-exams .mock-card").filter({ hasText: paper.title.fr });
+  await examsOf(page, "fr").locator("> summary").click();
+  const card = examsOf(page, "fr").locator(".mock-card").filter({ hasText: paper.title.fr });
   await expect(card).toContainText("En pause");
   await card.click();
   await page.getByRole("button", { name: "Reprendre l’examen" }).click();
@@ -119,3 +125,51 @@ test("a course exam is paused by leaving, resumed after a reload, and stopped", 
   await expect(page.locator(".exam-correction-item")).toHaveCount(total);
   await expect(page.locator(".exam-correction-item").nth(5)).toContainText("Non répondue");
 });
+
+// Statistics: the number of options follows the past paper, and « true /
+// false / cannot be known » stay in this order, also after a reload.
+for (const locale of ["fr", "he"] as const) {
+  test(`a statistics exam keeps the options of its paper (${locale})`, async ({ page }) => {
+    test.setTimeout(90_000);
+    const stats = paperOf("stats-2023-a");
+    type Question = { fr: { answer: string; traps: string[] }; he: { answer?: string; traps?: string[] } };
+    const questions: Question[] = stats.questions;
+    const verdicts = locale === "he"
+      ? ["נכון", "לא נכון", "לא ניתן לדעת"]
+      : ["Vrai", "Faux", "On ne peut pas savoir"];
+    await openExam(page, locale, "perso-stats-regression", stats.title[locale]);
+
+    for (const [index, question] of questions.entries()) {
+      await expect(count(page)).toHaveText(`${index + 1} / ${questions.length}`);
+      const size = question.fr.traps.length + 1;
+      await expect(page.getByRole("radio")).toHaveCount(size);
+      expect(await page.locator(".question-card").innerText()).not.toMatch(/\$[^$]+\$/);
+      await expectNoSidewaysScroll(page);
+      if (size === 3) {
+        const shown = await page.getByRole("radio").allInnerTexts();
+        verdicts.forEach((verdict, place) => expect(shown[place]).toContain(verdict));
+      }
+      if (index === 1) {
+        await page.reload();
+        await openAllCourses(page);
+        await examsOf(page, locale, "perso-stats-regression").locator("> summary").click();
+        await examsOf(page, locale, "perso-stats-regression")
+          .locator(".mock-card")
+          .filter({ hasText: stats.title[locale] })
+          .click();
+        await page.getByRole("dialog").locator("button").last().click();
+        await expect(page.getByRole("radio")).toHaveCount(3);
+      }
+      // The right answer each time: a whole paper can be won.
+      const right = { ...question.fr, ...(locale === "he" ? question.he : {}) }.answer;
+      if (size === 3) await page.getByRole("radio").nth(verdicts.indexOf(right)).click();
+      else await page.getByRole("radio").first().click();
+      await submit(page).click();
+    }
+
+    await expect(page.locator(".score-ring")).toBeVisible();
+    await expect(page.locator(".exam-correction-item")).toHaveCount(questions.length);
+    await expect(page.locator(".exam-correction-note")).toHaveCount(questions.length);
+    await expectNoSidewaysScroll(page);
+  });
+}

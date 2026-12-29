@@ -95,7 +95,15 @@ export const figures = {
     "prix-bas-demande": "Prix P₁ sous le croisement de D et S ; en gras, de l'axe jusqu'à D",
     "prix-haut-ecart": "Prix P₁ au-dessus du croisement de D et S ; en gras, de D jusqu'à S",
     "prix-haut-offert": "Prix P₁ au-dessus du croisement de D et S ; en gras, de l'axe jusqu'à S",
-    "prix-haut-demande": "Prix P₁ au-dessus du croisement de D et S ; en gras, de l'axe jusqu'à D"
+    "prix-haut-demande": "Prix P₁ au-dessus du croisement de D et S ; en gras, de l'axe jusqu'à D",
+    "nuage-positif-fort": "Dix points serrés autour d'une droite qui monte",
+    "nuage-positif-faible": "Dix points très écartés, un peu plus hauts vers la droite",
+    "nuage-negatif": "Dix points de plus en plus bas vers la droite",
+    "nuage-nul": "Dix points éparpillés, sans direction",
+    "regression-erreur":
+      "Cinq points et la droite Ŷ ; en gras, la distance verticale entre un point et la droite",
+    "histogramme-inegal":
+      "Quatre rectangles accolés de largeurs différentes ; le plus haut est étroit, le plus large est le plus bas"
   },
   /**
    * A T-account (`[[T:…]]`) in words. The side names חובה / זכות are the

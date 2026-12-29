@@ -719,18 +719,29 @@ const codeStructure = (code: string) =>
     .replace(/(?<![\p{L}\p{N}_])\p{Ll}[\p{L}\p{N}_]*/gu, "…");
 
 /**
+ * A French decimal comma of a formula (`$0{,}75$`) as the Hebrew version writes
+ * it (`$0.75$`): the one number convention that differs between the two.
+ */
+const withDecimalPoint = (tex: string) => tex.replace(/(?<=\d)\{,\}(?=\d)/g, ".");
+
+/**
  * The markup of a field (math, code, figures, T-accounts), as written — or,
  * with `structure`, with the words of each formula's `\text{…}` and the
  * argument names and texts of each piece of code blanked out.
  */
-const markupOf = (value: unknown, options: { structure?: boolean } = {}): string[] => {
+const markupOf = (
+  value: unknown,
+  options: { structure?: boolean; french?: boolean } = {}
+): string[] => {
   const values = Array.isArray(value) ? value : typeof value === "string" ? [value] : [];
   return values.flatMap((text) =>
     typeof text === "string"
       ? parseRichText(text)
           .filter((segment) => segment.kind !== "text")
           .map((segment) => {
-            const source = text.slice(segment.start, segment.end);
+            const written = text.slice(segment.start, segment.end);
+            const source =
+              options.french && segment.kind === "math" ? withDecimalPoint(written) : written;
             if (!options.structure) return `${segment.kind}:${source}`;
             return `${segment.kind}:${
               segment.kind === "math"
@@ -763,7 +774,10 @@ const verbatimMarkupOf = (value: unknown): string[] => {
               !(segment.kind === "code" &&
                 findFrenchInCode(text.slice(segment.start, segment.end)))
           )
-          .map((segment) => `${segment.kind}:${text.slice(segment.start, segment.end)}`)
+          .map((segment) => {
+            const written = text.slice(segment.start, segment.end);
+            return `${segment.kind}:${segment.kind === "math" ? withDecimalPoint(written) : written}`;
+          })
       : []
   );
 };
@@ -790,7 +804,8 @@ const multisetDiff = (a: string[], b: string[]) => {
  * are compared by structure only.) Code likewise: a piece with French
  * argument names or texts (« =MAX(plage) », « "Validé" ») keeps its functions,
  * references and punctuation and has its words translated; a piece with none
- * (« =SUM(A1:A10) ») stays exactly as written.
+ * (« =SUM(A1:A10) ») stays exactly as written. A decimal is written the way
+ * each language does: `0{,}5` in French is `0.5` in Hebrew.
  */
 export const checkMarkupParity = (
   entries: readonly BuiltinVocabularyEntry[]
@@ -817,7 +832,7 @@ export const checkMarkupParity = (
         const where = cardWhere(french, index, field);
         // The structure: the same formulas, words of `\text{…}` aside.
         const structure = multisetDiff(
-          markupOf(term[field], { structure: true }),
+          markupOf(term[field], { structure: true, french: true }),
           markupOf(hebrewTerm?.[field], { structure: true })
         );
         if (structure.missing.length || structure.added.length) {

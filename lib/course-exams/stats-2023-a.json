@@ -1,0 +1,583 @@
+{
+  "id": "stats-2023-a",
+  "listPrefix": "perso-stats-",
+  "minutes": 150,
+  "title": {
+    "fr": "D'après 2023 — moed A",
+    "he": "לפי 2023 — מועד א'"
+  },
+  "groups": [
+    {
+      "id": "a",
+      "fr": [
+        "Une entreprise a relevé le nombre de jours de télétravail par mois de ses 100 employés.",
+        {
+          "head": [
+            "Jours",
+            "Employés"
+          ],
+          "rows": [
+            [
+              "0",
+              "6"
+            ],
+            [
+              "2",
+              "10"
+            ],
+            [
+              "4",
+              "18"
+            ],
+            [
+              "6",
+              "30"
+            ],
+            [
+              "8",
+              "36"
+            ]
+          ]
+        },
+        "σ se calcule en divisant par n. Réponses arrondies à deux décimales au plus."
+      ],
+      "he": [
+        "בחברה מסוימת בדקו כמה ימים בחודש עובד מהבית כל אחד מ-100 העובדים.",
+        {
+          "head": [
+            "ימי עבודה מהבית",
+            "מספר עובדים"
+          ],
+          "rows": [
+            [
+              "0",
+              "6"
+            ],
+            [
+              "2",
+              "10"
+            ],
+            [
+              "4",
+              "18"
+            ],
+            [
+              "6",
+              "30"
+            ],
+            [
+              "8",
+              "36"
+            ]
+          ]
+        },
+        "את סטיית התקן מחשבים בחלוקה במספר התצפיות. התשובות מעוגלות לשתי ספרות אחרי הנקודה לכל היותר."
+      ]
+    },
+    {
+      "id": "b",
+      "fr": [
+        "Pour six étudiants, on a noté la distance entre leur logement et le campus, en km (X), et les heures passées à la bibliothèque par mois (Y).",
+        {
+          "head": [
+            "Distance en km (X)",
+            "Heures par mois (Y)"
+          ],
+          "rows": [
+            [
+              "2",
+              "14"
+            ],
+            [
+              "3",
+              "29"
+            ],
+            [
+              "5",
+              "24"
+            ],
+            [
+              "7",
+              "17"
+            ],
+            [
+              "11",
+              "5"
+            ],
+            [
+              "14",
+              "7"
+            ]
+          ]
+        },
+        "On prévoit les heures à partir de la distance."
+      ],
+      "he": [
+        "עבור שישה סטודנטים רשמו את המרחק בין מקום המגורים לקמפוס בק\"מ (X) ואת מספר השעות בחודש שהם מבלים בספרייה (Y).",
+        {
+          "head": [
+            "מרחק בק\"מ (X)",
+            "שעות בחודש (Y)"
+          ],
+          "rows": [
+            [
+              "2",
+              "14"
+            ],
+            [
+              "3",
+              "29"
+            ],
+            [
+              "5",
+              "24"
+            ],
+            [
+              "7",
+              "17"
+            ],
+            [
+              "11",
+              "5"
+            ],
+            [
+              "14",
+              "7"
+            ]
+          ]
+        },
+        "חוזים את מספר השעות לפי המרחק."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "fr": {
+        "prompt": "Tous les loyers d'un immeuble baissent de 20 %, puis montent de 150 ₪. Affirmation : le ציון תקן du loyer de Dana baisse.",
+        "answer": "Faux",
+        "traps": [
+          "Vrai",
+          "On ne peut pas savoir"
+        ],
+        "note": "Baisse de 20 % : l'écart entre le loyer de Dana et la moyenne est multiplié par 0,8, et σ aussi. Hausse de 150 ₪ : ni l'écart ni σ ne bougent. Donc $Z = \\dfrac{0{,}8 \\cdot (X - \\bar{X})}{0{,}8 \\cdot \\sigma} = \\dfrac{X - \\bar{X}}{\\sigma}$, comme avant. « Vrai » confond le loyer, qui peut baisser, avec sa place parmi les autres, qui reste la même."
+      },
+      "he": {
+        "prompt": "שכר הדירה של כל הדירות בבניין יורד ב-20% ולאחר מכן עולה ב-150 ₪. טענה: ציון התקן של שכר הדירה של דנה יורד.",
+        "answer": "לא נכון",
+        "traps": [
+          "נכון",
+          "לא ניתן לדעת"
+        ],
+        "note": "ירידה של 20%: הסטייה של שכר הדירה של דנה מהממוצע מוכפלת ב-0.8 וגם סטיית התקן מוכפלת ב-0.8. תוספת של 150 ₪: הסטייה מהממוצע וסטיית התקן לא משתנות. לכן $Z = \\dfrac{0.8 \\cdot (X - \\bar{X})}{0.8 \\cdot \\sigma} = \\dfrac{X - \\bar{X}}{\\sigma}$ בדיוק כמו קודם. מי שעונה \"נכון\" מבלבל בין שכר הדירה עצמו, שיכול לרדת, לבין מיקומו ביחס לאחרים, שנשאר זהה."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Chorale A : âge moyen 80 ans, écart-type 12. Chorale B : 50 ans, écart-type 10. Affirmation : la chorale B est plus homogène en âge.",
+        "answer": "Faux",
+        "traps": [
+          "Vrai",
+          "On ne peut pas savoir"
+        ],
+        "note": "Les moyennes sont différentes : on compare les c.v, pas les écarts-types. Chorale A : $\\dfrac{12}{80} \\cdot 100 = 15$, donc 15 %. Chorale B : $\\dfrac{10}{50} \\cdot 100 = 20$, donc 20 %. Le c.v le plus petit est celui de A : c'est elle la plus homogène. « Vrai » vient de la comparaison directe des écarts-types, 10 contre 12."
+      },
+      "he": {
+        "prompt": "במקהלה הראשונה הגיל הממוצע הוא 80 וסטיית התקן 12. במקהלה השנייה הגיל הממוצע הוא 50 וסטיית התקן 10. טענה: המקהלה השנייה הומוגנית יותר בגיל.",
+        "answer": "לא נכון",
+        "traps": [
+          "נכון",
+          "לא ניתן לדעת"
+        ],
+        "note": "הממוצעים שונים, ולכן משווים את מקדמי ההשתנות ולא את סטיות התקן. במקהלה הראשונה: $\\dfrac{12}{80} \\cdot 100 = 15$, כלומר 15%. במקהלה השנייה: $\\dfrac{10}{50} \\cdot 100 = 20$, כלומר 20%. מקדם ההשתנות של המקהלה הראשונה קטן יותר, ולכן היא ההומוגנית יותר. מי שעונה \"נכון\" משווה ישירות את סטיות התקן, 10 מול 12."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Primes, distribution symétrique. On retire 80 ₪ aux primes au-dessus de la moyenne, on ajoute 80 ₪ à celles en dessous. Affirmation : la moyenne ne change pas.",
+        "answer": "Vrai",
+        "traps": [
+          "Faux",
+          "On ne peut pas savoir"
+        ],
+        "note": "Dans une distribution symétrique, il y a autant de primes au-dessus de la moyenne qu'en dessous. S'il y en a $k$ de chaque côté, on retire $80k$ d'un côté et on ajoute $80k$ de l'autre : le total ne bouge pas, la moyenne non plus. « Faux » serait juste pour une distribution asymétrique, où les deux côtés ne comptent pas le même nombre de primes."
+      },
+      "he": {
+        "prompt": "התפלגות הבונוסים בחברה מסוימת היא סימטרית. מכל בונוס שמעל הממוצע מורידים 80 ₪, ולכל בונוס שמתחת לממוצע מוסיפים 80 ₪. טענה: הממוצע לא משתנה.",
+        "answer": "נכון",
+        "traps": [
+          "לא נכון",
+          "לא ניתן לדעת"
+        ],
+        "note": "בהתפלגות סימטרית מספר הבונוסים שמעל הממוצע שווה למספר הבונוסים שמתחתיו. אם יש $k$ בונוסים בכל צד, מורידים $80k$ מצד אחד ומוסיפים $80k$ בצד השני: הסכום הכולל לא משתנה וגם הממוצע לא. \"לא נכון\" מתאים להתפלגות א-סימטרית, שבה מספר הבונוסים בשני הצדדים אינו שווה."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Asymétrie positive, $Q_1 = 40$ et $Q_3 = 90$. Affirmation : la moyenne est d'au moins 65.",
+        "answer": "On ne peut pas savoir",
+        "traps": [
+          "Vrai",
+          "Faux"
+        ],
+        "note": "Asymétrie positive : $Q_3 - Q_2 > Q_2 - Q_1$, donc la médiane est sous le milieu $\\dfrac{40 + 90}{2} = 65$. On sait aussi que $\\bar{X} > Md$. Mais une moyenne plus grande que la médiane peut tomber avant ou après 65 : avec une médiane de 50, une moyenne de 60 convient, une moyenne de 70 aussi. « Vrai » prend 65 pour la médiane, et « Faux » applique à la moyenne une règle qui parle de la médiane. Dans l'examen de 2023, la réponse attendue était « vrai » : elle ne découle pas des données."
+      },
+      "he": {
+        "prompt": "סדרת נתונים מתפלגת בצורה א-סימטרית חיובית, עם $Q_1 = 40$ ו-$Q_3 = 90$. טענה: ערכו של הממוצע הוא 65 או יותר.",
+        "answer": "לא ניתן לדעת",
+        "traps": [
+          "נכון",
+          "לא נכון"
+        ],
+        "note": "בהתפלגות א-סימטרית חיובית $Q_3 - Q_2 > Q_2 - Q_1$, ולכן החציון קטן מהאמצע שבין שני הרבעונים $\\dfrac{40 + 90}{2} = 65$. ידוע גם ש-$\\bar{X} > Md$. אבל ממוצע שגדול מהחציון יכול להיות מתחת ל-65 או מעליו: אם החציון הוא 50, גם ממוצע של 60 אפשרי וגם ממוצע של 70. מי שעונה \"נכון\" מתייחס ל-65 כאילו הוא החציון, ומי שעונה \"לא נכון\" מחיל על הממוצע כלל שעוסק בחציון. במבחן של 2023 התשובה המצופה הייתה \"נכון\", אך היא אינה נובעת מהנתונים."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "51 colis, poids médian 74 kg. On en ajoute quatre : 60, 71, 80 et 95 kg. Nouvelle médiane ?",
+        "answer": "74",
+        "traps": [
+          "76,5",
+          "71",
+          "80",
+          "Impossible à calculer avec ces données"
+        ],
+        "note": "Avec 51 colis, la médiane est le 26e. On ajoute deux colis plus légers que 74 kg (60 et 71) et deux plus lourds (80 et 95). Avec 55 colis, la médiane est le 28e : deux rangs plus loin, avec deux colis de plus devant. C'est le même colis, 74 kg. 76,5 est la moyenne des quatre colis ajoutés, qui n'a aucun effet sur la médiane."
+      },
+      "he": {
+        "prompt": "המשקל החציוני של 51 חבילות הוא 74 ק\"ג. מוסיפים ארבע חבילות במשקל 60, 71, 80 ו-95 ק\"ג. מהו החציון החדש, בק\"ג?",
+        "answer": "74",
+        "traps": [
+          "76.5",
+          "71",
+          "80",
+          "לא ניתן לחשב בנתונים הקיימים"
+        ],
+        "note": "ב-51 חבילות החציון הוא החבילה ה-26 לפי הסדר. מוסיפים שתי חבילות קלות מ-74 ק\"ג (60 ו-71) ושתי חבילות כבדות יותר (80 ו-95). ב-55 חבילות החציון הוא החבילה ה-28: שני מקומות הלאה, עם שתי חבילות נוספות לפניה. זו אותה חבילה, במשקל 74 ק\"ג. 76.5 הוא הממוצע של ארבע החבילות שנוספו, והוא לא משפיע על החציון."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "64 trajets, moyenne 30 min, écart-type 10. On en ajoute 36, tous de 30 min. Que deviennent les deux mesures ?",
+        "answer": "Moyenne 30, écart-type 8",
+        "traps": [
+          "Moyenne 30, écart-type 10",
+          "Moyenne 30, écart-type 6,4",
+          "Moyenne 30, écart-type 12,5",
+          "Moyenne 19,2, écart-type 8",
+          "Moyenne 19,2, écart-type 10"
+        ],
+        "note": "Les 36 trajets ajoutés valent la moyenne : elle reste à 30 et leurs écarts sont nuls. La somme des carrés des écarts reste $64 \\cdot 10^2 = 6400$, mais on la divise par 100 trajets : $\\sigma^2 = \\dfrac{6400}{100} = 64$, donc $\\sigma = \\sqrt{64} = 8$. 6,4 vient de $10 \\cdot \\dfrac{64}{100}$ : la proportion s'applique à la variance, pas à l'écart-type. 12,5 prend ce rapport à l'envers. Une moyenne de 19,2 divise l'ancien total, 1 920 minutes, par 100 trajets, en oubliant les minutes des 36 nouveaux."
+      },
+      "he": {
+        "prompt": "ל-64 נסיעות ממוצע של 30 דקות וסטיית תקן 10. מוסיפים 36 נסיעות, כולן של 30 דקות. מה יהיו הממוצע וסטיית התקן החדשים?",
+        "answer": "ממוצע 30 · סטיית תקן 8",
+        "traps": [
+          "ממוצע 30 · סטיית תקן 10",
+          "ממוצע 30 · סטיית תקן 6.4",
+          "ממוצע 30 · סטיית תקן 12.5",
+          "ממוצע 19.2 · סטיית תקן 8",
+          "ממוצע 19.2 · סטיית תקן 10"
+        ],
+        "note": "36 הנסיעות שנוספו שוות לממוצע: הוא נשאר 30, והסטיות שלהן הן אפס. סכום ריבועי הסטיות נשאר $64 \\cdot 10^2 = 6400$, אבל מחלקים אותו ב-100 נסיעות: $\\sigma^2 = \\dfrac{6400}{100} = 64$ ולכן $\\sigma = \\sqrt{64} = 8$. 6.4 מתקבל מ-$10 \\cdot \\dfrac{64}{100}$: היחס הזה חל על השונות ולא על סטיית התקן. 12.5 מתקבל כשהופכים את היחס. ממוצע של 19.2 מתקבל כשמחלקים את הסכום הקודם, 1,920 דקות, ב-100 נסיעות ושוכחים את הדקות של 36 הנסיעות החדשות."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "À un jeu, on perd 500 ₪ (probabilité 0,2) ou 100 ₪ (0,3), on ne gagne rien (0,1), ou on gagne 400 ₪ (probabilité non donnée) ou 1 200 ₪ (0,15). Affirmation : pour que le joueur gagne en moyenne, l'entrée doit coûter moins de 150 ₪.",
+        "answer": "Vrai",
+        "traps": [
+          "Faux",
+          "On ne peut pas savoir"
+        ],
+        "note": "La somme des probabilités fait 1, donc celle de 400 ₪ est $1 - 0{,}2 - 0{,}3 - 0{,}1 - 0{,}15 = 0{,}25$. L'espérance est $-500 \\cdot 0{,}2 - 100 \\cdot 0{,}3 + 0 + 400 \\cdot 0{,}25 + 1200 \\cdot 0{,}15 = 150$. Un joueur reçoit donc 150 ₪ en moyenne : il gagne si l'entrée coûte moins. « On ne peut pas savoir » oublie que la probabilité manquante se calcule."
+      },
+      "he": {
+        "prompt": "במשחק מסוים מפסידים 500 ₪ (בהסתברות 0.2) או 100 ₪ (0.3), יוצאים ללא רווח או הפסד (0.1), או זוכים ב-400 ₪ (הסתברות לא ידועה) או ב-1,200 ₪ (0.15). טענה: כדי שהשחקן ירוויח בממוצע, מחיר הכניסה למשחק צריך להיות נמוך מ-150 ₪.",
+        "answer": "נכון",
+        "traps": [
+          "לא נכון",
+          "לא ניתן לדעת"
+        ],
+        "note": "סכום ההסתברויות הוא 1, ולכן ההסתברות לזכות ב-400 ₪ היא $1 - 0.2 - 0.3 - 0.1 - 0.15 = 0.25$. התוחלת היא $-500 \\cdot 0.2 - 100 \\cdot 0.3 + 0 + 400 \\cdot 0.25 + 1200 \\cdot 0.15 = 150$. בממוצע מקבלים אפוא 150 ₪ במשחק, ומרוויחים אם מחיר הכניסה נמוך מזה. מי שעונה \"לא ניתן לדעת\" שוכח שאפשר לחשב את ההסתברות החסרה."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Nombre moyen de jours de télétravail ?",
+        "answer": "5,6",
+        "traps": [
+          "4",
+          "6",
+          "20",
+          "112"
+        ],
+        "note": "On multiplie chaque valeur par sa fréquence : $0 \\cdot 6 + 2 \\cdot 10 + 4 \\cdot 18 + 6 \\cdot 30 + 8 \\cdot 36 = 560$. On divise par le nombre d'employés : $\\dfrac{560}{100} = 5{,}6$ jours. 4 est la moyenne des cinq valeurs 0, 2, 4, 6 et 8, sans leurs fréquences. 112 divise 560 par 5 lignes au lieu de 100 employés."
+      },
+      "he": {
+        "prompt": "מהו המספר הממוצע של ימי העבודה מהבית בחודש?",
+        "answer": "5.6",
+        "traps": [
+          "4",
+          "6",
+          "20",
+          "112"
+        ],
+        "note": "מכפילים כל ערך בשכיחות שלו: $0 \\cdot 6 + 2 \\cdot 10 + 4 \\cdot 18 + 6 \\cdot 30 + 8 \\cdot 36 = 560$. מחלקים במספר העובדים: $\\dfrac{560}{100} = 5.6$ ימים. 4 הוא הממוצע של חמשת הערכים 0, 2, 4, 6 ו-8 בלי השכיחויות. 112 מתקבל מחלוקה של 560 ב-5 שורות במקום ב-100 עובדים."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Nombre médian de jours ?",
+        "answer": "6",
+        "traps": [
+          "4",
+          "5",
+          "30",
+          "50"
+        ],
+        "note": "La médiane est la valeur de rang $\\dfrac{100}{2} = 50$. Fréquences cumulées : 6, 16, 34, puis 64. Le rang 50 est dépassé à la ligne de 6 jours : la médiane est 6. 4 est la valeur du milieu de la liste 0, 2, 4, 6, 8, sans compter les employés. 50 est le rang et 30 une fréquence, pas un nombre de jours."
+      },
+      "he": {
+        "prompt": "מהו החציון של מספר ימי העבודה מהבית בחודש?",
+        "note": "החציון הוא הערך שנמצא במקום $\\dfrac{100}{2} = 50$. השכיחויות המצטברות הן 6, 16, 34 ואז 64. מגיעים למקום ה-50 בשורה של 6 ימים, ולכן החציון הוא 6. 4 הוא הערך האמצעי ברשימה 0, 2, 4, 6, 8 בלי להתחשב במספר העובדים. 50 הוא המקום ו-30 היא שכיחות, ולא מספר ימים."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Quel est le mode ?",
+        "answer": "8",
+        "traps": [
+          "36",
+          "6",
+          "5,6",
+          "4"
+        ],
+        "note": "Le mode est la valeur qui a la plus grande fréquence. La plus grande fréquence est 36 employés, à la ligne de 8 jours : le mode est 8. 36 est cette fréquence, pas une valeur de la variable : on répond par un nombre de jours. 6 est la médiane et 5,6 la moyenne."
+      },
+      "he": {
+        "prompt": "מהו השכיח של מספר ימי העבודה מהבית בחודש?",
+        "answer": "8",
+        "traps": [
+          "36",
+          "6",
+          "5.6",
+          "4"
+        ],
+        "note": "השכיח הוא הערך בעל השכיחות הגבוהה ביותר. השכיחות הגבוהה ביותר היא 36 עובדים, בשורה של 8 ימים, ולכן השכיח הוא 8. 36 היא השכיחות עצמה ולא ערך של המשתנה: התשובה היא מספר ימים. 6 הוא החציון ו-5.6 הוא הממוצע."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Écart-type du nombre de jours ?",
+        "answer": "2,4",
+        "traps": [
+          "5,76",
+          "3,25",
+          "1,97",
+          "8"
+        ],
+        "note": "Somme des carrés : $2^2 \\cdot 10 + 4^2 \\cdot 18 + 6^2 \\cdot 30 + 8^2 \\cdot 36 = 3712$. Variance : $\\sigma^2 = \\dfrac{3712}{100} - 5{,}6^2 = 37{,}12 - 31{,}36 = 5{,}76$. Écart-type : $\\sigma = \\sqrt{5{,}76} = 2{,}4$ jours. 5,76 est la variance : il manque la racine. 3,25 oublie les fréquences et 1,97 fait la moyenne des écarts en valeur absolue, sans les mettre au carré."
+      },
+      "he": {
+        "prompt": "מהי סטיית התקן של מספר ימי העבודה מהבית בחודש?",
+        "answer": "2.4",
+        "traps": [
+          "5.76",
+          "3.25",
+          "1.97",
+          "8"
+        ],
+        "note": "סכום הריבועים: $2^2 \\cdot 10 + 4^2 \\cdot 18 + 6^2 \\cdot 30 + 8^2 \\cdot 36 = 3712$. השונות: $\\sigma^2 = \\dfrac{3712}{100} - 5.6^2 = 37.12 - 31.36 = 5.76$. סטיית התקן: $\\sigma = \\sqrt{5.76} = 2.4$ ימים. 5.76 היא השונות, לפני הוצאת השורש. 3.25 מתקבל כששוכחים את השכיחויות, ו-1.97 הוא ממוצע הסטיות בערך מוחלט, בלי להעלות אותן בריבוע."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Quelle part des employés télétravaille plus de 4 jours par mois ?",
+        "answer": "66 %",
+        "traps": [
+          "84 %",
+          "34 %",
+          "18 %",
+          "36 %"
+        ],
+        "note": "« Plus de 4 jours » veut dire 6 ou 8 jours : $30 + 36 = 66$ employés. Sur 100 employés, cela fait 66 %. 84 % compte aussi les 18 employés qui sont exactement à 4 jours : ce serait « au moins 4 jours ». 34 % est la part de ceux qui télétravaillent 4 jours ou moins."
+      },
+      "he": {
+        "prompt": "מהו אחוז העובדים שעובדים מהבית יותר מ-4 ימים בחודש?",
+        "answer": "66%",
+        "traps": [
+          "84%",
+          "34%",
+          "18%",
+          "36%"
+        ],
+        "note": "\"יותר מ-4 ימים\" פירושו 6 או 8 ימים: $30 + 36 = 66$ עובדים. מתוך 100 עובדים אלה 66%. 84% כולל גם את 18 העובדים שעובדים מהבית בדיוק 4 ימים, וזה מתאים ל\"לפחות 4 ימים\". 34% הוא אחוז העובדים שעובדים מהבית 4 ימים או פחות."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Quel graphique convient le mieux ?",
+        "answer": "Bâtons",
+        "traps": [
+          "Histogramme",
+          "Nuage de points",
+          "Droite de régression"
+        ],
+        "note": "Le nombre de jours est une variable quantitative discrète, avec peu de valeurs séparées : 0, 2, 4, 6 et 8. Un bâton par valeur, dont la hauteur est la fréquence, convient le mieux. L'histogramme est fait pour une variable continue rangée en classes. Le nuage de points et la droite de régression demandent deux variables."
+      },
+      "he": {
+        "prompt": "איזו הצגה גרפית מתאימה ביותר לתיאור התפלגות ימי העבודה מהבית?",
+        "answer": "דיאגרמת מקלות",
+        "traps": [
+          "היסטוגרמה",
+          "דיאגרמת פיזור",
+          "קו רגרסיה"
+        ],
+        "note": "מספר הימים הוא משתנה כמותי בדיד עם מעט ערכים נפרדים: 0, 2, 4, 6 ו-8. מעל כל ערך מציירים מקל שגובהו השכיחות, וזו ההצגה המתאימה ביותר. היסטוגרמה מתאימה למשתנה רציף המחולק לקבוצות. דיאגרמת פיזור וקו רגרסיה דורשים שני משתנים."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Quelle est la forme de la distribution ?",
+        "answer": "Asymétrique négative",
+        "traps": [
+          "Asymétrique positive",
+          "En cloche",
+          "Uniforme"
+        ],
+        "note": "On compare les trois mesures : $\\bar{X} = 5{,}6$, $Md = 6$ et $Mo = 8$. L'ordre $\\bar{X} < Md < Mo$ est celui d'une asymétrie négative : la queue est à gauche, du côté des petites valeurs. « Positive » vient d'une confusion : le signe suit le côté de la queue, pas celui où se trouvent la plupart des employés."
+      },
+      "he": {
+        "prompt": "מהי צורת ההתפלגות של ימי העבודה מהבית?",
+        "answer": "א-סימטרית שלילית",
+        "traps": [
+          "א-סימטרית חיובית",
+          "פעמונית",
+          "אחידה"
+        ],
+        "note": "משווים את שלושת המדדים: $\\bar{X} = 5.6$, $Md = 6$ ו-$Mo = 8$. הסדר $\\bar{X} < Md < Mo$ מתאים להתפלגות א-סימטרית שלילית: הזנב נמצא משמאל, בצד של הערכים הנמוכים. \"חיובית\" נובעת מבלבול: הסימן נקבע לפי צד הזנב ולא לפי הצד שבו נמצאים רוב העובדים."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Coefficient de corrélation de Pearson ?",
+        "answer": "$-0{,}75$",
+        "traps": [
+          "$0{,}75$",
+          "$-1{,}5$",
+          "$-0{,}375$",
+          "$-0{,}56$"
+        ],
+        "note": "Moyennes : $\\bar{X} = \\dfrac{42}{6} = 7$ et $\\bar{Y} = \\dfrac{96}{6} = 16$. Somme des produits des écarts : $-165$. Sommes des carrés des écarts : 110 pour la distance, 440 pour les heures. $r = \\dfrac{-165}{\\sqrt{110 \\cdot 440}} = \\dfrac{-165}{220} = -0{,}75$. $-1{,}5$ est la pente $\\hat{\\beta}$ : elle divise par 110 seulement, et r ne descend jamais sous $-1$."
+      },
+      "he": {
+        "prompt": "מהו מקדם המתאם של פירסון בין המרחק למספר השעות בספרייה?",
+        "answer": "$-0.75$",
+        "traps": [
+          "$0.75$",
+          "$-1.5$",
+          "$-0.375$",
+          "$-0.56$"
+        ],
+        "note": "הממוצעים: $\\bar{X} = \\dfrac{42}{6} = 7$ ו-$\\bar{Y} = \\dfrac{96}{6} = 16$. סכום מכפלות הסטיות: $-165$. סכומי ריבועי הסטיות: 110 למרחק ו-440 לשעות. $r = \\dfrac{-165}{\\sqrt{110 \\cdot 440}} = \\dfrac{-165}{220} = -0.75$. הערך $-1.5$ הוא השיפוע $\\hat{\\beta}$: בו מחלקים רק ב-110, ומקדם המתאם לעולם אינו קטן מ-$-1$."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Que vaut $\\hat{\\alpha}$ ?",
+        "answer": "26,5",
+        "traps": [
+          "5,5",
+          "13",
+          "31",
+          "16"
+        ],
+        "note": "La droite passe par le point des moyennes, donc $\\hat{\\alpha} = \\bar{Y} - \\hat{\\beta} \\cdot \\bar{X}$. Avec $\\hat{\\beta} = \\dfrac{-165}{110} = -1{,}5$, on trouve $\\hat{\\alpha} = 16 + 1{,}5 \\cdot 7 = 26{,}5$. 5,5 vient de $16 - 10{,}5$ : le signe moins de la pente a été oublié. 13 et 31 échangent les rôles de la distance et des heures."
+      },
+      "he": {
+        "prompt": "מהו הערך של $\\hat{\\alpha}$ בקו הרגרסיה?",
+        "answer": "26.5",
+        "traps": [
+          "5.5",
+          "13",
+          "31",
+          "16"
+        ],
+        "note": "קו הרגרסיה עובר בנקודת הממוצעים, ולכן $\\hat{\\alpha} = \\bar{Y} - \\hat{\\beta} \\cdot \\bar{X}$. מכיוון ש-$\\hat{\\beta} = \\dfrac{-165}{110} = -1.5$ מתקבל $\\hat{\\alpha} = 16 + 1.5 \\cdot 7 = 26.5$. 5.5 מתקבל מ-$16 - 10.5$, כששוכחים את סימן המינוס של השיפוע. 13 ו-31 מתקבלים כשמחליפים בין תפקידי המרחק והשעות."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Que vaut $\\hat{\\beta}$ ?",
+        "answer": "$-1{,}5$",
+        "traps": [
+          "$1{,}5$",
+          "$-0{,}375$",
+          "$-0{,}75$",
+          "$-0{,}67$"
+        ],
+        "note": "On prévoit les heures (Y) à partir de la distance (X) : on divise la somme des produits des écarts par la somme des carrés des écarts de X. $\\hat{\\beta} = \\dfrac{-165}{110} = -1{,}5$. $-0{,}375$ divise par 440, la somme des carrés des écarts de Y : c'est la pente de la droite inversée, qui prévoit la distance à partir des heures. $-0{,}75$ est r."
+      },
+      "he": {
+        "prompt": "מהו הערך של $\\hat{\\beta}$ בקו הרגרסיה?",
+        "answer": "$-1.5$",
+        "traps": [
+          "$1.5$",
+          "$-0.375$",
+          "$-0.75$",
+          "$-0.67$"
+        ],
+        "note": "חוזים את השעות (Y) לפי המרחק (X), ולכן מחלקים את סכום מכפלות הסטיות בסכום ריבועי הסטיות של המרחק: $\\hat{\\beta} = \\dfrac{-165}{110} = -1.5$. הערך $-0.375$ מתקבל מחלוקה ב-440, סכום ריבועי הסטיות של השעות: זה השיפוע של הקו ההפוך, שחוזה את המרחק לפי השעות. הערך $-0.75$ הוא מקדם המתאם."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Affirmation : d'après la droite, chaque km de plus enlève moins d'une heure de bibliothèque.",
+        "answer": "Faux",
+        "traps": [
+          "Vrai",
+          "On ne peut pas savoir"
+        ],
+        "note": "La pente dit de combien la prévision change pour un km de plus : $\\hat{\\beta} = -1{,}5$. La droite enlève donc 1,5 heure par km, c'est-à-dire plus d'une heure. « Vrai » vient de la pente inversée ($-0{,}375$) ou du coefficient r ($-0{,}75$), qui ne se lit pas en heures par km."
+      },
+      "he": {
+        "prompt": "טענה: לפי קו הרגרסיה, כל ק\"מ נוסף מפחית פחות משעה אחת בחודש בספרייה.",
+        "answer": "לא נכון",
+        "traps": [
+          "נכון",
+          "לא ניתן לדעת"
+        ],
+        "note": "השיפוע מראה בכמה משתנה התחזית עם כל ק\"מ נוסף: $\\hat{\\beta} = -1.5$. לפי הקו, כל ק\"מ נוסף מפחית שעה וחצי, כלומר יותר משעה אחת. מי שעונה \"נכון\" משתמש בשיפוע של הקו ההפוך ($-0.375$) או במקדם המתאם ($-0.75$), שאינו נמדד בשעות לק\"מ."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Combien d'heures la droite prévoit-elle à 9 km du campus ?",
+        "answer": "13",
+        "traps": [
+          "40",
+          "25",
+          "237",
+          "16"
+        ],
+        "note": "On remplace X par 9 dans la droite : $\\hat{Y} = 26{,}5 - 1{,}5 \\cdot 9 = 26{,}5 - 13{,}5 = 13$ heures. 40 ajoute 13,5 au lieu de l'enlever : le signe de la pente est oublié. 25 enlève la pente une seule fois, sans la multiplier par 9. 237 échange $\\hat{\\alpha}$ et $\\hat{\\beta}$."
+      },
+      "he": {
+        "prompt": "כמה שעות בחודש חוזה קו הרגרסיה למי שגר במרחק 9 ק\"מ מהקמפוס?",
+        "note": "מציבים מרחק של 9 ק\"מ בקו הרגרסיה: $\\hat{Y} = 26.5 - 1.5 \\cdot 9 = 26.5 - 13.5 = 13$ שעות. 40 מתקבל כשמוסיפים 13.5 במקום להחסיר, כלומר שוכחים את סימן השיפוע. 25 מתקבל כשמחסירים את השיפוע פעם אחת בלבד, בלי להכפיל ב-9. 237 מתקבל כשמחליפים בין $\\hat{\\alpha}$ ל-$\\hat{\\beta}$."
+      }
+    }
+  ]
+}

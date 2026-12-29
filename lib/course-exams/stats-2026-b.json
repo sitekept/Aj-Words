@@ -1,0 +1,625 @@
+{
+  "id": "stats-2026-b",
+  "listPrefix": "perso-stats-",
+  "minutes": 150,
+  "title": {
+    "fr": "D'après 2026 — moed B",
+    "he": "לפי 2026 — מועד ב'"
+  },
+  "groups": [
+    {
+      "id": "c",
+      "fr": [
+        "81 élèves ont passé un test : moyenne 70, écart-type 10, médiane 66.",
+        "On ajoute 19 élèves qui ont tous eu 70."
+      ],
+      "he": [
+        "81 תלמידים ניגשו למבחן: ממוצע 70, סטיית תקן 10, חציון 66.",
+        "מוסיפים 19 תלמידים שכולם קיבלו 70."
+      ]
+    },
+    {
+      "id": "a",
+      "fr": [
+        "Voici le nombre de minutes jouées par match pour 400 joueurs.",
+        {
+          "head": [
+            "Minutes",
+            "Joueurs"
+          ],
+          "rows": [
+            [
+              "0-40",
+              "20"
+            ],
+            [
+              "40-60",
+              "140"
+            ],
+            [
+              "60-70",
+              "70"
+            ],
+            [
+              "70-80",
+              "120"
+            ],
+            [
+              "80-90",
+              "50"
+            ]
+          ]
+        },
+        "σ se calcule en divisant par n. Pour des classes, on prend le centre. Réponses arrondies à deux décimales au plus."
+      ],
+      "he": [
+        "לפניכם מספר הדקות ש-400 שחקנים משחקים בכל משחק.",
+        {
+          "head": [
+            "דקות",
+            "שחקנים"
+          ],
+          "rows": [
+            [
+              "0-40",
+              "20"
+            ],
+            [
+              "40-60",
+              "140"
+            ],
+            [
+              "60-70",
+              "70"
+            ],
+            [
+              "70-80",
+              "120"
+            ],
+            [
+              "80-90",
+              "50"
+            ]
+          ]
+        },
+        "את σ מחשבים בחלוקה ב-n. כשהנתונים בקטעים, משתמשים באמצע הקטע. התשובות מעוגלות לשתי ספרות לכל היותר אחרי הנקודה."
+      ]
+    },
+    {
+      "id": "b",
+      "fr": [
+        "Pour six élèves d'un cours de clavier, on a noté le nombre de leçons (X) et les mots tapés par minute (Y).",
+        {
+          "head": [
+            "Leçons (X)",
+            "Mots par minute (Y)"
+          ],
+          "rows": [
+            [
+              "1",
+              "39"
+            ],
+            [
+              "3",
+              "37"
+            ],
+            [
+              "4",
+              "30"
+            ],
+            [
+              "5",
+              "44"
+            ],
+            [
+              "11",
+              "46"
+            ],
+            [
+              "12",
+              "50"
+            ]
+          ]
+        },
+        "On prévoit la vitesse à partir du nombre de leçons."
+      ],
+      "he": [
+        "אצל שישה תלמידים בקורס הקלדה רשמו את מספר השיעורים (X) ואת מספר המילים שהם מקלידים בדקה (Y).",
+        {
+          "head": [
+            "שיעורים (X)",
+            "מילים בדקה (Y)"
+          ],
+          "rows": [
+            [
+              "1",
+              "39"
+            ],
+            [
+              "3",
+              "37"
+            ],
+            [
+              "4",
+              "30"
+            ],
+            [
+              "5",
+              "44"
+            ],
+            [
+              "11",
+              "46"
+            ],
+            [
+              "12",
+              "50"
+            ]
+          ]
+        },
+        "חוזים את מהירות ההקלדה לפי מספר השיעורים."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "Que devient la médiane ?",
+        "answer": "66 ou plus, sans pouvoir la calculer",
+        "traps": [
+          "66 exactement : elle ne bouge pas",
+          "66 ou moins, sans pouvoir la calculer",
+          "68 : le milieu de 66 et 70",
+          "70 : la note des élèves ajoutés"
+        ],
+        "note": "La médiane (חציון) est la valeur du milieu : avec 81 notes, c'est la 41e, et elle vaut 66. Les 19 notes ajoutées sont toutes au-dessus de 66 : avec 100 notes, le rang de la médiane avance à 50. Elle ne peut donc pas baisser, mais on ne connaît pas les notes qui suivent la 41e. « 70 » suppose que la note ajoutée devient celle du milieu, ce que rien ne dit."
+      },
+      "he": {
+        "prompt": "מה קורה לחציון?",
+        "answer": "לפחות 66 ואי אפשר לחשב בדיוק כמה",
+        "traps": [
+          "בדיוק 66 כי הוא לא זז",
+          "לכל היותר 66 ואי אפשר לחשב בדיוק כמה",
+          "68 כי זה האמצע בין 66 ל-70",
+          "70 כי זה הציון של התלמידים שנוספו"
+        ],
+        "note": "החציון הוא הערך האמצעי: ב-81 ציונים זה הציון ה-41, והוא 66. כל 19 הציונים שנוספו גבוהים מ-66, ולכן ב-100 ציונים מקום החציון מתקדם ל-50. החציון לא יכול לרדת, אבל לא יודעים מהם הציונים שאחרי הציון ה-41. מי שעונה 70 מניח שהציון שנוסף הוא עכשיו האמצעי, ואין לכך בסיס בנתונים."
+      }
+    },
+    {
+      "group": "c",
+      "fr": {
+        "prompt": "Que deviennent la moyenne et l'écart-type ?",
+        "answer": "Moyenne 70, écart-type 9",
+        "traps": [
+          "Moyenne 70, écart-type 10",
+          "Moyenne 70, écart-type 8,1",
+          "Moyenne 70, écart-type 11,1",
+          "Moyenne 68, écart-type 9",
+          "Moyenne 68, écart-type 10"
+        ],
+        "note": "Les notes ajoutées valent la moyenne : elle reste 70 et la somme des carrés des écarts ne bouge pas, $81 \\cdot 10^2 = 8100$. On la divise maintenant par 100 : la variance est $\\dfrac{8100}{100} = 81$ et l'écart-type $\\sqrt{81} = 9$. 8,1 applique la division à l'écart-type au lieu de la variance. 68 est le milieu de 66 et 70 : la médiane n'entre pas dans la moyenne."
+      },
+      "he": {
+        "prompt": "מה קורה לממוצע ולסטיית התקן?",
+        "answer": "ממוצע 70 וסטיית תקן 9",
+        "traps": [
+          "ממוצע 70 וסטיית תקן 10",
+          "ממוצע 70 וסטיית תקן 8.1",
+          "ממוצע 70 וסטיית תקן 11.1",
+          "ממוצע 68 וסטיית תקן 9",
+          "ממוצע 68 וסטיית תקן 10"
+        ],
+        "note": "הציונים שנוספו שווים לממוצע: הוא נשאר 70, וסכום ריבועי הסטיות לא משתנה, $81 \\cdot 10^2 = 8100$. עכשיו מחלקים אותו ב-100: השונות היא $\\dfrac{8100}{100} = 81$ וסטיית התקן היא $\\sqrt{81} = 9$. 8.1 מתקבל כשמפעילים את החלוקה על סטיית התקן במקום על השונות. 68 הוא האמצע בין 66 ל-70, אבל החציון לא משתתף בחישוב הממוצע."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Un jeu : on peut perdre 200 ₪ (0,25), ne rien gagner (0,3), gagner 100 ₪ (?) ou gagner 600 ₪ (0,2). Les probabilités sont entre parenthèses, et il en manque une. L'entrée coûte 100 ₪. Affirmation : le jeu est avantageux en moyenne.",
+        "answer": "Faux",
+        "traps": [
+          "Vrai",
+          "On ne peut pas savoir"
+        ],
+        "note": "Les probabilités font 1 en tout : il manque $1 - 0{,}25 - 0{,}3 - 0{,}2 = 0{,}25$. L'espérance (תוחלת) est $100 \\cdot 0{,}25 + 600 \\cdot 0{,}2 - 200 \\cdot 0{,}25 = 95$ ₪, moins que les 100 ₪ de l'entrée. « Vrai » s'arrête à une espérance positive et oublie le prix. « On ne peut pas savoir » oublie que la probabilité manquante se calcule."
+      },
+      "he": {
+        "prompt": "במשחק אפשר להפסיד 200 ₪ (0.25), לא לזכות בכלום (0.3), לזכות ב-100 ₪ (?) או לזכות ב-600 ₪ (0.2). ההסתברויות רשומות בסוגריים, ואחת מהן חסרה. הכניסה עולה 100 ₪. טענה: המשחק משתלם בממוצע.",
+        "answer": "לא נכון",
+        "traps": [
+          "נכון",
+          "לא ניתן לדעת"
+        ],
+        "note": "סכום ההסתברויות הוא 1, ולכן חסר $1 - 0.25 - 0.3 - 0.2 = 0.25$. התוחלת היא $100 \\cdot 0.25 + 600 \\cdot 0.2 - 200 \\cdot 0.25 = 95$ ₪, פחות מ-100 ₪ של הכניסה. מי שעונה שהטענה נכונה מסתפק בתוחלת חיובית ושוכח את המחיר. מי שעונה שלא ניתן לדעת שוכח שאפשר לחשב את ההסתברות החסרה."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "50 élèves, moyenne 60, écart-type 8. Dix élèves qui ont eu 60 quittent le cours. Affirmation : l'écart-type baisse.",
+        "answer": "Faux",
+        "traps": [
+          "Vrai",
+          "On ne peut pas savoir"
+        ],
+        "note": "Les dix élèves partis étaient à la moyenne : elle reste 60, et la somme des carrés des écarts reste $50 \\cdot 8^2 = 3200$. On la divise maintenant par 40 : la variance est $\\dfrac{3200}{40} = 80$ et l'écart-type $\\sqrt{80} = 8{,}94$. Il monte. « Vrai » pense que moins d'élèves veut dire moins de dispersion, mais ceux qui partent sont les moins éloignés de la moyenne."
+      },
+      "he": {
+        "prompt": "בקורס 50 תלמידים, ממוצע הציונים 60 וסטיית התקן 8. עשרה תלמידים שקיבלו 60 עוזבים את הקורס. טענה: סטיית התקן יורדת.",
+        "answer": "לא נכון",
+        "traps": [
+          "נכון",
+          "לא ניתן לדעת"
+        ],
+        "note": "הציון של עשרת התלמידים שעזבו שווה לממוצע, ולכן הממוצע נשאר 60, וסכום ריבועי הסטיות נשאר $50 \\cdot 8^2 = 3200$. עכשיו מחלקים אותו ב-40: השונות היא $\\dfrac{3200}{40} = 80$ וסטיית התקן היא $\\sqrt{80} = 8.94$. היא עולה. מי שעונה שהטענה נכונה חושב שפחות תלמידים פירושם פחות פיזור, אבל דווקא הקרובים ביותר לממוצע הם שעזבו."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Pourboires, asymétrie positive. On retire 20 ₪ à ceux au-dessus de la moyenne, on ajoute 20 ₪ à ceux en dessous. Affirmation : la moyenne monte.",
+        "answer": "Vrai",
+        "traps": [
+          "Faux",
+          "On ne peut pas savoir"
+        ],
+        "note": "Asymétrie positive : la moyenne est au-dessus de la médiane, donc plus de gens sont sous la moyenne qu'au-dessus. Plus de gens reçoivent 20 ₪ que de gens n'en perdent 20 : le total monte, et la moyenne aussi. « Faux » croit que les deux gestes s'annulent. Ce serait vrai avec une distribution symétrique, où il y a autant de monde de chaque côté."
+      },
+      "he": {
+        "prompt": "התפלגות הטיפים א-סימטרית חיובית. מורידים 20 ₪ לכל מי שקיבל טיפ גבוה מהממוצע ומוסיפים 20 ₪ לכל מי שקיבל טיפ נמוך מהממוצע. טענה: הממוצע עולה.",
+        "answer": "נכון",
+        "traps": [
+          "לא נכון",
+          "לא ניתן לדעת"
+        ],
+        "note": "בהתפלגות א-סימטרית חיובית הממוצע גבוה מהחציון, ולכן יותר אנשים נמצאים מתחת לממוצע מאשר מעליו. יותר אנשים מקבלים 20 ₪ מאשר מפסידים 20 ₪: הסכום עולה וגם הממוצע עולה. מי שעונה שהטענה לא נכונה חושב ששני השינויים מתקזזים. זה נכון בהתפלגות סימטרית, שבה יש אותו מספר אנשים מכל צד."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Asymétrie positive, $Q_1 = 18$, médiane 30. $Q_3$ est…",
+        "answer": "plus grand que 42",
+        "traps": [
+          "égal à 42",
+          "entre 30 et 42",
+          "égal à 48",
+          "impossible à situer par rapport à 42"
+        ],
+        "note": "Asymétrie positive : la queue est à droite, donc $Q_3 - Q_2 > Q_2 - Q_1$. Ici $Q_2 - Q_1 = 30 - 18 = 12$, donc $Q_3 > 30 + 12$, soit plus de 42. « Égal à 42 » serait juste pour une distribution symétrique. 48 est la somme de 18 et 30. On ne connaît pas la valeur exacte, mais on sait de quel côté de 42 elle est."
+      },
+      "he": {
+        "prompt": "ההתפלגות א-סימטרית חיובית, $Q_1 = 18$ והחציון הוא 30. $Q_3$ הוא…",
+        "answer": "גדול מ-42",
+        "traps": [
+          "שווה ל-42",
+          "בין 30 ל-42",
+          "שווה ל-48",
+          "לא ניתן לדעת אם הוא קטן מ-42 או גדול ממנו"
+        ],
+        "note": "בהתפלגות א-סימטרית חיובית הזנב מימין, ולכן $Q_3 - Q_2 > Q_2 - Q_1$. כאן $Q_2 - Q_1 = 30 - 18 = 12$, ולכן $Q_3 > 30 + 12$, כלומר יותר מ-42. התשובה 42 בדיוק הייתה נכונה בהתפלגות סימטרית. 48 הוא הסכום של 18 ו-30. לא יודעים את הערך המדויק, אבל יודעים באיזה צד של 42 הוא נמצא."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Premier test : 76 (moyenne 70, écart-type 4). Second test : 84 (moyenne 78, écart-type 6). Où le résultat est-il meilleur par rapport au groupe ?",
+        "answer": "Au premier : Z = 1,5 contre 1",
+        "traps": [
+          "Au second : Z = 1,5 contre 1",
+          "Au second : 84 contre 76 points",
+          "Au second : écart-type 6 contre 4",
+          "Égalité : 6 points au-dessus chaque fois"
+        ],
+        "note": "On compare les notes centrées réduites Z (ציון תקן) : l'écart à la moyenne, divisé par l'écart-type. Premier test : $\\dfrac{76 - 70}{4} = 1{,}5$. Second test : $\\dfrac{84 - 78}{6} = 1$. Le premier résultat est plus haut par rapport au groupe. « Égalité » voit bien 6 points d'écart chaque fois, mais oublie que 6 points pèsent plus quand les notes sont moins dispersées."
+      },
+      "he": {
+        "prompt": "במבחן הראשון התוצאה היא 76 (ממוצע 70, סטיית תקן 4). במבחן השני התוצאה היא 84 (ממוצע 78, סטיית תקן 6). באיזה מבחן התוצאה טובה יותר ביחס לקבוצה?",
+        "answer": "במבחן הראשון: ציון תקן 1.5 לעומת 1",
+        "traps": [
+          "במבחן השני: ציון תקן 1.5 לעומת 1",
+          "במבחן השני: 84 נקודות לעומת 76",
+          "במבחן השני: סטיית תקן 6 לעומת 4",
+          "אין הבדל: 6 נקודות מעל הממוצע בשניהם"
+        ],
+        "note": "משווים את ציוני התקן: המרחק מהממוצע חלקי סטיית התקן. במבחן הראשון $\\dfrac{76 - 70}{4} = 1.5$. במבחן השני $\\dfrac{84 - 78}{6} = 1$. התוצאה הראשונה גבוהה יותר ביחס לקבוצה. מי שעונה שאין הבדל רואה נכון שבשני המבחנים המרחק הוא 6 נקודות, אבל שוכח ש-6 נקודות שוות יותר כשהציונים פחות מפוזרים."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Nombre moyen de minutes ?",
+        "answer": "63",
+        "traps": [
+          "55,5",
+          "70,5",
+          "59",
+          "80"
+        ],
+        "note": "On prend le centre de chaque classe : 20, 50, 65, 75 et 85. On multiplie par l'effectif : 400, 7 000, 4 550, 9 000 et 4 250, soit 25 200 en tout. On divise par n : $\\dfrac{25200}{400} = 63$. 59 est la moyenne des cinq centres : elle oublie que les classes n'ont pas le même effectif. 55,5 et 70,5 prennent le début ou la fin des classes au lieu du centre."
+      },
+      "he": {
+        "prompt": "מהו מספר הדקות הממוצע?",
+        "answer": "63",
+        "traps": [
+          "55.5",
+          "70.5",
+          "59",
+          "80"
+        ],
+        "note": "לוקחים את אמצע כל קטע: 20, 50, 65, 75 ו-85. כופלים בשכיחות: 400, 7000, 4550, 9000 ו-4250, ובסך הכול 25200. מחלקים ב-n ומקבלים $\\dfrac{25200}{400} = 63$. 59 הוא הממוצע של חמש נקודות האמצע, והוא מתעלם מכך שהשכיחויות של הקטעים שונות. 55.5 ו-70.5 מתקבלים כשלוקחים את תחילת הקטע או את סופו במקום את אמצעו."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Nombre médian de minutes ?",
+        "answer": "65",
+        "traps": [
+          "75",
+          "60",
+          "50",
+          "200"
+        ],
+        "note": "On cherche le rang $\\dfrac{400}{2} = 200$ dans les effectifs cumulés : 20, 160, 230. Le rang 200 est dans la classe 60-70. Le cours donne la classe, l'examen demande son centre : 65. 60 est le début de la classe, pas son centre. 50 est le centre de 40-60, qui s'arrête au rang 160. 75 est le centre de la classe suivante, 70-80. 200 est le rang, pas un nombre de minutes."
+      },
+      "he": {
+        "prompt": "מהו מספר הדקות החציוני?",
+        "note": "מחפשים את המקום $\\dfrac{400}{2} = 200$ בשכיחות המצטברת: 20, 160, 230. מקום 200 נמצא בקטע 60-70. בקורס מציינים את הקטע, ובמבחן מבקשים את אמצעו: 65. 60 הוא תחילת הקטע ולא אמצעו. 50 הוא האמצע של 40-60, קטע שמסתיים במקום 160. 75 הוא האמצע של הקטע הבא, 70-80. 200 הוא המקום ולא מספר הדקות."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Quel est le mode ?",
+        "answer": "75",
+        "traps": [
+          "50",
+          "140",
+          "120",
+          "65"
+        ],
+        "note": "Les classes n'ont pas la même largeur : on compare les densités (צפיפות), effectif divisé par largeur. On trouve 0,5 ; 7 ; 7 ; 12 et 5. La plus grande est celle de la classe 70-80, dont le centre est 75. 50 est le centre de 40-60, la classe de plus grand effectif : elle a 140 joueurs, mais elle est deux fois plus large. 120 et 140 sont des effectifs, pas des minutes."
+      },
+      "he": {
+        "prompt": "מהו השכיח?",
+        "note": "רוחב הקטעים אינו אחיד, ולכן משווים צפיפויות: שכיחות חלקי רוחב הקטע. מתקבל 0.5, 7, 7, 12 ו-5. הצפיפות הגבוהה ביותר היא של הקטע 70-80, ואמצעו 75. 50 הוא האמצע של 40-60, הקטע בעל השכיחות הגבוהה ביותר: יש בו 140 שחקנים, אבל הוא רחב פי שניים. 120 ו-140 הן שכיחויות ולא דקות."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Écart-type des minutes jouées ?",
+        "answer": "16",
+        "traps": [
+          "256",
+          "13,4",
+          "320",
+          "90"
+        ],
+        "note": "Écarts des centres à la moyenne 63 : 43, 13, 2, 12 et 22. On les met au carré, on multiplie par l'effectif et on additionne : 102 400. La variance est $\\dfrac{102400}{400} = 256$ et l'écart-type $\\sqrt{256} = 16$. 256 est la variance : il manque la racine. 320 oublie de diviser par n, 13,4 oublie les carrés. 90 est la distance entre 0 et 90 minutes."
+      },
+      "he": {
+        "prompt": "מהי סטיית התקן של דקות המשחק?",
+        "answer": "16",
+        "traps": [
+          "256",
+          "13.4",
+          "320",
+          "90"
+        ],
+        "note": "המרחקים של אמצעי הקטעים מהממוצע 63 הם 43, 13, 2, 12 ו-22. מעלים אותם בריבוע, כופלים בשכיחות ומסכמים: 102400. השונות היא $\\dfrac{102400}{400} = 256$ וסטיית התקן היא $\\sqrt{256} = 16$. 256 היא השונות, וחסר בה השורש. 320 מתקבל בלי החלוקה ב-n, ו-13.4 בלי ההעלאה בריבוע. 90 הוא המרחק בין 0 ל-90 דקות."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Quel graphique convient le mieux ?",
+        "answer": "Histogramme",
+        "traps": [
+          "Bâtons",
+          "Camembert",
+          "Nuage de points"
+        ],
+        "note": "Le temps de jeu est une variable continue, donnée en classes de largeurs différentes. Dans un histogramme, la hauteur est la densité et l'aire montre la fréquence : une classe large n'a pas l'air plus importante qu'elle ne l'est. Avec des bâtons, la classe 40-60 paraîtrait la plus haute. Le camembert va surtout à une variable qualitative, le nuage de points à deux variables."
+      },
+      "he": {
+        "prompt": "איזו הצגה גרפית מתאימה ביותר?",
+        "answer": "היסטוגרמה",
+        "traps": [
+          "דיאגרמת מקלות",
+          "דיאגרמת מעגל (פאי)",
+          "דיאגרמת פיזור"
+        ],
+        "note": "זמן המשחק הוא משתנה רציף, והנתונים מוצגים בקטעים ברוחב שונה. בהיסטוגרמה הגובה הוא הצפיפות והשטח מראה את השכיחות, ולכן קטע רחב לא נראה חשוב יותר ממה שהוא באמת. בדיאגרמת מקלות הקטע 40-60 היה נראה הגבוה ביותר. דיאגרמת המעגל מתאימה בעיקר למשתנה איכותי, ודיאגרמת הפיזור לשני משתנים."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Quelle part des joueurs est à un demi écart-type au plus de la moyenne ?",
+        "answer": "17,5 %",
+        "traps": [
+          "52,5 %",
+          "47,5 %",
+          "82,5 %",
+          "65 %"
+        ],
+        "note": "Les bornes sont $63 - 0{,}5 \\cdot 16 = 55$ et $63 + 0{,}5 \\cdot 16 = 71$. Une seule classe est entièrement entre les deux : 60-70, avec 70 joueurs, et $\\dfrac{70}{400} = 0{,}175$. 52,5 % ajoute la classe 40-60, qui commence avant 55. 47,5 % ajoute 70-80, qui dépasse 71. 82,5 % est la part de ceux qui sont hors de l'intervalle."
+      },
+      "he": {
+        "prompt": "מה אחוז השחקנים שהפער בין דקות המשחק שלהם לממוצע אינו עולה על חצי סטיית תקן?",
+        "answer": "17.5%",
+        "traps": [
+          "52.5%",
+          "47.5%",
+          "82.5%",
+          "65%"
+        ],
+        "note": "הגבולות הם $63 - 0.5 \\cdot 16 = 55$ ו-$63 + 0.5 \\cdot 16 = 71$. רק קטע אחד נמצא בשלמותו בין הגבולות: 60-70, ובו 70 שחקנים, ולכן $\\dfrac{70}{400} = 0.175$. 52.5% מתקבל כשמוסיפים את הקטע 40-60, שמתחיל לפני 55. 47.5% מתקבל כשמוסיפים את 70-80, שחורג מעבר ל-71. 82.5% הוא האחוז של מי שנמצא מחוץ לתחום."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Coefficient de corrélation de Pearson ?",
+        "answer": "$0{,}75$",
+        "traps": [
+          "$0{,}56$",
+          "$1{,}2$",
+          "$0{,}47$",
+          "$-0{,}75$"
+        ],
+        "note": "Les moyennes sont $\\bar{X} = 6$ et $\\bar{Y} = 41$. La somme des produits des écarts est 120, les sommes des carrés sont 100 pour X et 256 pour Y : $\\dfrac{120}{\\sqrt{100 \\cdot 256}} = \\dfrac{120}{160} = 0{,}75$. $1{,}2$ est la pente de la droite : un coefficient de corrélation ne dépasse jamais 1. $0{,}56$ est le carré du coefficient."
+      },
+      "he": {
+        "prompt": "מהו מקדם המתאם של פירסון?",
+        "answer": "$0.75$",
+        "traps": [
+          "$0.56$",
+          "$1.2$",
+          "$0.47$",
+          "$-0.75$"
+        ],
+        "note": "הממוצעים הם $\\bar{X} = 6$ ו-$\\bar{Y} = 41$. סכום מכפלות הסטיות הוא 120, וסכומי הריבועים הם 100 למספר השיעורים ו-256 למהירות: $\\dfrac{120}{\\sqrt{100 \\cdot 256}} = \\dfrac{120}{160} = 0.75$. $1.2$ הוא השיפוע של קו הרגרסיה, ומקדם מתאם לעולם אינו גדול מ-1. $0.56$ הוא הריבוע של המקדם."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Affirmation : les vitesses sont plus homogènes que les nombres de leçons.",
+        "answer": "Vrai",
+        "traps": [
+          "Faux",
+          "On ne peut pas savoir",
+          "Impossible à calculer avec ces données"
+        ],
+        "note": "On compare les coefficients de variation (c.v). Vitesses : $\\dfrac{6{,}53}{41} \\cdot 100 = 15{,}9$. Leçons : $\\dfrac{4{,}08}{6} \\cdot 100 = 68$. Le plus petit est le plus homogène : ce sont les vitesses. « Faux » compare seulement les écarts-types, 6,53 contre 4,08, alors que les moyennes, 41 et 6, sont très différentes."
+      },
+      "he": {
+        "prompt": "טענה: מהירויות ההקלדה הומוגניות יותר ממספרי השיעורים.",
+        "answer": "נכון",
+        "traps": [
+          "לא נכון",
+          "לא ניתן לדעת",
+          "לא ניתן לחשב בנתונים הקיימים"
+        ],
+        "note": "משווים את מקדמי ההשתנות. מהירויות: $\\dfrac{6.53}{41} \\cdot 100 = 15.9$. שיעורים: $\\dfrac{4.08}{6} \\cdot 100 = 68$. המקדם הקטן יותר מעיד על הומוגניות גדולה יותר, והוא של המהירויות. מי שעונה שהטענה לא נכונה משווה רק את סטיות התקן, 6.53 לעומת 4.08, אף על פי שהממוצעים, 41 ו-6, שונים מאוד."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Que vaut $\\hat{\\alpha}$ ?",
+        "answer": "$33{,}8$",
+        "traps": [
+          "$48{,}2$",
+          "$-13{,}2$",
+          "$41$",
+          "$-43{,}2$"
+        ],
+        "note": "La pente est $\\hat{\\beta} = \\dfrac{120}{100} = 1{,}2$ et la droite passe par le point des moyennes : $\\hat{\\alpha} = \\bar{Y} - \\hat{\\beta} \\cdot \\bar{X}$. Donc $41 - 1{,}2 \\cdot 6 = 33{,}8$. $48{,}2$ ajoute 7,2 au lieu de le retirer. $41$ est la moyenne de Y, sans la correction. $-13{,}2$ et $-43{,}2$ échangent X et Y."
+      },
+      "he": {
+        "prompt": "מהו הערך של $\\hat{\\alpha}$?",
+        "answer": "$33.8$",
+        "traps": [
+          "$48.2$",
+          "$-13.2$",
+          "$41$",
+          "$-43.2$"
+        ],
+        "note": "השיפוע הוא $\\hat{\\beta} = \\dfrac{120}{100} = 1.2$, וקו הרגרסיה עובר בנקודת הממוצעים: $\\hat{\\alpha} = \\bar{Y} - \\hat{\\beta} \\cdot \\bar{X}$. לכן $41 - 1.2 \\cdot 6 = 33.8$. $48.2$ מתקבל כשמוסיפים 7.2 במקום להחסיר. $41$ הוא הממוצע של המשתנה המוסבר, בלי התיקון. $-13.2$ ו-$-43.2$ מתקבלים כשמחליפים בין המשתנים."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Que vaut $\\hat{\\beta}$ ?",
+        "answer": "1,2",
+        "traps": [
+          "0,47",
+          "0,75",
+          "0,83",
+          "33,8"
+        ],
+        "note": "On divise la somme des produits des écarts, 120, par la somme des carrés des écarts de X, 100 : $\\hat{\\beta} = \\dfrac{120}{100} = 1{,}2$. 0,47 divise par 256, les carrés de Y : c'est la pente de la droite où X et Y sont échangés. 0,83 inverse la fraction. 0,75 est le coefficient de corrélation et 33,8 l'ordonnée à l'origine."
+      },
+      "he": {
+        "prompt": "מהו הערך של $\\hat{\\beta}$?",
+        "answer": "1.2",
+        "traps": [
+          "0.47",
+          "0.75",
+          "0.83",
+          "33.8"
+        ],
+        "note": "מחלקים את סכום מכפלות הסטיות, 120, בסכום ריבועי הסטיות של המשתנה המסביר, 100: $\\hat{\\beta} = \\dfrac{120}{100} = 1.2$. 0.47 מתקבל מחלוקה ב-256, סכום הריבועים של המשתנה המוסבר: זה השיפוע כשמחליפים בין המשתנים. 0.83 הוא השבר ההפוך. 0.75 הוא מקדם המתאם ו-33.8 הוא החותך."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Affirmation : d'après la droite, une leçon de plus ajoute moins d'un mot par minute.",
+        "answer": "Faux",
+        "traps": [
+          "Vrai",
+          "On ne peut pas savoir"
+        ],
+        "note": "La pente se lit « pour une unité de X en plus ». Ici $\\hat{\\beta} = 1{,}2$ : une leçon de plus ajoute 1,2 mot par minute à la vitesse prévue, donc plus d'un mot. « Vrai » peut venir d'une confusion avec le coefficient de corrélation, $0{,}75$ : il mesure la force du lien, pas l'effet d'une leçon."
+      },
+      "he": {
+        "prompt": "טענה: לפי קו הרגרסיה, כל שיעור נוסף מעלה את המהירות בפחות ממילה אחת בדקה.",
+        "answer": "לא נכון",
+        "traps": [
+          "נכון",
+          "לא ניתן לדעת"
+        ],
+        "note": "השיפוע מראה מה קורה כשהמשתנה המסביר גדל ביחידה אחת. כאן $\\hat{\\beta} = 1.2$: שיעור נוסף מעלה את המהירות החזויה ב-1.2 מילים בדקה, כלומר ביותר ממילה אחת. מי שעונה שהטענה נכונה אולי מתבלבל עם מקדם המתאם, $0.75$: הוא מודד את עוצמת הקשר ולא את ההשפעה של שיעור אחד."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Quelle vitesse la droite prévoit-elle après 8 leçons ?",
+        "answer": "43,4",
+        "traps": [
+          "9,6",
+          "35",
+          "41",
+          "271,6"
+        ],
+        "note": "On remplace X par 8 dans la droite : $33{,}8 + 1{,}2 \\cdot 8 = 43{,}4$ mots par minute. 9,6 oublie l'ordonnée à l'origine : c'est seulement $1{,}2 \\cdot 8$. 35 n'ajoute la pente qu'une fois. 41 est la vitesse moyenne. 271,6 échange la pente et l'ordonnée à l'origine."
+      },
+      "he": {
+        "prompt": "איזו מהירות חוזה קו הרגרסיה אחרי 8 שיעורים?",
+        "answer": "43.4",
+        "traps": [
+          "9.6",
+          "35",
+          "41",
+          "271.6"
+        ],
+        "note": "מציבים 8 שיעורים במשוואה של קו הרגרסיה: $33.8 + 1.2 \\cdot 8 = 43.4$ מילים בדקה. 9.6 מתקבל כששוכחים את החותך: זה רק $1.2 \\cdot 8$. 35 מתקבל כשמוסיפים את השיפוע פעם אחת בלבד. 41 היא המהירות הממוצעת. 271.6 מתקבל כשמחליפים בין השיפוע לחותך."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Affirmation : l'élève qui a pris 4 leçons tape plus vite que la prévision de la droite.",
+        "answer": "Faux",
+        "traps": [
+          "Vrai",
+          "On ne peut pas savoir"
+        ],
+        "note": "La droite prévoit $33{,}8 + 1{,}2 \\cdot 4 = 38{,}6$ mots par minute. Dans le tableau, l'élève en tape 30. L'erreur est la valeur réelle moins la prévision : $30 - 38{,}6 = -8{,}6$. Elle est négative, donc l'élève tape moins vite que prévu. « Vrai » fait la soustraction à l'envers et trouve un nombre positif."
+      },
+      "he": {
+        "prompt": "טענה: התלמיד שלקח 4 שיעורים מקליד מהר יותר מהתחזית של קו הרגרסיה.",
+        "answer": "לא נכון",
+        "traps": [
+          "נכון",
+          "לא ניתן לדעת"
+        ],
+        "note": "הקו חוזה $33.8 + 1.2 \\cdot 4 = 38.6$ מילים בדקה. לפי הטבלה המהירות האמיתית היא 30. הטעות היא הערך האמיתי פחות התחזית: $30 - 38.6 = -8.6$. היא שלילית, ולכן ההקלדה איטית מהתחזית. מי שעונה שהטענה נכונה מחסיר בסדר הפוך ומקבל מספר חיובי."
+      }
+    }
+  ]
+}

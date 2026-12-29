@@ -1,0 +1,565 @@
+{
+  "id": "stats-2023-b",
+  "listPrefix": "perso-stats-",
+  "minutes": 150,
+  "title": {
+    "fr": "D'après 2023 — moed B",
+    "he": "לפי 2023 — מועד ב'"
+  },
+  "groups": [
+    {
+      "id": "a",
+      "fr": [
+        "Un dispensaire a mesuré le temps d'attente de 200 patients, en minutes.",
+        {
+          "head": [
+            "Minutes",
+            "Patients"
+          ],
+          "rows": [
+            [
+              "0-10",
+              "10"
+            ],
+            [
+              "10-20",
+              "55"
+            ],
+            [
+              "20-30",
+              "45"
+            ],
+            [
+              "30-50",
+              "70"
+            ],
+            [
+              "50-80",
+              "20"
+            ]
+          ]
+        },
+        "σ se calcule en divisant par n. Pour des classes, on prend le centre. Réponses arrondies à deux décimales au plus."
+      ],
+      "he": [
+        "במרפאה מדדו את זמן ההמתנה של 200 מטופלים, בדקות.",
+        {
+          "head": [
+            "דקות",
+            "מספר מטופלים"
+          ],
+          "rows": [
+            [
+              "0-10",
+              "10"
+            ],
+            [
+              "10-20",
+              "55"
+            ],
+            [
+              "20-30",
+              "45"
+            ],
+            [
+              "30-50",
+              "70"
+            ],
+            [
+              "50-80",
+              "20"
+            ]
+          ]
+        },
+        "את סטיית התקן מחשבים בחלוקה במספר התצפיות. כשהנתונים בקבוצות, משתמשים באמצע הקבוצה. התשובות מעוגלות לשתי ספרות אחרי הנקודה לכל היותר."
+      ]
+    },
+    {
+      "id": "b",
+      "fr": [
+        "Pour cinq téléphones, on a noté les heures écoulées depuis la dernière charge (X) et la batterie restante, en % (Y).",
+        {
+          "head": [
+            "Heures (X)",
+            "Batterie en % (Y)"
+          ],
+          "rows": [
+            [
+              "4",
+              "25"
+            ],
+            [
+              "5",
+              "24"
+            ],
+            [
+              "6",
+              "18"
+            ],
+            [
+              "8",
+              "26"
+            ],
+            [
+              "12",
+              "7"
+            ]
+          ]
+        },
+        "On prévoit la batterie à partir des heures."
+      ],
+      "he": [
+        "עבור חמישה טלפונים רשמו את מספר השעות שעברו מהטעינה האחרונה (X) ואת הסוללה שנותרה, באחוזים (Y).",
+        {
+          "head": [
+            "שעות (X)",
+            "סוללה באחוזים (Y)"
+          ],
+          "rows": [
+            [
+              "4",
+              "25"
+            ],
+            [
+              "5",
+              "24"
+            ],
+            [
+              "6",
+              "18"
+            ],
+            [
+              "8",
+              "26"
+            ],
+            [
+              "12",
+              "7"
+            ]
+          ]
+        },
+        "חוזים את מצב הסוללה לפי מספר השעות."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "fr": {
+        "prompt": "Âge des membres d'un club, asymétrie négative. Affirmation : plus de membres sont sous l'âge modal qu'au-dessus.",
+        "answer": "Vrai",
+        "traps": [
+          "Faux",
+          "On ne peut pas savoir"
+        ],
+        "note": "Asymétrie négative : la queue est à gauche et $\\bar{X} < Md < Mo$. La moitié des membres au moins ont l'âge médian ou moins, et l'âge médian est sous l'âge modal : au moins la moitié des membres sont donc sous le mode. Ceux qui sont au-dessus sont moins nombreux, car le reste compte aussi les membres qui ont exactement l'âge modal. « Faux » inverse la règle : c'est dans une asymétrie positive que plus de membres sont au-dessus du mode."
+      },
+      "he": {
+        "prompt": "התפלגות הגילים של חברי מועדון היא א-סימטרית שלילית. טענה: מספר החברים שגילם נמוך מהגיל השכיח גדול ממספר החברים שגילם גבוה ממנו.",
+        "answer": "נכון",
+        "traps": [
+          "לא נכון",
+          "לא ניתן לדעת"
+        ],
+        "note": "בהתפלגות א-סימטרית שלילית הזנב נמצא משמאל ומתקיים $\\bar{X} < Md < Mo$. לפחות מחצית מהחברים הם בגיל החציוני או מתחתיו, והגיל החציוני נמוך מהגיל השכיח. לכן לפחות מחצית מהחברים נמצאים מתחת לשכיח. מעל השכיח יש פחות חברים, כי בשאר החברים נכללים גם מי שגילם שווה בדיוק לגיל השכיח. מי שעונה \"לא נכון\" הופך את הכלל: בהתפלגות א-סימטרית חיובית יש יותר חברים מעל השכיח."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Salaire moyen 5 000 ₪, écart-type 400 ₪. Chacun reçoit +8 %, puis +250 ₪. Affirmation : les salaires étaient plus homogènes avant.",
+        "answer": "Faux",
+        "traps": [
+          "Vrai",
+          "On ne peut pas savoir"
+        ],
+        "note": "On compare les c.v. Avant : $\\dfrac{400}{5000} \\cdot 100 = 8$, donc 8 %. Après : moyenne $5000 \\cdot 1{,}08 + 250 = 5650$, écart-type $400 \\cdot 1{,}08 = 432$, donc un c.v de $\\dfrac{432}{5650} \\cdot 100 \\approx 7{,}65$ %. Il baisse : les salaires sont plus homogènes après. « Vrai » regarde σ, qui augmente. Les 8 % ne changent pas le c.v, ce sont les 250 ₪ fixes qui le font baisser."
+      },
+      "he": {
+        "prompt": "השכר הממוצע הוא 5,000 ₪ וסטיית התקן 400 ₪. כל עובד מקבל תוספת של 8% ולאחר מכן עוד 250 ₪. טענה: השכר היה הומוגני יותר לפני השינוי.",
+        "answer": "לא נכון",
+        "traps": [
+          "נכון",
+          "לא ניתן לדעת"
+        ],
+        "note": "משווים את מקדמי ההשתנות. לפני: $\\dfrac{400}{5000} \\cdot 100 = 8$, כלומר 8%. אחרי: הממוצע הוא $5000 \\cdot 1.08 + 250 = 5650$ וסטיית התקן היא $400 \\cdot 1.08 = 432$, ולכן מקדם ההשתנות באחוזים הוא $\\dfrac{432}{5650} \\cdot 100 \\approx 7.65$. הוא ירד, ולכן השכר הומוגני יותר אחרי השינוי. מי שעונה \"נכון\" מסתכל על סטיית התקן, שגדלה. התוספת של 8% לא משנה את מקדם ההשתנות, והתוספת הקבועה של 250 ₪ היא שמקטינה אותו."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Bourses de 301 étudiants : distribution asymétrique, positive ou négative (on ne sait pas), et aucune bourse égale à la moyenne. On ajoute 200 ₪ aux bourses sous la moyenne, on retire 200 ₪ à celles au-dessus. Affirmation : la moyenne ne change pas.",
+        "answer": "Faux",
+        "traps": [
+          "Vrai",
+          "On ne peut pas savoir"
+        ],
+        "note": "Dans une distribution asymétrique, la moyenne n'est pas au milieu de la série : il y a plus de bourses d'un côté que de l'autre. Ici, 301 bourses ne peuvent même pas se partager en deux groupes égaux. Ce qu'on ajoute en dessous ne compense donc pas ce qu'on retire au-dessus, et la moyenne bouge : elle monte si l'asymétrie est positive, elle baisse si elle est négative. « On ne peut pas savoir » vaut pour le sens du changement, pas pour le changement lui-même."
+      },
+      "he": {
+        "prompt": "התפלגות המלגות של 301 סטודנטים היא א-סימטרית, אך לא ידוע לאיזה צד, ואף מלגה אינה שווה לממוצע. לכל מלגה שמתחת לממוצע מוסיפים 200 ₪, ומכל מלגה שמעליו מורידים 200 ₪. טענה: המלגה הממוצעת לא משתנה.",
+        "answer": "לא נכון",
+        "traps": [
+          "נכון",
+          "לא ניתן לדעת"
+        ],
+        "note": "בהתפלגות א-סימטרית הממוצע לא נמצא באמצע הסדרה: בצד אחד יש יותר מלגות מאשר בצד השני. כאן אי אפשר אפילו לחלק 301 מלגות לשתי קבוצות שוות. לכן מה שמוסיפים מתחת לממוצע לא מתקזז עם מה שמורידים מעליו, והממוצע משתנה: הוא עולה אם ההתפלגות א-סימטרית חיובית ויורד אם היא שלילית. \"לא ניתן לדעת\" נכון לגבי כיוון השינוי, אבל לא לגבי עצם השינוי."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Distribution symétrique, $Q_1 = 50$ et médiane 62. Affirmation : $Q_3 = 74$.",
+        "answer": "Vrai",
+        "traps": [
+          "Faux",
+          "On ne peut pas savoir"
+        ],
+        "note": "Dans une distribution symétrique, les quartiles sont à la même distance de la médiane : $Q_3 - Q_2 = Q_2 - Q_1$. Ici $62 - 50 = 12$, donc $Q_3 = 62 + 12 = 74$. « On ne peut pas savoir » serait juste si l'on ne connaissait pas la forme de la distribution : c'est la symétrie qui donne le troisième quartile."
+      },
+      "he": {
+        "prompt": "סדרת נתונים מתפלגת בצורה סימטרית, עם $Q_1 = 50$ וחציון 62. טענה: $Q_3 = 74$.",
+        "answer": "נכון",
+        "traps": [
+          "לא נכון",
+          "לא ניתן לדעת"
+        ],
+        "note": "בהתפלגות סימטרית הרבעונים נמצאים במרחק שווה מהחציון: $Q_3 - Q_2 = Q_2 - Q_1$. כאן $62 - 50 = 12$ ולכן $Q_3 = 62 + 12 = 74$. \"לא ניתן לדעת\" היה נכון אילו צורת ההתפלגות לא הייתה ידועה: הסימטריה היא שמאפשרת למצוא את הרבעון השלישי."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Distribution symétrique. Affirmation : le ציון תקן de la médiane est positif.",
+        "answer": "Faux",
+        "traps": [
+          "Vrai",
+          "On ne peut pas savoir"
+        ],
+        "note": "Dans une distribution symétrique, la médiane est égale à la moyenne : $Md = \\bar{X}$. Son écart à la moyenne est nul, donc $Z = \\dfrac{Md - \\bar{X}}{\\sigma} = 0$. Zéro n'est pas positif. « Vrai » confond la médiane, qui est ici un nombre quelconque, avec sa cote Z. Une médiane à cote Z positive se trouve dans une asymétrie négative."
+      },
+      "he": {
+        "prompt": "נתונה התפלגות סימטרית. טענה: ציון התקן של החציון חיובי.",
+        "answer": "לא נכון",
+        "traps": [
+          "נכון",
+          "לא ניתן לדעת"
+        ],
+        "note": "בהתפלגות סימטרית החציון שווה לממוצע: $Md = \\bar{X}$. הסטייה שלו מהממוצע היא אפס, ולכן $Z = \\dfrac{Md - \\bar{X}}{\\sigma} = 0$. אפס אינו מספר חיובי. מי שעונה \"נכון\" מבלבל בין החציון עצמו לבין ציון התקן שלו. ציון תקן חיובי של החציון מתקבל בהתפלגות א-סימטרית שלילית."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "31 valeurs, moyenne 20, médiane 18. On ajoute 12, 17, 19 et 32. Affirmation : ni la moyenne ni la médiane ne changent.",
+        "answer": "Vrai",
+        "traps": [
+          "Faux",
+          "On ne peut pas savoir"
+        ],
+        "note": "Moyenne : les quatre valeurs ajoutées font $12 + 17 + 19 + 32 = 80$, soit $\\dfrac{80}{4} = 20$ de moyenne, comme la série : elle reste à 20. Médiane : deux valeurs sont sous 18 (12 et 17) et deux au-dessus (19 et 32), donc 18 reste au milieu. « Faux » s'arrête à la grande valeur 32, sans voir que 12, 17 et 19, tous sous 20, la compensent."
+      },
+      "he": {
+        "prompt": "ל-31 ערכים ממוצע 20 וחציון 18. מוסיפים את הערכים 12, 17, 19 ו-32. טענה: גם הממוצע וגם החציון לא משתנים.",
+        "answer": "נכון",
+        "traps": [
+          "לא נכון",
+          "לא ניתן לדעת"
+        ],
+        "note": "הממוצע: סכום ארבעת הערכים שנוספו הוא $12 + 17 + 19 + 32 = 80$ והממוצע שלהם $\\dfrac{80}{4} = 20$, כמו ממוצע הסדרה, ולכן הוא נשאר 20. החציון: שני ערכים קטנים מ-18 (12 ו-17) ושניים גדולים ממנו (19 ו-32), ולכן 18 נשאר באמצע. מי שעונה \"לא נכון\" שם לב רק לערך הגבוה 32 ולא רואה ש-12, 17 ו-19, שכולם קטנים מ-20, מאזנים אותו."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Tirage : une boule rouge (probabilité 0,2) fait gagner 15 ₪, une blanche (0,3) rien, une noire (0,5) fait perdre 8 ₪. Affirmation : on perd 1 ₪ par tirage en moyenne.",
+        "answer": "Vrai",
+        "traps": [
+          "Faux",
+          "On ne peut pas savoir"
+        ],
+        "note": "On multiplie chaque gain par sa probabilité, la perte avec un signe moins : $15 \\cdot 0{,}2 + 0 \\cdot 0{,}3 - 8 \\cdot 0{,}5 = 3 - 4 = -1$. On perd donc 1 ₪ par tirage en moyenne. « Faux » vient souvent d'une comparaison de 15 ₪ et de 8 ₪ sans les probabilités : le gain est plus gros, mais la perte est bien plus probable."
+      },
+      "he": {
+        "prompt": "מוציאים כדור אחד באקראי: כדור אדום (בהסתברות 0.2) מזכה ב-15 ₪, כדור לבן (0.3) אינו מזכה בדבר, ועל כדור שחור (0.5) מפסידים 8 ₪. טענה: בממוצע מפסידים 1 ₪ בכל הוצאה.",
+        "answer": "נכון",
+        "traps": [
+          "לא נכון",
+          "לא ניתן לדעת"
+        ],
+        "note": "מכפילים כל רווח בהסתברות שלו, ואת ההפסד רושמים בסימן מינוס: $15 \\cdot 0.2 + 0 \\cdot 0.3 - 8 \\cdot 0.5 = 3 - 4 = -1$. בממוצע מפסידים אפוא 1 ₪ בכל הוצאה. מי שעונה \"לא נכון\" משווה לרוב בין 15 ₪ ל-8 ₪ בלי ההסתברויות: הרווח גדול יותר, אבל ההסתברות להפסיד גבוהה הרבה יותר."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Temps d'attente moyen ?",
+        "answer": "30,5",
+        "traps": [
+          "22,75",
+          "38,25",
+          "25",
+          "40"
+        ],
+        "note": "On prend le centre de chaque classe : 5, 15, 25, 40 et 65. On multiplie par les fréquences : $5 \\cdot 10 + 15 \\cdot 55 + 25 \\cdot 45 + 40 \\cdot 70 + 65 \\cdot 20 = 6100$. On divise par le nombre de patients : $\\dfrac{6100}{200} = 30{,}5$ minutes. 22,75 prend le début des classes et 38,25 leur fin. 40 divise 200 patients par 5 classes."
+      },
+      "he": {
+        "prompt": "מהו זמן ההמתנה הממוצע, בדקות?",
+        "answer": "30.5",
+        "traps": [
+          "22.75",
+          "38.25",
+          "25",
+          "40"
+        ],
+        "note": "לוקחים את אמצע כל קבוצה: 5, 15, 25, 40 ו-65. מכפילים בשכיחויות: $5 \\cdot 10 + 15 \\cdot 55 + 25 \\cdot 45 + 40 \\cdot 70 + 65 \\cdot 20 = 6100$. מחלקים במספר המטופלים: $\\dfrac{6100}{200} = 30.5$ דקות. 22.75 מתקבל מהגבולות התחתונים של הקבוצות ו-38.25 מהגבולות העליונים. 40 מתקבל מחלוקה של 200 מטופלים ב-5 קבוצות."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Temps d'attente médian ?",
+        "answer": "25",
+        "traps": [
+          "20",
+          "40",
+          "45",
+          "100"
+        ],
+        "note": "La médiane est au rang $\\dfrac{200}{2} = 100$. Fréquences cumulées : 10, 65, puis 110. Le rang 100 tombe dans la classe 20-30. Le cours donne la classe, l'examen demande son centre : 25 minutes. 100 est le rang et 45 la fréquence de cette classe, pas des minutes. 40 est le centre de la classe la plus nombreuse."
+      },
+      "he": {
+        "prompt": "מהו זמן ההמתנה החציוני, בדקות?",
+        "note": "החציון נמצא במקום $\\dfrac{200}{2} = 100$. השכיחויות המצטברות הן 10, 65 ואז 110. המקום ה-100 נמצא בקבוצה 20-30. בקורס מציינים את הקבוצה, ובמבחן שואלים על אמצע הקבוצה: 25 דקות. 100 הוא המקום ו-45 היא השכיחות של הקבוצה, ולא דקות. 40 הוא אמצע הקבוצה בעלת השכיחות הגבוהה ביותר."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Quel est le mode ?",
+        "answer": "15",
+        "traps": [
+          "40",
+          "70",
+          "55",
+          "25"
+        ],
+        "note": "Les classes n'ont pas la même largeur : on compare les densités, fréquence divisée par largeur. $\\dfrac{10}{10} = 1$ ; $\\dfrac{55}{10} = 5{,}5$ ; $\\dfrac{45}{10} = 4{,}5$ ; $\\dfrac{70}{20} = 3{,}5$ ; $\\dfrac{20}{30} \\approx 0{,}67$. La plus grande est celle de la classe 10-20, dont le centre est 15. 40 est le centre de 30-50 : cette classe a la plus grande fréquence, mais elle est deux fois plus large."
+      },
+      "he": {
+        "prompt": "מהו השכיח של זמן ההמתנה, בדקות?",
+        "note": "רוחב הקבוצות אינו שווה, ולכן משווים צפיפויות: שכיחות חלקי רוחב הקבוצה. $\\dfrac{10}{10} = 1$ ; $\\dfrac{55}{10} = 5.5$ ; $\\dfrac{45}{10} = 4.5$ ; $\\dfrac{70}{20} = 3.5$ ; $\\dfrac{20}{30} \\approx 0.67$. הצפיפות הגבוהה ביותר היא בקבוצה 10-20, שהאמצע שלה הוא 15. 40 הוא אמצע הקבוצה 30-50: השכיחות שלה היא הגבוהה ביותר, אבל היא רחבה פי שניים."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Écart-type du temps d'attente ?",
+        "answer": "16",
+        "traps": [
+          "256",
+          "20,98",
+          "13,55",
+          "80"
+        ],
+        "note": "Avec les centres : $5^2 \\cdot 10 + 15^2 \\cdot 55 + 25^2 \\cdot 45 + 40^2 \\cdot 70 + 65^2 \\cdot 20 = 237250$. Variance : $\\sigma^2 = \\dfrac{237250}{200} - 30{,}5^2 = 1186{,}25 - 930{,}25 = 256$. Écart-type : $\\sigma = \\sqrt{256} = 16$ minutes. 256 est la variance : il manque la racine. 20,98 oublie les fréquences et 13,55 fait la moyenne des écarts en valeur absolue, sans les mettre au carré."
+      },
+      "he": {
+        "prompt": "מהי סטיית התקן של זמן ההמתנה, בדקות?",
+        "answer": "16",
+        "traps": [
+          "256",
+          "20.98",
+          "13.55",
+          "80"
+        ],
+        "note": "משתמשים באמצעי הקבוצות: $5^2 \\cdot 10 + 15^2 \\cdot 55 + 25^2 \\cdot 45 + 40^2 \\cdot 70 + 65^2 \\cdot 20 = 237250$. השונות: $\\sigma^2 = \\dfrac{237250}{200} - 30.5^2 = 1186.25 - 930.25 = 256$. סטיית התקן: $\\sigma = \\sqrt{256} = 16$ דקות. 256 היא השונות, לפני הוצאת השורש. 20.98 מתקבל כששוכחים את השכיחויות, ו-13.55 הוא ממוצע הסטיות בערך מוחלט, בלי להעלות אותן בריבוע."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Quelle part des patients attend moins de 30 minutes ?",
+        "answer": "55 %",
+        "traps": [
+          "32,5 %",
+          "22,5 %",
+          "45 %",
+          "90 %"
+        ],
+        "note": "Moins de 30 minutes : les trois premières classes, $10 + 55 + 45 = 110$ patients. $\\dfrac{110}{200} \\cdot 100 = 55$, donc 55 %. 45 % est le complément : ceux qui attendent 30 minutes ou plus. 32,5 % s'arrête à 20 minutes, 22,5 % ne compte que la classe 20-30 et 90 % va jusqu'à 50 minutes."
+      },
+      "he": {
+        "prompt": "מהו אחוז המטופלים שממתינים פחות מ-30 דקות?",
+        "answer": "55%",
+        "traps": [
+          "32.5%",
+          "22.5%",
+          "45%",
+          "90%"
+        ],
+        "note": "פחות מ-30 דקות: שלוש הקבוצות הראשונות, $10 + 55 + 45 = 110$ מטופלים. $\\dfrac{110}{200} \\cdot 100 = 55$, כלומר 55%. 45% הוא האחוז המשלים: מי שממתינים 30 דקות או יותר. 32.5% נעצר ב-20 דקות, 22.5% כולל רק את הקבוצה 20-30 ו-90% מגיע עד 50 דקות."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Quel graphique convient le mieux ?",
+        "answer": "Histogramme",
+        "traps": [
+          "Bâtons",
+          "Camembert",
+          "Nuage de points"
+        ],
+        "note": "Le temps d'attente est une variable continue, rangée en classes de largeurs différentes. Dans l'histogramme, la hauteur est la densité et l'aire montre la fréquence : la classe 30-50, plus large, ne paraît pas plus importante qu'elle n'est. Les bâtons conviennent surtout à une variable discrète et ne montrent pas ces largeurs. Le nuage de points demande deux variables."
+      },
+      "he": {
+        "prompt": "איזו הצגה גרפית מתאימה ביותר לתיאור התפלגות זמני ההמתנה?",
+        "answer": "היסטוגרמה",
+        "traps": [
+          "דיאגרמת מקלות",
+          "דיאגרמת מעגל (פאי)",
+          "דיאגרמת פיזור"
+        ],
+        "note": "זמן ההמתנה הוא משתנה רציף המחולק לקבוצות ברוחב שונה. בהיסטוגרמה הגובה הוא הצפיפות והשטח מציג את השכיחות, ולכן הקבוצה הרחבה 30-50 לא נראית חשובה יותר ממה שהיא באמת. דיאגרמת מקלות מתאימה בעיקר למשתנה בדיד ולא מציגה את רוחב הקבוצות. דיאגרמת פיזור דורשת שני משתנים."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Quelle est la forme de la distribution ?",
+        "answer": "Asymétrique positive",
+        "traps": [
+          "Asymétrique négative",
+          "En cloche",
+          "Uniforme"
+        ],
+        "note": "On compare les trois mesures : $Mo = 15$, $Md = 25$ et $\\bar{X} = 30{,}5$. L'ordre $Mo < Md < \\bar{X}$ est celui d'une asymétrie positive : la queue est à droite, vers les longues attentes. « Négative » vient souvent du mode pris à 40, le centre de la classe de plus grande fréquence, sans passer par la densité."
+      },
+      "he": {
+        "prompt": "מהי צורת ההתפלגות של זמני ההמתנה?",
+        "answer": "א-סימטרית חיובית",
+        "traps": [
+          "א-סימטרית שלילית",
+          "פעמונית",
+          "אחידה"
+        ],
+        "note": "משווים את שלושת המדדים: $Mo = 15$, $Md = 25$ ו-$\\bar{X} = 30.5$. הסדר $Mo < Md < \\bar{X}$ מתאים להתפלגות א-סימטרית חיובית: הזנב נמצא מימין, בצד של זמני ההמתנה הארוכים. \"שלילית\" מתקבלת לרוב כשלוקחים 40 בתור השכיח, אמצע הקבוצה בעלת השכיחות הגבוהה ביותר, בלי לחשב צפיפות."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Coefficient de corrélation de Pearson ?",
+        "answer": "$-0{,}8$",
+        "traps": [
+          "$0{,}8$",
+          "$-2$",
+          "$-0{,}32$",
+          "$-0{,}64$"
+        ],
+        "note": "Moyennes : $\\bar{X} = \\dfrac{35}{5} = 7$ et $\\bar{Y} = \\dfrac{100}{5} = 20$. Somme des produits des écarts : $-80$. Sommes des carrés des écarts : 40 pour les heures, 250 pour la batterie. $r = \\dfrac{-80}{\\sqrt{40 \\cdot 250}} = \\dfrac{-80}{100} = -0{,}8$. $-2$ est la pente $\\hat{\\beta}$ : elle divise par 40 seulement, et r ne descend jamais sous $-1$."
+      },
+      "he": {
+        "prompt": "מהו מקדם המתאם של פירסון בין מספר השעות למצב הסוללה?",
+        "answer": "$-0.8$",
+        "traps": [
+          "$0.8$",
+          "$-2$",
+          "$-0.32$",
+          "$-0.64$"
+        ],
+        "note": "הממוצעים: $\\bar{X} = \\dfrac{35}{5} = 7$ ו-$\\bar{Y} = \\dfrac{100}{5} = 20$. סכום מכפלות הסטיות: $-80$. סכומי ריבועי הסטיות: 40 לשעות ו-250 לסוללה. $r = \\dfrac{-80}{\\sqrt{40 \\cdot 250}} = \\dfrac{-80}{100} = -0.8$. הערך $-2$ הוא השיפוע $\\hat{\\beta}$: בו מחלקים רק ב-40, ומקדם המתאם לעולם אינו קטן מ-$-1$."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Que vaut $\\hat{\\alpha}$ ?",
+        "answer": "34",
+        "traps": [
+          "6",
+          "13,4",
+          "47",
+          "20"
+        ],
+        "note": "La droite passe par le point des moyennes, donc $\\hat{\\alpha} = \\bar{Y} - \\hat{\\beta} \\cdot \\bar{X}$. Avec $\\hat{\\beta} = \\dfrac{-80}{40} = -2$, on trouve $\\hat{\\alpha} = 20 + 2 \\cdot 7 = 34$. 6 vient de $20 - 14$ : le signe moins de la pente a été oublié. 13,4 et 47 échangent les rôles des heures et de la batterie."
+      },
+      "he": {
+        "prompt": "מהו הערך של $\\hat{\\alpha}$ בקו הרגרסיה?",
+        "answer": "34",
+        "traps": [
+          "6",
+          "13.4",
+          "47",
+          "20"
+        ],
+        "note": "קו הרגרסיה עובר בנקודת הממוצעים, ולכן $\\hat{\\alpha} = \\bar{Y} - \\hat{\\beta} \\cdot \\bar{X}$. מכיוון ש-$\\hat{\\beta} = \\dfrac{-80}{40} = -2$ מתקבל $\\hat{\\alpha} = 20 + 2 \\cdot 7 = 34$. 6 מתקבל מ-$20 - 14$, כששוכחים את סימן המינוס של השיפוע. 13.4 ו-47 מתקבלים כשמחליפים בין תפקידי השעות והסוללה."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Que vaut $\\hat{\\beta}$ ?",
+        "answer": "$-2$",
+        "traps": [
+          "$2$",
+          "$-0{,}32$",
+          "$-0{,}8$",
+          "$-0{,}5$"
+        ],
+        "note": "On prévoit la batterie (Y) à partir des heures (X) : on divise la somme des produits des écarts par la somme des carrés des écarts de X. $\\hat{\\beta} = \\dfrac{-80}{40} = -2$. $-0{,}32$ divise par 250, la somme des carrés des écarts de Y : c'est la pente de la droite inversée, qui prévoit les heures à partir de la batterie. $-0{,}8$ est r."
+      },
+      "he": {
+        "prompt": "מהו הערך של $\\hat{\\beta}$ בקו הרגרסיה?",
+        "answer": "$-2$",
+        "traps": [
+          "$2$",
+          "$-0.32$",
+          "$-0.8$",
+          "$-0.5$"
+        ],
+        "note": "חוזים את מצב הסוללה (Y) לפי השעות (X), ולכן מחלקים את סכום מכפלות הסטיות בסכום ריבועי הסטיות של השעות: $\\hat{\\beta} = \\dfrac{-80}{40} = -2$. הערך $-0.32$ מתקבל מחלוקה ב-250, סכום ריבועי הסטיות של הסוללה: זה השיפוע של הקו ההפוך, שחוזה את השעות לפי הסוללה. הערך $-0.8$ הוא מקדם המתאם."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Affirmation : d'après la droite, la batterie perd plus d'un point de pourcentage par heure.",
+        "answer": "Vrai",
+        "traps": [
+          "Faux",
+          "On ne peut pas savoir"
+        ],
+        "note": "La pente dit de combien la prévision change pour une heure de plus : $\\hat{\\beta} = -2$. La batterie perd donc 2 points de pourcentage par heure, c'est-à-dire plus d'un point. « Faux » vient de la pente inversée ($-0{,}32$) ou du coefficient r ($-0{,}8$), qui ne se lit pas en points par heure."
+      },
+      "he": {
+        "prompt": "טענה: לפי קו הרגרסיה, הסוללה יורדת ביותר מנקודת אחוז אחת בכל שעה.",
+        "answer": "נכון",
+        "traps": [
+          "לא נכון",
+          "לא ניתן לדעת"
+        ],
+        "note": "השיפוע מראה בכמה משתנה התחזית עם כל שעה נוספת: $\\hat{\\beta} = -2$. הסוללה יורדת אפוא ב-2 נקודות אחוז בכל שעה, כלומר ביותר מנקודה אחת. מי שעונה \"לא נכון\" משתמש בשיפוע של הקו ההפוך ($-0.32$) או במקדם המתאם ($-0.8$), שאינו נמדד בנקודות אחוז לשעה."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Après combien d'heures la droite prévoit-elle une batterie à 0 % ?",
+        "answer": "17",
+        "traps": [
+          "34",
+          "32",
+          "68",
+          "13,4"
+        ],
+        "note": "On cherche l'heure où la prévision est nulle : $34 - 2X = 0$, donc $X = \\dfrac{34}{2} = 17$ heures. 34 est $\\hat{\\alpha}$, la batterie prévue juste après la charge, pas une durée. 32 vient de $34 - 2$, la batterie prévue après une heure. 68 multiplie par 2 au lieu de diviser. C'est la prévision de la droite seulement : les données s'arrêtent à 12 heures."
+      },
+      "he": {
+        "prompt": "אחרי כמה שעות חוזה קו הרגרסיה סוללה של 0%?",
+        "answer": "17",
+        "traps": [
+          "34",
+          "32",
+          "68",
+          "13.4"
+        ],
+        "note": "מחפשים את השעה שבה התחזית היא אפס: $34 - 2X = 0$ ולכן $X = \\dfrac{34}{2} = 17$ שעות. 34 הוא $\\hat{\\alpha}$, הסוללה החזויה מיד אחרי הטעינה, ולא משך זמן. 32 מתקבל מ-$34 - 2$, הסוללה החזויה אחרי שעה אחת. 68 מתקבל מכפל ב-2 במקום חילוק. זו רק התחזית של הקו: הנתונים עצמם מגיעים עד 12 שעות."
+      }
+    }
+  ]
+}

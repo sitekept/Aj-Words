@@ -27,15 +27,21 @@
 //
 // A block is a paragraph (string, inline markup of lib/rich-text.ts allowed)
 // or a table `{ "head": ["…"], "rows": [["…"]] }`, one row per line of data so
-// that it fits a phone. An option equal to NONE_OPTION is always shown last.
+// that it fits a phone. A question has as many options as in its model: five in
+// micro-economics, three to six in statistics, where « true / false / cannot be
+// known » (VERDICT_OPTIONS) counts three. The fixed wordings come last, always
+// in the same order (FIXED_OPTIONS).
 
 import type { VocabularyItem, WordList } from "@/types/vocabulary";
 import type { ExamSection } from "./exam-sections.ts";
 import type { Locale } from "./locale.ts";
-import { shuffle } from "./quiz-options.ts";
+import { shuffle, VERDICT_OPTIONS } from "./quiz-options.ts";
 
-/** Options per question, as in the real papers. */
-export const COURSE_EXAM_OPTION_COUNT = 5;
+/** « Cannot be computed », shown after the free options like on paper. */
+export const CANNOT_COMPUTE_OPTION: Record<Locale, string> = {
+  fr: "Impossible à calculer avec ces données",
+  he: "לא ניתן לחשב בנתונים הקיימים"
+};
 
 /** « None of the above », pinned to the last place like on paper. */
 export const NONE_OPTION: Record<Locale, string> = {
@@ -162,17 +168,22 @@ export const courseExamTexts = (paper: CourseExamPaper, locale: Locale): string[
   })
 ];
 
-const isNoneOption = (option: string) => Object.values(NONE_OPTION).includes(option);
+/** The options that keep their place, in the order they are shown. */
+export const FIXED_OPTIONS: Record<Locale, readonly string[]> = {
+  fr: [...VERDICT_OPTIONS.fr, CANNOT_COMPUTE_OPTION.fr, NONE_OPTION.fr],
+  he: [...VERDICT_OPTIONS.he, CANNOT_COMPUTE_OPTION.he, NONE_OPTION.he]
+};
 
-/** All the question's options, shuffled, « none of the above » last. */
+/** All the question's options: the free ones shuffled, then the fixed ones. */
 export const courseExamOptions = (
   item: Pick<VocabularyItem, "word" | "distractors">,
   shuffleFn: <T>(values: T[]) => T[] = shuffle
 ): string[] => {
   const options = shuffleFn([item.word, ...(item.distractors ?? [])]);
+  const fixed = Object.values(FIXED_OPTIONS).flat();
   return [
-    ...options.filter((option) => !isNoneOption(option)),
-    ...options.filter(isNoneOption)
+    ...options.filter((option) => !fixed.includes(option)),
+    ...fixed.filter((option) => options.includes(option))
   ];
 };
 

@@ -1,0 +1,594 @@
+{
+  "id": "stats-2025-a",
+  "listPrefix": "perso-stats-",
+  "minutes": 150,
+  "title": {
+    "fr": "D'après 2025 — moed A",
+    "he": "לפי 2025 — מועד א'"
+  },
+  "groups": [
+    {
+      "id": "a",
+      "fr": [
+        "On a demandé à 200 personnes combien de voyages à l'étranger elles ont faits en cinq ans.",
+        {
+          "head": [
+            "Voyages",
+            "Personnes"
+          ],
+          "rows": [
+            [
+              "0",
+              "20"
+            ],
+            [
+              "1",
+              "60"
+            ],
+            [
+              "2",
+              "40"
+            ],
+            [
+              "3",
+              "40"
+            ],
+            [
+              "4",
+              "40"
+            ]
+          ]
+        },
+        "σ se calcule en divisant par n. Réponses arrondies à deux décimales au plus."
+      ],
+      "he": [
+        "שאלו 200 אנשים כמה נסיעות לחו\"ל עשו בחמש השנים האחרונות.",
+        {
+          "head": [
+            "נסיעות",
+            "אנשים"
+          ],
+          "rows": [
+            [
+              "0",
+              "20"
+            ],
+            [
+              "1",
+              "60"
+            ],
+            [
+              "2",
+              "40"
+            ],
+            [
+              "3",
+              "40"
+            ],
+            [
+              "4",
+              "40"
+            ]
+          ]
+        },
+        "את סטיית התקן מחשבים בחלוקה ב-n. התשובות מעוגלות לשתי ספרות אחרי הנקודה לכל היותר."
+      ]
+    },
+    {
+      "id": "b",
+      "fr": [
+        "Pour six logements, on a relevé la surface en m² (X) et la facture d'électricité en ₪ (Y).",
+        {
+          "head": [
+            "Surface (X)",
+            "Facture (Y)"
+          ],
+          "rows": [
+            [
+              "30",
+              "180"
+            ],
+            [
+              "60",
+              "230"
+            ],
+            [
+              "80",
+              "250"
+            ],
+            [
+              "90",
+              "320"
+            ],
+            [
+              "100",
+              "290"
+            ],
+            [
+              "120",
+              "290"
+            ]
+          ]
+        },
+        "On prévoit la facture à partir de la surface."
+      ],
+      "he": [
+        "עבור שש דירות נרשמו השטח במ\"ר (X) וחשבון החשמל בשקלים (Y).",
+        {
+          "head": [
+            "שטח (X)",
+            "חשבון (Y)"
+          ],
+          "rows": [
+            [
+              "30",
+              "180"
+            ],
+            [
+              "60",
+              "230"
+            ],
+            [
+              "80",
+              "250"
+            ],
+            [
+              "90",
+              "320"
+            ],
+            [
+              "100",
+              "290"
+            ],
+            [
+              "120",
+              "290"
+            ]
+          ]
+        },
+        "חוזים את חשבון החשמל לפי שטח הדירה."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "fr": {
+        "prompt": "Deux villes, même loyer modal. A est en cloche, B a une queue à gauche. Affirmation : le loyer moyen de A est plus petit que celui de B.",
+        "answer": "Faux",
+        "traps": [
+          "Vrai",
+          "On ne peut pas savoir"
+        ],
+        "note": "En cloche, la moyenne est égale au mode. Avec une queue à gauche (asymétrie négative), les loyers très bas tirent la moyenne sous le mode. Le mode est le même dans les deux villes, donc $\\bar{X}_B < Mo = \\bar{X}_A$ : le loyer moyen de A est le plus grand. Répondre « Vrai », c'est placer la moyenne du mauvais côté du mode : elle suit toujours la queue."
+      },
+      "he": {
+        "prompt": "בשתי ערים שכר הדירה השכיח זהה. בעיר א' ההתפלגות פעמונית, ובעיר ב' היא בעלת זנב שמאלי. טענה: שכר הדירה הממוצע בעיר א' נמוך מזה שבעיר ב'.",
+        "answer": "לא נכון",
+        "traps": [
+          "נכון",
+          "לא ניתן לדעת"
+        ],
+        "note": "בהתפלגות פעמונית הממוצע שווה לשכיח. כשיש זנב שמאלי (א-סימטריה שלילית), הערכים הנמוכים מאוד מושכים את הממוצע אל מתחת לשכיח. השכיח זהה בשתי הערים (כאן A היא עיר א' ו-B היא עיר ב'), ולכן $\\bar{X}_B < Mo = \\bar{X}_A$: שכר הדירה הממוצע בעיר א' גבוה יותר. מי שענו \"נכון\" הציבו את הממוצע בצד הלא נכון של השכיח: הוא תמיד נמשך לכיוון הזנב."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Asymétrie positive, $Q_1 = 30$, médiane 40. Affirmation : $Q_3$ dépasse 50.",
+        "answer": "Vrai",
+        "traps": [
+          "Faux",
+          "On ne peut pas savoir"
+        ],
+        "note": "Quand l'asymétrie est positive, la queue est à droite : la médiane est plus loin de $Q_3$ que de $Q_1$. Ici $Md - Q_1 = 40 - 30 = 10$, donc $Q_3 - Md > 10$ et $Q_3 > 50$. On ne connaît pas la valeur exacte de $Q_3$, mais l'affirmation n'en a pas besoin : c'est le piège de « On ne peut pas savoir ». 50 pile serait le cas symétrique."
+      },
+      "he": {
+        "prompt": "בהתפלגות א-סימטרית חיובית נתון $Q_1 = 30$ והחציון הוא 40. טענה: $Q_3$ גדול מ-50.",
+        "answer": "נכון",
+        "traps": [
+          "לא נכון",
+          "לא ניתן לדעת"
+        ],
+        "note": "בא-סימטריה חיובית הזנב נמצא מימין: החציון רחוק מ-$Q_3$ יותר משהוא רחוק מ-$Q_1$. כאן $Md - Q_1 = 40 - 30 = 10$, ולכן $Q_3 - Md > 10$ ומכאן $Q_3 > 50$. הערך המדויק של $Q_3$ אינו ידוע, אבל אין בו צורך כדי לבדוק את הטענה: זו המלכודת של \"לא ניתן לדעת\". בדיוק 50 היה מתקבל בהתפלגות סימטרית."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Deux examens de même moyenne, écarts-types inconnus. Noa a $Z = 1{,}2$ au premier et $Z = 0{,}6$ au second. Affirmation : sa note au premier est la plus haute.",
+        "answer": "On ne peut pas savoir",
+        "traps": [
+          "Vrai",
+          "Faux"
+        ],
+        "note": "On retrouve la note par $X = \\bar{X} + Z \\cdot \\sigma$. La moyenne est la même, mais tout dépend des deux écarts-types. Avec une moyenne de 70 et $\\sigma = 5$ partout, Noa a 76 puis 73. Si $\\sigma = 20$ au second, elle a 76 puis 82. Répondre « Vrai », c'est comparer les Z comme des notes. Avec le mot « nécessairement », comme dans l'examen, l'affirmation serait fausse."
+      },
+      "he": {
+        "prompt": "בשני מבחנים הממוצע זהה, וסטיות התקן אינן ידועות. ציון התקן של נועה הוא $Z = 1.2$ במבחן הראשון ו-$Z = 0.6$ במבחן השני. טענה: הציון שלה במבחן הראשון הוא הגבוה מבין השניים.",
+        "answer": "לא ניתן לדעת",
+        "traps": [
+          "נכון",
+          "לא נכון"
+        ],
+        "note": "את הציון מחשבים לפי $X = \\bar{X} + Z \\cdot \\sigma$. הממוצע זהה, אבל הכול תלוי בשתי סטיות התקן. אם הממוצע הוא 70 ובשני המבחנים $\\sigma = 5$, הציונים של נועה הם 76 ואז 73. אם במבחן השני $\\sigma = 20$, הציונים הם 76 ואז 82. מי שענו \"נכון\" השוו ציוני תקן כאילו היו ציונים. עם המילה \"בהכרח\", כמו בבחינה, הטענה הייתה לא נכונה."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Tous les prix d'un magasin baissent de 20 %. Affirmation : les prix sont plus homogènes qu'avant.",
+        "answer": "Faux",
+        "traps": [
+          "Vrai",
+          "On ne peut pas savoir"
+        ],
+        "note": "L'homogénéité se compare avec le coefficient de variation, l'écart-type divisé par la moyenne. Une baisse de 20 % multiplie tous les prix par 0,8, donc aussi la moyenne et l'écart-type : $\\dfrac{0{,}8 \\cdot \\sigma}{0{,}8 \\cdot \\bar{X}} = \\dfrac{\\sigma}{\\bar{X}}$. Le rapport ne bouge pas, les prix sont aussi homogènes qu'avant. Répondre « Vrai », c'est regarder seulement l'écart-type, qui baisse."
+      },
+      "he": {
+        "prompt": "כל המחירים בחנות יורדים ב-20%. טענה: המחירים הומוגניים יותר מאשר לפני הירידה.",
+        "answer": "לא נכון",
+        "traps": [
+          "נכון",
+          "לא ניתן לדעת"
+        ],
+        "note": "הומוגניות משווים בעזרת מקדם ההשתנות: סטיית התקן חלקי הממוצע. ירידה של 20% מכפילה את כל המחירים ב-0.8, ולכן גם את הממוצע ואת סטיית התקן: $\\dfrac{0.8 \\cdot \\sigma}{0.8 \\cdot \\bar{X}} = \\dfrac{\\sigma}{\\bar{X}}$. היחס לא משתנה, והמחירים הומוגניים באותה מידה כמו קודם. מי שענו \"נכון\" הסתכלו רק על סטיית התקן, שאכן קטנה."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "Valises par passager d'un vol : 10 % n'en ont pas, 45 % en ont une, 5 % en ont quatre, les autres en ont deux. Espérance ?",
+        "answer": "1,45",
+        "traps": [
+          "1,75",
+          "0,65",
+          "0,36",
+          "1"
+        ],
+        "note": "Les autres passagers, ceux qui ont deux valises, sont $100 - 10 - 45 - 5 = 40$ sur 100. On multiplie chaque valeur par sa probabilité et on additionne : $0 + 1 \\cdot 0{,}45 + 2 \\cdot 0{,}4 + 4 \\cdot 0{,}05 = 1{,}45$. 0,65 oublie « les autres », et 1,75 est la moyenne simple de 0, 1, 2 et 4, sans les probabilités."
+      },
+      "he": {
+        "prompt": "מספר המזוודות לנוסע בטיסה: ל-10% מהנוסעים אין מזוודה, ל-45% יש אחת, ל-5% יש ארבע, ולשאר הנוסעים יש שתיים. מהי התוחלת?",
+        "answer": "1.45",
+        "traps": [
+          "1.75",
+          "0.65",
+          "0.36",
+          "1"
+        ],
+        "note": "שאר הנוסעים, אלה שיש להם שתי מזוודות, הם $100 - 10 - 45 - 5 = 40$ מתוך 100. מכפילים כל ערך בהסתברות שלו ומסכמים: $0 + 1 \\cdot 0.45 + 2 \\cdot 0.4 + 4 \\cdot 0.05 = 1.45$. התשובה 0.65 שוכחת את \"שאר הנוסעים\", ו-1.75 הוא הממוצע הפשוט של 0, 1, 2 ו-4, בלי ההסתברויות."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "45 employés, âge moyen 38 ans. Arrivent cinq personnes de 40, 44, 48, 52 et 56 ans. Nouvel âge moyen ?",
+        "answer": "39",
+        "traps": [
+          "43",
+          "48",
+          "38",
+          "47"
+        ],
+        "note": "On passe par les totaux. Avant : $45 \\cdot 38 = 1710$. Les cinq arrivants ajoutent $40 + 44 + 48 + 52 + 56 = 240$. Il y a maintenant 50 personnes : $\\dfrac{1710 + 240}{50} = 39$. 43 est le milieu de 38 et de 48, la moyenne des arrivants : il oublie que les anciens sont 45 et les nouveaux seulement 5."
+      },
+      "he": {
+        "prompt": "במקום עבודה יש 45 עובדים, והגיל הממוצע שלהם הוא 38. מצטרפים חמישה אנשים בני 40, 44, 48, 52 ו-56. מהו הגיל הממוצע החדש?",
+        "note": "מחשבים לפי הסכומים. לפני ההצטרפות: $45 \\cdot 38 = 1710$. חמשת המצטרפים מוסיפים $40 + 44 + 48 + 52 + 56 = 240$. עכשיו יש 50 אנשים: $\\dfrac{1710 + 240}{50} = 39$. 43 הוא האמצע בין 38 לבין 48, הממוצע של המצטרפים: הוא מתעלם מכך שיש 45 ותיקים ורק 5 חדשים."
+      }
+    },
+    {
+      "fr": {
+        "prompt": "45 employés, âge médian 36 ans. Arrivent cinq personnes de 40, 44, 48, 52 et 56 ans. Nouvel âge médian ?",
+        "answer": "36 ou plus, sans pouvoir le calculer",
+        "traps": [
+          "36 exactement : il ne bouge pas",
+          "36 ou moins, sans pouvoir le calculer",
+          "48 : la médiane des arrivants",
+          "42 : le milieu de 36 et 48"
+        ],
+        "note": "La médiane est la valeur du rang $\\dfrac{n}{2}$ quand les âges sont rangés. Les cinq arrivants ont tous plus de 36 ans : le rang cherché avance un peu vers les âges élevés, donc la médiane reste à 36 ou monte. Pour la calculer, il faudrait connaître les âges qui suivent 36, et on ne les a pas. « 36 exactement » serait juste avec autant d'arrivants en dessous qu'au-dessus."
+      },
+      "he": {
+        "prompt": "במקום עבודה יש 45 עובדים, והגיל החציוני שלהם הוא 36. מצטרפים חמישה אנשים בני 40, 44, 48, 52 ו-56. מהו הגיל החציוני החדש?",
+        "answer": "36 או יותר, בלי שניתן לחשב במדויק",
+        "traps": [
+          "36 בדיוק: הוא לא משתנה",
+          "36 או פחות, בלי שניתן לחשב במדויק",
+          "48: החציון של המצטרפים",
+          "42: האמצע בין 36 ל-48"
+        ],
+        "note": "החציון הוא הערך שנמצא במקום $\\dfrac{n}{2}$ כשהגילים מסודרים. כל חמשת המצטרפים מבוגרים מ-36: המקום המבוקש זז מעט לעבר הגילים הגבוהים, ולכן החציון נשאר 36 או עולה. כדי לחשב אותו צריך לדעת מהם הגילים שבאים אחרי 36, והם אינם נתונים. \"36 בדיוק\" היה נכון אילו מספר המצטרפים מתחת לחציון היה שווה למספר המצטרפים מעליו."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Quelle part a fait au moins un voyage ?",
+        "answer": "90 %",
+        "traps": [
+          "60 %",
+          "30 %",
+          "40 %",
+          "10 %"
+        ],
+        "note": "« Au moins un » veut dire 1, 2, 3 ou 4 voyages. Le plus court est de retirer ceux qui n'en ont fait aucun : $200 - 20 = 180$ personnes, soit $\\dfrac{180}{200} = 0{,}9$. 60 % compte « plus d'un voyage » et laisse de côté les 60 personnes qui en ont fait exactement un. 40 % est la part de « un au plus »."
+      },
+      "he": {
+        "prompt": "איזה אחוז מהאנשים עשו לפחות נסיעה אחת?",
+        "answer": "90%",
+        "traps": [
+          "60%",
+          "30%",
+          "40%",
+          "10%"
+        ],
+        "note": "\"לפחות אחת\" פירושו נסיעה אחת, 2, 3 או 4. הדרך הקצרה היא להוריד את מי שלא נסעו כלל: $200 - 20 = 180$ אנשים, כלומר $\\dfrac{180}{200} = 0.9$. התשובה 60% סופרת \"יותר מנסיעה אחת\" ומשמיטה את 60 האנשים שעשו בדיוק אחת. 40% הוא החלק של \"אחת לכל היותר\"."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Nombre moyen de voyages ?",
+        "answer": "2,1",
+        "traps": [
+          "2",
+          "2,33",
+          "84",
+          "40"
+        ],
+        "note": "On multiplie chaque valeur par sa fréquence : $0 + 60 + 80 + 120 + 160 = 420$ voyages au total. On divise par le nombre de personnes : $\\dfrac{420}{200} = 2{,}1$. 2 est la moyenne simple de 0, 1, 2, 3 et 4, sans les fréquences. 2,33 divise par 180 : il oublie les 20 personnes qui n'ont pas voyagé."
+      },
+      "he": {
+        "prompt": "מהו מספר הנסיעות הממוצע?",
+        "answer": "2.1",
+        "traps": [
+          "2",
+          "2.33",
+          "84",
+          "40"
+        ],
+        "note": "מכפילים כל ערך בשכיחות שלו: $0 + 60 + 80 + 120 + 160 = 420$ נסיעות בסך הכול. מחלקים במספר האנשים: $\\dfrac{420}{200} = 2.1$. 2 הוא הממוצע הפשוט של 0, 1, 2, 3 ו-4, בלי השכיחויות. 2.33 מתקבל מחלוקה ב-180: הוא שוכח את 20 האנשים שלא נסעו."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Nombre médian de voyages ?",
+        "answer": "2",
+        "traps": [
+          "1",
+          "1,5",
+          "40",
+          "100"
+        ],
+        "note": "Le rang cherché est $\\dfrac{200}{2} = 100$. Fréquences cumulées : 20 personnes jusqu'à 0 voyage, 80 jusqu'à 1, 120 jusqu'à 2. Le rang 100 est donc dans la ligne « 2 voyages ». 100 est un rang et 40 une fréquence : la médiane, elle, est une valeur de la variable, un nombre de voyages."
+      },
+      "he": {
+        "prompt": "מהו חציון מספר הנסיעות?",
+        "answer": "2",
+        "traps": [
+          "1",
+          "1.5",
+          "40",
+          "100"
+        ],
+        "note": "המקום המבוקש הוא $\\dfrac{200}{2} = 100$. השכיחויות המצטברות: 20 אנשים עד 0 נסיעות, 80 עד נסיעה אחת, 120 עד 2 נסיעות. לכן המקום ה-100 נמצא בשורה של 2 נסיעות. 100 הוא מקום ו-40 היא שכיחות, ואילו החציון הוא ערך של המשתנה: מספר נסיעות."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Quel est le mode ?",
+        "answer": "1",
+        "traps": [
+          "60",
+          "2",
+          "2,1",
+          "4"
+        ],
+        "note": "Le mode est la valeur la plus fréquente. La plus grande fréquence est 60, et elle est en face de 1 voyage : le mode est 1. 60 est le piège : c'est la fréquence du mode, un nombre de personnes, pas un nombre de voyages."
+      },
+      "he": {
+        "prompt": "מהו השכיח?",
+        "answer": "1",
+        "traps": [
+          "60",
+          "2",
+          "2.1",
+          "4"
+        ],
+        "note": "השכיח הוא הערך שמופיע הכי הרבה פעמים. השכיחות הגבוהה ביותר היא 60, והיא שייכת לנסיעה אחת: השכיח הוא 1. המלכודת היא 60: זו השכיחות של השכיח, כלומר מספר אנשים ולא מספר נסיעות."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Écart-type du nombre de voyages ?",
+        "answer": "1,3",
+        "traps": [
+          "1,69",
+          "1,12",
+          "1,42",
+          "4"
+        ],
+        "note": "La moyenne est 2,1. On met chaque écart au carré et on le multiplie par la fréquence : $88{,}2 + 72{,}6 + 0{,}4 + 32{,}4 + 144{,}4 = 338$. On divise par n, puis on prend la racine : $\\sigma^2 = \\dfrac{338}{200} = 1{,}69$ et $\\sigma = \\sqrt{1{,}69} = 1{,}3$. 1,69 est la variance : il manque la racine. 1,42 oublie les fréquences."
+      },
+      "he": {
+        "prompt": "מהי סטיית התקן של מספר הנסיעות?",
+        "answer": "1.3",
+        "traps": [
+          "1.69",
+          "1.12",
+          "1.42",
+          "4"
+        ],
+        "note": "הממוצע הוא 2.1. מעלים כל סטייה מהממוצע בריבוע ומכפילים בשכיחות: $88.2 + 72.6 + 0.4 + 32.4 + 144.4 = 338$. מחלקים ב-n ואז מוציאים שורש: $\\sigma^2 = \\dfrac{338}{200} = 1.69$, ומכאן $\\sigma = \\sqrt{1.69} = 1.3$. התשובה 1.69 היא השונות: חסר השורש. 1.42 מתעלם מהשכיחויות."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Quelle part est à un écart-type au plus de la moyenne ?",
+        "answer": "70 %",
+        "traps": [
+          "68 %",
+          "50 %",
+          "40 %",
+          "100 %"
+        ],
+        "note": "On cherche les bornes : $2{,}1 - 1{,}3 = 0{,}8$ et $2{,}1 + 1{,}3 = 3{,}4$. Les valeurs entre les deux sont 1, 2 et 3 voyages, soit $60 + 40 + 40 = 140$ personnes, et $\\dfrac{140}{200} = 0{,}7$. 68 % est la règle de la courbe en cloche. Ici la distribution n'est pas en cloche et on a le tableau : il faut compter."
+      },
+      "he": {
+        "prompt": "איזה אחוז מהאנשים נמצאים במרחק של סטיית תקן אחת לכל היותר מהממוצע?",
+        "answer": "70%",
+        "traps": [
+          "68%",
+          "50%",
+          "40%",
+          "100%"
+        ],
+        "note": "מחשבים את הגבולות: $2.1 - 1.3 = 0.8$ ו-$2.1 + 1.3 = 3.4$. הערכים שביניהם הם 1, 2 ו-3 נסיעות, כלומר $60 + 40 + 40 = 140$ אנשים, ולכן $\\dfrac{140}{200} = 0.7$. התשובה 68% לקוחה מהכלל של התפלגות פעמונית. כאן ההתפלגות אינה פעמונית והטבלה נתונה: צריך לספור."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Quelle est la forme de la distribution ?",
+        "answer": "Asymétrique positive",
+        "traps": [
+          "Asymétrique négative",
+          "En cloche",
+          "Uniforme",
+          "En U"
+        ],
+        "note": "On compare les trois mesures : mode 1, médiane 2, moyenne 2,1. Comme $Mo < Md < \\bar{X}$, la queue est à droite, du côté des grandes valeurs : l'asymétrie est positive. La moyenne dépasse à peine la médiane, mais l'ordre des trois mesures suffit. « Négative » vient d'une confusion fréquente : on regarde où sont la plupart des gens, à gauche, au lieu de regarder où part la queue."
+      },
+      "he": {
+        "prompt": "מהי צורת ההתפלגות?",
+        "answer": "א-סימטרית חיובית",
+        "traps": [
+          "א-סימטרית שלילית",
+          "פעמונית",
+          "אחידה",
+          "דו-שיאית (עקומת U)"
+        ],
+        "note": "משווים את שלושת המדדים: השכיח 1, החציון 2 והממוצע 2.1. מאחר ש-$Mo < Md < \\bar{X}$, הזנב נמצא מימין, בצד של הערכים הגבוהים: הא-סימטריה חיובית. הממוצע גבוה מהחציון רק במעט, אבל הסדר בין שלושת המדדים מספיק. התשובה \"שלילית\" נובעת מבלבול נפוץ: מסתכלים היכן נמצאים רוב האנשים, משמאל, במקום לראות לאיזה כיוון נמשך הזנב."
+      }
+    },
+    {
+      "group": "a",
+      "fr": {
+        "prompt": "Quel graphique convient le mieux ?",
+        "answer": "Bâtons",
+        "traps": [
+          "Histogramme",
+          "Nuage de points",
+          "Droite de régression"
+        ],
+        "note": "Le nombre de voyages est une variable quantitative discrète : 0, 1, 2, 3 ou 4, rien entre les deux. On trace un bâton par valeur, et sa hauteur est la fréquence. L'histogramme convient à une variable continue rangée en classes. Le nuage de points et la droite de régression demandent deux variables, ici il n'y en a qu'une."
+      },
+      "he": {
+        "prompt": "איזה תרשים מתאים ביותר?",
+        "answer": "דיאגרמת מקלות",
+        "traps": [
+          "היסטוגרמה",
+          "דיאגרמת פיזור",
+          "קו רגרסיה"
+        ],
+        "note": "מספר הנסיעות הוא משתנה כמותי בדיד: 0, 1, 2, 3 או 4, ואין ערכים ביניהם. מציירים מקל לכל ערך, וגובה המקל הוא השכיחות. היסטוגרמה מתאימה למשתנה רציף המחולק לקטעים. דיאגרמת פיזור וקו רגרסיה דורשים שני משתנים, וכאן יש רק אחד."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Coefficient de corrélation de Pearson ?",
+        "answer": "$0{,}875$",
+        "traps": [
+          "$0{,}77$",
+          "$1{,}4$",
+          "$0{,}55$",
+          "$-0{,}875$"
+        ],
+        "note": "Moyennes : $\\bar{X} = 80$ et $\\bar{Y} = 260$. La somme des produits des écarts est $7\\,000$. Les sommes des carrés des écarts sont $5\\,000$ pour X et $12\\,800$ pour Y. Donc $r = \\dfrac{7\\,000}{\\sqrt{5\\,000 \\cdot 12\\,800}} = \\dfrac{7\\,000}{8\\,000} = 0{,}875$. $1{,}4$ est la pente de la droite : un r ne dépasse jamais 1. $0{,}77$ est le carré de r."
+      },
+      "he": {
+        "prompt": "מהו מקדם המתאם של פירסון?",
+        "answer": "$0.875$",
+        "traps": [
+          "$0.77$",
+          "$1.4$",
+          "$0.55$",
+          "$-0.875$"
+        ],
+        "note": "הממוצעים: $\\bar{X} = 80$ ו-$\\bar{Y} = 260$. סכום מכפלות הסטיות הוא $7\\,000$. סכומי ריבועי הסטיות הם $5\\,000$ עבור X ו-$12\\,800$ עבור Y. לכן $r = \\dfrac{7\\,000}{\\sqrt{5\\,000 \\cdot 12\\,800}} = \\dfrac{7\\,000}{8\\,000} = 0.875$. $1.4$ הוא שיפוע הקו: מקדם המתאם לעולם אינו גדול מ-1. $0.77$ הוא הריבוע של מקדם המתאם."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Que vaut $\\hat{\\alpha}$ ?",
+        "answer": "$148$",
+        "traps": [
+          "$372$",
+          "$-62{,}2$",
+          "$260$",
+          "$-284$"
+        ],
+        "note": "La droite passe par le point des moyennes, donc $\\hat{\\alpha} = \\bar{Y} - \\hat{\\beta} \\cdot \\bar{X}$. Avec $\\hat{\\beta} = \\dfrac{7\\,000}{5\\,000} = 1{,}4$, on a $\\hat{\\alpha} = 260 - 1{,}4 \\cdot 80 = 148$. $372$ additionne au lieu de soustraire. $-62{,}2$ et $-284$ échangent les rôles de X et de Y : ici on prévoit la facture, c'est elle qui est Y."
+      },
+      "he": {
+        "prompt": "מהו הערך של $\\hat{\\alpha}$?",
+        "answer": "$148$",
+        "traps": [
+          "$372$",
+          "$-62.2$",
+          "$260$",
+          "$-284$"
+        ],
+        "note": "קו הרגרסיה עובר דרך נקודת הממוצעים, ולכן $\\hat{\\alpha} = \\bar{Y} - \\hat{\\beta} \\cdot \\bar{X}$. מאחר ש-$\\hat{\\beta} = \\dfrac{7\\,000}{5\\,000} = 1.4$, מתקבל $\\hat{\\alpha} = 260 - 1.4 \\cdot 80 = 148$. $372$ מתקבל כשמחברים במקום לחסר. $-62.2$ וגם $-284$ מתקבלים כשמחליפים בין התפקידים של X ושל Y: כאן חוזים את החשבון, ולכן הוא Y."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Que vaut $\\hat{\\beta}$ ?",
+        "answer": "1,4",
+        "traps": [
+          "0,55",
+          "0,875",
+          "0,71",
+          "148"
+        ],
+        "note": "On divise la somme des produits des écarts par la somme des carrés des écarts de X, la variable qui explique : $\\hat{\\beta} = \\dfrac{7\\,000}{5\\,000} = 1{,}4$. Un m² de plus ajoute 1,4 ₪ à la facture prévue. 0,55 divise par les carrés de Y ($12\\,800$) : c'est la pente pour prévoir la surface. 0,875 est r, et 0,71 est la fraction à l'envers."
+      },
+      "he": {
+        "prompt": "מהו הערך של $\\hat{\\beta}$?",
+        "answer": "1.4",
+        "traps": [
+          "0.55",
+          "0.875",
+          "0.71",
+          "148"
+        ],
+        "note": "מחלקים את סכום מכפלות הסטיות בסכום ריבועי הסטיות של X, המשתנה המסביר: $\\hat{\\beta} = \\dfrac{7\\,000}{5\\,000} = 1.4$. כל מ\"ר נוסף מוסיף 1.4 ₪ לחשבון החזוי. התשובה 0.55 מתקבלת כשמחלקים בריבועים של Y ($12\\,800$): זה השיפוע לחיזוי השטח. 0.875 הוא מקדם המתאם, ו-0.71 הוא השבר ההפוך."
+      }
+    },
+    {
+      "group": "b",
+      "fr": {
+        "prompt": "Affirmation : pour un logement plus grand que la moyenne des six, la facture prévue dépasse 260 ₪.",
+        "answer": "Vrai",
+        "traps": [
+          "Faux",
+          "On ne peut pas savoir"
+        ],
+        "note": "La droite passe toujours par le point des moyennes : pour 80 m², elle prévoit 260 ₪. Sa pente est positive, $\\hat{\\beta} = 1{,}4$, donc une surface de plus de 80 m² donne une prévision de plus de 260 ₪. L'affirmation porte sur la facture prévue. La facture réelle, elle, peut être plus basse : c'est ce qui fait hésiter avec « On ne peut pas savoir »."
+      },
+      "he": {
+        "prompt": "טענה: עבור דירה ששטחה גדול מהממוצע של שש הדירות, חשבון החשמל החזוי גבוה מ-260 ₪.",
+        "answer": "נכון",
+        "traps": [
+          "לא נכון",
+          "לא ניתן לדעת"
+        ],
+        "note": "קו הרגרסיה עובר תמיד דרך נקודת הממוצעים: עבור 80 מ\"ר הוא חוזה 260 ₪. השיפוע שלו חיובי, $\\hat{\\beta} = 1.4$, ולכן שטח של יותר מ-80 מ\"ר נותן תחזית של יותר מ-260 ₪. הטענה עוסקת בחשבון החזוי. החשבון בפועל יכול להיות נמוך יותר, וזו הסיבה להתלבטות עם התשובה \"לא ניתן לדעת\"."
+      }
+    }
+  ]
+}

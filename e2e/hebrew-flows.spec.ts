@@ -748,52 +748,86 @@ test("a question with hand-written options in Hebrew: four options, the Hebrew a
 // 6. Formulas
 // ---------------------------------------------------------------------------
 
-for (const listId of ["perso-stats-dispersion", "perso-stats-probabilites"]) {
-  test(`a formula answer in Hebrew is always multiple choice, rendered by KaTeX (${listId})`, async ({
-    page
-  }) => {
-    const cards = hebrewCards(listId);
-    const byWord = byField(cards, "word");
-    const isFormula = (card: HebrewCard) => /\$[^$]+\$/.test(card.translation);
-    expect(cards.filter(isFormula).length).toBeGreaterThan(8);
-
-    await openList(page, listId, "perso");
-    // Written mode: a formula must still never be typed.
-    await startMode(page, MODE.written);
-
-    let formulas = 0;
-    for (let position = 0; position < cards.length && formulas < 5; position += 1) {
-      const prompt = await readPrompt(page);
-      const card = byWord.get(prompt);
-      expect(card, `"${prompt}" is a card of the list`).toBeDefined();
-      if (!card) {
-        return;
+test("a formula answer in Hebrew is always multiple choice, rendered by KaTeX", async ({
+  page
+}) => {
+  // The learner's own list, term → formula: every bundled formula list is now
+  // made of questions with hand-written options (next test).
+  const cards = [
+    ["ממוצע", "$\\dfrac{\\sum X}{n}$"],
+    ["צפיפות", "$\\dfrac{f}{L}$"],
+    ["מקדם ההשתנות", "$\\dfrac{\\sigma}{\\bar{X}}$"],
+    ["ציון תקן", "$\\dfrac{X - \\bar{X}}{\\sigma}$"],
+    ["שיפוע", "$\\hat{\\beta}$"]
+  ].map(([word, translation], index) => ({ id: `formula-${index}`, word, translation }));
+  await page.addInitScript(
+    ({ key, items }) => {
+      if (!window.localStorage.getItem(key)) {
+        const stamp = "2026-01-01T00:00:00.000Z";
+        window.localStorage.setItem(
+          key,
+          JSON.stringify([
+            { id: "e2e-formulas", title: "נוסחאות", createdAt: stamp, updatedAt: stamp, items, testHistory: [] }
+          ])
+        );
       }
+    },
+    { key: LISTS_KEY, items: cards }
+  );
+  await seedLocale(page, "he");
+  await seedExamChoice(page, "perso");
+  await page.goto("/?list=e2e-formulas");
+  await expectHebrewDocument(page);
+  await expect(page.locator("#detail-title")).toHaveText("נוסחאות");
+  // Written mode: a formula must still never be typed.
+  await startMode(page, MODE.written);
 
-      if (isFormula(card)) {
-        formulas += 1;
-        await expect(writtenField(page)).toHaveCount(0);
-        await expect(page.locator(".choice-grid[role=radiogroup]")).toBeVisible();
-        await expect(radios(page)).toHaveCount(4);
-        for (const option of await radios(page).all()) {
-          await expect(option.locator(".katex")).not.toHaveCount(0);
-          // Rendered, not the source: no raw `$…$` on screen.
-          expect(await option.innerText()).not.toContain("$");
-        }
-        await expect(page.locator(".quiz-prompt h2")).not.toContainText("$");
-        await radios(page).first().click();
-        await submitButton(page).click();
-        await expect(feedback(page)).toBeVisible();
-        await expect(feedback(page).locator(".katex, .answer-feedback-text")).not.toHaveCount(0);
-      } else {
-        // The rare card whose answer is words: typed, nothing to prove here.
-        await dontKnowButton(page).click();
-      }
-      await goNext(page);
+  for (let position = 0; position < cards.length; position += 1) {
+    const prompt = await readPrompt(page);
+    expect(cards.map((card) => card.word)).toContain(prompt);
+    await expect(writtenField(page)).toHaveCount(0);
+    await expect(page.locator(".choice-grid[role=radiogroup]")).toBeVisible();
+    await expect(radios(page)).toHaveCount(4);
+    for (const option of await radios(page).all()) {
+      await expect(option.locator(".katex")).not.toHaveCount(0);
+      // Rendered, not the source: no raw `$…$` on screen.
+      expect(await option.innerText()).not.toContain("$");
     }
-    expect(formulas).toBeGreaterThanOrEqual(5);
-  });
-}
+    await radios(page).first().click();
+    await submitButton(page).click();
+    await expect(feedback(page)).toBeVisible();
+    await expect(feedback(page).locator(".katex, .answer-feedback-text")).not.toHaveCount(0);
+    await goNext(page);
+  }
+});
+
+test("a statistics list asks its formulas among its own formulas, in Hebrew", async ({ page }) => {
+  const listId = "perso-stats-regression";
+  const formulas = hebrewCards(listId).filter((card) => /^\$[^$]+\$$/.test(card.word));
+  expect(formulas.length).toBeGreaterThan(2);
+  const prompts = new Set(formulas.map((card) => squash(card.translation.replace(/\$[^$]*\$/g, ""))));
+
+  await openList(page, listId, "perso");
+  // Every card is a question: the grid has no written mode to offer.
+  await startMode(page, MODE.test);
+  let seen = 0;
+  for (let position = 0; position < hebrewCards(listId).length && seen < 1; position += 1) {
+    await expect(writtenField(page)).toHaveCount(0);
+    await expect(radios(page)).toHaveCount(4);
+    if (prompts.has(squash(await readPrompt(page)))) {
+      seen += 1;
+      for (const option of await radios(page).all()) {
+        await expect(option.locator(".katex")).not.toHaveCount(0);
+        expect(await option.innerText()).not.toContain("$");
+      }
+    }
+    await radios(page).first().click();
+    await submitButton(page).click();
+    await expect(feedback(page)).toBeVisible();
+    await goNext(page);
+  }
+  expect(seen).toBe(1);
+});
 
 // ---------------------------------------------------------------------------
 // 7. A mock exam

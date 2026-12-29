@@ -410,6 +410,26 @@ for (const [label, mutate] of MARKUP_CASES) {
   });
 }
 
+// The decimal comma of a French formula is a point in Hebrew, and nothing else moves.
+for (const [french, hebrew, same] of [
+  ["$-2{,}1$", "$-2.1$", true],
+  ["$-2{,}1$", "$-2.2$", false],
+  ["$-2{,}1$", "$-2{,}1$", false],
+  ["$f(x{,}y)$", "$f(x.y)$", false]
+] as const) {
+  test(`rule 3: ${french} written ${hebrew} in Hebrew ${same ? "passes" : "is caught"}`, () => {
+    const mutate: Mutation = (b) => {
+      term(b, "fx-course", 4).note = french;
+      he(b, "fx-course", 4).note = `התוצאה ${hebrew}`;
+    };
+    if (same) {
+      assert.deepEqual(checkMarkupParity(mutated(mutate)), []);
+    } else {
+      assertCaught(checkMarkupParity(mutated(mutate)), "markup", "markup-differs");
+    }
+  });
+}
+
 // --- rule 4: one Hebrew answer is one answer -----------------------------------
 
 const SYNONYM_CASES: Array<[string, Mutation]> = [

@@ -8,7 +8,7 @@ import { test } from "node:test";
 import { reorderedPart } from "./bidi-text.ts";
 import { findFrench } from "./bundle-language-rules.ts";
 import {
-  COURSE_EXAM_OPTION_COUNT,
+  FIXED_OPTIONS,
   NONE_OPTION,
   buildCourseExam,
   courseExamId,
@@ -20,7 +20,7 @@ import {
 } from "./course-exams.ts";
 import { courseExamPapers } from "./course-exam-papers.ts";
 import { getBuiltinList, builtinListsFor } from "./builtin-vocabulary.ts";
-import { authoredDistractors, isRestatementItem } from "./quiz-options.ts";
+import { authoredDistractors, isRestatementItem, isVerdictItem } from "./quiz-options.ts";
 import { parseRichText } from "./rich-text.ts";
 import { LOCALES, type Locale } from "./locale.ts";
 
@@ -33,6 +33,8 @@ const HEBREW = /[א-ת]/;
 const hasWords = (text: string) =>
   /\p{L}{2,}/u.test(text.replace(/\$[^$]*\$/g, " "));
 
+const isMicro = (paper: CourseExamPaper) => paper.listPrefix === "perso-micro-";
+
 // Every file of the folder is read, wired or not, so a paper being written is
 // checked too.
 const folder = new URL("./course-exams/", import.meta.url);
@@ -40,6 +42,21 @@ const files = readdirSync(folder).filter((name) => /^[a-z0-9-]+\.json$/.test(nam
 const papers = files.map(
   (name) => JSON.parse(readFileSync(new URL(name, folder), "utf8")) as CourseExamPaper
 );
+
+test("the fixed wordings keep their order, after the shuffled options", () => {
+  const reversed = <T,>(values: T[]) => [...values].reverse();
+  assert.deepEqual(
+    courseExamOptions({ word: "Faux", distractors: ["On ne peut pas savoir", "Vrai"] }, reversed),
+    ["Vrai", "Faux", "On ne peut pas savoir"]
+  );
+  assert.deepEqual(
+    courseExamOptions(
+      { word: "74", distractors: [NONE_OPTION.fr, "Impossible à calculer avec ces données", "71"] },
+      reversed
+    ),
+    ["71", "74", "Impossible à calculer avec ces données", NONE_OPTION.fr]
+  );
+});
 
 test("a question moved by « Passer » brings back the ones it relies on", () => {
   const paper = courseExamPapers.find(({ id }) => id === "micro-2026-a")!;
@@ -73,8 +90,11 @@ test("every paper of the folder is in the app, once", () => {
 
 for (const paper of papers) {
   test(`${paper.id}: the length of its model, groups in one piece`, () => {
-    // Questions and minutes of the past papers: 20 (21 once) in 2 h 30, 17 in 2 h.
-    const minutes: Record<number, number> = { 17: 120, 20: 150, 21: 150 };
+    // Questions and minutes of the past papers. Micro-economics: 20 (21 once) in
+    // 2 h 30, 17 in 2 h. Statistics: 16 to 20, always in 2 h 30.
+    const minutes: Record<number, number> = isMicro(paper)
+      ? { 17: 120, 20: 150, 21: 150 }
+      : { 16: 150, 19: 150, 20: 150 };
     assert.equal(paper.minutes, minutes[paper.questions.length]);
     const ids = paper.groups.map((group) => group.id);
     assert.equal(new Set(ids).size, ids.length);
@@ -93,7 +113,7 @@ for (const paper of papers) {
     }
   });
 
-  test(`${paper.id}: five distinct options in both languages`, () => {
+  test(`${paper.id}: distinct options in both languages, as many as in its model`, () => {
     const none = { fr: 0, he: 0 };
     for (const locale of LOCALES) {
       const exam = buildCourseExam(paper, locale, "Cours");
@@ -101,17 +121,26 @@ for (const paper of papers) {
         const item = exam.list.items[index];
         const where = `${paper.id} question ${index + 1} (${locale})`;
         const options = courseExamOptions(item);
-        assert.equal(options.length, COURSE_EXAM_OPTION_COUNT, where);
-        assert.equal(authoredDistractors(item).length, COURSE_EXAM_OPTION_COUNT - 1, where);
+        if (isMicro(paper)) {
+          assert.equal(options.length, 5, where);
+        } else {
+          assert.ok(options.length >= 3 && options.length <= 6, where);
+          assert.equal(options.length === 3, isVerdictItem(item), `${where}: three = the verdicts`);
+        }
+        assert.equal(options.length, question.fr.traps.length + 1, `${where}: same in both languages`);
+        assert.equal(authoredDistractors(item).length, options.length - 1, where);
         assert.ok(isRestatementItem(item), `${where}: choice only`);
         if (options.includes(NONE_OPTION[locale])) {
           none[locale] += 1;
           assert.equal(options.at(-1), NONE_OPTION[locale], where);
         }
         const leftSides = options
-          .filter((option) => option !== NONE_OPTION[locale])
+          .filter((option) => !FIXED_OPTIONS[locale].includes(option))
           .map((option) => /^\$([^$=]*?)=/.exec(option)?.[1].replace(/\s/g, "") ?? null);
-        assert.equal(new Set(leftSides).size, 1, `${where}: same left-hand side everywhere, or none`);
+        // No free option at all: a question made of fixed wordings only.
+        if (leftSides.length) {
+          assert.equal(new Set(leftSides).size, 1, `${where}: same left-hand side everywhere, or none`);
+        }
         assert.ok(item.note && item.note.length > 20, `${where}: explained`);
         if (locale === "he") {
           assert.ok(HEBREW.test(item.translation), where);

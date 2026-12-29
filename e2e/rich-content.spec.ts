@@ -161,7 +161,7 @@ test("code renders in a monospace chip and is asked as multiple choice", async (
   expect(csp).toEqual([]);
 });
 
-test("a distribution's shape is drawn, and asked as « Choisis la courbe »", async ({
+test("a distribution's shape is drawn, and asked among shapes", async ({
   page
 }) => {
   const csp = watchCsp(page);
@@ -184,22 +184,33 @@ test("a distribution's shape is drawn, and asked as « Choisis la courbe »", as
   // The token is markup, not text.
   await expect(page.locator(".word-list")).not.toContainText("[[fig:");
 
+  // The list's shape questions carry their own traps, all of them shapes.
   await startMode(page, "Choix multiple");
-  // Questions are shuffled: answer until a shape question shows up.
-  for (let question = 0; question < 9; question += 1) {
+  for (let question = 0; question < 30; question += 1) {
     await expect(options(page)).toHaveCount(4);
-    if (await page.getByText("Choisis la courbe").isVisible()) break;
+    if (await options(page).locator("svg.rich-figure").count()) break;
     await options(page).first().click();
     await page.getByRole("button", { name: "Valider" }).click();
     await page.getByRole("button", { name: "Suivant", exact: true }).click();
     await expect(page.locator(".answer-feedback")).toBeHidden();
   }
-  await expect(page.getByText("Choisis la courbe")).toBeVisible();
-  await expect(options(page)).toHaveCount(4);
-  // Shapes are offered among shapes.
   await expect(options(page).locator("svg.rich-figure")).toHaveCount(4);
 
   expect(csp).toEqual([]);
+});
+
+test("on a learner's own list, a shape is asked as « Choisis la courbe »", async ({ page }) => {
+  await gotoHome(page);
+  await createListWithTerms(page, "Courbes E2E", [
+    { word: "Forme A", translation: "[[fig:cloche]]" },
+    { word: "Forme B", translation: "[[fig:uniforme]]" },
+    { word: "Forme C", translation: "[[fig:bimodale-u]]" },
+    { word: "Forme D", translation: "[[fig:asym-positive]]" }
+  ]);
+  await startMode(page, "Choix multiple");
+  await expect(page.getByText("Choisis la courbe")).toBeVisible();
+  // Shapes are offered among shapes.
+  await expect(options(page).locator("svg.rich-figure")).toHaveCount(4);
 });
 
 test("an economics graph is drawn with its axes and labelled curves", async ({ page }) => {
