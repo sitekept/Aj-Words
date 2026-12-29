@@ -819,11 +819,20 @@ Still present, on purpose:
   `/manifest.webmanifest` (name, icons, standalone display, theme colors).
 - [`public/sw.js`](../public/sw.js) is the service worker (cache name `aj-words-v*`, currently `aj-words-v6`).
   Strategies by request:
-  - **navigation** → network-first, falling back to the cached `/` shell when offline;
+  - **navigation** → network-first; the kept `/` shell opens instead when the network
+    fails, the server answers 403, 429 or 5xx, or nothing comes within 4 s. A 404 is
+    shown as it is;
   - **`/icons/*` and `/apple-touch-icon.png`** → stale-while-revalidate;
   - **`/manifest.webmanifest`** → cache-first;
   - **`/_next/static/*`** → stale-while-revalidate;
   - other **`/_next/*`** requests → bypassed (let Next handle dynamic internals).
+
+  **The shell is only kept together with every `/_next/static/` file its HTML names**
+  (`keepShell`, at install and after each successful visit to `/`; if one file does not
+  come, the previous shell stays). Kept alone, it opened on a dropped connection without
+  its code and stayed on the loading screen; WebKit then remembers the failed script and
+  does not ask for it again, so the app stayed stuck once the network was back.
+  Covered by `lib/service-worker.test.ts` and `e2e/offline.spec.ts`.
 
   The Hebrew font (Rubik, `@fontsource-variable/rubik`) is a `/_next/static/*` asset like any
   other: offline it is available only once it has been requested, and until then the phone's

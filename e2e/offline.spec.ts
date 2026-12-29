@@ -15,6 +15,19 @@ test("production service worker serves the app shell offline", async ({
     return Boolean(registration.active);
   });
 
+  // From the very first visit, the kept page has every script and style it
+  // loads beside it: without them it would open on a loading screen for good.
+  expect(
+    await page.evaluate(async () => {
+      const files = [
+        ...document.querySelectorAll<HTMLScriptElement>("script[src]"),
+        ...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')
+      ].map((node) => ("src" in node ? node.src : node.href));
+      const kept = await Promise.all(files.map((file) => caches.match(file)));
+      return { some: files.length > 0, missing: files.filter((_, index) => !kept[index]) };
+    })
+  ).toEqual({ some: true, missing: [] });
+
   // Storage persistence API is exposed (the store requests it on hydrate).
   expect(
     await page.evaluate(() => navigator.storage?.persisted?.() !== undefined)

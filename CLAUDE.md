@@ -386,6 +386,7 @@ Two reasons it is a flag and not a deletion: the maintainer needs the editing UI
 
 **The service worker only registers in production over HTTPS or LAN hosts.** In development the opposite happens — *two* mechanisms actively unregister any SW and delete `aj-words*` caches: an effect in `VocabularyApp.tsx` and an inline script in `app/layout.tsx`. This intentionally prevents a stale SW from breaking the dev preview, so:
 - Any caching/offline change must be verified with `npm run build` + `npm run start`, not `npm run dev`.
+- **The cached page (`/`) is never kept without every script and style it names** (`keepShell` in `public/sw.js`): alone, it opens on the loading screen, and an iPhone stays stuck there after the network returns (WebKit does not ask again for a script that failed). A 403, 429, 5xx, a network failure or 4 s without an answer opens the kept page. Tests: `lib/service-worker.test.ts`.
 - If you bump cache behavior, bump `CACHE_NAME` in `public/sw.js`. **A new build alone needs no bump**: chunk names are content-hashed and navigations are network-first. A bump is not free either — the new worker precaches only the app shell and deletes every other cache on activation, the chunks the first visit after the update has just cached included, so an offline launch right after can find none.
 
 ## Horizon 3 modules (differentiators)

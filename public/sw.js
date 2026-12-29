@@ -1,6 +1,9 @@
 const CACHE_NAME = "aj-words-v6";
+const SHELL = "/";
+// How long a page request may stay without an answer before the installed app
+// opens from what it has kept.
+const NAVIGATION_TIMEOUT_MS = 4000;
 const APP_SHELL = [
-  "/",
   "/manifest.webmanifest",
   "/apple-touch-icon.png",
   "/icons/icon-192.png",
@@ -8,11 +11,32 @@ const APP_SHELL = [
   "/icons/maskable-512.png"
 ];
 
+// The page is only ever kept together with every script and style it loads.
+// Kept alone, it opened on a dropped connection without its code and stayed on
+// the loading screen — for good on an iPhone, whose browser remembers that a
+// script failed and does not ask for it again.
+const keepShell = async (response) => {
+  const html = await response.clone().text();
+  const files = [...new Set(html.match(/\/_next\/static\/[^"'\\\s<>)]+/g) ?? [])];
+  const cache = await caches.open(CACHE_NAME);
+  const kept = await Promise.all(files.map((file) => cache.match(file)));
+  await cache.addAll(files.filter((_, index) => !kept[index]));
+  await cache.put(SHELL, response);
+};
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
       .then((cache) => cache.addAll(APP_SHELL))
+      .then(() => fetch(SHELL))
+      .then((response) => {
+        if (!response.ok) {
+          throw new TypeError("The app shell could not be fetched");
+        }
+
+        return keepShell(response);
+      })
       .then(() => self.skipWaiting())
   );
 });
@@ -74,6 +98,28 @@ const staleWhileRevalidate = async (request) => {
   return fetched.then((response) => response || fetch(request));
 };
 
+// The server is refusing or failing, as opposed to answering « not found ».
+const isServerTrouble = ({ status }) => status === 403 || status === 429 || status >= 500;
+
+const openPage = async (network) => {
+  const shell = await caches.match(SHELL);
+
+  if (!shell) {
+    return network;
+  }
+
+  let timer;
+  const tooLong = new Promise((resolve) => {
+    timer = setTimeout(() => resolve(shell), NAVIGATION_TIMEOUT_MS);
+  });
+  const answer = network.then(
+    (response) => (isServerTrouble(response) ? shell : response),
+    () => shell
+  );
+
+  return Promise.race([answer, tooLong]).finally(() => clearTimeout(timer));
+};
+
 self.addEventListener("fetch", (event) => {
   const { request } = event;
 
@@ -97,19 +143,18 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          // Same guard as cacheFirst: an error page must never be stored as the
-          // app shell, or every later offline load would serve it.
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put("/", copy));
-          }
-
-          return response;
-        })
-        .catch(() => caches.match(request).then((match) => match || caches.match("/")))
+    const network = fetch(request);
+    event.respondWith(openPage(network));
+    event.waitUntil(
+      network
+        .then((response) =>
+          // An error page must never be kept as the app shell, or every later
+          // offline load would serve it.
+          response.ok && url.pathname === SHELL ? keepShell(response.clone()) : undefined
+        )
+        // Offline, or a file of the new version did not come: the page already
+        // kept, whose files are all here, stays the one to open.
+        .catch(() => undefined)
     );
     return;
   }
