@@ -22,6 +22,7 @@
 
 import type { Locale } from "../locale.ts";
 import { account as frAccount } from "./fr/account.ts";
+import { agreement as frAgreement } from "./fr/agreement.ts";
 import { app as frApp } from "./fr/app.ts";
 import { coach as frCoach } from "./fr/coach.ts";
 import { daily as frDaily } from "./fr/daily.ts";
@@ -56,6 +57,7 @@ import { ui as frUi } from "./fr/ui.ts";
 import { welcome as frWelcome } from "./fr/welcome.ts";
 import { wordForm as frWordForm } from "./fr/word-form.ts";
 import { account as heAccount } from "./he/account.ts";
+import { agreement as heAgreement } from "./he/agreement.ts";
 import { app as heApp } from "./he/app.ts";
 import { coach as heCoach } from "./he/coach.ts";
 import { daily as heDaily } from "./he/daily.ts";
@@ -132,7 +134,8 @@ const fr = {
   plan: frPlan,
   account: frAccount,
   // Behind lib/features.ts.
-  coach: frCoach
+  coach: frCoach,
+  agreement: frAgreement
 };
 
 export type Messages = typeof fr;
@@ -174,7 +177,8 @@ const he = {
   daily: heDaily,
   plan: hePlan,
   account: heAccount,
-  coach: heCoach
+  coach: heCoach,
+  agreement: heAgreement
 } satisfies Messages;
 
 export const MESSAGES: Readonly<Record<Locale, Messages>> = { fr, he };

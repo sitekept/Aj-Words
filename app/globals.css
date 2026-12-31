@@ -4766,6 +4766,25 @@ html[lang="he"] .locale-only-fr {
   flex: none;
 }
 
+/* The one agreement of the first visit (components/AgreementDialog.tsx). */
+.agreement-points {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agreement-points li {
+  border-inline-start: 4px solid var(--line);
+  padding-inline-start: 12px;
+}
+
+.agreement-note {
+  margin: 16px 0 0;
+  color: var(--muted);
+}
+
 /* « Se connecter » under each language of the first screen. */
 .language-sign-in {
   width: 100%;

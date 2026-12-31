@@ -4,16 +4,12 @@
 //
 // It must stay TRUE: a change to what is stored (lib/account/model.ts), sent to
 // the coach (lib/coach/prompt.ts) or measured (lib/track.ts,
-// lib/usage-events.ts) changes this text and its date. When the coach's part
-// changes, bump COACH_CONSENT_VERSION (lib/coach/store.ts) too.
+// lib/usage-events.ts) changes this text and its date. When what is
+// accepted changes, bump AGREEMENT_VERSION (lib/agreement.ts) too.
 
 export const legal = {
   /** The link in the footer. */
   link: "Conditions et confidentialité",
-  /** Under « Continuer avec Google ». */
-  signIn: "En continuant, tu acceptes les <1>conditions de Mila</1>.",
-  /** In the coach's agreement. */
-  more: "<1>En savoir plus</1>",
 
   title: "Conditions et confidentialité",
   updated: "Mis à jour le 31 décembre 2026",
@@ -49,11 +45,13 @@ export const legal = {
     },
     stats: {
       title: "Les statistiques",
-      body: "Pour savoir ce qui sert vraiment, Mila mesure les visites, les listes ouvertes et les exercices commencés ou terminés, avec un numéro d’appareil tiré au hasard. Ces mesures passent par Google Analytics, qui utilise des cookies, par Vercel, qui héberge l’app, et par Supabase.",
+      body: "Pour savoir ce qui sert vraiment, Mila mesure les visites, les listes ouvertes et les exercices commencés ou terminés, avec un numéro d’appareil tiré au hasard. Ces mesures passent par Vercel, qui héberge l’app, par Supabase et, seulement si tu as accepté, par Google Analytics, qui utilise des cookies.",
       never: "Elles ne contiennent ni ton nom, ni ton adresse e-mail, ni tes réponses."
     },
     choices: {
       title: "Tes choix",
+      agreement:
+        "À ta première visite, tu acceptes ou tu refuses, une fois pour toutes. Si tu refuses, Mila marche sans compte, sans coach et sans Google Analytics.",
       body: "Dans «\u00a0Mon compte\u00a0», tu peux te déconnecter ou supprimer ton compte et ses données en ligne, à tout moment. La progression gardée sur ton appareil y reste.",
       contact: "Une question ou une demande sur tes données\u00a0? <1>Écris au créateur de Mila</1>.",
       changes: "Si cette page change, sa date change aussi."

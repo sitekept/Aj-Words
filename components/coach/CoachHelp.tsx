@@ -4,7 +4,7 @@
 //
 // - CoachMeaning: the word chosen is another card's answer, so its meaning is
 //   shown at once. No AI, no account, no network.
-// - CoachWhy: « Demander au coach », then the agreement, the wait and the explanation.
+// - CoachWhy: « Demander au coach », then the wait and the explanation.
 //
 // Which one, if any, is decided by `coachDecision` (lib/coach/eligibility.ts),
 // called by components/QuizRunner.tsx. CoachWhy sits BELOW « Suivant »: an
@@ -14,10 +14,9 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { MessageCircleQuestion } from "lucide-react";
 import { Isolate } from "@/components/Isolate";
-import { LegalLink } from "@/components/LegalLink";
 import { RichText } from "@/components/RichText";
 import { TaggedText } from "@/components/TaggedText";
-import { Button, Modal } from "@/components/ui";
+import { Button } from "@/components/ui";
 import type { ReportDoc } from "@/lib/account/model";
 import type { CoachError, CoachOutcome } from "@/lib/coach/client";
 import type { CoachQuestion, CoachMeaning as Meaning } from "@/lib/coach/eligibility";
@@ -32,6 +31,9 @@ export type CoachReport = Omit<ReportDoc, "updatedAt">;
 export interface CoachHooks {
   /** The signed-in account's id; null: « Connecte-toi… ». Stays on the device. */
   owner: string | null;
+  /** The one agreement of the first visit (lib/agreement.ts), else asked now. */
+  agreed: boolean;
+  onAgreement: () => void;
   /**
    * Once per help given: « list » is a meaning shown without the AI; « mock »
    * and « live » are calls that really left (a kept explanation is none).
@@ -92,7 +94,7 @@ type Phase =
   | { kind: "sign-in" }
   | { kind: "waiting" }
   | { kind: "limit"; count: number }
-  | Exclude<CoachOutcome, { kind: "limit" }>;
+  | Exclude<CoachOutcome, { kind: "limit" | "consent" }>;
 
 /** Errors worth another tap; without App Check the next one fails as well. */
 const canRetry = (error: CoachError): boolean => error !== "app-check";
@@ -136,7 +138,6 @@ export function CoachWhy({
   const texts = messages.coach;
   const locale = useLocale();
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
-  const [agreed, setAgreed] = useState({ google: false, adult: false });
   const [reporting, setReporting] = useState<"no" | "sending" | "done" | "failed">("no");
   const panelRef = useRef<HTMLDivElement>(null);
   /** The call whose answer is still wanted. */
@@ -152,12 +153,16 @@ export function CoachWhy({
   const { owner } = hooks;
   const { request, typed } = decision;
 
-  const askNow = async (afterAgreement = false) => {
+  const askNow = async () => {
     if (!owner) {
       setPhase({ kind: "sign-in" });
       return;
     }
     if (phase.kind === "waiting") {
+      return;
+    }
+    if (!hooks.agreed) {
+      hooks.onAgreement();
       return;
     }
     const run = (runRef.current += 1);
@@ -171,15 +176,17 @@ export function CoachWhy({
       if (run !== runRef.current) {
         return;
       }
-      if (afterAgreement && !agree(owner)) {
-        // Not kept, so nothing may be sent (storage full or blocked).
-        result = { kind: "error", error: "app-check", simulated: false };
-      } else {
-        const outcome = await ask(request, typed, owner, () =>
-          hooks.onCoach(COACH_MODE === "live" ? "live" : "mock")
-        );
-        result = outcome.kind === "limit" ? { kind: "limit", count: COACH_DAILY_LIMIT } : outcome;
-      }
+      agree(owner);
+      const outcome = await ask(request, typed, owner, () =>
+        hooks.onCoach(COACH_MODE === "live" ? "live" : "mock")
+      );
+      result =
+        outcome.kind === "limit"
+          ? { kind: "limit", count: COACH_DAILY_LIMIT }
+          : outcome.kind === "consent"
+            ? // The agreement could not be kept (storage full or blocked): nothing was sent.
+              { kind: "error", error: "app-check", simulated: false }
+            : outcome;
     } catch {
       // The code of the coach itself could not be loaded.
       result = {
@@ -200,7 +207,7 @@ export function CoachWhy({
     nextButtonRef.current = nextButton;
   });
   useEffect(() => {
-    if (["idle", "waiting", "consent"].includes(phase.kind) || !panelRef.current) {
+    if (["idle", "waiting"].includes(phase.kind) || !panelRef.current) {
       return;
     }
     const next = nextButtonRef.current();
@@ -269,12 +276,11 @@ export function CoachWhy({
   const showsAsk =
     waiting ||
     phase.kind === "idle" ||
-    phase.kind === "consent" ||
     (phase.kind === "error" && canRetry(phase.error));
 
   // The preview's coach is not the real one: said beside all it says.
   const simulated =
-    COACH_MODE === "mock" && !["idle", "sign-in", "consent"].includes(phase.kind);
+    COACH_MODE === "mock" && !["idle", "sign-in"].includes(phase.kind);
 
   return (
     <div className={styles.why} ref={panelRef}>
@@ -332,47 +338,6 @@ export function CoachWhy({
           ) : null}
         </div>
       ) : null}
-
-      <Modal
-        open={phase.kind === "consent"}
-        title={texts.consent.title}
-        onClose={() => setPhase({ kind: "idle" })}
-        footer={
-          <>
-            <Button variant="secondary" onClick={() => setPhase({ kind: "idle" })}>
-              {texts.consent.cancel}
-            </Button>
-            <Button
-              disabled={!agreed.google || !agreed.adult}
-              onClick={() => void askNow(true)}
-            >
-              {texts.consent.confirm}
-            </Button>
-          </>
-        }
-      >
-        <p className={styles.lead}>{texts.consent.lead}</p>
-        <p className={styles.lead}>
-          {texts.consent.reuse}{" "}
-          <TaggedText
-            text={messages.legal.more}
-            tags={{ 1: (label) => <LegalLink>{label}</LegalLink> }}
-          />
-        </p>
-        {(["google", "adult"] as const).map((box) => (
-          <label key={box} className={styles.box}>
-            <input
-              type="checkbox"
-              checked={agreed[box]}
-              onChange={(event) => {
-                const { checked } = event.target;
-                setAgreed((value) => ({ ...value, [box]: checked }));
-              }}
-            />
-            {texts.consent[box]}
-          </label>
-        ))}
-      </Modal>
     </div>
   );
 }

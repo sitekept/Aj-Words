@@ -54,7 +54,7 @@ export const ask = (
   });
 };
 
-/** Both boxes ticked. False: the device could not keep it, so nothing is sent. */
+/** The student has accepted (lib/agreement.ts). False: not kept, so nothing is sent. */
 export const agree = (owner: string): boolean =>
   giveCoachConsent(
     deviceStore(),

@@ -252,16 +252,8 @@
   font-weight: 650;
 }
 
-.invite .small {
-  font-size: 0.86rem;
-}
-
 @media (min-width: 700px) {
   .invite {
     grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .invite .small {
-    grid-column: 1 / -1;
   }
 }

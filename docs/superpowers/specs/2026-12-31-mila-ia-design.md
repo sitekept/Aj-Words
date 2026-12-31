@@ -102,7 +102,7 @@ Pas de bouton après « Je ne sais pas », une simple faute de frappe, une répo
 - La carte et sa note font autorité, même si une autre convention existe.
 - « Signaler » sous chaque explication : enregistre la carte et l'explication dans le compte de l'élève, pour le responsable.
 - 15 appels réels par jour et par élève. Une explication reçue est gardée sur l'appareil.
-- Avant le premier appel : « Ta question et ta réponse sont envoyées à Google, sans ton nom. », ce que Google peut en faire, un bouton d'accord et la confirmation d'avoir 18 ans ou plus et de ne pas être en Europe (règles de Google pour la version gratuite). Le détail est sur la page `/conditions` (`lib/i18n/*/legal.ts`), à garder vraie.
+- Un seul accord, à la première visite (`lib/agreement.ts`, `components/AgreementDialog.tsx`) : « Accepter » ou « Refuser », pour le compte, le coach (envoi à Google, 18 ans ou plus, hors d'Europe) et Google Analytics. Plus rien n'est demandé ensuite, ni à la connexion ni au premier appel. Refuser laisse toutes les listes ouvertes ; un appui sur « Se connecter » repose la question. Le détail est sur la page `/conditions` (`lib/i18n/*/legal.ts`), à garder vraie.
 - App Check est imposé par Google pour l'IA depuis le 2 novembre 2026 : sans clé reCAPTCHA, `live` ne peut pas répondre. `mock` affiche « Réponse simulée ».
 - Pas de question écrite par l'IA. Des explications rédigées et relues d'avance pour les 730 cartes à pièges seraient meilleures que l'IA en direct : proposé, pas construit.
 

@@ -54,9 +54,6 @@ export const account = {
   google: "Continuer avec Google",
   signingIn: "Connexion en cours…",
   signingInHint: "Termine dans la fenêtre Google.",
-  /** Under the sign-in button. */
-  activityNotice:
-    "Le créateur de Mila voit ton activité de révision, pour améliorer l’app.",
 
   // The question of a sign-in when something was studied here without the
   // account: before a first sign-in, or since the last sign-out. The body must

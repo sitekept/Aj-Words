@@ -16,6 +16,7 @@ import { AccountBanner } from "@/components/account/AccountBanner";
 import { AccountInvite } from "@/components/account/AccountInvite";
 import { AccountButton } from "@/components/account/AccountButton";
 import { AccountPanel } from "@/components/account/AccountPanel";
+import { AgreementDialog } from "@/components/AgreementDialog";
 import { BrandLogo } from "@/components/BrandLogo";
 import type { CoachHooks } from "@/components/coach/CoachHelp";
 import { DailyEnd } from "@/components/daily/DailyEnd";
@@ -50,6 +51,7 @@ import { daysBetween, type PlanSettings } from "@/lib/exam-plan";
 import { NEXT_ENABLED } from "@/lib/features";
 import type { SubjectId } from "@/lib/study-subject";
 import { startTracking, toTrackedList, track } from "@/lib/track";
+import { useAgreement } from "@/lib/useAgreement";
 import { useCloudSync } from "@/lib/useCloudSync";
 import { DAILY_MODE, useDaily } from "@/lib/useDaily";
 import { useUsageTracking } from "@/lib/useUsageTracking";
@@ -439,6 +441,12 @@ export function VocabularyApp() {
     plan: daily.planText,
     onPlan: daily.adoptPlan
   });
+  // « Accepter » or « Refuser », once, on the first visit (lib/agreement.ts).
+  const agreement = useAgreement(account.state.uid);
+  /** Asked again by a press that needs it; `then` follows « Accepter ». */
+  const [agreementAsked, setAgreementAsked] = useState<{ then: () => void } | null>(null);
+  /** Closed without an answer: asked again on the next visit. */
+  const [agreementLater, setAgreementLater] = useState(false);
   // The chosen exam itself, for the mock exams; null for the personal lists.
   const examId: ExamId | null = isExamId(exam) ? exam : null;
   // The « Cours » field of the list form offers the courses already in use,
@@ -826,10 +834,10 @@ export function VocabularyApp() {
 
   // Google Analytics (lib/track.ts): inert but on the production domain.
   useEffect(() => {
-    if (NEXT_ENABLED && appReady) {
+    if (NEXT_ENABLED && appReady && agreement.accepted) {
       startTracking();
     }
-  }, [appReady]);
+  }, [appReady, agreement.accepted]);
 
   const openedListId = selectedList?.id ?? null;
   const openedFamily = selectedList ? libraryChoiceOf(selectedList) : null;
@@ -1162,21 +1170,57 @@ export function VocabularyApp() {
 
   // From the press itself: Google's window opens at once, over the panel that
   // says what is going on (and why, if it stops).
-  const signInNow = () => {
-    panelLeaves.current = true;
-    setAccountPanelOpen(true);
-    void account.signIn();
+  const withAgreement = (then: () => void) => {
+    if (agreement.accepted) {
+      then();
+    } else {
+      setAgreementAsked({ then });
+    }
+  };
+  const signInNow = () =>
+    withAgreement(() => {
+      panelLeaves.current = true;
+      setAccountPanelOpen(true);
+      void account.signIn();
+    });
+  const openAccount = () => {
+    if (account.state.status === "signed-out") {
+      withAgreement(() => setAccountPanelOpen(true));
+    } else {
+      setAccountPanelOpen(true);
+    }
+  };
+  const replyToAgreement = (accepted: boolean) => {
+    agreement.reply(accepted);
+    setAgreementAsked(null);
+    if (accepted) {
+      agreementAsked?.then();
+    } else if (account.state.uid) {
+      // No account without it.
+      void account.signOut();
+    }
   };
 
+  const signInRef = useRef(signInNow);
+  useEffect(() => {
+    signInRef.current = signInNow;
+  });
   const accountStatus = account.state.status;
   useEffect(() => {
     if (signInWaiting && accountStatus === "signed-out") {
       setSignInWaiting(false);
-      panelLeaves.current = true;
-      setAccountPanelOpen(true);
-      void account.signIn();
+      signInRef.current();
     }
-  }, [signInWaiting, accountStatus, account]);
+  }, [signInWaiting, accountStatus]);
+  // A deleted account takes its agreement with it.
+  const { notice } = account.state;
+  const { forget } = agreement;
+  useEffect(() => {
+    if (notice === "data-deleted" || notice === "account-deleted") {
+      setAgreementLater(true);
+      forget();
+    }
+  }, [notice, forget]);
   useEffect(() => {
     if (panelLeaves.current && accountStatus === "signed-in") {
       panelLeaves.current = false;
@@ -1185,9 +1229,11 @@ export function VocabularyApp() {
   }, [accountStatus]);
 
   // « Demander au coach » under a wrong answer. The exercise stays behind the
-  // account panel, which also says who sees the activity.
+  // account panel.
   const coach: CoachHooks = {
     owner: account.state.uid,
+    agreed: agreement.accepted,
+    onAgreement: () => withAgreement(() => undefined),
     onCoach: (source) => {
       track({ name: "coach_open", source });
       if (source === "live") {
@@ -1410,7 +1456,7 @@ export function VocabularyApp() {
             <AccountButton
               state={account.state}
               compact={canEditLibrary}
-              onOpen={() => setAccountPanelOpen(true)}
+              onOpen={openAccount}
               onSignIn={signInNow}
             />
           </div>
@@ -1435,7 +1481,7 @@ export function VocabularyApp() {
       {!inExercise && !accountPanelOpen ? (
         <AccountBanner
           state={account.state}
-          onOpen={() => setAccountPanelOpen(true)}
+          onOpen={openAccount}
           onDismiss={account.dismiss}
         />
       ) : null}
@@ -1445,6 +1491,19 @@ export function VocabularyApp() {
         inExercise={inExercise && !daily.end}
         onClose={() => setAccountPanelOpen(false)}
       />
+      {NEXT_ENABLED ? (
+        <AgreementDialog
+          open={
+            agreementAsked !== null ||
+            (agreement.unanswered && !agreementLater && !inExercise && !accountPanelOpen)
+          }
+          onReply={replyToAgreement}
+          onClose={() => {
+            setAgreementAsked(null);
+            setAgreementLater(true);
+          }}
+        />
+      ) : null}
       {NEXT_ENABLED ? <ReminderKeeper account={account} /> : null}
 
       <SyncDeviceModal
@@ -1725,7 +1784,7 @@ export function VocabularyApp() {
               >
                 <ReminderOffer
                   account={account}
-                  onOpenAccount={() => setAccountPanelOpen(true)}
+                  onOpenAccount={openAccount}
                 />
               </DailyEnd>
             ) : null}

@@ -3,8 +3,6 @@ import { Check, CloudAlert, CloudOff, LoaderCircle } from "lucide-react";
 import { AccountAvatar } from "@/components/account/AccountAvatar";
 import { ACCOUNT_BUTTON_ID } from "@/components/account/AccountButton";
 import { GoogleButton } from "@/components/account/GoogleButton";
-import { LegalLink } from "@/components/LegalLink";
-import { TaggedText } from "@/components/TaggedText";
 import { ReminderSetting } from "@/components/reminders/ReminderSetting";
 import { Button, Modal, cx } from "@/components/ui";
 import type { Account } from "@/lib/account/useAccount";
@@ -152,13 +150,7 @@ export function AccountPanel({ account, open, inExercise, onClose }: AccountPane
               >
                 {waiting ? t.signingIn : t.google}
               </GoogleButton>
-              <p className={styles.small}>{waiting ? t.signingInHint : t.activityNotice}</p>
-              <p className={styles.small}>
-                <TaggedText
-                  text={messages.legal.signIn}
-                  tags={{ 1: (label) => <LegalLink>{label}</LegalLink> }}
-                />
-              </p>
+              {waiting ? <p className={styles.small}>{t.signingInHint}</p> : null}
             </div>
           </>
         ) : null}

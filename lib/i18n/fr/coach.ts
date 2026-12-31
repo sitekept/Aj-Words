@@ -1,8 +1,5 @@
 // Texts of components/coach/: the help under a wrong answer. Shown only with
 // NEXT_ENABLED (lib/features.ts). Conventions: docs/hebrew-version/i18n-api.md.
-//
-// `consent` is what the student agrees to. When its meaning changes, bump
-// COACH_CONSENT_VERSION (lib/coach/store.ts) so that everyone is asked again.
 
 export const coach = {
   /** Above « Suivant », without the AI: the word chosen, then what it means. */
@@ -32,17 +29,6 @@ export const coach = {
   signIn: {
     lead: "Connecte-toi pour avoir une explication.",
     action: "Se connecter"
-  },
-
-  consent: {
-    title: "Demander une explication à l'IA\u00a0?",
-    lead: "La carte et ta réponse sont envoyées à Google, sans ton nom.",
-    reuse: "Google peut s'en servir pour améliorer ses produits, et des personnes peuvent les lire.",
-    google: "J'accepte cet envoi.",
-    /** Google's terms: 18 or older, and outside the EEA, Switzerland and the UK. */
-    adult: "J'ai 18 ans ou plus et je n'utilise pas Mila depuis l'Europe.",
-    confirm: "Continuer",
-    cancel: "Annuler"
   },
 
   /** `count`: the calls allowed per day. */

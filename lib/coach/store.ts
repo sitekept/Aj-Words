@@ -76,7 +76,7 @@ export const hasCoachConsent = (store: CoachStore | null, owner: string): boolea
   Boolean(owner) && Object.hasOwn(readOwners(store), owner);
 
 /**
- * Saves the agreement, only when both boxes are ticked: sending to Google, and
+ * Saves the agreement, only when it covers both: sending to Google, and
  * being 18 or older and outside Europe (Google's terms). False: not saved, so nothing may be sent.
  */
 export const giveCoachConsent = (

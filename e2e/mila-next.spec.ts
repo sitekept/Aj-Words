@@ -43,8 +43,22 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
+/** « Accepter » already pressed, unless the test is about it. */
+const seedAgreement = (page: Page) =>
+  page.addInitScript(() => {
+    if (!window.localStorage.getItem("mila.agreement")) {
+      window.localStorage.setItem(
+        "mila.agreement",
+        JSON.stringify({ version: 1, accepted: true, owner: null })
+      );
+    }
+  });
+const agreementDialog = (page: Page) =>
+  page.getByRole("dialog").filter({ has: page.locator(".agreement-points") });
+
 const openHome = async (page: Page, exam = "amirnet") => {
   await seedExamChoice(page, exam);
+  await seedAgreement(page);
   await page.goto("/");
   await expect(daily(page)).toBeVisible();
 };
@@ -341,7 +355,6 @@ test.describe("in French", () => {
     await card(page).getByRole("button", { name: "Se connecter" }).click();
     const panel = page.getByRole("dialog");
     await expect(panel.getByRole("button", { name: "Continuer avec Google" })).toBeVisible();
-    await expect(panel).toContainText("Le créateur de Mila voit ton activité de révision");
     await panel.getByRole("button", { name: "Fermer" }).click();
     await expect(panel).toHaveCount(0);
     expect(await quizPrompt(page).innerText()).toBe(prompt);
@@ -375,13 +388,42 @@ test.describe("in French", () => {
     expect(outside.length).toBeGreaterThan(0);
   });
 
-  test("the terms: linked from the home and from the sign-in, in this language", async ({ page }) => {
+  test("the first visit asks once: refused, everything but the account and the coach", async ({
+    page
+  }) => {
+    await seedExamChoice(page);
+    await page.goto("/");
+    const asked = agreementDialog(page);
+    await expect(asked).toBeVisible();
+    await expect(asked.locator('a[href="/conditions"]')).toBeVisible();
+    await expectNoOverflow(page);
+    await asked.getByRole("button", { name: "Refuser" }).click();
+    await expect(asked).toHaveCount(0);
+
+    await page.reload();
+    await expect(daily(page)).toBeVisible();
+    await expect(asked).toHaveCount(0);
+    await startSession(page);
+    await page.locator(".study-exit").click();
+    await expect(asked).toHaveCount(0);
+    // The account needs it: asked by the press, and nothing left before.
+    await accountButton(page).click();
+    await expect(asked).toBeVisible();
+    expect(outside).toEqual([]);
+    await asked.getByRole("button", { name: "Accepter" }).click();
+    await expect(asked).toHaveCount(0);
+    await expect(page.getByRole("dialog")).toContainText("Garde ta progression partout");
+    await page.reload();
+    await expect(daily(page)).toBeVisible();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
+
+  test("the terms: linked from the home, in this language", async ({ page }) => {
     await openHome(page);
     await expect(page.locator('.app-footer a[href="/conditions"]').first()).toBeAttached();
-    // The first screen: what an account is for, Google at one press, the terms.
+    // The first screen: what an account is for, Google at one press.
     await page.locator(".brand-button").click();
     await expect(page.locator(".exam-picker").getByRole("button", { name: "Continuer avec Google" })).toBeVisible();
-    await expect(page.locator('.exam-picker a[href="/conditions"]')).toBeVisible();
     expect(outside).toEqual([]);
     await page.goto("/conditions");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Conditions et confidentialité");
@@ -472,6 +514,11 @@ test("the very first screen signs in too, in either language", async ({ page }) 
   expect(outside).toEqual([]);
   await picker.locator('.language-sign-in[lang="he"]').click();
   await expect(page.locator("html")).toHaveAttribute("lang", "he");
-  await expect(page.getByRole("dialog")).toBeVisible();
   await expect(page.locator(".exam-picker")).toBeVisible();
+  // The one agreement first, then Google from its own press.
+  await expect(agreementDialog(page)).toBeVisible();
+  expect(outside).toEqual([]);
+  await agreementDialog(page).locator(".button-primary").click();
+  await expect(agreementDialog(page)).toHaveCount(0);
+  await expect(page.getByRole("dialog").locator("svg[viewBox='0 0 48 48']")).toBeVisible();
 });
