@@ -9,6 +9,7 @@ import {
   type LibraryChoice
 } from "@/lib/exam-choice";
 import { EXAM_IDS } from "@/lib/exams";
+import { NEXT_ENABLED } from "@/lib/features";
 import { useLocale, useMessages } from "@/lib/i18n/context";
 import { groupListsBySection, listSectionInfo } from "@/lib/list-sections";
 
@@ -44,6 +45,8 @@ export function ExamPicker({
   const changing = Boolean(onCancel);
   const messages = useMessages();
   const locale = useLocale();
+  // « Tout reste sur ton appareil » is no longer true once accounts exist.
+  const intro = NEXT_ENABLED ? messages.welcome.introNext : messages.welcome.intro;
   // A choice with no list to show has no card — the personal lists on a fresh
   // authoring install, an exam the language does not show (YAEL in Hebrew) —
   // rather than a door to an empty room. With none left, the screen says so.
@@ -67,7 +70,7 @@ export function ExamPicker({
           {changing ? messages.welcome.changeTitle : messages.welcome.title}
         </h1>
         <p>
-          {changing ? messages.welcome.changeIntro : messages.welcome.intro}
+          {changing ? messages.welcome.changeIntro : intro}
         </p>
         <InstallAppGuide />
       </div>

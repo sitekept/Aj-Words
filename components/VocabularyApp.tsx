@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import {
   Home,
   Languages,
@@ -11,7 +12,13 @@ import {
   Sun,
   SunMoon
 } from "lucide-react";
+import { AccountBanner } from "@/components/account/AccountBanner";
+import { AccountButton } from "@/components/account/AccountButton";
+import { AccountPanel } from "@/components/account/AccountPanel";
 import { BrandLogo } from "@/components/BrandLogo";
+import type { CoachHooks } from "@/components/coach/CoachHelp";
+import { DailyEnd } from "@/components/daily/DailyEnd";
+import { DailyHome } from "@/components/daily/DailyHome";
 import { Mascot } from "@/components/Mascot";
 import { EXAM_PICKER_HEADING_ID, ExamPicker } from "@/components/ExamPicker";
 import { FlashcardMode } from "@/components/FlashcardMode";
@@ -29,8 +36,18 @@ import { TaggedText } from "@/components/TaggedText";
 import { cardDir } from "@/lib/text-direction";
 import { WordFormModal } from "@/components/WordFormModal";
 import { Button, IconButton, Modal, cx } from "@/components/ui";
+import { useAccount } from "@/lib/account/useAccount";
+import type { TripExercise } from "@/lib/account/sign-in-trip";
+import { useSignInTrip } from "@/lib/account/useSignInTrip";
+import { EXAM_IDLE_MS, IDLE_MS, useStudyTime } from "@/lib/account/useStudyTime";
 import { canEditLibrary } from "@/lib/app-mode";
+import { isDailyId, type DailySession } from "@/lib/daily-session";
+import { daysBetween, type PlanSettings } from "@/lib/exam-plan";
+import { NEXT_ENABLED } from "@/lib/features";
+import type { SubjectId } from "@/lib/study-subject";
+import { startTracking, toTrackedList, track } from "@/lib/track";
 import { useCloudSync } from "@/lib/useCloudSync";
+import { DAILY_MODE, useDaily } from "@/lib/useDaily";
 import { useUsageTracking } from "@/lib/useUsageTracking";
 import { usageListId, type UsageExercise, type UsageFormat } from "@/lib/usage-events";
 import { APP_BUILD_LABEL, buildFeedbackUrl } from "@/lib/app-version";
@@ -54,13 +71,14 @@ import {
   writeLocale,
   type Locale
 } from "@/lib/locale";
-import { isExamId, type ExamId } from "@/lib/exams";
+import { EXAM_IDS, isExamId, type ExamId } from "@/lib/exams";
 import { buildCourseExam, type CourseExam } from "@/lib/course-exams";
 import { courseExamPapers } from "@/lib/course-exam-papers";
 import {
   MOCK_EXAM_RUNS,
   buildMockExam,
   formatExamDuration,
+  mockExamId,
   type MockExam,
   type MockExamRun
 } from "@/lib/mock-exams";
@@ -97,6 +115,14 @@ import type {
   VocabularyItem,
   WordList
 } from "@/types/vocabulary";
+
+// The reminder's code comes with the first screen that needs it.
+const ReminderKeeper = dynamic(() =>
+  import("@/components/reminders/ReminderKeeper").then((module) => module.ReminderKeeper)
+);
+const ReminderOffer = dynamic(() =>
+  import("@/components/reminders/ReminderOffer").then((module) => module.ReminderOffer)
+);
 
 type AppView =
   | "home"
@@ -275,6 +301,29 @@ type RunnableMock = MockExam | CourseExam;
 const mockFamily = (mock: RunnableMock): LibraryChoice =>
   "run" in mock ? mock.exam : PERSONAL_LIBRARY;
 
+const mockExerciseOf = (mock: RunnableMock): UsageExercise => ({
+  format: "mock",
+  family: mockFamily(mock),
+  listId: mock.id
+});
+
+/** The exam a subject is, or « perso » for a course. */
+const familyOf = (subject: SubjectId): LibraryChoice =>
+  isExamId(subject) ? subject : PERSONAL_LIBRARY;
+
+// Its cards come from several lists, and its own id holds the date.
+const dailyExerciseOf = (session: DailySession): UsageExercise => ({
+  format: DAILY_MODE,
+  family: familyOf(session.subject),
+  listId: "daily"
+});
+
+/** The percent of a finished series, as the score screen shows it. */
+const percentOf = (attempts: QuizAttempt[], unanswered: number) =>
+  (attempts.filter((attempt) => attempt.isCorrect).length /
+    Math.max(1, attempts.length + unanswered)) *
+  100;
+
 export function VocabularyApp() {
   // The app's language (lib/locale.ts): resolved after mount, null while the
   // language screen must ask. `localeReady` tells « not read yet » (the
@@ -294,6 +343,7 @@ export function VocabularyApp() {
   const store = useVocabularyStore(locale);
   const cloudSync = useCloudSync(store);
   const [syncModalOpen, setSyncModalOpen] = useState(false);
+  const [accountPanelOpen, setAccountPanelOpen] = useState(false);
   const [selectedListId, setSelectedListId] = useState<string | null>(null);
   // What was chosen on the welcome screen — an exam, or « Listes
   // personnalisées » (null until chosen) — and whether the student is on the
@@ -349,7 +399,10 @@ export function VocabularyApp() {
   const [themePreference, setThemePreference] = useState<ThemePreference>("system");
 
   // The lists shown here: see `isListShown` (curated build, language).
-  const visibleLists = store.lists.filter((list) => isListShown(list, locale));
+  const visibleLists = useMemo(
+    () => store.lists.filter((list) => isListShown(list, locale)),
+    [store.lists, locale]
+  );
   // A choice the language shows nothing of (YAEL in Hebrew) is no choice: the
   // welcome screen asks again. The stored choice is kept, so switching back
   // to French returns to it.
@@ -357,6 +410,35 @@ export function VocabularyApp() {
     chosenExam && visibleLists.some((list) => libraryChoiceOf(list) === chosenExam)
       ? chosenExam
       : null;
+  const appReady = store.hydrated && uiHydrated;
+  // The session of the day and the exam plan (lib/useDaily.ts): inert unless
+  // the new features are switched on, like the account after it, which carries
+  // the plan from one device to another.
+  const [lastListId, setLastListId] = useState<string | null>(null);
+  // `recordAttempt` needs the account, which needs the plan: reached by a ref.
+  const latestRecordAttempt = useRef<(listId: string, attempt: QuizAttempt) => void>(
+    () => undefined
+  );
+  const recordDailyAttempt = useCallback(
+    (listId: string, attempt: QuizAttempt) => latestRecordAttempt.current(listId, attempt),
+    []
+  );
+  const daily = useDaily({
+    ready: appReady,
+    visibleLists,
+    choice: exam,
+    lastListId,
+    mockResults,
+    locale: textLocale,
+    messages,
+    recordAttempt: recordDailyAttempt
+  });
+  const account = useAccount({
+    store,
+    locale,
+    plan: daily.planText,
+    onPlan: daily.adoptPlan
+  });
   // The chosen exam itself, for the mock exams; null for the personal lists.
   const examId: ExamId | null = isExamId(exam) ? exam : null;
   // The « Cours » field of the list form offers the courses already in use,
@@ -387,7 +469,9 @@ export function VocabularyApp() {
     selectionHidden &&
     Boolean(storedSelectedList && isListShown(storedSelectedList, DEFAULT_LOCALE));
   const hasSelectedList = Boolean(selectedListId) && !selectionHidden;
-  const hasWorkspaceSelection = hasSelectedList || Boolean(mockRun);
+  // An open list (a `?list=` link too) or a mock exam wins over the session.
+  const dailyRun = hasSelectedList || mockRun ? null : daily.run;
+  const hasWorkspaceSelection = hasSelectedList || Boolean(mockRun) || Boolean(dailyRun);
   // The welcome screen replaces both panels until an exam is chosen, and again
   // while changing it. An open list wins: `?list=` must land on the list.
   const showExamPicker = !hasWorkspaceSelection && (!exam || pickingExam);
@@ -396,8 +480,9 @@ export function VocabularyApp() {
   // exercise, left through its own ✕ (« Quitter l'exercice »). The logo is not
   // a button there, so a stray tap cannot abandon a session.
   const inExercise =
-    (Boolean(selectedList) || Boolean(mockRun)) &&
-    (view === "quiz" || view === "flashcards" || view === "score");
+    Boolean(dailyRun) ||
+    ((Boolean(selectedList) || Boolean(mockRun)) &&
+      (view === "quiz" || view === "flashcards" || view === "score"));
   // What the library shows for the choice: the chosen exam's lists, or the
   // lists that belong to no exam (« Listes personnalisées »).
   const libraryLists = exam
@@ -475,8 +560,21 @@ export function VocabularyApp() {
     ...toMockCard(exam),
     listPrefix: exam.listPrefix
   }));
-  const findMock = (id: string | null): RunnableMock | undefined =>
-    [...examMocks, ...courseExams].find((mock) => mock.id === id);
+  // The exam plan may ask for a mock of an exam that is not the one chosen
+  // here: it is not among the library's, so it is built on demand.
+  const findMock = (id: string | null): RunnableMock | undefined => {
+    const shown = [...examMocks, ...courseExams].find((mock) => mock.id === id);
+    if (shown || !id) {
+      return shown;
+    }
+    for (const other of EXAM_IDS) {
+      const run = MOCK_EXAM_RUNS.find((entry) => mockExamId(other, entry) === id);
+      if (run) {
+        return buildMockExam(other, bundledLists, run, messages) ?? undefined;
+      }
+    }
+    return undefined;
+  };
   const confirmingMock = findMock(mockToConfirm);
   const confirmingCard = confirmingMock && toMockCard(confirmingMock);
 
@@ -590,6 +688,23 @@ export function VocabularyApp() {
     setThemePreference(next);
   };
 
+  // One quiz answer, on the list its card comes from: its progress, then the
+  // account's count of the day. Null: a question that belongs to no list.
+  const recordAttempt = (listId: string | null, attempt: QuizAttempt) => {
+    if (listId) {
+      store.recordQuizProgress(listId, [attempt]);
+    }
+    account.recordAnswer({
+      listId,
+      cardId: listId && attempt.itemId,
+      correct: attempt.isCorrect
+    });
+  };
+  // Before any effect of useDaily that records an answer.
+  useLayoutEffect(() => {
+    latestRecordAttempt.current = recordAttempt;
+  });
+
   // Applies a language chosen on the language screen (or confirmed). A real
   // change drops the exercises in progress — their questions are in the old
   // language — never the progress. If storage refuses the write, the language
@@ -600,9 +715,12 @@ export function VocabularyApp() {
       // An answer already checked but not yet « Suivant »-ed is progress too
       // (a quiz left on its verdict with ✕): « Suivant » would have recorded
       // it, so it is recorded before its series goes. A mock exam's virtual
-      // list maps to the card's own bundled list, as while it runs.
+      // list maps to the card's own bundled list, as while it runs; so does
+      // the session of the day, whose cards left are drawn again.
       for (const { listId, attempt } of readPendingAttempts()) {
-        const target = listId.startsWith("mock:")
+        const target = isDailyId(listId)
+          ? daily.sourceListId(attempt.itemId)
+          : listId.startsWith("mock:")
           ? store.lists.find(
               (list) =>
                 isPublicListId(list.id) &&
@@ -610,7 +728,7 @@ export function VocabularyApp() {
             )?.id
           : listId;
         if (target) {
-          store.recordQuizProgress(target, [attempt]);
+          recordAttempt(target, attempt);
         }
       }
       clearAllQuizSessions();
@@ -651,7 +769,6 @@ export function VocabularyApp() {
     setPendingFocusId("workspace");
   };
 
-  const appReady = store.hydrated && uiHydrated;
   // Anonymous usage events (lib/useUsageTracking.ts): inert unless the
   // production build has its endpoint. Nothing is shown.
   const usage = useUsageTracking(locale, appReady);
@@ -666,6 +783,83 @@ export function VocabularyApp() {
     }
   }, [inExercise, endExercise]);
 
+  // One run per session of the day: « Encore 10 » is another one, and a session
+  // taken up again carries on the same (its quiz was saved).
+  const { startExercise } = usage;
+  const dailySessionId = dailyRun?.session.id ?? null;
+  const latestDailyRun = useRef(dailyRun);
+  useLayoutEffect(() => {
+    latestDailyRun.current = dailyRun;
+  });
+  useEffect(() => {
+    const run = latestDailyRun.current;
+    if (dailySessionId && run) {
+      startExercise(dailyExerciseOf(run.session), Boolean(run.saved));
+    }
+  }, [dailySessionId, startExercise]);
+
+  // The time spent on exercises, for the account; nothing when it is off.
+  const settleStudyTime = useStudyTime({
+    studying: inExercise,
+    idleMs: quizMode === "exam" && view === "quiz" ? EXAM_IDLE_MS : IDLE_MS,
+    onTime: account.recordTime
+  });
+
+  // A series that went to its end; `score` is null when it has none.
+  const recordFinished = (exercise: UsageExercise, score: number | null) => {
+    settleStudyTime();
+    account.recordSession(score);
+    track({
+      name: "exercise_done",
+      format: exercise.format,
+      family: exercise.family,
+      // Already « local » for a list made in the app.
+      list: toTrackedList(exercise.listId, true)
+    });
+  };
+
+  // The last pile a card went to, to take the same answer back on « Annuler »;
+  // and whether this pass of the deck has been counted: undoing its last card
+  // and sorting it again finishes it a second time.
+  const lastFlashcard = useRef<{ itemId: string; correct: boolean } | null>(null);
+  const deckCounted = useRef(false);
+
+  // Google Analytics (lib/track.ts): inert but on the production domain.
+  useEffect(() => {
+    if (NEXT_ENABLED && appReady) {
+      startTracking();
+    }
+  }, [appReady]);
+
+  const openedListId = selectedList?.id ?? null;
+  const openedFamily = selectedList ? libraryChoiceOf(selectedList) : null;
+  useEffect(() => {
+    if (openedListId && openedFamily) {
+      if (NEXT_ENABLED) {
+        // What a new student last opened tells the subject of the day.
+        setLastListId(openedListId);
+      }
+      track({
+        name: "list_open",
+        family: openedFamily,
+        list: toTrackedList(openedListId, isPublicListId(openedListId))
+      });
+    }
+  }, [openedListId, openedFamily]);
+
+  // What signing in would interrupt: some answers of a first sign-in reload the
+  // page (lib/account/sign-in-trip.ts), and the series is then taken up again.
+  const tripExercise: TripExercise | null = dailySessionId
+    ? { kind: "daily" }
+    : openedListId && view === "quiz"
+      ? { kind: "list", listId: openedListId, mode: quizMode }
+      : null;
+  const trip = useSignInTrip({
+    status: account.state.status,
+    exercise: tripExercise,
+    onLogin: () => track({ name: "login" })
+  });
+
   useEffect(() => {
     if (!pendingFocusId) {
       return;
@@ -676,7 +870,12 @@ export function VocabularyApp() {
     if (!target && !appReady) {
       return;
     }
-    target?.focus({ preventScroll: pendingFocusId === EXAM_PICKER_HEADING_ID });
+    target?.focus({
+      preventScroll:
+        pendingFocusId === EXAM_PICKER_HEADING_ID ||
+        // The session of the day stands above it, and must stay in view.
+        (NEXT_ENABLED && pendingFocusId === LIBRARY_HEADING_ID)
+    });
     setPendingFocusId(null);
   }, [pendingFocusId, appReady]);
 
@@ -742,6 +941,7 @@ export function VocabularyApp() {
       setExam(libraryChoiceOf(list));
       writeExamChoice(libraryChoiceOf(list));
     }
+    daily.leave();
     setPickingExam(false);
     setMockRun(null);
     setSelectedListId(listId);
@@ -750,6 +950,7 @@ export function VocabularyApp() {
   };
 
   const goHome = () => {
+    daily.leave();
     setPickingExam(false);
     setMockRun(null);
     setSelectedListId(null);
@@ -886,22 +1087,92 @@ export function VocabularyApp() {
     }
   };
 
-  const startQuiz = (mode: QuizMode) => {
-    if (!selectedList) {
+  const startQuiz = (mode: QuizMode, list = selectedList) => {
+    if (!list) {
       return;
     }
 
-    const session = readQuizSession(selectedList.id, mode);
+    const session = readQuizSession(list.id, mode);
     setQuizInitialSession(session);
     setScoreCelebration({
       celebrate: false,
-      masteredAtStart: session ? null : masteredIds(selectedList)
+      masteredAtStart: session ? null : masteredIds(list)
     });
     setQuizMode(mode);
     setQuizAttempts([]);
     setQuizOutcome({ unanswered: 0, timedOut: false });
     setView("quiz");
-    usage.startExercise(exerciseOf(selectedList, mode), Boolean(session));
+    usage.startExercise(exerciseOf(list, mode), Boolean(session));
+  };
+
+  /** The session of the day takes the screen, whatever was open. */
+  const showDaily = () => {
+    setPickingExam(false);
+    setMockRun(null);
+    setSelectedListId(null);
+    setView("home");
+    writePreferredListId(null);
+    setQuizAttempts([]);
+    window.scrollTo({ top: 0 });
+  };
+
+  const startDaily = (subject?: SubjectId) => {
+    if (daily.start(subject)) {
+      showDaily();
+    }
+  };
+
+  const moreDaily = () => {
+    if (daily.more()) {
+      showDaily();
+    }
+  };
+
+  const planSaved = (settings: PlanSettings) => {
+    // Making a plan counts, changing it does not (`daily` is the one before).
+    if (!daily.settings) {
+      track({
+        name: "plan_created",
+        family: familyOf(settings.subject),
+        daysLeft: settings.date ? daysBetween(daily.today, settings.date) : 0,
+        minutes: settings.minutes
+      });
+    }
+  };
+
+  // Back from a sign-in that reloaded the page: the series goes on.
+  useEffect(() => {
+    const exercise = trip.resume;
+    if (!exercise || !appReady || (exercise.kind === "daily" && !daily.view)) {
+      return;
+    }
+    trip.resumed();
+    if (exercise.kind === "daily") {
+      if (daily.view?.status === "resume") {
+        startDaily();
+      }
+      return;
+    }
+    const list = store.listMap.get(exercise.listId);
+    if (list && isListShown(list, locale) && readQuizSession(list.id, exercise.mode)) {
+      showList(list.id);
+      startQuiz(exercise.mode, list);
+    }
+  });
+
+  // « Pourquoi ? » under a wrong answer. Signing in goes through the account
+  // panel: it loads Google before the press that opens its window, and says
+  // who sees the activity. The exercise stays behind it.
+  const coach: CoachHooks = {
+    owner: account.state.uid,
+    onCoach: (source) => {
+      track({ name: "coach_open", source });
+      if (source === "live") {
+        account.recordCoach();
+      }
+    },
+    onReport: account.saveReport,
+    onSignIn: () => setAccountPanelOpen(true)
   };
 
   const startMock = (id: string) => {
@@ -924,15 +1195,14 @@ export function VocabularyApp() {
     setQuizOutcome({ unanswered: 0, timedOut: false });
     setView("quiz");
     window.scrollTo({ top: 0 });
-    usage.startExercise(
-      { format: "mock", family: mockFamily(mock), listId: mock.id },
-      Boolean(session)
-    );
+    usage.startExercise(mockExerciseOf(mock), Boolean(session));
   };
 
   const startFlashcards = (list: WordList) => {
     const position = readFlashcardPosition(list.id, list.items.length);
     setFlashcardInitialIndex(position);
+    lastFlashcard.current = null;
+    deckCounted.current = false;
     setView("flashcards");
     // A deck reopened at its saved card carries on the same run, like a
     // resumed quiz. A finished deck saved its position back to 0: a new run.
@@ -1008,6 +1278,15 @@ export function VocabularyApp() {
     return <LoadingScreen />;
   }
 
+  // « Tout reste sur ton appareil » is no longer true once accounts exist.
+  const welcomeIntro = canEditLibrary
+    ? NEXT_ENABLED
+      ? messages.shell.welcomeIntroEditableNext
+      : messages.shell.welcomeIntroEditable
+    : NEXT_ENABLED
+      ? messages.shell.welcomeIntroCuratedNext
+      : messages.shell.welcomeIntroCurated;
+
   const appFooter = (
     <footer className="app-footer">
       <span>{messages.shell.version(APP_BUILD_LABEL)}</span>
@@ -1081,6 +1360,11 @@ export function VocabularyApp() {
                 <span className="topbar-new-label">{messages.shell.newList}</span>
               </Button>
             ) : null}
+            <AccountButton
+              state={account.state}
+              compact={canEditLibrary}
+              onOpen={() => setAccountPanelOpen(true)}
+            />
           </div>
         </header>
       )}
@@ -1099,6 +1383,21 @@ export function VocabularyApp() {
           {transferNotice.message}
         </div>
       ) : null}
+
+      {!inExercise && !accountPanelOpen ? (
+        <AccountBanner
+          state={account.state}
+          onOpen={() => setAccountPanelOpen(true)}
+          onDismiss={account.dismiss}
+        />
+      ) : null}
+      <AccountPanel
+        account={account}
+        open={accountPanelOpen}
+        inExercise={inExercise && !daily.end}
+        onClose={() => setAccountPanelOpen(false)}
+      />
+      {NEXT_ENABLED ? <ReminderKeeper account={account} /> : null}
 
       <SyncDeviceModal
         open={syncModalOpen}
@@ -1128,7 +1427,18 @@ export function VocabularyApp() {
           )}
         >
           <aside className="library-panel">
+            {NEXT_ENABLED ? (
+              <DailyHome
+                daily={daily}
+                onStart={startDaily}
+                onMore={moreDaily}
+                onStartMock={setMockToConfirm}
+                onPlanCreated={planSaved}
+              />
+            ) : null}
             <ListLibrary
+              // One main action: the session of the day replaces the greeting.
+              greeting={!daily.view}
               canEdit={canEditLibrary}
               exam={exam}
               lists={libraryLists}
@@ -1163,9 +1473,7 @@ export function VocabularyApp() {
                       too. Gate the copy with it — promising "crée tes listes"
                       to a tester who cannot is the same hollow offer. */}
                   <p>
-                    {canEditLibrary
-                      ? messages.shell.welcomeIntroEditable
-                      : messages.shell.welcomeIntroCurated}
+                    {welcomeIntro}
                   </p>
                   <div className="welcome-actions">
                     {canEditLibrary ? (
@@ -1236,17 +1544,36 @@ export function VocabularyApp() {
                 list={selectedList}
                 onAssess={(itemId, outcome) => {
                   store.recordFlashcardProgress(selectedList.id, itemId, outcome);
+                  const correct = outcome === "mastered";
+                  lastFlashcard.current = { itemId, correct };
+                  account.recordAnswer({ listId: selectedList.id, cardId: itemId, correct });
                 }}
                 onBack={() => setView("list")}
-                onComplete={() => usage.endExercise("finished")}
-                onRestart={() =>
-                  usage.startExercise(exerciseOf(selectedList, "flashcards"), false)
-                }
+                onComplete={() => {
+                  usage.endExercise("finished");
+                  if (!deckCounted.current) {
+                    deckCounted.current = true;
+                    recordFinished(exerciseOf(selectedList, "flashcards"), null);
+                  }
+                }}
+                onRestart={() => {
+                  deckCounted.current = false;
+                  usage.startExercise(exerciseOf(selectedList, "flashcards"), false);
+                }}
                 onPositionChange={(nextIndex) =>
                   writeFlashcardPosition(selectedList.id, nextIndex)
                 }
                 onUndo={(snapshot) => {
                   store.undoFlashcardAssessment(selectedList.id, snapshot);
+                  const undone = lastFlashcard.current;
+                  if (undone?.itemId === snapshot.id) {
+                    lastFlashcard.current = null;
+                    account.undoAnswer({
+                      listId: selectedList.id,
+                      cardId: undone.itemId,
+                      correct: undone.correct
+                    });
+                  }
                 }}
               />
             ) : null}
@@ -1257,9 +1584,8 @@ export function VocabularyApp() {
                 initialSession={quizInitialSession}
                 list={selectedList}
                 mode={quizMode}
-                onAttemptFinalized={(attempt) => {
-                  store.recordQuizProgress(selectedList.id, [attempt]);
-                }}
+                coach={coach}
+                onAttemptFinalized={(attempt) => recordAttempt(selectedList.id, attempt)}
                 onBack={() => setView("list")}
                 // « Quitter l'examen » (Chrono examen): the series is dropped,
                 // so reopening the mode starts a fresh one instead of resuming.
@@ -1282,6 +1608,10 @@ export function VocabularyApp() {
                       mode: quizMode,
                       unanswered: outcome.unanswered
                     });
+                    recordFinished(
+                      exerciseOf(selectedList, quizMode),
+                      percentOf(attempts, outcome.unanswered)
+                    );
                   }
                   setQuizAttempts(attempts);
                   setQuizOutcome(outcome);
@@ -1291,6 +1621,59 @@ export function VocabularyApp() {
                 }}
                 onSessionChange={writeQuizSession}
               />
+            ) : null}
+
+            {dailyRun && !daily.end ? (
+              <QuizRunner
+                // « Encore 10 » is another series, not the same one resumed.
+                key={dailyRun.session.id}
+                direction="forward"
+                initialSession={dailyRun.saved}
+                list={dailyRun.session.list}
+                mode={DAILY_MODE}
+                sourceListOf={(itemId) => {
+                  const listId = dailyRun.session.sourceListIds.get(itemId);
+                  return visibleLists.find((list) => list.id === listId);
+                }}
+                coach={coach}
+                onAttemptFinalized={(attempt) =>
+                  recordAttempt(
+                    dailyRun.session.sourceListIds.get(attempt.itemId) ?? null,
+                    attempt
+                  )
+                }
+                onBack={daily.leave}
+                onFinish={(attempts, outcome) => {
+                  usage.endExercise("finished");
+                  setQuizAttempts(attempts);
+                  daily.finish();
+                  recordFinished(
+                    dailyExerciseOf(dailyRun.session),
+                    percentOf(attempts, outcome.unanswered)
+                  );
+                  track({
+                    name: "daily_done",
+                    cards: attempts.length,
+                    withPlan: Boolean(daily.settings)
+                  });
+                }}
+                onSessionChange={writeQuizSession}
+              />
+            ) : null}
+
+            {dailyRun && daily.end ? (
+              <DailyEnd
+                end={daily.end}
+                attempts={quizAttempts}
+                lists={visibleLists}
+                onMore={moreDaily}
+                onBack={daily.leave}
+              >
+                <ReminderOffer
+                  account={account}
+                  onOpenAccount={() => setAccountPanelOpen(true)}
+                />
+              </DailyEnd>
             ) : null}
 
             {activeMock && view === "quiz" ? (
@@ -1313,9 +1696,7 @@ export function VocabularyApp() {
                     "sourceListIds" in activeMock
                       ? activeMock.sourceListIds.get(attempt.itemId)
                       : undefined;
-                  if (sourceListId) {
-                    store.recordQuizProgress(sourceListId, [attempt]);
-                  }
+                  recordAttempt(sourceListId ?? null, attempt);
                 }}
                 onBack={goHome}
                 onFinish={(attempts, outcome) => {
@@ -1331,6 +1712,13 @@ export function VocabularyApp() {
                     };
                     writeMockResult(activeMock.id, result);
                     setMockResults((results) => ({ ...results, [activeMock.id]: result }));
+                    // « Arrêter l’examen » is not a finished one here either.
+                    if (!outcome.stopped) {
+                      recordFinished(
+                        mockExerciseOf(activeMock),
+                        percentOf(attempts, outcome.unanswered)
+                      );
+                    }
                   }
                   setQuizAttempts(attempts);
                   setQuizOutcome(outcome);
@@ -1373,10 +1761,7 @@ export function VocabularyApp() {
                       "run" in activeMock ? masteredIds(activeMock.list) : null
                   });
                   setView("quiz");
-                  usage.startExercise(
-                    { format: "mock", family: mockFamily(activeMock), listId: activeMock.id },
-                    false
-                  );
+                  usage.startExercise(mockExerciseOf(activeMock), false);
                 }}
               />
             ) : null}

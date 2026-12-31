@@ -1,11 +1,14 @@
 import type { MetadataRoute } from "next";
+import { NEXT_ENABLED } from "@/lib/features";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Mila",
     short_name: "Mila",
-    description:
-      "Crée tes listes de vocabulaire, révise-les en cartes mémo et teste ta mémoire. Tout reste sur ton appareil.",
+    // « Tout reste sur ton appareil » is no longer true once accounts exist.
+    description: NEXT_ENABLED
+      ? "Révise tes listes de vocabulaire en cartes mémo et teste ta mémoire. Sans compte, ta progression reste sur ton appareil."
+      : "Crée tes listes de vocabulaire, révise-les en cartes mémo et teste ta mémoire. Tout reste sur ton appareil.",
     lang: "fr",
     dir: "ltr",
     start_url: "/",

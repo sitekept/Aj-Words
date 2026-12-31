@@ -112,6 +112,7 @@ class Tab {
   write(listId: string, items: ProgressCard[]) {
     this.storage.setItem(LISTS, JSON.stringify([...this.lists().filter(({ id }) => id !== listId), { id: listId, items, testHistory: [] }]));
   }
+  attempts(listId: string) { return this.cards(listId).map(({ attempts }) => attempts); }
   answer(listId: string, number = 1) {
     const at = new Date((this.now += 1000)).toISOString();
     const card: ProgressCard = { id: `${listId}-term-00${number}`, attempts: 1, correctCount: 1, wrongCount: 0, correctStreak: 1, wrongStreak: 0, box: 1, updatedAt: at, dueAt: at };
@@ -158,6 +159,26 @@ test("first sign-in on an empty phone: no question", async () => {
   assert.equal(db.profiles.get(UID)!.firstName, "Anna");
 });
 
+test("the account's id is known while signed in, offline included, and gone after", async () => {
+  const { tab } = setUp();
+  assert.equal(tab.state.uid, null);
+  await signIn(tab);
+  assert.equal(tab.state.uid, UID);
+  const offline = tab.reopen(new Error("Failed to fetch"));
+  assert.deepEqual([offline.status, offline.state.uid], ["starting", UID]);
+  await offline.controller.signOut();
+  assert.equal(offline.state.uid, null);
+});
+
+test("nothing answered yet, only an exam chosen: it stays, without a question nor a reload", async () => {
+  const { tab, storage } = setUp();
+  storage.setItem("ajwords.v1.exam", "amirnet");
+  await signIn(tab);
+  assert.deepEqual([tab.status, tab.reloads], ["signed-in", 0]);
+  assert.equal(storage.getItem(OWNER_KEY), UID);
+  assert.equal(storage.getItem("ajwords.v1.exam"), "amirnet");
+});
+
 test("progress on the phone: asked, then added", async () => {
   const { db, tab } = setUp();
   tab.answer("alpha");
@@ -191,7 +212,6 @@ test("two accounts on one phone never mix, and each finds its unsent answers aga
   tab.answer("alpha");
   await tab.controller.signOut();
   db.failAt(0);
-  tab.answer("beta");
   assert.equal(db.progress.size, 0);
 
   client.next = BEN;
@@ -209,8 +229,129 @@ test("two accounts on one phone never mix, and each finds its unsent answers aga
   const anna = ben.reopen();
   await settle();
   assert.equal(anna.status, "signed-in");
-  assert.deepEqual([...db.progress.keys()].sort(), ["alpha", "beta"]);
+  assert.deepEqual([...db.progress.keys()], ["alpha"]);
   assert.equal(db.days.get("2026-12-31_device-0001")!.answers, 1);
+});
+
+/** Anna signed out, her last answer unsent; then someone answers « beta ». */
+const answeredAfterSignOut = async () => {
+  const all = setUp();
+  await signIn(all.tab);
+  all.db.failAt(1);
+  all.tab.answer("alpha");
+  await all.tab.controller.signOut();
+  all.db.failAt(0);
+  all.tab.answer("beta");
+  return all;
+};
+
+test("someone answers after Anna's sign-out, then signs in: asked, and Anna never gets them", async () => {
+  for (const add of [true, false]) {
+    const { db, client, tab } = await answeredAfterSignOut();
+    client.next = BEN;
+    await signIn(tab);
+    assert.equal(tab.status, "asking");
+    await tab.controller.answerLocalProgress(add);
+    assert.equal(tab.reloads, 1);
+    const ben = tab.reopen();
+    await settle();
+    assert.equal(ben.status, "signed-in");
+    assert.deepEqual([ben.attempts("alpha"), ben.attempts("beta")], [[], add ? [1] : []]);
+    assert.deepEqual([...db.progress.keys()], add ? ["beta"] : []);
+
+    await ben.controller.signOut();
+    db.progress.clear();
+    client.next = ANNA;
+    await signIn(ben);
+    const anna = ben.reopen();
+    await settle();
+    assert.deepEqual([anna.status, anna.attempts("alpha"), anna.attempts("beta")], ["signed-in", [1], []]);
+    assert.deepEqual([...db.progress.keys()], ["alpha"]);
+  }
+});
+
+test("Anna comes back after answers given signed out: one gesture, nothing lost", async () => {
+  const { db, tab } = await answeredAfterSignOut();
+  await signIn(tab);
+  assert.equal(tab.status, "asking");
+  assert.deepEqual([...db.progress.keys()], []);
+  await tab.controller.answerLocalProgress(true);
+  await settle();
+  assert.deepEqual([tab.status, tab.reloads], ["signed-in", 0]);
+  assert.deepEqual([...db.progress.keys()].sort(), ["alpha", "beta"]);
+});
+
+test("Anna says these answers are not hers: her account does not get them, the phone keeps them", async () => {
+  const { db, tab, storage } = await answeredAfterSignOut();
+  await signIn(tab);
+  await tab.controller.answerLocalProgress(false);
+  assert.equal(tab.reloads, 1);
+  const next = tab.reopen();
+  await settle();
+  assert.equal(next.status, "signed-in");
+  assert.deepEqual([...db.progress.keys()], ["alpha"]);
+  assert.deepEqual(next.attempts("beta"), []);
+  assert.ok(storage.getItem(`${PARKED_PREFIX}local`)?.includes("beta"));
+});
+
+test("Anna comes back and nobody answered meanwhile: no question", async () => {
+  const { tab } = setUp();
+  await signIn(tab);
+  tab.answer("alpha");
+  await tab.controller.signOut();
+  await signIn(tab);
+  assert.deepEqual([tab.status, tab.reloads], ["signed-in", 0]);
+});
+
+test("the question left without an answer is asked again, for the same answers", async () => {
+  const { client, tab } = await answeredAfterSignOut();
+  client.next = BEN;
+  await signIn(tab);
+  await tab.controller.signOut();
+  const again = tab.reopen();
+  await signIn(again);
+  assert.equal(again.status, "asking");
+  await again.controller.answerLocalProgress(true);
+  const ben = again.reopen();
+  await settle();
+  assert.deepEqual([ben.attempts("alpha"), ben.attempts("beta")], [[], [1]]);
+});
+
+test("the session died, then someone answers and Anna signs in: asked too", async () => {
+  const { client, tab } = setUp();
+  await signIn(tab);
+  client.emit(null);
+  await settle();
+  tab.answer("beta");
+  await signIn(tab);
+  assert.equal(tab.status, "asking");
+});
+
+test("only an exam plan on the phone: asked, not erased", async () => {
+  const { tab, storage } = setUp();
+  storage.setItem("mila.plan", "P1");
+  await signIn(tab);
+  assert.equal(tab.status, "asking");
+  await tab.controller.answerLocalProgress(true);
+  assert.equal(storage.getItem("mila.plan"), "P1");
+});
+
+test("a change of account that can never be finished does not reload for ever", async () => {
+  const { client, tab, storage } = await answeredAfterSignOut();
+  client.next = BEN;
+  await signIn(tab);
+  const refuse = storage.setItem;
+  // Killed right after the owner changed, on a phone that then refuses writes.
+  storage.setItem = function (key, value) {
+    refuse.call(this, key, value);
+    if (key === OWNER_KEY) storage.setItem = storage.removeItem = () => { throw fail("killed"); };
+  };
+  const { removeItem } = MapStorage.prototype;
+  await tab.controller.answerLocalProgress(true);
+  storage.removeItem = removeItem;
+  let page = tab;
+  for (let opening = 0; opening < 6; opening += 1) page = page.reopen();
+  assert.equal(page.reloads, 0);
 });
 
 test("a phone too full to set the other progress aside: refused, nothing moved", async () => {

@@ -1,0 +1,111 @@
+/* The help under a wrong answer. Colours come from the tokens of
+   app/globals.css, so the dark theme follows; logical properties, so the
+   Hebrew version turns on its own. */
+
+/* Above « Suivant », in the commit that shows the verdict: nothing moves. */
+.meaning {
+  max-width: 640px;
+  margin: 0;
+  color: var(--text);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.pair + .pair::before {
+  content: " · ";
+}
+
+/* Below « Suivant », so that what arrives late never pushes the button. */
+.why {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  border-block-start: 2px solid var(--line-soft);
+  padding-block-start: 12px;
+}
+
+.ask[aria-disabled="true"] {
+  cursor: progress;
+  color: var(--muted);
+}
+
+.said {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-width: 640px;
+  color: var(--text);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+/* Empty until there is something to announce: no gap then. */
+.said:empty {
+  display: none;
+}
+
+.said p {
+  margin: 0;
+}
+
+.acceptable {
+  font-weight: 750;
+}
+
+.tip {
+  border-inline-start: 4px solid var(--honey);
+  padding-inline-start: 12px;
+}
+
+.tipLabel {
+  display: block;
+  color: var(--honey-strong);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  width: 100%;
+  max-width: 640px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.foot p {
+  margin: 0;
+}
+
+.simulated {
+  border-radius: 999px;
+  background: var(--honey-soft);
+  color: var(--honey-strong);
+  padding: 2px 10px;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+/* The agreement. */
+.lead {
+  margin: 0 0 8px;
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  cursor: pointer;
+}
+
+.box input {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--primary);
+}

@@ -4,7 +4,7 @@
 // protect the lists even in a build without accounts.)
 
 import type { KeyValueStorage } from "../local-backup.ts";
-import { readOwner } from "./device-data.ts";
+import { readTurn } from "./device-data.ts";
 
 export interface OwnerGuard {
   /** True: this tab must not write nor merge anything any more, only reload. */
@@ -17,11 +17,11 @@ export const createOwnerGuard = (
   storage: KeyValueStorage,
   onAccept: () => void = () => undefined
 ): OwnerGuard => {
-  let owner = readOwner(storage);
+  let turn = readTurn(storage);
   return {
-    changed: () => readOwner(storage) !== owner,
+    changed: () => readTurn(storage) !== turn,
     accept: () => {
-      owner = readOwner(storage);
+      turn = readTurn(storage);
       onAccept();
     }
   };

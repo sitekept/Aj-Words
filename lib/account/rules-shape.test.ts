@@ -40,6 +40,11 @@ test("the limits are those of the code", () => {
   has("isDay", `data.lists.size() <= ${MAX_DAY_LISTS}`);
   has("isDay", `data.missed.size() <= ${model.MAX_MISSED_CARDS}`);
   has("isDay", `data.scores.size() <= ${model.MAX_SCORES}`);
+  // The joined texts: as long as the fullest day, commas included.
+  const digits = String(MAX_DAY_COUNT).length + 1;
+  has("isDay", `data.lists.values().join(',').matches('^[0-9,]{0,${MAX_DAY_LISTS * digits}}$')`);
+  has("isDay", `data.missed.values().join(',').matches('^[0-9,]{0,${model.MAX_MISSED_CARDS * digits}}$')`);
+  has("isDay", `data.scores.join(',').matches('^[0-9,]{0,${model.MAX_SCORES * 4}}$')`);
 });
 
 test("every subcollection has its rule, every bundled list an accepted name", () => {
@@ -51,4 +56,8 @@ test("every subcollection has its rule, every bundled list an accepted name", ()
     assert.match(id, pattern);
   }
   assert.ok(builtinListsFor("fr").length <= MAX_DAY_LISTS - 1);
+  const longest = (ids: string[]) => Math.max(...ids.map((id) => id.length));
+  const lists = builtinListsFor("fr");
+  assert.ok(MAX_DAY_LISTS * (longest(lists.map(({ id }) => id)) + 1) <= Number(body("isDay").match(/lists\.keys\(\)\.join\(','\)\.size\(\) <= (\d+)/)![1]));
+  assert.ok(model.MAX_MISSED_CARDS * (longest(lists.flatMap(({ items }) => items.map(({ id }) => id))) + 1) <= Number(body("isDay").match(/missed\.keys\(\)\.join\(','\)\.size\(\) <= (\d+)/)![1]));
 });

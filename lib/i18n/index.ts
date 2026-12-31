@@ -21,7 +21,10 @@
 // - Relative imports with `.ts`, like the rest of lib/: `node --test` runs it.
 
 import type { Locale } from "../locale.ts";
+import { account as frAccount } from "./fr/account.ts";
 import { app as frApp } from "./fr/app.ts";
+import { coach as frCoach } from "./fr/coach.ts";
+import { daily as frDaily } from "./fr/daily.ts";
 import { errors as frErrors } from "./fr/errors.ts";
 import { examPicker as frExamPicker } from "./fr/exam-picker.ts";
 import { exams as frExams } from "./fr/exams.ts";
@@ -36,9 +39,11 @@ import { listDetail as frListDetail } from "./fr/list-detail.ts";
 import { listForm as frListForm } from "./fr/list-form.ts";
 import { motivation as frMotivation } from "./fr/motivation.ts";
 import { notFound as frNotFound } from "./fr/not-found.ts";
+import { plan as frPlan } from "./fr/plan.ts";
 import { progress as frProgress } from "./fr/progress.ts";
 import { quizOptions as frQuizOptions } from "./fr/quiz-options.ts";
 import { quiz as frQuiz } from "./fr/quiz.ts";
+import { reminders as frReminders } from "./fr/reminders.ts";
 import { score as frScore } from "./fr/score.ts";
 import { shell as frShell } from "./fr/shell.ts";
 import { stats as frStats } from "./fr/stats.ts";
@@ -49,7 +54,10 @@ import { timer as frTimer } from "./fr/timer.ts";
 import { ui as frUi } from "./fr/ui.ts";
 import { welcome as frWelcome } from "./fr/welcome.ts";
 import { wordForm as frWordForm } from "./fr/word-form.ts";
+import { account as heAccount } from "./he/account.ts";
 import { app as heApp } from "./he/app.ts";
+import { coach as heCoach } from "./he/coach.ts";
+import { daily as heDaily } from "./he/daily.ts";
 import { errors as heErrors } from "./he/errors.ts";
 import { examPicker as heExamPicker } from "./he/exam-picker.ts";
 import { exams as heExams } from "./he/exams.ts";
@@ -64,9 +72,11 @@ import { listDetail as heListDetail } from "./he/list-detail.ts";
 import { listForm as heListForm } from "./he/list-form.ts";
 import { motivation as heMotivation } from "./he/motivation.ts";
 import { notFound as heNotFound } from "./he/not-found.ts";
+import { plan as hePlan } from "./he/plan.ts";
 import { progress as heProgress } from "./he/progress.ts";
 import { quizOptions as heQuizOptions } from "./he/quiz-options.ts";
 import { quiz as heQuiz } from "./he/quiz.ts";
+import { reminders as heReminders } from "./he/reminders.ts";
 import { score as heScore } from "./he/score.ts";
 import { shell as heShell } from "./he/shell.ts";
 import { stats as heStats } from "./he/stats.ts";
@@ -97,6 +107,8 @@ const fr = {
   errors: frErrors,
   // Task 2.1.
   quiz: frQuiz,
+  // The daily reminder (lib/features.ts).
+  reminders: frReminders,
   // Task 2.2.
   listDetail: frListDetail,
   library: frLibrary,
@@ -112,7 +124,12 @@ const fr = {
   wordForm: frWordForm,
   // Task 2.4.
   score: frScore,
-  flashcards: frFlashcards
+  flashcards: frFlashcards,
+  daily: frDaily,
+  plan: frPlan,
+  account: frAccount,
+  // Behind lib/features.ts.
+  coach: frCoach
 };
 
 export type Messages = typeof fr;
@@ -136,6 +153,7 @@ const he = {
   ui: heUi,
   errors: heErrors,
   quiz: heQuiz,
+  reminders: heReminders,
   listDetail: heListDetail,
   library: heLibrary,
   progress: heProgress,
@@ -148,7 +166,11 @@ const he = {
   listForm: heListForm,
   wordForm: heWordForm,
   score: heScore,
-  flashcards: heFlashcards
+  flashcards: heFlashcards,
+  daily: heDaily,
+  plan: hePlan,
+  account: heAccount,
+  coach: heCoach
 } satisfies Messages;
 
 export const MESSAGES: Readonly<Record<Locale, Messages>> = { fr, he };

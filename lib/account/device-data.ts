@@ -11,9 +11,23 @@
 // takes any key of that prefix for an existing French tester.
 
 import { DEMO_LIST_ID } from "../demo-list.ts";
-import { BACKUP_PREFIX, type KeyValueStorage } from "../local-backup.ts";
+import { BACKUP_PREFIX, listBackupKeys, type KeyValueStorage } from "../local-backup.ts";
+import {
+  changesBetween,
+  DIRTY_KEY,
+  hasLaterDates,
+  isChanged,
+  isRecord,
+  LISTS_KEY,
+  mergeSnapshots,
+  MOCK_RESULTS_KEY,
+  parse,
+  PLAN_KEY,
+  type Snapshot
+} from "./after-sign-out.ts";
 import { parseDays, trimDays, type StoredDays } from "./day-counter.ts";
 
+export { DIRTY_KEY };
 export const OWNER_KEY = "mila.account.owner";
 /** The uid signed in here; absent once signed out (the owner stays). */
 export const SESSION_KEY = "mila.account.session";
@@ -22,17 +36,22 @@ export const PERSON_KEY = "mila.account.person";
 /** A deletion under way, `{ uid, erased }`: resumed if it is cut short. */
 export const DELETION_KEY = "mila.account.deletion";
 export const DEVICE_KEY = "mila.account.device";
-export const DIRTY_KEY = "mila.account.dirty";
 export const PULL_KEY = "mila.account.pull";
 export const DAYS_KEY = "mila.account.days";
 export const PLAN_BASE_KEY = "mila.account.planBase";
+/**
+ * When the owner signed out (ms), while nobody has signed in since. Their
+ * progress as it was then is in `<PARKED_PREFIX><owner>`.
+ */
+export const LEFT_KEY = "mila.account.left";
 /** `<prefix><uid>`, or `<prefix>local`, `<prefix>local.2`… for nobody's progress. */
 export const PARKED_PREFIX = "mila.account.parked.";
 /** Present only while a change of owner is under way. */
 export const SWITCH_KEY = "mila.account.switch";
-
-const LISTS_KEY = "worddeck.v1.lists";
-const MOCK_RESULTS_KEY = "ajwords.v1.mockResults";
+/** Beside it, while the live keys are still those of before: to be erased. */
+const ERASE_KEY = "mila.account.erase";
+/** Rewritten when the live data was replaced and the owner stayed the same. */
+const TURN_KEY = "mila.account.turn";
 
 /**
  * What belongs to the student rather than to the device. NOT here, on
@@ -72,6 +91,14 @@ export const PERSONAL_PREFIXES: readonly string[] = [
 export const isPersonalKey = (key: string): boolean =>
   PERSONAL_KEYS.includes(key) ||
   PERSONAL_PREFIXES.some((prefix) => key.startsWith(prefix));
+
+/**
+ * The rotating backups are copies of the lists: set aside with them, they would
+ * take their room four times over. They are erased with the live data, or the
+ * next account's lists could be restored from them.
+ */
+const isCopiedKey = (key: string): boolean =>
+  isPersonalKey(key) && !key.startsWith(BACKUP_PREFIX);
 
 const read = (storage: KeyValueStorage, key: string): string | null => {
   try {
@@ -161,21 +188,10 @@ export const readDeviceId = (storage: KeyValueStorage, create: () => string): st
   return id;
 };
 
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
-
-const parse = (raw: string | null): unknown => {
-  try {
-    return raw === null ? null : JSON.parse(raw);
-  } catch {
-    return undefined;
-  }
-};
-
 /**
  * Is there anything here worth asking about before an account takes it? An
- * answer given, a finished series, a mock exam result, a list of the
- * student's own. Unreadable lists count: better one question too many.
+ * answer given, a finished series, a mock exam result, an exam plan, a list of
+ * the student's own. Unreadable lists count: better one question too many.
  */
 export const hasLocalProgress = (storage: KeyValueStorage): boolean => {
   const lists = parse(read(storage, LISTS_KEY));
@@ -183,7 +199,7 @@ export const hasLocalProgress = (storage: KeyValueStorage): boolean => {
     return true;
   }
   const results = parse(read(storage, MOCK_RESULTS_KEY));
-  if (isRecord(results) && Object.keys(results).length > 0) {
+  if (read(storage, PLAN_KEY) || (isRecord(results) && Object.keys(results).length > 0)) {
     return true;
   }
   return (
@@ -229,14 +245,12 @@ export const holdsCards = (
   });
 };
 
-type Snapshot = Record<string, string>;
-
 /** Throws if the storage cannot be read: an unread key must not look absent. */
 const snapshot = (storage: KeyValueStorage): Snapshot => {
   const keys: string[] = [];
   for (let index = 0; index < storage.length; index += 1) {
     const key = storage.key(index);
-    if (key !== null && isPersonalKey(key)) {
+    if (key !== null && isCopiedKey(key)) {
       keys.push(key);
     }
   }
@@ -255,14 +269,14 @@ const readSnapshot = (raw: string | null): Snapshot | null => {
   return isRecord(value)
     ? (Object.fromEntries(
         Object.entries(value).filter(
-          ([key, entry]) => typeof entry === "string" && isPersonalKey(key)
+          ([key, entry]) => typeof entry === "string" && isCopiedKey(key)
         )
       ) as Snapshot)
     : null;
 };
 
 const eraseLive = (storage: KeyValueStorage) => {
-  for (const key of Object.keys(snapshot(storage))) {
+  for (const key of [...Object.keys(snapshot(storage)), ...listBackupKeys(storage)]) {
     storage.removeItem(key);
   }
 };
@@ -270,18 +284,73 @@ const eraseLive = (storage: KeyValueStorage) => {
 const restore = (storage: KeyValueStorage, values: Snapshot): boolean =>
   Object.entries(values).every(([key, value]) => writeChecked(storage, key, value));
 
-const slotFor = (storage: KeyValueStorage, owner: string | null): string => {
-  if (owner !== null) {
-    // What is live is newer than any older copy of the same account.
-    return `${PARKED_PREFIX}${owner}`;
-  }
-  // Nobody's progress has no owner to come back for it: never overwrite one.
+const slotOf = (uid: string) => `${PARKED_PREFIX}${uid}`;
+
+/** Nobody's progress has no owner to come back for it: never overwrite one. */
+const freeLocalSlot = (storage: KeyValueStorage): string => {
   let slot = `${PARKED_PREFIX}local`;
   for (let index = 2; storage.getItem(slot) !== null; index += 1) {
     slot = `${PARKED_PREFIX}local.${index}`;
   }
   return slot;
 };
+
+// --- Signing out ------------------------------------------------------------
+
+/**
+ * Signs out. The progress stays visible, as the owner's; a copy of it is kept,
+ * so that what anybody studies next can be told apart from it. Without room for
+ * the copy, only the date is known, and `switchOwner` refuses to guess.
+ */
+export const endSession = (storage: KeyValueStorage, now: number) => {
+  const owner = readOwner(storage);
+  if (owner !== null && readSession(storage) === owner) {
+    writeChecked(storage, LEFT_KEY, String(now));
+    try {
+      // While a change of owner waits to be finished, that slot is its source.
+      if (storage.getItem(SWITCH_KEY) === null) {
+        const copy = JSON.stringify(snapshot(storage));
+        if (!writeChecked(storage, slotOf(owner), copy)) {
+          remove(storage, slotOf(owner));
+        }
+      }
+    } catch {
+      // No copy: see above.
+    }
+  }
+  writeSession(storage, null);
+};
+
+/** The owner is signed in again: what `endSession` kept is out of date. */
+export const resumeSession = (storage: KeyValueStorage, uid: string) => {
+  remove(storage, LEFT_KEY);
+  if (read(storage, SWITCH_KEY) === null) {
+    remove(storage, slotOf(uid));
+  }
+};
+
+/** Did somebody study on this phone since its owner signed out? */
+export const changedSinceSignOut = (storage: KeyValueStorage): boolean => {
+  const owner = readOwner(storage);
+  const left = Number(read(storage, LEFT_KEY));
+  if (owner === null || !left) {
+    return false;
+  }
+  try {
+    const base = readSnapshot(storage.getItem(slotOf(owner)));
+    return base
+      ? isChanged(base, snapshot(storage))
+      : hasLaterDates(snapshot(storage), left);
+  } catch {
+    return true;
+  }
+};
+
+/** Has this account progress set aside on this phone? */
+export const hasParked = (storage: KeyValueStorage, uid: string): boolean =>
+  read(storage, slotOf(uid)) !== null;
+
+// --- Changing the owner -------------------------------------------------------
 
 export type SwitchResult =
   /** `reload`: the live data changed, what the page holds in memory is stale. */
@@ -290,42 +359,134 @@ export type SwitchResult =
   | { ok: false };
 
 /**
- * Hands the device over to `to`: sets the live personal keys aside, then
- * brings back those `to` had left here. The caller reloads the page.
+ * Brings back what `to` had left here, joined with what is live. False when the
+ * storage refuses: live is as it was, the journal and the copy stay.
  */
-export const switchOwner = (storage: KeyValueStorage, to: string): SwitchResult => {
+const bringBack = (storage: KeyValueStorage, to: string): boolean => {
+  const live = snapshot(storage);
+  const parked = readSnapshot(storage.getItem(slotOf(to))) ?? {};
+  const wanted = mergeSnapshots(parked, live);
+  if (!restore(storage, wanted)) {
+    for (const key of Object.keys(wanted)) {
+      if (live[key] === undefined) {
+        remove(storage, key);
+      }
+    }
+    restore(storage, live);
+    return false;
+  }
+  // The journal goes first: with it and without the copy, the recovery would
+  // not find what it is told to bring back.
+  storage.removeItem(LEFT_KEY);
+  storage.removeItem(SWITCH_KEY);
+  storage.removeItem(slotOf(to));
+  return true;
+};
+
+/**
+ * Gives the device to `to`, and brings back what `to` had left here. The caller
+ * reloads the page. The live progress goes:
+ *   - nobody's: with `add`, to `to`; otherwise aside, as nobody's;
+ *   - another account's, untouched since: aside, for that account;
+ *   - studied on since its owner signed out: the owner keeps the copy made
+ *     then. The later part goes to `to` with `add`; otherwise everything is
+ *     also set aside as nobody's, and no account gets it.
+ * `to` may be the owner in that last case (« these answers are not mine »).
+ */
+export const switchOwner = (
+  storage: KeyValueStorage,
+  to: string,
+  { add = false }: { add?: boolean } = {}
+): SwitchResult => {
   let from: string | null;
+  let later: boolean;
   let live: Snapshot;
-  let slot: string | null = null;
+  let base: Snapshot | null = null;
+  let mine: Snapshot;
+  let localSlot: string;
+  const backups: Snapshot = {};
+  /** What the slots held before, to put back. */
+  const slots = new Map<string, string | null>();
   try {
     from = readOwner(storage);
-    if (from === to) {
+    later = changedSinceSignOut(storage);
+    if (from === to && (add || !later)) {
       return { ok: true, reload: false };
     }
+    if (storage.getItem(SWITCH_KEY) !== null) {
+      // The previous change is not finished: its copy must not be overwritten.
+      return { ok: false };
+    }
+    if (from !== null && later) {
+      base = readSnapshot(storage.getItem(slotOf(from)));
+      if (!base) {
+        return { ok: false };
+      }
+    }
     live = snapshot(storage);
-    if (Object.keys(live).length > 0 && (from !== null || hasLocalProgress(storage))) {
-      slot = slotFor(storage, from);
+    mine = readSnapshot(storage.getItem(slotOf(to))) ?? {};
+    localSlot = freeLocalSlot(storage);
+    for (const key of listBackupKeys(storage)) {
+      backups[key] = storage.getItem(key) ?? "";
     }
   } catch {
     return { ok: false };
   }
 
+  /** Where everything goes, before anything live is erased. */
+  const copies = (): [string, Snapshot][] => {
+    if (Object.keys(live).length === 0) {
+      return [];
+    }
+    if (from !== null && !later) {
+      return [[slotOf(from), live]];
+    }
+    if (add) {
+      const changes = changesBetween(base ?? {}, live);
+      const added = base ? changes : { ...live, [DIRTY_KEY]: changes[DIRTY_KEY] ?? "{}" };
+      return [[slotOf(to), mergeSnapshots(mine, added)]];
+    }
+    return from !== null || hasLocalProgress(storage) ? [[localSlot, live]] : [];
+  };
+  const writeCopies = (): boolean =>
+    copies().every(([slot, value]) => {
+      if (!slots.has(slot)) {
+        slots.set(slot, storage.getItem(slot));
+      }
+      return writeChecked(storage, slot, JSON.stringify(value));
+    });
+  const putSlotsBack = () => {
+    for (const [slot, before] of slots) {
+      if (before === null) {
+        storage.removeItem(slot);
+      } else if (storage.getItem(slot) !== before) {
+        writeChecked(storage, slot, before);
+      }
+    }
+  };
+
+  let erased = false;
   const undo = (): SwitchResult => {
     try {
-      eraseLive(storage);
-      if (!restore(storage, live)) {
-        // Keep the journal and the copy: `recoverSwitch` finishes the change
-        // at the next opening, so the copy is still found by its owner.
-        return { ok: false };
+      if (erased) {
+        eraseLive(storage);
+        // Until the end, what is live must not be taken for `to`'s: cut or
+        // refused here, `recoverSwitch` finishes the change at the next opening.
+        writeChecked(storage, ERASE_KEY, "1");
+        if (!restore(storage, live)) {
+          return { ok: false };
+        }
       }
       if (from === null) {
         storage.removeItem(OWNER_KEY);
-      } else if (!writeChecked(storage, OWNER_KEY, from)) {
+      } else if (readOwner(storage) !== from && !writeChecked(storage, OWNER_KEY, from)) {
         return { ok: false };
       }
       storage.removeItem(SWITCH_KEY);
-      if (slot) {
-        storage.removeItem(slot);
+      storage.removeItem(ERASE_KEY);
+      putSlotsBack();
+      if (erased) {
+        restore(storage, backups);
       }
     } catch {
       // Same as above.
@@ -334,40 +495,41 @@ export const switchOwner = (storage: KeyValueStorage, to: string): SwitchResult 
   };
 
   try {
-    // 1. The copy. Nothing is erased or changed until it has been read back.
-    if (slot && !writeChecked(storage, slot, JSON.stringify(live))) {
-      remove(storage, slot);
+    // 1. The copies. Nothing is erased until they have been read back.
+    if (!writeCopies()) {
+      putSlotsBack();
       return { ok: false };
     }
     // 2. The journal, then the owner: from here the other tabs see a foreign
     // owner and stop writing (lib/account/owner-guard.ts).
     if (
+      !writeChecked(storage, ERASE_KEY, "1") ||
       !writeChecked(storage, SWITCH_KEY, JSON.stringify({ to })) ||
       !writeChecked(storage, OWNER_KEY, to)
     ) {
       return undo();
     }
+    if (from === to && !writeChecked(storage, TURN_KEY, `${Number(read(storage, TURN_KEY)) + 1}`)) {
+      return undo();
+    }
     // 3. Another tab may have written between 1 and 2.
     const latest = snapshot(storage);
-    if (slot && JSON.stringify(latest) !== JSON.stringify(live)) {
+    if (JSON.stringify(latest) !== JSON.stringify(live)) {
       live = latest;
-      if (!writeChecked(storage, slot, JSON.stringify(live))) {
+      if (!writeCopies()) {
         return undo();
       }
     }
-    // 4. Out with the old, in with what the newcomer had left here.
-    const parked = readSnapshot(storage.getItem(`${PARKED_PREFIX}${to}`)) ?? {};
+    // 4. Out with the old, in with what `to` had left here.
+    erased = true;
     eraseLive(storage);
-    if (!restore(storage, parked)) {
+    storage.removeItem(ERASE_KEY);
+    if (!bringBack(storage, to)) {
       return undo();
     }
-    // The journal goes first: with it and without the copy, a recovery would
-    // erase what has just been restored.
-    storage.removeItem(SWITCH_KEY);
-    storage.removeItem(`${PARKED_PREFIX}${to}`);
     return {
       ok: true,
-      reload: Object.keys(live).length > 0 || Object.keys(parked).length > 0
+      reload: Object.keys(live).length > 0 || Object.keys(mine).length > 0
     };
   } catch {
     return undo();
@@ -378,42 +540,55 @@ export const switchOwner = (storage: KeyValueStorage, to: string): SwitchResult 
  * Finishes a change of owner cut short (the tab was killed in the middle).
  * True when the live data changed. To call before the lists are loaded, or
  * reload the page when it returns true.
+ *
+ * It cannot reload the page for ever: each `true` has removed a key of the
+ * journal for good, and a removal needs no room. When the copy does not fit,
+ * the page opens without it, and the next openings try again; what is studied
+ * meanwhile is joined with it.
  */
 export const recoverSwitch = (storage: KeyValueStorage): boolean => {
-  const raw = read(storage, SWITCH_KEY);
-  if (raw === null) {
-    return false;
-  }
+  let changed = false;
   try {
+    const raw = storage.getItem(SWITCH_KEY);
+    if (raw === null) {
+      storage.removeItem(ERASE_KEY);
+      return false;
+    }
     const journal = parse(raw);
     const to = isRecord(journal) && typeof journal.to === "string" ? journal.to : null;
     if (!to || readOwner(storage) !== to) {
       // Cut before the owner changed: nothing was erased yet.
       storage.removeItem(SWITCH_KEY);
+      storage.removeItem(ERASE_KEY);
       return false;
     }
-    const parked = readSnapshot(storage.getItem(`${PARKED_PREFIX}${to}`)) ?? {};
-    eraseLive(storage);
-    if (!restore(storage, parked)) {
-      return true;
+    if (storage.getItem(ERASE_KEY) !== null) {
+      eraseLive(storage);
+      storage.removeItem(ERASE_KEY);
+      if (storage.getItem(ERASE_KEY) !== null) {
+        return false;
+      }
+      changed = true;
     }
-    storage.removeItem(SWITCH_KEY);
-    storage.removeItem(`${PARKED_PREFIX}${to}`);
-    return true;
+    return (bringBack(storage, to) && storage.getItem(SWITCH_KEY) === null) || changed;
   } catch {
-    return false;
+    return changed;
   }
 };
+
+/** Changes whenever the live data is replaced: what a tab compares. */
+export const readTurn = (storage: KeyValueStorage): string =>
+  `${readOwner(storage) ?? ""} ${read(storage, TURN_KEY) ?? ""}`;
 
 /**
  * The account is gone (deleted here or elsewhere): the progress stays on the
  * phone, as nobody's, without anything that was meant for that account.
  */
 export const releaseOwner = (storage: KeyValueStorage, uid: string) => {
-  remove(storage, `${PARKED_PREFIX}${uid}`);
+  remove(storage, slotOf(uid));
   remove(storage, SESSION_KEY);
   if (readOwner(storage) === uid) {
-    for (const key of [DIRTY_KEY, PULL_KEY, DAYS_KEY, PLAN_BASE_KEY, PERSON_KEY, OWNER_KEY]) {
+    for (const key of [LEFT_KEY, DIRTY_KEY, PULL_KEY, DAYS_KEY, PLAN_BASE_KEY, PERSON_KEY, OWNER_KEY]) {
       remove(storage, key);
     }
   }

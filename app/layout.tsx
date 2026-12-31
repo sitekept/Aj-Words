@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { WebAnalytics } from "@/components/WebAnalytics";
 import { canEditLibrary } from "@/lib/app-mode";
+import { NEXT_ENABLED } from "@/lib/features";
 import { LOCALE_INIT_SCRIPT } from "@/lib/locale";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "@fontsource-variable/nunito";
@@ -87,9 +88,15 @@ const shouldResetLocalServiceWorker = process.env.NODE_ENV !== "production";
 // Same reason the welcome copy is gated: a curated build cannot honour
 // "crée tes listes", and this string is the page description and the share
 // card's subtitle, so it is the first promise a tester reads.
-const APP_DESCRIPTION = canEditLibrary
-  ? "Crée tes listes de vocabulaire, révise-les en cartes mémo et teste ta mémoire. Tout reste sur ton appareil."
-  : "Révise tes listes de vocabulaire en cartes mémo et teste ta mémoire. Tout reste sur ton appareil.";
+const APP_PROMISE = canEditLibrary
+  ? "Crée tes listes de vocabulaire, révise-les en cartes mémo et teste ta mémoire."
+  : "Révise tes listes de vocabulaire en cartes mémo et teste ta mémoire.";
+// Once accounts exist (lib/features.ts), only a student without one keeps everything here.
+const APP_DESCRIPTION = `${APP_PROMISE} ${
+  NEXT_ENABLED
+    ? "Sans compte, ta progression reste sur ton appareil."
+    : "Tout reste sur ton appareil."
+}`;
 
 // Where the app is served from. Needed for absolute Open Graph URLs: without a
 // metadataBase, the share card's image resolves relative to nothing and the

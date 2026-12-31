@@ -36,6 +36,11 @@ interface ListLibraryProps {
    */
   canEdit: boolean;
   /**
+   * « On révise ? » and its button. False when the session of the day is above
+   * it (components/daily/): a screen has one main action.
+   */
+  greeting?: boolean;
+  /**
    * What was chosen on the welcome screen (lib/exam-choice.ts): an exam, whose
    * lists are shown by section, or « Listes personnalisées » (lists without an
    * exam: bundled course lists and the ones created in the app), grouped by
@@ -190,6 +195,7 @@ const formatDate = (value: string, locale: Locale) =>
 
 export function ListLibrary({
   canEdit,
+  greeting = true,
   exam,
   lists,
   selectedListId,
@@ -324,7 +330,7 @@ export function ListLibrary({
         ) : null}
       </div>
 
-      {shownLists.length ? (
+      {greeting && shownLists.length ? (
         <div className="library-greeting">
           <Mascot size={64} mood={totalDue ? "neutral" : "happy"} />
           <div className="library-greeting-copy">

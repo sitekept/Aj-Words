@@ -1,0 +1,140 @@
+/* The session of the day: its card in the library and its end screen. Tokens
+   and logical properties only: dark and right to left follow on their own. */
+
+.home {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  border: 2px solid var(--accent-line);
+  border-radius: 22px;
+  background: var(--surface-warm);
+  padding: 16px;
+}
+
+.cardDone {
+  border-color: var(--mint-line);
+  background: var(--surface);
+}
+
+.copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.copy p {
+  margin: 0;
+  text-wrap: pretty;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.copy .title {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+.cardDone .title {
+  /* Room for the tick in the corner. */
+  padding-inline-end: 28px;
+}
+
+.copy .subject {
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 850;
+}
+
+.copy .quiet,
+.quiet {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.action,
+.subjects {
+  grid-column: 1 / -1;
+}
+
+.subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 10px;
+}
+
+.subjectButton {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.doneMark {
+  position: absolute;
+  inset-block-start: 18px;
+  inset-inline-end: 16px;
+  color: var(--mint-strong);
+}
+
+/* The end of a session. */
+.end {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.end p {
+  margin: 0;
+  text-wrap: balance;
+}
+
+.endHeading {
+  display: grid;
+  gap: 6px;
+}
+
+.endHeading h1 {
+  margin: 0;
+}
+
+.fact {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  border: 2px solid var(--mint-line);
+  border-radius: var(--radius-lg);
+  background: var(--mint-soft);
+  color: var(--mint-strong);
+  padding: 16px;
+  font-weight: 750;
+}
+
+.factCard {
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 850;
+  line-height: 1.4;
+}
+
+.tomorrow {
+  font-size: 1.05rem;
+  font-weight: 750;
+}
+
+.endActions {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+}

@@ -7,9 +7,12 @@ import type { KeyValueStorage } from "../local-backup.ts";
 import type { AccountClient, AccountUser } from "./client.ts";
 import { recordDayEvent, unsentDays, type DayEvent } from "./day-counter.ts";
 import {
+  changedSinceSignOut,
   claimOwner,
   createSyncState,
+  endSession,
   hasLocalProgress,
+  hasParked,
   readDeletion,
   readDeviceId,
   readOwner,
@@ -17,6 +20,7 @@ import {
   readSession,
   recoverSwitch,
   releaseOwner,
+  resumeSession,
   switchOwner,
   writeDeletion,
   writePerson,
@@ -40,7 +44,11 @@ export type AccountStatus =
   /** Signed in on this device; Firebase is loading, or offline. Answers count. */
   | "starting"
   | "signing-in"
-  /** Waiting for `answerLocalProgress`: « Ajouter la progression de ce téléphone ? » */
+  /**
+   * Waiting for `answerLocalProgress`: « Ajouter la progression de ce téléphone ? »
+   * Also when the phone has an owner, if somebody studied on it since the
+   * sign-out: only what was done since is at stake then.
+   */
   | "asking"
   | "signed-in"
   | "deleting"
@@ -57,6 +65,11 @@ export type AccountNotice =
 
 export interface AccountState {
   status: AccountStatus;
+  /**
+   * The signed-in account, offline too (« starting »); null otherwise. For what
+   * is kept per account on this device (lib/coach/store.ts); never sent anywhere.
+   */
+  uid: string | null;
   user: { firstName: string; photoUrl: string | null } | null;
   error: SignInErrorKind | null;
   notice: AccountNotice | null;
@@ -65,6 +78,7 @@ export interface AccountState {
 
 export const ACCOUNT_OFF: AccountState = {
   status: "off",
+  uid: null,
   user: null,
   error: null,
   notice: null,
@@ -173,11 +187,11 @@ export const createAccountController = (
   const signedOut = (patch: Partial<AccountState> = {}) => {
     disconnect();
     asking = null;
-    set({ status: "signed-out", user: null, error: null, notice: null, sync: "idle", ...patch });
+    set({ status: "signed-out", uid: null, user: null, error: null, notice: null, sync: "idle", ...patch });
   };
 
   const sessionEnded = () => {
-    writeSession(storage, null);
+    endSession(storage, options.now().getTime());
     signedOut({ notice: "session-ended" });
   };
 
@@ -266,11 +280,13 @@ export const createAccountController = (
       })
     };
     connection = current;
+    resumeSession(storage, user.uid);
     needsPull = true;
     retryDelay = FIRST_RETRY_MS;
     listen(client);
     set({
       status: "signed-in",
+      uid: user.uid,
       user: { firstName: user.firstName, photoUrl: user.photoUrl },
       error: null
     });
@@ -345,9 +361,9 @@ export const createAccountController = (
     }
   };
 
-  /** Sets what is here aside and gives the device to `user`. */
-  const takeOver = async (client: AccountClient, user: AccountUser) => {
-    const result = switchOwner(storage, user.uid);
+  /** Gives the device to `user`, what was studied here added or set aside. */
+  const takeOver = async (client: AccountClient, user: AccountUser, add = false) => {
+    const result = switchOwner(storage, user.uid, { add });
     if (!result.ok) {
       await refuseSignIn(client, "storage");
       return;
@@ -418,9 +434,11 @@ export const createAccountController = (
       if (!session || session !== readOwner(storage)) {
         return;
       }
-      set({
-        status: readDeletion(storage)?.uid === session ? "deletion-pending" : "starting"
-      });
+      set(
+        readDeletion(storage)?.uid === session
+          ? { status: "deletion-pending" }
+          : { status: "starting", uid: session }
+      );
       void open();
     },
 
@@ -472,14 +490,22 @@ export const createAccountController = (
         releaseOwner(storage, owner);
         guard.accept();
       }
-      if (readOwner(storage) === user.uid) {
-        connectAfresh(client, user);
-      } else if (readOwner(storage) === null && hasLocalProgress(storage)) {
+      // Answers given since the owner signed out may be anybody's, whoever
+      // signs in now: never the owner's without a word.
+      if (readOwner(storage) === null ? hasLocalProgress(storage) : changedSinceSignOut(storage)) {
         asking = { client, user };
         set({
           status: "asking",
           user: { firstName: user.firstName, photoUrl: user.photoUrl }
         });
+      } else if (
+        readOwner(storage) === user.uid ||
+        // Nothing studied yet: the exam chosen here stays, without a reload.
+        (readOwner(storage) === null &&
+          !hasParked(storage, user.uid) &&
+          claimOwner(storage, user.uid))
+      ) {
+        connectAfresh(client, user);
       } else {
         await takeOver(client, user);
       }
@@ -491,9 +517,10 @@ export const createAccountController = (
         return;
       }
       asking = null;
-      if (!add) {
-        await takeOver(question.client, question.user);
-      } else if (claimOwner(storage, question.user.uid)) {
+      const { uid } = question.user;
+      if (!add || readOwner(storage) !== null || hasParked(storage, uid)) {
+        await takeOver(question.client, question.user, add);
+      } else if (claimOwner(storage, uid)) {
         connectAfresh(question.client, question.user);
       } else {
         await refuseSignIn(question.client, "storage");
@@ -523,7 +550,7 @@ export const createAccountController = (
         ]);
         cancel();
       }
-      writeSession(storage, null);
+      endSession(storage, options.now().getTime());
       signedOut();
       if (client) {
         await quietly(client.signOut());

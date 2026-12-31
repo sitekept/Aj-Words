@@ -11,8 +11,10 @@ rules_version = '2';
 // signed in to a deleted account cannot bring its data back. Deleting stays
 // possible without a profile, for the last pass of « Supprimer mes données ».
 //
-// What the rules cannot check: the values INSIDE a map or a list (`lists`,
-// `missed`, `scores`). Only their number is bounded; a reader checks the rest.
+// A rule cannot loop over a map or a list (`lists`, `missed`, `scores`). Joined
+// into one text, their content is checked all the same: names short enough,
+// values made of digits only. Nor can a rule count the documents of a student:
+// whoever reads them sets a limit (app/tableau/connection.ts).
 
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -31,8 +33,10 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
 
+    // After the whole request: a batch that deletes the profile may not write
+    // anything else beside it.
     function hasProfile(uid) {
-      return exists(/databases/$(database)/documents/users/$(uid));
+      return existsAfter(/databases/$(database)/documents/users/$(uid));
     }
 
     // Exactly these fields: none missing, none more.
@@ -115,7 +119,14 @@ service cloud.firestore {
             && isCount(data.coach, 20000)
             && data.lists is map && data.lists.size() <= 100
             && data.missed is map && data.missed.size() <= 60
-            && data.scores is list && data.scores.size() <= 40;
+            && data.scores is list && data.scores.size() <= 40
+            // 80 letters a list, 120 a card, 5 digits a count, 3 a percent, and
+            // the commas between them.
+            && data.lists.keys().join(',').size() <= 8100
+            && data.missed.keys().join(',').size() <= 7260
+            && data.lists.values().join(',').matches('^[0-9,]{0,600}$')
+            && data.missed.values().join(',').matches('^[0-9,]{0,360}$')
+            && data.scores.join(',').matches('^[0-9,]{0,160}$');
         }
       }
 

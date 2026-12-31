@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { NEXT_ENABLED } from "@/lib/features";
 
 // The share card. Without it, the beta link pasted into WhatsApp, iMessage or
 // Slack previewed as a bare URL — no title, no image, no description.
@@ -63,7 +64,10 @@ export default function OpengraphImage() {
           Apprends tes mots avec rythme et concentration
         </div>
         <div style={{ fontSize: "32px", color: "#6b5f55", lineHeight: 1.35 }}>
-          Tes listes, tes cartes mémo, tes quiz. Tout reste sur ton appareil.
+          {/* « Tout reste sur ton appareil » is no longer true with accounts. */}
+          {NEXT_ENABLED
+            ? "Tes listes, tes cartes mémo, tes quiz. Avec ou sans compte."
+            : "Tes listes, tes cartes mémo, tes quiz. Tout reste sur ton appareil."}
         </div>
       </div>
     ),

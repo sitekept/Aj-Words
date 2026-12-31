@@ -20,8 +20,8 @@ import {
   type AccountController,
   type AccountState
 } from "@/lib/account/controller";
-import type { CountedAnswer, DayEvent } from "@/lib/account/day-counter";
-import { holdsCards } from "@/lib/account/device-data";
+import { unsentDays, type CountedAnswer, type DayEvent } from "@/lib/account/day-counter";
+import { createSyncState, holdsCards } from "@/lib/account/device-data";
 import type { DeviceDoc, ReportDoc } from "@/lib/account/model";
 import { createOwnerGuard } from "@/lib/account/owner-guard";
 import type { WordList } from "@/types/vocabulary";
@@ -59,6 +59,10 @@ export interface Account {
   signOut(): Promise<void>;
   /** After a confirmation, from the press itself. Also finishes a deletion cut short. */
   deleteAccount(): Promise<void>;
+  /** Does something recorded here still wait to be sent? Read from the storage. */
+  hasUnsent(): boolean;
+  /** Sends what waits now instead of after a quiet minute. */
+  sendNow(): void;
   /** Hides the error or the notice. */
   dismiss(): void;
   /**
@@ -269,6 +273,15 @@ export const useAccount = ({ store, locale, plan, onPlan }: UseAccountOptions): 
       answerLocalProgress: (add) => controller?.answerLocalProgress(add) ?? later(),
       signOut: () => controller?.signOut() ?? later(),
       deleteAccount: () => controller?.deleteAccount() ?? later(),
+      hasUnsent: () => {
+        if (!controller) {
+          return false;
+        }
+        const waiting = createSyncState(deviceStorage());
+        return Object.keys(waiting.dirty()).length > 0 || unsentDays(waiting.days()).length > 0;
+      },
+      // Leaving the page sends what waits, and does nothing else.
+      sendNow: () => controller?.pageChanged("hidden"),
       dismiss: () => controller?.dismiss(),
       recordAnswer: (answer) => record({ type: "answer", ...counted(answer) }),
       undoAnswer: (answer) => record({ type: "undo", ...counted(answer) }),

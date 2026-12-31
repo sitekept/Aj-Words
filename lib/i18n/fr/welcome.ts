@@ -39,6 +39,9 @@ export const welcome = {
   changeTitle: "Changer d’examen",
   intro:
     "Révise le vocabulaire et les exercices des examens du NITE, à ton rythme. Tout reste sur ton appareil.",
+  /** The same when accounts exist (lib/features.ts). */
+  introNext:
+    "Révise le vocabulaire et les exercices des examens du NITE, à ton rythme. Sans compte, ta progression reste sur ton appareil.",
   changeIntro:
     "Choisis ce que tu révises maintenant. Ta progression est conservée partout.",
   question: "Que veux-tu réviser\u00a0?",

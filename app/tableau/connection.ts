@@ -47,6 +47,8 @@ const APP_NAME = "tableau";
 // Ceilings of one opening. Every document read is billed.
 const MAX_STUDENTS = 300;
 const MAX_STUDENT_DAYS = 200;
+/** The week of one student: one document a day and per device, ten devices. */
+const MAX_WEEK_DAYS = 10 * OVERVIEW_DAYS;
 const MAX_REPORTS = 20;
 const PARALLEL = 10;
 
@@ -133,7 +135,16 @@ export const liveSource: DashboardSource = {
           lastSeenAt === "" || localDay(new Date(lastSeenAt)) >= shiftDay(from, -1)
       );
       const days = await mapLimited(recent, PARALLEL, async ({ uid }) => {
-        const week = query(collection(db, "users", uid, "days"), where("date", ">=", from));
+        // Up to tomorrow, for a device ahead of this one. The rules cannot count
+        // a student's documents nor date them: without both bounds, days made
+        // up in the future would all be read, at every opening.
+        const week = query(
+          collection(db, "users", uid, "days"),
+          where("date", ">=", from),
+          where("date", "<=", shiftDay(today, 1)),
+          orderBy("date", "desc"),
+          limit(MAX_WEEK_DAYS)
+        );
         return [uid, await daysOf(week)] as const;
       });
       return { profiles, days: new Map(days), partial: found.size === MAX_STUDENTS };
@@ -145,6 +156,7 @@ export const liveSource: DashboardSource = {
         daysOf(
           query(
             collection(db, "users", uid, "days"),
+            where("date", "<=", shiftDay(localDay(new Date()), 1)),
             orderBy("date", "desc"),
             limit(MAX_STUDENT_DAYS)
           )

@@ -61,6 +61,11 @@ export const shell = {
   /** Curated build: no creation path. */
   welcomeIntroCurated:
     "Choisis une liste, révise-la en cartes mémo et teste ta mémoire. Tout reste sur ton appareil.",
+  /** The same two when accounts exist (lib/features.ts). */
+  welcomeIntroEditableNext:
+    "Crée tes listes de vocabulaire, révise-les en cartes mémo et teste ta mémoire. Sans compte, ta progression reste sur ton appareil.",
+  welcomeIntroCuratedNext:
+    "Choisis une liste, révise-la en cartes mémo et teste ta mémoire. Sans compte, ta progression reste sur ton appareil.",
   createList: "Créer une liste",
   /** Authoring build: the number of lists, bold, then the words. */
   listsStored: (count: number) =>

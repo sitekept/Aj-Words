@@ -1,0 +1,358 @@
+import { expect, test, type Page } from "@playwright/test";
+import {
+  EXAM_CHOICE_KEY,
+  frenchCards,
+  hebrewCards,
+  quizPrompt,
+  readPrompt,
+  seedExamChoice,
+  seedLocale,
+  squash
+} from "./helpers";
+
+// The new features (lib/features.ts) as a student WITHOUT an account meets
+// them: the session of the day, the exam plan and the coach's door. A pass of
+// its own, E2E_NEXT=1 (playwright.config.ts). Signing in needs Google, so it is
+// covered by lib/account/*.test.ts with a fake client, never here.
+//
+// In Hebrew, nothing is selected by a wording: ids, classes, storage, and the
+// cards read from the bundle.
+
+const FIRST_LIST = "amirnet-mots-01-v2";
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+const daily = (page: Page) => page.locator('section[aria-labelledby="daily-title"]');
+const plan = (page: Page) => page.locator('section[aria-labelledby="plan-title"]');
+const end = (page: Page) => page.locator('section[aria-labelledby="daily-end-title"]');
+const card = (page: Page) => page.locator(".question-card");
+const feedback = (page: Page) => page.locator(".answer-feedback");
+const count = (page: Page) => page.locator(".study-count");
+const accountButton = (page: Page) => page.locator("#account-button");
+
+/** Requests to anywhere but the app itself: stopped, and kept to be told. */
+let outside: string[] = [];
+
+test.beforeEach(async ({ page }) => {
+  outside = [];
+  await page.route(
+    (url) => url.hostname !== "localhost",
+    (route) => {
+      outside.push(route.request().url());
+      return route.abort();
+    }
+  );
+});
+
+const openHome = async (page: Page, exam = "amirnet") => {
+  await seedExamChoice(page, exam);
+  await page.goto("/");
+  await expect(daily(page)).toBeVisible();
+};
+
+const startSession = async (page: Page) => {
+  await daily(page).getByRole("button").first().click();
+  await expect(card(page)).toBeVisible();
+};
+
+/** The cards of the first session of a new AMIRNET student, both languages. */
+const ANSWERS = new Map(
+  [...frenchCards(FIRST_LIST), ...hebrewCards(FIRST_LIST)].map(
+    ({ id, word, translation }) => [`${word}|${squash(translation)}`, { id, word, translation }]
+  )
+);
+
+/** Answers the question on screen, right or wrong, and leaves the verdict up. */
+const answer = async (page: Page, right = true) => {
+  const prompt = await readPrompt(page);
+  const good = [...ANSWERS.values()]
+    .filter(({ word }) => word === prompt)
+    .map(({ translation }) => squash(translation));
+  const options = page.locator(".choice-option");
+  if (await options.count()) {
+    const texts = (await options.allInnerTexts()).map(squash);
+    const index = texts.findIndex((text) => good.includes(text) === right);
+    expect(index, `no ${right ? "right" : "wrong"} option for « ${prompt} »`).toBeGreaterThan(-1);
+    await options.nth(index).click();
+  } else {
+    const locale = await page.locator("html").getAttribute("lang");
+    const text = good[locale === "he" ? good.length - 1 : 0];
+    await card(page).locator("input, textarea").first().fill(right ? text : "zzz");
+  }
+  await page.locator('button[type="submit"]').click();
+  await expect(feedback(page)).toBeVisible();
+};
+
+/** « Suivant » / « Terminer »: the one main button under a verdict. */
+const goOn = async (page: Page) => {
+  await page.locator(".question-card .button-primary").last().click();
+  await expect(feedback(page)).toHaveCount(0);
+};
+
+const playToTheEnd = async (page: Page, left: number) => {
+  for (let played = 0; played < left; played += 1) {
+    await answer(page);
+    await goOn(page);
+  }
+  await expect(end(page)).toBeVisible();
+};
+
+/** Attempts stored, by list. */
+const storedAttempts = (page: Page) =>
+  page.evaluate(() => {
+    const lists = JSON.parse(window.localStorage.getItem("worddeck.v1.lists") ?? "[]") as Array<{
+      id: string;
+      items: Array<{ attempts?: number }>;
+    }>;
+    return Object.fromEntries(
+      lists
+        .map((list) => [
+          list.id,
+          list.items.reduce((sum, item) => sum + (item.attempts ?? 0), 0)
+        ])
+        .filter(([, attempts]) => attempts)
+    );
+  });
+
+const expectNoOverflow = async (page: Page) => {
+  const extra = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth
+  );
+  expect(extra).toBeLessThanOrEqual(0);
+};
+
+const inDays = (days: number) => {
+  const date = new Date(Date.now() + days * DAY_MS);
+  const two = (value: number) => String(value).padStart(2, "0");
+  return `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`;
+};
+
+test.describe("in French", () => {
+  test("home: one main action, the sign-in in sight, nothing leaves the device", async ({
+    page
+  }) => {
+    await openHome(page);
+    await expect(daily(page).getByRole("button", { name: "Commencer" })).toBeVisible();
+    await expect(page.locator(".library-greeting")).toHaveCount(0);
+    await expect(page.locator(".button-primary:visible")).toHaveCount(1);
+    await expect(accountButton(page)).toBeInViewport();
+    await expect(accountButton(page)).toHaveText("Se connecter");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expectNoOverflow(page);
+    expect(outside).toEqual([]);
+  });
+
+  test("a whole session: recorded on the cards' own list, then the day is done", async ({
+    page
+  }) => {
+    await openHome(page);
+    await startSession(page);
+    // An exercise like any other: the logo alone, no way to sign in by mistake.
+    await expect(page.locator(".exercise-topbar")).toBeVisible();
+    await expect(accountButton(page)).toHaveCount(0);
+    await expect(count(page)).toHaveText("1 / 10");
+    await playToTheEnd(page, 10);
+
+    await expect(end(page).getByRole("heading", { level: 1 })).toHaveText(
+      "C’est fait pour aujourd’hui"
+    );
+    expect(await storedAttempts(page)).toEqual({ [FIRST_LIST]: 10 });
+    await expectNoOverflow(page);
+
+    await end(page).getByRole("button", { name: "Terminer" }).click();
+    await expect(daily(page)).toContainText("C’est fait pour aujourd’hui");
+    await page.reload();
+    await expect(daily(page)).toContainText("C’est fait pour aujourd’hui");
+
+    await daily(page).getByRole("button", { name: "Encore 10" }).click();
+    await expect(count(page)).toHaveText("1 / 10");
+    expect(outside).toEqual([]);
+  });
+
+  test("« Encore 10 » from the end screen is a new series", async ({ page }) => {
+    await openHome(page);
+    await startSession(page);
+    await playToTheEnd(page, 10);
+    await end(page).getByRole("button", { name: "Encore 10" }).click();
+    await expect(count(page)).toHaveText("1 / 10");
+    await expect(feedback(page)).toHaveCount(0);
+  });
+
+  test("a reload in the middle: the session is taken up where it was", async ({ page }) => {
+    await openHome(page);
+    await startSession(page);
+    await answer(page);
+    await goOn(page);
+    await answer(page);
+    await goOn(page);
+    const prompt = await readPrompt(page);
+
+    await page.reload();
+    await expect(daily(page)).toContainText("Encore 8 cartes");
+    await daily(page).getByRole("button", { name: "Reprendre" }).click();
+    await expect(count(page)).toHaveText("3 / 10");
+    expect(await readPrompt(page)).toBe(prompt);
+    await playToTheEnd(page, 8);
+    expect(await storedAttempts(page)).toEqual({ [FIRST_LIST]: 10 });
+  });
+
+  test("a link to a list wins over the session, which waits", async ({ page }) => {
+    await openHome(page);
+    await startSession(page);
+    await answer(page);
+    await goOn(page);
+    await page.goto("/?list=amirnet-mots-02-v2");
+    await expect(page.locator(".mode-grid")).toBeVisible();
+    await expect(card(page)).toHaveCount(0);
+    await page.locator(".brand-button").click();
+    await expect(daily(page).getByRole("button", { name: "Reprendre" })).toBeVisible();
+  });
+
+  test("a change of language keeps the answers, one still on its verdict included", async ({
+    page
+  }) => {
+    await openHome(page);
+    await startSession(page);
+    await answer(page);
+    await goOn(page);
+    await answer(page);
+    await page.locator(".study-exit").click();
+    await page.locator(".language-toggle").click();
+    await page.locator('button.language-choice[lang="he"]').click();
+    await page.getByRole("dialog").locator(".button-primary").click();
+
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await expect(daily(page)).toContainText("8");
+    expect(await storedAttempts(page)).toEqual({ [FIRST_LIST]: 2 });
+    await startSession(page);
+    await expect(count(page)).toHaveText("1 / 8");
+    await playToTheEnd(page, 8);
+    // Each card answered once, in one language or the other.
+    expect(await storedAttempts(page)).toEqual({ [FIRST_LIST]: 10 });
+  });
+
+  test("a plan is made for another exam, and its practice exam opens", async ({ page }) => {
+    await openHome(page);
+    await plan(page).getByRole("button", { name: "Créer mon plan" }).click();
+    const form = page.getByRole("dialog");
+    await form.getByLabel("Matière").selectOption("yael");
+    await form.getByLabel("Date de l’examen").fill(inDays(3));
+    await form.getByRole("button", { name: "Créer mon plan" }).click();
+    await expect(form).toHaveCount(0);
+
+    await expect(plan(page)).toContainText("Examen dans 3 jours");
+    await expect(daily(page)).toContainText("YAEL");
+    await expect(page.locator(".button-primary:visible")).toHaveCount(1);
+    await expectNoOverflow(page);
+    await page.reload();
+    await expect(plan(page)).toContainText("Examen dans 3 jours");
+
+    // The library shows AMIRNET: the exam comes from the plan all the same.
+    await plan(page).getByRole("button", { name: "Faire l’examen blanc" }).click();
+    await expect(page.getByRole("dialog")).toContainText("YAEL");
+    await page.getByRole("dialog").getByRole("button", { name: "Commencer l’examen" }).click();
+    await expect(count(page)).toHaveText("1 / 22");
+    expect(await page.evaluate((key) => window.localStorage.getItem(key), EXAM_CHOICE_KEY)).toBe(
+      "amirnet"
+    );
+  });
+
+  test("the coach without an account: the door, never a loss of the exercise", async ({
+    page
+  }) => {
+    await openHome(page, "perso");
+    // Several courses and no history: the student says which.
+    await daily(page).getByRole("button", { name: "Micro-économie" }).click();
+    await expect(card(page)).toBeVisible();
+    const why = page.getByRole("button", { name: "Pourquoi ?" });
+    // Not every wrong answer has something to explain: the first that has.
+    await expect(async () => {
+      if (await feedback(page).count()) {
+        await goOn(page);
+      }
+      await readPrompt(page);
+      await page.locator(".choice-option").last().click();
+      await page.locator('button[type="submit"]').click();
+      await expect(feedback(page)).toBeVisible();
+      await expect(why).toBeVisible({ timeout: 300 });
+    }).toPass({ timeout: 45_000 });
+
+    const prompt = await quizPrompt(page).innerText();
+    expect(outside).toEqual([]);
+    await why.click();
+    await expect(card(page)).toContainText("Connecte-toi pour avoir une explication.");
+    await card(page).getByRole("button", { name: "Se connecter" }).click();
+    const panel = page.getByRole("dialog");
+    await expect(panel.getByRole("button", { name: "Continuer avec Google" })).toBeVisible();
+    await expect(panel).toContainText("Le créateur de Mila voit ton activité de révision");
+    await panel.getByRole("button", { name: "Fermer" }).click();
+    await expect(panel).toHaveCount(0);
+    expect(await quizPrompt(page).innerText()).toBe(prompt);
+    await expect(feedback(page)).toBeVisible();
+  });
+
+  test("a wrong word shows what it means, without an account or the network", async ({ page }) => {
+    await openHome(page);
+    await startSession(page);
+    await answer(page, false);
+    // The answer is another card's: its own word stands next to it.
+    if (await page.locator(".choice-option").count()) {
+      await expect(card(page)).toContainText("Ta réponse, c'est");
+    }
+    expect(outside).toEqual([]);
+  });
+
+  test("no coach in an exam: neither blind nor against the clock", async ({ page }) => {
+    await openHome(page);
+    await page.locator(".mock-grid button").first().click();
+    await page.getByRole("dialog").locator(".button-primary").click();
+    await page.locator(".choice-option").first().click();
+    await page.locator('button[type="submit"]').click();
+    await expect(count(page)).toHaveText("2 / 18");
+    await expect(page.getByRole("button", { name: "Pourquoi ?" })).toHaveCount(0);
+    await page.locator(".study-exit").click();
+
+    await page.goto(`/?list=${FIRST_LIST}`);
+    await page.getByRole("button", { name: "Chrono examen", exact: true }).click();
+    await answer(page, false);
+    await expect(page.getByRole("button", { name: "Pourquoi ?" })).toHaveCount(0);
+    await expect(card(page)).not.toContainText("Ta réponse, c'est");
+  });
+});
+
+test.describe("in Hebrew", () => {
+  // The default storage holds the French choice (playwright.config.ts).
+  test.use({ storageState: { cookies: [], origins: [] } });
+  test.beforeEach(({ page }) => seedLocale(page, "he"));
+
+  test("a whole session, right to left", async ({ page }) => {
+    await openHome(page);
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await expect(page.locator(".button-primary:visible")).toHaveCount(1);
+    await expect(accountButton(page)).toBeInViewport();
+    await expectNoOverflow(page);
+
+    await startSession(page);
+    await expect(count(page)).toHaveText("1 / 10");
+    await playToTheEnd(page, 10);
+    await expectNoOverflow(page);
+    expect(await storedAttempts(page)).toEqual({ [FIRST_LIST]: 10 });
+
+    await end(page).locator(".button-primary").click();
+    await expect(daily(page).locator(".button-primary")).toHaveCount(0);
+    expect(outside).toEqual([]);
+  });
+
+  test("a plan offers only what this language shows", async ({ page }) => {
+    await openHome(page);
+    await plan(page).getByRole("button").first().click();
+    const form = page.getByRole("dialog");
+    await expect(form.locator('option[value="amirnet"]')).toHaveCount(1);
+    await expect(form.locator('option[value="yael"]')).toHaveCount(0);
+    await form.locator("select").first().selectOption("amirnet");
+    await form.locator('input[type="date"]').fill(inDays(3));
+    await form.locator(".button-primary").last().click();
+    await expect(form).toHaveCount(0);
+    await expect(plan(page).locator("#plan-title")).toContainText("3");
+    await expectNoOverflow(page);
+  });
+});

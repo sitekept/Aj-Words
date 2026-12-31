@@ -1,13 +1,18 @@
 // The rules of firestore.rules, against the Firestore emulator.
 //
-// NOT part of `npm test`: it needs Java. With Java 25 and the emulator (Firebase
-// downloads it the first time):
+// NOT part of `npm test`: the emulator needs Java. Start it and run in one go:
 //
 //   npx firebase-tools emulators:exec --only firestore --project demo-mila \
-//     "node --test firestore-tests/rules.test.mjs"
+//     "node --test --test-concurrency=1 firestore-tests/*.test.mjs"
+//
+// or, with an emulator already listening:
+//
+//   FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 GCLOUD_PROJECT=demo-mila \
+//     node --test firestore-tests/rules.test.mjs
 //
 // The `demo-` prefix keeps the emulator from ever reaching the real project.
 
+import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { after, before, beforeEach, test } from "node:test";
 import {
@@ -22,6 +27,7 @@ import {
   doc,
   getDoc,
   getDocs,
+  limit,
   orderBy,
   query,
   serverTimestamp,
@@ -29,7 +35,8 @@ import {
   setLogLevel,
   Timestamp,
   updateDoc,
-  where
+  where,
+  writeBatch
 } from "firebase/firestore";
 
 const NOW = "2026-12-31T10:00:00.000Z";
@@ -167,6 +174,64 @@ test("a wrong type, or a value out of bounds", async () => {
       await assertFails(setDoc(doc(anna(), path), { ...data, ...change }));
     }
   }
+});
+
+const numbered = (count, prefix, value) =>
+  Object.fromEntries(Array.from({ length: count }, (_, index) => [`${prefix}${String(index).padStart(3, "0")}`, value]));
+
+// Not here: a map inside `missed` or `scores`. It is refused as well, but an
+// emulator started on a computer set to French crashes on its own error message
+// (« Can't find bundle … locale fr ») and the client then retries for ever.
+test("a day cannot carry anything but short names and counts", async () => {
+  const at = `users/anna/days/${DAY}`;
+  for (const change of [
+    { lists: { a: "x".repeat(100_000) } }, { missed: { a: "x".repeat(100_000) } }, { scores: ["x".repeat(100_000)] },
+    { lists: numbered(100, "k".repeat(79), 1) }, { missed: numbered(60, "k".repeat(119), 1) },
+    { lists: { a: "one" } }, { scores: ["1.5"] }, { lists: { a: "1 000" } },
+    { lists: { a: -1 } }, { missed: { a: 1.5 } }, { scores: [-1] }, { lists: { a: null } }, { missed: { a: true } }
+  ]) {
+    await assertFails(setDoc(doc(anna(), at), { ...day, ...change }));
+  }
+});
+
+test("the emptiest and the fullest day the app can send are accepted", async () => {
+  const at = `users/anna/days/${DAY}`;
+  await assertSucceeds(setDoc(doc(anna(), at), { ...day, lists: {}, missed: {}, scores: [] }));
+  await assertSucceeds(setDoc(doc(anna(), at), {
+    ...day,
+    answers: 20000, correct: 0, wrong: 20000, seconds: 86400, sessions: 20000, coach: 20000,
+    lists: numbered(100, "l".repeat(77), 20000),
+    missed: numbered(60, "c".repeat(117), 20000),
+    scores: Array(40).fill(100)
+  }));
+});
+
+test("one batch cannot delete the profile and leave a document behind it", async () => {
+  for (const [path, data] of documents().slice(1)) {
+    const db = anna();
+    const batch = writeBatch(db);
+    batch.delete(doc(db, "users/anna"));
+    batch.set(doc(db, path), data);
+    await assertFails(batch.commit());
+  }
+  await assertSucceeds(getDoc(doc(anna(), "users/anna")));
+  // Everything at once, or the profile alone, still goes.
+  const db = anna();
+  const all = writeBatch(db);
+  documents().forEach(([path]) => all.delete(doc(db, path)));
+  await assertSucceeds(all.commit());
+});
+
+test("the week of one student, as /tableau asks for it", async () => {
+  const week = (db) => query(
+    collection(db, "users/anna/days"),
+    where("date", ">=", "2026-12-25"), where("date", "<=", "2027-01-01"),
+    orderBy("date", "desc"), limit(70)
+  );
+  await assertSucceeds(setDoc(doc(anna(), "users/anna/days/9999-12-31_device-0001"), { ...day, date: "9999-12-31" }));
+  const found = await assertSucceeds(getDocs(week(admin())));
+  assert.deepEqual(found.docs.map(({ id }) => id), [DAY]);
+  await assertFails(getDocs(week(ben())));
 });
 
 test("a document name that is not one", async () => {
