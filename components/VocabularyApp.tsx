@@ -24,6 +24,7 @@ import { FlashcardMode } from "@/components/FlashcardMode";
 import { InstallAppGuide } from "@/components/InstallAppGuide";
 import { LanguagePicker } from "@/components/LanguagePicker";
 import { LoadingScreen } from "@/components/LoadingScreen";
+import { LegalLink } from "@/components/LegalLink";
 import { ListDetail } from "@/components/ListDetail";
 import { ListFormModal } from "@/components/ListFormModal";
 import { ExamCorrection } from "@/components/ExamCorrection";
@@ -1288,6 +1289,7 @@ export function VocabularyApp() {
           <MessageSquare size={14} aria-hidden="true" /> {messages.shell.feedback}
         </a>
       ) : null}
+      {NEXT_ENABLED ? <LegalLink>{messages.legal.link}</LegalLink> : null}
     </footer>
   );
 

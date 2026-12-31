@@ -105,10 +105,10 @@ for (const env of [
   });
 }
 
-test("the preview of mila-ia gets the features with the simulated coach", async () => {
+test("the preview of mila-ia gets the features with the real coach", async () => {
   const build = await buildWith({ VERCEL_ENV: "preview", VERCEL_GIT_COMMIT_REF: "mila-ia" });
   assert.equal(build.env.NEXT_PUBLIC_MILA_NEXT, "1");
-  assert.equal(build.env.NEXT_PUBLIC_MILA_AI, "mock");
+  assert.equal(build.env.NEXT_PUBLIC_MILA_AI, "live");
   const csp = build.csp("/(.*)") ?? "";
   assert.match(csp, /script-src 'self' 'unsafe-inline' https:\/\/apis\.google\.com /);
   assert.match(csp, /frame-src 'self' https:\/\/ajwordsmila\.firebaseapp\.com /);
@@ -116,8 +116,9 @@ test("the preview of mila-ia gets the features with the simulated coach", async 
   assert.match(build.env.NEXT_PUBLIC_APP_CHECK_KEY, /^6L/);
   assert.match(csp, /https:\/\/content-firebaseappcheck\.googleapis\.com/);
   assert.match(csp, /img-src 'self' data: https:\/\/lh3\.googleusercontent\.com;/);
-  // Neither the live coach nor Analytics: nothing calls them here.
-  assert.doesNotMatch(csp, /vertexai|googletagmanager|google-analytics/);
+  assert.match(csp, /https:\/\/firebasevertexai\.googleapis\.com/);
+  // Not Analytics: nothing calls it here.
+  assert.doesNotMatch(csp, /googletagmanager|google-analytics/);
 });
 
 test("a local build has no App Check key: Google refuses localhost", async () => {

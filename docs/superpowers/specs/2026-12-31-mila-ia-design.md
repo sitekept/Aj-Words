@@ -19,7 +19,7 @@ But : la rétention. L'élève revient parce que Mila sait où il en est, lui pr
 | `NEXT_PUBLIC_MILA_NEXT=1` | compte, plan, séance du jour, coach visibles | éteint |
 | `NEXT_PUBLIC_MILA_AI` = `off`, `mock`, `live` | coach coupé, simulé, réel | `off` |
 
-`next.config.ts` allume `NEXT` et `AI=mock` seulement pour l'aperçu Vercel de la branche `mila-ia` (`VERCEL_ENV=preview` et `VERCEL_GIT_COMMIT_REF=mila-ia`). La production exige une variable posée à la main. `/tableau` répond « introuvable » si `NEXT` est éteint, et `sw.js` laisse passer `/tableau`. Les phrases « Tout reste sur ton appareil » ont une variante quand `NEXT` est allumé. Les origines Google n'entrent dans les règles de sécurité (CSP) que si `NEXT` est allumé.
+`next.config.ts` allume `NEXT` et `AI=live` seulement pour l'aperçu Vercel de la branche `mila-ia` (`VERCEL_ENV=preview` et `VERCEL_GIT_COMMIT_REF=mila-ia`). La production exige une variable posée à la main. `/tableau` répond « introuvable » si `NEXT` est éteint, et `sw.js` laisse passer `/tableau`. Les phrases « Tout reste sur ton appareil » ont une variante quand `NEXT` est allumé. Les origines Google n'entrent dans les règles de sécurité (CSP) que si `NEXT` est allumé.
 
 ## 3. Fusion des progressions (`lib/progress-merge.ts`, pur)
 
@@ -102,7 +102,7 @@ Pas de bouton après « Je ne sais pas », une simple faute de frappe, une répo
 - La carte et sa note font autorité, même si une autre convention existe.
 - « Signaler » sous chaque explication : enregistre la carte et l'explication dans le compte de l'élève, pour le responsable.
 - 15 appels réels par jour et par élève. Une explication reçue est gardée sur l'appareil.
-- Avant le premier appel : « Ta question et ta réponse sont envoyées à Google, sans ton nom. », un bouton d'accord et la confirmation d'avoir 18 ans ou plus.
+- Avant le premier appel : « Ta question et ta réponse sont envoyées à Google, sans ton nom. », ce que Google peut en faire, un bouton d'accord et la confirmation d'avoir 18 ans ou plus et de ne pas être en Europe (règles de Google pour la version gratuite). Le détail est sur la page `/conditions` (`lib/i18n/*/legal.ts`), à garder vraie.
 - App Check est imposé par Google pour l'IA depuis le 2 novembre 2026 : sans clé reCAPTCHA, `live` ne peut pas répondre. `mock` affiche « Réponse simulée ».
 - Pas de question écrite par l'IA. Des explications rédigées et relues d'avance pour les 730 cartes à pièges seraient meilleures que l'IA en direct : proposé, pas construit.
 

@@ -14,6 +14,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { MessageCircleQuestion } from "lucide-react";
 import { Isolate } from "@/components/Isolate";
+import { LegalLink } from "@/components/LegalLink";
 import { RichText } from "@/components/RichText";
 import { TaggedText } from "@/components/TaggedText";
 import { Button, Modal } from "@/components/ui";
@@ -349,6 +350,13 @@ export function CoachWhy({
         }
       >
         <p className={styles.lead}>{texts.consent.lead}</p>
+        <p className={styles.lead}>
+          {texts.consent.reuse}{" "}
+          <TaggedText
+            text={messages.legal.more}
+            tags={{ 1: (label) => <LegalLink>{label}</LegalLink> }}
+          />
+        </p>
         {(["google", "adult"] as const).map((box) => (
           <label key={box} className={styles.box}>
             <input

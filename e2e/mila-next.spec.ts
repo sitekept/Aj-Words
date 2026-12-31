@@ -334,6 +334,18 @@ test.describe("in French", () => {
     await expect(feedback(page)).toBeVisible();
   });
 
+  test("the terms: linked from the home and from the sign-in, in this language", async ({ page }) => {
+    await openHome(page);
+    await expect(page.locator('.app-footer a[href="/conditions"]').first()).toBeAttached();
+    await accountButton(page).click();
+    await expect(page.getByRole("dialog").locator('a[href="/conditions"]')).toBeVisible();
+    await page.goto("/conditions");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Conditions et confidentialité");
+    await expect(page.getByRole("heading", { level: 2 })).toHaveCount(6);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect(outside).toEqual([]);
+  });
+
   test("a wrong word shows what it means, without an account or the network", async ({ page }) => {
     await openHome(page);
     await startSession(page);

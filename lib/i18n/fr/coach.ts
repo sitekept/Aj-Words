@@ -26,8 +26,10 @@ export const coach = {
   consent: {
     title: "Demander une explication à l'IA\u00a0?",
     lead: "La carte et ta réponse sont envoyées à Google, sans ton nom.",
+    reuse: "Google peut s'en servir pour améliorer ses produits, et des personnes peuvent les lire.",
     google: "J'accepte cet envoi.",
-    adult: "J'ai 18 ans ou plus.",
+    /** Google's terms: 18 or older, and outside the EEA, Switzerland and the UK. */
+    adult: "J'ai 18 ans ou plus et je n'utilise pas Mila depuis l'Europe.",
     confirm: "Continuer",
     cancel: "Annuler"
   },

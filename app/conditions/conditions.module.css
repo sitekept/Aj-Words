@@ -1,0 +1,44 @@
+.page {
+  max-width: 42rem;
+  margin-inline: auto;
+  padding: calc(20px + env(safe-area-inset-top)) 20px calc(48px + env(safe-area-inset-bottom));
+  line-height: 1.6;
+}
+
+.page h1 {
+  margin: 20px 0 4px;
+  font-size: 1.7rem;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.page h2 {
+  margin: 32px 0 8px;
+  font-size: 1.15rem;
+}
+
+.page p {
+  margin: 0 0 12px;
+}
+
+.page a {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.page .updated {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.back :global(.brand-logo) {
+  width: 36px;
+  height: 36px;
+}

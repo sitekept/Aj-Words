@@ -34,6 +34,7 @@ import { flashcards as frFlashcards } from "./fr/flashcards.ts";
 import { history as frHistory } from "./fr/history.ts";
 import { installGuide as frInstallGuide } from "./fr/install-guide.ts";
 import { language as frLanguage } from "./fr/language.ts";
+import { legal as frLegal } from "./fr/legal.ts";
 import { library as frLibrary } from "./fr/library.ts";
 import { listDetail as frListDetail } from "./fr/list-detail.ts";
 import { listForm as frListForm } from "./fr/list-form.ts";
@@ -67,6 +68,7 @@ import { flashcards as heFlashcards } from "./he/flashcards.ts";
 import { history as heHistory } from "./he/history.ts";
 import { installGuide as heInstallGuide } from "./he/install-guide.ts";
 import { language as heLanguage } from "./he/language.ts";
+import { legal as heLegal } from "./he/legal.ts";
 import { library as heLibrary } from "./he/library.ts";
 import { listDetail as heListDetail } from "./he/list-detail.ts";
 import { listForm as heListForm } from "./he/list-form.ts";
@@ -94,6 +96,7 @@ const fr = {
   examPicker: frExamPicker,
   language: frLanguage,
   notFound: frNotFound,
+  legal: frLegal,
   // Shared modules (task 2.0).
   exams: frExams,
   figures: frFigures,
@@ -142,6 +145,7 @@ const he = {
   examPicker: heExamPicker,
   language: heLanguage,
   notFound: heNotFound,
+  legal: heLegal,
   exams: heExams,
   figures: heFigures,
   timer: heTimer,

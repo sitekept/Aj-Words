@@ -39,13 +39,13 @@ const supabaseOrigin = originOf(process.env.NEXT_PUBLIC_SUPABASE_URL);
 const usageOrigin = originOf(process.env.NEXT_PUBLIC_USAGE_URL);
 
 // The switches of lib/features.ts. The preview of the `mila-ia` branch gets the
-// new features with the simulated coach; everywhere else, production included,
+// new features with the real coach; everywhere else, production included,
 // they need a variable set by hand. An explicit value always wins ("0" turns
 // the preview off too).
 const isFeaturePreview =
   process.env.VERCEL_ENV === "preview" && process.env.VERCEL_GIT_COMMIT_REF === "mila-ia";
 const nextFlag = process.env.NEXT_PUBLIC_MILA_NEXT || (isFeaturePreview ? "1" : "");
-const aiFlag = process.env.NEXT_PUBLIC_MILA_AI || (isFeaturePreview ? "mock" : "");
+const aiFlag = process.env.NEXT_PUBLIC_MILA_AI || (isFeaturePreview ? "live" : "");
 const nextEnabled = isNextEnabled(nextFlag);
 const appCheckKey =
   process.env.NEXT_PUBLIC_APP_CHECK_KEY ||

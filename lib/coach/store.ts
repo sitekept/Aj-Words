@@ -20,7 +20,7 @@ export const COACH_STORAGE_KEYS = [COACH_CONSENT_KEY, COACH_DAY_KEY, COACH_CACHE
 export const COACH_DAILY_LIMIT = 15;
 export const COACH_CACHE_LIMIT = 80;
 /** Bumped when the agreement's text changes: everyone is asked again. */
-export const COACH_CONSENT_VERSION = 1;
+export const COACH_CONSENT_VERSION = 2;
 const MAX_OWNERS = 5;
 
 export interface CoachExplanation {
@@ -77,7 +77,7 @@ export const hasCoachConsent = (store: CoachStore | null, owner: string): boolea
 
 /**
  * Saves the agreement, only when both boxes are ticked: sending to Google, and
- * being 18 or older. False: not saved, so nothing may be sent.
+ * being 18 or older and outside Europe (Google's terms). False: not saved, so nothing may be sent.
  */
 export const giveCoachConsent = (
   store: CoachStore | null,
