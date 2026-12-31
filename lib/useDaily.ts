@@ -8,7 +8,7 @@
 // With NEXT_ENABLED off, the hook is inert: no listener, no timer, no storage
 // key read or written, `view` is null.
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   buildDailySession,
   dailyId,
@@ -26,6 +26,8 @@ import {
   dailyEnd,
   dailySubject,
   dailyView,
+  isAnswered,
+  livePlan,
   newCardsToday,
   previewDays,
   settleDaily,
@@ -37,7 +39,6 @@ import {
 import type { LibraryChoice } from "@/lib/exam-choice";
 import {
   addDays,
-  buildPlan,
   localDay,
   parsePlan,
   readPlan,
@@ -83,6 +84,11 @@ export interface UseDailyOptions {
 }
 
 export interface DailyRun {
+  /**
+   * The key of the quiz: changes with the session, and when another tab took it
+   * further, so that the quiz starts again from what is saved.
+   */
+  key: string;
   /** The virtual list to play, with the cards as they are now. */
   session: DailySession;
   /** The quiz to resume, null for a fresh start. */
@@ -120,7 +126,10 @@ export interface Daily {
   /** For `useAccount({ plan, onPlan })`. */
   planText: string | undefined;
   adoptPlan(text: string): void;
-  /** The list a card of today's session belongs to. */
+  /**
+   * The list on which to record an answer of the session; undefined when the
+   * card was already answered in it, in another tab: it counts once.
+   */
   sourceListId(cardId: string): string | undefined;
 }
 
@@ -143,8 +152,15 @@ interface ActiveRun {
   /** The session, with the only cards still to answer when it is taken up again. */
   state: DailyState;
   saved: QuizSessionState | null;
-  finished: boolean;
+  /** Bumped when the quiz is read again from storage. */
+  turn: number;
+  /** The whole session once finished, whatever another tab does next. */
+  ended: DailyState | null;
 }
+
+/** When the saved quiz of a session was last written, by any tab. */
+const quizStamp = (state: DailyState): string | null =>
+  readQuizSession(dailyId(state), DAILY_MODE)?.updatedAt ?? null;
 
 /** The day on this device's clock; `active` false: no timer, no listener. */
 const useToday = (active: boolean): LocalDay => {
@@ -193,6 +209,8 @@ export const useDaily = ({
   const [stored, setStored] = useState<Stored>({ loaded: false, settings: null, daily: null });
   const [run, setRun] = useState<ActiveRun | null>(null);
   const { loaded, settings, daily } = stored;
+  // The storage refused the last write: this visit knows better than it does.
+  const unsaved = useRef(false);
 
   useEffect(() => {
     if (!active) {
@@ -200,11 +218,19 @@ export const useDaily = ({
     }
     const load = () => {
       const storage = deviceStorage();
-      setStored({
+      const next: Stored = {
         loaded: true,
         settings: storage && readPlan(storage),
         daily: storage && readDaily(storage)
-      });
+      };
+      setStored((current) =>
+        JSON.stringify(current) === JSON.stringify(next) ? current : next
+      );
+    };
+    const reload = () => {
+      if (!unsaved.current) {
+        load();
+      }
     };
     load();
     // Another tab made a plan or played the session. A null key: all was cleared.
@@ -214,16 +240,26 @@ export const useDaily = ({
       }
     };
     window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
+    // A page the phone had frozen received no such event.
+    window.addEventListener("pageshow", reload);
+    window.addEventListener("focus", reload);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("pageshow", reload);
+      window.removeEventListener("focus", reload);
+    };
   }, [active]);
 
   const keepDaily = useCallback((state: DailyState) => {
     const storage = deviceStorage();
-    if (storage) {
-      writeDaily(storage, state);
-    }
+    unsaved.current = !storage || !writeDaily(storage, state);
     setStored((current) => ({ ...current, daily: state }));
   }, []);
+
+  const latestLists = useRef(visibleLists);
+  useEffect(() => {
+    latestLists.current = visibleLists;
+  });
 
   /** Forgets the saved quiz of a session nobody will resume, its last answer recorded. */
   const dropQuiz = useCallback(
@@ -231,7 +267,7 @@ export const useDaily = ({
       const id = dailyId(state);
       for (const { listId, attempt } of readPendingAttempts()) {
         const source = listId === id ? sourceListOf(state, attempt.itemId) : undefined;
-        if (source) {
+        if (source && !isAnswered(state, latestLists.current, attempt.itemId)) {
           recordAttempt(source, attempt);
         }
       }
@@ -286,13 +322,14 @@ export const useDaily = ({
   const plan = useMemo(
     () =>
       loaded && !run && settings
-        ? buildPlan({
+        ? livePlan({
             settings,
             visibleLists,
             today,
             newToday:
               daily?.subject === settings.subject ? newCardsToday(daily, visibleLists, today) : 0,
-            mockResults
+            mockResults,
+            dayDone: daily?.day === today && daily.dayDone
           })
         : null,
     [loaded, run, settings, visibleLists, today, daily, mockResults]
@@ -313,15 +350,15 @@ export const useDaily = ({
 
   const end = useMemo(
     () =>
-      run?.finished && daily
-        ? dailyEnd(daily, {
+      run?.ended
+        ? dailyEnd(run.ended, {
             visibleLists,
-            subject: daily.subject,
-            now: startOfDay(daily.day),
+            subject: run.ended.subject,
+            now: startOfDay(run.ended.day),
             settings
           })
         : null,
-    [run, daily, visibleLists, settings]
+    [run, visibleLists, settings]
   );
 
   const play = useCallback(
@@ -338,13 +375,14 @@ export const useDaily = ({
         return false;
       }
       keepDaily(state);
-      setRun({
+      setRun((current) => ({
         state: left
           ? { ...state, cards: state.cards.filter(({ cardId }) => left.sourceListIds.has(cardId)) }
           : state,
         saved,
-        finished: false
-      });
+        turn: (current?.turn ?? 0) + 1,
+        ended: null
+      }));
       return true;
     },
     [visibleLists, messages, keepDaily]
@@ -372,18 +410,77 @@ export const useDaily = ({
   );
 
   const more = useCallback((): boolean => {
-    const current = daily && settleDaily(daily, visibleLists, false);
-    return current
-      ? play(
-          drawMore(current, {
-            visibleLists,
-            subject: subject ?? current.subject,
-            now: Date.now(),
-            settings
-          })
-        )
-      : false;
-  }, [daily, visibleLists, subject, settings, play]);
+    const current =
+      daily && settleDaily(daily, visibleLists, readQuizSession(dailyId(daily), DAILY_MODE) !== null);
+    if (!current) {
+      return false;
+    }
+    // Another tab already asked for ten more: the same ones.
+    if (current.day === today && !current.finished) {
+      return play(current);
+    }
+    return play(
+      drawMore(current, {
+        visibleLists,
+        subject: subject ?? current.subject,
+        now: Date.now(),
+        settings
+      })
+    );
+  }, [daily, today, visibleLists, subject, settings, play]);
+
+  // The same session in two tabs. One is played at a time: the tab left behind
+  // steps out when the other finished it (or drew another), and takes up the
+  // quiz where the other left it when the student comes back to it. The saved
+  // quiz holds a checked answer too, so nothing is lost on the way.
+  const running = run && !run.ended ? run.state : null;
+  useEffect(() => {
+    if (
+      running &&
+      daily &&
+      (dailyId(daily) !== dailyId(running) || daily.finished)
+    ) {
+      setRun(null);
+    }
+  }, [running, daily]);
+
+  const latestPlay = useRef(play);
+  useEffect(() => {
+    latestPlay.current = play;
+  });
+  useEffect(() => {
+    if (!running) {
+      return;
+    }
+    // Written by this tab until it is left; by another one after that.
+    let stamp: string | null | undefined;
+    const onLeave = () => {
+      stamp = quizStamp(running);
+    };
+    const onReturn = () => {
+      const storage = deviceStorage();
+      const latest = storage && readDaily(storage);
+      const moved = stamp !== undefined && quizStamp(running) !== stamp;
+      stamp = undefined;
+      // Another session, or this one finished: the effect above.
+      if (moved && latest && dailyId(latest) === dailyId(running) && !latest.finished) {
+        if (!latestPlay.current(latest)) {
+          setRun(null);
+        }
+      }
+    };
+    const onVisibility = () => (document.hidden ? onLeave() : onReturn());
+    window.addEventListener("blur", onLeave);
+    window.addEventListener("focus", onReturn);
+    window.addEventListener("pageshow", onReturn);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.removeEventListener("blur", onLeave);
+      window.removeEventListener("focus", onReturn);
+      window.removeEventListener("pageshow", onReturn);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [running]);
 
   const finish = useCallback(() => {
     if (!run) {
@@ -392,10 +489,12 @@ export const useDaily = ({
     clearQuizSession(dailyId(run.state), DAILY_MODE);
     // `daily` holds all its cards, `run.state` those that were left; another
     // tab may have gone further meanwhile.
-    if (daily && dailyId(daily) === dailyId(run.state)) {
-      keepDaily(finishDaily(daily));
+    const same = daily !== null && dailyId(daily) === dailyId(run.state);
+    const ended = finishDaily(same ? daily : run.state);
+    if (same) {
+      keepDaily(ended);
     }
-    setRun({ ...run, finished: true });
+    setRun({ ...run, ended });
   }, [run, daily, keepDaily]);
 
   const leave = useCallback(() => setRun(null), []);
@@ -403,7 +502,9 @@ export const useDaily = ({
   const savePlan = useCallback((next: PlanSettings | null): boolean => {
     setStored((current) => ({ ...current, settings: next }));
     const storage = deviceStorage();
-    return storage !== null && writePlan(storage, next);
+    const saved = storage !== null && writePlan(storage, next);
+    unsaved.current = !saved;
+    return saved;
   }, []);
 
   const adoptPlan = useCallback(
@@ -413,9 +514,14 @@ export const useDaily = ({
     [savePlan]
   );
 
-  const sourceListId = useCallback((cardId: string) => sourceListOf(daily, cardId), [daily]);
+  const sourceListId = useCallback(
+    (cardId: string) =>
+      daily && !isAnswered(daily, visibleLists, cardId) ? sourceListOf(daily, cardId) : undefined,
+    [daily, visibleLists]
+  );
 
   const saved = run?.saved ?? null;
+  const runKey = run && session ? `${session.id}#${run.turn}` : "";
   return useMemo(
     () => ({
       view,
@@ -425,7 +531,7 @@ export const useDaily = ({
       ahead,
       subjects,
       subject,
-      run: session ? { session, saved } : null,
+      run: session ? { key: runKey, session, saved } : null,
       end,
       start,
       more,
@@ -446,6 +552,7 @@ export const useDaily = ({
       subject,
       session,
       saved,
+      runKey,
       end,
       start,
       more,

@@ -87,7 +87,7 @@ export function DailyEnd({ end, attempts, lists, onMore, onBack, children }: Dai
           <p className={styles.tomorrow}>
             {tomorrow === "exam"
               ? t.end.examTomorrow
-              : t.end.tomorrow(tomorrow.toReview, tomorrow.newCards, tomorrow.minutes)}
+              : (tomorrow.first ? t.end.tomorrowFirst : t.end.tomorrow)(tomorrow.toReview, tomorrow.newCards, tomorrow.minutes)}
           </p>
         ) : null}
 

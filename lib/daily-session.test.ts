@@ -257,7 +257,11 @@ test("the frozen session is found again, and is the same in both languages", () 
     hebrew.list.items.map(({ id }) => id),
     french.list.items.map(({ id }) => id)
   );
-  assert.notEqual(hebrew.list.items[0].translation, french.list.items[0].translation);
+  // Not on one card: the order is drawn, and some are the same in both.
+  assert.notDeepEqual(
+    hebrew.list.items.map(({ translation }) => translation),
+    french.list.items.map(({ translation }) => translation)
+  );
   assert.equal(french.id, dailyId(first));
   assert.equal(french.id, `daily:${TODAY}:1`);
   assert.equal(isDailyId(french.id), true);

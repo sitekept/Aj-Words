@@ -1,8 +1,7 @@
 import { CalendarDays, ChevronDown, Pencil, Timer } from "lucide-react";
 import { Button, cx } from "@/components/ui";
-import type { PreviewDay } from "@/lib/daily-view";
-import { startOfDay, type LocalDay, type PlanSettings, type StudyPlan } from "@/lib/exam-plan";
-import { uiLocale } from "@/lib/formatting";
+import { formatDay, type PreviewDay } from "@/lib/daily-view";
+import type { LocalDay, PlanSettings, StudyPlan } from "@/lib/exam-plan";
 import { useLocale, useMessages } from "@/lib/i18n/context";
 import type { Messages } from "@/lib/i18n";
 import type { Locale } from "@/lib/locale";
@@ -29,9 +28,6 @@ interface PlanCardProps {
 }
 
 const TITLE_ID = "plan-title";
-
-const formatDay = (day: LocalDay, locale: Locale, options: Intl.DateTimeFormatOptions) =>
-  new Intl.DateTimeFormat(uiLocale(locale), options).format(startOfDay(day));
 
 const planTitle = (
   plan: StudyPlan,

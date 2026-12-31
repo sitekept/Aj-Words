@@ -19,7 +19,8 @@ import {
   localDay,
   startOfDay,
   type LocalDay,
-  type PlanSettings
+  type PlanSettings,
+  type StudyPlan
 } from "./exam-plan.ts";
 import { isExamId } from "./exams.ts";
 import { MESSAGES, type Messages } from "./i18n/index.ts";
@@ -38,6 +39,8 @@ export const DAILY_CARDS = 10;
 /** How a session is shared out; an empty place goes to the next kind. */
 const MIX = { blocked: 3, review: 4, new: 3 };
 const PLAN_MIX = { blocked: 2, review: 3, new: 5 };
+/** A second series shorter than this is not worth starting. */
+const MIN_SERIES = 5;
 
 /**
  * About 30 s a card, its second try and the reading of the explanation
@@ -137,6 +140,33 @@ const byWeakness = ({ item: a }: SubjectCard, { item: b }: SubjectCard): number 
 
 const dueTime = (item: VocabularyItem) => Date.parse(item.dueAt) || 0;
 
+// ------------------------------------------------------------ today's plan
+
+export type PlanInput = Parameters<typeof buildPlan>[0];
+
+/**
+ * The plan as it stands today: the one place that says how many new cards the
+ * day holds, for its card, the series drawn and their count.
+ *
+ * On the first day there is nothing to review: the plan's few new cards would
+ * make a series of three. They are rounded up to whole series, which always
+ * fits in the minutes chosen (ten new cards take five). « First day »: every
+ * card seen so far was met today, so it holds halfway through a series too.
+ */
+export const todayPlan = (input: PlanInput): StudyPlan | null => {
+  const plan = buildPlan(input);
+  const { newToday = 0 } = input;
+  if (plan?.phase !== "running" || !plan.perDay || plan.total - plan.unseen > newToday) {
+    return plan;
+  }
+  const share = Math.ceil(plan.perDay / DAILY_CARDS) * DAILY_CARDS - newToday;
+  const [today, ...rest] = plan.days;
+  return {
+    ...plan,
+    days: [{ ...today, newCards: Math.max(0, Math.min(plan.unseen, share)) }, ...rest]
+  };
+};
+
 // ------------------------------------------------------------------ the draw
 
 const toCards = (kind: DailyKind, chosen: readonly SubjectCard[]): DailyCard[] =>
@@ -152,7 +182,7 @@ const pickCards = (
   const today = localDay(now);
   const settings = input.settings?.subject === input.subject ? input.settings : null;
   const plan = settings
-    ? buildPlan({ settings, visibleLists, today, newToday: newBefore })
+    ? todayPlan({ settings, visibleLists, today, newToday: newBefore })
     : null;
   const pool = subjectCards(
     findSubject(visibleLists, input.subject)?.lists ?? [],
@@ -183,17 +213,21 @@ const pickCards = (
     };
   }
 
-  // First day: ten new cards, in the order of the app.
-  if (!seen.length) {
-    return { chosen: toCards("new", unseen.slice(0, DAILY_CARDS)), items };
-  }
-
   const running = plan?.phase === "running" ? plan : null;
   const resting = running?.perDay === 0;
   const extra = serial > 1;
-  // The first series keeps to the plan's share of new cards. « Encore 10 » may
-  // go past it, but never into the last days, which have none.
-  const newLimit = resting ? 0 : running && !extra ? running.days[0].newCards : Infinity;
+  // The day's series keep to the plan's share of new cards. Once it is met,
+  // « Encore 10 » is free, but never in the last days, which have none.
+  const share = running?.days[0].newCards ?? 0;
+  const newLimit = resting ? 0 : running && (share || !extra) ? share : Infinity;
+
+  // First day: new cards only, in the order of the app.
+  if (!seen.length) {
+    return {
+      chosen: toCards("new", unseen.slice(0, Math.min(DAILY_CARDS, newLimit))),
+      items
+    };
+  }
 
   // A card already asked today waits for tomorrow.
   const open = seen.filter(({ item }) => !testedOn(item, today) && !isPaused(item, today));
@@ -203,7 +237,15 @@ const pickCards = (
     .sort((a, b) => dueTime(a.item) - dueTime(b.item));
   const refresh = open.filter(({ item }) => kindOf(item) === "refresh").sort(byWeakness);
 
-  const mix = running ? PLAN_MIX : MIX;
+  // One or two new cards would be left for a series with nothing else in it:
+  // they join this one.
+  const leftOver = share - PLAN_MIX.new;
+  const others = open.length - (DAILY_CARDS - PLAN_MIX.new);
+  const joined = leftOver > 0 && leftOver <= 2 && leftOver + Math.max(0, others) < MIN_SERIES;
+  const planMix = joined
+    ? { blocked: PLAN_MIX.blocked, review: PLAN_MIX.review - leftOver, new: share }
+    : PLAN_MIX;
+  const mix = running ? planMix : MIX;
   const counts = { blocked: 0, review: 0, new: 0 };
   const available = {
     blocked: blocked.length,

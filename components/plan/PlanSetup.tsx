@@ -3,13 +3,12 @@
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
 import { ChevronDown } from "lucide-react";
 import { Button, Modal, cx } from "@/components/ui";
-import { defaultPlanSubject } from "@/lib/daily-view";
+import { defaultPlanSubject, livePlan } from "@/lib/daily-view";
 import {
   DEFAULT_PLAN_MINUTES,
   MAX_PLAN_DAYS,
   PLAN_MINUTES,
   addDays,
-  buildPlan,
   validatePlan,
   type LocalDay,
   type PlanError,
@@ -86,7 +85,7 @@ export function PlanSetup({
     );
 
   const draft = check();
-  const plan = draft.ok ? buildPlan({ settings: draft.settings, visibleLists: lists, today }) : null;
+  const plan = draft.ok ? livePlan({ settings: draft.settings, visibleLists: lists, today }) : null;
   const pace =
     plan?.phase !== "running"
       ? null

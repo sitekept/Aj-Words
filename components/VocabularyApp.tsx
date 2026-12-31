@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import dynamic from "next/dynamic";
 import {
   Home,
   Languages,
@@ -30,6 +29,8 @@ import { ListFormModal } from "@/components/ListFormModal";
 import { ExamCorrection } from "@/components/ExamCorrection";
 import { LIBRARY_HEADING_ID, ListLibrary, type MockExamCard } from "@/components/ListLibrary";
 import { QuizRunner, type QuizOutcome } from "@/components/QuizRunner";
+import { ReminderKeeper } from "@/components/reminders/ReminderKeeper";
+import { ReminderOffer } from "@/components/reminders/ReminderOffer";
 import { ScoreScreen } from "@/components/ScoreScreen";
 import { SyncDeviceModal } from "@/components/SyncDeviceModal";
 import { TaggedText } from "@/components/TaggedText";
@@ -115,14 +116,6 @@ import type {
   VocabularyItem,
   WordList
 } from "@/types/vocabulary";
-
-// The reminder's code comes with the first screen that needs it.
-const ReminderKeeper = dynamic(() =>
-  import("@/components/reminders/ReminderKeeper").then((module) => module.ReminderKeeper)
-);
-const ReminderOffer = dynamic(() =>
-  import("@/components/reminders/ReminderOffer").then((module) => module.ReminderOffer)
-);
 
 type AppView =
   | "home"
@@ -1626,7 +1619,7 @@ export function VocabularyApp() {
             {dailyRun && !daily.end ? (
               <QuizRunner
                 // « Encore 10 » is another series, not the same one resumed.
-                key={dailyRun.session.id}
+                key={dailyRun.key}
                 direction="forward"
                 initialSession={dailyRun.saved}
                 list={dailyRun.session.list}
@@ -1636,12 +1629,13 @@ export function VocabularyApp() {
                   return visibleLists.find((list) => list.id === listId);
                 }}
                 coach={coach}
-                onAttemptFinalized={(attempt) =>
-                  recordAttempt(
-                    dailyRun.session.sourceListIds.get(attempt.itemId) ?? null,
-                    attempt
-                  )
-                }
+                onAttemptFinalized={(attempt) => {
+                  // Absent when another tab already recorded this card.
+                  const listId = daily.sourceListId(attempt.itemId);
+                  if (listId) {
+                    recordAttempt(listId, attempt);
+                  }
+                }}
                 onBack={daily.leave}
                 onFinish={(attempts, outcome) => {
                   usage.endExercise("finished");

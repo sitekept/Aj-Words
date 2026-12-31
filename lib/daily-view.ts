@@ -13,23 +13,31 @@ import {
   finishDaily,
   openDaily,
   summarizeDaily,
+  todayPlan,
   type DailyForecast,
   type DailyInput,
-  type DailyState
+  type DailyState,
+  type PlanInput
 } from "./daily-session.ts";
 import { libraryChoiceOf, type LibraryChoice } from "./exam-choice.ts";
 import {
+  MIN_NEW_PER_DAY,
   addDays,
-  buildPlan,
+  daysBetween,
   localDay,
+  reserveDays,
+  startOfDay,
   type LocalDay,
+  type PlanDay,
   type PlanSettings,
   type StudyPlan
 } from "./exam-plan.ts";
+import { uiLocale } from "./formatting.ts";
 import { DEFAULT_LOCALE, type Locale } from "./locale.ts";
 import {
   chooseSubject,
   findSubject,
+  subjectCards,
   subjectsOf,
   type StudySubject,
   type SubjectId
@@ -77,6 +85,17 @@ const answeredSince = (state: DailyState, lists: readonly WordList[]): Set<strin
     )
   );
 };
+
+/**
+ * Was this card of the session answered since it was drawn? Two tabs may hold
+ * the same session: whoever records an answer asks this first, so that a card
+ * counts once.
+ */
+export const isAnswered = (
+  state: DailyState,
+  lists: readonly WordList[],
+  cardId: string
+): boolean => answeredSince(state, lists).has(cardId);
 
 /** New cards already met today: they come off the plan's share of the day. */
 export const newCardsToday = (
@@ -148,7 +167,7 @@ export const seriesLeft = (state: DailyState | null, input: DailyInput): number 
   for (;;) {
     if (count > 0 || dayDone) {
       const plan = settings
-        ? buildPlan({
+        ? todayPlan({
             settings,
             visibleLists: lists,
             today,
@@ -255,6 +274,62 @@ export const dailyView = (view: DailyViewInput): DailyView | null => {
 
 // ------------------------------------------------------------ the days ahead
 
+/** The new cards `buildPlan` will give on a later morning, `left` never seen. */
+const morningShare = (settings: PlanSettings, date: LocalDay, day: LocalDay, left: number) => {
+  const daysLeft = daysBetween(day, date);
+  const horizon = Math.max(daysLeft, settings.since ? daysBetween(settings.since, date) : 0);
+  const newDays = daysLeft - reserveDays(horizon);
+  return newDays > 0
+    ? Math.min(settings.minutes, Math.max(MIN_NEW_PER_DAY, Math.ceil(left / newDays)))
+    : 0;
+};
+
+/**
+ * The plan's card. Each day ahead is worked out as it will be that morning,
+ * once the days before it are met: the preview, the end screen and tomorrow's
+ * session give the same number. `dayDone`: the student may stop there, so what
+ * today still held moves to the days ahead.
+ */
+export const livePlan = (input: PlanInput & { dayDone?: boolean }): StudyPlan | null => {
+  const { settings, visibleLists } = input;
+  const { date } = settings;
+  const plan = todayPlan(input);
+  const lists = findSubject(visibleLists, settings.subject)?.lists;
+  if (plan?.phase !== "running" || !date || !lists) {
+    return plan;
+  }
+  const unseen = subjectCards(lists, settings.excluded).filter(({ item }) => !item.attempts);
+  let met = 0;
+  const days = plan.days.map((day, offset): PlanDay => {
+    const count = offset
+      ? morningShare(settings, date, day.date, unseen.length - met)
+      : input.dayDone
+        ? 0
+        : day.newCards;
+    const chosen = unseen.slice(met, met + count);
+    met += chosen.length;
+    return {
+      ...day,
+      newCards: chosen.length,
+      listIds: [...new Set(chosen.map(({ list }) => list.id))]
+    };
+  });
+  return { ...plan, days, planned: met, reduced: met < unseen.length };
+};
+
+/** A day as the interface writes it; « 1er », not « 1 », in French. */
+export const formatDay = (
+  day: LocalDay,
+  locale: Locale,
+  options: Intl.DateTimeFormatOptions
+): string =>
+  new Intl.DateTimeFormat(uiLocale(locale), options)
+    .formatToParts(startOfDay(day))
+    .map(({ type, value }) =>
+      type === "day" && value === "1" && locale === "fr" ? "1er" : value
+    )
+    .join("");
+
 /** Days shown one by one before only the marked ones are. */
 export const PREVIEW_DAYS = 5;
 
@@ -291,8 +366,12 @@ export type DailyFact =
 
 export interface DailyEndData {
   fact: DailyFact;
-  /** `exam`: tomorrow is the day itself, no need to announce cards. */
-  tomorrow: DailyForecast | "exam" | null;
+  /**
+   * `exam`: tomorrow is the day itself, no need to announce cards. `first`:
+   * the plan holds more than one series tomorrow, these are the cards of the
+   * first.
+   */
+  tomorrow: (DailyForecast & { first: boolean }) | "exam" | null;
   more: number;
   planWantsMore: boolean;
 }
@@ -317,7 +396,16 @@ export const dailyEnd = (state: DailyState, input: DailyInput): DailyEndData => 
       : discovered
         ? { kind: "discovered", count: discovered }
         : { kind: "reviewed", count: answered.size },
-    tomorrow: examTomorrow ? "exam" : summary.tomorrow,
+    tomorrow: examTomorrow
+      ? "exam"
+      : summary.tomorrow && {
+          ...summary.tomorrow,
+          first:
+            seriesLeft(null, {
+              ...input,
+              now: startOfDay(addDays(localDay(input.now), 1))
+            }) > 1
+        },
     more: moreCards(state, input),
     planWantsMore: seriesLeft(state, input) > 0
   };

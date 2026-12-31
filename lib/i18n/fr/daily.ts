@@ -5,6 +5,16 @@
 
 const cardCount = (count: number) => `${count} ${count <= 1 ? "carte" : "cartes"}`;
 
+const series = (toReview: number, newCards: number, minutes: number) => {
+  const fresh = `${newCards} ${newCards <= 1 ? "nouvelle" : "nouvelles"}`;
+  const cards = !toReview
+    ? `${fresh} ${newCards <= 1 ? "carte" : "cartes"}`
+    : newCards
+      ? `${cardCount(toReview)} à reprendre et ${fresh}`
+      : `${cardCount(toReview)} à reprendre`;
+  return `${cards}, environ ${minutes} min.`;
+};
+
 export const daily = {
   title: "Ta séance du jour",
   /** Several subjects and no history: each subject is a button that starts. */
@@ -40,15 +50,11 @@ export const daily = {
     discovered: (count: number) =>
       count <= 1 ? "Tu as découvert 1 nouvelle carte." : `Tu as découvert ${count} nouvelles cartes.`,
     reviewed: (count: number) => `Tu as revu ${cardCount(count)}.`,
-    tomorrow: (toReview: number, newCards: number, minutes: number) => {
-      const fresh = `${newCards} ${newCards <= 1 ? "nouvelle" : "nouvelles"}`;
-      const cards = !toReview
-        ? `${fresh} ${newCards <= 1 ? "carte" : "cartes"}`
-        : newCards
-          ? `${cardCount(toReview)} à reprendre et ${fresh}`
-          : `${cardCount(toReview)} à reprendre`;
-      return `Demain\u00a0: ${cards}, environ ${minutes} min.`;
-    },
+    tomorrow: (toReview: number, newCards: number, minutes: number) =>
+      `Demain\u00a0: ${series(toReview, newCards, minutes)}`,
+    /** The plan holds several series tomorrow: these are the cards of the first. */
+    tomorrowFirst: (toReview: number, newCards: number, minutes: number) =>
+      `Demain, première série\u00a0: ${series(toReview, newCards, minutes)}`,
     examTomorrow: "Demain, c’est ton examen. Bonne chance\u00a0!",
     finish: "Terminer"
   }

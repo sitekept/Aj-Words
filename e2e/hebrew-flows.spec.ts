@@ -287,6 +287,9 @@ const scorePercent = async (page: Page) =>
 test("a multiple-choice quiz in Hebrew: English prompt, Hebrew options, verdicts, score and saved progress", async ({
   page
 }) => {
+  // 51 questions played one by one: more than the 30 s of a test when the
+  // whole suite runs beside it.
+  test.slow();
   const cards = hebrewCards(AMIRNET_LIST);
   const byWord = byField(cards, "word");
   await openList(page, AMIRNET_LIST);

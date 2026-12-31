@@ -689,6 +689,12 @@ export function QuizRunner({
   }, [timerMessage]);
 
   const handleNext = () => {
+    // A second press on the last « Suivant » before the end screen shows: the
+    // answer is already recorded.
+    if (finishedRef.current) {
+      return;
+    }
+
     if (deadlinePassed()) {
       timeUpRef.current();
       return;

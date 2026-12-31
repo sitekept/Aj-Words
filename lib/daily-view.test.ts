@@ -13,6 +13,9 @@ import {
   dailySubject,
   dailyView,
   defaultPlanSubject,
+  formatDay,
+  isAnswered,
+  livePlan,
   newCardsToday,
   previewDays,
   seriesLeft,
@@ -20,7 +23,7 @@ import {
   sourceListOf,
   type DailyViewInput
 } from "./daily-view.ts";
-import { addDays, buildPlan, startOfDay, type PlanSettings } from "./exam-plan.ts";
+import { addDays, startOfDay, type PlanSettings } from "./exam-plan.ts";
 import { subjectsOf } from "./study-subject.ts";
 import { applyAttemptsToItems } from "./vocabulary-storage.ts";
 import type { VocabularyItem, WordList } from "../types/vocabulary.ts";
@@ -262,7 +265,7 @@ test("series are counted down as they are played, and a day done stays done", ()
 test("the days ahead: five, the practice exams, then the exam", () => {
   const visibleLists = builtinListsFor("fr").filter((entry) => isListVisibleIn(entry, "fr"));
   const settings = plan(20, { subject: "amirnet" });
-  const days = previewDays(buildPlan({ settings, visibleLists, today: TODAY })!, settings.date);
+  const days = previewDays(livePlan({ settings, visibleLists, today: TODAY })!, settings.date);
   assert.deepEqual(
     days.map(({ date, kind }) => [date, kind]),
     [
@@ -274,7 +277,7 @@ test("the days ahead: five, the practice exams, then the exam", () => {
   );
   const eve = plan(1, { subject: "amirnet" });
   assert.deepEqual(
-    previewDays(buildPlan({ settings: eve, visibleLists, today: TODAY })!, eve.date),
+    previewDays(livePlan({ settings: eve, visibleLists, today: TODAY })!, eve.date),
     []
   );
 });
@@ -316,4 +319,175 @@ test("a new plan starts from the subject studied, else from the only one", () =>
   assert.equal(defaultPlanSubject(two, "course:physique"), "course:physique");
   assert.equal(defaultPlanSubject(two, null), null);
   assert.equal(defaultPlanSubject(two.slice(0, 1), null), "course:chimie");
+});
+
+// ---------------------------------------- one number, whoever says it (2027-01)
+
+const amirnetLists = builtinListsFor("fr").filter((entry) => isListVisibleIn(entry, "fr"));
+const newOf = (state: DailyState | null) =>
+  state?.cards.filter(({ kind }) => kind === "new").length ?? 0;
+
+/** Plays every series the card announces for the day; the new cards of each. */
+const playDay = (
+  start: WordList[],
+  settings: PlanSettings,
+  day: string,
+  isCorrect: boolean
+): { lists: WordList[]; state: DailyState | null; news: number[]; sizes: number[] } => {
+  let lists = start;
+  let state: DailyState | null = null;
+  let now = startOfDay(day) + 8 * 3_600_000;
+  const news: number[] = [];
+  const sizes: number[] = [];
+  const at = () => ({ ...input(lists, settings), subject: settings.subject, now });
+  while (seriesLeft(state, at())) {
+    state = state ? drawMore(state, at()) : openDaily(null, at());
+    news.push(newOf(state));
+    sizes.push(state!.cards.length);
+    lists = answer(lists, state!, state!.cards.length, isCorrect, now + 60_000);
+    state = finishDaily(state!);
+    now += 3_600_000;
+  }
+  return { lists, state, news, sizes };
+};
+
+test("the plan's number for today is what the day's series hold, from the first day on", () => {
+  for (const minutes of [5, 10, 20] as const) {
+    for (const inDays of [2, 6, 12, 20, 33, 60, 180]) {
+      const settings = plan(inDays, { subject: "amirnet", minutes });
+      let lists = amirnetLists;
+      for (let offset = 0; offset < Math.min(5, inDays - 1); offset += 1) {
+        const today = addDays(TODAY, offset);
+        const label = `${minutes} min, ${inDays} days, day ${offset}`;
+        const announced = livePlan({ settings, visibleLists: lists, today })!.days[0].newCards;
+        const day = playDay(lists, settings, today, offset % 2 === 0);
+        assert.equal(
+          day.news.reduce((sum, count) => sum + count, 0),
+          announced,
+          label
+        );
+        const played = day.sizes.reduce((sum, count) => sum + count, 0);
+        assert.ok(played / 2 <= minutes, `${label}: ${played} cards`);
+        assert.ok(day.sizes.every((size) => size >= 3), `${label}: ${day.sizes}`);
+        if (!offset) {
+          assert.ok(day.sizes.every((size) => size === 10), `${label}: ${day.sizes}`);
+        }
+        lists = day.lists;
+      }
+    }
+  }
+});
+
+test("first day, exam in 60 days, 5 min: ten new cards everywhere, halfway through too", () => {
+  const settings = plan(60, { subject: "amirnet", minutes: 5 });
+  const at = (lists: WordList[]) => ({ ...input(lists, settings), subject: "amirnet" as const });
+  const state = openDaily(null, at(amirnetLists))!;
+  const today = (lists: WordList[], stored: DailyState | null) =>
+    livePlan({
+      settings,
+      visibleLists: lists,
+      today: TODAY,
+      newToday: newCardsToday(stored, lists, TODAY)
+    })!.days[0].newCards;
+  assert.equal(today(amirnetLists, null), 10);
+  assert.equal(newOf(state), 10);
+  const half = answer(amirnetLists, state, 4);
+  assert.equal(today(half, state), 6);
+  assert.equal(today(answer(amirnetLists, state), finishDaily(state)), 0);
+});
+
+test("tomorrow: the sentence, the preview and the session drawn say the same", () => {
+  for (const minutes of [5, 10, 20] as const) {
+    for (const inDays of [3, 6, 12, 20, 33, 60]) {
+      const label = `${minutes} min, ${inDays} days`;
+      const settings = plan(inDays, { subject: "amirnet", minutes });
+      const at = (lists: WordList[], now = NOW) => ({
+        ...input(lists, settings),
+        subject: "amirnet" as const,
+        now
+      });
+      const first = openDaily(null, at(amirnetLists))!;
+      const lists = answer(amirnetLists, first);
+      const state = finishDaily(first);
+      const { tomorrow } = dailyEnd(state, at(lists));
+      assert.ok(tomorrow && tomorrow !== "exam", label);
+
+      const live = livePlan({
+        settings,
+        visibleLists: lists,
+        today: TODAY,
+        newToday: newCardsToday(state, lists, TODAY),
+        dayDone: true
+      })!;
+      const next = addDays(TODAY, 1);
+      const shown = previewDays(live, settings.date)[0];
+      assert.equal(shown.date, next);
+      const drawn = playDay(lists, settings, next, true);
+      assert.equal(shown.newCards, drawn.news.reduce((sum, count) => sum + count, 0), label);
+      assert.equal(tomorrow.newCards, drawn.news[0] ?? 0, label);
+      assert.equal(tomorrow.toReview + tomorrow.newCards, drawn.sizes[0], label);
+      assert.equal(tomorrow.first, drawn.news.length > 1, label);
+    }
+  }
+});
+
+test("the days ahead are the numbers each morning's plan will give", () => {
+  for (const [inDays, minutes, since] of [
+    [2, 5, 0],
+    [7, 20, 0],
+    [12, 10, -30],
+    [33, 20, 0],
+    [60, 5, 0],
+    [180, 5, undefined]
+  ] as const) {
+    const settings = plan(inDays, {
+      subject: "amirnet",
+      minutes,
+      since: since === undefined ? undefined : addDays(TODAY, since)
+    });
+    const ahead = livePlan({ settings, visibleLists: amirnetLists, today: TODAY })!;
+    const met = new Set<string>();
+    const order = subjectsOf(amirnetLists)
+      .find(({ id }) => id === "amirnet")!
+      .lists.flatMap((entry) => entry.items);
+    ahead.days.forEach((day, offset) => {
+      const visibleLists = amirnetLists.map((entry) => ({
+        ...entry,
+        items: entry.items.map((item) => (met.has(item.id) ? { ...item, attempts: 1 } : item))
+      }));
+      const morning = livePlan({ settings, visibleLists, today: day.date })!;
+      assert.equal(morning.days[0].newCards, day.newCards, `${inDays}, ${minutes}: day ${offset}`);
+      order
+        .filter((item) => !met.has(item.id))
+        .slice(0, day.newCards)
+        .forEach((item) => met.add(item.id));
+    });
+  }
+});
+
+test("without a plan, tomorrow is one session", () => {
+  const lists = [list("a", cards("a", 30))];
+  const state = openDaily(null, input(lists))!;
+  const { tomorrow } = dailyEnd(finishDaily(state), input(answer(lists, state)));
+  assert.equal(tomorrow && tomorrow !== "exam" && tomorrow.first, false);
+});
+
+test("a card answered since the draw is not recorded twice", () => {
+  const lists = [list("a", cards("r", 12, DUE))];
+  const state = openDaily(null, input(lists))!;
+  const [done, open] = state.cards.map(({ cardId }) => cardId);
+  assert.equal(isAnswered(state, lists, done), false);
+  const after = answer(lists, state, 1);
+  assert.equal(isAnswered(state, after, done), true);
+  assert.equal(isAnswered(state, after, open), false);
+  assert.equal(isAnswered(state, after, "elsewhere"), false);
+});
+
+test("the first of the month is « 1er » in French, and there only", () => {
+  const long = { day: "numeric", month: "long" } as const;
+  const short = { weekday: "short", day: "numeric", month: "short" } as const;
+  assert.equal(formatDay("2027-03-01", "fr", long), "1er mars");
+  assert.equal(formatDay("2027-03-11", "fr", long), "11 mars");
+  assert.equal(formatDay("2027-03-01", "fr", short), "lun. 1er mars");
+  assert.equal(formatDay("2027-03-01", "he", long), "1 במרץ");
 });

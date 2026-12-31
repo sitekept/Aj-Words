@@ -1,17 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
 import { Check, CloudAlert, CloudOff, LoaderCircle } from "lucide-react";
 import { AccountAvatar } from "@/components/account/AccountAvatar";
 import { ACCOUNT_BUTTON_ID } from "@/components/account/AccountButton";
+import { ReminderSetting } from "@/components/reminders/ReminderSetting";
 import { Button, Modal, cx } from "@/components/ui";
 import type { Account } from "@/lib/account/useAccount";
 import { panelStep, savingOf, type SavingState } from "@/lib/account/view";
 import { useMessages } from "@/lib/i18n/context";
 import styles from "./account.module.css";
-
-const ReminderSetting = dynamic(() =>
-  import("@/components/reminders/ReminderSetting").then((module) => module.ReminderSetting)
-);
 
 const SAVING_ICONS: Record<SavingState, typeof Check> = {
   connecting: LoaderCircle,

@@ -7,6 +7,17 @@ import type { DailyMessages } from "../fr/daily.ts";
 const cardCount = (count: number) => (count === 1 ? "כרטיסייה אחת" : `${count} כרטיסיות`);
 const minuteCount = (minutes: number) => (minutes === 1 ? "דקה אחת" : `${minutes} דקות`);
 
+const series = (toReview: number, newCards: number, minutes: number) => {
+  const cards = !toReview
+    ? newCards === 1
+      ? "כרטיסייה חדשה אחת"
+      : `${newCards} כרטיסיות חדשות`
+    : newCards
+      ? `${cardCount(toReview)} לחזרה ו-${newCards === 1 ? "1 חדשה" : `${newCards} חדשות`}`
+      : `${cardCount(toReview)} לחזרה`;
+  return `${cards}, בערך ${minuteCount(minutes)}.`;
+};
+
 export const daily = {
   title: "התרגול היומי שלכם",
   ask: "מה רוצים לתרגל היום?",
@@ -32,16 +43,10 @@ export const daily = {
     discovered: (count: number) =>
       count === 1 ? "הכרתם כרטיסייה חדשה אחת." : `הכרתם ${count} כרטיסיות חדשות.`,
     reviewed: (count: number) => `חזרתם על ${cardCount(count)}.`,
-    tomorrow: (toReview: number, newCards: number, minutes: number) => {
-      const cards = !toReview
-        ? newCards === 1
-          ? "כרטיסייה חדשה אחת"
-          : `${newCards} כרטיסיות חדשות`
-        : newCards
-          ? `${cardCount(toReview)} לחזרה ו-${newCards === 1 ? "1 חדשה" : `${newCards} חדשות`}`
-          : `${cardCount(toReview)} לחזרה`;
-      return `מחר: ${cards}, בערך ${minuteCount(minutes)}.`;
-    },
+    tomorrow: (toReview: number, newCards: number, minutes: number) =>
+      `מחר: ${series(toReview, newCards, minutes)}`,
+    tomorrowFirst: (toReview: number, newCards: number, minutes: number) =>
+      `מחר, בסבב הראשון: ${series(toReview, newCards, minutes)}`,
     examTomorrow: "המבחן שלכם מחר. בהצלחה!",
     finish: "סיום"
   }

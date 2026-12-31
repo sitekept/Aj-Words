@@ -168,6 +168,50 @@ test.describe("in French", () => {
     expect(outside).toEqual([]);
   });
 
+  test("without a network: the session ends, counted once however often it is pressed, and the plan opens", async ({
+    page,
+    context
+  }) => {
+    await openHome(page);
+    await startSession(page);
+    await context.setOffline(true);
+    for (let played = 0; played < 9; played += 1) {
+      await answer(page);
+      await goOn(page);
+    }
+    await answer(page);
+    await page
+      .locator(".question-card .button-primary")
+      .last()
+      .evaluate((button: HTMLElement) => {
+        button.click();
+        button.click();
+      });
+    await expect(end(page)).toBeVisible();
+    expect(await storedAttempts(page)).toEqual({ [FIRST_LIST]: 10 });
+    await end(page).getByRole("button", { name: "Terminer" }).click();
+    await plan(page).getByRole("button", { name: "Créer mon plan" }).click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+  });
+
+  test("the same session in two tabs: each card counts once", async ({ page, context }) => {
+    await openHome(page);
+    await startSession(page);
+    await answer(page);
+    await goOn(page);
+    const other = await context.newPage();
+    await openHome(other);
+    await startSession(other);
+    await expect(count(other)).toHaveText("2 / 10");
+    // This tab goes on without coming back to the front, then the other ends.
+    await answer(page);
+    await goOn(page);
+    await playToTheEnd(other, 9);
+    await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+    await expect(daily(page)).toContainText("C’est fait pour aujourd’hui");
+    expect(await storedAttempts(page)).toEqual({ [FIRST_LIST]: 10 });
+  });
+
   test("« Encore 10 » from the end screen is a new series", async ({ page }) => {
     await openHome(page);
     await startSession(page);

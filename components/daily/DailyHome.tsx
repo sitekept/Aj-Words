@@ -1,18 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import dynamic from "next/dynamic";
 import { DailyCard } from "@/components/daily/DailyCard";
 import { PlanCard } from "@/components/plan/PlanCard";
+import { PlanSetup } from "@/components/plan/PlanSetup";
 import type { PlanSettings } from "@/lib/exam-plan";
 import type { SubjectId } from "@/lib/study-subject";
 import type { Daily } from "@/lib/useDaily";
 import styles from "./daily.module.css";
-
-// The form is opened once in a while: it stays out of the first load.
-const PlanSetup = dynamic(() =>
-  import("@/components/plan/PlanSetup").then((module) => module.PlanSetup)
-);
 
 interface DailyHomeProps {
   daily: Daily;
