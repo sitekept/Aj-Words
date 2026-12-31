@@ -83,6 +83,7 @@ const refused: Array<[string, CoachRequest, unknown, CheckRefusal, boolean?]> = 
   ["« vous »", EVENTUALLY, reply("Votre mot veut dire « finalement » : il parle du moment, pas de la quantité approchée."), "tone"],
   ["a guess about the student", EVENTUALLY, reply("Tu pensais sans doute au mot « éventuellement », qui parle de ce qui est possible."), "tone"],
   ["masculine singular in Hebrew", DEMAND_HE, reply("התשובה שלך מדברת על כסף, ואילו השאלה מודדת כמה יחידות רוצים לקנות."), "tone"],
+  ["a masculine verb in Hebrew", DEMAND_HE, reply("שכחת שהשאלה מודדת כמה יחידות רוצים לקנות, ולא כמה כסף משלמים."), "tone"],
   ["an emoji", EVENTUALLY, reply(`${GOOD} 🙂`), "tone"],
   ["the right answer alone", EVENTUALLY, reply("La bonne réponse est « approximately » et pas « eventually »."), "repeat"],
   ["the note again", EVENTUALLY, reply("Le nombre exact est inconnu, donc il est donné de façon approximative dans cette phrase précise."), "repeat"],

@@ -26,7 +26,7 @@ export interface CoachRequest {
 export const COACH_LIMITS = { question: 600, correct: 400, answer: 300, note: 700 } as const;
 
 /** Changes with the instruction: explanations kept under an older one expire. */
-export const COACH_PROMPT_VERSION = 1;
+export const COACH_PROMPT_VERSION = 2;
 
 export type RequestRefusal = "empty" | "too-long" | "private";
 
@@ -142,14 +142,19 @@ export const coachInstruction = (typed: boolean): string =>
     "Choisis un seul verdict :",
     ...(typed
       ? [
-          "- acceptable : answer a le même sens que correct dans cette question. why = ce qui correspond. Un sens voisin, plus large ou plus étroit n'est pas le même sens."
+          "- acceptable : answer traduit aussi bien question que correct : un synonyme courant, ou la même idée dite autrement (« commencer » et « débuter »). Vérifie toujours ce cas en premier. why = ce que les deux ont en commun. Un sens seulement voisin n'est pas le même sens."
         ]
       : []),
-    "- erreur : tu peux nommer la confusion précise. why = ce que signifie answer, puis ce qui la sépare de correct.",
-    "- rien : dans tous les autres cas, au moindre doute, ou si note explique déjà pourquoi answer est fausse. why et tip sont vides.",
+    "- erreur : answer est fausse et tu peux dire en quoi. C'est le cas le plus fréquent. why = ce que answer affirme ou signifie, puis le point précis qui la rend fausse ici.",
+    "- rien : seulement si tu devrais inventer un fait ou une règle absents des données, ou si note cite answer et dit déjà pourquoi elle est fausse. Une note qui explique seulement la bonne réponse n'est pas une raison de choisir rien. why et tip sont vides.",
+    ...(typed
+      ? [
+          "Pour erreur, why doit dire ce que answer veut dire et en quoi ce sens est différent. Dire seulement que ce n'est pas le mot attendu est interdit : si tu ne vois pas de différence de sens nette, choisis acceptable ou rien."
+        ]
+      : []),
     "",
     "why : deux phrases, 35 mots au plus. tip : un repère de 12 mots au plus, tiré des données, sinon vide.",
     "Tu peux donner le sens courant d'un mot de answer. À part cela, n'ajoute aucun nombre, formule, règle, étymologie, prononciation, source ou lien absent des données.",
-    "Ne répète pas note, et ne te contente pas de redonner correct. Ne devine pas ce que l'élève pensait. Ni reproche, ni félicitations.",
-    "Écris en texte simple, dans la langue de language : fr = français, en disant « tu » ; he = hébreu, au pluriel neutre, sans voyelles. Mets entre guillemets tout mot d'une autre langue."
+    "Pars de answer, pas de correct : une phrase qui ne fait que redonner correct ou recopier note ne sert à rien. Redis avec tes mots simples le fait de note qui montre l'erreur. Ne devine pas ce que l'élève pensait. Ni reproche, ni félicitations.",
+    "Écris en texte simple, dans la langue de language : fr = français, en disant « tu » ; he = hébreu, sans voyelles et sans t'adresser à l'élève : commence par « התשובה », jamais « אתה » ni un verbe au singulier comme « כתבת ». Mets entre guillemets tout mot d'une autre langue."
   ].join("\n");
