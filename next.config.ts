@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 import packageJson from "./package.json" with { type: "json" };
+import { FIREBASE_CONFIG, REGISTERED_APP_CHECK_KEY } from "./lib/account/firebase-config.ts";
+import { isNextEnabled, parseCoachMode } from "./lib/features.ts";
 
 // A static CSP, deliberately without a nonce. Nonces require per-request
 // generation via middleware, which forces dynamic rendering — this app is
@@ -11,7 +13,8 @@ import packageJson from "./package.json" with { type: "json" };
 // exists. That is an acceptable trade here — the production bundle has no
 // eval, no dangerouslySetInnerHTML (the only inline script, the local
 // service-worker reset in app/layout.tsx, is dev-only) and loads no
-// third-party script. (Vercel Web Analytics, on the production deployment
+// third-party script, Google's aside once the features of lib/features.ts are
+// on (see `studentSources`). (Vercel Web Analytics, on the production deployment
 // only, is first-party: its script and beacons are same-origin routes under
 // /_vercel/insights/, so 'self' covers them; see `analyticsEnabled` below.)
 // ('unsafe-eval' is added in development only, for React
@@ -35,7 +38,91 @@ const originOf = (raw: string | undefined) => {
 const supabaseOrigin = originOf(process.env.NEXT_PUBLIC_SUPABASE_URL);
 const usageOrigin = originOf(process.env.NEXT_PUBLIC_USAGE_URL);
 
-const connectSrc = [...new Set(["'self'", supabaseOrigin, usageOrigin].filter(Boolean))].join(" ");
+// The switches of lib/features.ts. The preview of the `mila-ia` branch gets the
+// new features with the simulated coach; everywhere else, production included,
+// they need a variable set by hand. An explicit value always wins ("0" turns
+// the preview off too).
+const isFeaturePreview =
+  process.env.VERCEL_ENV === "preview" && process.env.VERCEL_GIT_COMMIT_REF === "mila-ia";
+const nextFlag = process.env.NEXT_PUBLIC_MILA_NEXT || (isFeaturePreview ? "1" : "");
+const aiFlag = process.env.NEXT_PUBLIC_MILA_AI || (isFeaturePreview ? "mock" : "");
+const nextEnabled = isNextEnabled(nextFlag);
+const appCheckKey =
+  process.env.NEXT_PUBLIC_APP_CHECK_KEY ||
+  (nextEnabled && (isFeaturePreview || process.env.VERCEL_ENV === "production")
+    ? REGISTERED_APP_CHECK_KEY
+    : "");
+
+// The Google origins, read in the installed SDK (node_modules/@firebase/*) and
+// opened only by the feature that calls them. Nothing here applies while the
+// new features are off: the headers are then exactly those of before.
+interface PolicySources {
+  script: string[];
+  connect: string[];
+  frame: string[];
+  img: string[];
+}
+
+// auth: the popup's helper script and its hidden iframe, then the two REST
+// APIs (sign-in, token refresh). firestore: one host, streaming included.
+const accountSources: PolicySources = {
+  script: ["https://apis.google.com"],
+  connect: [
+    "https://identitytoolkit.googleapis.com",
+    "https://securetoken.googleapis.com",
+    "https://firestore.googleapis.com"
+  ],
+  frame: [`https://${FIREBASE_CONFIG.authDomain}`],
+  img: []
+};
+
+const studentSources = (): PolicySources => {
+  const sources: PolicySources = {
+    script: [...accountSources.script],
+    connect: [
+      ...accountSources.connect,
+      // messaging (reminders): the browser's installation id, then its token.
+      "https://firebaseinstallations.googleapis.com",
+      "https://fcmregistrations.googleapis.com"
+    ],
+    frame: [...accountSources.frame],
+    // The Google profile picture.
+    img: ["https://lh3.googleusercontent.com"]
+  };
+
+  // analytics (lib/track.ts) only runs on the production domain: its config,
+  // gtag.js, then the hits (www. or region1.google-analytics.com, by region).
+  if (process.env.VERCEL_ENV === "production") {
+    sources.script.push("https://www.googletagmanager.com");
+    sources.connect.push("https://firebase.googleapis.com", "https://*.google-analytics.com");
+    sources.img.push("https://*.google-analytics.com");
+  }
+
+  if (parseCoachMode(aiFlag, nextEnabled) === "live") {
+    sources.connect.push("https://firebasevertexai.googleapis.com");
+  }
+
+  // app-check with reCAPTCHA Enterprise, started only with a site key.
+  if (appCheckKey) {
+    sources.script.push("https://www.google.com/recaptcha/", "https://www.gstatic.com/recaptcha/");
+    sources.connect.push(
+      "https://content-firebaseappcheck.googleapis.com",
+      "https://www.google.com/recaptcha/"
+    );
+    sources.frame.push("https://www.google.com/recaptcha/", "https://recaptcha.google.com/recaptcha/");
+  }
+
+  return sources;
+};
+
+// The private dashboard has its own policy: the account, plus the Google
+// Analytics Data API that no student's page may call.
+const dashboardSources: PolicySources = {
+  ...accountSources,
+  connect: [...accountSources.connect, "https://analyticsdata.googleapis.com"]
+};
+
+const NO_SOURCES: PolicySources = { script: [], connect: [], frame: [], img: [] };
 
 // `next dev` compiles modules through React Refresh, whose runtime evaluates
 // code as a string — so a CSP without 'unsafe-eval' kills hot reloading AND
@@ -52,19 +139,23 @@ const scriptSrc = [
   ...(isDev ? ["'unsafe-eval'"] : [])
 ].join(" ");
 
-const contentSecurityPolicy = [
+const contentSecurityPolicy = (extra: PolicySources) => [
   "default-src 'self'",
   "base-uri 'self'",
   "object-src 'none'",
   "frame-ancestors 'none'",
   "form-action 'self'",
-  `script-src ${scriptSrc}`,
+  `script-src ${[scriptSrc, ...extra.script].join(" ")}`,
   // React style={} props and Next's injected <style> blocks.
   "style-src 'self' 'unsafe-inline'",
   // data: for the pairing QR code (a GIF data URL in components/SyncDeviceModal).
-  "img-src 'self' data:",
+  ["img-src 'self' data:", ...extra.img].join(" "),
   "font-src 'self' data:",
-  `connect-src ${connectSrc}`,
+  `connect-src ${[
+    ...new Set(["'self'", supabaseOrigin, usageOrigin, ...extra.connect].filter(Boolean))
+  ].join(" ")}`,
+  // Without this line, frames follow default-src: this site only.
+  ...(extra.frame.length > 0 ? [`frame-src 'self' ${extra.frame.join(" ")}`] : []),
   "media-src 'self'",
   // Service-worker registration (/sw.js).
   "worker-src 'self'",
@@ -82,7 +173,7 @@ const securityHeaders = [
   },
   {
     key: "Content-Security-Policy",
-    value: contentSecurityPolicy
+    value: contentSecurityPolicy(nextEnabled ? studentSources() : NO_SOURCES)
   },
   {
     // The app needs none of these. speechSynthesis (TTS) is not gated by
@@ -124,7 +215,10 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_APP_VERSION: appVersion,
     NEXT_PUBLIC_APP_COMMIT: appCommit,
-    NEXT_PUBLIC_ANALYTICS: analyticsEnabled
+    NEXT_PUBLIC_ANALYTICS: analyticsEnabled,
+    NEXT_PUBLIC_MILA_NEXT: nextFlag,
+    NEXT_PUBLIC_MILA_AI: aiFlag,
+    NEXT_PUBLIC_APP_CHECK_KEY: appCheckKey
   },
   allowedDevOrigins: [
     "localhost",
@@ -141,6 +235,21 @@ const nextConfig: NextConfig = {
         source: "/(.*)",
         headers: securityHeaders
       },
+      // After the general rule: for the same header, the last match wins.
+      ...(nextEnabled
+        ? [
+            {
+              source: "/tableau",
+              headers: [
+                {
+                  key: "Content-Security-Policy",
+                  value: contentSecurityPolicy(dashboardSources)
+                },
+                { key: "X-Robots-Tag", value: "noindex, nofollow" }
+              ]
+            }
+          ]
+        : []),
       {
         source: "/sw.js",
         headers: [

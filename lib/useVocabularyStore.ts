@@ -2,20 +2,28 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  absorbEntries,
+  absorbProgress,
+  ACCOUNT_OWNER_KEY,
+  addHistoryEntry,
   applyFlashcardAssessmentToItems,
   applyAttemptsToItems,
+  collectProgress,
   createItem,
   createList,
+  createListsTab,
   createLocalCopy,
   createTestHistoryEntry,
   isPublicListId,
-  loadLists,
+  LISTS_STORAGE_KEY,
+  removeList,
   replaceItemInList,
-  resetItemsProgress,
+  resetListProgress,
   resolveBuiltinContent,
-  saveLists,
-  touchList
+  touchList,
+  type ListsSnapshot
 } from "@/lib/vocabulary-storage";
+import { latestDate, nextStamp, type ListProgressCards } from "@/lib/progress-merge";
 import { withoutRetiredItems } from "@/lib/builtin-catalogue";
 import { normalizeContentFields } from "@/lib/item-content";
 import { normalizeCourse } from "@/lib/courses";
@@ -106,10 +114,18 @@ const requestPersistentStorage = () => {
  * (`saveLists(lists, locale)`) can then never be in different languages, in
  * any render or any save.
  */
-interface StoreState {
-  lists: WordList[];
+interface StoreState extends ListsSnapshot {
   locale: Locale | null;
 }
+
+/** `current` with what storage holds merged in; the same object if nothing. */
+const absorb = (current: StoreState, incoming: unknown): StoreState => {
+  if (!current.locale) {
+    return current;
+  }
+  const next = absorbEntries(current, incoming, current.locale);
+  return next === current ? current : { ...current, ...next };
+};
 
 /**
  * `locale`: the app's language (lib/locale.ts), null until it is known. The
@@ -118,10 +134,19 @@ interface StoreState {
  * re-reads the bundled lists in memory (`resolveBuiltinContent`): progress and
  * test history kept, local lists untouched, no reload; the save that follows
  * diffs against the new language's baseline.
+ *
+ * Several tabs may be open: each save first merges with what another tab has
+ * stored meanwhile (`createListsTab`), and what another tab stores is taken in
+ * as it comes (`storage` event). If the device changes hands
+ * (`ACCOUNT_OWNER_KEY`), this tab writes nothing more and reloads.
  */
 export const useVocabularyStore = (locale: Locale | null) => {
-  const [state, setState] = useState<StoreState>({ lists: [], locale: null });
+  const [state, setState] = useState<StoreState>({ lists: [], deleted: [], locale: null });
   const [hydrated, setHydrated] = useState(false);
+  const [tab] = useState(() => createListsTab());
+  // Bumped when another tab wrote: a save then checks that nothing of ours is
+  // missing from storage, even when their version taught this tab nothing.
+  const [foreignWrites, setForeignWrites] = useState(0);
   const [storageError, setStorageError] = useState<string | null>(null);
   const firstPersistSkippedRef = useRef(false);
   // What the app reads: the lists without their retired cards. `state.lists`
@@ -142,9 +167,9 @@ export const useVocabularyStore = (locale: Locale | null) => {
     if (!locale || hydrated) {
       return;
     }
-    setState({ lists: loadLists(locale), locale });
+    setState({ ...tab.load(locale), locale });
     setHydrated(true);
-  }, [locale, hydrated]);
+  }, [locale, hydrated, tab]);
 
   // The language changed after hydration: re-read the bundled lists now,
   // during this render (React re-renders before committing), so no render
@@ -155,7 +180,7 @@ export const useVocabularyStore = (locale: Locale | null) => {
     setState((current) =>
       current.locale === locale || !current.locale
         ? current
-        : { lists: resolveBuiltinContent(current.lists, locale), locale }
+        : { ...current, lists: resolveBuiltinContent(current.lists, locale), locale }
     );
   }
 
@@ -171,15 +196,56 @@ export const useVocabularyStore = (locale: Locale | null) => {
       return;
     }
 
-    const result = saveLists(state.lists, state.locale);
+    const result = tab.save(state, state.locale);
 
-    if (result.ok) {
-      setStorageError(null);
-      requestPersistentStorage();
-    } else {
-      setStorageError(result.message);
+    if (result.status === "owner-changed") {
+      window.location.reload();
+      return;
     }
-  }, [hydrated, state]);
+
+    if (result.status === "failed") {
+      setStorageError(result.message);
+      return;
+    }
+
+    setStorageError(null);
+    if (result.written) {
+      requestPersistentStorage();
+    }
+    if (result.incoming) {
+      // Merged into the state of the moment, not into the one just saved: an
+      // answer may have been given in between.
+      setState((current) => absorb(current, result.incoming));
+    }
+  }, [hydrated, state, foreignWrites, tab]);
+
+  useEffect(() => {
+    if (!hydrated) {
+      return;
+    }
+
+    const onStorage = (event: StorageEvent) => {
+      // A null key is localStorage.clear().
+      if (
+        event.key !== null &&
+        event.key !== LISTS_STORAGE_KEY &&
+        event.key !== ACCOUNT_OWNER_KEY
+      ) {
+        return;
+      }
+
+      const incoming = tab.readIncoming();
+      if (incoming.status === "owner-changed") {
+        window.location.reload();
+      } else if (incoming.entries) {
+        setState((current) => absorb(current, incoming.entries));
+        setForeignWrites((count) => count + 1);
+      }
+    };
+
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, [hydrated, tab]);
 
   const addList = useCallback((input: ListInput) => {
     const nextList = createList(input);
@@ -233,9 +299,11 @@ export const useVocabularyStore = (locale: Locale | null) => {
       return { deleted: false, isPublicList: true };
     }
 
-    setLists((current) => current.filter((list) => list.id !== listId));
+    // Not a plain filter: the list leaves a mark, or another open tab that
+    // still holds it would bring it back.
+    setState((current) => ({ ...current, ...removeList(current, listId) }));
     return { deleted: true, isPublicList: false };
-  }, [setLists]);
+  }, []);
 
   const addWord = useCallback((listId: string, input: WordInput) => {
     const nextItem = createItem(input);
@@ -279,7 +347,7 @@ export const useVocabularyStore = (locale: Locale | null) => {
         example: content.example,
         altAnswers: content.altAnswers,
         tags: content.tags,
-        updatedAt: new Date().toISOString()
+        updatedAt: nextStamp(item.updatedAt)
       });
 
       if (sourceList && isPublicListId(sourceList.id)) {
@@ -394,18 +462,15 @@ export const useVocabularyStore = (locale: Locale | null) => {
    *
    * Deliberately does NOT fork a local copy of a builtin list. Progress is not
    * content — recordQuizProgress and recordFlashcardProgress don't fork either,
-   * they write a compact overlay (see lib/vocabulary-persistence.ts). Resetting
-   * simply empties that overlay and returns the builtin list to pristine.
+   * they write a compact overlay (see lib/vocabulary-persistence.ts). After
+   * a reset that overlay holds blank, freshly dated cards: the dates are what
+   * keeps another tab or device from bringing the old progress back.
    */
   const resetProgress = useCallback((listId: string) => {
     setLists((current) =>
       current.map((list) =>
         list.id === listId
-          ? touchList({
-              ...list,
-              items: resetItemsProgress(list.items),
-              testHistory: []
-            })
+          ? resetListProgress(list)
           : list
       )
     );
@@ -420,12 +485,7 @@ export const useVocabularyStore = (locale: Locale | null) => {
 
       setLists((current) =>
         current.map((list) =>
-          list.id === listId
-            ? touchList({
-                ...list,
-                testHistory: [nextEntry, ...list.testHistory].slice(0, 30)
-              })
-            : list
+          list.id === listId ? addHistoryEntry(list, nextEntry) : list
         )
       );
 
@@ -474,25 +534,74 @@ export const useVocabularyStore = (locale: Locale | null) => {
         total: uniqueIncomingLists.length
       };
 
-      setLists((current) => {
-        const currentIds = new Set(current.map((list) => list.id));
+      setState((current) => {
+        const currentById = new Map(current.lists.map((list) => [list.id, list]));
+        const deletedById = new Map(current.deleted.map((mark) => [mark.id, mark]));
+        // An import replaces the list it names, or brings back one deleted
+        // here: it must be the later of the two, or the next merge undoes it.
         const importedById = new Map(
-          uniqueIncomingLists.map((list) => [list.id, list])
+          uniqueIncomingLists.map((list) => {
+            const replaced = latestDate(
+              currentById.get(list.id)?.updatedAt,
+              deletedById.get(list.id)?.deletedAt
+            );
+            return [
+              list.id,
+              replaced ? { ...list, updatedAt: nextStamp(replaced, list.updatedAt) } : list
+            ];
+          })
         );
-        const nextExistingLists = current.map(
+        const nextExistingLists = current.lists.map(
           (list) => importedById.get(list.id) ?? list
         );
-        const nextAddedLists = uniqueIncomingLists.filter(
-          (list) => !currentIds.has(list.id)
+        const nextAddedLists = [...importedById.values()].filter(
+          (list) => !currentById.has(list.id)
         );
 
-        return [...nextAddedLists, ...nextExistingLists];
+        return {
+          ...current,
+          lists: [...nextAddedLists, ...nextExistingLists],
+          deleted: current.deleted.filter((mark) => !importedById.has(mark.id))
+        };
       });
 
       return summary;
     },
-    [lists, setLists, storageMessages]
+    [lists, storageMessages]
   );
+
+  // --- For the account sync (lib/account/) --------------------------------
+
+  // From `state.lists`, not from `lists`: retired cards have progress too, and
+  // so have the lists this language hides. A list that did not change keeps
+  // the same entry object from one render to the next.
+  const progress = useMemo<ListProgressCards[]>(
+    () => (state.locale ? collectProgress(state.lists, state.locale) : []),
+    [state.lists, state.locale]
+  );
+
+  /**
+   * Merges the progress of another device into the bundled lists, card by
+   * card, the most recent state of each winning. Unlike `importLists`, it never
+   * creates anything. Does nothing before `hydrated`.
+   */
+  const mergeProgress = useCallback((overlays: readonly ListProgressCards[]) => {
+    setState((current) => {
+      if (!current.locale) {
+        return current;
+      }
+      const next = absorbProgress(current, overlays, current.locale);
+      return next === current ? current : { ...current, ...next };
+    });
+  }, []);
+
+  /**
+   * To be called by this tab's account code right after it wrote
+   * `ACCOUNT_OWNER_KEY` itself while keeping the lists on the device (a first
+   * sign-in): otherwise the next save would take it for a change of hands, and
+   * reload the page without saving. Any other change of owner must reload.
+   */
+  const acceptOwner = useCallback(() => tab.acceptOwner(), [tab]);
 
   const listMap = useMemo(
     () => new Map(lists.map((list) => [list.id, list])),
@@ -515,6 +624,9 @@ export const useVocabularyStore = (locale: Locale | null) => {
     undoFlashcardAssessment,
     resetProgress,
     addTestHistory,
-    importLists
+    importLists,
+    progress,
+    mergeProgress,
+    acceptOwner
   };
 };

@@ -1,0 +1,433 @@
+/* The maintainer's private page. Colours are the tokens of app/globals.css, so
+   the dark theme follows on its own; --primary passes as a mark on both
+   surfaces, and text never wears it. */
+
+.page {
+  display: grid;
+  gap: 28px;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 16px calc(40px + env(safe-area-inset-bottom));
+  font-family:
+    "Nunito Variable", Nunito, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.page p,
+.page h1,
+.page h2,
+.page h3 {
+  margin: 0;
+}
+
+/* Always in sight: simulated figures must never pass for real ones. */
+.demo {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 10px 16px;
+  border: 2px solid var(--honey);
+  border-radius: var(--radius-sm);
+  background: var(--honey-soft);
+  color: var(--honey-strong);
+  font-weight: 850;
+  text-align: center;
+}
+
+.header,
+.partHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.part {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.part + .part {
+  padding-top: 24px;
+  border-top: 2px solid var(--line-soft);
+}
+
+/* Blocks inside a loaded part keep the part's rhythm. */
+.part > div:not(.partHeader),
+.panel {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.stale {
+  opacity: 0.55;
+}
+
+.quiet {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.empty {
+  padding: 24px 16px;
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius);
+  color: var(--muted);
+  text-align: center;
+}
+
+.problem {
+  padding: 12px 14px;
+  border: 2px solid var(--danger-line);
+  border-radius: var(--radius-sm);
+  background: var(--danger-soft);
+  color: var(--text);
+}
+
+.notice {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  width: 100%;
+  max-width: 30rem;
+  margin: 12vh auto 0;
+  padding: 22px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.notice code {
+  overflow-wrap: anywhere;
+}
+
+.form {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  max-width: 34rem;
+}
+
+.form label {
+  width: 100%;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(146px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.tile dt {
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.3;
+}
+
+.tile dd {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 850;
+  line-height: 1.2;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.card {
+  min-width: 0;
+  margin: 0;
+  padding: 14px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.cardTitle,
+.listTitle {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.card > .cardTitle {
+  margin-bottom: 10px;
+}
+
+/* Curve */
+
+.plot {
+  position: relative;
+  min-width: 0;
+  border-radius: 8px;
+  /* A finger can still scroll the page up and down over the chart. */
+  touch-action: pan-y;
+}
+
+.plot:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.plot svg {
+  display: block;
+  max-width: 100%;
+}
+
+.grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.tick {
+  fill: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.line {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.area {
+  fill: var(--primary);
+  opacity: 0.1;
+}
+
+.crosshair {
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+
+.dot {
+  fill: var(--primary);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.page .tooltip {
+  position: absolute;
+  top: 4px;
+  padding: 5px 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--bg-raised);
+  color: var(--muted);
+  font-size: 0.86rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tooltip strong {
+  color: var(--text);
+}
+
+.page .plotEmpty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+.table {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.table summary {
+  padding: 10px 0;
+  cursor: pointer;
+}
+
+.table table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text);
+}
+
+.table th,
+.table td {
+  padding: 5px 0;
+  border-top: 1px solid var(--line-soft);
+  font-weight: 500;
+  text-align: left;
+}
+
+.table td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ranking */
+
+.bars {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bars li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: baseline;
+}
+
+.barLabel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.barLabel bdi {
+  overflow-wrap: anywhere;
+}
+
+.barLabel small {
+  color: var(--muted);
+}
+
+.barValue {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.barTrack {
+  grid-column: 1 / -1;
+  height: 8px;
+}
+
+.bar {
+  display: block;
+  min-width: 3px;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: var(--primary);
+}
+
+/* Students */
+
+.students {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.students > li {
+  min-width: 0;
+}
+
+.student {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.student:hover {
+  border-color: var(--border-strong);
+}
+
+.student:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.student[aria-expanded="true"] {
+  border-color: var(--text);
+}
+
+.studentName {
+  display: grid;
+  min-width: 0;
+  font-weight: 800;
+}
+
+.studentName bdi {
+  overflow-wrap: anywhere;
+}
+
+.studentName small {
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.studentFigures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px 10px;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.panel {
+  padding: 14px 0 10px;
+}
+
+.reports {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reports li {
+  display: grid;
+  gap: 3px;
+}
+
+@media (min-width: 760px) {
+  .page {
+    padding-top: 32px;
+  }
+
+  .student {
+    grid-template-columns: minmax(180px, 1fr) minmax(0, 2.6fr);
+    align-items: center;
+  }
+
+  .studentFigures {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}

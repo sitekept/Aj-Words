@@ -133,6 +133,12 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // The maintainer's private page and the sign-in pages always come from the
+  // network: the kept home page must never open in their place.
+  if (/^\/(tableau|__\/auth)(\/|$)/.test(url.pathname)) {
+    return;
+  }
+
   if (url.pathname.startsWith("/_next/static/")) {
     event.respondWith(staleWhileRevalidate(request));
     return;
@@ -167,4 +173,65 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname === "/manifest.webmanifest") {
     event.respondWith(cacheFirst(request));
   }
+});
+
+// The daily reminder. A Firebase Cloud Messaging push carries JSON:
+// { notification: { title, body, icon, click_action }, data: {…},
+//   fcmOptions: { link }, from, fcmMessageId } — each part optional.
+// Read by hand rather than with Firebase's own worker code, which would weigh
+// on every visitor's installation.
+const readPush = (data) => {
+  try {
+    return data?.json() ?? {};
+  } catch {
+    return {};
+  }
+};
+
+// Only a page of Mila may be opened, whatever the message says.
+const pageOfMila = (link) => {
+  try {
+    const url = new URL(link ?? SHELL, self.location.origin);
+    return url.origin === self.location.origin ? url.href : `${self.location.origin}${SHELL}`;
+  } catch {
+    return `${self.location.origin}${SHELL}`;
+  }
+};
+
+self.addEventListener("push", (event) => {
+  const { notification = {}, data = {}, fcmOptions = {} } = readPush(event.data) ?? {};
+
+  // Always shown, even for an unreadable message: a browser withdraws the
+  // permission of an app that receives a push and shows nothing.
+  event.waitUntil(
+    self.registration.showNotification(notification.title ?? data.title ?? "Mila", {
+      body: notification.body ?? data.body ?? "",
+      icon: "/icons/icon-192.png",
+      badge: "/icons/icon-192.png",
+      // One reminder at a time: a new one replaces the one still on screen.
+      tag: "mila-daily",
+      data: { url: pageOfMila(fcmOptions.link ?? notification.click_action ?? data.link) }
+    })
+  );
+});
+
+const openMila = async (url) => {
+  const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+  const mila = windows.find((client) => new URL(client.url).pathname === SHELL);
+
+  if (mila) {
+    // Brought forward as it is: an exercise in progress is not reloaded.
+    try {
+      return await mila.focus();
+    } catch {
+      // Refused by the browser: open a page instead.
+    }
+  }
+
+  return self.clients.openWindow(url);
+};
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  event.waitUntil(openMila(event.notification.data?.url ?? SHELL));
 });

@@ -1,3 +1,5 @@
+import type { ProgressCard } from "./progress-merge.ts";
+
 type PersistableItem = {
   id: string;
   status: string;
@@ -23,6 +25,8 @@ type PersistableList = {
   testHistory: unknown[];
   createdAt: string;
   updatedAt: string;
+  /** Last time the list's progress was wiped (lib/progress-merge.ts). */
+  resetAt?: string;
 };
 
 const PROGRESS_FIELDS = [
@@ -124,8 +128,43 @@ const createPublicListOverlay = <TList extends PersistableList>(
     items,
     testHistory: testHistoryChanged ? list.testHistory : [],
     createdAt: list.createdAt,
-    updatedAt: list.updatedAt
+    updatedAt: list.updatedAt,
+    // Without it, merging with another tab would bring the erased test history
+    // back. Omitted when the list was never reset.
+    ...(list.resetAt ? { resetAt: list.resetAt } : {})
   };
+};
+
+/**
+ * The cards of a bundled list that differ from their baseline, progress only:
+ * what the account sync sends. `status` is left out, being derived; so is an
+ * absent optional field (Firestore refuses undefined).
+ */
+export const createProgressCards = (
+  list: PersistableList,
+  baseline: PersistableList | undefined
+): ProgressCard[] => {
+  const baselineItems = new Map(
+    (baseline?.items ?? []).map((item) => [item.id, item])
+  );
+
+  return list.items
+    .filter((item) => hasProgressChanged(item, baselineItems.get(item.id)))
+    .map((item) => ({
+      id: item.id,
+      attempts: item.attempts,
+      correctCount: item.correctCount,
+      wrongCount: item.wrongCount,
+      correctStreak: item.correctStreak,
+      wrongStreak: item.wrongStreak,
+      box: item.box,
+      updatedAt: item.updatedAt,
+      dueAt: item.dueAt,
+      ...(item.lastTestedAt ? { lastTestedAt: item.lastTestedAt } : {}),
+      ...(item.lastWrongAt ? { lastWrongAt: item.lastWrongAt } : {}),
+      ...(item.stability === undefined ? {} : { stability: item.stability }),
+      ...(item.difficulty === undefined ? {} : { difficulty: item.difficulty })
+    }));
 };
 
 export const createPersistedLists = <TList extends PersistableList>(

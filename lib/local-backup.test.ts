@@ -4,6 +4,7 @@ import {
   BACKUP_PREFIX,
   listBackupKeys,
   readLatestBackup,
+  setItemMakingRoom,
   writeRotatingBackup,
   type KeyValueStorage
 } from "./local-backup.ts";
@@ -152,4 +153,37 @@ test("skips oversized payloads, measuring bytes not characters", () => {
     { written: false }
   );
   assert.equal(listBackupKeys(storage).length, 0);
+});
+
+test("setItemMakingRoom gives up the oldest backups first, and only as many as it takes", () => {
+  const values = new Map<string, string>([
+    [`${BACKUP_PREFIX}2026-01-01T00:00:00.000Z`, "x".repeat(50)],
+    [`${BACKUP_PREFIX}2026-01-02T00:00:00.000Z`, "x".repeat(50)],
+    [`${BACKUP_PREFIX}2026-01-03T00:00:00.000Z`, "x".repeat(50)],
+    ["other", "kept"]
+  ]);
+  const before = new Map(values);
+  const full = new Error("full");
+  const limited: KeyValueStorage = {
+    get length() {
+      return values.size;
+    },
+    key: (index) => [...values.keys()][index] ?? null,
+    getItem: (key) => values.get(key) ?? null,
+    removeItem: (key) => void values.delete(key),
+    setItem: (key, value) => {
+      const size = [...values].reduce((sum, [name, text]) => sum + (name === key ? 0 : text.length), 0);
+      if (size + value.length > 200) throw full;
+      values.set(key, value);
+    }
+  };
+
+  setItemMakingRoom(limited, "lists", "y".repeat(140));
+  assert.deepEqual([...values.keys()], [`${BACKUP_PREFIX}2026-01-03T00:00:00.000Z`, "other", "lists"]);
+
+  // Never fits: the first error, and the backups are back.
+  values.clear();
+  before.forEach((value, key) => values.set(key, value));
+  assert.throws(() => setItemMakingRoom(limited, "lists", "y".repeat(300)), full);
+  assert.deepEqual(new Map([...values].sort()), new Map([...before].sort()));
 });

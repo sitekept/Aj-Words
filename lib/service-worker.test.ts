@@ -25,6 +25,9 @@ const startWorker = (network: Map<string, Reply>) => {
   const stores = new Map<string, Map<string, Response>>();
   const asked: string[] = [];
   const timers: Array<() => void> = [];
+  const shown: Array<{ title: string; options: Record<string, unknown> }> = [];
+  const opened: string[] = [];
+  const windows: Array<{ url: string; focus: () => Promise<unknown> }> = [];
 
   const fetch = async (request: unknown) => {
     const { pathname } = pathOf(request);
@@ -62,7 +65,15 @@ const startWorker = (network: Map<string, Reply>) => {
   const self = {
     addEventListener: (type: string, handler: Handler) => handlers.set(type, handler),
     skipWaiting: async () => undefined,
-    clients: { claim: async () => undefined },
+    clients: {
+      claim: async () => undefined,
+      matchAll: async () => windows,
+      openWindow: async (url: string) => void opened.push(url)
+    },
+    registration: {
+      showNotification: async (title: string, options: Record<string, unknown>) =>
+        void shown.push({ title, options })
+    },
     location: { origin: ORIGIN }
   };
   vm.runInNewContext(SOURCE, {
@@ -81,9 +92,29 @@ const startWorker = (network: Map<string, Reply>) => {
     });
     return { answer, settled: () => Promise.all(pending) };
   };
+  const settle = async (type: string, event: object) => {
+    const pending: Array<Promise<unknown>> = [];
+    handlers.get(type)?.({
+      ...event,
+      waitUntil: (promise: Promise<unknown>) => pending.push(promise)
+    });
+    await Promise.all(pending);
+  };
   return {
     asked,
     timers,
+    shown,
+    opened,
+    windows,
+    push: (text: string | null) =>
+      settle("push", { data: text === null ? null : { json: () => JSON.parse(text) } }),
+    click: async (url?: string) => {
+      let closed = false;
+      await settle("notificationclick", {
+        notification: { close: () => (closed = true), data: url ? { url } : undefined }
+      });
+      return closed;
+    },
     install: async () => (await dispatch("install")).settled(),
     open: (path = "/") =>
       dispatch("fetch", { method: "GET", mode: "navigate", url: ORIGIN + path }),
@@ -172,4 +203,65 @@ test("a new version replaces the kept page only once all its files are kept", as
 test("without anything kept, the server's answer is shown as it is", async () => {
   const worker = startWorker(new Map([["/", () => new Response("down", { status: 503 })]]));
   assert.equal((await (await worker.open()).answer)?.status, 503);
+});
+
+for (const path of ["/tableau", "/tableau?demo=1", "/__/auth/handler?x=1"]) {
+  test(`${path} is left to the network, never replaced by the home page`, async () => {
+    const worker = startWorker(online("runtime"));
+    await worker.install();
+    assert.equal((await worker.open(path)).answer, undefined);
+  });
+}
+
+test("a page whose name only starts like the private one is an ordinary page", async () => {
+  const worker = startWorker(online("runtime"));
+  await worker.install();
+  assert.notEqual((await worker.open("/tableaux")).answer, undefined);
+});
+
+test("a reminder is shown with its text and opens the page it names", async () => {
+  const worker = startWorker(online("runtime"));
+  await worker.push(
+    JSON.stringify({
+      from: "809243181507",
+      fcmMessageId: "1",
+      notification: { title: "Mila", body: "3 cartes à reprendre" },
+      fcmOptions: { link: `${ORIGIN}/?daily=1` }
+    })
+  );
+  assert.equal(worker.shown[0].title, "Mila");
+  assert.equal(worker.shown[0].options.body, "3 cartes à reprendre");
+  assert.deepEqual({ ...(worker.shown[0].options.data as object) }, { url: `${ORIGIN}/?daily=1` });
+});
+
+test("a data-only message is shown too, and never opens another site", async () => {
+  const worker = startWorker(online("runtime"));
+  await worker.push(JSON.stringify({ data: { title: "T", body: "B", link: "https://evil.test/" } }));
+  assert.equal(worker.shown[0].title, "T");
+  assert.equal(worker.shown[0].options.body, "B");
+  assert.deepEqual({ ...(worker.shown[0].options.data as object) }, { url: `${ORIGIN}/` });
+});
+
+for (const text of [null, "not json", "null"]) {
+  test(`an unreadable push (${text}) still shows something`, async () => {
+    const worker = startWorker(online("runtime"));
+    await worker.push(text);
+    assert.equal(worker.shown.length, 1);
+    assert.equal(worker.shown[0].title, "Mila");
+  });
+}
+
+test("a click brings Mila forward as it is, else opens it", async () => {
+  const worker = startWorker(online("runtime"));
+  assert.equal(await worker.click(`${ORIGIN}/`), true);
+  assert.deepEqual(worker.opened, [`${ORIGIN}/`]);
+
+  let focused = 0;
+  worker.windows.push(
+    { url: `${ORIGIN}/tableau`, focus: async () => assert.fail("not a student's page") },
+    { url: `${ORIGIN}/?list=x`, focus: async () => (focused += 1) }
+  );
+  await worker.click(`${ORIGIN}/`);
+  assert.equal(focused, 1);
+  assert.equal(worker.opened.length, 1);
 });

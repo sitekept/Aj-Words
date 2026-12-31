@@ -1,0 +1,19 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    {
+      "collectionGroup": "days",
+      "fieldPath": "date",
+      "indexes": [
+        { "order": "ASCENDING", "queryScope": "COLLECTION" },
+        { "order": "DESCENDING", "queryScope": "COLLECTION" },
+        { "order": "ASCENDING", "queryScope": "COLLECTION_GROUP" }
+      ]
+    },
+    { "collectionGroup": "days", "fieldPath": "lists", "indexes": [] },
+    { "collectionGroup": "days", "fieldPath": "missed", "indexes": [] },
+    { "collectionGroup": "days", "fieldPath": "scores", "indexes": [] },
+    { "collectionGroup": "progress", "fieldPath": "cards", "indexes": [] },
+    { "collectionGroup": "users", "fieldPath": "plan", "indexes": [] }
+  ]
+}

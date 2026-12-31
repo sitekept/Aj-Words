@@ -48,6 +48,47 @@ const pruneBackups = (storage: KeyValueStorage, max: number) => {
   }
 };
 
+/**
+ * `setItem` for the data itself, which matters more than its backups: when the
+ * write is refused (most likely the quota), the oldest backup goes and the
+ * write is tried again, until it fits or no backup is left. If it never fits,
+ * the backups are put back — losing them would have bought nothing — and the
+ * first error is thrown.
+ */
+export const setItemMakingRoom = (
+  storage: KeyValueStorage,
+  key: string,
+  value: string
+): void => {
+  try {
+    storage.setItem(key, value);
+    return;
+  } catch (error) {
+    const removed: Array<[string, string]> = [];
+
+    try {
+      for (const backupKey of listBackupKeys(storage)) {
+        removed.push([backupKey, storage.getItem(backupKey) ?? ""]);
+        storage.removeItem(backupKey);
+        try {
+          storage.setItem(key, value);
+          return;
+        } catch {
+          // Still too big: the next oldest goes too.
+        }
+      }
+
+      for (const [backupKey, backup] of removed) {
+        storage.setItem(backupKey, backup);
+      }
+    } catch {
+      // Storage that refuses everything: the first error tells it best.
+    }
+
+    throw error;
+  }
+};
+
 export const writeRotatingBackup = (
   storage: KeyValueStorage,
   payload: string,

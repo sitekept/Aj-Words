@@ -1,0 +1,172 @@
+rules_version = '2';
+
+// Who may read and write what in Mila's database. The shapes are those of
+// lib/account/model.ts (limits included): change both together.
+//
+//   - a student, signed in with Google, reads and writes users/{own uid} only;
+//   - an account listed in admins/ reads every student, and writes nothing;
+//   - everything not named below is refused.
+//
+// Nothing can be written under a profile that does not exist: a phone still
+// signed in to a deleted account cannot bring its data back. Deleting stays
+// possible without a profile, for the last pass of « Supprimer mes données ».
+//
+// What the rules cannot check: the values INSIDE a map or a list (`lists`,
+// `missed`, `scores`). Only their number is bounded; a reader checks the rest.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function withGoogle() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+
+    function owns(uid) {
+      return withGoogle() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return withGoogle()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function hasProfile(uid) {
+      return exists(/databases/$(database)/documents/users/$(uid));
+    }
+
+    // Exactly these fields: none missing, none more.
+    function hasFields(data, names) {
+      return data.keys().hasOnly(names) && data.keys().hasAll(names);
+    }
+
+    function isText(value, max) {
+      return value is string && value.size() <= max;
+    }
+
+    function isCount(value, max) {
+      return value is int && value >= 0 && value <= max;
+    }
+
+    function isIso(value) {
+      return value is string
+        && value.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{3}Z$');
+    }
+
+    function isLocale(value) {
+      return value in ['fr', 'he'];
+    }
+
+    match /users/{uid} {
+      allow get: if owns(uid) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if owns(uid) && isProfile(request.resource.data);
+      allow update: if owns(uid)
+        && isProfile(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if owns(uid);
+
+      function isProfile(data) {
+        return hasFields(data, ['firstName', 'locale', 'createdAt', 'lastSeenAt',
+                                'known', 'missed', 'plan'])
+          && isText(data.firstName, 40)
+          && isLocale(data.locale)
+          && isIso(data.createdAt)
+          && isIso(data.lastSeenAt)
+          && isCount(data.known, 100000)
+          && isCount(data.missed, 100000)
+          && isText(data.plan, 4000);
+      }
+
+      match /progress/{listId} {
+        allow read: if owns(uid) || isAdmin();
+        allow create, update: if owns(uid)
+          && hasProfile(uid)
+          && listId.matches('^[a-z0-9-]{1,80}$')
+          && isProgress(request.resource.data);
+        allow delete: if owns(uid);
+
+        function isProgress(data) {
+          return hasFields(data, ['cards', 'updatedAt'])
+            && isText(data.cards, 60000)
+            // The server's clock, never the phone's: what other devices ask by.
+            && data.updatedAt == request.time;
+        }
+      }
+
+      match /days/{dayId} {
+        allow read: if owns(uid) || isAdmin();
+        allow create, update: if owns(uid)
+          && hasProfile(uid)
+          && dayId.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}_[A-Za-z0-9-]{8,40}$')
+          && isDay(request.resource.data);
+        allow delete: if owns(uid);
+
+        function isDay(data) {
+          return hasFields(data, ['date', 'answers', 'correct', 'wrong', 'seconds',
+                                  'sessions', 'coach', 'lists', 'missed', 'scores'])
+            && data.date is string
+            && dayId.split('_')[0] == data.date
+            && isCount(data.answers, 20000)
+            && isCount(data.correct, 20000)
+            && isCount(data.wrong, 20000)
+            && isCount(data.seconds, 86400)
+            && isCount(data.sessions, 20000)
+            && isCount(data.coach, 20000)
+            && data.lists is map && data.lists.size() <= 100
+            && data.missed is map && data.missed.size() <= 60
+            && data.scores is list && data.scores.size() <= 40;
+        }
+      }
+
+      match /devices/{deviceId} {
+        allow read: if owns(uid) || isAdmin();
+        allow create, update: if owns(uid)
+          && hasProfile(uid)
+          && deviceId.matches('^[A-Za-z0-9-]{8,40}$')
+          && isDevice(request.resource.data);
+        allow delete: if owns(uid);
+
+        function isDevice(data) {
+          return hasFields(data, ['token', 'tz', 'hour', 'locale', 'updatedAt'])
+            && isText(data.token, 4096) && data.token.size() > 0
+            && isText(data.tz, 64) && data.tz.size() > 0
+            && data.hour is int && data.hour >= 9 && data.hour <= 21
+            && isLocale(data.locale)
+            && isIso(data.updatedAt);
+        }
+      }
+
+      match /reports/{reportId} {
+        allow read: if owns(uid) || isAdmin();
+        allow create, update: if owns(uid)
+          && hasProfile(uid)
+          && reportId.matches('^[A-Za-z0-9-]{8,40}$')
+          && isReport(request.resource.data);
+        allow delete: if owns(uid);
+
+        function isReport(data) {
+          return hasFields(data, ['listId', 'cardId', 'answer', 'why', 'updatedAt'])
+            && isText(data.listId, 80)
+            && isText(data.cardId, 120)
+            && isText(data.answer, 500)
+            && isText(data.why, 1000)
+            && isIso(data.updatedAt);
+        }
+      }
+    }
+
+    // A query over every student's `days` at once. The rule above does not
+    // cover it: there is no {uid} in a collection-group query.
+    match /{path=**}/days/{dayId} {
+      allow read: if isAdmin();
+    }
+
+    // Created by hand in the console. Each one sees only their own, which is how
+    // /tableau knows who it is talking to; nobody writes here.
+    match /admins/{uid} {
+      allow get: if owns(uid);
+      allow list, write: if false;
+    }
+  }
+}

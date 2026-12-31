@@ -26,13 +26,30 @@ import {
 import { EXPORT_APP_ID, EXPORT_VERSION } from "./export-format.ts";
 import { normalizeContentFields } from "./item-content.ts";
 import { canEditLibrary } from "./app-mode.ts";
-import { isRetiredBuiltinList } from "./retired-lists.ts";
+import { isRetiredBuiltinList, RETIRED_BUILTIN_IDS } from "./retired-lists.ts";
 import { isQuizMode } from "./quiz-modes.ts";
 import { normalizeExamId } from "./exams.ts";
 import { normalizeListSection } from "./list-sections.ts";
 import { normalizeCourse } from "./courses.ts";
-import { readLatestBackup, writeRotatingBackup } from "./local-backup.ts";
-import { createPersistedLists } from "./vocabulary-persistence.ts";
+import {
+  readLatestBackup,
+  setItemMakingRoom,
+  writeRotatingBackup
+} from "./local-backup.ts";
+import { createPersistedLists, createProgressCards } from "./vocabulary-persistence.ts";
+import {
+  createDeletionMark,
+  HISTORY_LIMIT,
+  isDeletionMark,
+  latestDate,
+  mergeStoredEntries,
+  nextStamp,
+  resetDateOf,
+  resetField,
+  type DeletionMark,
+  type ListProgressCards,
+  type StoredEntry
+} from "./progress-merge.ts";
 import {
   clampBox,
   deriveStatusFromBox,
@@ -51,7 +68,13 @@ import {
   type FsrsState
 } from "./fsrs.ts";
 
-const STORAGE_KEY = "worddeck.v1.lists";
+export const LISTS_STORAGE_KEY = "worddeck.v1.lists";
+/**
+ * Whose progress this device holds (the uid of an account), absent when it is
+ * nobody's. Written by the account code only (lib/account/); read here so that
+ * one person's progress is never written over, or merged with, another's.
+ */
+export const ACCOUNT_OWNER_KEY = "mila.account.owner";
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Re-exported so existing importers keep working; the values live in a module
 // with no imports, which app/error.tsx can safely depend on.
@@ -196,7 +219,7 @@ const normalizeFsrsFields = (
   item: Partial<VocabularyItem>,
   box: number,
   wrongCount: number,
-  hasStats: boolean
+  hasProgress: boolean
 ): { stability?: number; difficulty?: number } => {
   if (
     typeof item.stability === "number" &&
@@ -213,7 +236,7 @@ const normalizeFsrsFields = (
     };
   }
 
-  if (!hasStats) {
+  if (!hasProgress) {
     return {};
   }
 
@@ -261,7 +284,17 @@ const normalizeItem = (item: Partial<VocabularyItem>): VocabularyItem => {
     dueAt: srs.dueAt,
     // FSRS state: kept if present, inferred for legacy cards, absent for new
     // ones — never disturbing the dueAt computed above.
-    ...normalizeFsrsFields(item, srs.box, normalized.wrongCount, hasStats),
+    // Counters all at zero are no legacy progress: that is a card reset, or
+    // whose first answer was undone, and it must stay as new as it was.
+    ...normalizeFsrsFields(
+      item,
+      srs.box,
+      normalized.wrongCount,
+      normalized.attempts > 0 ||
+        normalized.correctCount > 0 ||
+        normalized.wrongCount > 0 ||
+        srs.box > 0
+    ),
     status: deriveStatusFromBox({ box: srs.box, attempts: normalized.attempts })
   };
 };
@@ -337,7 +370,8 @@ export const normalizeList = (
       ? list.testHistory.map(normalizeTestHistoryEntry)
       : [],
     createdAt: typeof list.createdAt === "string" ? list.createdAt : now(),
-    updatedAt: typeof list.updatedAt === "string" ? list.updatedAt : now()
+    updatedAt: typeof list.updatedAt === "string" ? list.updatedAt : now(),
+    ...resetField(resetDateOf(list))
   };
 };
 
@@ -404,7 +438,8 @@ const mergeBuiltinListWithLocalState = (
     updatedAt:
       new Date(storedList.updatedAt).getTime() > new Date(builtinList.updatedAt).getTime()
         ? storedList.updatedAt
-        : builtinList.updatedAt
+        : builtinList.updatedAt,
+    ...resetField(resetDateOf(storedList))
   };
 };
 
@@ -589,31 +624,27 @@ const seedLists = (bundled: WordList[], locale: Locale): WordList[] =>
   bundled.length ? bundled : [...bundled, createDemoList(locale)];
 
 /**
- * The lists, from storage, in `locale`: every bundled list read in that
- * language (hidden ones included, see `mergeStoredLists`) with its stored
- * progress, then the local lists. French by default; `catalogue` is the real
- * bundle unless a test injects one.
+ * Reading localStorage can THROW, not just return null: Safari with site data
+ * blocked, Lockdown Mode, and some embedded webviews raise a SecurityError on
+ * property access. Unguarded, it took the whole app down — and with no error
+ * boundary that meant a blank page. Such a browser gets a working,
+ * in-memory-only session instead: undefined.
  */
-export const loadLists = (
-  locale: Locale = DEFAULT_LOCALE,
-  catalogue: BuiltinCatalogue = builtinCatalogue
+const readKey = (key: string): string | null | undefined => {
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return undefined;
+  }
+};
+
+/** The stored text of the lists as lists; see `loadLists`. */
+const listsFromText = (
+  raw: string | null | undefined,
+  locale: Locale,
+  catalogue: BuiltinCatalogue
 ): WordList[] => {
   const bundled = catalogue.listsFor(locale);
-  if (typeof window === "undefined") {
-    return bundled;
-  }
-
-  // Reading localStorage can THROW, not just return null: Safari with site data
-  // blocked, Lockdown Mode, and some embedded webviews raise a SecurityError on
-  // property access. This used to sit outside the try below, so it took the
-  // whole app down — and with no error boundary that meant a blank page. Such a
-  // browser gets a working, in-memory-only session instead.
-  let raw: string | null = null;
-  try {
-    raw = window.localStorage.getItem(STORAGE_KEY);
-  } catch {
-    return seedLists(bundled, locale);
-  }
 
   if (!raw) {
     // Nothing stored at all: a genuinely fresh install. Seed the deletable demo
@@ -631,7 +662,9 @@ export const loadLists = (
     }
 
     return mergeStoredLists(
-      parsed.map((list) => normalizeList(list, messagesFor(locale))),
+      parsed
+        .filter((entry) => !isDeletionMark(entry))
+        .map((list) => normalizeList(list, messagesFor(locale))),
       locale,
       catalogue
     );
@@ -639,6 +672,20 @@ export const loadLists = (
     return loadListsFromBackup(locale, catalogue) ?? bundled;
   }
 };
+
+/**
+ * The lists, from storage, in `locale`: every bundled list read in that
+ * language (hidden ones included, see `mergeStoredLists`) with its stored
+ * progress, then the local lists. French by default; `catalogue` is the real
+ * bundle unless a test injects one.
+ */
+export const loadLists = (
+  locale: Locale = DEFAULT_LOCALE,
+  catalogue: BuiltinCatalogue = builtinCatalogue
+): WordList[] =>
+  typeof window === "undefined"
+    ? catalogue.listsFor(locale)
+    : listsFromText(readKey(LISTS_STORAGE_KEY), locale, catalogue);
 
 export type SaveResult = { ok: true } | { ok: false; message: string };
 
@@ -650,27 +697,31 @@ const looksLikeQuotaError = (error: unknown) =>
     error.code === 1014);
 
 /**
- * Saves `lists`, whose bundled lists are read in `locale`: they are stored as
- * progress overlays diffed against the catalogue IN THAT LANGUAGE (against the
- * other one, every title would differ and every list would look modified).
- * The overlay's shape does not depend on the language, and it never carries
- * a `he` block. French by default; a failure's message is in `locale` too.
+ * `lists` as they are stored: the bundled ones, read in `locale`, as progress
+ * overlays diffed against the catalogue IN THAT LANGUAGE (against the other
+ * one, every title would differ and every list would look modified). The
+ * overlay's shape does not depend on the language, and it never carries a
+ * `he` block.
  */
-export const saveLists = (
+const toStoredLists = (
   lists: WordList[],
-  locale: Locale = DEFAULT_LOCALE,
-  catalogue: BuiltinCatalogue = builtinCatalogue
+  locale: Locale,
+  catalogue: BuiltinCatalogue
+) =>
+  createPersistedLists(lists, catalogue.has, (listId) => catalogue.get(listId, locale));
+
+/**
+ * Writes `entries`, the stored form of `lists` (and of whatever else storage
+ * holds), then the rotating backup of `lists`.
+ */
+const writeEntries = (
+  entries: readonly { id: string }[],
+  text: string,
+  lists: WordList[],
+  locale: Locale
 ): SaveResult => {
-  if (typeof window === "undefined") {
-    return { ok: true };
-  }
-
-  const persistedLists = createPersistedLists(lists, catalogue.has, (listId) =>
-    catalogue.get(listId, locale)
-  );
-
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(persistedLists));
+    setItemMakingRoom(window.localStorage, LISTS_STORAGE_KEY, text);
   } catch (error) {
     const saveFailed = messagesFor(locale).storage.saveFailed;
     return {
@@ -690,14 +741,13 @@ export const saveLists = (
   // when there is user data worth keeping (untouched builtins persist empty).
   // Backing up only the persisted lists keeps untouched builtin content —
   // already compiled into the app bundle — out of the localStorage quota.
+  const persistedIds = new Set(entries.map((entry) => entry.id));
+  const persistedLists = lists.filter((list) => persistedIds.has(list.id));
   if (persistedLists.length) {
     try {
-      const persistedIds = new Set(persistedLists.map((list) => list.id));
       writeRotatingBackup(
         window.localStorage,
-        JSON.stringify(
-          createExportPayload(lists.filter((list) => persistedIds.has(list.id)))
-        ),
+        JSON.stringify(createExportPayload(persistedLists)),
         now()
       );
     } catch {
@@ -706,6 +756,266 @@ export const saveLists = (
   }
 
   return { ok: true };
+};
+
+/**
+ * Saves `lists`, whose bundled lists are read in `locale`, over whatever is
+ * stored. The app saves through `createListsTab`, which merges with it first.
+ * French by default; a failure's message is in `locale` too.
+ */
+export const saveLists = (
+  lists: WordList[],
+  locale: Locale = DEFAULT_LOCALE,
+  catalogue: BuiltinCatalogue = builtinCatalogue
+): SaveResult => {
+  if (typeof window === "undefined") {
+    return { ok: true };
+  }
+
+  const entries = toStoredLists(lists, locale, catalogue);
+  return writeEntries(entries, JSON.stringify(entries), lists, locale);
+};
+
+/** The lists in memory, and what the deleted ones left behind. */
+export interface ListsSnapshot {
+  lists: WordList[];
+  deleted: DeletionMark[];
+}
+
+/**
+ * `snapshot` with everything `incoming` (a content of `worddeck.v1.lists`)
+ * knows and it does not. Lists that gain nothing stay the same objects, and a
+ * snapshot that gains nothing is returned as is.
+ */
+export const absorbEntries = (
+  snapshot: ListsSnapshot,
+  incoming: unknown,
+  locale: Locale,
+  catalogue: BuiltinCatalogue = builtinCatalogue
+): ListsSnapshot => {
+  const { entries, changedIds } = mergeStoredEntries(
+    [...toStoredLists(snapshot.lists, locale, catalogue), ...snapshot.deleted],
+    incoming,
+    catalogue.has
+  );
+
+  const updated = new Map<string, WordList>();
+  const removed = new Set<string>();
+  for (const entry of entries) {
+    if (!changedIds.has(entry.id)) {
+      continue;
+    }
+    if (isDeletionMark(entry)) {
+      removed.add(entry.id);
+      continue;
+    }
+    const list = normalizeList(entry as Partial<WordList>, messagesFor(locale));
+    // Same filter as on load: a retired list, or the overlay of a bundled list
+    // this build does not know, never becomes a list of blank cards.
+    if (!isRetiredBuiltinList(list, catalogue.has)) {
+      updated.set(entry.id, mergeBuiltinListWithLocalState(list, locale, catalogue));
+    }
+  }
+  if (!updated.size && !removed.size) {
+    return snapshot;
+  }
+
+  const known = new Set(snapshot.lists.map((list) => list.id));
+  return {
+    lists: [
+      ...[...updated.values()].filter((list) => !known.has(list.id)),
+      ...snapshot.lists
+        .filter((list) => !removed.has(list.id))
+        .map((list) => updated.get(list.id) ?? list)
+    ],
+    deleted: entries.filter(isDeletionMark)
+  };
+};
+
+/**
+ * `snapshot` with the progress of another device merged in, card by card. Only
+ * bundled lists and cards this build knows are looked at: nothing is ever
+ * created, neither a list nor a copy of one.
+ */
+export const absorbProgress = (
+  snapshot: ListsSnapshot,
+  progress: readonly ListProgressCards[],
+  locale: Locale,
+  catalogue: BuiltinCatalogue = builtinCatalogue
+): ListsSnapshot => {
+  const overlays = progress.flatMap(({ listId, cards }) => {
+    const known = new Set(catalogue.get(listId, locale)?.items.map((item) => item.id));
+    const items = cards.filter((card) => known.has(card.id) && normalizeDate(card.updatedAt));
+    return items.length
+      ? [{ id: listId, items, updatedAt: latestDate(...items.map((card) => card.updatedAt)) }]
+      : [];
+  });
+
+  return overlays.length ? absorbEntries(snapshot, overlays, locale, catalogue) : snapshot;
+};
+
+// One entry per list object: a list that did not change keeps the same one, so
+// the sync can tell by reference which lists have something new to send.
+const progressCache = new WeakMap<WordList, ListProgressCards>();
+
+/**
+ * The whole progress on the bundled lists, retired cards and lists hidden in
+ * this language included. Pass the store's own lists, never the ones a screen
+ * shows (`withoutRetiredItems`).
+ */
+export const collectProgress = (
+  lists: readonly WordList[],
+  locale: Locale = DEFAULT_LOCALE,
+  catalogue: BuiltinCatalogue = builtinCatalogue
+): ListProgressCards[] =>
+  lists
+    .filter((list) => catalogue.has(list.id))
+    .map((list) => {
+      const progress = progressCache.get(list) ?? {
+        listId: list.id,
+        cards: createProgressCards(list, catalogue.get(list.id, locale))
+      };
+      progressCache.set(list, progress);
+      return progress;
+    })
+    .filter((progress) => progress.cards.length > 0);
+
+/** `snapshot` without the local list `listId`, which leaves its mark. */
+export const removeList = (snapshot: ListsSnapshot, listId: string): ListsSnapshot => {
+  const list = snapshot.lists.find((candidate) => candidate.id === listId);
+  return list
+    ? {
+        lists: snapshot.lists.filter((candidate) => candidate !== list),
+        deleted: [
+          ...snapshot.deleted.filter((mark) => mark.id !== listId),
+          createDeletionMark(listId, nextStamp(list.updatedAt))
+        ]
+      }
+    : snapshot;
+};
+
+export type TabSaveResult =
+  /** `incoming`: what another tab had stored meanwhile, for `absorbEntries`. */
+  | { status: "saved"; written: boolean; incoming: unknown[] | null }
+  | { status: "failed"; message: string }
+  /** The device changed hands: write nothing more, reload. */
+  | { status: "owner-changed" };
+
+export interface ListsTab {
+  load(locale: Locale): ListsSnapshot;
+  save(snapshot: ListsSnapshot, locale: Locale): TabSaveResult;
+  /** What another tab stored since this one last looked; null when nothing. */
+  readIncoming(): { status: "owner-changed" } | { status: "read"; entries: unknown[] | null };
+  /** This tab's account code changed the owner itself, and kept these lists. */
+  acceptOwner(): void;
+}
+
+const parseEntries = (raw: string | null | undefined): unknown[] | null => {
+  try {
+    const parsed: unknown = raw ? JSON.parse(raw) : null;
+    return Array.isArray(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+};
+
+/**
+ * One tab's hold on the stored lists. It remembers the text it last read or
+ * wrote, so that a save can tell that another tab wrote in between, and then
+ * merges with it instead of erasing it.
+ *
+ * No loop is possible between two tabs: a save writes only when this tab knows
+ * something storage does not, the result then holds both, and the merge never
+ * depends on who does it (lib/progress-merge.ts). That holds between two
+ * languages, and between two versions of the app: what this build does not
+ * know in storage is kept there, not removed.
+ */
+export const createListsTab = (
+  catalogue: BuiltinCatalogue = builtinCatalogue
+): ListsTab => {
+  let owner: string | null | undefined;
+  let ownerChanged = false;
+  let knownText: string | null | undefined;
+  let knownEntries: unknown[] | null = null;
+
+  const checkOwner = () => {
+    const current = readKey(ACCOUNT_OWNER_KEY);
+    // Unreadable is not « changed »: nothing can be written then either.
+    ownerChanged ||= current !== undefined && owner !== undefined && current !== owner;
+    return ownerChanged;
+  };
+
+  return {
+    load(locale) {
+      if (typeof window === "undefined") {
+        return { lists: catalogue.listsFor(locale), deleted: [] };
+      }
+      // The owner first: if it changes while the lists are read, the next save
+      // sees it. The other way round, it would take them for the new owner's.
+      owner = readKey(ACCOUNT_OWNER_KEY);
+      knownText = readKey(LISTS_STORAGE_KEY);
+      knownEntries = parseEntries(knownText);
+      return {
+        lists: listsFromText(knownText, locale, catalogue),
+        deleted: (knownEntries ?? []).filter(isDeletionMark)
+      };
+    },
+
+    save(snapshot, locale) {
+      if (typeof window === "undefined") {
+        return { status: "saved", written: false, incoming: null };
+      }
+      if (checkOwner()) {
+        return { status: "owner-changed" };
+      }
+
+      const text = readKey(LISTS_STORAGE_KEY);
+      const foreign = text !== knownText;
+      const stored = foreign ? parseEntries(text) : knownEntries;
+      const incoming = foreign && stored?.length ? stored : null;
+
+      const mine = [...toStoredLists(snapshot.lists, locale, catalogue), ...snapshot.deleted];
+      const { entries, changedIds } = mergeStoredEntries(stored, mine, catalogue.has);
+      if (stored && !changedIds.size) {
+        knownText = text;
+        knownEntries = stored;
+        return { status: "saved", written: false, incoming };
+      }
+
+      // In the order the learner sees, which a reload must give back; a list
+      // added by the other tab goes first, like any new list.
+      const order = new Map(mine.map((entry, index) => [entry.id, index]));
+      const position = (entry: StoredEntry) => order.get(entry.id) ?? -1;
+      const next = entries
+        .filter((entry) => !RETIRED_BUILTIN_IDS.has(entry.id))
+        .sort((a, b) => position(a) - position(b));
+      const nextText = JSON.stringify(next);
+      const lists = incoming
+        ? absorbEntries(snapshot, incoming, locale, catalogue).lists
+        : snapshot.lists;
+      const result = writeEntries(next, nextText, lists, locale);
+      if (!result.ok) {
+        return { status: "failed", message: result.message };
+      }
+      knownText = nextText;
+      knownEntries = next;
+      return { status: "saved", written: true, incoming };
+    },
+
+    readIncoming() {
+      if (checkOwner()) {
+        return { status: "owner-changed" };
+      }
+      const text = readKey(LISTS_STORAGE_KEY);
+      return { status: "read", entries: text === knownText ? null : parseEntries(text) };
+    },
+
+    acceptOwner() {
+      if (!ownerChanged) {
+        owner = readKey(ACCOUNT_OWNER_KEY);
+      }
+    }
+  };
 };
 
 export const getProgress = (items: VocabularyItem[]): ListProgress => ({
@@ -819,6 +1129,10 @@ export const applyAttemptsToItems = (
       return item;
     }
 
+    // The date of the change (what a merge compares), not of the review: the
+    // two differ only when the clock was set back.
+    const updatedAt = nextStamp(item.updatedAt, timestamp);
+
     return itemAttempts.reduce<VocabularyItem>((nextItem, attempt) => {
       const nextAttempts = nextItem.attempts + 1;
       const counters = attempt.isCorrect
@@ -852,7 +1166,7 @@ export const applyAttemptsToItems = (
         dueAt: schedule.dueAt,
         stability: schedule.stability,
         difficulty: schedule.difficulty,
-        updatedAt: timestamp
+        updatedAt
       };
 
       return {
@@ -906,7 +1220,7 @@ export const applyFlashcardAssessmentToItems = (
       dueAt: schedule.dueAt,
       stability: schedule.stability,
       difficulty: schedule.difficulty,
-      updatedAt: timestamp
+      updatedAt: nextStamp(item.updatedAt, timestamp)
     };
 
     return {
@@ -942,7 +1256,7 @@ export const resetItemsProgress = (
       // baseline than a fresh `now` would.
       dueAt: item.createdAt,
       status: "new" as LearningStatus,
-      updatedAt: timestamp
+      updatedAt: nextStamp(item.updatedAt, timestamp)
     };
 
     delete reset.lastTestedAt;
@@ -954,14 +1268,54 @@ export const resetItemsProgress = (
   });
 };
 
-// Restores a previously captured item snapshot verbatim (flashcard undo).
+/**
+ * A list with its learning state wiped, test history included. `resetAt` tells
+ * a merge which history the reset erased; the cards carry their own dates.
+ */
+export const resetListProgress = (list: WordList): WordList => ({
+  ...touchList(list),
+  items: resetItemsProgress(list.items),
+  testHistory: [],
+  ...resetField(
+    nextStamp(latestDate(resetDateOf(list), ...list.testHistory.map((entry) => entry.createdAt)))
+  )
+});
+
+/**
+ * `list` with one more finished run. Dated after the runs already there and
+ * after the last reset, or a clock set back would have the merge drop it.
+ */
+export const addHistoryEntry = (list: WordList, entry: TestHistoryEntry): WordList => ({
+  ...touchList(list),
+  testHistory: [
+    {
+      ...entry,
+      createdAt: nextStamp(
+        latestDate(resetDateOf(list), ...list.testHistory.map((known) => known.createdAt)),
+        entry.createdAt
+      )
+    },
+    ...list.testHistory
+  ].slice(0, HISTORY_LIMIT)
+});
+
+/**
+ * Puts a card back to a previously captured snapshot (flashcard undo): the old
+ * state under a NEW date. With its old date, the undone answer would be the
+ * more recent of the two, and any merge would bring it back.
+ */
 export const replaceItemInList = (
   items: VocabularyItem[],
   snapshot: VocabularyItem
 ): VocabularyItem[] =>
-  items.map((item) => (item.id === snapshot.id ? snapshot : item));
+  items.map((item) =>
+    item.id === snapshot.id
+      ? { ...snapshot, updatedAt: nextStamp(latestDate(item.updatedAt, snapshot.updatedAt)) }
+      : item
+  );
 
+/** Every change to a list goes through here: its date only ever moves on. */
 export const touchList = (list: WordList): WordList => ({
   ...list,
-  updatedAt: now()
+  updatedAt: nextStamp(list.updatedAt)
 });
