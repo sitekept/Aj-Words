@@ -38,20 +38,20 @@ const originOf = (raw: string | undefined) => {
 const supabaseOrigin = originOf(process.env.NEXT_PUBLIC_SUPABASE_URL);
 const usageOrigin = originOf(process.env.NEXT_PUBLIC_USAGE_URL);
 
-// The switches of lib/features.ts. The preview of the `mila-ia` branch gets the
-// new features with the real coach; everywhere else, production included,
-// they need a variable set by hand. An explicit value always wins ("0" turns
-// the preview off too).
-const isFeaturePreview =
-  process.env.VERCEL_ENV === "preview" && process.env.VERCEL_GIT_COMMIT_REF === "mila-ia";
-const nextFlag = process.env.NEXT_PUBLIC_MILA_NEXT || (isFeaturePreview ? "1" : "");
-const aiFlag = process.env.NEXT_PUBLIC_MILA_AI || (isFeaturePreview ? "live" : "");
+// The switches of lib/features.ts. Production (since 2026-12-31) and the preview
+// of the `mila-ia` branch get the new features with the real coach; everywhere
+// else (a local build, the tests) they need a variable set by hand. An explicit
+// value always wins: NEXT_PUBLIC_MILA_NEXT=0 on Vercel, then a redeploy, turns
+// everything off again.
+const isReleased =
+  process.env.VERCEL_ENV === "production" ||
+  (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_GIT_COMMIT_REF === "mila-ia");
+const nextFlag = process.env.NEXT_PUBLIC_MILA_NEXT || (isReleased ? "1" : "");
+const aiFlag = process.env.NEXT_PUBLIC_MILA_AI || (isReleased ? "live" : "");
 const nextEnabled = isNextEnabled(nextFlag);
 const appCheckKey =
   process.env.NEXT_PUBLIC_APP_CHECK_KEY ||
-  (nextEnabled && (isFeaturePreview || process.env.VERCEL_ENV === "production")
-    ? REGISTERED_APP_CHECK_KEY
-    : "");
+  (nextEnabled && isReleased ? REGISTERED_APP_CHECK_KEY : "");
 
 // The Google origins, read in the installed SDK (node_modules/@firebase/*) and
 // opened only by the feature that calls them. Nothing here applies while the

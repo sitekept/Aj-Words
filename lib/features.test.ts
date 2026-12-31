@@ -86,9 +86,10 @@ test("only the exact values switch something on", () => {
 });
 
 for (const env of [
-  { VERCEL_ENV: "production", VERCEL_GIT_COMMIT_REF: "main" },
-  // The branch name alone is not enough: production needs a variable set by hand.
-  { VERCEL_ENV: "production", VERCEL_GIT_COMMIT_REF: "mila-ia" },
+  // The way back: one variable, then a redeploy.
+  { VERCEL_ENV: "production", VERCEL_GIT_COMMIT_REF: "main", NEXT_PUBLIC_MILA_NEXT: "0" },
+  // Off Vercel: a local build, the tests.
+  {},
   { VERCEL_ENV: "preview", VERCEL_GIT_COMMIT_REF: "other" },
   // The coach without the rest, and a site key, open nothing either.
   { NEXT_PUBLIC_MILA_AI: "live", NEXT_PUBLIC_APP_CHECK_KEY: "key" },
@@ -119,6 +120,16 @@ test("the preview of mila-ia gets the features with the real coach", async () =>
   assert.match(csp, /https:\/\/firebasevertexai\.googleapis\.com/);
   // Not Analytics: nothing calls it here.
   assert.doesNotMatch(csp, /googletagmanager|google-analytics/);
+});
+
+test("production gets the features with the real coach", async () => {
+  const build = await buildWith({ VERCEL_ENV: "production", VERCEL_GIT_COMMIT_REF: "main" });
+  assert.equal(build.env.NEXT_PUBLIC_MILA_NEXT, "1");
+  assert.equal(build.env.NEXT_PUBLIC_MILA_AI, "live");
+  assert.match(build.env.NEXT_PUBLIC_APP_CHECK_KEY, /^6L/);
+  const csp = build.csp("/(.*)") ?? "";
+  assert.match(csp, /https:\/\/firebasevertexai\.googleapis\.com/);
+  assert.match(csp, /https:\/\/www\.googletagmanager\.com/);
 });
 
 test("a local build has no App Check key: Google refuses localhost", async () => {

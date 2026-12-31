@@ -1,6 +1,6 @@
 # Comptes, coach, plan d'examen, séance du jour — conception
 
-Date : 2026-12-31. Branche `mila-ia`. Statut : à valider par le mainteneur ; rien n'est en ligne.
+Date : 2026-12-31. Branche `mila-ia`. Statut : en production depuis le 2026-12-31, sur accord du mainteneur.
 
 But : la rétention. L'élève revient parce que Mila sait où il en est, lui prépare une petite séance et l'accompagne jusqu'à son examen.
 
@@ -19,7 +19,7 @@ But : la rétention. L'élève revient parce que Mila sait où il en est, lui pr
 | `NEXT_PUBLIC_MILA_NEXT=1` | compte, plan, séance du jour, coach visibles | éteint |
 | `NEXT_PUBLIC_MILA_AI` = `off`, `mock`, `live` | coach coupé, simulé, réel | `off` |
 
-`next.config.ts` allume `NEXT` et `AI=live` seulement pour l'aperçu Vercel de la branche `mila-ia` (`VERCEL_ENV=preview` et `VERCEL_GIT_COMMIT_REF=mila-ia`). La production exige une variable posée à la main. `/tableau` répond « introuvable » si `NEXT` est éteint, et `sw.js` laisse passer `/tableau`. Les phrases « Tout reste sur ton appareil » ont une variante quand `NEXT` est allumé. Les origines Google n'entrent dans les règles de sécurité (CSP) que si `NEXT` est allumé.
+`next.config.ts` allume `NEXT` et `AI=live` en production et pour l'aperçu Vercel de la branche `mila-ia`. `NEXT_PUBLIC_MILA_NEXT=0` dans Vercel, puis un nouveau déploiement, éteint tout. `/tableau` répond « introuvable » si `NEXT` est éteint, et `sw.js` laisse passer `/tableau`. Les phrases « Tout reste sur ton appareil » ont une variante quand `NEXT` est allumé. Les origines Google n'entrent dans les règles de sécurité (CSP) que si `NEXT` est allumé.
 
 ## 3. Fusion des progressions (`lib/progress-merge.ts`, pur)
 

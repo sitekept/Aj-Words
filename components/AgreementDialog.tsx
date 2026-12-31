@@ -7,11 +7,14 @@ import { useMessages } from "@/lib/i18n/context";
 export function AgreementDialog({
   open,
   onReply,
+  onAcceptStart,
   onClose
 }: {
   open: boolean;
   /** From the press itself: accepting may go on to Google's window. */
   onReply: (accepted: boolean) => void;
+  /** The press on « Accepter » begins: time to prepare what follows it. */
+  onAcceptStart?: () => void;
   onClose: () => void;
 }) {
   const t = useMessages().agreement;
@@ -25,7 +28,7 @@ export function AgreementDialog({
           <Button variant="secondary" onClick={() => onReply(false)}>
             {t.refuse}
           </Button>
-          <Button onClick={() => onReply(true)}>{t.accept}</Button>
+          <Button onPointerDown={onAcceptStart} onClick={() => onReply(true)}>{t.accept}</Button>
         </>
       }
     >

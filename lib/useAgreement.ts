@@ -19,6 +19,9 @@ const deviceStore = (): AgreementStore | null => {
   }
 };
 
+/** Accepted on this device, read at the moment of a press. */
+export const hasAccepted = (): boolean => readAgreement(deviceStore())?.accepted === true;
+
 /** The one agreement (lib/agreement.ts), as it stands for this account. */
 export const useAgreement = (uid: string | null) => {
   // Undefined until the device has been read.

@@ -66,8 +66,10 @@ export default defineConfig({
     trace: "retain-on-failure"
   },
   webServer: {
+    // A made-up App Check key: with one, as in production, starting Firebase asks
+    // Google for its script, and a spec sees whether that comes too early.
     command: next
-      ? "npm run build:next && npm run start"
+      ? "NEXT_PUBLIC_APP_CHECK_KEY=e2e npm run build:next && npm run start"
       : curated
         ? "npm run build:curated && npm run start"
         : "npm run build && npm run start",

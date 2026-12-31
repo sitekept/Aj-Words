@@ -1498,6 +1498,8 @@ export function VocabularyApp() {
             (agreement.unanswered && !agreementLater && !inExercise && !accountPanelOpen)
           }
           onReply={replyToAgreement}
+          // Asked by « Se connecter »: Google's window comes right after.
+          onAcceptStart={agreementAsked ? account.prepareSignIn : undefined}
           onClose={() => {
             setAgreementAsked(null);
             setAgreementLater(true);

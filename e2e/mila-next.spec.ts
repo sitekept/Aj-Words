@@ -515,10 +515,13 @@ test("the very first screen signs in too, in either language", async ({ page }) 
   await picker.locator('.language-sign-in[lang="he"]').click();
   await expect(page.locator("html")).toHaveAttribute("lang", "he");
   await expect(page.locator(".exam-picker")).toBeVisible();
-  // The one agreement first, then Google from its own press.
+  // The one agreement first, then Google from its own press: until then the
+  // press on « Se connecter » has reached nobody.
   await expect(agreementDialog(page)).toBeVisible();
+  await page.waitForTimeout(1_000);
   expect(outside).toEqual([]);
   await agreementDialog(page).locator(".button-primary").click();
   await expect(agreementDialog(page)).toHaveCount(0);
   await expect(page.getByRole("dialog").locator("svg[viewBox='0 0 48 48']")).toBeVisible();
+  await expect.poll(() => outside.length).toBeGreaterThan(0);
 });

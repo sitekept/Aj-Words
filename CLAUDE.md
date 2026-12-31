@@ -366,6 +366,10 @@ A list is read in Hebrew as its French self with the fields of its `he` block pu
 - **Two stored values are never translated**: the keys of a label table, and a card tag.
 - **`EXAMS[…].label`, `LIST_SECTION_INFO`, `AUTHORED_CHOICE_*`, `MOTIVATION_PHRASES`, `ENCOURAGEMENT_PHRASES` and `UI_LOCALE` are the French set, kept as French defaults**: code that shows text uses the localized accessor (`examLabel`, `listSectionInfo`, `authoredChoiceEyebrow` / `authoredChoiceFaces`, `motivationPhrases`, `encouragementPhrases`, `uiLocale`) with the `messages` / `locale` in use, or the Hebrew version shows French there.
 
+## Accounts, coach, plan, daily session (`lib/features.ts`)
+
+Live in production since 2026-12-31; design and rules in `docs/superpowers/specs/2026-12-31-mila-ia-design.md`. Everything a student sees of it sits behind `NEXT_ENABLED` / `COACH_MODE`, which `next.config.ts` turns on for the **production deployment** and the `mila-ia` preview only. A local build, `npm run e2e`'s first two passes and the French reference captures run with it **off**: that page must stay identical, while `E2E_NEXT=1` (third pass, `npm run build:next`, coach simulated) covers the page students get. `NEXT_PUBLIC_MILA_NEXT=0` on Vercel plus a redeploy turns it all off. One agreement on the first visit (`lib/agreement.ts`) covers the account, the coach and Google Analytics: never add a consent step elsewhere, and keep `/conditions` true.
+
 ## App mode (`lib/app-mode.ts`)
 
 `CURATED_LIBRARY` / `canEditLibrary`, from `NEXT_PUBLIC_CURATED_LIBRARY` (inlined by Next at build time). Absent ⇒ **authoring**: the full app, and what `npm run dev`, `npm test` and 26 of the 28 spec files use (all but the two `curated-*.spec.ts`). `=1` ⇒ **curated library**: the bundled lists are the only lists — `VocabularyApp` filters the library (and `selectedList`) to `isPublicListId`, so local lists left in storage by an earlier build (the old demo list) stay stored but out of sight, since a tester could neither edit nor delete them.

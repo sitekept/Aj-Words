@@ -2,8 +2,8 @@
 // below, so it is testable under `node --test`.
 //
 // Everything of docs/superpowers/specs/2026-12-31-mila-ia-design.md that a
-// student can see sits behind NEXT_ENABLED. Off (the default, and production
-// until the maintainer sets the variable), the French page keeps the same
+// student can see sits behind NEXT_ENABLED. Off (the default; next.config.ts
+// turns it on for the production deployment), the French page keeps the same
 // texts, the same DOM and the same pixels.
 
 export type CoachMode = "off" | "mock" | "live";

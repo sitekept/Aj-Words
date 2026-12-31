@@ -3,6 +3,7 @@
 import { useEffect, type ComponentProps } from "react";
 import { Button, cx } from "@/components/ui";
 import { loadAccountClient, preloadAccountCode } from "@/lib/account/client";
+import { hasAccepted } from "@/lib/useAgreement";
 import styles from "./account.module.css";
 
 /** Google's mark, in its own colours as its branding rules ask. */
@@ -26,7 +27,8 @@ export function GoogleLogo({ size = 18 }: { size?: number }) {
 /**
  * One press opens Google. The code is fetched from Mila while the page is
  * idle, and Google is only reached once a press begins: the browser lets a
- * window open right after it, not later.
+ * window open right after it, not later. Before the one agreement, a press
+ * reaches nobody: it asks for it, and « Accepter » takes over from there.
  */
 export function GoogleButton({ className, children, ...props }: ComponentProps<typeof Button>) {
   useEffect(() => {
@@ -39,7 +41,11 @@ export function GoogleButton({ className, children, ...props }: ComponentProps<t
       {...props}
       className={cx(styles.googleButton, className)}
       icon={<GoogleLogo />}
-      onPointerDown={() => void loadAccountClient().catch(() => undefined)}
+      onPointerDown={() => {
+        if (hasAccepted()) {
+          void loadAccountClient().catch(() => undefined);
+        }
+      }}
     >
       {children}
     </Button>
