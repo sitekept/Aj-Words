@@ -564,3 +564,24 @@ test("a reminder and a report are saved only when signed in", async () => {
   await tab.controller.signOut();
   assert.equal(db.devices.size, 0);
 });
+
+test("back on the app: what the other device sent arrives after a minute, not on every return", async () => {
+  const { db, tab } = setUp();
+  await signIn(tab);
+  const other = new Tab(new MapStorage(), new FakeClient(db));
+  await signIn(other);
+  tab.answer("alpha");
+  tab.controller.pageChanged("hidden");
+  await settle();
+
+  await other.advance(30_000);
+  other.controller.pageChanged("visible");
+  await settle();
+  assert.deepEqual(other.attempts("alpha"), [], "too soon: nothing is asked");
+
+  await other.advance(31_000);
+  other.controller.pageChanged("visible");
+  await settle();
+  assert.deepEqual(other.attempts("alpha"), [1]);
+  assert.equal(other.reloads, 0, "taken in memory: an exercise under way goes on");
+});

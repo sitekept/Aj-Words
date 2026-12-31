@@ -131,8 +131,8 @@ export interface AccountController {
 export const QUIET_MS = 60_000;
 /** After an exercise: the time for its last answer to reach the lists. */
 export const AFTER_SESSION_MS = 1_500;
-/** Back on the app after this long: look for what other devices sent. */
-export const PULL_AGAIN_MS = 30 * 60_000;
+/** Back on the app this long after the last look: see what other devices sent. */
+export const PULL_AGAIN_MS = 60_000;
 const FIRST_RETRY_MS = 30_000;
 const LAST_RETRY_MS = 15 * 60_000;
 /** Signing out does not wait longer than this for the last sending. */
