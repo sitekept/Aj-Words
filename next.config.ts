@@ -212,6 +212,8 @@ const appCommit = (process.env.VERCEL_GIT_COMMIT_SHA ?? "").slice(0, 7);
 const analyticsEnabled = process.env.VERCEL_ENV === "production" ? "1" : "";
 
 const nextConfig: NextConfig = {
+  // `next dev` would write an AGENTS.md at the root: CLAUDE.md is the guide here.
+  agentRules: false,
   env: {
     NEXT_PUBLIC_APP_VERSION: appVersion,
     NEXT_PUBLIC_APP_COMMIT: appCommit,
