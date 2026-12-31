@@ -1,3 +1,4 @@
+import { COACH_STORAGE_KEYS } from "../coach/store.ts";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { KeyValueStorage } from "../local-backup.ts";
@@ -477,6 +478,9 @@ test("deleting: data, then account; the progress stays, as nobody's", async () =
   await signIn(tab);
   tab.answer("alpha");
   await tab.advance(QUIET_MS);
+  for (const key of COACH_STORAGE_KEYS) {
+    storage.setItem(key, UID);
+  }
   await tab.controller.deleteAccount();
   assert.deepEqual([tab.status, tab.state.notice], ["signed-out", "data-deleted"]);
   assert.deepEqual([db.profiles.size, db.progress.size, db.days.size], [0, 0, 0]);

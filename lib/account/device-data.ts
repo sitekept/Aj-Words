@@ -10,6 +10,7 @@
 // The keys start with `mila.account.` and not `ajwords.v1.`: lib/locale.ts
 // takes any key of that prefix for an existing French tester.
 
+import { clearCoachStorage } from "../coach/store.ts";
 import { DEMO_LIST_ID } from "../demo-list.ts";
 import { BACKUP_PREFIX, listBackupKeys, type KeyValueStorage } from "../local-backup.ts";
 import {
@@ -591,6 +592,8 @@ export const releaseOwner = (storage: KeyValueStorage, uid: string) => {
     for (const key of [LEFT_KEY, DIRTY_KEY, PULL_KEY, DAYS_KEY, PLAN_BASE_KEY, PERSON_KEY, OWNER_KEY]) {
       remove(storage, key);
     }
+    // The agreement given to the coach carries the account's id.
+    clearCoachStorage(storage);
   }
 };
 
