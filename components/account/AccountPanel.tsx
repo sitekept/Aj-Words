@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Check, CloudAlert, CloudOff, LoaderCircle } from "lucide-react";
 import { AccountAvatar } from "@/components/account/AccountAvatar";
 import { ACCOUNT_BUTTON_ID } from "@/components/account/AccountButton";
+import { GoogleButton } from "@/components/account/GoogleButton";
 import { LegalLink } from "@/components/LegalLink";
 import { TaggedText } from "@/components/TaggedText";
 import { ReminderSetting } from "@/components/reminders/ReminderSetting";
@@ -144,9 +145,13 @@ export function AccountPanel({ account, open, inExercise, onClose }: AccountPane
           <>
             <p className={styles.lead}>{t.signInBody}</p>
             <div className={styles.actions}>
-              <Button size="lg" aria-disabled={waiting} onClick={() => void account.signIn()}>
+              <GoogleButton
+                size="lg"
+                aria-disabled={waiting}
+                onClick={() => void account.signIn()}
+              >
                 {waiting ? t.signingIn : t.google}
-              </Button>
+              </GoogleButton>
               <p className={styles.small}>{waiting ? t.signingInHint : t.activityNotice}</p>
               <p className={styles.small}>
                 <TaggedText

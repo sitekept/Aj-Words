@@ -1,5 +1,5 @@
 // One question to the coach, from the tap to what the student may read.
-// Loaded by import() at the first tap on « Pourquoi ? », so a student who never
+// Loaded by import() at the first tap on « Demander au coach », so a student who never
 // asks downloads none of it. Firebase itself only comes with a live call
 // (lib/coach/client.ts).
 

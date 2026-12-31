@@ -8,7 +8,18 @@ export const coach = {
   /** Above « Suivant », without the AI: the word chosen, then what it means. */
   meaning: "Ta réponse, c'est\u00a0: <1/>",
 
-  ask: "Pourquoi\u00a0?",
+  ask: "Demander au coach",
+  /** Above the button, once a wrong answer can be explained. */
+  name: "Ton coach",
+  /** In the library (components/coach/CoachHome.tsx). */
+  home: {
+    title: "Ton coach",
+    text: "Une erreur dans un quiz\u00a0? Touche «\u00a0Demander au coach\u00a0» sous la réponse\u00a0: il t'explique pourquoi.",
+    example: "Voir un exemple",
+    exampleAnswer: "Tu traduis «\u00a0however\u00a0» par «\u00a0donc\u00a0».",
+    exampleCoach:
+      "«\u00a0Donc\u00a0» annonce une conséquence. «\u00a0However\u00a0» marque une opposition, comme «\u00a0cependant\u00a0»."
+  },
   waiting: "Je cherche l'explication…",
   tip: "Repère",
   /** The AI finds a typed answer right; the button is the quiz's own. */

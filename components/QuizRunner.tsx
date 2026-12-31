@@ -958,7 +958,7 @@ export function QuizRunner({
       : messages.quiz.verdict.dontKnow
     : null;
 
-  // The help after a wrong answer: a meaning, « Pourquoi ? », or nothing. Like
+  // The help after a wrong answer: a meaning, « Demander au coach », or nothing. Like
   // the diff above, recomputed at render; « J'avais raison » takes it away.
   const coachList =
     NEXT_ENABLED && coach && feedback && !feedback.isCorrect && !blind
@@ -975,6 +975,9 @@ export function QuizRunner({
           locale
         })
       : null;
+
+  const coachQuestion =
+    help?.kind === "ai" ? help : help?.kind === "meaning" ? help.ask : null;
 
   // What a screen reader hears after each check: the verdict, the expected
   // answer when it was missed, and where we are in the deck. Empty between
@@ -1357,12 +1360,12 @@ export function QuizRunner({
             )}
           </div>
 
-          {coach && coachList && help?.kind === "ai" && COACH_MODE !== "off" ? (
+          {coach && coachList && coachQuestion && COACH_MODE !== "off" ? (
             <CoachWhy
               // Another question, or another account: another coach. What the
               // former was waiting for is dropped.
               key={`${index}:${coach.owner ?? ""}`}
-              decision={help}
+              decision={coachQuestion}
               hooks={coach}
               listId={isBuiltinListId(coachList.id) ? coachList.id : LOCAL_LIST}
               cardId={current.item.id}

@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { CoachHome } from "@/components/coach/CoachHome";
 import { DailyCard } from "@/components/daily/DailyCard";
 import { PlanCard } from "@/components/plan/PlanCard";
 import { PlanSetup } from "@/components/plan/PlanSetup";
 import type { PlanSettings } from "@/lib/exam-plan";
+import { COACH_MODE } from "@/lib/features";
 import type { SubjectId } from "@/lib/study-subject";
 import type { Daily } from "@/lib/useDaily";
 import styles from "./daily.module.css";
@@ -60,6 +62,7 @@ export function DailyHome({
         }}
         onStartMock={onStartMock}
       />
+      {COACH_MODE === "off" ? null : <CoachHome />}
       {setup ? (
         <PlanSetup
           today={daily.today}

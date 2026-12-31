@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
+  ArrowLeftRight,
   Home,
   Languages,
   MessageSquare,
@@ -12,6 +13,7 @@ import {
   SunMoon
 } from "lucide-react";
 import { AccountBanner } from "@/components/account/AccountBanner";
+import { AccountInvite } from "@/components/account/AccountInvite";
 import { AccountButton } from "@/components/account/AccountButton";
 import { AccountPanel } from "@/components/account/AccountPanel";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -338,6 +340,10 @@ export function VocabularyApp() {
   const cloudSync = useCloudSync(store);
   const [syncModalOpen, setSyncModalOpen] = useState(false);
   const [accountPanelOpen, setAccountPanelOpen] = useState(false);
+  /** Pressed on the language screen, before the account exists (no language yet). */
+  const [signInWaiting, setSignInWaiting] = useState(false);
+  /** The panel came with a press on « Se connecter »: it leaves with the success. */
+  const panelLeaves = useRef(false);
   const [selectedListId, setSelectedListId] = useState<string | null>(null);
   // What was chosen on the welcome screen — an exam, or « Listes
   // personnalisées » (null until chosen) — and whether the student is on the
@@ -1154,9 +1160,32 @@ export function VocabularyApp() {
     }
   });
 
-  // « Pourquoi ? » under a wrong answer. Signing in goes through the account
-  // panel: it loads Google before the press that opens its window, and says
-  // who sees the activity. The exercise stays behind it.
+  // From the press itself: Google's window opens at once, over the panel that
+  // says what is going on (and why, if it stops).
+  const signInNow = () => {
+    panelLeaves.current = true;
+    setAccountPanelOpen(true);
+    void account.signIn();
+  };
+
+  const accountStatus = account.state.status;
+  useEffect(() => {
+    if (signInWaiting && accountStatus === "signed-out") {
+      setSignInWaiting(false);
+      panelLeaves.current = true;
+      setAccountPanelOpen(true);
+      void account.signIn();
+    }
+  }, [signInWaiting, accountStatus, account]);
+  useEffect(() => {
+    if (panelLeaves.current && accountStatus === "signed-in") {
+      panelLeaves.current = false;
+      setAccountPanelOpen(false);
+    }
+  }, [accountStatus]);
+
+  // « Demander au coach » under a wrong answer. The exercise stays behind the
+  // account panel, which also says who sees the activity.
   const coach: CoachHooks = {
     owner: account.state.uid,
     onCoach: (source) => {
@@ -1166,7 +1195,7 @@ export function VocabularyApp() {
       }
     },
     onReport: account.saveReport,
-    onSignIn: () => setAccountPanelOpen(true)
+    onSignIn: signInNow
   };
 
   const startMock = (id: string) => {
@@ -1261,6 +1290,15 @@ export function VocabularyApp() {
             currentLocale={pickingLocale ? locale : null}
             onChoose={chooseLocale}
             onCancel={pickingLocale && locale ? cancelLocaleChange : undefined}
+            // First visit only: later, the button is on every other screen.
+            onSignIn={
+              NEXT_ENABLED && !locale
+                ? (next) => {
+                    setSignInWaiting(true);
+                    chooseLocale(next);
+                  }
+                : undefined
+            }
           />
         </main>
         {localeConfirmModal}
@@ -1303,8 +1341,8 @@ export function VocabularyApp() {
           <BrandLogo />
         </header>
       ) : (
-        <header className="app-topbar">
-          <button type="button" className="brand-button" onClick={goHome}>
+        <header className={cx("app-topbar", NEXT_ENABLED && "app-topbar-next")}>
+          <button type="button" className="brand-button" onClick={NEXT_ENABLED ? changeExam : goHome}>
             <BrandLogo />
             <strong>{messages.shell.brand}</strong>
           </button>
@@ -1330,9 +1368,23 @@ export function VocabularyApp() {
                 <SunMoon size={19} />
               )}
             </IconButton>
-            <Button variant="ghost" size="sm" icon={<Home size={17} />} onClick={goHome}>
-              {messages.shell.home}
-            </Button>
+            {NEXT_ENABLED ? (
+              showExamPicker ? null : (
+                <Button
+                  className="topbar-exam"
+                  variant="outline"
+                  size="sm"
+                  icon={<ArrowLeftRight size={16} aria-hidden="true" />}
+                  onClick={changeExam}
+                >
+                  {messages.library.current.change}
+                </Button>
+              )
+            ) : (
+              <Button variant="ghost" size="sm" icon={<Home size={17} />} onClick={goHome}>
+                {messages.shell.home}
+              </Button>
+            )}
             {cloudSync.cloudEnabled ? (
               <Button
                 className="topbar-transfer"
@@ -1359,6 +1411,7 @@ export function VocabularyApp() {
               state={account.state}
               compact={canEditLibrary}
               onOpen={() => setAccountPanelOpen(true)}
+              onSignIn={signInNow}
             />
           </div>
         </header>
@@ -1408,6 +1461,11 @@ export function VocabularyApp() {
             onChoose={chooseExam}
             onCancel={exam && pickingExam ? cancelExamChange : undefined}
             onChangeLanguage={openLanguagePicker}
+            invite={
+              NEXT_ENABLED ? (
+                <AccountInvite state={account.state} onSignIn={signInNow} />
+              ) : undefined
+            }
           />
           <div className="exam-home-foot">{appFooter}</div>
         </main>

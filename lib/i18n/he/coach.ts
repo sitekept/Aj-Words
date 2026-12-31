@@ -6,7 +6,15 @@ import type { CoachMessages } from "../fr/coach.ts";
 export const coach = {
   meaning: "פירוש התשובה שלכם: <1/>",
 
-  ask: "למה?",
+  ask: "שאלה למאמן",
+  name: "המאמן שלכם",
+  home: {
+    title: "המאמן שלכם",
+    text: "טעיתם בבוחן? לחצו על \"שאלה למאמן\" מתחת לתשובה ותקבלו הסבר לטעות.",
+    example: "דוגמה",
+    exampleAnswer: "תרגמתם את המילה \"however\" כ\"לכן\".",
+    exampleCoach: "המילה \"לכן\" מציגה תוצאה. המילה \"however\" מציגה ניגוד, כמו \"עם זאת\"."
+  },
   waiting: "מחפשים הסבר…",
   tip: "טיפ",
   // The button is quiz.actions.iWasRight.

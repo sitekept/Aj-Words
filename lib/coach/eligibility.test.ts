@@ -40,14 +40,16 @@ const ask = (item: VocabularyItem, userAnswer: string, more: Partial<CoachInput>
 };
 
 test("a word chosen among the list's is explained by its own card, both ways", () => {
-  assert.deepEqual(ask(words[0], "auparavant, précédemment"), {
-    kind: "meaning",
-    meanings: [{ cardId: "2", term: "previously", meaning: "auparavant, précédemment" }]
-  });
-  assert.deepEqual(ask(words[0], "eventually", { direction: "reverse" }), {
-    kind: "meaning",
-    meanings: [{ cardId: "3", term: "eventually", meaning: "finalement" }]
-  });
+  const forward = ask(words[0], "auparavant, précédemment");
+  assert.deepEqual(forward.kind === "meaning" && forward.meanings, [
+    { cardId: "2", term: "previously", meaning: "auparavant, précédemment" }
+  ]);
+  const back = ask(words[0], "eventually", { direction: "reverse" });
+  assert.deepEqual(back.kind === "meaning" && back.meanings, [
+    { cardId: "3", term: "eventually", meaning: "finalement" }
+  ]);
+  // The coach stays within reach: these are most of the mistakes in vocabulary.
+  assert.equal(forward.kind === "meaning" && forward.ask?.kind, "ai");
 });
 
 test("another word of the list, typed, is explained the same way, one synonym being enough", () => {

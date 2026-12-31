@@ -4766,6 +4766,38 @@ html[lang="he"] .locale-only-fr {
   flex: none;
 }
 
+/* « Se connecter » under each language of the first screen. */
+.language-sign-in {
+  width: 100%;
+  margin-block-start: 10px;
+}
+
+/* The topbar with accounts: « Changer d'examen » and « Se connecter » keep
+   their words on a phone, on two lines, and the language is on the screens
+   below (LanguageButton). */
+@media (max-width: 520px) {
+  .app-topbar-next {
+    gap: 8px;
+  }
+
+  .app-topbar-next .brand-button strong,
+  .app-topbar-next .language-toggle {
+    display: none;
+  }
+
+  .app-topbar-next .button-sm {
+    padding-inline: 10px;
+    font-size: 0.84rem;
+    line-height: 1.15;
+    text-align: start;
+    white-space: normal;
+  }
+
+  .app-topbar-next .topbar-exam {
+    max-width: 122px;
+  }
+}
+
 /* ==========================================================================
    Right to left (Hebrew: <html lang="he" dir="rtl">).
    Most rules above use logical properties, so they turn with the writing

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { InstallAppGuide } from "@/components/InstallAppGuide";
 import { LanguageButton } from "@/components/LanguageButton";
@@ -28,6 +29,8 @@ interface ExamPickerProps {
   onCancel?: () => void;
   /** The « Langue » control, at the top of the card (LanguageButton). */
   onChangeLanguage?: () => void;
+  /** Signing in, between the welcome and the choices (AccountInvite). */
+  invite?: ReactNode;
 }
 
 /**
@@ -40,7 +43,8 @@ export function ExamPicker({
   lists,
   onChoose,
   onCancel,
-  onChangeLanguage
+  onChangeLanguage,
+  invite
 }: ExamPickerProps) {
   const changing = Boolean(onCancel);
   const messages = useMessages();
@@ -74,6 +78,8 @@ export function ExamPicker({
         </p>
         <InstallAppGuide />
       </div>
+
+      {invite}
 
       {choices.length ? (
         <>

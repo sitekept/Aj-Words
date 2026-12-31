@@ -51,6 +51,12 @@ export const plan = {
     another: "Préparer un autre examen",
     goOn: "Continuer sans date"
   },
+  /** The date field of the form (components/plan/DayPicker.tsx). */
+  calendar: {
+    choose: "Choisis une date",
+    previous: "Mois précédent",
+    next: "Mois suivant"
+  },
   setup: {
     title: "Mon plan d’examen",
     subject: "Matière",

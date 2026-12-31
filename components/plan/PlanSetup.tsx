@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
 import { ChevronDown } from "lucide-react";
+import { DayPicker } from "@/components/plan/DayPicker";
 import { Button, Modal, cx } from "@/components/ui";
 import { defaultPlanSubject, livePlan } from "@/lib/daily-view";
 import {
@@ -215,25 +216,20 @@ export function PlanSetup({
           {renderError("subject")}
         </label>
 
-        <label className="field" htmlFor={`${id}-date`}>
-          <span>{t.date}</span>
-          <input
-            id={`${id}-date`}
-            data-field="date"
-            className={styles.date}
-            type="date"
-            min={today}
-            max={addDays(today, MAX_PLAN_DAYS)}
-            value={date}
-            aria-invalid={Boolean(errorOf("date"))}
-            aria-describedby={errorId("date")}
-            onChange={(event) => {
-              setDate(event.target.value);
-              forget("date");
-            }}
-          />
-          {renderError("date")}
-        </label>
+        <DayPicker
+          label={t.date}
+          value={date}
+          today={today}
+          min={today}
+          max={addDays(today, MAX_PLAN_DAYS)}
+          invalid={Boolean(errorOf("date"))}
+          describedBy={errorId("date")}
+          error={renderError("date")}
+          onChange={(day) => {
+            setDate(day);
+            forget("date");
+          }}
+        />
 
         <fieldset className={styles.minutes}>
           <legend>{t.minutes}</legend>

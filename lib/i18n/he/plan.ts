@@ -48,6 +48,11 @@ export const plan = {
     another: "הכנה למבחן אחר",
     goOn: "המשך בלי תאריך"
   },
+  calendar: {
+    choose: "בחרו תאריך",
+    previous: "החודש הקודם",
+    next: "החודש הבא"
+  },
   setup: {
     title: "התוכנית שלי למבחן",
     subject: "נושא",

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import {
   EXAM_CHOICE_KEY,
   frenchCards,
@@ -118,6 +118,19 @@ const expectNoOverflow = async (page: Page) => {
     () => document.documentElement.scrollWidth - window.innerWidth
   );
   expect(extra).toBeLessThanOrEqual(0);
+};
+
+/** Chooses the exam's date in Mila's own calendar, a day in `days`. */
+const pickDay = async (form: Locator, days: number) => {
+  await form.locator('[data-field="date"]').click();
+  const day = form.locator(`[data-day="${inDays(days)}"]`);
+  // The next month at the most: the head's second button.
+  if (!(await day.count())) {
+    await form.locator('[role="group"] .icon-button').last().click();
+  }
+  await day.click();
+  await expect(form.locator('[data-field="date"]')).toHaveAttribute("data-value", inDays(days));
+  await expect(form.locator("[data-day]")).toHaveCount(0);
 };
 
 const inDays = (days: number) => {
@@ -248,6 +261,7 @@ test.describe("in French", () => {
     await expect(page.locator(".mode-grid")).toBeVisible();
     await expect(card(page)).toHaveCount(0);
     await page.locator(".brand-button").click();
+    await page.locator(".exam-picker").getByRole("button", { name: "Annuler" }).click();
     await expect(daily(page).getByRole("button", { name: "Reprendre" })).toBeVisible();
   });
 
@@ -260,7 +274,7 @@ test.describe("in French", () => {
     await goOn(page);
     await answer(page);
     await page.locator(".study-exit").click();
-    await page.locator(".language-toggle").click();
+    await page.locator(".language-toggle:visible, .language-button:visible").first().click();
     await page.locator('button.language-choice[lang="he"]').click();
     await page.getByRole("dialog").locator(".button-primary").click();
 
@@ -279,7 +293,7 @@ test.describe("in French", () => {
     await plan(page).getByRole("button", { name: "Créer mon plan" }).click();
     const form = page.getByRole("dialog");
     await form.getByLabel("Matière").selectOption("yael");
-    await form.getByLabel("Date de l’examen").fill(inDays(3));
+    await pickDay(form, 3);
     await form.getByRole("button", { name: "Créer mon plan" }).click();
     await expect(form).toHaveCount(0);
 
@@ -307,7 +321,7 @@ test.describe("in French", () => {
     // Several courses and no history: the student says which.
     await daily(page).getByRole("button", { name: "Micro-économie" }).click();
     await expect(card(page)).toBeVisible();
-    const why = page.getByRole("button", { name: "Pourquoi ?" });
+    const why = page.getByRole("button", { name: "Demander au coach" });
     // Not every wrong answer has something to explain: the first that has.
     await expect(async () => {
       if (await feedback(page).count()) {
@@ -334,11 +348,41 @@ test.describe("in French", () => {
     await expect(feedback(page)).toBeVisible();
   });
 
+  test("the logo and « Changer d’examen » lead to the choice of the exam", async ({ page }) => {
+    await openHome(page);
+    const change = page.locator(".topbar-exam");
+    await expect(change).toHaveText("Changer d’examen");
+    await expect(change).toBeInViewport();
+    for (const button of [page.locator(".brand-button"), change]) {
+      await button.click();
+      await expect(page.locator(".exam-picker")).toBeVisible();
+      await expect(change).toHaveCount(0);
+      await expect(accountButton(page)).toBeInViewport();
+      await expectNoOverflow(page);
+      await page.locator(".exam-picker").getByRole("button", { name: "Annuler" }).click();
+      await expect(daily(page)).toBeVisible();
+    }
+  });
+
+  test("« Se connecter » goes straight to Google, and says so when it cannot", async ({ page }) => {
+    await openHome(page);
+    expect(outside).toEqual([]);
+    await accountButton(page).click();
+    // Google is out of reach here: the reason, and the same press again.
+    const panel = page.getByRole("dialog");
+    await expect(panel.getByRole("status").first()).not.toBeEmpty({ timeout: 20_000 });
+    await expect(panel.getByRole("button", { name: "Continuer avec Google" })).toBeVisible();
+    expect(outside.length).toBeGreaterThan(0);
+  });
+
   test("the terms: linked from the home and from the sign-in, in this language", async ({ page }) => {
     await openHome(page);
     await expect(page.locator('.app-footer a[href="/conditions"]').first()).toBeAttached();
-    await accountButton(page).click();
-    await expect(page.getByRole("dialog").locator('a[href="/conditions"]')).toBeVisible();
+    // The first screen: what an account is for, Google at one press, the terms.
+    await page.locator(".brand-button").click();
+    await expect(page.locator(".exam-picker").getByRole("button", { name: "Continuer avec Google" })).toBeVisible();
+    await expect(page.locator('.exam-picker a[href="/conditions"]')).toBeVisible();
+    expect(outside).toEqual([]);
     await page.goto("/conditions");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Conditions et confidentialité");
     await expect(page.getByRole("heading", { level: 2 })).toHaveCount(6);
@@ -364,13 +408,13 @@ test.describe("in French", () => {
     await page.locator(".choice-option").first().click();
     await page.locator('button[type="submit"]').click();
     await expect(count(page)).toHaveText("2 / 18");
-    await expect(page.getByRole("button", { name: "Pourquoi ?" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Demander au coach" })).toHaveCount(0);
     await page.locator(".study-exit").click();
 
     await page.goto(`/?list=${FIRST_LIST}`);
     await page.getByRole("button", { name: "Chrono examen", exact: true }).click();
     await answer(page, false);
-    await expect(page.getByRole("button", { name: "Pourquoi ?" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Demander au coach" })).toHaveCount(0);
     await expect(card(page)).not.toContainText("Ta réponse, c'est");
   });
 });
@@ -405,10 +449,29 @@ test.describe("in Hebrew", () => {
     await expect(form.locator('option[value="amirnet"]')).toHaveCount(1);
     await expect(form.locator('option[value="yael"]')).toHaveCount(0);
     await form.locator("select").first().selectOption("amirnet");
-    await form.locator('input[type="date"]').fill(inDays(3));
+    await pickDay(form, 3);
     await form.locator(".button-primary").last().click();
     await expect(form).toHaveCount(0);
     await expect(plan(page).locator("#plan-title")).toContainText("3");
     await expectNoOverflow(page);
   });
+});
+
+test("the very first screen signs in too, in either language", async ({ page }) => {
+  await page.addInitScript(() => {
+    if (!window.sessionStorage.getItem("e2e.first")) {
+      window.sessionStorage.setItem("e2e.first", "1");
+      window.localStorage.clear();
+    }
+  });
+  await page.goto("/");
+  const picker = page.locator(".language-picker");
+  await expect(picker.locator(".language-sign-in")).toHaveCount(2);
+  await expectNoOverflow(page);
+  await page.waitForTimeout(2_000);
+  expect(outside).toEqual([]);
+  await picker.locator('.language-sign-in[lang="he"]').click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "he");
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.locator(".exam-picker")).toBeVisible();
 });

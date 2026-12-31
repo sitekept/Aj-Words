@@ -22,7 +22,8 @@ const errors = {
     "Ce n’est pas le compte connecté ici. Réessaie et choisis le même compte Google.",
   storage:
     "Il n’y a plus assez de place sur cet appareil pour mettre de côté la progression actuelle. Rien n’a changé. Libère un peu d’espace, puis réessaie.",
-  unknown: "Google n’a pas répondu comme prévu. Réessaie dans un moment."
+  unknown:
+    "Google n’a pas répondu comme prévu. Si tu as un bloqueur de publicités, désactive-le pour Mila, puis réessaie."
 } satisfies Record<SignInErrorKind, string>;
 
 /** What happened to the account without the student asking, or once deleted. */
@@ -48,6 +49,8 @@ export const account = {
   signInTitle: "Garde ta progression partout",
   signInBody:
     "Avec un compte Google, tu retrouves ta progression sur tous tes appareils. Sans compte, tout Mila reste ouvert.",
+  /** On the first screen (AccountInvite). */
+  inviteBody: "Retrouve-la sur ton téléphone et sur ton ordi. C’est facultatif.",
   google: "Continuer avec Google",
   signingIn: "Connexion en cours…",
   signingInHint: "Termine dans la fenêtre Google.",

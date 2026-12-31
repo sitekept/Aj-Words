@@ -1,5 +1,6 @@
 import { Fragment, useEffect } from "react";
 import { Check } from "lucide-react";
+import { GoogleButton } from "@/components/account/GoogleButton";
 import { BrandLogo } from "@/components/BrandLogo";
 import { Button, cx } from "@/components/ui";
 import { MESSAGES } from "@/lib/i18n";
@@ -15,6 +16,8 @@ interface LanguagePickerProps {
   onChoose: (locale: Locale) => void;
   /** Present only when changing language: goes back without changing anything. */
   onCancel?: () => void;
+  /** Chooses this language and opens Google. Absent: no account here. */
+  onSignIn?: (locale: Locale) => void;
 }
 
 /**
@@ -26,7 +29,8 @@ interface LanguagePickerProps {
 export function LanguagePicker({
   currentLocale,
   onChoose,
-  onCancel
+  onCancel,
+  onSignIn
 }: LanguagePickerProps) {
   const messages = useMessages();
   const changing = Boolean(onCancel);
@@ -96,6 +100,16 @@ export function LanguagePicker({
                   </span>
                 ) : null}
               </button>
+              {onSignIn ? (
+                <GoogleButton
+                  className="language-sign-in"
+                  lang={locale}
+                  dir={localeDirection(locale)}
+                  onClick={() => onSignIn(locale)}
+                >
+                  {MESSAGES[locale].account.signIn}
+                </GoogleButton>
+              ) : null}
             </li>
           );
         })}

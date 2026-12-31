@@ -1,5 +1,5 @@
-import { UserRound } from "lucide-react";
 import { AccountAvatar } from "@/components/account/AccountAvatar";
+import { GoogleButton } from "@/components/account/GoogleButton";
 import { Button, cx } from "@/components/ui";
 import type { AccountState } from "@/lib/account/controller";
 import { useMessages } from "@/lib/i18n/context";
@@ -13,10 +13,12 @@ interface AccountButtonProps {
   /** The top bar already holds « Nouvelle liste »: only the figure on a phone. */
   compact?: boolean;
   onOpen: () => void;
+  /** Signed out: straight to Google. */
+  onSignIn: () => void;
 }
 
 /** The top bar's account control: « Se connecter », or the student's face and first name. */
-export function AccountButton({ state, compact, onOpen }: AccountButtonProps) {
+export function AccountButton({ state, compact, onOpen, onSignIn }: AccountButtonProps) {
   const t = useMessages().account;
   if (state.status === "off") {
     return null;
@@ -25,33 +27,37 @@ export function AccountButton({ state, compact, onOpen }: AccountButtonProps) {
   const signedOut = state.status === "signed-out" || state.status === "signing-in";
   const firstName = state.user?.firstName ?? "";
 
-  // One button in every state: the panel gives the focus back to it, whoever
-  // is signed in by then.
+  // One id in every state: the panel gives the focus back to it, whoever is
+  // signed in by then.
+  if (signedOut) {
+    return (
+      <GoogleButton
+        id={ACCOUNT_BUTTON_ID}
+        className={cx(styles.button, compact && styles.compact)}
+        size="sm"
+        aria-haspopup="dialog"
+        onClick={onSignIn}
+      >
+        <span className={styles.buttonLabel}>{t.signIn}</span>
+      </GoogleButton>
+    );
+  }
   return (
     <Button
       id={ACCOUNT_BUTTON_ID}
-      className={cx(styles.button, !signedOut && styles.buttonSignedIn, compact && styles.compact)}
+      className={cx(styles.button, styles.buttonSignedIn, compact && styles.compact)}
       variant="outline"
       size="sm"
       aria-haspopup="dialog"
-      aria-label={signedOut ? undefined : t.open(firstName)}
+      aria-label={t.open(firstName)}
       onClick={onOpen}
     >
-      {signedOut ? (
-        <>
-          <UserRound className={styles.buttonIcon} size={18} aria-hidden="true" />
-          <span className={styles.buttonLabel}>{t.signIn}</span>
-        </>
-      ) : (
-        <>
-          <AccountAvatar user={state.user} />
-          {firstName ? (
-            <span className={styles.buttonLabel} dir="auto">
-              {firstName}
-            </span>
-          ) : null}
-        </>
-      )}
+      <AccountAvatar user={state.user} />
+      {firstName ? (
+        <span className={styles.buttonLabel} dir="auto">
+          {firstName}
+        </span>
+      ) : null}
     </Button>
   );
 }

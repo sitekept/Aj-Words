@@ -1,9 +1,10 @@
-// After a wrong answer, does « Pourquoi ? » exist, and who answers it?
+// After a wrong answer, does « Demander au coach » exist, and who answers it?
 // Pure. Three outcomes:
 //
 // - none: nothing useful or safe to say, so no button;
 // - meaning: the answer given is another card's answer, so the app shows that
-//   card's own pair. Exact, immediate, offline, no account;
+//   card's own pair. Exact, immediate, offline, no account. The button is
+//   there too: these are most of the mistakes in vocabulary;
 // - ai: something to compare that only a model can put into words.
 
 import { checkAnswer, diffTypedAnswer, foldAnswer } from "../answer-matching.ts";
@@ -47,10 +48,18 @@ export interface CoachMeaning {
   meaning: string;
 }
 
+/** What the button « Demander au coach » would send. */
+export interface CoachQuestion {
+  kind: "ai";
+  request: CoachRequest;
+  typed: boolean;
+}
+
 export type CoachDecision =
   | { kind: "none"; reason: NoCoachReason }
-  | { kind: "meaning"; meanings: CoachMeaning[] }
-  | { kind: "ai"; request: CoachRequest; typed: boolean };
+  /** `ask`: the meaning is said at once, and the coach can still say more. */
+  | { kind: "meaning"; meanings: CoachMeaning[]; ask: CoachQuestion | null }
+  | CoachQuestion;
 
 export interface CoachInput {
   item: VocabularyItem;
@@ -221,7 +230,17 @@ export const coachDecision = (input: CoachInput): CoachDecision => {
   // Before the typo rule: « עם » for « אם » is one letter away and still
   // another word of the list, which its own card explains.
   const meanings = findMeanings(input);
-  if (meanings.length) return { kind: "meaning", meanings };
+  const built = buildCoachRequest({
+    question: prompt,
+    correct: correctAnswer,
+    answer: userAnswer,
+    note: item.note,
+    locale
+  });
+  const question: CoachQuestion | null = built.ok
+    ? { kind: "ai", request: built.request, typed }
+    : null;
+  if (meanings.length) return { kind: "meaning", meanings, ask: question };
 
   if (typed) {
     if (isTypo(input)) return none("typo");
@@ -232,12 +251,5 @@ export const coachDecision = (input: CoachInput): CoachDecision => {
     }
   }
 
-  const built = buildCoachRequest({
-    question: prompt,
-    correct: correctAnswer,
-    answer: userAnswer,
-    note: item.note,
-    locale
-  });
-  return built.ok ? { kind: "ai", request: built.request, typed } : none(built.reason);
+  return question ?? none(built.ok ? "nothing-to-compare" : built.reason);
 };

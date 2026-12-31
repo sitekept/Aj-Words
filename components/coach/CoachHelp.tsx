@@ -4,7 +4,7 @@
 //
 // - CoachMeaning: the word chosen is another card's answer, so its meaning is
 //   shown at once. No AI, no account, no network.
-// - CoachWhy: « Pourquoi ? », then the agreement, the wait and the explanation.
+// - CoachWhy: « Demander au coach », then the agreement, the wait and the explanation.
 //
 // Which one, if any, is decided by `coachDecision` (lib/coach/eligibility.ts),
 // called by components/QuizRunner.tsx. CoachWhy sits BELOW « Suivant »: an
@@ -20,7 +20,7 @@ import { TaggedText } from "@/components/TaggedText";
 import { Button, Modal } from "@/components/ui";
 import type { ReportDoc } from "@/lib/account/model";
 import type { CoachError, CoachOutcome } from "@/lib/coach/client";
-import type { CoachDecision, CoachMeaning as Meaning } from "@/lib/coach/eligibility";
+import type { CoachQuestion, CoachMeaning as Meaning } from "@/lib/coach/eligibility";
 import { COACH_MODE } from "@/lib/features";
 import { useLocale, useMessages } from "@/lib/i18n/context";
 import { useCardDir } from "@/lib/useCardDir";
@@ -124,7 +124,7 @@ export function CoachWhy({
   cardId,
   nextButton
 }: {
-  decision: Extract<CoachDecision, { kind: "ai" }>;
+  decision: CoachQuestion;
   hooks: CoachHooks;
   /** « local » for a list made in the app: its id stays on the device. */
   listId: string;
@@ -278,6 +278,10 @@ export function CoachWhy({
 
   return (
     <div className={styles.why} ref={panelRef}>
+      <p className={styles.name}>
+        <MessageCircleQuestion size={20} aria-hidden="true" />
+        {texts.name}
+      </p>
       {/* Mounted from the start, or its first text would not be announced. */}
       <div className={styles.said} aria-live="polite">
         {said()}
@@ -292,9 +296,7 @@ export function CoachWhy({
       {showsAsk ? (
         <Button
           className={styles.ask}
-          variant="outline"
-          size="sm"
-          icon={<MessageCircleQuestion size={17} aria-hidden="true" />}
+          variant="secondary"
           // Not `disabled`, which would throw the focus away during the wait.
           aria-disabled={waiting || undefined}
           onClick={() => void askNow()}

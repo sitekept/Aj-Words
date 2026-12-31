@@ -1,0 +1,126 @@
+/* The date of the exam and its calendar. Tokens and logical properties only:
+   dark and right to left follow on their own. */
+
+.field {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.label {
+  font-weight: 780;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  padding: 10px 12px;
+  font: inherit;
+  font-weight: 700;
+  text-align: start;
+}
+
+.trigger svg {
+  flex: 0 0 auto;
+  color: var(--accent-strong);
+}
+
+.trigger[aria-expanded="true"] {
+  border-color: var(--primary);
+}
+
+.empty {
+  color: var(--muted);
+}
+
+.invalid {
+  border-color: var(--danger);
+}
+
+.panel {
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-soft);
+  padding: 8px;
+  scroll-margin: 12px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.head p {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.head p::first-letter {
+  text-transform: uppercase;
+}
+
+.grid {
+  width: 100%;
+  margin-block-start: 4px;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.grid th {
+  height: 32px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.grid td {
+  padding: 1px;
+  text-align: center;
+}
+
+.day {
+  width: 100%;
+  max-width: 48px;
+  height: 44px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: none;
+  color: var(--text);
+  padding: 0;
+  font: inherit;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.day:disabled {
+  color: var(--muted);
+  opacity: 0.45;
+  cursor: default;
+}
+
+.today {
+  border-color: var(--accent-line);
+}
+
+.chosen {
+  background: var(--primary);
+  color: #fff;
+}
+
+@media (hover: hover) {
+  .day:not(:disabled, .chosen):hover {
+    background: var(--primary-soft);
+    color: var(--primary-strong);
+  }
+}

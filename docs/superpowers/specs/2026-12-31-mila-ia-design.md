@@ -89,7 +89,7 @@ Derrière `NEXT`. Chargé après l'ouverture, seulement sur le domaine de produc
 
 ## 7. Coach d'erreurs (`lib/coach/`)
 
-« Pourquoi ? » après une réponse fausse, jamais en examen. Deux étages :
+« Demander au coach » après une réponse fausse, jamais en examen. Deux étages :
 
 1. **Sans IA, sans compte** : à une question à choix de vocabulaire, si le mot choisi est la réponse d'une autre carte de la liste, Mila affiche son sens (« previously : auparavant »). Exact, immédiat, hors connexion.
 2. **Avec l'IA, élève connecté** : les autres erreurs où il y a quelque chose à comparer.

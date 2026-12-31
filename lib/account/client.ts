@@ -7,6 +7,7 @@ import type { FirebaseApp } from "firebase/app";
 import type { User } from "firebase/auth";
 import { APP_CHECK_SITE_KEY, FIREBASE_CONFIG } from "./firebase-config.ts";
 import { MAX_FIRST_NAME } from "./model.ts";
+import { withWindowOpen } from "./open-window.ts";
 import type { AccountDb } from "./sync.ts";
 
 export interface AccountUser {
@@ -98,6 +99,17 @@ export const loadFirebaseApp = once(async (): Promise<FirebaseApp> => {
   return app;
 });
 
+/** Fetches the code from Mila's own address, starts nothing: Google is not reached. */
+export const preloadAccountCode = (): void => {
+  void Promise.all([
+    import("firebase/app"),
+    import("firebase/auth"),
+    import("firebase/firestore/lite"),
+    import("./firestore-db.ts"),
+    APP_CHECK_SITE_KEY ? import("firebase/app-check") : null
+  ]).catch(() => undefined);
+};
+
 export const loadAccountClient = once(async (): Promise<AccountClient> => {
   const [app, authModule, lite, { createFirestoreDb }] = await Promise.all([
     loadFirebaseApp(),
@@ -129,7 +141,9 @@ export const loadAccountClient = once(async (): Promise<AccountClient> => {
       ),
     signIn: async (locale) => {
       auth.languageCode = locale;
-      const { user } = await authModule.signInWithPopup(auth, googleProvider());
+      const { user } = await withWindowOpen(() =>
+        authModule.signInWithPopup(auth, googleProvider())
+      );
       return accountUser(user);
     },
     signOut: () => authModule.signOut(auth),
@@ -137,7 +151,7 @@ export const loadAccountClient = once(async (): Promise<AccountClient> => {
       const user = currentUser();
       const signedInAt = Date.parse(user.metadata.lastSignInTime ?? "");
       if (force || !(Date.now() - signedInAt < RECENT_SIGN_IN_MS)) {
-        await authModule.reauthenticateWithPopup(user, googleProvider());
+        await withWindowOpen(() => authModule.reauthenticateWithPopup(user, googleProvider()));
       }
     },
     deleteUser: async () => authModule.deleteUser(currentUser())

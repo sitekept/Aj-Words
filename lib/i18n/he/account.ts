@@ -17,7 +17,8 @@ export const account = {
     "wrong-account": "זה לא החשבון שמחובר כאן. נסו שוב ובחרו את אותו חשבון Google.",
     storage:
       "אין מספיק מקום במכשיר הזה כדי לשמור בצד את ההתקדמות הנוכחית. שום דבר לא השתנה. פנו מעט מקום ונסו שוב.",
-    unknown: "Google לא הגיבה כצפוי. נסו שוב בעוד רגע."
+    unknown:
+    "לא התקבלה מ-Google התשובה הצפויה. אם יש לכם חוסם פרסומות, השביתו אותו עבור Mila ונסו שוב."
   },
   notices: {
     "session-ended":
@@ -30,6 +31,7 @@ export const account = {
   signInTitle: "ההתקדמות שלכם בכל מקום",
   signInBody:
     "עם חשבון Google מוצאים את ההתקדמות בכל המכשירים. גם בלי חשבון, הכול ב-Mila פתוח.",
+  inviteBody: "היא תחכה לכם בטלפון ובמחשב. לא חובה.",
   google: "המשך עם Google",
   signingIn: "מתחברים…",
   signingInHint: "סיימו את ההתחברות בחלון של Google.",
