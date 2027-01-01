@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { linkHandle } from "./open-window.ts";
 
@@ -21,3 +22,15 @@ test("a link's window counts as closed once the student is back for a while", ()
   now += 8_000;
   assert.equal(handle.closed, true);
 });
+
+// /tableau shipped without it, and its button did nothing behind AdBlock.
+for (const file of ["lib/account/client.ts", "app/tableau/connection.ts"]) {
+  test(`${file} opens every Google window through withWindowOpen`, () => {
+    const source = readFileSync(new URL(`../../${file}`, import.meta.url), "utf8");
+    const calls = source.match(/\w+WithPopup\(/g) ?? [];
+    const wrapped =
+      source.match(/withWindowOpen\(\(\) =>\s*(?:authModule\.)?\w+WithPopup\(/g) ?? [];
+    assert.ok(calls.length > 0);
+    assert.equal(wrapped.length, calls.length);
+  });
+}

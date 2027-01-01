@@ -28,6 +28,7 @@ import {
 } from "firebase/firestore/lite";
 import { FIREBASE_CONFIG } from "@/lib/account/firebase-config";
 import type { DayDoc } from "@/lib/account/model";
+import { withWindowOpen } from "@/lib/account/open-window";
 import {
   ANALYTICS_SCOPE,
   audienceRequest,
@@ -78,7 +79,7 @@ export const signIn = (): Promise<void> =>
   guarded(async () => {
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: "select_account" });
-    await signInWithPopup(auth, provider);
+    await withWindowOpen(() => signInWithPopup(auth, provider));
   });
 
 export const leave = (): Promise<void> => {
@@ -184,7 +185,7 @@ export const liveSource: DashboardSource = {
         provider.setCustomParameters({ login_hint: user.email });
       }
       // The same account again, never a change of account.
-      const result = await reauthenticateWithPopup(user, provider);
+      const result = await withWindowOpen(() => reauthenticateWithPopup(user, provider));
       analyticsToken = GoogleAuthProvider.credentialFromResult(result)?.accessToken ?? null;
       if (analyticsToken === null) {
         throw new ProblemError("expired");
